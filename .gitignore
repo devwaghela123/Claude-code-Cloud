@@ -1,0 +1,6 @@
+# renders, caches and downloaded assets stay out of git
+film/frames/
+film/assets/
+*.blend1
+__pycache__/
+.modal.toml
