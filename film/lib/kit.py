@@ -171,3 +171,21 @@ def glass_railing(coll, start, end, upstand_mat, rail_mat, height=1.05, upstand=
     slab("glass", coll, (mn.x + g.x, mn.y + g.y, upstand), (mx.x - g.x, mx.y - g.y, height - 0.04), glass_material())
     slab("cap_rail", coll, (mn.x + g.x * 0.6, mn.y + g.y * 0.6, height - 0.04), (mx.x - g.x * 0.6, mx.y - g.y * 0.6, height),
          rail_mat, bevel=0.008)
+
+
+def face(holder, facing_deg):
+    """Rotate an appended asset so its front faces the given world azimuth (0 = +X, 90 = +Y).
+    The back of a seat is where its tallest geometry is; the front is the opposite side."""
+    holder.rotation_euler = (0, 0, 0)
+    bpy.context.view_layer.update()
+    pts = [ob.matrix_world @ Vector(c) for ob in holder.children_recursive if ob.type == "MESH"
+           for c in ob.bound_box]
+    vs = [ob.matrix_world @ v.co for ob in holder.children_recursive if ob.type == "MESH" for v in ob.data.vertices]
+    zmin, zmax = min(p.z for p in pts), max(p.z for p in pts)
+    cx = sum(p.x for p in pts) / len(pts)
+    cy = sum(p.y for p in pts) / len(pts)
+    hi = [v for v in vs if v.z > zmin + 0.75 * (zmax - zmin)] or vs
+    bx = sum(v.x for v in hi) / len(hi) - cx
+    by = sum(v.y for v in hi) / len(hi) - cy
+    front_now = math.atan2(-by, -bx)
+    holder.rotation_euler = (0, 0, math.radians(facing_deg) - front_now)

@@ -13,7 +13,7 @@ import time
 import modal
 
 GPU = "L40S"
-MAX_GPUS = 4
+MAX_GPUS = 8
 
 app = modal.App("avitor-render")
 image = (
@@ -27,7 +27,7 @@ scenes = modal.Volume.from_name("avitor-scenes", create_if_missing=True)
 
 @app.function(gpu=GPU, image=image, volumes={"/scenes": scenes}, timeout=1500,
               max_containers=MAX_GPUS, scaledown_window=2)
-def render_frames(blend: str, frames: list, samples: int = 0) -> list:
+def render_frames(blend: str, frames: list, samples: int = 0, border: str = "") -> list:
     import bpy
     t0 = time.time()
     bpy.ops.wm.open_mainfile(filepath=f"/scenes/{blend}")
@@ -49,6 +49,12 @@ def render_frames(blend: str, frames: list, samples: int = 0) -> list:
     sc.cycles.denoising_use_gpu = True
     if samples:
         sc.cycles.samples = samples
+    if border:                                   # render only a vertical strip (triptych panels)
+        x0, x1 = (float(v) for v in border.split(","))
+        sc.render.use_border = True
+        sc.render.use_crop_to_border = True
+        sc.render.border_min_x, sc.render.border_max_x = x0, x1
+        sc.render.border_min_y, sc.render.border_max_y = 0.0, 1.0
     print(f"device={chosen} gpus={[d.name for d in prefs.devices if d.use]} load={time.time() - t0:.1f}s")
     out = []
     for f in frames:
@@ -71,13 +77,13 @@ def _parse(frames: str) -> list:
 
 
 @app.local_entrypoint()
-def main(blend: str, frames: str, outdir: str, chunk: int = 18, samples: int = 0):
+def main(blend: str, frames: str, outdir: str, chunk: int = 18, samples: int = 0, border: str = ""):
     os.makedirs(outdir, exist_ok=True)
     todo = [f for f in _parse(frames) if not os.path.exists(f"{outdir}/f{f:04d}.png")]
     chunks = [todo[i:i + chunk] for i in range(0, len(todo), chunk)]
     t0 = time.time()
     total = 0.0
-    for result in render_frames.starmap([(blend, c, samples) for c in chunks]):
+    for result in render_frames.starmap([(blend, c, samples, border) for c in chunks]):
         for f, png, secs in result:
             open(f"{outdir}/f{f:04d}.png", "wb").write(png)
             total += secs
