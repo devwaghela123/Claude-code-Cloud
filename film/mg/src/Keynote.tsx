@@ -1,218 +1,195 @@
-import React, {useEffect, useState} from "react";
-import {AbsoluteFill, Audio, Img, Sequence, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
+import React from "react";
+import {AbsoluteFill, Img, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 import {Stage} from "./Stage";
-import {TL, Scene, Line, Grad, G, beat, appear, leave, clamp, EASE} from "./ui";
+import {TL, Scene, Line, Grad, G, wt, appear, leave, clamp, EASE} from "./ui";
+import {stateAt, project} from "./world/director";
+import {setFont} from "./world/type3d";
 
 const fontHandle = delayRender("fonts");
-Promise.all(
-  [["BOLD", 700], ["MEDIUM", 500], ["REGULAR", 400]].map(([w, n]) =>
-    new FontFace("SF Pro Display", `url(${staticFile(`fonts/SFPRODISPLAY${w}.OTF`)})`, {weight: String(n)}).load().then((f) => (document as any).fonts.add(f)))
-).then(() => continueRender(fontHandle));
+Promise.all([
+  ...[["BOLD", 700], ["MEDIUM", 500], ["REGULAR", 400]].map(([w, n]) =>
+    new FontFace("SF Pro Display", `url(${staticFile(`fonts/SFPRODISPLAY${w}.OTF`)})`, {weight: String(n)}).load().then((f) => (document as any).fonts.add(f))),
+  fetch(staticFile("fonts/SFPRODISPLAYBOLD.OTF")).then((r) => r.arrayBuffer()).then(setFont),
+]).then(() => continueRender(fontHandle));
 
-const Small: React.FC<{t: number; t0: number; t1?: number; y: number; children: React.ReactNode; size?: number}> = ({t, t0, t1, y, children, size = 20}) => (
-  <Line t={t} t0={t0} t1={t1} y={y} size={size} weight={400} color="#8E939C">{children}</Line>
-);
-
-/* ten drops that light up one by one: "about ten hot showers" */
-const Drops: React.FC<{t: number; t0: number}> = ({t, t0}) => (
-  <div style={{position: "absolute", top: 470, left: 0, width: 1280, display: "flex", justifyContent: "center", gap: 26}}>
-    {Array.from({length: 10}).map((_, i) => {
-      const k = appear(t, t0 + i * 0.12, 0.6);
-      return (
-        <svg key={i} width="34" height="46" viewBox="0 0 34 46" style={{opacity: 0.18 + 0.82 * k, transform: `translateY(${(1 - k) * 12}px)`}}>
-          <defs><linearGradient id={`d${i}`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#FFD27A" /><stop offset="1" stopColor="#FF7A3D" /></linearGradient></defs>
-          <path d="M17 2 C22 12 32 22 32 30 A15 15 0 0 1 2 30 C2 22 12 12 17 2Z" fill={`url(#d${i})`} />
-        </svg>
-      );
-    })}
-  </div>
-);
-
-const Bars: React.FC<{t: number; t0: number}> = ({t, t0}) => {
-  const k = EASE(clamp((t - t0) / 1.6));
-  const row = (label: string, w: number, grad: string, y: number, delay: number) => {
-    const a = appear(t, t0 + delay, 0.8);
-    return (
-      <div style={{position: "absolute", top: y, left: 290, width: 700, opacity: a}}>
-        <div style={{fontFamily: "SF Pro Display", fontWeight: 500, fontSize: 20, color: "#B8BDC6", marginBottom: 10}}>{label}</div>
-        <div style={{height: 18, borderRadius: 9, background: "#1B1F27"}}>
-          <div style={{height: 18, borderRadius: 9, width: `${w * a * 100}%`, backgroundImage: grad}} />
-        </div>
-      </div>
-    );
-  };
-  return <>{row("A separate AC and geyser", 1.0, "linear-gradient(90deg,#6B717C,#9AA0AA)", 470, 0)}{row("AVITOR", 1.0 - 0.4 * k, G.green, 550, 0.25)}</>;
-};
-
-const Compare: React.FC<{t: number; s: Scene}> = ({t, s}) => {
-  const rows = ["Cool air", "Warm air", "Hot water", "Chilled water", "Floor heating", "Pool heating"];
-  const head = appear(t, beat(s, 0.0));
+/* a label pinned to a point in the 3D world */
+const Pin: React.FC<{cam: number[]; p: [number, number, number]; t: number; t0: number; t1?: number; dy?: number; size?: number; weight?: number;
+  color?: string; children: React.ReactNode; pill?: string}> = ({cam, p, t, t0, t1 = 1e9, dy = 0, size = 22, weight = 600, color = "#F5F5F7", children, pill}) => {
+  const k = Math.min(appear(t, t0, 0.7), leave(t, t1, 0.5));
+  if (k <= 0.002) return null;
+  const [x, y] = project(cam, p[0], p[1], p[2]);
   return (
-    <div style={{position: "absolute", top: 150, left: 290, width: 700, fontFamily: "SF Pro Display", opacity: Math.min(head, leave(t, s.end - s.start))}}>
-      <div style={{display: "flex", fontWeight: 600, fontSize: 22, color: "#8E939C", marginBottom: 18}}>
-        <div style={{flex: 1}} /><div style={{width: 170, textAlign: "center"}}>Standard VRF</div><div style={{width: 170, textAlign: "center", color: "#F5F5F7"}}>AVITOR</div>
-      </div>
-      {rows.map((r, i) => {
-        const ra = appear(t, beat(s, 0.02 + i * 0.03));
-        const ok = appear(t, beat(s, i === 0 ? 0.05 : 0.32 + (i - 1) * 0.12), 0.5);
-        return (
-          <div key={r} style={{display: "flex", alignItems: "center", height: 58, borderTop: "1px solid #22262E", opacity: ra}}>
-            <div style={{flex: 1, fontSize: 30, fontWeight: 600, color: "#F5F5F7"}}>{r}</div>
-            <div style={{width: 170, textAlign: "center", fontSize: 30, color: i === 0 ? "#8E939C" : "#3A3F48"}}>{i === 0 ? "✓" : "—"}</div>
-            <div style={{width: 170, textAlign: "center", fontSize: 34, fontWeight: 700, transform: `scale(${0.6 + 0.4 * ok})`, opacity: ok}}><Grad g={i % 2 ? G.hot : G.cool}>✓</Grad></div>
-          </div>
-        );
-      })}
+    <div style={{position: "absolute", left: x - 300, top: y + dy - size * 0.6, width: 600, textAlign: "center", opacity: k,
+      filter: `blur(${(1 - k) * 8}px)${pill ? "" : " drop-shadow(0 2px 10px rgba(0,0,0,0.75))"}`, transform: `translateY(${(1 - k) * 10}px)`}}>
+      <span style={{fontFamily: "SF Pro Display", fontWeight: weight, fontSize: size, color, letterSpacing: "-0.01em",
+        ...(pill ? {background: pill, padding: `${size * 0.28}px ${size * 0.7}px`, borderRadius: 999, backdropFilter: "blur(8px)"} : {}),
+        }}>{children}</span>
     </div>
   );
 };
-
-const Models: React.FC<{t: number; t0: number}> = ({t, t0}) => (
-  <div style={{position: "absolute", top: 380, left: 0, width: 1280, display: "flex", justifyContent: "center", alignItems: "flex-end", gap: 54, height: 190}}>
-    {[3, 5, 8, 12, 16].map((tr, i) => {
-      const k = appear(t, t0 + i * 0.14, 0.9);
-      const h = 60 + i * 30;
-      return (
-        <div key={tr} style={{display: "flex", flexDirection: "column", alignItems: "center", opacity: k}}>
-          <div style={{width: h * 0.62, height: h * k, borderRadius: 10, background: "linear-gradient(180deg,#E9E7E2,#9FA3AA)", position: "relative", overflow: "hidden"}}>
-            <div style={{position: "absolute", left: "18%", top: "10%", width: "64%", aspectRatio: "1", borderRadius: "50%", border: "2px solid #4A4F58"}} />
-          </div>
-          <div style={{fontFamily: "SF Pro Display", fontWeight: 500, fontSize: 20, color: "#B8BDC6", marginTop: 12}}>{tr} TR</div>
-        </div>
-      );
-    })}
-  </div>
+const Small: React.FC<{t: number; t0: number; t1?: number; y: number; children: React.ReactNode; size?: number}> = ({t, t0, t1, y, children, size = 15}) => (
+  <Line t={t} t0={t0} t1={t1} y={y} size={size} weight={400} color="#8E939C">{children}</Line>
 );
+const PILL = "rgba(28,30,36,0.72)";
 
-function Overlay({s, lt}: {s: Scene; lt: number}) {
+function Overlay({s, lt, cam}: {s: Scene; lt: number; cam: number[]}) {
   const t = lt;
   const end = s.end - s.start;
-  const b = (f: number) => beat(s, f);
+  const W = (w: string | string[], fb: number, n = 0) => wt(s, w, fb, n);
   switch (s.name) {
-    case "intro":
+    case "intro": {
+      const c = W("cool", 0.5), h = W("hot", 0.75);
       return <>
-        <Line t={t} t0={b(0)} t1={b(0.5) + 0.3} y={300} size={64}>Every home needs two things.</Line>
-        <Line t={t} t0={b(0.52)} x={420} y={250} size={84} width={600}><Grad g={G.cool}>Cool air.</Grad></Line>
-        <Line t={t} t0={b(0.72)} x={860} y={385} size={84} width={600}><Grad g={G.hot}>Hot water.</Grad></Line>
+        <Line t={t} t0={W("every", 0.0) - 0.1} t1={end + 0.3} y={58} size={52}>Every home needs two things.</Line>
+        <Pin cam={cam} p={[-6.5, 1.5, 0.6]} t={t} t0={c - 0.1} t1={end + 0.3} size={46} weight={700}><Grad g={G.cool}>Cool air.</Grad></Pin>
+        <Pin cam={cam} p={[6.3, 4.5, 0.6]} t={t} t0={h - 0.1} t1={end + 0.3} size={46} weight={700}><Grad g={G.hot}>Hot water.</Grad></Pin>
       </>;
-    case "waste":
+    }
+    case "waste": {
+      const two = W("two", 0.25), away = W("away", 0.92);
       return <>
-        <Line t={t} t0={b(0)} t1={b(0.45)} y={300} size={64}>Two separate machines.</Line>
-        <Line t={t} t0={b(0.5)} y={560} size={56}>Heat, <Grad g={G.hot}>thrown away.</Grad></Line>
+        <Line t={t} t0={two - 0.2} t1={away - 0.5} y={58} size={50}>Two separate machines.</Line>
+        <Pin cam={cam} p={[3.35, 5.15, 0.85]} t={t} t0={two + 0.1} size={20} pill={PILL}>AC</Pin>
+        <Pin cam={cam} p={[0.42, 5.45, -0.95]} t={t} t0={W("separate", 0.35) + 0.1} size={20} pill={PILL}>Geyser</Pin>
+        <Line t={t} t0={away - 0.45} t1={end + 0.3} y={58} size={50}>Heat, <Grad g={G.hot}>thrown away.</Grad></Line>
       </>;
-    case "twice":
+    }
+    case "twice": {
+      const burn = W("burns", 0.22), pay = W("pay", 0.85);
       return <>
-        <Line t={t} t0={b(0)} t1={b(0.7)} y={560} size={56}>Then made <Grad g={G.hot}>again.</Grad></Line>
-        <Line t={t} t0={b(0.76)} y={290} size={110}>You pay <Grad g={G.hot}>twice.</Grad></Line>
+        <Line t={t} t0={burn - 0.1} t1={pay - 0.4} y={58} size={50}>Then made <Grad g={G.hot}>again.</Grad></Line>
+        <Pin cam={cam} p={[3.16, 2.05, 1.7]} t={t} t0={burn + 0.2} size={18} pill={PILL}>Electricity</Pin>
+        <Line t={t} t0={pay - 0.35} t1={end + 0.4} y={50} size={88}>You pay <Grad g={G.hot}>twice.</Grad></Line>
       </>;
-    case "three":
+    }
+    case "three": {
+      const lab = [["A cooling system.", W("cooling", 0.41)], ["A water heater.", W("heater", 0.58)], ["An energy saver.", W(["energy", "saver"], 0.74)]] as [string, number][];
       return <>
-        <Line t={t} t0={b(0)} t1={b(0.4)} y={300} size={64}>Today, three things.</Line>
-        <Line t={t} t0={b(0.41)} x={373} y={520} size={30} width={420} weight={600}>A cooling system.</Line>
-        <Line t={t} t0={b(0.58)} x={640} y={520} size={30} width={420} weight={600}>A water heater.</Line>
-        <Line t={t} t0={b(0.74)} x={907} y={520} size={30} width={420} weight={600}>An energy saver.</Line>
+        <Line t={t} t0={0.2} t1={end + 0.6} y={70} size={52}>Introducing three things.</Line>
+        {lab.map(([txt, t0], i) => <Line key={i} t={t} t0={t0} t1={end + 0.6} x={640 + (i - 1) * 380} y={545} size={28} width={380} weight={600}>{txt}</Line>)}
       </>;
+    }
     case "again": {
       const labels = ["A cooling system.", "A water heater.", "An energy saver."];
-      const i = Math.min(2, Math.floor(clamp(t / b(0.72)) * 3));
+      const ts = [W("cooling", 0.0), W("heater", 0.24), W(["energy", "saver"], 0.48)];
+      const q = W("are", 0.76);
       return <>
-        {t < b(0.72) && <Line key={i} t={t} t0={b(i * 0.24)} t1={b((i + 1) * 0.24) + 0.25} y={540} size={44}>{labels[i]}</Line>}
-        <Line t={t} t0={b(0.76)} y={540} size={52}>Are you getting it?</Line>
+        <Line t={t} t0={-1} t1={0.6} y={70} size={52}>Introducing three things.</Line>
+        {labels.map((l, i) => <Line key={i} t={t} t0={ts[i] - 0.1} t1={(i < 2 ? ts[i + 1] : q) - 0.05} y={560} size={40}>{l}</Line>)}
+        <Line t={t} t0={q - 0.1} t1={end + 0.4} y={560} size={48}>Are you getting it?</Line>
       </>;
     }
-    case "one":
+    case "one": {
+      const one = W("one", 0.55), call = W(["avitor", "avatar", "aviator"], 0.92);
+      const k = appear(t, call - 0.05, 1.2);
       return <>
-        <Line t={t} t0={b(0)} t1={b(0.42)} y={560} size={48}>Not three machines.</Line>
-        <Line t={t} t0={b(0.45)} t1={b(0.7)} y={560} size={56}>One.</Line>
-        {(() => { const k = appear(t, b(0.74), 1.2); return k > 0 &&
-          <Img src={staticFile("AVITOR-wordmark-R-white.svg")} style={{position: "absolute", left: 640 - 210, top: 600, width: 420, opacity: k, filter: `blur(${(1 - k) * 10}px)`}} />; })()}
+        <Line t={t} t0={0.1} t1={one - 0.3} y={590} size={46}>Not three machines.</Line>
+        <Line t={t} t0={one - 0.2} t1={call - 0.4} y={590} size={52}>One machine.</Line>
+        {k > 0 && <Img src={staticFile("AVITOR-wordmark-R-white.svg")} style={{position: "absolute", left: 640 - 200, top: 598, width: 400, opacity: k, filter: `blur(${(1 - k) * 10}px)`,
+          transform: `scale(${0.96 + 0.04 * k})`}} />}
       </>;
-    case "how1":
+    }
+    case "how1": {
+      const one = W(["one", "1"], 0.42);
       return <>
-        <Line t={t} t0={b(0)} t1={b(0.45)} y={70} size={40} weight={500} color="#B8BDC6">Here is how it works.</Line>
-        <Line t={t} t0={b(0.5)} y={60} size={64}><Grad g={G.cool}>1.</Grad> It cools your rooms.</Line>
+        <Line t={t} t0={0.0} t1={one - 0.3} y={58} size={46} weight={600}>Here’s how it works.</Line>
+        <Line t={t} t0={one - 0.1} t1={end + 0.3} y={52} size={52}><Grad g={G.cool}>1</Grad>  It cools your rooms.</Line>
       </>;
+    }
     case "how2":
-      return <Line t={t} t0={b(0.05)} y={60} size={60}><Grad g={G.hot}>2.</Grad> It catches the heat.</Line>;
+      return <Line t={t} t0={0.0} t1={end + 0.3} y={52} size={52}><Grad g={G.hot}>2</Grad>  It catches the heat.</Line>;
     case "how3":
-      return <Line t={t} t0={b(0.05)} y={60} size={60}><Grad g={G.hot}>3.</Grad> It makes <Grad g={G.hot}>hot water.</Grad></Line>;
+      return <Line t={t} t0={0.0} t1={end + 0.6} y={52} size={52}><Grad g={G.hot}>3</Grad>  It turns heat into <Grad g={G.hot}>hot water.</Grad></Line>;
     case "liters": {
-      const n = Math.round(570 * EASE(clamp((t - b(0.15)) / 2.2)));
+      const ten = W(["10", "ten"], 0.6), every = W("every", 0.82, 1);
+      const n = Math.round(570 * EASE(clamp((t - 1.1) / 2.8)));
       return <>
-        <Line t={t} t0={b(0.1)} t1={b(0.6)} y={170} size={190} track={-0.04}><Grad g={G.hot}>{n}</Grad></Line>
-        <Line t={t} t0={b(0.3)} t1={b(0.6)} y={395} size={40} weight={500}>liters of hot water, every hour.</Line>
-        <Small t={t} t0={b(0.4)} t1={b(0.6)} y={455}>From a 5 TR AVITOR</Small>
-        <Line t={t} t0={b(0.63)} y={300} size={72}>About <Grad g={G.hot}>ten hot showers.</Grad></Line>
-        <Drops t={t} t0={b(0.66)} />
-        <Line t={t} t0={b(0.82)} y={560} size={34} weight={500} color="#B8BDC6">Every single hour.</Line>
+        <Line t={t} t0={1.1} t1={ten - 0.5} x={900} y={170} size={170} width={620} track={-0.04}><Grad g={G.hot}>{n}</Grad></Line>
+        <Line t={t} t0={1.4} t1={ten - 0.5} x={900} y={370} size={38} width={620} weight={600}>liters of hot water</Line>
+        <Line t={t} t0={1.7} t1={ten - 0.5} x={900} y={420} size={38} width={620} weight={600} color="#B8BDC6">every hour.</Line>
+        <Line t={t} t0={2.0} t1={ten - 0.5} x={900} y={488} size={18} width={620} weight={500} color="#8E939C">From a 5 TR AVITOR</Line>
+        <Line t={t} t0={ten - 0.3} t1={end + 0.3} y={58} size={52}>About <Grad g={G.hot}>ten hot showers.</Grad></Line>
+        <Line t={t} t0={every - 0.1} t1={end + 0.3} y={628} size={34} weight={600} color="#D8DCE3">Every single hour.</Line>
       </>;
     }
-    case "power":
+    case "power": {
+      const f = W(["40", "forty"], 0.3);
       return <>
-        <Line t={t} t0={b(0)} y={150} size={40} weight={500} color="#B8BDC6">Up to</Line>
-        <Line t={t} t0={b(0.05)} y={200} size={170} track={-0.04}><Grad g={G.green}>40%</Grad></Line>
-        <Line t={t} t0={b(0.2)} y={385} size={44}>less power.*</Line>
-        <Bars t={t} t0={b(0.45)} />
-        <Small t={t} t0={b(0.6)} y={660} size={15}>*Savings depend on how much cooling and hot water you use together.</Small>
+        <Line t={t} t0={0.0} y={52} size={30} weight={500} color="#B8BDC6">Up to</Line>
+        <Line t={t} t0={f - 0.15} y={84} size={120} track={-0.04}><Grad g={G.green}>40%</Grad></Line>
+        <Line t={t} t0={f + 0.25} y={226} size={38}>less power.*</Line>
+        <Pin cam={cam} p={[-1.6, -0.05, 0.7]} t={t} t0={0.6} dy={30} size={22}>AC + geyser</Pin>
+        <Pin cam={cam} p={[1.6, -0.05, 0.7]} t={t} t0={f} dy={30} size={22}>AVITOR</Pin>
+        <Small t={t} t0={f + 0.8} y={686} size={14}>*Savings depend on how much cooling and hot water you use together.</Small>
       </>;
+    }
     case "temps": {
-      const col = (x: number, t0: number, num: string, g: string, label: string) => <>
-        <Line t={t} t0={t0} t1={b(0.66)} x={x} y={230} size={120} width={380} track={-0.03}><Grad g={g}>{num}</Grad></Line>
-        <Line t={t} t0={t0 + 0.2} t1={b(0.66)} x={x} y={380} size={26} width={380} weight={500} color="#B8BDC6">{label}</Line>
-      </>;
+      const night = W("night", 0.72);
+      const nums: [string, string, string, number][] = [["16°", G.cool, "Cool air, down to", W("16", 0.15)], ["30°", G.hot, "Warm air, up to", W("30", 0.42)], ["55°", G.hot, "Hot water, up to", W("55", 0.62)]];
       return <>
-        {col(330, b(0), "16°", G.cool, "Cool air, down to")}
-        {col(640, b(0.25), "30°", G.hot, "Warm air, up to")}
-        {col(950, b(0.46), "55°", G.hot, "Hot water, up to")}
-        <Line t={t} t0={b(0.68)} y={210} size={150} track={-0.03}><Grad g={G.cool}>24×7</Grad></Line>
-        <Line t={t} t0={b(0.78)} y={400} size={48}>It switches by itself.</Line>
+        {nums.map(([n, g, cap, t0], i) => <React.Fragment key={i}>
+          <Pin cam={cam} p={[-3.3 + i * 3.3, 1.95, 0]} t={t} t0={t0 + 0.2} t1={night - 0.6} size={64} weight={700}><Grad g={g}>{n}</Grad></Pin>
+          <Pin cam={cam} p={[-3.3 + i * 3.3, 0.55, 0]} t={t} t0={t0 - 0.2} t1={night - 0.6} size={22} weight={500} color="#B8BDC6">{cap}</Pin>
+        </React.Fragment>)}
+        <Line t={t} t0={night - 0.4} t1={end + 0.3} y={52} size={52}>Day and night.</Line>
+        <Line t={t} t0={W("switches", 0.84) - 0.2} t1={end + 0.3} y={118} size={30} weight={500} color="#D8DCE3">It switches by itself.</Line>
       </>;
     }
-    case "compare":
+    case "compare": {
+      const its = W(["that's", "thats"], 0.3);
+      const labs = ["Cool air", "Warm air", "Hot water", "Chilled water", "Floor heating", "Pool heating"];
+      const ts = [[["avitor", "avatar"], 0.38], ["warms", 0.45], ["heats", 0.55], ["chills", 0.64], ["floors", 0.85], ["pool", 0.95]] as [string | string[], number][];
       return <>
-        <Compare t={t} s={s} />
-        <Line t={t} t0={b(0.18)} t1={b(0.32)} y={620} size={40} weight={600} color="#B8BDC6">That's it.</Line>
-      </>;
-    case "who": {
-      const words = ["Homes.", "Hotels.", "Hospitals.", "Offices.", "Industry.", "Defence."];
-      const fr = [0, 0.09, 0.19, 0.3, 0.39, 0.49];
-      return <>
-        {words.map((w, i) => {
-          const k = appear(t, b(fr[i]), 0.7);
-          const lift = clamp((t - b(fr[i] + 0.085)) / 0.35);
-          return k > 0 && t < b(0.6) + 0.5 ? (
-            <div key={w} style={{position: "absolute", top: 300 - lift * 70, width: 1280, textAlign: "center", fontFamily: "SF Pro Display", fontWeight: 700,
-              fontSize: 96, color: "#F5F5F7", opacity: k * (1 - lift) * leave(t, b(0.6) + 0.5), filter: `blur(${(1 - k) * 12 + lift * 6}px)`}}>{w}</div>
-          ) : null;
+        <Pin cam={cam} p={[-2.8, -0.05, 0.6]} t={t} t0={0.2} dy={28} size={22} color="#B8BDC6">Standard VRF</Pin>
+        <Pin cam={cam} p={[-2.8, 2.6, 0.3]} t={t} t0={its - 0.1} t1={its + 1.6} size={26} weight={700}>That’s it.</Pin>
+        <Pin cam={cam} p={[2.0, -0.05, 0.6]} t={t} t0={W(["avitor", "avatar"], 0.38) - 0.3} dy={28} size={22}>AVITOR</Pin>
+        {labs.map((l, i) => {
+          const a = Math.PI * (0.93 - i * 0.172);
+          const t0 = W(ts[i][0], ts[i][1]) + (i === 0 ? 0.3 : -0.1);
+          return <Pin key={i} cam={cam} p={[2.0 + Math.cos(a) * 2.6, 1.25 + Math.sin(a) * 2.35 - 0.48, 0.2]} t={t} t0={t0} size={18} weight={600} color="#D8DCE3">{l}</Pin>;
         })}
-        <Line t={t} t0={b(0.62)} y={200} size={72}>Five models. <Grad g={G.cool}>3 to 16 TR.</Grad></Line>
-        <Models t={t} t0={b(0.68)} />
       </>;
     }
-    case "recap":
+    case "who": {
+      const words = [["homes"], ["hotels", "tells"], ["hospitals"], ["offices"], ["industry"], ["defence", "defense"]];
+      const fbs = [0.0, 0.09, 0.19, 0.3, 0.39, 0.49];
+      const labels = ["Homes", "Hotels", "Hospitals", "Offices", "Industry", "Defence"];
+      const five = W("five", 0.62);
       return <>
-        <Line t={t} t0={b(0)} t1={b(0.76)} y={90} size={52}>Three things.</Line>
-        <Line t={t} t0={b(0.28)} t1={b(0.78)} x={373} y={540} size={40} width={420}><Grad g={G.cool}>Cool air.</Grad></Line>
-        <Line t={t} t0={b(0.44)} t1={b(0.78)} x={640} y={540} size={40} width={420}><Grad g={G.hot}>Hot water.</Grad></Line>
-        <Line t={t} t0={b(0.6)} t1={b(0.78)} x={907} y={540} size={40} width={420}><Grad g={G.green}>Less power.</Grad></Line>
-        <Line t={t} t0={b(0.82)} y={540} size={84}>One machine.</Line>
+        {labels.map((l, i) => <Pin key={i} cam={cam} p={[-8.75 + i * 3.5, -0.05, 1.2]} t={t} t0={W(words[i], fbs[i]) - 0.05} t1={five - 0.2} dy={26} size={26} weight={700}>{l}</Pin>)}
+        <Line t={t} t0={five - 0.1} t1={end + 0.3} y={58} size={52}>Five models. <Grad g={G.cool}>3 to 16 TR.</Grad></Line>
+        {["3", "5", "8", "12", "16"].map((n, i) => <Pin key={n} cam={cam} p={[-5.2 + i * 2.6, -0.05, 0.9]} t={t} t0={five + 0.3 + i * 0.18} dy={24} size={20} weight={600} color="#B8BDC6">{n} TR</Pin>)}
       </>;
+    }
+    case "recap": {
+      const one = W("one", 0.82);
+      const lab = [["Cool air.", G.cool, W("cool", 0.28)], ["Hot water.", G.hot, W("hot", 0.44)], ["Less power.", G.green, W("less", 0.6)]] as [string, string, number][];
+      return <>
+        <Line t={t} t0={0.1} t1={one - 0.3} y={70} size={52}>Three things.</Line>
+        {lab.map(([txt, g, t0], i) => <Line key={i} t={t} t0={t0 - 0.1} t1={one - 0.2} x={640 + (i - 1) * 380} y={545} size={36} width={380}><Grad g={g}>{txt}</Grad></Line>)}
+        <Line t={t} t0={one - 0.1} t1={end + 0.3} y={58} size={56}>One machine.</Line>
+      </>;
+    }
     case "omt":
-      return <Line t={t} t0={b(0.15)} y={320} size={44} weight={500}>One more thing…</Line>;
-    case "promise":
+      return <Line t={t} t0={W("one", 0.3) - 0.2} t1={end + 0.2} y={318} size={46} weight={500}>One more thing…</Line>;
+    case "promise": {
+      const part = W("part", 0.3), safe = W("safe", 0.5), every = W("every", 0.72), war = W(["three", "3"], 0.85, 1);
       return <>
-        <Line t={t} t0={b(0)} y={170} size={56}>No gas inside. <Grad g={G.cool}>Only water.</Grad></Line>
-        <Line t={t} t0={b(0.26)} y={290} size={56}>Safe mode, <Grad g={G.hot}>not breakdown.</Grad></Line>
-        <Line t={t} t0={b(0.64)} y={410} size={56}><Grad g={G.hot}>3-year</Grad> comprehensive warranty.*</Line>
-        <Small t={t} t0={b(0.8)} y={660} size={15}>*Terms and conditions apply.</Small>
+        <Line t={t} t0={0.1} t1={part - 0.3} y={58} size={50}>No gas inside. <Grad g={G.cool}>Only water.</Grad></Line>
+        <Line t={t} t0={safe - 0.3} t1={every - 0.3} y={58} size={50}>Safe mode, <Grad g={G.hot}>not breakdown.</Grad></Line>
+        <Pin cam={cam} p={[1.05, 8.05, -0.75]} t={t} t0={safe} t1={every - 0.3} size={18} pill="rgba(255,154,61,0.22)" color="#FFC07A">● Safe mode · home still running</Pin>
+        <Line t={t} t0={war - 0.1} t1={end + 0.4} y={560} size={40} weight={600}>year comprehensive warranty.*</Line>
+        <Small t={t} t0={war + 0.6} t1={end + 0.4} y={686} size={14}>*Terms and conditions apply.</Small>
       </>;
+    }
     case "close": {
-      const k = appear(t, b(0.0) + 0.6, 1.4);
+      const doesnt = W(["doesn't", "doesnt"], 0.75), k = appear(t, doesnt + 1.4, 1.4);
       return <>
-        <Img src={staticFile("AVITOR-lockup-white.svg")} style={{position: "absolute", left: 640 - 150, top: 70, width: 300, opacity: k, filter: `blur(${(1 - k) * 10}px)`}} />
-        <Line t={t} t0={b(0.05)} y={578} size={46}>Weather changes. AVITOR doesn't.</Line>
-        <Small t={t} t0={end - 3.2} y={648} size={16}>Jivo Smart Climtech Solutions Pvt. Ltd.</Small>
-        <Small t={t} t0={end - 3.0} y={686} size={12}>Music: “Inspiring Ambient Motivation” by Soundrider, CC BY 3.0</Small>
+        <Line t={t} t0={0.25} t1={end + 1} y={52} size={52}>Weather changes.</Line>
+        <Line t={t} t0={doesnt - 0.35} t1={end + 1} y={116} size={52}>AVITOR doesn’t.</Line>
+        {k > 0 && <Img src={staticFile("AVITOR-lockup-white.svg")} style={{position: "absolute", left: 640 - 170, top: 250, width: 340, opacity: k, filter: `blur(${(1 - k) * 10}px)`}} />}
+        <Small t={t} t0={end - 3.4} y={470} size={16}>Jivo Smart Climtech Solutions Pvt. Ltd.</Small>
+        <Small t={t} t0={end - 3.2} y={696} size={11}>Music: “Heat Waves” (instrumental), Glass Animals</Small>
       </>;
     }
   }
@@ -222,29 +199,17 @@ function Overlay({s, lt}: {s: Scene; lt: number}) {
 export const Keynote: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
+  /* audio (voice + music, ducked) is mixed separately with ffmpeg and muxed after the render */
   const t = frame / fps;
-  const s = TL.scenes.find((x) => t >= x.start && t < x.end) ?? TL.scenes[TL.scenes.length - 1];
-  const vos = TL.scenes.flatMap((x) => x.vo);
-  const speaking = (tt: number) => vos.some((v) => tt > v.start - 0.25 && tt < v.start + v.dur + 0.35);
-  const music = (f: number) => {
-    const tt = f / fps;
-    const fadeIn = clamp(tt / 2.5), fadeOut = 1 - clamp((tt - (TL.total - 3.5)) / 3.5);
-    return (speaking(tt) ? 0.12 : 0.32) * fadeIn * fadeOut;
-  };
-  const fadeAll = 1 - clamp((t - (TL.total - 1.2)) / 1.2);
+  const {st, s, lt} = stateAt(t);
+  const fadeAll = 1 - clamp((t - (TL.total - 1.0)) / 1.0);
   return (
     <AbsoluteFill style={{backgroundColor: "#000"}}>
       <AbsoluteFill style={{opacity: fadeAll}}>
         <Stage t={t} />
-        <AbsoluteFill><Overlay s={s} lt={t - s.start} /></AbsoluteFill>
-        <AbsoluteFill style={{background: "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)"}} />
+        <AbsoluteFill><Overlay s={s} lt={lt} cam={st.cam} /></AbsoluteFill>
+        <AbsoluteFill style={{background: "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.45) 100%)"}} />
       </AbsoluteFill>
-      {vos.map((v) => (
-        <Sequence key={v.key} from={Math.round(v.start * fps)} durationInFrames={Math.ceil((v.dur + 0.4) * fps)}>
-          <Audio src={staticFile(`vo/${v.key}.wav`)} />
-        </Sequence>
-      ))}
-      <Audio src={staticFile("music.mp3")} volume={music} />
     </AbsoluteFill>
   );
 };

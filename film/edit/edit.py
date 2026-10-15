@@ -17,6 +17,7 @@ ap.add_argument("gfx")
 ap.add_argument("fonts")
 ap.add_argument("out")
 ap.add_argument("--still", type=float, nargs="*", default=None)
+ap.add_argument("--range", type=float, nargs=2, default=None, help="render only [from, to) seconds")
 a = ap.parse_args()
 W, H, FPS = 1280, 720, 30
 DUR = 124.0
@@ -504,7 +505,7 @@ def seg_end(t, T):
     img = put(img, text_rgba("Jivo Smart Climtech Solutions Pvt. Ltd.", "MEDIUM", 24, g), W / 2, 470, alpha=ease((t - 0.4) / 0.8), anchor="mm")
     fn = "*Savings depend on how much cooling and hot water you use together. Warranty terms and conditions apply."
     img = put(img, text_rgba(fn, "REGULAR", 15, ((110, 116, 128), (110, 116, 128))), W / 2, 668, alpha=ease((t - 0.6) / 0.8), anchor="mm")
-    img = put(img, text_rgba("Music: “D-Funk Express” by Doctor Frost, CC BY 3.0", "REGULAR", 13, ((90, 96, 108), (90, 96, 108))), W / 2, 694, alpha=ease((t - 0.6) / 0.8), anchor="mm")
+    img = put(img, text_rgba("Music: “Heat Waves” (instrumental), Glass Animals", "REGULAR", 13, ((90, 96, 108), (90, 96, 108))), W / 2, 694, alpha=ease((t - 0.6) / 0.8), anchor="mm")
     return img * (1 - smooth((t - (T - 0.6)) / 0.6))
 
 
@@ -575,9 +576,10 @@ if a.still:
     raise SystemExit
 
 n = int(DUR * FPS)
+f0, f1 = (int(round(a.range[0] * FPS)), int(round(a.range[1] * FPS))) if a.range else (0, n)
 p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                       "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-pix_fmt", "yuv420p", a.out], stdin=subprocess.PIPE)
-for i in range(n):
+for i in range(f0, f1):
     p.stdin.write((frame_at(i / FPS) * 255).astype(np.uint8).tobytes())
     if i % 300 == 0:
         print("frame", i, "/", n, flush=True)

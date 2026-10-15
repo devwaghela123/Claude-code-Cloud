@@ -1,0 +1,394 @@
+/* Procedural models: an architectural cutaway home, the AVITOR unit, its tank, glass tokens, city typologies. */
+import * as THREE from "three";
+import {RoundedBoxGeometry} from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import {M, C, box, slab, cyl, sphere, tube, plumb, contactShadow, radial, prepFade, textTexture, V, glow} from "./kit";
+import {flowPipe, Flow, particles, Particles, hash, stream} from "./fx";
+
+/* ================================================================ the home
+   Two floors, front wall cut away. Ground: living (left), kitchen (right). First: bedroom (left), bathroom (right).
+   Flat roof carries AVITOR and its tank. Old-way props: a split AC on the right wall, a geyser in the bathroom, a meter. */
+export const ROOF = 6.1;
+export const UNIT_AT = V(1.05, ROOF, -1.05);
+export const TANK_AT = V(2.35, ROOF, -1.2);
+export const SHOWER_AT = V(2.45, 5.12, -1.55);
+export const TAP_AT = V(1.6, 1.3, -1.72);
+
+function wallX(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, win: [number, number, number, number], mat: THREE.Material, glass: THREE.Material) {
+  const g = new THREE.Group();
+  const [wy0, wy1, wz0, wz1] = win;
+  g.add(slab(x0, y0, z0, x1, wy0, z1, mat), slab(x0, wy1, z0, x1, y1, z1, mat),
+    slab(x0, wy0, z0, x1, wy1, wz0, mat), slab(x0, wy0, wz1, x1, wy1, z1, mat));
+  const gl = slab(x0 + 0.03, wy0, wz0, x1 - 0.03, wy1, wz1, glass);
+  gl.castShadow = false;
+  g.add(gl);
+  return g;
+}
+
+export type House = {
+  group: THREE.Group; fade: (o: number) => void;
+  tint: Record<"living" | "kitchen" | "bed" | "bath", THREE.MeshBasicMaterial>; lamps: THREE.PointLight[];
+  windows: THREE.MeshBasicMaterial;
+  ac: THREE.Group; acFan: THREE.Object3D; acFade: (o: number) => void;
+  geyser: THREE.Group; geyserGlow: THREE.MeshBasicMaterial; geyserFade: (o: number) => void;
+  meter: THREE.Group; meterFade: (o: number) => void; meterScreen: {tex: THREE.CanvasTexture; ctx: CanvasRenderingContext2D};
+  cassettes: THREE.Vector3[];
+};
+
+export function buildHouse(): House {
+  const g = new THREE.Group();
+  const clay = M.clay(), warm = M.clayWarm(), wood = M.wood(), glass = M.glass(), darkc = M.clayDark();
+  // structure
+  g.add(slab(-3.25, 0, -2.4, 3.25, 0.15, 2.4, warm));
+  g.add(slab(-3.0, 0.15, -2.15, -0.06, 0.18, 2.3, wood));
+  g.add(slab(0.06, 0.15, -2.15, 3.0, 0.17, 2.3, M.paint("#DCD8D1", 0.6)));
+  g.add(slab(-3.1, 0.15, -2.35, 3.1, ROOF, -2.15, clay));                              // back wall
+  g.add(wallX(-3.1, -2.95, 0.15, 2.9, -2.35, 2.3, [0.95, 2.35, -1.3, 1.1], clay, glass));
+  g.add(wallX(-3.1, -2.95, 3.1, 5.85, -2.35, 2.3, [3.95, 5.3, -1.3, 1.1], clay, glass));
+  g.add(wallX(2.95, 3.1, 0.15, 2.9, -2.35, 2.3, [0.95, 2.35, -0.6, 1.4], clay, glass));
+  g.add(wallX(2.95, 3.1, 3.1, 5.85, -2.35, 2.3, [4.2, 5.3, 0.2, 1.4], clay, glass));
+  g.add(slab(-3.1, 2.9, -2.35, 3.1, 3.1, 2.35, clay));                                  // first floor slab
+  g.add(slab(-3.0, 3.1, -2.15, -0.06, 3.12, 2.3, wood));
+  g.add(slab(0.06, 3.1, -2.15, 3.0, 3.12, 2.3, M.paint("#E4E2DE", 0.4)));
+  g.add(slab(-3.15, 5.85, -2.4, 3.15, ROOF, 2.4, clay));                                // roof
+  for (const [a, b, c, d] of [[-3.15, -2.4, 3.15, -2.3], [-3.15, 2.3, 3.15, 2.4], [-3.15, -2.4, -3.05, 2.4], [3.05, -2.4, 3.15, 2.4]])
+    g.add(slab(a, ROOF, b, c, ROOF + 0.32, d, clay));                                   // parapet
+  g.add(slab(-0.06, 0.15, -2.15, 0.06, 2.9, 1.0, clay), slab(-0.06, 3.1, -2.15, 0.06, 5.85, 1.0, clay)); // partitions
+  // living room
+  const sofa = M.fabric("#B7BCC4");
+  g.add(slab(-2.6, 0.17, -1.2, -0.5, 0.185, 0.9, M.fabric("#D7D3CC")));
+  g.add(slab(-2.55, 0.17, -2.1, -0.75, 0.58, -1.25, sofa, 0.06), slab(-2.55, 0.5, -2.12, -0.75, 1.05, -1.85, sofa, 0.06));
+  g.add(slab(-2.7, 0.17, -2.1, -2.5, 0.78, -1.25, sofa, 0.05), slab(-0.8, 0.17, -2.1, -0.6, 0.78, -1.25, sofa, 0.05));
+  g.add(slab(-2.0, 0.48, -0.65, -1.1, 0.53, 0.05, wood, 0.02));
+  for (const [x, z] of [[-1.95, -0.6], [-1.15, -0.6], [-1.95, 0.0], [-1.15, 0.0]]) g.add(cyl(0.025, 0.31, darkc, x, 0.33, z, 8));
+  g.add(cyl(0.16, 0.36, M.paint("#B98C6B", 0.8), -0.42, 0.36, -1.85, 24), sphere(0.34, M.paint("#82A08A", 0.9), -0.42, 0.85, -1.85));
+  g.add(cyl(0.012, 1.5, darkc, -2.75, 0.92, -0.6, 8), sphere(0.13, M.paint("#F3EEE4", 0.6), -2.75, 1.72, -0.6));
+  // kitchen
+  const stone = M.paint("#5B5E64", 0.35);
+  g.add(slab(0.25, 0.17, -2.12, 2.85, 0.98, -1.5, clay), slab(0.22, 0.98, -2.14, 2.88, 1.04, -1.45, stone));
+  g.add(slab(1.35, 0.9, -2.0, 1.85, 1.045, -1.6, M.dark()));
+  g.add(tube(plumb([[1.6, 1.04, -1.98], [1.6, 1.42, -1.98], [1.6, 1.42, -1.72], [1.6, 1.32, -1.72]], 0.08), 0.022, M.steel()));
+  g.add(slab(0.25, 1.85, -2.12, 2.85, 2.55, -1.78, clay, 0.02));
+  g.add(slab(0.9, 0.17, -0.3, 2.45, 0.95, 0.45, clay, 0.03), slab(0.85, 0.95, -0.35, 2.5, 1.0, 0.5, stone, 0.01));
+  for (const x of [1.15, 1.65, 2.15]) g.add(cyl(0.15, 0.04, wood, x, 0.72, 0.85, 24), cyl(0.02, 0.55, darkc, x, 0.45, 0.85, 8));
+  // bedroom
+  const linen = M.fabric("#F2F0EC"), blanket = M.fabric("#AFC0D3");
+  g.add(slab(-2.65, 3.12, -2.12, -0.95, 4.25, -2.0, wood, 0.02));
+  g.add(slab(-2.6, 3.12, -2.0, -1.0, 3.45, -0.05, M.fabric("#D9D5CE"), 0.04), slab(-2.58, 3.45, -1.98, -1.02, 3.62, -0.08, linen, 0.06));
+  g.add(slab(-2.6, 3.5, -1.15, -1.0, 3.66, -0.03, blanket, 0.05));
+  g.add(slab(-2.45, 3.62, -1.95, -1.9, 3.78, -1.6, linen, 0.06), slab(-1.7, 3.62, -1.95, -1.15, 3.78, -1.6, linen, 0.06));
+  g.add(slab(-0.9, 3.12, -2.1, -0.45, 3.6, -1.65, wood, 0.02), cyl(0.09, 0.3, M.paint("#F3EEE4", 0.6), -0.67, 3.75, -1.88, 20));
+  g.add(slab(-2.92, 3.12, 0.4, -2.35, 5.3, 1.6, clay, 0.02));
+  // bathroom
+  g.add(slab(1.95, 3.12, -2.12, 2.95, 3.18, -0.85, M.paint("#F4F4F2", 0.3)));
+  const pane = slab(1.93, 3.18, -0.88, 1.96, 5.3, -0.85, glass); pane.castShadow = false; g.add(pane);
+  const pane2 = slab(1.93, 3.18, -2.12, 1.96, 5.3, -0.9, glass); pane2.castShadow = false; g.add(pane2);
+  g.add(tube(plumb([[2.45, 5.85, -1.55], [2.45, 5.2, -1.55]], 0.05), 0.02, M.steel()));
+  g.add(cyl(0.17, 0.035, M.steel(), SHOWER_AT.x, 5.17, SHOWER_AT.z, 40));
+  g.add(slab(0.3, 3.12, -2.12, 1.45, 3.95, -1.6, clay, 0.02), cyl(0.2, 0.08, M.paint("#FAFAF8", 0.25), 0.88, 3.99, -1.86, 32));
+  g.add(slab(0.4, 4.3, -2.14, 1.35, 5.2, -2.12, M.paint("#A9B6C2", 0.08)));
+  // ceiling cassettes (AVITOR indoor units)
+  const cassettes = [V(-1.5, 2.86, -0.3), V(1.55, 2.86, -0.6), V(-1.6, 5.81, 0.35)];
+  for (const p of cassettes) {
+    const c = new THREE.Group();
+    c.add(box(0.66, 0.08, 0.66, M.panel(), 0, 0, 0, 0.02));
+    c.add(box(0.36, 0.02, 0.36, M.paint("#D5D3CE", 0.5), 0, -0.045, 0));
+    for (let k = 0; k < 4; k++) {
+      const s = box(0.4, 0.012, 0.05, M.dark(), 0, -0.042, 0.25);
+      const piv = new THREE.Group(); piv.rotation.y = (k * Math.PI) / 2; piv.add(s); c.add(piv);
+    }
+    c.position.copy(p);
+    g.add(c);
+  }
+  // room tints: air you can see (cool blue / warm amber), additive volumes
+  const tintMat = () => new THREE.MeshBasicMaterial({color: "#000000", transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false});
+  const tint = {living: tintMat(), kitchen: tintMat(), bed: tintMat(), bath: tintMat()};
+  const lamps = [V(-1.5, 2.2, -0.7), V(1.5, 2.2, -0.7), V(-1.5, 5.15, -0.7), V(1.4, 5.15, -0.9)].map((p) => {
+    const l = new THREE.PointLight("#ffffff", 0, 4.8, 2); l.position.copy(p); g.add(l); return l; });
+  const vol = (m: THREE.Material, a: number[]) => { const b = slab(a[0], a[1], a[2], a[3], a[4], a[5], m); b.castShadow = b.receiveShadow = false; b.renderOrder = 5; b.userData.noOcclude = true; g.add(b); };
+  vol(tint.living, [-2.94, 0.2, -2.1, -0.08, 2.88, 2.25]);
+  vol(tint.kitchen, [0.08, 0.2, -2.1, 2.94, 2.88, 2.25]);
+  vol(tint.bed, [-2.94, 3.14, -2.1, -0.08, 5.83, 2.25]);
+  vol(tint.bath, [0.08, 3.14, -2.1, 2.94, 5.83, 2.25]);
+  // windows glow at night
+  const windows = new THREE.MeshBasicMaterial({color: "#000000", transparent: true, blending: THREE.AdditiveBlending, depthWrite: false});
+  for (const [x, y0, y1, z0, z1] of [[-3.13, 0.95, 2.35, -1.3, 1.1], [-3.13, 3.95, 5.3, -1.3, 1.1], [3.13, 0.95, 2.35, -0.6, 1.4], [3.13, 4.2, 5.3, 0.2, 1.4]]) {
+    const w = new THREE.Mesh(new THREE.PlaneGeometry(z1 - z0, y1 - y0), windows);
+    w.position.set(x, (y0 + y1) / 2, (z0 + z1) / 2);
+    w.rotation.y = x < 0 ? -Math.PI / 2 : Math.PI / 2;
+    g.add(w);
+  }
+  // ---- old way: split AC outdoor unit on the right wall
+  const ac = new THREE.Group();
+  ac.add(box(0.32, 0.6, 0.85, M.paint("#E9E8E4", 0.5), 0, 0, 0, 0.03));
+  ac.add(cyl(0.21, 0.02, M.dark(), 0.165, 0.0, -0.1, 40));
+  (ac.children[1] as THREE.Mesh).rotation.z = Math.PI / 2;
+  const acFan = new THREE.Group();
+  for (let k = 0; k < 3; k++) { const b = box(0.012, 0.36, 0.09, M.paint("#2A2C30"), 0, 0, 0); b.rotation.x = (k * Math.PI * 2) / 3; acFan.add(b); }
+  acFan.position.set(0.17, 0, -0.1); ac.add(acFan);
+  for (let k = 0; k < 6; k++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.04 + k * 0.034, 0.004, 6, 48), M.steel()); r.rotation.y = Math.PI / 2; r.position.set(0.185, 0, -0.1); ac.add(r); }
+  for (let k = 0; k < 8; k++) ac.add(box(0.01, 0.025, 0.2, M.dark(), 0.165, -0.2 + k * 0.055, 0.27));
+  ac.add(slab(-0.2, -0.36, -0.42, 0.25, -0.32, -0.38, M.steel()), slab(-0.2, -0.36, 0.38, 0.25, -0.32, 0.42, M.steel()));
+  ac.position.set(3.27, 4.55, 0.85);
+  g.add(ac);
+  const acFade = prepFade(ac);
+  // ---- old way: geyser on the bathroom wall
+  const geyser = new THREE.Group();
+  geyser.add(cyl(0.24, 0.8, M.panel(), 0, 0, 0, 40));
+  geyser.add(sphere(0.24, M.panel(), 0, 0.4, 0), sphere(0.24, M.panel(), 0, -0.4, 0));
+  (geyser.children[1] as THREE.Mesh).scale.y = 0.35; (geyser.children[2] as THREE.Mesh).scale.y = 0.35;
+  const geyserGlow = M.glow(C.red, 3) as THREE.MeshBasicMaterial;
+  const coil: THREE.Vector3[] = [];
+  for (let k = 0; k <= 80; k++) { const a = (k / 80) * Math.PI * 12; coil.push(V(Math.cos(a) * 0.12, -0.3 + 0.6 * (k / 80), Math.sin(a) * 0.12 + 0.13)); }
+  geyser.add(glow(tube(coil, 0.012, geyserGlow, 300)));
+  const win = new THREE.Mesh(new THREE.CylinderGeometry(0.245, 0.245, 0.66, 40, 1, true, -0.6, 1.2), M.glass());
+  geyser.add(win);
+  geyser.add(cyl(0.05, 0.02, M.steel(), 0.0, 0.1, 0.25, 24));
+  (geyser.children[geyser.children.length - 1] as THREE.Mesh).rotation.x = Math.PI / 2;
+  geyser.position.set(0.42, 4.75, -0.95);
+  g.add(geyser);
+  const geyserFade = prepFade(geyser);
+  // ---- electricity meter on the right wall, low
+  const meter = new THREE.Group();
+  meter.add(box(0.1, 0.55, 0.42, M.paint("#E7E6E2", 0.5), 0, 0, 0, 0.02));
+  const mc = document.createElement("canvas"); mc.width = 512; mc.height = 160;
+  const ctx = mc.getContext("2d")!;
+  const tex = new THREE.CanvasTexture(mc); tex.colorSpace = THREE.SRGBColorSpace;
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.11), new THREE.MeshBasicMaterial({map: tex, toneMapped: false, transparent: true}));
+  scr.rotation.y = Math.PI / 2; scr.position.set(0.051, 0.08, 0);
+  meter.add(scr);
+  meter.position.set(3.16, 1.55, 1.7);
+  g.add(meter);
+  const meterFade = prepFade(meter);
+
+  const fade = prepFade(g);
+  return {group: g, fade, tint, lamps, windows, ac, acFan, acFade, geyser, geyserGlow, geyserFade, meter, meterFade, meterScreen: {tex, ctx}, cassettes};
+}
+
+export function drawMeter(s: {tex: THREE.CanvasTexture; ctx: CanvasRenderingContext2D}, value: number, hot: number) {
+  const x = s.ctx;
+  x.fillStyle = "#0b0d10"; x.fillRect(0, 0, 512, 160);
+  x.font = `700 104px "SF Pro Display"`; x.textAlign = "center"; x.textBaseline = "middle";
+  const r = 255, gg = Math.round(200 - 110 * hot), b = Math.round(120 - 80 * hot);
+  x.fillStyle = `rgb(${r},${gg},${b})`;
+  x.fillText(value.toFixed(1).padStart(7, "0"), 256, 84);
+  s.tex.needsUpdate = true;
+}
+
+/* ================================================================ AVITOR unit (outdoor), base on y=0, front +z */
+export type Unit = {group: THREE.Group; fade: (o: number) => void; fan: THREE.Group; led: THREE.MeshBasicMaterial; sweep: THREE.Mesh};
+let logoTex: THREE.Texture | null = null;
+function unitLogo() {
+  if (logoTex) return logoTex;
+  const c = document.createElement("canvas"); c.width = 1024; c.height = 256;
+  const x = c.getContext("2d")!;
+  x.font = `800 150px "SF Pro Display"`; x.textAlign = "center"; x.textBaseline = "middle";
+  x.fillStyle = "#1A1C22"; x.fillText("AVITOR", 512, 112);
+  x.fillStyle = "#E0102A"; x.fillRect(250, 196, 262, 14);
+  x.fillStyle = "#1A4FF0"; x.fillRect(512, 196, 262, 14);
+  logoTex = new THREE.CanvasTexture(c); logoTex.colorSpace = THREE.SRGBColorSpace; logoTex.anisotropy = 8;
+  return logoTex;
+}
+export function buildUnit(): Unit {
+  const g = new THREE.Group();
+  const panel = M.panel();
+  const W = 0.99, D = 0.6, H = 1.27;
+  g.add(box(W, H - 0.08, D, panel, 0, 0.08 + (H - 0.08) / 2, 0, 0.035));
+  g.add(box(W + 0.02, 0.035, D + 0.02, M.paint("#D9D7D1", 0.35), 0, H + 0.0, 0, 0.012));
+  g.add(slab(-W / 2 + 0.04, 0, -D / 2 + 0.03, -W / 2 + 0.12, 0.09, D / 2 - 0.03, M.dark()), slab(W / 2 - 0.12, 0, -D / 2 + 0.03, W / 2 - 0.04, 0.09, D / 2 - 0.03, M.dark()));
+  const fy = 0.86, R = 0.33, fz = D / 2;
+  const shroud = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.02, R + 0.02, 0.02, 64), M.black());
+  shroud.rotation.x = Math.PI / 2; shroud.position.set(0, fy, fz); g.add(shroud);
+  const fan = new THREE.Group();
+  for (let k = 0; k < 3; k++) {
+    const sh = new THREE.Shape(); sh.moveTo(0, 0.03); sh.bezierCurveTo(0.12, 0.08, 0.24, 0.2, 0.3, 0.3); sh.bezierCurveTo(0.2, 0.3, 0.06, 0.2, -0.02, 0.05);
+    const bl = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, {depth: 0.01, bevelEnabled: false}), M.paint("#2A2C31", 0.45));
+    bl.rotation.z = (k * Math.PI * 2) / 3; fan.add(bl);
+  }
+  fan.add(cyl(0.06, 0.05, M.dark(), 0, 0, 0, 24)); (fan.children[3] as THREE.Mesh).rotation.x = Math.PI / 2;
+  fan.position.set(0, fy, fz + 0.015); g.add(fan);
+  const wire = M.steel();
+  for (let i = 0; i < 11; i++) {
+    const r = new THREE.Mesh(new THREE.TorusGeometry(0.05 + (R - 0.05) * (i / 10), 0.0045, 6, 64), wire);
+    r.position.set(0, fy, fz + 0.045 - 0.02 * (i / 10) ** 2); g.add(r);
+  }
+  for (const a of [Math.PI / 4, -Math.PI / 4]) { const b = box(0.012, (R + 0.08) * 2, 0.012, wire, 0, fy, fz + 0.05); b.rotation.z = a; g.add(b); }
+  g.add(slab(-W / 2 + 0.02, 0.5, fz - 0.005, W / 2 - 0.02, 0.506, fz + 0.002, M.dark()));
+  const logo = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.105), new THREE.MeshBasicMaterial({map: unitLogo(), transparent: true}));
+  logo.position.set(0, 0.32, fz + 0.004); g.add(logo);
+  const led = M.glow(C.green, 2.5) as THREE.MeshBasicMaterial;
+  g.add(glow(box(0.16, 0.012, 0.01, led, W / 2 - 0.16, 1.18, fz + 0.002)));
+  for (const [y, col] of [[0.3, "#1A4FF0"], [0.42, "#E0102A"], [0.62, "#1A4FF0"], [0.74, "#E0102A"]] as [number, string][]) {
+    const p = cyl(0.03, 0.14, M.steel(), -W / 2 - 0.07, y, 0.08, 20); p.rotation.z = Math.PI / 2; g.add(p);
+    const t = cyl(0.033, 0.035, M.paint(col, 0.4), -W / 2 - 0.1, y, 0.08, 20); t.rotation.z = Math.PI / 2; g.add(t);
+  }
+  for (let i = 0; i < 9; i++) g.add(slab(W / 2 - 0.003, 0.2 + i * 0.1, -D / 2 + 0.06, W / 2 + 0.003, 0.22 + i * 0.1, D / 2 - 0.06, M.paint("#CFCDC7", 0.5)));
+  // a light sweep (specular band) used on the reveal
+  const sweep = new THREE.Mesh(new THREE.PlaneGeometry(0.25, 2.2), new THREE.MeshBasicMaterial({map: radial([[0, "rgba(255,255,255,0.9)"], [1, "rgba(255,255,255,0)"]]),
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false}));
+  sweep.position.set(0, 0.65, fz + 0.06); sweep.rotation.z = 0.35; sweep.visible = false; g.add(sweep);
+  g.add(contactShadow(1.6, 1.1, 0.8));
+  return {group: g, fade: prepFade(g), fan, led, sweep};
+}
+
+/* ================================================================ hot water tank: white body, red band, cutaway window with the water level */
+export type Tank = {group: THREE.Group; fade: (o: number) => void; setFill: (f: number, t: number) => void};
+export function buildTank(): Tank {
+  const g = new THREE.Group();
+  const R = 0.34, H = 1.3;
+  const shell = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 64, 1, true, 0.7, Math.PI * 2 - 1.4), M.panel());
+  (shell.material as THREE.Material).side = THREE.DoubleSide;
+  shell.position.y = 0.1 + H / 2; shell.castShadow = true; g.add(shell);
+  const glassC = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 32, 1, true, -0.7, 1.4), M.glass());
+  (glassC.material as THREE.MeshPhysicalMaterial).opacity = 0.12;
+  glassC.position.y = 0.1 + H / 2; g.add(glassC);
+  g.add(cyl(R + 0.005, 0.04, M.panel(), 0, 0.1 + H, 0, 64), cyl(R + 0.005, 0.04, M.panel(), 0, 0.1, 0, 64));
+  g.add(sphere(R, M.panel(), 0, 0.1 + H, 0)); (g.children[g.children.length - 1] as THREE.Mesh).scale.y = 0.3;
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.006, R + 0.006, 0.09, 64, 1, true, 0.7, Math.PI * 2 - 1.4), M.paint("#D3122A", 0.4));
+  (band.material as THREE.Material).side = THREE.DoubleSide; band.position.y = 0.1 + H * 0.78; g.add(band);
+  for (const a of [0, 2.1, 4.2]) g.add(slab(Math.cos(a) * 0.24 - 0.02, 0, Math.sin(a) * 0.24 - 0.02, Math.cos(a) * 0.24 + 0.02, 0.1, Math.sin(a) * 0.24 + 0.02, M.dark()));
+  const water = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.03, R - 0.03, 1, 48), new THREE.MeshBasicMaterial({color: C.amber.clone().multiplyScalar(0.46), toneMapped: false, transparent: true, opacity: 0.9}));
+  g.add(water);
+  const surf = new THREE.Mesh(new THREE.CircleGeometry(R - 0.03, 48), new THREE.MeshBasicMaterial({color: C.gold.clone().multiplyScalar(1.1), toneMapped: false, transparent: true}));
+  surf.rotation.x = -Math.PI / 2; g.add(glow(surf));
+  const bubbles = particles(40, (i, t, o) => {
+    const ph = (hash(i) + t * (0.3 + 0.3 * hash(i, 2))) % 1;
+    const a = hash(i, 1) * 6.28, r = (R - 0.08) * Math.sqrt(hash(i, 3));
+    o[0] = Math.cos(a) * r; o[1] = 0.12 + ph * fillH; o[2] = Math.sin(a) * r; o[3] = 0.8 * Math.sin(ph * Math.PI); o[4] = 0.25;
+  }, C.gold);
+  g.add(bubbles.points);
+  let fillH = 0;
+  g.add(contactShadow(1.0, 1.0, 0.8));
+  const fade = prepFade(g);
+  return {
+    group: g, fade,
+    setFill: (f, t) => {
+      fillH = Math.max(0.001, f * (H - 0.04));
+      water.visible = surf.visible = f > 0.005;
+      water.scale.y = fillH; water.position.y = 0.12 + fillH / 2;
+      surf.position.y = 0.121 + fillH + 0.004 * Math.sin(t * 3);
+      bubbles.set(f > 0.02 ? 1 : 0, t);
+    },
+  };
+}
+
+/* ================================================================ glass token with a glowing glyph */
+let puckTex: THREE.Texture | null = null;
+function puckTexture() {
+  if (puckTex) return puckTex;
+  puckTex = radial([[0, "#3a3f49"], [0.55, "#1d2027"], [1, "#0c0d11"]]);
+  return puckTex;
+}
+export type Glyph = "snow" | "drop" | "bolt" | "sun" | "ice" | "floor" | "pool" | "check";
+function glyphShapes(kind: Glyph): THREE.BufferGeometry[] {
+  const out: THREE.BufferGeometry[] = [];
+  const ext = {depth: 0.05, bevelEnabled: true, bevelSize: 0.01, bevelThickness: 0.01, bevelSegments: 2};
+  const drop = () => { const sh = new THREE.Shape(); sh.moveTo(0, 0.48); sh.bezierCurveTo(0.12, 0.25, 0.34, 0.02, 0.32, -0.16);
+    sh.bezierCurveTo(0.3, -0.36, 0.16, -0.46, 0, -0.46); sh.bezierCurveTo(-0.16, -0.46, -0.3, -0.36, -0.32, -0.16);
+    sh.bezierCurveTo(-0.34, 0.02, -0.12, 0.25, 0, 0.48); return sh; };
+  const wave = (y: number, w = 0.42, amp = 0.06) => { const pts: THREE.Vector3[] = []; for (let k = 0; k <= 30; k++) { const u = k / 30; pts.push(V(-w + 2 * w * u, y + Math.sin(u * Math.PI * 3) * amp, 0)); }
+    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.035, 8, false); };
+  if (kind === "snow") {
+    for (let k = 0; k < 3; k++) {
+      const b = new THREE.BoxGeometry(0.07, 0.9, 0.06); b.rotateZ((k * Math.PI) / 3); out.push(b);
+      for (const sg of [1, -1]) for (const sd of [1, -1]) { const tw = new THREE.BoxGeometry(0.05, 0.2, 0.05); tw.rotateZ(sd * 0.7); tw.translate(0, sg * 0.3, 0); tw.rotateZ((k * Math.PI) / 3); out.push(tw); }
+    }
+  } else if (kind === "drop" || kind === "ice") {
+    const geo = new THREE.ExtrudeGeometry(drop(), ext); geo.translate(0, 0, -0.025); out.push(geo);
+  } else if (kind === "bolt") {
+    const sh = new THREE.Shape(); sh.moveTo(0.08, 0.5); sh.lineTo(-0.26, -0.04); sh.lineTo(-0.02, -0.04); sh.lineTo(-0.1, -0.5);
+    sh.lineTo(0.26, 0.06); sh.lineTo(0.02, 0.06); sh.lineTo(0.08, 0.5);
+    const geo = new THREE.ExtrudeGeometry(sh, ext); geo.translate(0, 0, -0.025); out.push(geo);
+  } else if (kind === "sun") {
+    out.push(new THREE.CylinderGeometry(0.17, 0.17, 0.06, 40).rotateX(Math.PI / 2));
+    for (let k = 0; k < 8; k++) { const r = new THREE.BoxGeometry(0.05, 0.13, 0.05); r.translate(0, 0.32, 0); r.rotateZ((k * Math.PI) / 4); out.push(r); }
+  } else if (kind === "floor") {
+    for (const y of [0.22, 0, -0.22]) out.push(wave(y));
+  } else if (kind === "pool") {
+    for (const y of [0.05, -0.2]) out.push(wave(y, 0.42, 0.07));
+    for (const x of [-0.16, 0.16]) { const r = new THREE.BoxGeometry(0.045, 0.5, 0.045); r.translate(x, 0.3, 0); out.push(r); }
+  } else if (kind === "check") {
+    const sh = new THREE.Shape(); sh.moveTo(-0.36, 0.02); sh.lineTo(-0.24, 0.14); sh.lineTo(-0.08, -0.02); sh.lineTo(0.3, 0.36); sh.lineTo(0.42, 0.24); sh.lineTo(-0.08, -0.26); sh.lineTo(-0.36, 0.02);
+    const geo = new THREE.ExtrudeGeometry(sh, ext); geo.translate(0, 0, -0.025); out.push(geo);
+  }
+  return out;
+}
+export type Token = {group: THREE.Group; fade: (o: number) => void; inner: THREE.Group};
+export function buildToken(kind: Glyph, color: THREE.Color): Token {
+  const g = new THREE.Group();
+  const inner = new THREE.Group();
+  const face = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.78, 0.22, 96), new THREE.MeshBasicMaterial({map: puckTexture(), transparent: true}));
+  face.rotation.x = Math.PI / 2; inner.add(face);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.78, 0.013, 8, 128), new THREE.MeshBasicMaterial({color: color.clone().multiplyScalar(1.1), toneMapped: false, transparent: true, opacity: 0.85}));
+  rim.position.z = 0.11; inner.add(glow(rim));
+  const glyph = new THREE.MeshBasicMaterial({color: color.clone().multiplyScalar(1.8), toneMapped: false, transparent: true});
+  const gg = new THREE.Group(); gg.position.z = 0.16; gg.scale.setScalar(0.82);
+  for (const geo of glyphShapes(kind)) gg.add(new THREE.Mesh(geo, glyph));
+  inner.add(glow(gg));
+  g.add(inner);
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), new THREE.MeshBasicMaterial({map: radial([[0, `rgba(${Math.round(color.r * 255)},${Math.round(color.g * 255)},${Math.round(color.b * 255)},0.35)`], [1, "rgba(0,0,0,0)"]]),
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false}));
+  halo.position.z = -0.2; g.add(halo);
+  return {group: g, fade: prepFade(g), inner};
+}
+
+/* ================================================================ city typologies (white clay) */
+export type Building = {group: THREE.Group; fade: (o: number) => void; label: string};
+export function buildBuildings(): Building[] {
+  const mk = (label: string, fill: (g: THREE.Group) => void): Building => {
+    const g = new THREE.Group(); fill(g); g.add(contactShadow(3.2, 2.6, 0.7)); return {group: g, fade: prepFade(g), label};
+  };
+  const clay = M.clay, win = () => M.paint("#2B2F36", 0.25);
+  return [
+    mk("Homes", (g) => {
+      g.add(slab(-0.9, 0, -0.7, 0.9, 1.2, 0.7, clay(), 0.02), slab(-0.95, 1.2, -0.75, 0.95, 1.3, 0.75, clay()));
+      g.add(slab(-0.2, 1.3, -0.6, 0.8, 2.1, 0.6, clay(), 0.02), slab(-0.25, 2.1, -0.65, 0.85, 2.18, 0.65, clay()));
+      g.add(slab(-0.7, 0.3, 0.69, -0.1, 1.0, 0.72, win()), slab(0.15, 0.0, 0.69, 0.6, 0.95, 0.72, M.wood()), slab(0.0, 1.5, 0.59, 0.6, 1.95, 0.62, win()));
+    }),
+    mk("Hotels", (g) => {
+      g.add(slab(-0.75, 0, -0.65, 0.75, 4.2, 0.65, clay(), 0.02));
+      for (let i = 0; i < 9; i++) g.add(slab(-0.82, 0.5 + i * 0.42, -0.2, 0.82, 0.54 + i * 0.42, 0.78, clay()), slab(-0.7, 0.58 + i * 0.42, 0.64, 0.7, 0.86 + i * 0.42, 0.66, win()));
+      g.add(slab(-1.2, 0, -0.9, 1.2, 0.45, 0.9, clay(), 0.02));
+    }),
+    mk("Hospitals", (g) => {
+      g.add(slab(-1.3, 0, -0.7, 1.3, 1.9, 0.7, clay(), 0.02), slab(-0.5, 1.9, -0.6, 0.5, 2.6, 0.6, clay(), 0.02));
+      for (let r = 0; r < 3; r++) g.add(slab(-1.15, 0.3 + r * 0.5, 0.69, 1.15, 0.55 + r * 0.5, 0.72, win()));
+      const red = M.glow(C.red, 1.6);
+      g.add(glow(slab(-0.08, 2.0, 0.6, 0.08, 2.45, 0.64, red)), glow(slab(-0.23, 2.15, 0.6, 0.23, 2.3, 0.64, red)));
+    }),
+    mk("Offices", (g) => {
+      g.add(slab(-0.7, 0, -0.7, 0.7, 5.2, 0.7, M.paint("#3A4250", 0.12)));
+      for (let i = 0; i < 16; i++) g.add(slab(-0.72, 0.3 + i * 0.31, -0.72, 0.72, 0.33 + i * 0.31, 0.72, clay()));
+      for (const x of [-0.71, -0.24, 0.24, 0.71]) g.add(slab(x - 0.015, 0, 0.7, x + 0.015, 5.2, 0.73, clay()));
+    }),
+    mk("Industry", (g) => {
+      g.add(slab(-1.4, 0, -0.8, 1.4, 1.1, 0.8, clay(), 0.02));
+      for (let i = 0; i < 4; i++) { const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(0.7, 0); sh.lineTo(0.7, 0.45); sh.lineTo(0, 0);
+        const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, {depth: 1.6, bevelEnabled: false}), clay()); m.position.set(-1.4 + i * 0.7, 1.1, -0.8); m.castShadow = true; g.add(m); }
+      g.add(cyl(0.13, 2.6, clay(), 0.9, 1.3, -0.4, 24), cyl(0.11, 2.2, clay(), 1.2, 1.1, 0.2, 24));
+      g.add(slab(-1.2, 0, 0.79, -0.5, 0.8, 0.82, win()));
+    }),
+    mk("Defence", (g) => {
+      const hang = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 2.0, 48, 1, false, -Math.PI / 2, Math.PI), M.paint("#C9C9BE", 0.85));
+      hang.rotation.x = Math.PI / 2; hang.rotation.z = Math.PI / 2; hang.rotation.y = 0; hang.position.set(0, 0, 0);
+      hang.rotation.set(Math.PI / 2, 0, 0); hang.castShadow = true;
+      const hg = new THREE.Group(); hg.add(hang); hg.rotation.y = Math.PI / 2; g.add(hg);
+      g.add(slab(-0.55, 0, 0.98, 0.55, 0.8, 1.02, win()));
+      g.add(cyl(0.02, 2.4, M.steel(), 1.4, 1.2, 0.6, 8), slab(1.42, 2.0, 0.59, 1.95, 2.35, 0.61, M.paint("#5E6B4A", 0.8)));
+    }),
+  ];
+}
+
+/* ================================================================ VRF box (generic competitor, grey, no brand) */
+export function buildVRF() {
+  const g = new THREE.Group();
+  g.add(box(1.0, 1.3, 0.62, M.paint("#9EA2A8", 0.55), 0, 0.65, 0, 0.03));
+  for (const x of [-0.24, 0.24]) {
+    const d = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.02, 48), M.dark()); d.rotation.x = Math.PI / 2; d.position.set(x, 0.85, 0.31); g.add(d);
+    for (let k = 0; k < 5; k++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.04 + k * 0.04, 0.004, 6, 48), M.steel()); r.position.set(x, 0.85, 0.33); g.add(r); }
+  }
+  g.add(contactShadow(1.6, 1.1, 0.8));
+  return {group: g, fade: prepFade(g)};
+}
+
+export {flowPipe, particles, stream};
+export type {Flow, Particles};

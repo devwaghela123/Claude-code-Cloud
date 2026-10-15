@@ -2,7 +2,8 @@ import React from "react";
 import {Easing} from "remotion";
 import timeline from "./timeline.json";
 
-export type Scene = {name: string; start: number; end: number; vo: {key: string; start: number; dur: number}[]};
+export type Word = {w: string; s: number; e: number};
+export type Scene = {name: string; start: number; end: number; vo: {key: string; start: number; dur: number; words?: Word[]}[]};
 export const TL = timeline as {total: number; scenes: Scene[]};
 export const EASE = Easing.bezier(0.16, 1, 0.3, 1);
 export const SOFT = Easing.inOut(Easing.cubic);
@@ -11,6 +12,24 @@ export const appear = (t: number, t0: number, d = 0.9) => EASE(clamp((t - t0) / 
 export const leave = (t: number, t1: number, d = 0.6) => 1 - SOFT(clamp((t - (t1 - d)) / d));
 /** local time at which a fraction of the scene's (first) voice line is reached */
 export const beat = (s: Scene, frac: number, i = 0) => s.vo[i].start - s.start + s.vo[i].dur * frac;
+const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9%']/g, "").replace(/'/g, "");
+/** scene-local time at which a spoken word starts (nth match, any of the spellings); falls back to a fraction of the line.
+    The fallback also guards against a mis-heard word: a match far from where the script puts it is ignored. */
+export function wt(s: Scene, word: string | string[], frac: number, n = 0): number {
+  const want = (Array.isArray(word) ? word : [word]).map(norm);
+  const fb = beat(s, frac);
+  for (const v of s.vo) {
+    let c = 0;
+    for (const w of v.words ?? []) {
+      const x = norm(w.w);
+      if (want.some((q) => x === q || (q.length >= 4 && x.startsWith(q)) || (x.length >= 4 && q.startsWith(x)))) {
+        const tt = v.start - s.start + w.s;
+        if (Math.abs(tt - fb) < Math.max(1.6, v.dur * 0.3)) { if (c === n) return tt; c++; }
+      }
+    }
+  }
+  return fb;
+}
 
 export const G = {
   cool: "linear-gradient(90deg,#E4F7FF 0%,#6FA8FF 100%)",
@@ -33,7 +52,7 @@ export const Line: React.FC<{t: number; t0: number; t1?: number; x?: number; y: 
     return (
       <div style={{position: "absolute", left: align === "center" ? x - width / 2 : x, top: y, width, textAlign: align,
         fontFamily: "SF Pro Display", fontWeight: weight, fontSize: size, lineHeight: 1.08, color, letterSpacing: `${track}em`,
-        opacity: k, filter: `blur(${(1 - a) * 14}px)`, transform: `translateY(${(1 - a) * 26 - (1 - o) * 14}px) scale(${0.985 + 0.015 * a})`,
+        opacity: k, filter: `blur(${(1 - a) * 14}px) drop-shadow(0 2px 14px rgba(0,0,0,0.55))`, transform: `translateY(${(1 - a) * 26 - (1 - o) * 14}px) scale(${0.985 + 0.015 * a})`,
         transformOrigin: "50% 50%"}}>
         {children}
       </div>
