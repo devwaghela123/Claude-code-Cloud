@@ -141,18 +141,19 @@ ul.data.size = 1.2
 ul.data.energy = 120
 ul.data.color = (0.85, 0.9, 1.0)
 kit.look_at(ul, O + Vector((0, 0.2, 1.0)))
-shots.render_defaults(sc, samples=128)
-sc.view_settings.exposure = -0.3
-s1 = shots.camera_shot(sc, C, "P1_acs", 1, 336, lambda e: Vector((0.9, -9.0, 1.4)).lerp(Vector((0.7, -7.6, 1.6)), e),
+shots.render_defaults(sc, samples=160)
+sc.render.fps = 30
+sc.view_settings.exposure = -0.6
+s1 = shots.camera_shot(sc, C, "P1_acs", 1, 420, lambda e: Vector((0.9, -9.0, 1.4)).lerp(Vector((0.7, -7.6, 1.6)), e),
                        lambda e: Vector((-0.25, -0.3, 4.2)).lerp(Vector((-0.25, -0.3, 4.3)), e), 35, 5.6)
-s2 = shots.camera_shot(sc, C, "P2_heater", 337, 264, lambda e: (O + Vector((0.5, -3.9, 1.25))).lerp(O + Vector((0.3, -3.3, 1.2)), e),
+s2 = shots.camera_shot(sc, C, "P2_heater", 421, 330, lambda e: (O + Vector((0.5, -3.9, 1.25))).lerp(O + Vector((0.3, -3.3, 1.2)), e),
                        lambda e: (O + Vector((0.0, 0.1, 0.95))).lerp(O + Vector((0.0, 0.1, 0.95)), e), 40, 4.0)
-sc.frame_start, sc.frame_end = 1, 600
+sc.frame_start, sc.frame_end = 1, 750
 hm = heat.node_tree.nodes["heat_map"]
-for f in range(1, 601, 3):
-    hm.inputs["Location"].default_value = (0.0, f * 0.035, -f * 0.006)     # blows away from the wall and rises
+for f in range(1, 751, 3):
+    hm.inputs["Location"].default_value = (0.0, f * 0.028, -f * 0.0048)     # blows away from the wall and rises
     hm.inputs["Location"].keyframe_insert("default_value", frame=f)
-for f in range(337, 601, 6):                                              # the element flickers as it burns
+for f in range(421, 751, 6):                                              # the element flickers as it burns
     ge.inputs["Strength"].default_value = 18.0 + 3.0 * math.sin(f * 0.7)
     ge.inputs["Strength"].keyframe_insert("default_value", frame=f)
 bpy.ops.file.pack_all()

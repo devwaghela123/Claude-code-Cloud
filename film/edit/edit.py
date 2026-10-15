@@ -18,7 +18,7 @@ ap.add_argument("fonts")
 ap.add_argument("out")
 ap.add_argument("--still", type=float, nargs="*", default=None)
 a = ap.parse_args()
-W, H, FPS = 1280, 720, 24
+W, H, FPS = 1280, 720, 30
 DUR = 124.0
 BG = np.array([14, 17, 23], np.float32) / 255
 CARD = (27, 33, 43)
@@ -219,16 +219,18 @@ R2 = ((XX - W / 2) / (W / 2)) ** 2 + ((YY - H / 2) / (H / 2)) ** 2
 VIGN = (1 - 0.22 * np.clip(R2, 0, 2) ** 1.3)[..., None]
 
 
-def film(img, grain=0.012, bloom=0.16):
+def film(img, grain=0.006, bloom=0.07, contrast=0.22):
+    img = np.clip(img, 0, 1)
+    img = img * (1 - contrast) + (img * img * (3 - 2 * img)) * contrast
     lum = img.mean(axis=2, keepdims=True)
-    hi = np.clip((lum - 0.72) / 0.28, 0, 1) * img
+    hi = np.clip((lum - 0.8) / 0.2, 0, 1) * img
     small = Image.fromarray((np.clip(hi, 0, 1) * 255).astype(np.uint8)).resize((W // 4, H // 4), Image.BILINEAR)
     glow = np.asarray(small.filter(ImageFilter.GaussianBlur(6)).resize((W, H), Image.BILINEAR), np.float32) / 255
     img = img + glow * bloom * np.array([1.0, 0.93, 0.85], np.float32)
     # lateral chromatic aberration: red slightly larger, blue slightly smaller, towards the edges
     r = Image.fromarray((np.clip(img[..., 0], 0, 1) * 255).astype(np.uint8))
     b = Image.fromarray((np.clip(img[..., 2], 0, 1) * 255).astype(np.uint8))
-    s = 1.0012
+    s = 1.0006
     r = r.transform((W, H), Image.EXTENT, (W / 2 - W / 2 / s, H / 2 - H / 2 / s, W / 2 + W / 2 / s, H / 2 + H / 2 / s), Image.BILINEAR)
     b = b.transform((W, H), Image.EXTENT, (W / 2 - W / 2 * s, H / 2 - H / 2 * s, W / 2 + W / 2 * s, H / 2 + H / 2 * s), Image.BILINEAR)
     img = np.stack([np.asarray(r, np.float32) / 255, img[..., 1], np.asarray(b, np.float32) / 255], axis=2)
@@ -238,7 +240,7 @@ def film(img, grain=0.012, bloom=0.16):
 
 
 # ---------------------------------------------------------------- the timeline
-VO = [("v01", 5.4), ("v02", 12.6), ("v03", 25.0), ("v04", 29.4), ("v05", 35.3), ("v06", 43.4), ("v07", 51.0),
+VO = [("v01", 5.4), ("v02", 12.6), ("v03", 24.7), ("v04", 29.4), ("v05", 35.3), ("v06", 43.4), ("v07", 51.0),
       ("v08", 62.8), ("v09", 74.5), ("v10", 83.0), ("v11", 88.9), ("v12", 101.3), ("v13", 106.8), ("v14", 115.6)]
 SEG = [  # name, start, end
     ("macro", 0.0, 5.0), ("reveal", 5.0, 12.0), ("hardway", 12.0, 24.0), ("merge", 24.0, 29.0), ("lift", 29.0, 35.0),
@@ -247,67 +249,110 @@ SEG = [  # name, start, end
     ("end", 120.5, 124.0)]
 
 
+COLS = (0, 427, 853, 1280)          # three full-height columns, split by hairlines
+SEP = np.array([0.32, 0.34, 0.38], np.float32)
+
+
+def column(base, img, i, alpha=1.0, dx=0.0):
+    """Drop a column-sized plate straight into column i (no card, no rounding)."""
+    x0, x1 = COLS[i], COLS[i + 1]
+    w = x1 - x0
+    if img.shape[1] != w or img.shape[0] != H:
+        img = fit(img, w, H)
+    xs, xe = max(int(x0 + dx), 0), min(int(x1 + dx), W)
+    if xe <= xs or alpha <= 0.003:
+        return base
+    sub = img[:, xs - int(x0 + dx):xe - int(x0 + dx)]
+    base[:, xs:xe] = base[:, xs:xe] * (1 - alpha) + sub * alpha
+    return base
+
+
+def separators(base, k):
+    """Hairlines that grow from the middle outwards."""
+    if k <= 0.003:
+        return base
+    half = int(H / 2 * ease(k))
+    for x in COLS[1:3]:
+        base[H // 2 - half:H // 2 + half, x - 1:x + 1] = SEP
+    return base
+
+
+@lru_cache(maxsize=4)
+def foot_shade(w):
+    g = np.clip((np.arange(H, dtype=np.float32) - H * 0.58) / (H * 0.42), 0, 1) ** 1.6
+    return (1 - 0.78 * g)[:, None, None] * np.ones((1, w, 1), np.float32)
+
+
+def settle(img, lt, d=1.0):
+    """A plate settles in: soft zoom from 1.06 and up from black."""
+    e = ease(lt / d)
+    return zoom(img, 1.06 - 0.06 * e) * e
+
+
 def seg_hardway(t, T):
-    img = bg()
-    k = ease((t - 0.2) / 0.7) * (1 - smooth((t - 2.3) / 0.4))
+    img = np.zeros((H, W, 3), np.float32)
+    k = ease((t - 0.2) / 0.7) * (1 - smooth((t - 2.2) / 0.4))
     img = put(img, rich([("Most homes do it the ", WHITE), ("hard way.", AMBER)], 64), W / 2, H / 2, alpha=k,
               blur=8 * (1 - ease((t - 0.2) / 0.7)), anchor="mm")
-    pw, ph, gap = 392, 560, 30
-    x0 = (W - 3 * pw - 2 * gap) / 2
-    starts = (2.6, 4.7, 8.0)
-    srcs = [lambda tt: fit(plate("problem", 1, tt + 2.6), pw, ph),
-            lambda tt: fit(plate("problem", 337, tt), pw, ph),
-            None]
+    starts = (2.5, 3.65, 6.6)
     labels = [[("Heat, ", WHITE), ("thrown out.", AMBER)], [("Heat, ", WHITE), ("made again.", AMBER)], [("Paid for, ", WHITE), ("twice.", AMBER)]]
     for i in range(3):
         if t < starts[i]:
             continue
         lt = t - starts[i]
-        e = ease(lt / 0.8)
-        x = x0 + i * (pw + gap) + 90 * (1 - e)
-        if i < 2:
-            pimg = srcs[i](lt)
+        w = COLS[i + 1] - COLS[i]
+        if i == 0:
+            src = plate("problem", 1, lt + 2.0)
+        elif i == 1:
+            src = plate("problem", 421, lt)
         else:
-            pimg = meter(lt, pw, ph)
-        img = panel(img, pimg, x, 44, pw, ph, alpha=e)
-        img = put(img, rich(labels[i], 34), x + pw / 2, 650, alpha=ease((lt - 0.4) / 0.6), anchor="mm")
-    return img
+            src = meter(lt, w)
+        if src.shape[1] != w:
+            src = fit(src, w, H)
+        src = settle(src, lt) * foot_shade(w)
+        img = column(img, src, i)
+        img = put(img, rich(labels[i], 34), (COLS[i] + COLS[i + 1]) / 2, 640, alpha=ease((lt - 0.35) / 0.6),
+                  blur=6 * (1 - ease((lt - 0.35) / 0.6)), anchor="mm")
+    return separators(img, (t - 2.5) / 1.2)
 
 
-def meter(lt, w, h):
-    """An electricity meter racing: digits spin, a bar fills red."""
-    p = Image.new("RGB", (w, h), CARD)
+def meter(lt, w):
+    """Electricity running away: kWh digits spin, a thin line fills red. Drawn straight into the column."""
+    p = Image.new("RGB", (w, H), (0, 0, 0))
     d = ImageDraw.Draw(p)
-    d.rounded_rectangle([40, 150, w - 40, 330], radius=18, fill=(10, 12, 16))
+    glow = min(1.0, 0.3 + lt * 0.12)
+    d.text((w / 2, 250), "ELECTRICITY  ·  kWh", font=font("MEDIUM", 20), fill=(142, 147, 156), anchor="mm")
     val = 48213.0 + (lt ** 1.6) * 260
-    s = f"{val:08.1f}"
-    d.text((w / 2, 240), s, font=font("BOLD", 64), fill=(255, 150, 70), anchor="mm")
-    d.text((w / 2, 120), "ELECTRICITY  ·  kWh", font=font("MEDIUM", 22), fill=(150, 156, 168), anchor="mm")
-    fill = min(1.0, 0.25 + lt * 0.18)
-    d.rounded_rectangle([60, 420, w - 60, 444], radius=12, fill=(45, 50, 60))
-    d.rounded_rectangle([60, 420, 60 + (w - 120) * fill, 444], radius=12, fill=(255, 106, 61))
-    d.text((w / 2, 480), "AC  +  heater", font=font("MEDIUM", 24), fill=(190, 195, 205), anchor="mm")
-    return np.asarray(p, np.float32) / 255
+    d.text((w / 2, 320), f"{val:08.1f}", font=font("BOLD", 62), fill=(255, int(170 - 60 * glow), 70), anchor="mm")
+    fill = min(1.0, 0.25 + lt * 0.16)
+    d.rounded_rectangle([56, 392, w - 56, 398], radius=3, fill=(40, 44, 52))
+    d.rounded_rectangle([56, 392, 56 + (w - 112) * fill, 398], radius=3, fill=(255, 106, 61))
+    d.text((w / 2, 440), "AC  +  heater, running", font=font("MEDIUM", 22), fill=(184, 189, 198), anchor="mm")
+    arr = np.asarray(p, np.float32) / 255
+    halo = np.asarray(p.filter(ImageFilter.GaussianBlur(18)), np.float32) / 255
+    return np.clip(arr + halo * 0.9 * glow, 0, 1)
 
 
 def seg_merge(t, T):
-    hero = plate("roof_day", 289, t)
-    if t >= 1.0:
+    hero = plate("roof_day", 361, t)
+    e = smooth((t - 0.25) / 1.1)
+    if e >= 1:
         img = hero
     else:
-        img = bg()
-        e = ease(t / 1.0)
-        pw, ph, gap = 392, 560, 30
-        x0 = (W - 3 * pw - 2 * gap) / 2
-        for i, src in enumerate((fit(plate("problem", 1, 12.0 + t), pw, ph), fit(plate("problem", 337, 7.3 + t), pw, ph), meter(4.0 + t, pw, ph))):
-            cx = x0 + i * (pw + gap) + pw / 2
-            nx = cx + (W / 2 - cx) * e
-            img = panel(img, src, nx - pw / 2, 44, pw, ph, alpha=1 - e)
-        # the centre panel grows into the full AVITOR shot
-        w = int(pw + (W - pw) * e)
-        h = int(ph + (H - ph) * e)
-        img = panel(img, fit(hero, w, h), (W - w) / 2, 44 * (1 - e), w, h, r=int(26 * (1 - e)) + 1)
-    return type_in(img, rich([("AVITOR stops you ", WHITE), ("paying twice.", AMBER)], 54), W / 2, 600, t, 1.4, 4.8, anchor="mm")
+        img = np.zeros((H, W, 3), np.float32)
+        side = 1 - smooth(t / 0.7)
+        img = column(img, plate("problem", 1, 12.6 + t) * foot_shade(427), 0, alpha=side, dx=-200 * e)
+        img = column(img, meter(4.0 + t, COLS[3] - COLS[2]), 2, alpha=side, dx=200 * e)
+        # the centre column turns into AVITOR, then opens up to the full frame
+        x0, x1 = int(COLS[1] * (1 - e)), int(COLS[2] + (W - COLS[2]) * e)
+        win = fit(hero, x1 - x0, H)
+        mid = fit(plate("problem", 421, 3.0 + t), x1 - x0, H)
+        c = smooth(t / 0.45)
+        img[:, x0:x1] = mid * (1 - c) + win * c
+        if e < 0.98:
+            img[:, max(x0 - 1, 0):x0 + 1] = SEP
+            img[:, x1 - 1:min(x1 + 1, W)] = SEP
+    return type_in(img, rich([("AVITOR stops you ", WHITE), ("paying twice.", AMBER)], 54), W / 2, 620, t, 0.7, 4.8, anchor="mm")
 
 
 def seg_liters(t, T):
@@ -321,28 +366,30 @@ def seg_liters(t, T):
 
 
 def seg_evening(t, T):
-    img = bg()
-    pw, ph, gap = 392, 560, 30
-    x0 = (W - 3 * pw - 2 * gap) / 2
-    shots_ = [("interior", 145, 0.40), ("interior", 433, 0.55), ("interior", 721, 0.63)]
-    labels = [[("Cool air, ", COOL), ("down to 16 °C", WHITE)], [("Warm air, ", AMBER), ("up to 30 °C", WHITE)], [("Hot water, ", AMBER), ("up to 55 °C", WHITE)]]
-    lab_t = (0.5, 2.0, 3.5)
+    img = np.zeros((H, W, 3), np.float32)
+    shots_ = [("interior", 181, 0.42), ("interior", 541, 0.55), ("interior", 901, 0.63)]
+    heads = ["Cool air, down to", "Warm air, up to", "Hot water, up to"]
+    nums = [("16 °C", COOL), ("30 °C", AMBER), ("55 °C", AMBER)]
+    lab_t = (0.5, 2.0, 3.3)
     for i, (nm, st, cx) in enumerate(shots_):
-        e = ease((t - 0.15 * i) / 0.8)
-        src = fit(plate(nm, st, t), pw, ph, cx=cx)
+        lt = t - 0.18 * i
+        if lt <= 0:
+            continue
+        w = COLS[i + 1] - COLS[i]
+        src = fit(plate(nm, st, t), w, H, cx=cx)
         if i == 1:
             src = np.clip(src * np.array([1.08, 1.0, 0.88], np.float32), 0, 1)   # warm-air room reads warmer
-        x = x0 + i * (pw + gap)
-        img = panel(img, src, x, 44 + 40 * (1 - e), pw, ph, alpha=e)
+        img = column(img, settle(src, lt) * foot_shade(w), i)
+        mx = (COLS[i] + COLS[i + 1]) / 2
         chip = rich([("●  ", ((52, 199, 89), (52, 199, 89))), ("On · 7:42 PM", WHITE)], 20, "MEDIUM")
-        cbg = Image.new("RGBA", (chip.width + 28, chip.height + 10), (0, 0, 0, 0))
-        ImageDraw.Draw(cbg).rounded_rectangle([0, 0, cbg.width - 1, cbg.height - 1], radius=cbg.height // 2, fill=(14, 17, 23, 170))
-        cbg.alpha_composite(chip, (14, 6))
-        img = put(img, cbg, x + 18, 62 + 40 * (1 - e), alpha=e)
-        img = put(img, rich(labels[i], 30), x + pw / 2, 650, alpha=ease((t - lab_t[i]) / 0.6), anchor="mm")
-    k = ease((t - 5.2) / 0.7)
+        img = put(img, chip, mx, 52, alpha=ease((lt - 0.4) / 0.6) * 0.95, anchor="mm", shadow=0.7)
+        k = ease((t - lab_t[i]) / 0.6)
+        img = put(img, text_rgba(heads[i], "MEDIUM", 24, ((200, 205, 214), (200, 205, 214))), mx, 586, alpha=k, blur=6 * (1 - k), anchor="mm")
+        img = put(img, text_rgba(nums[i][0], "BOLD", 66, nums[i][1], track=-1), mx, 640, alpha=k, blur=6 * (1 - k), anchor="mm")
+    img = separators(img, t / 1.0)
+    k = ease((t - 6.3) / 0.7)
     if k > 0:
-        img = img * (1 - 0.55 * k)
+        img = img * (1 - 0.6 * k)
         img = put(img, text_rgba("All at the same time.", "BOLD", 64), W / 2, H / 2, alpha=k, blur=8 * (1 - k), anchor="mm", shadow=0.6)
     return img
 
@@ -461,10 +508,10 @@ def render_seg(name, t, T):
     if name == "macro":
         return plate("roof_day", 1, t) * ease(t / 0.8)
     if name == "reveal":
-        img = plate("roof_day", 121, t)
+        img = plate("roof_day", 151, t)
         logo = gfx("AVITOR-wordmark-R-white.png")
-        img = type_in(img, logo.resize((460, int(460 * logo.height / logo.width)), Image.LANCZOS), W / 2, 92, t, 3.0, 6.9, anchor="mm", shadow=0.6)
-        return type_in(img, text_rgba("Cools your home. Heats your water.", "MEDIUM", 36), W / 2, 640, t, 4.0, 6.9, anchor="mm")
+        img = type_in(img, logo.resize((460, int(460 * logo.height / logo.width)), Image.LANCZOS), W / 2, 92, t, 1.0, 6.9, anchor="mm", shadow=0.6)
+        return type_in(img, text_rgba("Cools your home. Heats your water.", "MEDIUM", 36), W / 2, 640, t, 2.4, 6.9, anchor="mm")
     if name == "hardway":
         return seg_hardway(t, T)
     if name == "merge":
@@ -472,7 +519,7 @@ def render_seg(name, t, T):
     if name == "lift":
         return plate("interior", 1, t)
     if name == "flow":
-        img = plate("roof_day", 409, t)
+        img = plate("roof_day", 511, t)
         return type_in(img, rich([("Wasted heat becomes ", WHITE), ("hot water.", AMBER)], 50), 70, 610, t, 2.8, 7.6)
     if name == "liters":
         return seg_liters(t, T)
@@ -480,12 +527,12 @@ def render_seg(name, t, T):
         return seg_evening(t, T)
     if name == "switch":
         img = plate("roof_dusk", 1, t)
-        return type_in(img, rich([("It switches by itself. ", WHITE), ("Day and night.", COOL)], 50), W / 2, 630, t, 6.2, 10.8, anchor="mm")
+        return type_in(img, rich([("It switches by itself. ", WHITE), ("Day and night.", COOL)], 50), W / 2, 630, t, 8.6, 10.9, anchor="mm")
     if name == "phone":
-        img = plate("interior", 1009, t)
-        return type_in(img, rich([("Safe mode, ", WHITE), ("not breakdown.", AMBER)], 52), W / 2, 630, t, 4.6, 8.8, anchor="mm")
+        img = plate("interior", 1261, t)
+        return type_in(img, rich([("Safe mode, ", WHITE), ("not breakdown.", AMBER)], 52), W / 2, 630, t, 4.1, 8.8, anchor="mm")
     if name == "water":
-        img = plate("roof_dusk", 265, t)
+        img = plate("roof_dusk", 331, t)
         return type_in(img, rich([("No gas inside your home. ", WHITE), ("Only water.", COOL)], 50), W / 2, 630, t, 1.6, 5.8, anchor="mm")
     if name == "grid":
         return seg_grid(t, T)
@@ -494,7 +541,7 @@ def render_seg(name, t, T):
     if name == "models":
         return seg_models(t, T)
     if name == "close":
-        img = plate("roof_day", 601, t)
+        img = plate("roof_day", 751, t)
         k = smooth((t - 4.6) / 1.2)
         img = img * (1 - 0.35 * k)
         return type_in(img, rich([("Weather changes. ", WHITE), ("AVITOR doesn't.", WHITE)], 62), W / 2, 600, t, 5.1, T + 1, anchor="mm")
@@ -508,13 +555,13 @@ def frame_at(t):
         if s <= t < e:
             img = render_seg(name, t - s, e - s)
             # soft cross-dissolve with the previous segment's last moment (8 frames), skipped for designed transitions
-            if i > 0 and t - s < 8 / FPS and name not in ("merge",):
+            if i > 0 and t - s < 10 / FPS and name not in ("merge",):
                 pn, ps, pe = SEG[i - 1]
-                k = smooth((t - s) / (8 / FPS))
+                k = smooth((t - s) / (10 / FPS))
                 prev = blur_np(render_seg(pn, pe - ps - 1 / FPS, pe - ps), 6 * k)
                 img = prev * (1 - k) + img * k
             three_d = name in ("macro", "reveal", "merge", "lift", "flow", "switch", "phone", "water", "close")
-            return film(img, grain=0.014 if three_d else 0.008, bloom=0.16 if three_d else 0.08)
+            return film(img, grain=0.007 if three_d else 0.004, bloom=0.08 if three_d else 0.04, contrast=0.22 if three_d else 0.0)
     return film(bg())
 
 
@@ -528,7 +575,7 @@ p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-
                       "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-pix_fmt", "yuv420p", a.out], stdin=subprocess.PIPE)
 for i in range(n):
     p.stdin.write((frame_at(i / FPS) * 255).astype(np.uint8).tobytes())
-    if i % 240 == 0:
+    if i % 300 == 0:
         print("frame", i, "/", n, flush=True)
 p.stdin.close()
 p.wait()

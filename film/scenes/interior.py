@@ -236,9 +236,9 @@ em_plane.scale = (2.6, 2.6, 1)
 psm = em_plane.modifiers.new("motes", "PARTICLE_SYSTEM")
 ps = psm.particle_system.settings
 ps.count = 2200
-ps.frame_start, ps.frame_end = -60, 150
-ps.lifetime = 140
-ps.normal_factor = 0.35
+ps.frame_start, ps.frame_end = -75, 190
+ps.lifetime = 175
+ps.normal_factor = 0.28
 ps.factor_random = 0.2
 ps.brownian_factor = 0.08
 ps.effector_weights.gravity = 0.0
@@ -246,8 +246,8 @@ ps.render_type = "OBJECT"
 ps.instance_object = mote
 ps.size_random = 0.6
 em_plane.show_instancer_for_render = False
-psm.particle_system.point_cache.frame_start = -60
-psm.particle_system.point_cache.frame_end = 150
+psm.particle_system.point_cache.frame_start = -75
+psm.particle_system.point_cache.frame_end = 190
 # a gentle pull towards the cassette
 bpy.ops.object.effector_add(type="FORCE", location=(-0.9, -0.1, ZT - 0.05))
 fld = bpy.context.object
@@ -274,17 +274,18 @@ for x in (IX - 0.5, IX + 0.5):
     p.data.energy = 30
     p.data.color = (1.0, 0.7, 0.42)
     p.data.shadow_soft_size = 0.08
-sc.view_settings.exposure = 0.15
+sc.view_settings.exposure = -0.25
 
 # ---------------------------------------------------------------- shots
-shots.render_defaults(sc, samples=128)
+shots.render_defaults(sc, samples=200)
+sc.render.fps = 30
 cas = Vector((-0.9, -0.1, ZT - 0.04))
 shot_list = [
-    ("I1_lift", 144, (-2.2, -2.5, 1.1), (-2.0, -2.25, 1.45), (-1.3, -0.4, 0.9), cas, 24, 2.8),
-    ("I2_cool", 288, (0.7, -2.9, 1.35), (0.55, -2.65, 1.4), (-0.95, -0.2, 1.75), (-0.95, -0.2, 1.85), 22, 4.0),
-    ("I3_warm", 288, (0.9, 1.0, 1.35), (0.75, 0.7, 1.35), (-2.4, -1.5, 0.9), (-2.4, -1.4, 0.95), 30, 2.8),
-    ("I4_tap", 288, (IX + 1.2, IY - 1.0, 1.3), (IX + 1.05, IY - 0.85, 1.28), spout + Vector((0, 0, -0.15)), spout + Vector((0, 0, -0.12)), 50, 2.2),
-    ("I5_phone", 216, (-1.12, -1.02, 0.74), (-1.18, -0.88, 0.66), (-1.264, -0.545, 0.405), (-1.264, -0.545, 0.405), 50, 1.8),
+    ("I1_lift", 180, (-2.2, -2.5, 1.1), (-2.0, -2.25, 1.45), (-1.3, -0.4, 0.9), cas, 24, 2.8),
+    ("I2_cool", 360, (0.7, -2.9, 1.35), (0.55, -2.65, 1.4), (-0.95, -0.2, 1.75), (-0.95, -0.2, 1.85), 22, 4.0),
+    ("I3_warm", 360, (0.9, 1.0, 1.35), (0.75, 0.7, 1.35), (-2.4, -1.5, 0.9), (-2.4, -1.4, 0.95), 30, 2.8),
+    ("I4_tap", 360, (IX + 1.2, IY - 1.0, 1.3), (IX + 1.05, IY - 0.85, 1.28), spout + Vector((0, 0, -0.15)), spout + Vector((0, 0, -0.12)), 50, 2.2),
+    ("I5_phone", 270, (-1.12, -1.02, 0.74), (-1.18, -0.88, 0.66), (-1.264, -0.545, 0.405), (-1.264, -0.545, 0.405), 50, 1.8),
 ]
 frame = 1
 ranges = {}
@@ -301,12 +302,12 @@ for f, v in ((a - 1, 0.0), (a, 10.0), (b, 10.0), (b + 1, 0.0)):
     me_.inputs["Strength"].default_value = v
     me_.inputs["Strength"].keyframe_insert("default_value", frame=f)
 a, b = ranges["I5_phone"]
-for f, v in ((1, 0.0), (a + 40, 0.0), (a + 46, 1.6), (b, 1.6)):
+for f, v in ((1, 0.0), (a + 50, 0.0), (a + 58, 1.6), (b, 1.6)):
     em.inputs["Strength"].default_value = v
     em.inputs["Strength"].keyframe_insert("default_value", frame=f)
 smap = bpy.data.materials["steam"].node_tree.nodes["steam_map"]
 for f in range(1, frame + 1, 4):
-    smap.inputs["Location"].default_value = (0, 0, -f * 0.02)
+    smap.inputs["Location"].default_value = (0, 0, -f * 0.016)
     smap.inputs["Location"].keyframe_insert("default_value", frame=f)
 
 sc.frame_set(1)

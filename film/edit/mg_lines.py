@@ -1,0 +1,22 @@
+# Video 2 (motion graphics) voice-over, keynote structure: problem, villain, the three-things reveal,
+# rule of three, numbers with meaning, comparison, recap, one more thing. Facts from the deck and patent.
+MG = [
+ ("m01", "Every home needs two things. Cool air. And hot water."),
+ ("m02", "Today, that takes two separate machines. Your AC pulls the heat out of your home, and throws it away."),
+ ("m03", "Then your geyser burns power, to make that heat all over again. You pay twice."),
+ ("m04", "So today, we are introducing three things. A cooling system. A water heater. And an energy saver."),
+ ("m05", "A cooling system. A water heater. An energy saver. Are you getting it?"),
+ ("m06", "These are not three separate machines. This is one machine. And we call it, AVITOR."),
+ ("m07", "Here is how it works. One. It cools your rooms."),
+ ("m08", "Two. It catches the heat your rooms give away."),
+ ("m09", "Three. It turns that heat into hot water."),
+ ("m10", "A five ton AVITOR warms about five hundred and seventy liters of water, every hour. That is around ten hot showers. Every single hour."),
+ ("m11", "And it uses up to forty percent less power, than a separate AC and geyser."),
+ ("m12", "Cool air, down to sixteen degrees. Warm air, up to thirty. Hot water, up to fifty five. Day and night. It switches by itself."),
+ ("m13", "A standard VRF can cool your air. That's it. AVITOR also warms your air, heats your water, chills water, and even warms your floors, and your pool."),
+ ("m14", "Homes. Hotels. Hospitals. Offices. Industry. Defence. Five models, from three to sixteen tons."),
+ ("m15", "So, three things. Cool air. Hot water. Less power. One machine."),
+ ("m16", "Oh, and one more thing."),
+ ("m17", "There is no gas inside your home. Only water. If a part ever has a problem, it goes into safe mode, and keeps your home running. And every AVITOR comes with a three year comprehensive warranty."),
+ ("m18", "Weather changes. AVITOR doesn't."),
+]

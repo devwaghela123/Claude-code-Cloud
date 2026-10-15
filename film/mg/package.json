@@ -1,0 +1,16 @@
+{
+  "name": "avitor-keynote",
+  "private": true,
+  "scripts": {
+    "render": "remotion render src/index.ts Keynote out/keynote.mp4"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/cli": "^4.0.535",
+    "@remotion/three": "^4.0.535",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.535",
+    "three": "^0.186.1"
+  }
+}
