@@ -5,6 +5,8 @@ slot is sped up slightly (never slowed). Then the soundtrack is rebuilt and muxe
 XI_KEY=sk_... python el_keynote.py <voice_id> <scratch_dir>
 """
 import concurrent.futures as cf
+import time
+import urllib.error
 import json
 import os
 import subprocess
@@ -24,16 +26,26 @@ os.makedirs(raw, exist_ok=True); os.makedirs(out, exist_ok=True)
 
 def tts(kt):
     k, t = kt
+    dst = os.path.join(raw, f"{k}.mp3")
+    if os.path.exists(dst) and os.path.getsize(dst) > 2000:
+        return k                      # already generated with this voice: do not spend characters twice
     body = json.dumps({"text": t.replace("AVITOR", "Avitor"), "model_id": "eleven_multilingual_v2",
                        "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.15, "use_speaker_boost": True}}).encode()
     req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128", data=body,
                                  headers={"xi-api-key": KEY, "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        open(os.path.join(raw, f"{k}.mp3"), "wb").write(r.read())
-    return k
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                open(dst, "wb").write(r.read())
+            return k
+        except urllib.error.HTTPError as e:
+            if e.code != 429:
+                raise
+            time.sleep(2 + 2 * attempt)    # free plan: 2 concurrent requests
+    raise RuntimeError(f"{k}: still rate limited")
 
 
-with cf.ThreadPoolExecutor(6) as ex:
+with cf.ThreadPoolExecutor(2) as ex:
     print("generated", list(ex.map(tts, MG)))
 
 TL = json.load(open(os.path.join(MGD, "src", "timeline.json")))
