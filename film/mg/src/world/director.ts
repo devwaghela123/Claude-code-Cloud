@@ -170,14 +170,14 @@ function scene(s: Scene, t: number): S {
       const night = W("night", 0.72), sw = W("switches", 0.84);
       st.rings = 1 - sm(t, night - 1.1, 0.6);
       st.ringF = [ease((t - W("16", 0.15)) / 1.4), ease((t - W("30", 0.42)) / 1.4), ease((t - W("55", 0.62)) / 1.4)];
-      const h = sm(t, night - 0.45, 1.0);
-      st.house = h; st.houseY = -2.5 * (1 - ease((t - night + 0.45) / 1.3)); st.unitO = h; st.unit = [...ROOF_UNIT]; st.tankO = h;
+      const h = sm(t, night - 0.15, 0.8);
+      st.house = h; st.houseY = -3.0 * (1 - ease((t - night + 0.15) / 1.3)); st.unitO = h; st.unit = [...ROOF_UNIT]; st.tankO = h;
       st.sky = h; st.dayPhase = clamp((t - night + 0.6) / (d - night + 0.2));
       st.night = smooth((st.dayPhase - 0.45) / 0.3);
       st.sup = 1; st.supO = 0.8 * h; st.ret = 1; st.retO = 0.6 * h; st.hot = 1; st.hotO = 0.7 * h; st.fill = 0.8;
       st.cool = [0.14, 0.1, 0.14, 0].map((v) => v * h * (1 - st.night)); st.warm = [0.12, 0.12, 0.12, 0.12].map((v) => v * st.night);
       st.pool = 1;
-      st.cam = camLerp([0, 2.0, 11.6, 0, 1.9, 0, 30], HOUSE_CAM, smooth((t - night + 0.6) / 1.4));
+      st.cam = camLerp([0, 2.0, 11.6, 0, 1.9, 0, 30], HOUSE_CAM, smooth((t - night + 1.1) / 1.3));
       void sw;
       break;
     }
