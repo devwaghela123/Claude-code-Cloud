@@ -271,13 +271,25 @@ const Tank: React.FC<{p: P; o: number; fill: number}> = ({p, o, fill}) => {
   );
 };
 
+/* unlit graphite face: soft top-left sheen falling off to the rim, identical under any angle */
+let puckTex: THREE.Texture | null = null;
+function puckTexture() {
+  if (puckTex) return puckTex;
+  const c = document.createElement("canvas"); c.width = c.height = 256;
+  const x = c.getContext("2d")!;
+  const g = x.createRadialGradient(100, 90, 10, 128, 128, 140);
+  g.addColorStop(0, "#3a3f49"); g.addColorStop(0.55, "#1d2027"); g.addColorStop(1, "#0c0d11");
+  x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+  puckTex = new THREE.CanvasTexture(c); puckTex.colorSpace = THREE.SRGBColorSpace;
+  return puckTex;
+}
+
 /* glass token with a glowing symbol: 0 = snowflake (cooling), 1 = drop (water heater), 2 = bolt (energy) */
 const Token: React.FC<{kind: number; x: number; y: number; z: number; s: number; o: number; t: number}> = ({kind, x, y, z, s, o, t}) => {
   const m = useMemo(() => {
     const col = kind === 0 ? new THREE.Color("#7FB4FF") : kind === 1 ? new THREE.Color("#FF7A3D") : new THREE.Color("#5FF0A0");
     const glyph = new THREE.MeshBasicMaterial({color: col.clone().multiplyScalar(1.6), toneMapped: false, transparent: true});
-    const glass = new THREE.MeshPhysicalMaterial({color: "#16181d", metalness: 0.2, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08,
-      envMapIntensity: 0.3, transparent: true});
+    const glass = new THREE.MeshBasicMaterial({map: puckTexture(), transparent: true});
     const rim = new THREE.MeshBasicMaterial({color: col.clone().multiplyScalar(0.9), toneMapped: false, transparent: true});
     const shapes: THREE.BufferGeometry[] = [];
     const ext = {depth: 0.06, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 2};
@@ -301,7 +313,7 @@ const Token: React.FC<{kind: number; x: number; y: number; z: number; s: number;
   if (o * s < 0.005) return null;
   m.glyph.opacity = o; m.glass.opacity = 0.92 * o; m.rim.opacity = 0.75 * o;
   return (
-    <group position={[x, y, z]} scale={s} rotation={[0.18 * Math.sin(t * 0.7 + kind), 0.35 * Math.sin(t * 0.5 + kind * 2), 0]}>
+    <group position={[x, y, z]} scale={s} rotation={[0.1 * Math.sin(t * 0.7 + kind), 0.22 * Math.sin(t * 0.5 + kind * 2), 0]}>
       <mesh material={m.glass} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.78, 0.78, 0.22, 96]} /></mesh>
       <mesh material={m.rim} position={[0, 0, 0.11]}><torusGeometry args={[0.78, 0.012, 8, 128]} /></mesh>
       <group position={[0, 0, 0.16]} scale={0.82}>{m.shapes.map((geo, i) => <mesh key={i} geometry={geo} material={m.glyph} />)}</group>

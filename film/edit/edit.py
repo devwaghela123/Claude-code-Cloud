@@ -286,7 +286,11 @@ def foot_shade(w):
 def settle(img, lt, d=1.0):
     """A plate settles in: soft zoom from 1.06 and up from black."""
     e = ease(lt / d)
-    return zoom(img, 1.06 - 0.06 * e) * e
+    z = 1.06 - 0.06 * e
+    h, w = img.shape[:2]
+    pil = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8))
+    box = (w / 2 - w / 2 / z, h / 2 - h / 2 / z, w / 2 + w / 2 / z, h / 2 + h / 2 / z)
+    return np.asarray(pil.transform((w, h), Image.EXTENT, box, Image.BICUBIC), np.float32) / 255 * e
 
 
 def seg_hardway(t, T):
