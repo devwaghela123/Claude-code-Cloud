@@ -9,11 +9,12 @@ import {RenderPass} from "three/examples/jsm/postprocessing/RenderPass.js";
 import {UnrealBloomPass} from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import {OutputPass} from "three/examples/jsm/postprocessing/OutputPass.js";
 import {ShaderPass} from "three/examples/jsm/postprocessing/ShaderPass.js";
+import {GTAOPass} from "three/examples/jsm/postprocessing/GTAOPass.js";
 import {Pass, FullScreenQuad} from "three/examples/jsm/postprocessing/Pass.js";
 import {RoomEnvironment} from "three/examples/jsm/environments/RoomEnvironment.js";
 import {C, M, V, radial, prepFade, plumb, clamp, smooth, lerp, contactShadow, glow} from "./world/kit";
 import {flowPipe, particles, stream, hash} from "./world/fx";
-import {buildHouse, buildUnit, buildTank, buildToken, buildBuildings, buildVRF, drawMeter, ROOF, SHOWER_AT, Glyph} from "./world/models";
+import {buildHouse, buildGarden, buildUnit, buildTank, buildToken, buildBuildings, buildVRF, drawMeter, ROOF, SHOWER_AT, Glyph} from "./world/models";
 import {stateAt, S} from "./world/director";
 import {glyph3d} from "./world/type3d";
 
@@ -22,18 +23,20 @@ const WATER = new THREE.Color("#5FD3FF");
 function buildWorld(scene: THREE.Scene) {
   const root = new THREE.Group();
   // ---- studio: floor, light pool, fog, sky
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 96), new THREE.MeshStandardMaterial({color: "#040405", roughness: 0.55, metalness: 0.2, envMapIntensity: 0.14,
-    transparent: true, alphaMap: radial([[0, "#ffffff"], [0.42, "#ffffff"], [1, "#000000"]], 512), depthWrite: true}));
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 96), new THREE.MeshStandardMaterial({color: "#2A3343", roughness: 0.82, metalness: 0.05, envMapIntensity: 0.35,
+    transparent: true, alphaMap: radial([[0, "#ffffff"], [0.55, "#ffffff"], [1, "#000000"]], 512), depthWrite: true}));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; floor.renderOrder = -5; root.add(floor);
-  const pool = new THREE.Mesh(new THREE.PlaneGeometry(26, 26), new THREE.MeshBasicMaterial({map: radial([[0, "rgba(255,255,255,0.10)"], [0.5, "rgba(255,255,255,0.03)"], [1, "rgba(255,255,255,0)"]]),
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(26, 26), new THREE.MeshBasicMaterial({map: radial([[0, "rgba(255,226,196,0.07)"], [0.5, "rgba(255,226,196,0.02)"], [1, "rgba(255,255,255,0)"]]),
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false}));
   pool.rotation.x = -Math.PI / 2; pool.position.y = 0.003; root.add(pool);
   scene.fog = new THREE.Fog(0x000000, 24, 62);
   const skyMat = new THREE.ShaderMaterial({
-    uniforms: {top: {value: new THREE.Color()}, hor: {value: new THREE.Color()}, opacity: {value: 0}},
+    uniforms: {top: {value: new THREE.Color()}, hor: {value: new THREE.Color()}, band: {value: new THREE.Color()}, opacity: {value: 0}},
     vertexShader: `varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-    fragmentShader: `uniform vec3 top, hor; uniform float opacity; varying vec3 vP;
-      void main(){ float h = clamp(vP.y * 1.6, 0.0, 1.0); vec3 c = mix(hor, top, pow(h, 0.7)); gl_FragColor = vec4(c, opacity); }`,
+    fragmentShader: `uniform vec3 top, hor, band; uniform float opacity; varying vec3 vP;
+      void main(){ float h = clamp(vP.y * 1.5, 0.0, 1.0); vec3 c = mix(hor, top, pow(h, 0.62));
+        c += band * exp(-abs(vP.y - 0.02) * 9.0);                      // a low warm glow on the horizon
+        gl_FragColor = vec4(c, opacity); }`,
     side: THREE.BackSide, transparent: true, depthWrite: false, fog: false});
   const sky = new THREE.Mesh(new THREE.SphereGeometry(80, 48, 24), skyMat); sky.renderOrder = -10; root.add(sky);
   const disc = (col: string, size: number) => {
@@ -46,20 +49,21 @@ function buildWorld(scene: THREE.Scene) {
   // ---- the home and everything that lives in it (one group so it can rise and sink together)
   const hs = new THREE.Group(); root.add(hs);
   const house = buildHouse(); hs.add(house.group);
+  const garden = buildGarden(); hs.add(garden.group);
   hs.add(contactShadow(9, 7, 0.85));
   const pipeNet = (pts: [number, number, number][][], col: THREE.Color, r = 0.05) => pts.map((p) => flowPipe(plumb(p, 0.15), r, col));
   // supply runs over the roof to the cut face, down a riser in front of the partition, and along the ceilings to each cassette
   const SUP = [
-    [[0.28, 6.49, -0.95], [-0.12, 6.49, -0.95], [-0.12, 6.49, 2.05], [-0.12, 5.7, 2.05], [-1.6, 5.7, 2.05], [-1.6, 5.7, 0.35], [-1.6, 5.8, 0.35]],
+    [[0.38, 6.67, -0.85], [-0.12, 6.67, -0.85], [-0.12, 6.67, 2.05], [-0.12, 5.7, 2.05], [-1.6, 5.7, 2.05], [-1.6, 5.7, 0.35], [-1.6, 5.8, 0.35]],
     [[-0.12, 5.7, 2.05], [-0.12, 2.75, 2.05], [-1.5, 2.75, 2.05], [-1.5, 2.75, -0.3], [-1.5, 2.83, -0.3]],
     [[-0.12, 2.75, 2.05], [1.55, 2.75, 2.05], [1.55, 2.75, -0.6], [1.55, 2.83, -0.6]],
   ] as [number, number, number][][];
   const RET = SUP.map((p) => p.map(([x, y, z]) => [x + 0.17, y - 0.1, z - 0.17] as [number, number, number]).reverse());
-  RET[0][RET[0].length - 1] = [0.28, 6.65, -0.79];
-  RET[0][RET[0].length - 2] = [0.05, 6.65, -0.79];
+  RET[0][RET[0].length - 1] = [0.38, 6.9, -0.85];
+  RET[0][RET[0].length - 2] = [0.05, 6.9, -0.69];
   const sup = pipeNet(SUP, C.blue), ret = pipeNet(RET, C.red);
-  const hot = pipeNet([[[0.28, 7.06, -0.95], [0.05, 7.06, -0.95], [0.05, 7.06, -1.1], [-0.41, 7.06, -1.1]]], C.amber);
-  const out = pipeNet([[[-0.75, 6.24, -0.74], [-0.75, 6.24, -0.5], [2.45, 6.24, -0.5], [2.45, 6.24, -1.55], [2.45, 5.25, -1.55]]], C.gold);
+  const hot = pipeNet([[[0.38, 7.51, -0.85], [0.1, 7.51, -0.85], [0.1, 7.51, -1.0], [-0.42, 7.51, -1.0]]], C.amber);
+  const out = pipeNet([[[-0.9, 6.3, -0.52], [-0.9, 6.3, -0.3], [2.6, 6.3, -0.3], [2.6, 6.3, -1.55], [2.45, 6.3, -1.55], [2.45, 5.25, -1.55]]], C.gold);
   const cableG = flowPipe(plumb([[3.2, 1.82, 1.62], [3.2, 3.22, 1.62], [2.85, 3.22, 1.62], [0.45, 3.22, 1.62], [0.45, 3.22, -0.66], [0.45, 4.3, -0.66]], 0.12), 0.022, C.volt, {density: 3, base: 0.25});
   const cableA = flowPipe(plumb([[3.24, 1.82, 1.78], [3.24, 4.05, 1.78], [3.24, 4.05, 1.28]], 0.12), 0.018, C.volt, {density: 3, base: 0.25});
   for (const f of [...sup, ...ret, ...hot, ...out, cableG, cableA]) hs.add(f.group);
@@ -152,7 +156,7 @@ function buildWorld(scene: THREE.Scene) {
   const RC = [[C.ice, C.blue], [C.gold, C.amber], [C.amber, C.red]];
   for (let i = 0; i < 3; i++) {
     const g = new THREE.Group(); g.position.set(-3.3 + i * 3.3, 1.95, 0);
-    const track = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.1, 20, 160), new THREE.MeshStandardMaterial({color: "#1b1e24", roughness: 0.6, transparent: true}));
+    const track = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.1, 20, 160), new THREE.MeshStandardMaterial({color: "#39435A", roughness: 0.6, transparent: true, opacity: 0.55}));
     g.add(track);
     const fm = new THREE.ShaderMaterial({uniforms: {fill: {value: 0}, a: {value: RC[i][0].clone()}, b: {value: RC[i][1].clone()}, opacity: {value: 1}},
       vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
@@ -219,27 +223,37 @@ function buildWorld(scene: THREE.Scene) {
   root.add(rain.points, snow.points);
 
   scene.add(root);
-  return {root, floor, pool, sky, skyMat, sun, moon, hs, house, sup, ret, hot, out, cableG, cableA, coolMotes, riseMotes, heatIn, plume, shower, steam, shimmer,
+  return {root, floor, pool, sky, skyMat, sun, moon, hs, house, garden, sup, ret, hot, out, cableG, cableA, coolMotes, riseMotes, heatIn, plume, shower, steam, shimmer,
     unit, tank, loops, tokens, showers, showerStreams, showerFades, cols, colsFade, acSeg, gzSeg, avSeg, ghost, ghostFill, rings, ringsFade, ringFill, ringCaps,
     cmp, vrf, vrfTok, vrfLine, cu, cmpTok, blds, units5, three, threeMat, threeFade: null as null | ((o: number) => void), rain, snow};
 }
 type World = ReturnType<typeof buildWorld>;
 
-const DAY_TOP = [new THREE.Color("#3D7BD9"), new THREE.Color("#2B3566"), new THREE.Color("#04060D")];
-const DAY_HOR = [new THREE.Color("#C4DAF0"), new THREE.Color("#F08C4E"), new THREE.Color("#121A33")];
-const tri = (arr: THREE.Color[], k: number) => k < 0.5 ? arr[0].clone().lerp(arr[1], k * 2) : arr[1].clone().lerp(arr[2], (k - 0.5) * 2);
+/* sky palette by phase: day 0, dusk 0.45, blue hour 0.7 (the film's home light), night 1.
+   Blue hour: a deep navy that reads as trust and calm, with a low warm band; values kept low so nothing glares. */
+const STOPS = [0, 0.45, 0.7, 1];
+const P_TOP = ["#365B94", "#2A3560", "#0F1D38", "#060A16"].map((c) => new THREE.Color(c));
+const P_HOR = ["#7F97B5", "#B07258", "#3B4A68", "#141C30"].map((c) => new THREE.Color(c));
+const P_BAND = ["#3A3028", "#6E3E26", "#4A3026", "#140E10"].map((c) => new THREE.Color(c));
+function pal(arr: THREE.Color[], k: number) {
+  let i = 0; while (i < STOPS.length - 2 && k > STOPS[i + 1]) i++;
+  return arr[i].clone().lerp(arr[i + 1], clamp((k - STOPS[i]) / (STOPS[i + 1] - STOPS[i])));
+}
 
 function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THREE.DirectionalLight, scene: THREE.Scene) {
-  const dk = 1 - st.dark;
+  const dk = 1 - 0.72 * st.dark;
   // studio
   (w.pool.material as THREE.MeshBasicMaterial).opacity = st.pool * dk;
   w.pool.position.x = st.cam[3]; w.pool.position.z = st.cam[5];
   w.floor.position.x = st.cam[3]; w.floor.position.z = st.cam[5];
-  (scene.fog as THREE.Fog).near = lerp(400, 26, st.sky); (scene.fog as THREE.Fog).far = lerp(800, 70, st.sky);
-  const top = tri(DAY_TOP, st.dayPhase), hor = tri(DAY_HOR, st.dayPhase);
-  w.skyMat.uniforms.top.value.copy(top); w.skyMat.uniforms.hor.value.copy(hor); w.skyMat.uniforms.opacity.value = st.sky * dk;
-  w.sky.visible = st.sky > 0.003;
-  (scene.fog as THREE.Fog).color.copy(new THREE.Color(0, 0, 0).lerp(hor.clone().multiplyScalar(0.55), st.sky));
+  (scene.fog as THREE.Fog).near = 22; (scene.fog as THREE.Fog).far = 64;
+  const top = pal(P_TOP, st.dayPhase), hor = pal(P_HOR, st.dayPhase), band = pal(P_BAND, st.dayPhase);
+  const sk = st.sky * (0.38 + 0.62 * dk);              // even "one more thing" stays a deep navy, never a void
+  w.skyMat.uniforms.top.value.copy(top).multiplyScalar(sk); w.skyMat.uniforms.hor.value.copy(hor).multiplyScalar(sk);
+  w.skyMat.uniforms.band.value.copy(band).multiplyScalar(sk); w.skyMat.uniforms.opacity.value = 1;
+  w.sky.visible = true;
+  (scene.fog as THREE.Fog).color.copy(hor).multiplyScalar(0.82 * sk);
+  w.garden.fade(clamp(st.house * 2.6) * dk);
   const sa = lerp(2.3, -0.25, clamp(st.dayPhase / 0.6));
   w.sun.position.set(Math.cos(sa) * 34, Math.sin(sa) * 24 + 2, -40); w.sun.lookAt(st.cam[0], st.cam[1], st.cam[2]);
   (w.sun.material as THREE.MeshBasicMaterial).opacity = st.sky * clamp(1 - st.dayPhase / 0.6) * dk;
@@ -248,9 +262,10 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
   (w.moon.material as THREE.MeshBasicMaterial).opacity = st.sky * clamp((st.dayPhase - 0.55) / 0.2) * dk;
   const nightK = st.sky * smooth((st.dayPhase - 0.4) / 0.4);
   const xr = 1 - 0.86 * st.xray;
-  key.intensity = (2.1 - 1.5 * nightK) * dk * xr; rim.intensity = 1.2 * dk * (1 - 0.4 * st.xray);
-  key.color.set("#FFF3E4").lerp(new THREE.Color("#8FA8FF"), nightK);
-  scene.environmentIntensity = (0.5 - 0.32 * nightK) * dk * xr;
+  key.intensity = (1.9 - 0.95 * nightK) * dk * xr; rim.intensity = 1.0 * dk * (1 - 0.4 * st.xray);
+  key.color.set("#FFF1E0").lerp(new THREE.Color("#C2D0F2"), nightK);
+  rim.color.set("#9CB6FF").lerp(new THREE.Color("#FFB98A"), 0.25);
+  scene.environmentIntensity = (0.52 - 0.22 * nightK) * dk * xr;
   key.target.position.set(st.cam[3], 0, st.cam[5]); key.position.set(st.cam[3] - 7, 13, st.cam[5] + 9); key.target.updateMatrixWorld();
 
   // home
@@ -260,11 +275,11 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
   const tints = [w.house.tint.living, w.house.tint.kitchen, w.house.tint.bed, w.house.tint.bath];
   tints.forEach((m, i) => m.color.copy(C.blue).multiplyScalar(st.cool[i] * 0.22).add(C.amber.clone().multiplyScalar(st.warm[i] * 0.22)).multiplyScalar(st.house));
   w.house.lamps.forEach((l, i) => {
-    const c = C.ice.clone().multiplyScalar(st.cool[i]).add(C.amber.clone().multiplyScalar(st.warm[i]));
+    const c = C.ice.clone().multiplyScalar(st.cool[i]).add(C.amber.clone().multiplyScalar(st.warm[i] + 0.11 * nightK));
     const k = Math.max(c.r, c.g, c.b);
     l.intensity = 150 * k * hk0 * (1 - 0.65 * st.xray); if (k > 0) l.color.copy(c).multiplyScalar(1 / k);
   });
-  w.house.windows.color.copy(C.gold).multiplyScalar(0.55 * st.night * st.house);
+  w.house.windows.color.copy(C.gold).multiplyScalar(0.45 * Math.max(st.night, 0.6 * nightK) * st.house);
   w.house.acFade(st.ac * st.house * dk); w.house.acFan.rotation.x = t * (2 + 9 * st.acSpin);
   w.house.geyserFade(st.geyser * st.house * dk);
   w.house.geyserGlow.color.copy(C.red).multiplyScalar(0.25 + 3.0 * st.geyserHot * (0.85 + 0.15 * Math.sin(t * 9)));
@@ -435,6 +450,20 @@ function Post() {
     bloom.addPass(new UnrealBloomPass(new THREE.Vector2(1280, 720), 0.8, 0.5, 0.0));
     const fin = new EffectComposer(gl); fin.setSize(1280, 720);
     fin.addPass(new RenderPass(scene, camera));
+    const ao = new GTAOPass(scene, camera, 1280, 720);          // contact shadows and corner depth: what makes a model read as real
+    ao.updateGtaoMaterial({radius: 0.55, distanceExponent: 1.4, thickness: 1.2, scale: 1.0, samples: 12});
+    ao.updatePdMaterial({lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12});
+    ao.blendIntensity = 0.85;
+    // glows, glass, halos and light quads never occlude: hide them from the AO depth/normal pass like points and lines
+    (ao as any)._overrideVisibility = function () {
+      const cache = this._visibilityCache;
+      this.scene.traverse((o: any) => {
+        const m = o.material;
+        const soft = o.userData.glow || o.userData.noOcclude || (m && (m.userData?.noOcclude || m.blending === THREE.AdditiveBlending || (m.transparent && m.opacity < 0.6)));
+        if ((o.isPoints || o.isLine || o.isLine2 || (o.isMesh && soft)) && o.visible) { o.visible = false; cache.push(o); }
+      });
+    };
+    fin.addPass(ao);
     const mixPass = new ShaderPass(new THREE.ShaderMaterial({
       uniforms: {baseTexture: {value: null}, bloomTexture: {value: bloom.renderTarget2.texture}},
       vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,

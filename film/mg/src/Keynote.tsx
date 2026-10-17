@@ -89,17 +89,14 @@ function Overlay({s, lt, cam}: {s: Scene; lt: number; cam: number[]}) {
           transform: `scale(${0.96 + 0.04 * k})`}} />}
       </>;
     }
-    case "how1": {
-      const one = W(["one", "1"], 0.42);
+    case "both": {
+      const c0 = 1.1, h0 = 2.7, b0 = 4.3;
       return <>
-        <Line t={t} t0={0.0} t1={one - 0.3} y={58} size={46} weight={600}>Here’s how it works.</Line>
-        <Line t={t} t0={one - 0.1} t1={end + 0.3} y={52} size={52}><Grad g={G.cool}>1</Grad>  It cools your rooms.</Line>
+        <Pin cam={cam} p={[-6.6, 3.2, 0.6]} t={t} t0={c0 + 0.3} t1={end + 0.3} size={46} weight={700}><Grad g={G.cool}>Cool rooms.</Grad></Pin>
+        <Pin cam={cam} p={[6.6, 4.6, 0.6]} t={t} t0={h0 + 0.5} t1={end + 0.3} size={46} weight={700}><Grad g={G.hot}>Hot water.</Grad></Pin>
+        <Line t={t} t0={b0} t1={end + 0.3} y={44} size={64} track={-0.03}><Grad g={G.both}>Both at the same time.</Grad></Line>
       </>;
     }
-    case "how2":
-      return <Line t={t} t0={0.0} t1={end + 0.3} y={52} size={52}><Grad g={G.hot}>2</Grad>  It catches the heat.</Line>;
-    case "how3":
-      return <Line t={t} t0={0.0} t1={end + 0.6} y={52} size={52}><Grad g={G.hot}>3</Grad>  It turns heat into <Grad g={G.hot}>hot water.</Grad></Line>;
     case "liters": {
       const ten = W(["10", "ten"], 0.6), every = W("every", 0.82, 1);
       const n = Math.round(570 * EASE(clamp((t - 1.1) / 2.8)));
@@ -173,23 +170,32 @@ function Overlay({s, lt, cam}: {s: Scene; lt: number; cam: number[]}) {
     case "omt":
       return <Line t={t} t0={W("one", 0.3) - 0.2} t1={end + 0.2} y={318} size={46} weight={500}>One more thing…</Line>;
     case "promise": {
-      const part = W("part", 0.3), safe = W("safe", 0.5), every = W("every", 0.72), war = W(["three", "3"], 0.85, 1);
+      const every = W("every", 0.5), war = W(["three", "3"], 0.75, 1);
       return <>
-        <Line t={t} t0={0.1} t1={part - 0.3} y={58} size={50}>No gas inside. <Grad g={G.cool}>Only water.</Grad></Line>
-        <Line t={t} t0={safe - 0.3} t1={every - 0.3} y={58} size={50}>Safe mode, <Grad g={G.hot}>not breakdown.</Grad></Line>
-        <Pin cam={cam} p={[1.05, 8.05, -0.75]} t={t} t0={safe} t1={every - 0.3} size={18} pill="rgba(255,154,61,0.22)" color="#FFC07A">● Safe mode · home still running</Pin>
+        <Line t={t} t0={0.1} t1={every - 0.3} y={58} size={50}>No gas inside. <Grad g={G.cool}>Only water.</Grad></Line>
         <Line t={t} t0={war - 0.1} t1={end + 0.4} y={560} size={40} weight={600}>year comprehensive warranty.*</Line>
         <Small t={t} t0={war + 0.6} t1={end + 0.4} y={686} size={14}>*Terms and conditions apply.</Small>
       </>;
     }
     case "close": {
-      const doesnt = W(["doesn't", "doesnt"], 0.75), k = appear(t, doesnt + 1.4, 1.4);
+      const doesnt = W(["doesn't", "doesnt"], 0.75), e0 = doesnt + 1.8, k = appear(t, e0, 1.4);
+      const lineK = (d: number) => appear(t, e0 + d, 1.0);
       return <>
-        <Line t={t} t0={0.25} t1={end + 1} y={52} size={52}>Weather changes.</Line>
-        <Line t={t} t0={doesnt - 0.35} t1={end + 1} y={116} size={52}>AVITOR doesn’t.</Line>
-        {k > 0 && <Img src={staticFile("AVITOR-lockup-white.svg")} style={{position: "absolute", left: 640 - 170, top: 250, width: 340, opacity: k, filter: `blur(${(1 - k) * 10}px)`}} />}
-        <Small t={t} t0={end - 3.4} y={470} size={16}>Jivo Smart Climtech Solutions Pvt. Ltd.</Small>
-        <Small t={t} t0={end - 3.2} y={696} size={11}>Music: “Heat Waves” (instrumental), Glass Animals</Small>
+        <Line t={t} t0={0.25} t1={e0 - 0.2} y={40} size={48}>Weather changes.</Line>
+        <Line t={t} t0={doesnt - 0.35} t1={e0 - 0.2} y={96} size={48}>AVITOR doesn’t.</Line>
+        {k > 0 && <Img src={staticFile("AVITOR-lockup-white.svg")} style={{position: "absolute", left: 640 - 165, top: 130, width: 330, opacity: k, filter: `blur(${(1 - k) * 10}px)`}} />}
+        <div style={{position: "absolute", top: 352, width: 1280, textAlign: "center", opacity: lineK(0.5)}}>
+          <span style={{fontFamily: "SF Pro Display", fontWeight: 600, fontSize: 17, letterSpacing: "0.3em", color: "#F3D6B8",
+            border: "1px solid rgba(243,214,184,0.55)", borderRadius: 999, padding: "9px 20px 9px 26px", background: "rgba(243,214,184,0.06)"}}>PATENT APPLIED</span>
+        </div>
+        <div style={{position: "absolute", top: 428, width: 1280, textAlign: "center", fontFamily: "SF Pro Display", fontWeight: 600, fontSize: 34,
+          color: "#F5F5F7", letterSpacing: "0.02em", opacity: lineK(0.8)}}>+91 95941 32813</div>
+        <div style={{position: "absolute", top: 494, width: 1280, textAlign: "center", fontFamily: "SF Pro Display", fontWeight: 400, fontSize: 19,
+          lineHeight: 1.6, color: "#B9C2D0", opacity: lineK(1.0)}}>
+          A701, 7th Floor, Integrated Arcade (Karma Siddhi), Above Laxmi Farsan,<br />
+          Near Natural Ice Creams, RB Mehta Marg, Patel Chowk,<br />
+          Ghatkopar (E), Mumbai 400 077
+        </div>
       </>;
     }
   }
@@ -208,7 +214,7 @@ export const Keynote: React.FC = () => {
       <AbsoluteFill style={{opacity: fadeAll}}>
         <Stage t={t} />
         <AbsoluteFill><Overlay s={s} lt={lt} cam={st.cam} /></AbsoluteFill>
-        <AbsoluteFill style={{background: "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.45) 100%)"}} />
+        <AbsoluteFill style={{background: "radial-gradient(ellipse at 50% 50%, rgba(4,9,20,0) 58%, rgba(4,9,20,0.5) 100%)"}} />
       </AbsoluteFill>
     </AbsoluteFill>
   );

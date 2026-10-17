@@ -35,16 +35,17 @@ const BASE: S = {
   ac: 0, acSpin: 0, heatIn: 0, plume: 0, geyser: 0, geyserHot: 0, meter: 0, meterRate: 0, cableG: 0, cableA: 0,
   coolMotes: 0, riseMotes: 0, shower: 0, tap: 0,
   unit: [0, 0, 0, 2.2, 0], unitO: 0, unitSpin: 1, sweep: 0, led: 0, ledBlink: 0,
-  tank: [-0.75, 6.1, -1.1, 1], tankO: 0, fill: 0,
+  tank: [-0.9, 6.1, -1.0, 1.35], tankO: 0, fill: 0,
   sup: 0, supO: 0, ret: 0, retO: 0, hot: 0, hotO: 0, out: 0, outO: 0, water: 0, flowSpd: 1.2,
   tok: [-2.8, 1.35, 0, 0, 1.35, 0, 2.8, 1.35, 0], tokO: 0, tokS: [0, 0, 0],
   loops: 0, showers: 0, showersK: 0, cols: 0, colL: 0, colR: 0, ghost: 0, rings: 0, ringF: [0, 0, 0],
-  sky: 0, dayPhase: 0, rain: 0, snow: 0, sunny: 0,
+  sky: 1, dayPhase: 0.7, rain: 0, snow: 0, sunny: 0,
   vrf: 0, vrfLine: 0, cmpUnit: 0, cmp: [...Z6], bld: [...Z6], units5: [0, 0, 0, 0, 0], three: 0, threeRise: 0, dark: 0, xray: 0,
 };
-export const ROOF_UNIT = [1.05, 6.1, -1.05, 1.3, 0];
-const HOUSE_CAM = [9.6, 7.1, 18.6, 0.3, 4.75, 0, 30];
-const XRAY_CAM = [7.4, 6.9, 16.4, 0.15, 4.95, 0, 30];
+export const ROOF_UNIT = [1.45, 6.1, -1.0, 1.9, 0];
+const HOUSE_CAM = [10.6, 6.6, 21.0, 0.3, 4.15, 0, 30];
+const XRAY_CAM = [8.6, 6.4, 19.6, 0.15, 4.75, 0, 30];
+const HOUSE_LOW = [10.6, 6.9, 21.8, 0.3, 5.15, 0, 30];   // house sits lower: room for two title lines
 
 const on = (t: number, t0: number, d = 0.8) => ease((t - t0) / d);
 const sm = (t: number, t0: number, d = 0.8) => smooth((t - t0) / d);
@@ -59,7 +60,7 @@ function scene(s: Scene, t: number): S {
     case "intro": {
       st.house = sm(t, 0.2, 1.4); st.houseY = -0.6 * (1 - ease(t / 2.0));
       st.pool = sm(t, 0, 1.6);
-      st.cam = camLerp([14.0, 4.6, 24.0, 0.2, 4.3, 0, 28], HOUSE_CAM, smooth(t / d));
+      st.cam = camLerp([15.0, 4.4, 25.5, 0.2, 3.9, 0, 28], HOUSE_CAM, smooth(t / d));
       const c = W("cool", 0.5), h = W("hot", 0.75);
       st.cool = [0.22, 0.16, 0.22, 0].map((v) => v * sm(t, c - 0.1, 1.0));
       st.coolMotes = sm(t, c - 0.3, 0.8);
@@ -117,6 +118,18 @@ function scene(s: Scene, t: number): S {
       st.cam = camLerp([0, 1.7, 10.3, 0, 1.3, 0, 30], [1.4, 2.0, 8.6, 0, 1.35, 0, 30], smooth((t - one) / (d - one)));
       break;
     }
+    case "both": {
+      st.house = sm(t, 0.0, 0.9); st.houseY = -0.6 * (1 - ease(t / 1.4)); st.unitO = 1; st.unit = [...ROOF_UNIT]; st.tankO = 1;
+      st.xray = 0.55 * sm(t, 0.6, 1.0); st.flowSpd = 1.3;
+      const c0 = 1.1, h0 = 2.7, b0 = 4.3;
+      st.sup = clamp((t - c0 + 0.3) / 1.4); st.supO = 1;
+      st.coolMotes = sm(t, c0 + 0.4, 0.8); st.cool = [0.24, 0.18, 0.24, 0].map((v) => v * sm(t, c0 + 0.4, 1.0));
+      st.hot = clamp((t - h0 + 0.3) / 0.9); st.hotO = 1; st.fill = 0.25 + 0.6 * smooth((t - h0) / 2.5);
+      st.out = clamp((t - h0 - 0.4) / 1.0); st.outO = 1;
+      st.shower = sm(t, h0 + 0.9, 0.6); st.warm = [0, 0, 0, 0.3 * st.shower];
+      st.cam = camLerp(camLerp([3.0, 6.0, 20.5, 0.3, 4.9, 0, 30], XRAY_CAM, smooth(t / 2.2)), [9.4, 6.2, 18.2, 0.25, 4.85, 0, 30], smooth((t - b0) / (d - b0)));
+      break;
+    }
     case "how1":
     case "how2":
     case "how3": {
@@ -172,12 +185,13 @@ function scene(s: Scene, t: number): S {
       st.ringF = [ease((t - W("16", 0.15)) / 1.4), ease((t - W("30", 0.42)) / 1.4), ease((t - W("55", 0.62)) / 1.4)];
       const h = sm(t, night - 0.15, 0.8);
       st.house = h; st.houseY = -3.0 * (1 - ease((t - night + 0.15) / 1.3)); st.unitO = h; st.unit = [...ROOF_UNIT]; st.tankO = h;
-      st.sky = h; st.dayPhase = clamp((t - night + 0.6) / (d - night + 0.2));
+      const u = clamp((t - night + 0.5) / (d - night + 0.3));
+      st.sky = 1; st.dayPhase = u < 0.35 ? lerp(0.7, 0.1, smooth(u / 0.35)) : lerp(0.1, 1.0, smooth((u - 0.35) / 0.65));
       st.night = smooth((st.dayPhase - 0.45) / 0.3);
       st.sup = 1; st.supO = 0.8 * h; st.ret = 1; st.retO = 0.6 * h; st.hot = 1; st.hotO = 0.7 * h; st.fill = 0.8;
       st.cool = [0.14, 0.1, 0.14, 0].map((v) => v * h * (1 - st.night)); st.warm = [0.12, 0.12, 0.12, 0.12].map((v) => v * st.night);
       st.pool = 1;
-      st.cam = camLerp([0, 2.0, 11.6, 0, 1.9, 0, 30], HOUSE_CAM, smooth((t - night + 1.1) / 1.3));
+      st.cam = camLerp([0, 2.0, 11.6, 0, 1.9, 0, 30], HOUSE_LOW, smooth((t - night + 1.1) / 1.3));
       void sw;
       break;
     }
@@ -224,21 +238,16 @@ function scene(s: Scene, t: number): S {
       st.cam = [0, 1.8, 10.5, 0, 1.3, 0, 30];
       break;
     case "promise": {
-      const water = W("only", 0.2), part = W("part", 0.3), safe = W("safe", 0.5), run = W("running", 0.6), war = W(["three", "3"], 0.85, 1);
-      const every = W("every", 0.72);
+      const water = W("only", 0.3), every = W("every", 0.5), war = W(["three", "3"], 0.75, 1);
       const hk = sm(t, 0.0, 1.0) * (1 - sm(t, every - 0.3, 0.8));
-      st.house = hk; st.houseY = -0.4 * (1 - sm(t, 0, 1.2)) - 4.5 * sm(t, every - 0.3, 0.9); st.xray = 0.75 * sm(t, water - 0.6, 0.8) * (1 - sm(t, part, 1.0)); st.unitO = hk; st.unit = [...ROOF_UNIT]; st.tankO = hk; st.pool = 1;
-      st.sup = 1; st.supO = hk; st.ret = 1; st.retO = hk; st.hot = 1; st.hotO = hk; st.out = 1; st.outO = hk; st.fill = 0.8;
+      st.house = hk; st.houseY = -0.4 * (1 - sm(t, 0, 1.2)) - 4.5 * sm(t, every - 0.3, 0.9); st.xray = 0.7 * sm(t, water - 0.6, 0.8);
+      st.unitO = hk; st.unit = [...ROOF_UNIT]; st.tankO = hk; st.pool = 1;
+      st.sup = 1; st.supO = hk; st.hot = 1; st.hotO = hk; st.out = 1; st.outO = hk; st.fill = 0.8;
       st.water = sm(t, water - 0.4, 0.8);
       st.coolMotes = hk * 0.8; st.cool = [0.12, 0.1, 0.12, 0].map((v) => v * hk);
-      st.led = sm(t, safe - 0.3, 0.4) * (1 - sm(t, run + 0.6, 0.6)); st.ledBlink = st.led;
-      st.unitSpin = 1 - 0.6 * st.led;
-      st.flowSpd = 1.2 - 0.5 * st.led;
       st.three = sm(t, every - 0.1, 0.8); st.threeRise = ease((t - war + 0.6) / 1.4);
-      const housec = XRAY_CAM, unitc = [4.4, 8.6, 6.8, 0.7, 7.0, -1.0, 30], threec = [0, 1.9, 10.5, 0, 1.6, 0, 30];
-      let cam = camLerp(housec, unitc, smooth((t - part + 0.5) / 1.4));
-      cam = camLerp(cam, threec, smooth((t - every + 0.4) / 1.1));
-      st.cam = cam;
+      const housec = XRAY_CAM, threec = [0, 1.9, 10.5, 0, 1.6, 0, 30];
+      st.cam = camLerp(camLerp(housec, [7.6, 6.6, 18.4, 0.0, 5.1, 0, 30], smooth(t / Math.max(1, every))), threec, smooth((t - every + 0.4) / 1.1));
       break;
     }
     case "close": {
@@ -250,17 +259,20 @@ function scene(s: Scene, t: number): S {
       st.rain = clamp(t / 0.6) * (1 - sm(t, wc + 0.4, 0.6));
       st.snow = sm(t, wc + 0.4, 0.5) * (1 - sm(t, doesnt - 0.3, 0.6));
       st.sunny = sm(t, doesnt - 0.3, 0.8);
-      st.dayPhase = 0.62 - 0.2 * st.sunny; st.night = 0.6 * (1 - st.sunny);
+      st.dayPhase = 0.7 - 0.12 * st.sunny; st.night = 0.6 * (1 - st.sunny);
       st.warm = [0.1, 0.1, 0.1, 0.1].map((v) => v * st.night);
-      st.cam = camLerp(HOUSE_CAM, [4.6, 5.2, 21.0, 0.2, 4.6, 0, 30], smooth(p));
-      st.dark = sm(t, doesnt + 1.3, 1.6);
+      st.cam = camLerp([10.6, 7.2, 23.2, 0.3, 5.75, 0, 30], [5.2, 6.8, 24.6, 0.2, 5.85, 0, 30], smooth(p));
+      const out = sm(t, doesnt + 1.3, 1.4);
+      st.houseY = -7.5 * out; st.house = 1 - out; st.pool = 1 - out;
+      st.dayPhase = lerp(st.dayPhase, 0.74, out);
+      st.unitO = 1 - out; st.tankO = 1 - out; st.supO = st.retO = st.hotO = st.outO = 1 - out;
       break;
     }
   }
   if (!HOUSE_SCENES.has(s.name)) st.houseY = -4.5;   // off-stage, the home sinks into the floor
   return st;
 }
-const HOUSE_SCENES = new Set(["intro", "waste", "twice", "how1", "how2", "how3", "temps", "promise", "close"]);
+const HOUSE_SCENES = new Set(["intro", "waste", "twice", "both", "how1", "how2", "how3", "temps", "promise", "close"]);
 
 function mix(a: any, b: any, k: number): any {
   if (typeof a === "number") return a + ((b ?? a) - a) * k;

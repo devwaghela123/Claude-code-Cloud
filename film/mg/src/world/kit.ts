@@ -1,6 +1,7 @@
 /* Shared building blocks for the keynote world: materials, textures, small geometry helpers, fades. */
 import * as THREE from "three";
 import {RoundedBoxGeometry} from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import {plaster, oak, cladding, grass, gravel, stone} from "./tex";
 
 export const C = {
   blue: new THREE.Color("#4F8DFF"),
@@ -28,6 +29,14 @@ export const M = {
   black: () => new THREE.MeshStandardMaterial({color: "#07080a", roughness: 0.5}),
   paint: (c: string, r = 0.45) => new THREE.MeshStandardMaterial({color: c, roughness: r}),
   glow: (c: THREE.Color, k = 2.2) => new THREE.MeshBasicMaterial({color: c.clone().multiplyScalar(k), toneMapped: false, transparent: true}),
+  render: (base = "#E6DFD3") => new THREE.MeshStandardMaterial({map: plaster(base), roughness: 0.93}),
+  oak: (tone = "#B98E63") => new THREE.MeshStandardMaterial({map: oak(tone), roughness: 0.55}),
+  timber: (tone = "#8E6443") => new THREE.MeshStandardMaterial({map: cladding(tone), roughness: 0.72}),
+  anthracite: () => new THREE.MeshStandardMaterial({color: "#2C3036", roughness: 0.45, metalness: 0.35}),
+  grass: () => new THREE.MeshStandardMaterial({map: grass(), roughness: 1.0}),
+  gravel: () => new THREE.MeshStandardMaterial({map: gravel(), roughness: 1.0}),
+  stone: (tone = "#B9B2A6") => new THREE.MeshStandardMaterial({map: stone(tone), roughness: 0.8}),
+  leaf: (c = "#56704F") => new THREE.MeshStandardMaterial({color: c, roughness: 0.9}),
 };
 
 export const box = (w: number, h: number, d: number, mat: THREE.Material, x = 0, y = 0, z = 0, r = 0) => {

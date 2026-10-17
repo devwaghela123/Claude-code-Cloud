@@ -5,12 +5,12 @@
   particles, city typologies, SF Pro numerals extruded with opentype.js), selective bloom, visuals timed to word timestamps
   (faster-whisper). No photos or deck images; only the official AVITOR logo SVGs. Rendered on Modal CPU containers
   (`tools/modal_remotion.py`). Source in `mg/`.
-- Voice-over (both videos): Orpheus TTS 3B (Canopy Labs, open weights, Apache-2.0 code / Llama-based weights), voice "zoe",
-  run on Modal; picked by a bake-off against Chatterbox and other Orpheus voices on UTMOS naturalness, Whisper accuracy
-  and pitch movement. Scripts: `edit/vo_lines.py` (Video 1), `edit/mg_lines.py` (Video 2).
-- Music (both videos): "Heat Waves" (instrumental), Glass Animals, supplied by Jivo; licence to be cleared by Jivo
-  (sync + master) before any public use. Video 1 is offset so the drop lands on the reveal; Video 2 is an edit cut to
-  the story (`mg/tools_mix.py`).
+- Voice-over: Video 1 — Orpheus TTS 3B, voice "zoe" (open weights, run on Modal). Video 2 (keynote) — ElevenLabs
+  "Lily" (British), model eleven_v4, natural speed (Jivo's account; free plan is non-commercial — upgrade before public use).
+  Scripts: `edit/vo_lines.py` (Video 1), `edit/mg_lines.py` (Video 2; how-it-works and safe-mode lines removed).
+- Music: Video 1 — "Heat Waves" (instrumental), Glass Animals, supplied by Jivo (licence to be cleared). Video 2 — no music;
+  sound design generated in `mg/tools_sound.py` (filtered noise whooshes, sine swells), nothing licensed.
+- Video 2 look: blue-hour palette (deep navy, warm horizon band, warm interiors) — procedural textures in `mg/src/world/tex.ts`.
 - Poly Haven (CC0): skies qwantani_late_afternoon_puresky, kloofendal_43d_clear_puresky, qwantani_dusk_2_puresky, sunset_jhbcentral; textures
   concrete_floor_02, concrete_floor_worn_001, grey_plaster_02, painted_plaster_wall, damaged_plaster, marble_01,
   laminate_floor_02; models pachira_aquatica_01, potted_plant_01/02, mid_century_lounge_chair, modern_arm_chair_01,

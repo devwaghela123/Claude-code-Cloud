@@ -36,6 +36,7 @@ export const G = {
   hot: "linear-gradient(90deg,#FFD27A 0%,#FF7A3D 100%)",
   green: "linear-gradient(90deg,#8AF07A 0%,#2DD4BF 100%)",
   grey: "linear-gradient(90deg,#8E939C,#8E939C)",
+  both: "linear-gradient(90deg,#BFE3FF 0%,#7FB0FF 38%,#FFB27A 62%,#FF8A4C 100%)",
 };
 
 export const Grad: React.FC<{g?: string; children: React.ReactNode}> = ({g, children}) =>

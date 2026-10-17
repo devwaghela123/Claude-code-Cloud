@@ -3,6 +3,7 @@ import * as THREE from "three";
 import {RoundedBoxGeometry} from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import {M, C, box, slab, cyl, sphere, tube, plumb, contactShadow, radial, prepFade, textTexture, V, glow} from "./kit";
 import {flowPipe, Flow, particles, Particles, hash, stream} from "./fx";
+import {artPrint} from "./tex";
 
 /* ================================================================ the home
    Two floors, front wall cut away. Ground: living (left), kitchen (right). First: bedroom (left), bathroom (right).
@@ -13,7 +14,8 @@ export const TANK_AT = V(2.35, ROOF, -1.2);
 export const SHOWER_AT = V(2.45, 5.12, -1.55);
 export const TAP_AT = V(1.6, 1.3, -1.72);
 
-function wallX(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, win: [number, number, number, number], mat: THREE.Material, glass: THREE.Material) {
+function wallX(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, win: [number, number, number, number], mat: THREE.Material, glass: THREE.Material,
+  frame?: THREE.Material, outerMat?: THREE.Material) {
   const g = new THREE.Group();
   const [wy0, wy1, wz0, wz1] = win;
   g.add(slab(x0, y0, z0, x1, wy0, z1, mat), slab(x0, wy1, z0, x1, y1, z1, mat),
@@ -21,6 +23,18 @@ function wallX(x0: number, x1: number, y0: number, y1: number, z0: number, z1: n
   const gl = slab(x0 + 0.03, wy0, wz0, x1 - 0.03, wy1, wz1, glass);
   gl.castShadow = false;
   g.add(gl);
+  const out = x0 < 0 ? x0 : x1, sgn = x0 < 0 ? -1 : 1;
+  if (outerMat) {                                    // cladding skin on the outside face only, around the opening
+    const o0 = out, o1 = out + sgn * 0.035, lo = Math.min(o0, o1), hi = Math.max(o0, o1);
+    g.add(slab(lo, y0, z0, hi, wy0, z1, outerMat), slab(lo, wy1, z0, hi, y1, z1, outerMat),
+      slab(lo, wy0, z0, hi, wy1, wz0, outerMat), slab(lo, wy0, wz1, hi, wy1, z1, outerMat));
+  }
+  if (frame) {                                       // anthracite window frame + mullion
+    const f0 = out + sgn * (outerMat ? 0.035 : 0), f1 = f0 + sgn * 0.05, lo = Math.min(f0, f1), hi = Math.max(f0, f1), t = 0.06;
+    g.add(slab(lo, wy0 - t, wz0 - t, hi, wy0, wz1 + t, frame), slab(lo, wy1, wz0 - t, hi, wy1 + t, wz1 + t, frame),
+      slab(lo, wy0, wz0 - t, hi, wy1, wz0, frame), slab(lo, wy0, wz1, hi, wy1, wz1 + t, frame),
+      slab(lo, wy0, (wz0 + wz1) / 2 - 0.02, hi, wy1, (wz0 + wz1) / 2 + 0.02, frame));
+  }
   return g;
 }
 
@@ -36,56 +50,72 @@ export type House = {
 
 export function buildHouse(): House {
   const g = new THREE.Group();
-  const clay = M.clay(), warm = M.clayWarm(), wood = M.wood(), glass = M.glass(), darkc = M.clayDark();
-  // structure
-  g.add(slab(-3.25, 0, -2.4, 3.25, 0.15, 2.4, warm));
+  const clay = M.render(), wood = M.oak(), furn = M.paint("#B08661", 0.55), glass = M.glass(), darkc = M.anthracite(), frame = M.anthracite();
+  const inner = M.render("#EFE9E0"), timber = M.timber(), plinth = M.stone("#8F8A82");
+  // structure: stone plinth, rendered walls, timber skin on the right, anthracite frames and roof edge
+  g.add(slab(-3.25, 0, -2.4, 3.25, 0.15, 2.4, plinth));
   g.add(slab(-3.0, 0.15, -2.15, -0.06, 0.18, 2.3, wood));
-  g.add(slab(0.06, 0.15, -2.15, 3.0, 0.17, 2.3, M.paint("#DCD8D1", 0.6)));
-  g.add(slab(-3.1, 0.15, -2.35, 3.1, ROOF, -2.15, clay));                              // back wall
-  g.add(wallX(-3.1, -2.95, 0.15, 2.9, -2.35, 2.3, [0.95, 2.35, -1.3, 1.1], clay, glass));
-  g.add(wallX(-3.1, -2.95, 3.1, 5.85, -2.35, 2.3, [3.95, 5.3, -1.3, 1.1], clay, glass));
-  g.add(wallX(2.95, 3.1, 0.15, 2.9, -2.35, 2.3, [0.95, 2.35, -0.6, 1.4], clay, glass));
-  g.add(wallX(2.95, 3.1, 3.1, 5.85, -2.35, 2.3, [4.2, 5.3, 0.2, 1.4], clay, glass));
+  g.add(slab(0.06, 0.15, -2.15, 3.0, 0.17, 2.3, M.stone("#CFC8BC")));
+  g.add(slab(-3.1, 0.15, -2.35, 3.1, ROOF, -2.15, inner));                             // back wall
+  g.add(wallX(-3.1, -2.95, 0.15, 2.9, -2.35, 2.3, [0.95, 2.35, -1.3, 1.1], clay, glass, frame));
+  g.add(wallX(-3.1, -2.95, 3.1, 5.85, -2.35, 2.3, [3.95, 5.3, -1.3, 1.1], clay, glass, frame));
+  g.add(wallX(2.95, 3.1, 0.15, 2.9, -2.35, 2.3, [0.95, 2.35, -0.6, 1.4], inner, glass, frame, timber));
+  g.add(wallX(2.95, 3.1, 3.1, 5.85, -2.35, 2.3, [4.2, 5.3, 0.2, 1.4], inner, glass, frame, timber));
   g.add(slab(-3.1, 2.9, -2.35, 3.1, 3.1, 2.35, clay));                                  // first floor slab
   g.add(slab(-3.0, 3.1, -2.15, -0.06, 3.12, 2.3, wood));
-  g.add(slab(0.06, 3.1, -2.15, 3.0, 3.12, 2.3, M.paint("#E4E2DE", 0.4)));
-  g.add(slab(-3.15, 5.85, -2.4, 3.15, ROOF, 2.4, clay));                                // roof
-  for (const [a, b, c, d] of [[-3.15, -2.4, 3.15, -2.3], [-3.15, 2.3, 3.15, 2.4], [-3.15, -2.4, -3.05, 2.4], [3.05, -2.4, 3.15, 2.4]])
-    g.add(slab(a, ROOF, b, c, ROOF + 0.32, d, clay));                                   // parapet
-  g.add(slab(-0.06, 0.15, -2.15, 0.06, 2.9, 1.0, clay), slab(-0.06, 3.1, -2.15, 0.06, 5.85, 1.0, clay)); // partitions
-  // living room
-  const sofa = M.fabric("#B7BCC4");
-  g.add(slab(-2.6, 0.17, -1.2, -0.5, 0.185, 0.9, M.fabric("#D7D3CC")));
-  g.add(slab(-2.55, 0.17, -2.1, -0.75, 0.58, -1.25, sofa, 0.06), slab(-2.55, 0.5, -2.12, -0.75, 1.05, -1.85, sofa, 0.06));
-  g.add(slab(-2.7, 0.17, -2.1, -2.5, 0.78, -1.25, sofa, 0.05), slab(-0.8, 0.17, -2.1, -0.6, 0.78, -1.25, sofa, 0.05));
-  g.add(slab(-2.0, 0.48, -0.65, -1.1, 0.53, 0.05, wood, 0.02));
-  for (const [x, z] of [[-1.95, -0.6], [-1.15, -0.6], [-1.95, 0.0], [-1.15, 0.0]]) g.add(cyl(0.025, 0.31, darkc, x, 0.33, z, 8));
-  g.add(cyl(0.16, 0.36, M.paint("#B98C6B", 0.8), -0.42, 0.36, -1.85, 24), sphere(0.34, M.paint("#82A08A", 0.9), -0.42, 0.85, -1.85));
-  g.add(cyl(0.012, 1.5, darkc, -2.75, 0.92, -0.6, 8), sphere(0.13, M.paint("#F3EEE4", 0.6), -2.75, 1.72, -0.6));
-  // kitchen
-  const stone = M.paint("#5B5E64", 0.35);
-  g.add(slab(0.25, 0.17, -2.12, 2.85, 0.98, -1.5, clay), slab(0.22, 0.98, -2.14, 2.88, 1.04, -1.45, stone));
-  g.add(slab(1.35, 0.9, -2.0, 1.85, 1.045, -1.6, M.dark()));
-  g.add(tube(plumb([[1.6, 1.04, -1.98], [1.6, 1.42, -1.98], [1.6, 1.42, -1.72], [1.6, 1.32, -1.72]], 0.08), 0.022, M.steel()));
-  g.add(slab(0.25, 1.85, -2.12, 2.85, 2.55, -1.78, clay, 0.02));
-  g.add(slab(0.9, 0.17, -0.3, 2.45, 0.95, 0.45, clay, 0.03), slab(0.85, 0.95, -0.35, 2.5, 1.0, 0.5, stone, 0.01));
-  for (const x of [1.15, 1.65, 2.15]) g.add(cyl(0.15, 0.04, wood, x, 0.72, 0.85, 24), cyl(0.02, 0.55, darkc, x, 0.45, 0.85, 8));
-  // bedroom
-  const linen = M.fabric("#F2F0EC"), blanket = M.fabric("#AFC0D3");
-  g.add(slab(-2.65, 3.12, -2.12, -0.95, 4.25, -2.0, wood, 0.02));
-  g.add(slab(-2.6, 3.12, -2.0, -1.0, 3.45, -0.05, M.fabric("#D9D5CE"), 0.04), slab(-2.58, 3.45, -1.98, -1.02, 3.62, -0.08, linen, 0.06));
+  g.add(slab(0.06, 3.1, -2.15, 3.0, 3.12, 2.3, M.stone("#E2DDD4")));
+  g.add(slab(-3.25, 5.85, -2.5, 3.25, ROOF, 2.5, clay));                                // roof with a slim overhang
+  g.add(slab(-3.27, 5.83, -2.52, 3.27, 5.9, 2.52, darkc));                              // anthracite fascia
+  for (const [a2, b2, c2, d2] of [[-3.25, -2.5, 3.25, -2.4], [-3.25, 2.4, 3.25, 2.5], [-3.25, -2.5, -3.15, 2.5], [3.15, -2.5, 3.25, 2.5]])
+    g.add(slab(a2, ROOF, b2, c2, ROOF + 0.3, d2, clay), slab(a2 - 0.01, ROOF + 0.3, b2 - 0.01, c2 + 0.01, ROOF + 0.34, d2 + 0.01, darkc));
+  g.add(slab(-0.06, 0.15, -2.15, 0.06, 2.9, 1.0, inner), slab(-0.06, 3.1, -2.15, 0.06, 5.85, 1.0, inner)); // partitions
+  // living room: oak slat feature wall, oatmeal sofa, terracotta cushions, sage rug, oak table, plant, lamp
+  g.add(slab(-2.92, 0.18, -2.15, -0.1, 2.9, -2.12, M.timber("#A87C55")));
+  const sofa = M.fabric("#CDBFAB"), terra = M.fabric("#B9674A");
+  g.add(slab(-2.6, 0.18, -1.2, -0.5, 0.195, 0.9, M.fabric("#8E9A8B")));
+  g.add(slab(-2.55, 0.18, -2.05, -0.75, 0.58, -1.25, sofa, 0.06), slab(-2.55, 0.5, -2.1, -0.75, 1.02, -1.83, sofa, 0.06));
+  g.add(slab(-2.7, 0.18, -2.05, -2.5, 0.76, -1.25, sofa, 0.05), slab(-0.8, 0.18, -2.05, -0.6, 0.76, -1.25, sofa, 0.05));
+  g.add(slab(-2.35, 0.58, -1.86, -1.95, 0.92, -1.72, terra, 0.06), slab(-1.35, 0.58, -1.86, -0.95, 0.92, -1.72, terra, 0.06));
+  g.add(slab(-2.0, 0.46, -0.65, -1.1, 0.52, 0.05, furn, 0.02));
+  for (const [x, z] of [[-1.95, -0.6], [-1.15, -0.6], [-1.95, 0.0], [-1.15, 0.0]]) g.add(cyl(0.022, 0.3, darkc, x, 0.33, z, 8));
+  g.add(cyl(0.11, 0.05, M.paint("#2F4A63", 0.4), -1.75, 0.545, -0.3, 24), sphere(0.06, M.paint("#C9A45C", 0.5), -1.35, 0.58, -0.25));
+  g.add(cyl(0.17, 0.4, M.paint("#B9674A", 0.8), -0.42, 0.38, -1.85, 24));
+  for (const [dx, dy, r] of [[0, 0.95, 0.3], [0.12, 1.18, 0.22], [-0.12, 1.12, 0.2], [0.03, 1.36, 0.16]]) g.add(sphere(r, M.leaf("#5E7A57"), -0.42 + dx, dy, -1.85));
+  g.add(cyl(0.012, 1.5, darkc, -2.75, 0.93, -0.6, 8), sphere(0.13, M.glow(new THREE.Color("#FFD9A8"), 1.4), -2.75, 1.72, -0.6));
+  // kitchen: sage fronts, oak tops, island with pendant lights, stools
+  const sage = M.paint("#8C9A86", 0.6), top = M.stone("#E7E1D6");
+  g.add(slab(0.25, 0.17, -2.12, 2.85, 0.96, -1.5, sage), slab(0.22, 0.96, -2.14, 2.88, 1.02, -1.45, top));
+  g.add(slab(1.35, 0.9, -2.0, 1.85, 1.025, -1.6, M.dark()));
+  g.add(tube(plumb([[1.6, 1.02, -1.98], [1.6, 1.42, -1.98], [1.6, 1.42, -1.72], [1.6, 1.32, -1.72]], 0.08), 0.022, M.steel()));
+  g.add(slab(0.25, 1.8, -2.12, 2.85, 2.5, -1.78, sage, 0.02));
+  g.add(slab(0.25, 1.05, -2.15, 2.85, 1.8, -2.12, M.stone("#D9D2C6")));               // splashback
+  g.add(slab(0.9, 0.17, -0.3, 2.45, 0.93, 0.45, sage, 0.03), slab(0.85, 0.93, -0.35, 2.5, 0.99, 0.5, furn, 0.01));
+  for (const x of [1.15, 1.65, 2.15]) g.add(cyl(0.15, 0.04, furn, x, 0.72, 0.85, 24), cyl(0.02, 0.55, darkc, x, 0.45, 0.85, 8));
+  for (const x of [1.25, 2.05]) {
+    g.add(cyl(0.006, 1.2, darkc, x, 2.3, 0.07, 6));
+    const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.17, 0.2, 32, 1, true), M.paint("#2C3036", 0.4));
+    (shade.material as THREE.Material).side = THREE.DoubleSide; shade.position.set(x, 1.62, 0.07); g.add(shade);
+    g.add(glow(sphere(0.05, M.glow(new THREE.Color("#FFD9A8"), 2.0), x, 1.55, 0.07)));
+  }
+  // bedroom: oak headboard, linen, dusty-blue throw, art print, wardrobe
+  const linen = M.fabric("#F2EEE6"), blanket = M.fabric("#7F90A6");
+  g.add(slab(-2.65, 3.12, -2.12, -0.95, 4.25, -2.0, furn, 0.02));
+  g.add(slab(-2.6, 3.12, -2.0, -1.0, 3.45, -0.05, M.fabric("#D9D2C6"), 0.04), slab(-2.58, 3.45, -1.98, -1.02, 3.62, -0.08, linen, 0.06));
   g.add(slab(-2.6, 3.5, -1.15, -1.0, 3.66, -0.03, blanket, 0.05));
   g.add(slab(-2.45, 3.62, -1.95, -1.9, 3.78, -1.6, linen, 0.06), slab(-1.7, 3.62, -1.95, -1.15, 3.78, -1.6, linen, 0.06));
-  g.add(slab(-0.9, 3.12, -2.1, -0.45, 3.6, -1.65, wood, 0.02), cyl(0.09, 0.3, M.paint("#F3EEE4", 0.6), -0.67, 3.75, -1.88, 20));
-  g.add(slab(-2.92, 3.12, 0.4, -2.35, 5.3, 1.6, clay, 0.02));
-  // bathroom
+  g.add(slab(-0.9, 3.12, -2.1, -0.45, 3.6, -1.65, furn, 0.02), cyl(0.09, 0.3, M.paint("#E9DFCF", 0.6), -0.67, 3.75, -1.88, 20));
+  const art = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.0), new THREE.MeshStandardMaterial({map: artPrint(), roughness: 0.8}));
+  art.position.set(-1.8, 4.85, -2.13); g.add(art, slab(-2.23, 4.33, -2.15, -1.37, 5.37, -2.135, darkc));
+  g.add(slab(-2.92, 3.12, 0.4, -2.35, 5.3, 1.6, M.paint("#C9A47C", 0.6), 0.02));
+  // bathroom: stone tiles, glass screen, shower, basin, mirror
+  g.add(slab(0.08, 3.12, -2.14, 2.94, 5.84, -2.12, M.stone("#D8D2C8")));
   g.add(slab(1.95, 3.12, -2.12, 2.95, 3.18, -0.85, M.paint("#F4F4F2", 0.3)));
   const pane = slab(1.93, 3.18, -0.88, 1.96, 5.3, -0.85, glass); pane.castShadow = false; g.add(pane);
   const pane2 = slab(1.93, 3.18, -2.12, 1.96, 5.3, -0.9, glass); pane2.castShadow = false; g.add(pane2);
   g.add(tube(plumb([[2.45, 5.85, -1.55], [2.45, 5.2, -1.55]], 0.05), 0.02, M.steel()));
   g.add(cyl(0.17, 0.035, M.steel(), SHOWER_AT.x, 5.17, SHOWER_AT.z, 40));
-  g.add(slab(0.3, 3.12, -2.12, 1.45, 3.95, -1.6, clay, 0.02), cyl(0.2, 0.08, M.paint("#FAFAF8", 0.25), 0.88, 3.99, -1.86, 32));
-  g.add(slab(0.4, 4.3, -2.14, 1.35, 5.2, -2.12, M.paint("#A9B6C2", 0.08)));
+  g.add(slab(0.3, 3.12, -2.1, 1.45, 3.95, -1.6, furn, 0.02), cyl(0.2, 0.08, M.paint("#FAFAF8", 0.25), 0.88, 3.99, -1.86, 32));
+  g.add(slab(0.4, 4.3, -2.11, 1.35, 5.2, -2.09, M.paint("#9FB0BF", 0.06)));
   // ceiling cassettes (AVITOR indoor units)
   const cassettes = [V(-1.5, 2.86, -0.3), V(1.55, 2.86, -0.6), V(-1.6, 5.81, 0.35)];
   for (const p of cassettes) {
@@ -325,7 +355,7 @@ export function buildToken(kind: Glyph, color: THREE.Color): Token {
   for (const geo of glyphShapes(kind)) gg.add(new THREE.Mesh(geo, glyph));
   inner.add(glow(gg));
   g.add(inner);
-  const halo = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), new THREE.MeshBasicMaterial({map: radial([[0, `rgba(${Math.round(color.r * 255)},${Math.round(color.g * 255)},${Math.round(color.b * 255)},0.35)`], [1, "rgba(0,0,0,0)"]]),
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 2.5), new THREE.MeshBasicMaterial({map: radial([[0, `rgba(${Math.round(color.r * 255)},${Math.round(color.g * 255)},${Math.round(color.b * 255)},0.35)`], [1, "rgba(0,0,0,0)"]]),
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false}));
   halo.position.z = -0.2; g.add(halo);
   return {group: g, fade: prepFade(g), inner};
@@ -392,3 +422,30 @@ export function buildVRF() {
 
 export {flowPipe, particles, stream};
 export type {Flow, Particles};
+
+/* ================================================================ garden: lawn, deck, gravel path, hedges, trees, stepping stones */
+export function buildGarden() {
+  const g = new THREE.Group();
+  const lawn = new THREE.Mesh(new THREE.CircleGeometry(11, 96), M.grass());
+  (lawn.material as THREE.MeshStandardMaterial).transparent = true;
+  (lawn.material as THREE.MeshStandardMaterial).alphaMap = radial([[0, "#ffffff"], [0.62, "#ffffff"], [1, "#000000"]], 512);
+  lawn.rotation.x = -Math.PI / 2; lawn.position.y = 0.006; lawn.receiveShadow = true; g.add(lawn);
+  const deck = M.oak("#9C7752");
+  g.add(slab(-3.4, 0, 2.4, -0.2, 0.12, 4.0, deck));                                   // deck off the living room
+  g.add(slab(0.2, 0.0, 2.45, 1.4, 0.03, 9.5, M.gravel()));                            // gravel path to the door
+  for (let i = 0; i < 6; i++) g.add(slab(0.35, 0.02, 3.0 + i * 1.05, 1.25, 0.06, 3.55 + i * 1.05, M.stone("#A39C91")));
+  const hedge = M.leaf("#3E5539");
+  for (const [x0, z0, x1, z1, h] of [[-7.5, -3.2, -4.2, -2.4, 1.1], [4.4, -3.2, 7.6, -2.4, 1.1], [-7.4, -2.4, -6.6, 3.5, 0.9], [6.8, -2.4, 7.6, 2.0, 0.9]] as number[][])
+    g.add(slab(x0, 0, z0, x1, h, z1, hedge, 0.3));
+  const tree = (x: number, z: number, s: number, c: string) => {
+    const t = new THREE.Group();
+    t.add(cyl(0.09 * s, 1.6 * s, M.paint("#5A4636", 0.9), 0, 0.8 * s, 0, 12));
+    const leaf = M.leaf(c);
+    for (const [dx, dy, dz, r] of [[0, 2.2, 0, 1.0], [0.55, 1.9, 0.2, 0.7], [-0.5, 2.0, -0.2, 0.75], [0.1, 2.75, 0.1, 0.65], [-0.2, 2.5, 0.45, 0.55]])
+      t.add(sphere(r * s, leaf, dx * s, dy * s, dz * s));
+    t.position.set(x, 0, z); g.add(t);
+  };
+  tree(-6.2, -4.4, 1.25, "#4F6A49"); tree(6.0, -4.6, 1.1, "#5A7651"); tree(-5.6, 3.6, 0.8, "#647F5A");
+  for (const [x, z] of [[-1.0, 3.2], [-2.6, 3.4]] as number[][]) g.add(cyl(0.22, 0.45, M.paint("#B9674A", 0.8), x, 0.34, z, 24), sphere(0.32, M.leaf("#5E7A57"), x, 0.82, z));
+  return {group: g, fade: prepFade(g)};
+}
