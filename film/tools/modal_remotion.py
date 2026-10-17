@@ -38,18 +38,38 @@ def render_slice(a: int, b: int, comp: str, conc: int) -> bytes:
         return f.read()
 
 
+@app.function(image=image, cpu=CPU, memory=16384, timeout=3000, max_containers=8, scaledown_window=2)
+def render_group(rs: list, comp: str, conc: int) -> list:
+    """several short ranges in one container: one boot instead of one per range"""
+    return [render_slice.local(a, b, comp, conc) for a, b in rs]
+
+
 @app.local_entrypoint()
-def main(comp: str, frames: int, out: str, chunk: int = 600, conc: int = 12, start: int = 0):
-    slices = [(a, min(a + chunk, frames) - 1) for a in range(start, frames, chunk)]
+def main(comp: str, frames: int, out: str, chunk: int = 600, conc: int = 12, start: int = 0, ranges: str = ""):
+    if ranges:                                   # "a-b,c-d": patch only these frame ranges (each written as its own file)
+        slices = [tuple(int(v) for v in r.split("-")) for r in ranges.split(",")]
+    else:
+        slices = [(a, min(a + chunk, frames) - 1) for a in range(start, frames, chunk)]
     print(f"{len(slices)} slices of ~{chunk} frames")
     tmp = tempfile.mkdtemp()
     paths = []
-    for (a, b), data in zip(slices, render_slice.map([s[0] for s in slices], [s[1] for s in slices], [comp] * len(slices), [conc] * len(slices))):
+    if ranges:
+        groups = [slices[i::4] for i in range(4)]
+        results = [x for grp, datas in zip(groups, render_group.map(groups, [comp] * 4, [conc] * 4)) for x in zip(grp, datas)]
+    else:
+        results = zip(slices, render_slice.map([s[0] for s in slices], [s[1] for s in slices], [comp] * len(slices), [conc] * len(slices)))
+    for (a, b), data in results:
         p = os.path.join(tmp, f"s{a:05d}.mp4")
         with open(p, "wb") as f:
             f.write(data)
         paths.append(p)
         print("slice", a, b, len(data) // 1024, "KB", flush=True)
+    if ranges:
+        os.makedirs(out, exist_ok=True)
+        for p in paths:
+            os.replace(p, os.path.join(out, os.path.basename(p)))
+        print("PATCHES", out)
+        return
     lst = os.path.join(tmp, "list.txt")
     with open(lst, "w") as f:
         f.writelines(f"file '{p}'\n" for p in paths)

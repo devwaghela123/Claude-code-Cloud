@@ -241,8 +241,9 @@ function scene(s: Scene, t: number): S {
       const water = W("only", 0.3), every = W("every", 0.5), war = W(["three", "3"], 0.75, 1);
       const hk = sm(t, 0.0, 1.0) * (1 - sm(t, every - 0.3, 0.8));
       st.house = hk; st.houseY = -0.4 * (1 - sm(t, 0, 1.2)) - 4.5 * sm(t, every - 0.3, 0.9); st.xray = 0.7 * sm(t, water - 0.6, 0.8);
-      st.unitO = hk; st.unit = [...ROOF_UNIT]; st.tankO = hk; st.pool = 1;
-      st.sup = 1; st.supO = hk; st.hot = 1; st.hotO = hk; st.out = 1; st.outO = hk; st.fill = 0.8;
+      const up = sm(t, 0.9, 0.4) * hk;           // unit and tank appear once the house is standing
+      st.unitO = up; st.unit = [...ROOF_UNIT]; st.tankO = up; st.pool = 1;
+      st.sup = 1; st.supO = up; st.hot = 1; st.hotO = up; st.out = 1; st.outO = up; st.fill = 0.8;
       st.water = sm(t, water - 0.4, 0.8);
       st.coolMotes = hk * 0.8; st.cool = [0.12, 0.1, 0.12, 0].map((v) => v * hk);
       st.three = sm(t, every - 0.1, 0.8); st.threeRise = ease((t - war + 0.6) / 1.4);
@@ -269,7 +270,7 @@ function scene(s: Scene, t: number): S {
       break;
     }
   }
-  if (!HOUSE_SCENES.has(s.name)) st.houseY = -4.5;   // off-stage, the home sinks into the floor
+  if (!HOUSE_SCENES.has(s.name)) st.houseY = -9.0;   // off-stage, the home sinks into the floor
   return st;
 }
 const HOUSE_SCENES = new Set(["intro", "waste", "twice", "both", "how1", "how2", "how3", "temps", "promise", "close"]);

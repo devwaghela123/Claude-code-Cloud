@@ -253,7 +253,7 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
   w.skyMat.uniforms.band.value.copy(band).multiplyScalar(sk); w.skyMat.uniforms.opacity.value = 1;
   w.sky.visible = true;
   (scene.fog as THREE.Fog).color.copy(hor).multiplyScalar(0.82 * sk);
-  w.garden.fade(clamp(st.house * 2.6) * dk);
+  w.garden.fade((st.house > 0.002 ? 1 : 0) * dk);
   const sa = lerp(2.3, -0.25, clamp(st.dayPhase / 0.6));
   w.sun.position.set(Math.cos(sa) * 34, Math.sin(sa) * 24 + 2, -40); w.sun.lookAt(st.cam[0], st.cam[1], st.cam[2]);
   (w.sun.material as THREE.MeshBasicMaterial).opacity = st.sky * clamp(1 - st.dayPhase / 0.6) * dk;
@@ -271,7 +271,7 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
   // home
   const hk0 = st.house * dk;
   w.hs.position.y = st.houseY;
-  w.house.fade(clamp(st.house * 2.6) * dk);   // solid early: the rise and the sink carry the transition, not a see-through fade
+  w.house.fade((st.house > 0.002 ? 1 : 0) * dk);   // solid at once: it rises out of the ground, never a see-through fade   // solid early: the rise and the sink carry the transition, not a see-through fade
   const tints = [w.house.tint.living, w.house.tint.kitchen, w.house.tint.bed, w.house.tint.bath];
   tints.forEach((m, i) => m.color.copy(C.blue).multiplyScalar(st.cool[i] * 0.22).add(C.amber.clone().multiplyScalar(st.warm[i] * 0.22)).multiplyScalar(st.house));
   w.house.lamps.forEach((l, i) => {
