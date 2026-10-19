@@ -65,8 +65,8 @@ def d1():
             ap = path_poly(c, arrow_poly(w / 2 + dx, 3.9, w / 2 + dx * 1.12, 7.6, 0.42, 1.25, 0.95))
             grad_path(c, ap, 0, 3.9, 0, 7.6, ["blue", "ice"])
         text(c, "AIR OUT", w / 2, 2.55, 44, "SFB", "white", track=0.04)
-        text(c, "Keep the top clear", w / 2, 1.85, 15, "SFR", "mist")
-        text(c, "Do not block airflow", w / 2, 1.25, 15, "SFR", "mist")
+        text(c, "Keep the top clear.", w / 2, 1.8, 18, "SFR", "mist")
+        text(c, "Do not block airflow.", w / 2, 1.15, 18, "SFR", "mist")
 
     def both(c, b, w=16, h=7.5):
         bg_grad(c, w, h, b, nav)
@@ -74,9 +74,9 @@ def d1():
         arc_arrow(c, cx, cy, r, 200, 345, 0.42, "cyan", head=0.75)
         arc_arrow(c, cx, cy, r, 20, 165, 0.42, "red", head=0.75)
         icons.snowflake(c, cx - 0.62, cy, 0.5, "ice"); icons.drop(c, cx + 0.62, cy, 0.95, "amber")
-        text(c, "Cool rooms.", 7.0, 4.85, 50, "SFB", "ice", align="l")
-        text(c, "Hot water.", 7.0, 3.3, 50, "SFB", "amber", align="l")
-        text(c, "Both at the same time.", 7.0, 1.75, 34, "SFM", "white", align="l")
+        text(c, "COOL ROOMS  ·  HOT WATER", 7.0, 5.15, 17, "SFM", "ice", align="l", track=0.14)
+        text(c, "Both at", 7.0, 3.55, 62, "SFB", "white", align="l")
+        text(c, "the same time.", 7.0, 2.2, 62, "SFB", "amber", align="l")
 
     def pct(c, b, w=6.5, h=6.5):
         bg_grad(c, w, h, b, nav, vertical=True)
@@ -109,7 +109,7 @@ def d1():
             y = h - 2.75 - i * 1.95
             {"snow": lambda: icons.snowflake(c, 1.15, y + 0.3, 0.45, col), "sun": lambda: icons.sun(c, 1.15, y + 0.3, 0.5, col),
              "drop": lambda: icons.drop(c, 1.15, y + 0.3, 0.95, col)}[ic]()
-            text(c, lab, 2.1, y + 0.55, 15, "SFR", "mist", align="l")
+            text(c, lab, 2.1, y + 0.55, 17, "SFR", "mist", align="l")
             text(c, val, 2.05, y - 0.35, 44, "SFB", col, align="l")
             if i < 3:
                 p = c.beginPath(); p.moveTo(0.7 * IN, (y - 0.75) * IN); p.lineTo((w - 0.7) * IN, (y - 0.75) * IN); stroke_path(c, p, "navy2", 1.0)
@@ -121,8 +121,8 @@ def d1():
         text(c, "comprehensive warranty*", 3.2, 1.75, 22, "SFM", "white", align="l")
         p = c.beginPath(); p.moveTo(10.0 * IN, 1.0 * IN); p.lineTo(10.0 * IN, 4.0 * IN); stroke_path(c, p, "navy2", 1.2)
         icons.phone(c, 10.9, 2.75, 1.0, "white")
-        text(c, "Service & enquiries", 11.6, 3.05, 13, "SFR", "mist", align="l")
-        text(c, PHONE, 11.6, 2.2, 22, "SFB", "white", align="l")
+        text(c, "Service & enquiries", 11.6, 3.1, 16, "SFR", "mist", align="l")
+        text(c, PHONE, 11.6, 2.15, 26, "SFB", "white", align="l")
         text(c, "*T&C apply", w - 0.45, 0.45, 8.5, "SFR", "mist", align="r")
 
     def clear(c, b, w=12, h=5):
@@ -130,7 +130,7 @@ def d1():
         for (x0, x1) in ((3.0, 0.8), (9.0, 11.2)):
             fill_path(c, path_poly(c, arrow_poly(x0, h / 2, x1, h / 2, 0.3, 1.0, 0.7)), "amber")
         text(c, "KEEP CLEAR", w / 2, 2.65, 34, "SFB", "white", track=0.06)
-        text(c, "Leave open space around the unit", w / 2, 1.8, 13, "SFR", "mist")
+        text(c, "Leave open space around the unit", w / 2, 1.7, 18, "SFR", "mist")
 
     S = [
         Sticker("S01", "Brand", 17, 6, ("rrect", 0.6), logo_st, at=(1.5, 29.0)),
@@ -182,7 +182,7 @@ def d2():
         for k, dx in enumerate((-1.7, -0.55, 0.55, 1.7)):
             hair(c, w / 2 + dx, 3.6, w / 2 + dx * 1.25, 7.9 - abs(dx) * 0.35, ["ice", "blue"], 0.1)
         text(c, "Air out", w / 2, 2.0, 40, "SFB", ink)
-        text(c, "Please keep the top clear", w / 2, 1.2, 14, "SFR", "grey")
+        text(c, "Please keep the top clear", w / 2, 1.15, 17, "SFR", "grey")
 
     def both(c, b, w=18, h=6):
         card(c, w, h, b)
@@ -237,7 +237,7 @@ def d2():
             hair(c, r + ca * 0.9, r + 0.35 + sa * 0.9, r + ca * 2.2, r + 0.35 + sa * 2.2, ["mist", "amber"], 0.1)
         text(c, "Keep", r, r + 0.5, 22, "SFB", ink)
         text(c, "clear", r, r + 0.0, 22, "SFB", ink)
-        text(c, "Do not block airflow", r, 0.55, 10, "SFR", "grey")
+        text(c, "Do not block airflow", r, 0.6, 12, "SFR", "grey")
 
     S = [
         Sticker("S01", "Brand", 16, 6, ("rrect", 3.0), logo_st, at=(10.0, 29.0)),
@@ -287,7 +287,7 @@ def d3():
             grad_path(c, path_rrect(c, -b, -b, w + 2 * b, h + 2 * b, 0), 0, 0, 0, h, ["navy", "blue", "ice"], [0, 0.6, 1])
             text(c, "AIR", w / 2, 3.3, 46, "SFB", "white", track=0.05)
             text(c, "OUT", w / 2, 1.6, 46, "SFB", "white", track=0.05)
-            text(c, "keep clear", w / 2, 0.75, 12, "SFR", "white")
+            text(c, "KEEP CLEAR", w / 2, 0.75, 15, "SFM", "white")
         return Sticker("", "", w, h, ("poly", pts[::-1] if False else pts, 0.2), draw)
 
     def banner(w=18, h=6.5):
@@ -504,7 +504,7 @@ def d5():
         stripes(c, -b, -b, w + 2 * b, h + 2 * b, "navy", "amber", k=0.9)
         fill_path(c, path_rrect(c, 0.9, 0.9, w - 1.8, h - 1.8, 0.2), "white")
         text(c, "KEEP CLEAR", w / 2, 2.4, 40, "SFB", "navy", track=0.1)
-        text(c, "OPEN SPACE AROUND THE UNIT", w / 2, 1.45, 12, "SFM", "grey", track=0.25)
+        text(c, "OPEN SPACE AROUND THE UNIT", w / 2, 1.4, 15, "SFM", "grey", track=0.2)
 
     def both(c, b, w=10, h=8):
         bg(c, w, h, b, "white")

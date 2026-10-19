@@ -1,5 +1,5 @@
 """Build the five sticker drafts.
-  SF_TTF_DIR=<dir with SF-BOLD/MEDIUM/REGULAR.ttf> python make.py <out_dir>
+  python make.py <out_dir>        (fonts: ./fonts, Archivo + Inter, OFL)
 Per draft: <n>_<name>.pdf  (page 1: 36 x 36 in placement guide at 100%; then one page per sticker at 100%
 with 0.125 in bleed, CutContour die line, crop marks) and <n>_<name>_preview.png."""
 import os

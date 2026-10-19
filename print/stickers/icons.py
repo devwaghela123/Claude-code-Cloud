@@ -79,6 +79,8 @@ def phone(c, cx, cy, h, color):
 def text_on_circle(c, s, cx, cy, r, size, font, color, start_deg=90, track=0.0, inward=False, full=False):
     """characters laid clockwise around a circle starting at start_deg (inches; size in pt); full=True spreads them round the whole ring"""
     from reportlab.pdfbase import pdfmetrics
+    from kit import _face
+    font = _face(font, size)
     widths = [pdfmetrics.stringWidth(ch, font, size) / IN + track * size / IN for ch in s]
     if full:
         extra = (2 * math.pi * r - sum(widths)) / len(s)

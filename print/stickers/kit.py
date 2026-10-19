@@ -35,19 +35,37 @@ INK = {
 }
 CUT = CMYKColorSep(0, 1, 0, 0, spotName="CutContour")   # die line, spot colour every sticker printer recognises
 
-# ---------------------------------------------------------------- fonts (SF Pro converted to TrueType outlines)
-FONT_DIR = os.environ.get("SF_TTF_DIR", "")
-for name, file in (("SFB", "SF-BOLD.ttf"), ("SFM", "SF-MEDIUM.ttf"), ("SFR", "SF-REGULAR.ttf")):
+# ---------------------------------------------------------------- type system (open-licensed, OFL)
+# Display: Archivo — semi-expanded / expanded cuts echo the wide AVITOR wordmark and read like engineered signage.
+# Text: Inter — built for small sizes. Roles stay the same names the drafts use: SFB (headline), SFM (label), SFR (text).
+FONT_DIR = os.environ.get("FONT_DIR", os.path.join(HERE, "fonts"))
+_FACES = {
+    "HEAD": "Archivo-800-semi-expanded.ttf", "HEADX": "Archivo-900-expanded.ttf", "LABEL": "Archivo-600-semi-expanded.ttf",
+    "TEXT": "Inter-400-normal.ttf", "TEXTM": "Inter-500-normal.ttf", "TEXTB": "Inter-600-normal.ttf",
+}
+for name, file in _FACES.items():
     pdfmetrics.registerFont(TTFont(name, os.path.join(FONT_DIR, file)))
 
 
-def text(c, s, x, y, size, font="SFB", color="white", align="c", track=0.0):
-    """x, y in inches; size in points; track = letter spacing in em."""
+def _face(font, size):
+    """optical sizing: headline/label faces below ~14 pt hand over to Inter, which stays crisp small"""
+    if font == "SFB": return "HEAD" if size >= 13 else "TEXTB"
+    if font == "SFM": return "LABEL" if size >= 14 else "TEXTM"
+    if font == "SFR": return "TEXT"
+    return font
+
+
+def text(c, s, x, y, size, font="SFB", color="white", align="c", track=None):
+    """x, y in inches; size in points; track = letter spacing in em (default: tighter for big headlines,
+    open for small all-caps labels)."""
+    face = _face(font, size)
+    if track is None:
+        track = -0.015 if (face == "HEAD" and size >= 40) else (0.08 if (s.isupper() and size < 24) else 0.0)
     c.setFillColor(INK[color] if isinstance(color, str) else color)
-    w = pdfmetrics.stringWidth(s, font, size) + track * size * max(0, len(s) - 1)
+    w = pdfmetrics.stringWidth(s, face, size) + track * size * max(0, len(s) - 1)
     x0 = x * IN - (w / 2 if align == "c" else (w if align == "r" else 0))
     t = c.beginText(x0, y * IN)
-    t.setFont(font, size)
+    t.setFont(face, size)
     t.setCharSpace(track * size)
     t.textOut(s)
     c.drawText(t)
@@ -55,7 +73,7 @@ def text(c, s, x, y, size, font="SFB", color="white", align="c", track=0.0):
 
 
 def fit_size(s, font, max_w_in, size):
-    w = pdfmetrics.stringWidth(s, font, size) / IN
+    w = pdfmetrics.stringWidth(s, _face(font, size), size) / IN
     return size if w <= max_w_in else size * max_w_in / w
 
 

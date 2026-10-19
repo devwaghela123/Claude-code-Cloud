@@ -13,12 +13,16 @@ Every sticker is at least 5 × 5 in. Files in `out/`:
 ## Print specs (each PDF)
 - Page 1: placement guide, 36 × 36 in panel at 100 % (dashed grid = 6 in).
 - One page per sticker at 100 %: artwork to **0.125 in bleed**, die line as spot colour **`CutContour`** (overprint), crop marks, slug line.
-- Colours are CMYK; fonts embedded (SF Pro Display); everything vector.
+- Colours are CMYK; fonts embedded; everything vector.
+
+## Typography
+- **Archivo** (semi-expanded ExtraBold / SemiBold) for headlines, numbers and tracked uppercase labels — its wide, engineered
+  forms echo the AVITOR wordmark and read like equipment signage.
+- **Inter** for anything under ~14 pt (fine print, notes) — built to stay crisp small.
+- Both are SIL Open Font License fonts (free for commercial print); the TTFs ship in `fonts/`.
 - Recommended: printable white vinyl (outdoor, UV-laminated, matte or gloss), kiss-cut / die-cut on `CutContour`.
 
 ## Rebuild
 ```
-python otf2ttf.py SFPRODISPLAYBOLD.OTF SF-BOLD.ttf   # (and MEDIUM, REGULAR)
-SF_TTF_DIR=<ttf dir> python make.py out
+python make.py out        # needs reportlab + pymupdf; fonts read from ./fonts
 ```
-Note: SF Pro is Apple's font; for printed commercial material switch to a licensed or open font (e.g. Inter) before final production.
