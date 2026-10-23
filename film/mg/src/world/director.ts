@@ -27,6 +27,9 @@ export type S = {
   three: number; threeRise: number;
   dark: number;                 // global darkness (one more thing)
   xray: number;                 // dim the clay so the flows carry the story
+  heat: number; warmMotes: number;                  // heater mode: supply runs warm, warm air falls from the cassettes
+  floorH: number; poolB: number; poolH: number; showerB: number; cabinB: number; site: number[];   // the estate (build 0..1, heat, lines)
+  homes: number[];              // flat, bungalow, villa, row houses, penthouse
 };
 
 const Z6 = [0, 0, 0, 0, 0, 0];
@@ -41,10 +44,12 @@ const BASE: S = {
   loops: 0, showers: 0, showersK: 0, cols: 0, colL: 0, colR: 0, ghost: 0, rings: 0, ringF: [0, 0, 0],
   sky: 1, dayPhase: 0.7, rain: 0, snow: 0, sunny: 0,
   vrf: 0, vrfLine: 0, cmpUnit: 0, cmp: [...Z6], bld: [...Z6], units5: [0, 0, 0, 0, 0], three: 0, threeRise: 0, dark: 0, xray: 0,
+  heat: 0, warmMotes: 0, floorH: 0, poolB: 0, poolH: 0, showerB: 0, cabinB: 0, site: [0, 0, 0], homes: [0, 0, 0, 0, 0],
 };
 export const ROOF_UNIT = [1.45, 6.1, -1.0, 1.9, 0];
 const HOUSE_CAM = [10.6, 6.6, 21.0, 0.3, 4.15, 0, 30];
 const XRAY_CAM = [8.6, 6.4, 19.6, 0.15, 4.75, 0, 30];
+export const HOME_X = [-7.4, -3.7, 0, 3.7, 7.4];
 const HOUSE_LOW = [10.6, 6.9, 21.8, 0.3, 5.15, 0, 30];   // house sits lower: room for two title lines
 
 const on = (t: number, t0: number, d = 0.8) => ease((t - t0) / d);
@@ -121,13 +126,16 @@ function scene(s: Scene, t: number): S {
     case "both": {
       st.house = sm(t, 0.0, 0.9); st.houseY = -0.6 * (1 - ease(t / 1.4)); st.unitO = 1; st.unit = [...ROOF_UNIT]; st.tankO = 1;
       st.xray = 0.55 * sm(t, 0.6, 1.0); st.flowSpd = 1.3;
-      const c0 = 1.1, h0 = 2.7, b0 = 4.3;
+      const c0 = W("cools", 0.07), h0 = W("hot", 0.3), b0 = W("both", 0.54), built = W("built", 0.96), eff = W(["effortlessly"], 0.7);
       st.sup = clamp((t - c0 + 0.3) / 1.4); st.supO = 1;
       st.coolMotes = sm(t, c0 + 0.4, 0.8); st.cool = [0.24, 0.18, 0.24, 0].map((v) => v * sm(t, c0 + 0.4, 1.0));
       st.hot = clamp((t - h0 + 0.3) / 0.9); st.hotO = 1; st.fill = 0.25 + 0.6 * smooth((t - h0) / 2.5);
       st.out = clamp((t - h0 - 0.4) / 1.0); st.outO = 1;
       st.shower = sm(t, h0 + 0.9, 0.6); st.warm = [0, 0, 0, 0.3 * st.shower];
-      st.cam = camLerp(camLerp([3.0, 6.0, 20.5, 0.3, 4.9, 0, 30], XRAY_CAM, smooth(t / 2.2)), [9.4, 6.2, 18.2, 0.25, 4.85, 0, 30], smooth((t - b0) / (d - b0)));
+      st.flowSpd = 1.3 + 0.6 * sm(t, b0 - 0.3, 0.8);                   // both at the same time: everything runs together
+      st.led = 0;
+      const wide = [10.0, 6.6, 19.6, 0.25, 5.5, 0, 30], roof = [7.0, 8.0, 14.2, 0.6, 7.3, -0.9, 30];
+      st.cam = camLerp(camLerp(camLerp([3.0, 6.0, 20.5, 0.3, 4.9, 0, 30], XRAY_CAM, smooth(t / 2.2)), wide, smooth((t - b0 + 0.6) / 2.0)), roof, smooth((t - eff) / (built - eff + 1.2)));
       break;
     }
     case "how1":
@@ -169,6 +177,52 @@ function scene(s: Scene, t: number): S {
       st.cam = camLerp(camLerp([-1.0, 2.3, 9.8, -1.2, 1.9, 0, 30], [-0.6, 2.0, 8.6, -1.0, 1.9, 0, 30], smooth(t / ten)),
         [0, 2.6, 13.5, 0, 2.3, 0, 30], smooth((t - ten + 0.6) / 1.4));
       void showers;
+      break;
+    }
+    case "heater": {
+      st.house = 1; st.unitO = 1; st.unit = [...ROOF_UNIT]; st.tankO = 1; st.fill = 0.8;
+      const win = W("winter", 0.05), wm = W("warms", 0.26), ht = W("heater", 0.62);
+      st.dayPhase = 1.0; st.night = 1; st.sky = 1;
+      st.snow = sm(t, win - 0.2, 1.0);
+      st.heat = sm(t, wm - 0.4, 1.0); st.led = st.heat;
+      st.sup = 1; st.supO = 0.9; st.ret = 1; st.retO = 0.5 * st.heat; st.flowSpd = 1.2;
+      st.warmMotes = sm(t, wm, 1.0);
+      const w = 0.3 * sm(t, wm, 1.4);
+      st.warm = [w, w * 0.8, w, w * 0.7]; st.cool = [0, 0, 0, 0];
+      st.xray = 0.25;
+      st.cam = camLerp(HOUSE_LOW, [8.6, 6.0, 18.0, -0.4, 4.6, 0, 30], smooth((t - 0.3) / (d - 0.3)));
+      void ht;
+      break;
+    }
+    case "property": {
+      st.house = 1; st.unitO = 1; st.unit = [...ROOF_UNIT]; st.tankO = 1; st.fill = 0.8;
+      st.dayPhase = 0.72; st.night = 0.55; st.sky = 1;
+      st.sup = 1; st.supO = 0.7; st.hot = 1; st.hotO = 0.8; st.out = 1; st.outO = 0.6; st.flowSpd = 1.3;
+      st.cool = [0, 0, 0, 0]; st.warm = [0.08, 0.06, 0.08, 0.08]; st.xray = 0.2;
+      const fl = W("floors", 0.2), pl = W("pool", 0.42), hw = W("hot", 0.55), any = W("anywhere", 0.76);
+      st.floorH = sm(t, fl - 0.3, 0.9) * (1 - 0.5 * sm(t, pl, 1.0));
+      st.poolB = ease((t - 0.3) / 1.2); st.cabinB = ease((t - 0.6) / 1.2); st.showerB = ease((t - 0.45) / 1.2);
+      st.poolH = sm(t, pl - 0.2, 1.0);
+      st.site = [clamp((t - pl + 0.4) / 1.1), clamp((t - hw) / 1.4), clamp((t - hw - 0.5) / 1.4)];
+      const est = [12.5, 11.5, 22.5, -0.6, 3.4, 1.8, 32], room = [4.6, 3.2, 11.4, -1.4, 0.7, -0.2, 30], poolc = [11.2, 4.6, 13.2, 3.4, 0.2, 4.0, 30],
+        aerial = [9.5, 15.5, 22.0, -0.8, 4.4, 0.6, 34];
+      st.cam = camLerp(camLerp(camLerp(camLerp(HOUSE_LOW, est, smooth(t / 1.4)), room, smooth((t - fl + 1.0) / 1.5)), poolc, smooth((t - pl + 0.7) / 1.5)), aerial, smooth((t - hw + 0.4) / 2.2));
+      break;
+    }
+    case "fits": {
+      st.pool = 1;
+      const words = [["flats"], ["bungalows"], ["villas"], ["row"], ["penthouses"]];
+      const fbs = [0.0, 0.14, 0.27, 0.41, 0.55];
+      const ts = words.map((w, i) => W(w, fbs[i]));
+      const av = W(["avitor", "avatar"], 0.73);
+      st.homes = ts.map((tt) => ease((t - tt + 0.35) / 0.9));
+      let cx = HOME_X[0];
+      for (let i = 0; i < 5; i++) cx = lerp(cx, HOME_X[i], smooth((t - ts[i] + 0.4) / 0.9));
+      const k = smooth((t - av + 0.5) / 1.4);
+      const hy = [3.0, 1.0, 1.6, 1.3, 3.2];
+      let ty = hy[0];
+      for (let i = 0; i < 5; i++) ty = lerp(ty, hy[i], smooth((t - ts[i] + 0.4) / 0.9));
+      st.cam = camLerp([cx + 1.3, ty + 1.4, 12.0, cx, ty, 0, 30], [0, 4.6, 25.0, 0, 2.3, 0, 30], k);
       break;
     }
     case "power": {
@@ -238,7 +292,7 @@ function scene(s: Scene, t: number): S {
       st.cam = [0, 1.8, 10.5, 0, 1.3, 0, 30];
       break;
     case "promise": {
-      const water = W("only", 0.3), every = W("every", 0.5), war = W(["three", "3"], 0.75, 1);
+      const water = W("only", 0.3), every = W("every", 0.5), war = W(["three", "3"], 0.63);
       const hk = sm(t, 0.0, 1.0) * (1 - sm(t, every - 0.3, 0.8));
       st.house = hk; st.houseY = -0.4 * (1 - sm(t, 0, 1.2)) - 4.5 * sm(t, every - 0.3, 0.9); st.xray = 0.7 * sm(t, water - 0.6, 0.8);
       const up = sm(t, 0.9, 0.4) * hk;           // unit and tank appear once the house is standing
@@ -273,7 +327,7 @@ function scene(s: Scene, t: number): S {
   if (!HOUSE_SCENES.has(s.name)) st.houseY = -9.0;   // off-stage, the home sinks into the floor
   return st;
 }
-const HOUSE_SCENES = new Set(["intro", "waste", "twice", "both", "how1", "how2", "how3", "temps", "promise", "close"]);
+const HOUSE_SCENES = new Set(["intro", "waste", "twice", "both", "heater", "property", "how1", "how2", "how3", "temps", "promise", "close"]);
 
 function mix(a: any, b: any, k: number): any {
   if (typeof a === "number") return a + ((b ?? a) - a) * k;

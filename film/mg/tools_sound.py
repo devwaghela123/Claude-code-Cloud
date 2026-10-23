@@ -24,7 +24,7 @@ def word_at(scene, words, frac):
 
 
 whooshes = [s["start"] - 0.35 for s in TL["scenes"][1:] if s["name"] not in ("omt", "again")]
-swells = [word_at("one", {"avitor", "avatar", "aviator"}, 0.9) - 0.05, sc["both"]["start"] + 4.25,
+swells = [word_at("one", {"avitor", "avatar", "aviator"}, 0.9) - 0.05, word_at("both", {"both"}, 0.54) - 0.05,
           word_at("promise", {"three", "3"}, 0.75) - 0.4, word_at("close", {"doesn't", "doesnt"}, 0.75) + 1.75]
 
 ins, fl, labels = [], [], []

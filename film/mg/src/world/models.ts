@@ -449,3 +449,164 @@ export function buildGarden() {
   for (const [x, z] of [[-1.0, 3.2], [-2.6, 3.4]] as number[][]) g.add(cyl(0.22, 0.45, M.paint("#B9674A", 0.8), x, 0.34, z, 24), sphere(0.32, M.leaf("#5E7A57"), x, 0.82, z));
   return {group: g, fade: prepFade(g)};
 }
+
+/* ================================================================ the estate: what hot water reaches beyond the house
+   underfloor heating in the rooms, a raised pool, an outdoor shower and a guest cabin. Each piece grows out of the ground. */
+function serpentine() {
+  const c = document.createElement("canvas"); c.width = c.height = 512;
+  const x = c.getContext("2d")!;
+  x.lineCap = "round"; x.lineJoin = "round";
+  for (const [w, a] of [[26, 0.16], [12, 0.45], [5, 1.0]] as [number, number][]) {
+    x.strokeStyle = `rgba(255,255,255,${a})`; x.lineWidth = w;
+    x.beginPath(); x.moveTo(32, 24);
+    for (let i = 0; i < 8; i++) { const y = 24 + i * 62; x.lineTo(480, y); x.arc(480, y + 31, 31, -Math.PI / 2, Math.PI / 2); x.lineTo(32, y + 62); if (i < 7) x.arc(32, y + 93, 31, -Math.PI / 2, Math.PI / 2, true); }
+    x.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+export function buildFloorHeat() {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshBasicMaterial({map: serpentine(), color: C.amber.clone().multiplyScalar(0.9), transparent: true, opacity: 0, blending: THREE.AdditiveBlending,
+    depthWrite: false, toneMapped: false});
+  for (const [x0, x1, z0, z1, y] of [[-2.9, -0.12, -2.08, 2.2, 0.2], [0.12, 2.9, -2.08, 2.2, 0.185], [-2.9, -0.12, -2.08, 2.2, 3.135]]) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), mat);
+    m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2); m.renderOrder = 6; g.add(m);
+  }
+  glow(g);
+  return {group: g, set: (o: number, t: number) => { g.visible = o > 0.003; mat.opacity = o * (0.8 + 0.2 * Math.sin(t * 2.2)); }};
+}
+
+export const POOL = {x0: 2.2, x1: 5.9, z0: 3.0, z1: 5.7, h: 0.34};
+export const SHOWER_OUT = V(-3.0, 0, 5.3);
+export const CABIN = {x0: -6.3, x1: -4.3, z0: -0.6, z1: 1.4};
+export function buildEstate() {
+  const parts: {g: THREE.Group; fade: (o: number) => void}[] = [];
+  const part = (fill: (g: THREE.Group) => void) => { const g = new THREE.Group(); fill(g); parts.push({g, fade: prepFade(g)}); return g; };
+  // raised pool: stone coping, deep teal water lit from inside, warm wisps above
+  let water!: THREE.MeshStandardMaterial, caust!: THREE.MeshBasicMaterial;
+  const pool = part((g) => {
+    const {x0, x1, z0, z1, h} = POOL;
+    const cope = M.stone("#CFC8BC");
+    g.add(slab(x0, 0, z0, x1, h, z0 + 0.22, cope), slab(x0, 0, z1 - 0.22, x1, h, z1, cope), slab(x0, 0, z0, x0 + 0.22, h, z1, cope), slab(x1 - 0.22, 0, z0, x1, h, z1, cope));
+    g.add(slab(x0 + 0.22, 0, z0 + 0.22, x1 - 0.22, 0.06, z1 - 0.22, M.paint("#2C6F7C", 0.6)));
+    water = new THREE.MeshStandardMaterial({color: "#1F8FA3", emissive: new THREE.Color("#167C93"), emissiveIntensity: 0.55, roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.94});
+    const w = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0 - 0.44, z1 - z0 - 0.44), water);
+    w.rotation.x = -Math.PI / 2; w.position.set((x0 + x1) / 2, h - 0.04, (z0 + z1) / 2); g.add(w);
+    const cc = document.createElement("canvas"); cc.width = cc.height = 256;
+    const cx = cc.getContext("2d")!;
+    cx.strokeStyle = "rgba(255,255,255,0.55)"; cx.lineWidth = 2.2;
+    for (let i = 0; i < 46; i++) { cx.beginPath(); const px = hash(i) * 256, py = hash(i, 1) * 256, r = 10 + hash(i, 2) * 26; cx.ellipse(px, py, r, r * 0.7, hash(i, 3) * 3, 0, Math.PI * 2); cx.stroke(); }
+    const ct = new THREE.CanvasTexture(cc); ct.wrapS = ct.wrapT = THREE.RepeatWrapping; ct.repeat.set(2.2, 1.6);
+    caust = new THREE.MeshBasicMaterial({map: ct, color: new THREE.Color("#7FE8F0"), transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false});
+    const cm = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0 - 0.44, z1 - z0 - 0.44), caust);
+    cm.rotation.x = -Math.PI / 2; cm.position.set((x0 + x1) / 2, h - 0.035, (z0 + z1) / 2); g.add(glow(cm));
+    g.add(slab(x0 - 0.5, 0, z0 - 0.4, x1 + 0.5, 0.025, z0, M.stone("#A39C91")));            // a stone apron
+    g.add(contactShadow(x1 - x0 + 1.2, z1 - z0 + 1.0, 0.6));
+    g.position.set(0, 0, 0);
+  });
+  const steam = particles(80, (i, t, o) => {
+    const ph = (hash(i) + t * 0.1) % 1;
+    o[0] = POOL.x0 + 0.4 + hash(i, 1) * (POOL.x1 - POOL.x0 - 0.8) + Math.sin(t * 0.7 + i) * 0.12; o[1] = POOL.h + ph * 1.3; o[2] = POOL.z0 + 0.4 + hash(i, 2) * (POOL.z1 - POOL.z0 - 0.8);
+    o[3] = 0.22 * Math.sin(ph * Math.PI); o[4] = 0.7 + ph * 0.9; o[5] = 1; o[6] = 0.88; o[7] = 0.76;
+  }, C.white);
+  pool.add(steam.points);
+  // outdoor shower on a stone pad by the deck
+  let showerStream!: Particles;
+  const shower = part((g) => {
+    const {x, z} = SHOWER_OUT;
+    g.add(slab(x - 0.6, 0, z - 0.6, x + 0.6, 0.05, z + 0.6, M.stone("#B9B2A6")));
+    g.add(slab(x - 0.55, 0.05, z - 0.62, x + 0.55, 2.3, z - 0.5, M.timber("#8E6443")));
+    g.add(cyl(0.03, 2.3, M.anthracite(), x, 1.2, z - 0.42, 12));
+    g.add(tube(plumb([[x, 2.3, z - 0.42], [x, 2.38, z - 0.42], [x, 2.38, z - 0.05], [x, 2.3, z - 0.05]], 0.06), 0.025, M.anthracite()));
+    g.add(cyl(0.15, 0.03, M.anthracite(), x, 2.27, z - 0.05, 32));
+    showerStream = stream(90, V(x, 2.24, z - 0.05), 2.18, 0.12, C.amber, 1.4); g.add(showerStream.points);
+  });
+  // guest cabin: timber box, anthracite roof, a warm-lit window
+  let cabinWin!: THREE.MeshBasicMaterial;
+  const cabin = part((g) => {
+    const {x0, x1, z0, z1} = CABIN;
+    g.add(slab(x0 - 0.05, 0, z0 - 0.05, x1 + 0.05, 0.12, z1 + 0.05, M.stone("#8F8A82")));
+    g.add(slab(x0, 0.12, z0, x1, 1.95, z1, M.timber("#7E5A3E")));
+    g.add(slab(x0 - 0.15, 1.95, z0 - 0.15, x1 + 0.15, 2.08, z1 + 0.15, M.anthracite()));
+    cabinWin = new THREE.MeshBasicMaterial({color: C.gold.clone().multiplyScalar(0.7), toneMapped: false});
+    g.add(slab(x1 - 0.01, 0.45, z0 + 0.35, x1 + 0.02, 1.65, z1 - 0.35, cabinWin), slab(x1 + 0.02, 0.4, z0 + 0.3, x1 + 0.05, 1.7, z1 - 0.3, M.anthracite()));
+    g.add(slab(x0 + 0.3, 0.12, z1 - 0.01, x0 + 1.0, 1.75, z1 + 0.02, M.anthracite()));
+    g.add(contactShadow(3, 3, 0.7));
+  });
+  return {pool, shower, cabin, parts, steam, showerStream, water, caust, cabinWin};
+}
+
+/* ================================================================ homes of India: flat, bungalow, villa, row houses, penthouse.
+   Real materials (render, timber, terracotta, glass), each with an AVITOR sized for it. Base at y=0, front +z. */
+export type Home = {group: THREE.Group; fade: (o: number) => void; units: Unit[]; label: string; unitAt: THREE.Vector3};
+export function buildHomes(): Home[] {
+  let wi = 0;                                                     // windows: dark glass, about half of them lit warm
+  const glassW = () => { const lit = hash(wi++, 11) > 0.45;
+    return new THREE.MeshStandardMaterial({color: "#1C2330", roughness: 0.12, metalness: 0.4, emissive: new THREE.Color(lit ? "#FFB45E" : "#3A4A66"), emissiveIntensity: lit ? 0.6 : 0.25}); };
+  const mk = (label: string, fill: (g: THREE.Group, put: (x: number, y: number, z: number, s: number, ry?: number) => void) => void): Home => {
+    const g = new THREE.Group(); const units: Unit[] = []; let at = V(0, 0, 0);
+    fill(g, (x, y, z, s, ry = 0) => { const u = buildUnit(); u.group.position.set(x, y, z); u.group.scale.setScalar(s); u.group.rotation.y = ry; g.add(u.group); units.push(u); at = V(x, y + 1.27 * s, z); });
+    g.add(contactShadow(3.4, 2.8, 0.7));
+    return {group: g, fade: prepFade(g), units, label, unitAt: at};
+  };
+  const render = (c = "#E6DFD3") => M.render(c), frame = () => M.anthracite();
+  return [
+    mk("Flats", (g, put) => {                                    // a mid-rise apartment block with balconies
+      g.add(slab(-0.9, 0, -0.7, 0.9, 5.4, 0.7, render("#DCD3C6")));
+      g.add(slab(-0.95, 5.4, -0.75, 0.95, 5.5, 0.75, frame()));
+      for (let i = 0; i < 7; i++) {
+        const y = 0.55 + i * 0.7;
+        g.add(slab(-0.82, y, 0.7, 0.82, y + 0.05, 1.05, render("#EFEAE2")));                      // balcony slab
+        g.add(slab(-0.82, y + 0.05, 1.02, 0.82, y + 0.3, 1.05, M.glass()));                        // glass rail
+        g.add(slab(-0.62, y + 0.1, 0.69, 0.1, y + 0.55, 0.71, glassW()), slab(0.25, y + 0.1, 0.69, 0.65, y + 0.55, 0.71, M.timber("#8E6443")));
+      }
+      g.add(slab(-0.3, 0, 0.7, 0.3, 0.45, 0.75, frame()));
+      put(0.5, 0.55 + 4 * 0.7 + 0.05, 0.86, 0.3);              // on one family's balcony
+    }),
+    mk("Bungalows", (g, put) => {                                // single storey, terracotta hip roof, veranda
+      g.add(slab(-1.4, 0, -0.9, 1.4, 0.12, 1.15, M.stone("#8F8A82")));
+      g.add(slab(-1.3, 0.12, -0.8, 1.3, 1.25, 0.7, render("#E9DCC6")));
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(2.05, 0.85, 4, 1), M.paint("#A9573A", 0.75));
+      roof.rotation.y = Math.PI / 4; roof.scale.set(1.0, 1, 0.78); roof.position.set(0, 1.25 + 0.42, -0.05); roof.castShadow = true; g.add(roof);
+      for (const x of [-1.2, -0.4, 0.4, 1.2]) g.add(cyl(0.05, 1.13, M.paint("#F2EEE6", 0.6), x, 0.68, 1.0, 16));
+      g.add(slab(-1.3, 1.22, 0.7, 1.3, 1.28, 1.12, M.paint("#A9573A", 0.75)));
+      g.add(slab(-1.0, 0.4, 0.69, -0.35, 1.0, 0.72, glassW()), slab(0.35, 0.4, 0.69, 1.0, 1.0, 0.72, glassW()), slab(-0.18, 0.12, 0.69, 0.18, 1.0, 0.72, M.oak("#8C6A48")));
+      put(1.85, 0.0, 0.0, 0.5, -Math.PI / 2);                  // on a pad beside the house
+      g.add(slab(1.55, 0, -0.45, 2.2, 0.04, 0.45, M.stone("#A39C91")));
+    }),
+    mk("Villas", (g, put) => {                                   // two storeys, cantilevered upper floor, a small pool
+      g.add(slab(-1.4, 0, -0.9, 0.9, 1.25, 0.8, render("#ECE6DC")));
+      g.add(slab(-1.1, 1.25, -0.9, 1.45, 2.4, 0.95, M.timber("#8E6443")));
+      g.add(slab(-1.15, 2.4, -0.95, 1.5, 2.5, 1.0, frame()));
+      g.add(slab(-1.2, 0.2, 0.79, 0.6, 1.1, 0.82, glassW()), slab(-0.8, 1.45, 0.94, 1.2, 2.2, 0.97, glassW()));
+      g.add(slab(0.95, 0, 0.9, 1.75, 0.18, 1.5, M.stone("#CFC8BC")));
+      const pw = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.46), new THREE.MeshStandardMaterial({color: "#1F8FA3", emissive: new THREE.Color("#167C93"), emissiveIntensity: 0.6, roughness: 0.1}));
+      pw.rotation.x = -Math.PI / 2; pw.position.set(1.35, 0.185, 1.2); g.add(pw);
+      put(0.75, 2.5, -0.35, 0.46);                                // on the roof
+    }),
+    mk("Row houses", (g, put) => {                               // three attached homes, mono-pitch roofs
+      const tones = ["#E6DFD3", "#D9C8B1", "#E2D6CC"];
+      for (let i = 0; i < 3; i++) {
+        const x0 = -1.5 + i * 1.0, x1 = x0 + 1.0;
+        g.add(slab(x0, 0, -0.8, x1, 1.9, 0.7, render(tones[i])));
+        const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(1.6, 0); sh.lineTo(1.6, 0.35); sh.lineTo(0, 0);
+        const r = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, {depth: 1.0, bevelEnabled: false}), frame());
+        r.rotation.y = Math.PI / 2; r.position.set(x0, 1.9, 0.75); r.castShadow = true; g.add(r);
+        g.add(slab(x0 + 0.15, 1.05, 0.69, x1 - 0.15, 1.6, 0.72, glassW()), slab(x0 + 0.3, 0, 0.69, x0 + 0.62, 0.8, 0.72, M.oak("#8C6A48")));
+        g.add(slab(x0 + 0.04, 0, 0.7, x0 + 0.06, 1.9, 0.74, frame()));
+        put(x0 + 0.5, 1.9, -0.45, 0.27);
+      }
+    }),
+    mk("Penthouses", (g, put) => {                               // the top of a tower: a glass pavilion and its terrace
+      g.add(slab(-0.85, 0, -0.75, 0.85, 4.4, 0.75, render("#D6CEC2")));
+      for (let i = 0; i < 7; i++) g.add(slab(-0.87, 0.5 + i * 0.55, 0.74, 0.87, 0.53 + i * 0.55, 0.77, frame()), slab(-0.7, 0.6 + i * 0.55, 0.74, 0.7, 0.95 + i * 0.55, 0.76, glassW()));
+      g.add(slab(-0.95, 4.4, -0.85, 0.95, 4.5, 0.85, frame()));
+      g.add(slab(-0.75, 4.5, -0.7, 0.35, 5.2, 0.25, M.glass()), slab(-0.78, 5.2, -0.73, 0.38, 5.27, 0.28, frame()));
+      g.add(slab(-0.7, 4.52, -0.65, 0.3, 5.15, 0.2, new THREE.MeshBasicMaterial({color: C.gold.clone().multiplyScalar(0.35), toneMapped: false})));
+      g.add(slab(-0.95, 4.5, 0.82, 0.95, 4.72, 0.85, M.glass()));
+      for (const x of [0.6, -0.1]) g.add(sphere(0.12, M.leaf("#5E7A57"), x, 4.65, 0.55));
+      put(0.62, 4.5, -0.4, 0.32);
+    }),
+  ];
+}

@@ -14,8 +14,8 @@ import {Pass, FullScreenQuad} from "three/examples/jsm/postprocessing/Pass.js";
 import {RoomEnvironment} from "three/examples/jsm/environments/RoomEnvironment.js";
 import {C, M, V, radial, prepFade, plumb, clamp, smooth, lerp, contactShadow, glow} from "./world/kit";
 import {flowPipe, particles, stream, hash} from "./world/fx";
-import {buildHouse, buildGarden, buildUnit, buildTank, buildToken, buildBuildings, buildVRF, drawMeter, ROOF, SHOWER_AT, Glyph} from "./world/models";
-import {stateAt, S} from "./world/director";
+import {buildHouse, buildGarden, buildUnit, buildTank, buildToken, buildBuildings, buildVRF, drawMeter, ROOF, SHOWER_AT, Glyph, buildFloorHeat, buildEstate, buildHomes, POOL, SHOWER_OUT, CABIN} from "./world/models";
+import {stateAt, S, HOME_X} from "./world/director";
 import {glyph3d} from "./world/type3d";
 
 const WATER = new THREE.Color("#5FD3FF");
@@ -108,7 +108,30 @@ function buildWorld(scene: THREE.Scene) {
     o[0] = 0.42 + (hash(i, 1) - 0.5) * 0.4; o[1] = 4.4 + ph * 1.2; o[2] = -0.75 + (hash(i, 2) - 0.5) * 0.3;
     o[3] = 0.8 * Math.sin(ph * Math.PI); o[4] = 0.2;
   }, C.red);
-  for (const p of [coolMotes, riseMotes, heatIn, plume, shower, steam, shimmer]) hs.add(p.points);
+  const warmMotes = particles(270, (i, t, o) => {          // heater mode: warm air falling from the cassettes
+    const c = cas[i % 3], ph = (hash(i, 7) + t * 0.2) % 1, a = hash(i, 8) * 6.283, r = 0.15 + ph * (0.55 + 0.6 * hash(i, 9));
+    o[0] = c.x + Math.cos(a) * r; o[1] = c.y - 0.1 - ph * 2.3; o[2] = c.z + Math.sin(a) * r;
+    o[3] = 0.85 * Math.sin(ph * Math.PI); o[4] = 0.2 + 0.18 * hash(i, 10);
+  }, C.amber);
+  for (const p of [coolMotes, riseMotes, heatIn, plume, shower, steam, shimmer, warmMotes]) hs.add(p.points);
+  // ---- the estate: floor heating, pool, outdoor shower, guest cabin and the hot-water lines that reach them
+  const floorHeat = buildFloorHeat(); hs.add(floorHeat.group);
+  const estate = buildEstate();
+  for (const pt of estate.parts) hs.add(pt.g);
+  const g0 = 0.06;
+  const SITE: [number, number, number][][] = [
+    [[0.6, g0, 2.42], [1.75, g0, 2.42], [1.75, g0, 4.35], [POOL.x0 - 0.02, g0, 4.35]],
+    [[-0.1, g0, 2.42], [-0.1, g0, 4.45], [SHOWER_OUT.x, g0, 4.45], [SHOWER_OUT.x, g0, SHOWER_OUT.z - 0.62]],
+    [[-3.27, g0, 1.9], [-3.9, g0, 1.9], [-3.9, g0, 0.4], [CABIN.x1 + 0.06, g0, 0.4]],
+  ];
+  const site = SITE.map((p) => flowPipe(plumb(p, 0.3), 0.045, C.amber, {density: 1.2}));
+  for (const f of site) hs.add(f.group);
+  const ENDS = [V(POOL.x0 - 0.02, g0, 4.35), V(SHOWER_OUT.x, g0, SHOWER_OUT.z - 0.62), V(CABIN.x1 + 0.06, g0, 0.4)];
+  const endRings = ENDS.map((p) => {
+    const m = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.22, 48), new THREE.MeshBasicMaterial({color: C.gold.clone().multiplyScalar(1.6), toneMapped: false, transparent: true,
+      blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide}));
+    m.rotation.x = -Math.PI / 2; m.position.copy(p).setY(0.07); hs.add(glow(m)); return m;
+  });
 
   // ---- AVITOR, tank (move between hero stage and the roof)
   const unit = buildUnit(); root.add(unit.group);
@@ -195,6 +218,15 @@ function buildWorld(scene: THREE.Scene) {
   const SIZES = [0.8, 1.0, 1.2, 1.45, 1.75];
   const units5 = SIZES.map((sz, i) => { const u = buildUnit(); u.group.position.set(-5.2 + i * 2.6, 0, 0); u.group.scale.setScalar(sz); root.add(u.group); return u; });
 
+  // ---- homes of India, each with its AVITOR
+  const homes = buildHomes();
+  homes.forEach((h, i) => { h.group.position.set(HOME_X[i], 0, 0); root.add(h.group); });
+  const homeHalo = homes.map((h) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.3), new THREE.MeshBasicMaterial({map: radial([[0, "rgba(255,190,120,0.55)"], [1, "rgba(0,0,0,0)"]]),
+      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false}));
+    m.position.copy(h.unitAt).add(V(0, -0.15, 0.25)); h.group.add(m); return m;
+  });
+
   // ---- the "3" (built once the font is in)
   const three = new THREE.Group(); root.add(three);
   const threeMat = new THREE.MeshPhysicalMaterial({color: "#E9E7E3", metalness: 0.9, roughness: 0.22, clearcoat: 1, transparent: true});
@@ -225,7 +257,7 @@ function buildWorld(scene: THREE.Scene) {
   scene.add(root);
   return {root, floor, pool, sky, skyMat, sun, moon, hs, house, garden, sup, ret, hot, out, cableG, cableA, coolMotes, riseMotes, heatIn, plume, shower, steam, shimmer,
     unit, tank, loops, tokens, showers, showerStreams, showerFades, cols, colsFade, acSeg, gzSeg, avSeg, ghost, ghostFill, rings, ringsFade, ringFill, ringCaps,
-    cmp, vrf, vrfTok, vrfLine, cu, cmpTok, blds, units5, three, threeMat, threeFade: null as null | ((o: number) => void), rain, snow};
+    cmp, vrf, vrfTok, vrfLine, cu, cmpTok, blds, units5, warmMotes, floorHeat, estate, site, endRings, homes, homeHalo, three, threeMat, threeFade: null as null | ((o: number) => void), rain, snow};
 }
 type World = ReturnType<typeof buildWorld>;
 
@@ -287,7 +319,8 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
   if (st.meter > 0.01) drawMeter(w.house.meterScreen, 48213.4 + t * 0.9 * st.meterRate + st.meterRate * 6, clamp(st.meterRate / 4));
   const hk = st.house * dk;
   const fc = (c: THREE.Color) => c.clone().lerp(WATER, st.water);
-  w.sup.forEach((f, i) => f.set({o: st.supO * hk, reveal: clamp((st.sup - [0, 0.3, 0.55][i]) / 0.45), t, speed: st.flowSpd, color: fc(C.blue)}));
+  const supC = fc(C.blue).lerp(C.amber, st.heat);
+  w.sup.forEach((f, i) => f.set({o: st.supO * hk, reveal: clamp((st.sup - [0, 0.3, 0.55][i]) / 0.45), t, speed: st.flowSpd, color: supC}));
   w.ret.forEach((f, i) => f.set({o: st.retO * hk, reveal: clamp((st.ret - [0.55, 0.3, 0][i]) / 0.45), t, speed: st.flowSpd, color: fc(C.red)}));
   w.hot.forEach((f) => f.set({o: st.hotO * hk, reveal: st.hot, t, speed: st.flowSpd, color: fc(C.amber)}));
   w.out.forEach((f) => f.set({o: st.outO * hk, reveal: st.out, t, speed: st.flowSpd, color: fc(C.gold)}));
@@ -299,6 +332,19 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
   w.plume.set(st.plume * st.ac * hk, t);
   w.shower.set(st.shower * hk, t); w.steam.set(st.shower * hk, t);
   w.shimmer.set(st.geyserHot * st.geyser * hk, t);
+  w.warmMotes.set(st.warmMotes * hk, t);
+  // the estate
+  w.floorHeat.set(st.floorH * hk, t);
+  const builds = [st.poolB, st.showerB, st.cabinB];
+  w.estate.parts.forEach((pt, i) => { const k = builds[i]; pt.g.scale.set(1, Math.max(0.001, k), 1); pt.fade((k > 0.002 ? 1 : 0) * dk); });
+  w.estate.steam.set(st.poolH * st.poolB * hk, t);
+  w.estate.water.emissive.set("#167C93").lerp(new THREE.Color("#2BA8A0"), st.poolH); w.estate.water.emissiveIntensity = 0.55 + 0.35 * st.poolH;
+  w.estate.caust.map!.offset.set(t * 0.03, t * 0.02); w.estate.caust.opacity = (0.35 + 0.25 * st.poolH) * st.poolB;
+  w.estate.showerStream.set(clamp(st.site[1] * 1.5 - 0.5) * st.showerB * hk, t);
+  w.estate.cabinWin.color.copy(C.gold).multiplyScalar(0.25 + 0.6 * st.site[2]);
+  w.site.forEach((f, i) => f.set({o: (st.site[i] > 0.001 ? 1 : 0) * hk, reveal: st.site[i], t, speed: 1.5}));
+  w.endRings.forEach((m, i) => { const k = clamp(st.site[i] * 3 - 2); const ph = (t * 0.8 + i * 0.3) % 1;
+    (m.material as THREE.MeshBasicMaterial).opacity = k * hk * (1 - ph); m.scale.setScalar(0.6 + 1.6 * ph); m.visible = k > 0.01; });
 
   // AVITOR + tank
   const [ux, uy, uz, us, ury] = st.unit;
@@ -360,6 +406,11 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
   w.blds.forEach((b, i) => { const k = st.bld[i]; b.group.scale.set(1, Math.max(0.001, k), 1); b.fade(clamp(k * 2) * dk); });
   w.units5.forEach((u, i) => { const k = st.units5[i]; u.group.position.y = -0.6 * (1 - k); u.fade(k * dk); u.fan.rotation.z = -t * 8; });
 
+  // homes of India
+  w.homes.forEach((h, i) => { const k = st.homes[i]; h.group.scale.set(1, Math.max(0.001, k), 1); h.fade(clamp(k * 2) * dk);
+    h.units.forEach((u) => { u.fan.rotation.z = -t * 8; u.led.color.copy(C.green).multiplyScalar(2.6); });
+    (w.homeHalo[i].material as THREE.MeshBasicMaterial).opacity = clamp(k * 1.5 - 0.5) * dk * (0.8 + 0.2 * Math.sin(t * 2 + i)); });
+
   // the "3"
   if (w.threeFade) w.threeFade(st.three * dk);
   w.three.position.y = -3.2 * (1 - st.threeRise);
@@ -369,7 +420,7 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
   w.rain.set(st.rain * dk, t); w.snow.set(st.snow * dk, t);
 }
 
-function World({t}: {t: number}) {
+function World({t, clk}: {t: number; clk: number}) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
@@ -406,7 +457,7 @@ function World({t}: {t: number}) {
       rig.w.threeFade = prepFade(rig.w.three);
     }
   }
-  apply(rig.w, st, t, rig.key, rig.rim, scene);
+  apply(rig.w, st, clk, rig.key, rig.rim, scene);       // the story runs on t; particles, flows and fans on the world clock
   camera.position.set(st.cam[0], st.cam[1], st.cam[2]);
   camera.fov = st.cam[6];
   camera.near = 0.1; camera.far = 200;
@@ -477,10 +528,10 @@ function Post() {
   return null;
 }
 
-export const Stage: React.FC<{t: number}> = ({t}) => (
+export const Stage: React.FC<{t: number; clk?: number}> = ({t, clk}) => (
   <ThreeCanvas width={1280} height={720} gl={{antialias: true, alpha: false, powerPreference: "high-performance"}} style={{position: "absolute", inset: 0}}>
     <color attach="background" args={["#000000"]} />
-    <World t={t} />
+    <World t={t} clk={clk ?? t} />
     <Post />
   </ThreeCanvas>
 );

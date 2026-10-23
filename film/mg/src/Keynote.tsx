@@ -1,8 +1,10 @@
 import React from "react";
 import {AbsoluteFill, Img, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 import {Stage} from "./Stage";
-import {TL, Scene, Line, Grad, G, wt, appear, leave, clamp, EASE} from "./ui";
-import {stateAt, project} from "./world/director";
+import {TL, Scene, Line, Grad, G, wt, appear, leave, clamp, EASE, clockAt} from "./ui";
+import {stateAt, project, HOME_X} from "./world/director";
+import {POOL} from "./world/models";
+const POOL_C = [(POOL.x0 + POOL.x1) / 2, (POOL.z0 + POOL.z1) / 2];
 import {setFont} from "./world/type3d";
 
 const fontHandle = delayRender("fonts");
@@ -90,11 +92,16 @@ function Overlay({s, lt, cam}: {s: Scene; lt: number; cam: number[]}) {
       </>;
     }
     case "both": {
-      const c0 = 1.1, h0 = 2.7, b0 = 4.3;
+      const c0 = W("cools", 0.07), h0 = W("hot", 0.3), b0 = W("both", 0.54), eff = W(["effortlessly"], 0.7);
+      const k = appear(t, b0 - 0.05, 1.1);
       return <>
-        <Pin cam={cam} p={[-6.6, 3.2, 0.6]} t={t} t0={c0 + 0.3} t1={end + 0.3} size={46} weight={700}><Grad g={G.cool}>Cool rooms.</Grad></Pin>
-        <Pin cam={cam} p={[6.6, 4.6, 0.6]} t={t} t0={h0 + 0.5} t1={end + 0.3} size={46} weight={700}><Grad g={G.hot}>Hot water.</Grad></Pin>
-        <Line t={t} t0={b0} t1={end + 0.3} y={44} size={64} track={-0.03}><Grad g={G.both}>Both at the same time.</Grad></Line>
+        <Pin cam={cam} p={[-6.6, 3.2, 0.6]} t={t} t0={c0 + 0.3} t1={b0 - 0.2} size={46} weight={700}><Grad g={G.cool}>Cool rooms.</Grad></Pin>
+        <Pin cam={cam} p={[6.6, 4.6, 0.6]} t={t} t0={h0 + 0.3} t1={b0 - 0.2} size={46} weight={700}><Grad g={G.hot}>Hot water.</Grad></Pin>
+        <Line t={t} t0={W("cooling", 0.42) - 0.1} t1={b0 - 0.15} y={50} size={50}><Grad g={G.cool}>Cooling</Grad> and <Grad g={G.hot}>heating.</Grad></Line>
+        {k > 0.001 && <div style={{position: "absolute", left: 640 - 420, top: 22, width: 840, height: 130, opacity: k * leave(t, end + 0.3),
+          background: "radial-gradient(ellipse at 50% 50%, rgba(255,170,110,0.16) 0%, rgba(110,160,255,0.10) 40%, rgba(0,0,0,0) 70%)"}} />}
+        <Line t={t} t0={b0 - 0.05} t1={end + 0.3} y={38} size={72} track={-0.035}><Grad g={G.both}>Both at the same time.</Grad></Line>
+        <Line t={t} t0={eff + 0.2} t1={end + 0.3} y={124} size={28} weight={500} color="#D8DCE3">Effortlessly. It’s what it was built for.</Line>
       </>;
     }
     case "liters": {
@@ -107,6 +114,38 @@ function Overlay({s, lt, cam}: {s: Scene; lt: number; cam: number[]}) {
         <Line t={t} t0={2.0} t1={ten - 0.5} x={900} y={488} size={18} width={620} weight={500} color="#8E939C">From a 5 TR AVITOR</Line>
         <Line t={t} t0={ten - 0.3} t1={end + 0.3} y={58} size={52}>About <Grad g={G.hot}>ten hot showers.</Grad></Line>
         <Line t={t} t0={every - 0.1} t1={end + 0.3} y={628} size={34} weight={600} color="#D8DCE3">Every single hour.</Line>
+      </>;
+    }
+    case "heater": {
+      const wm = W("warms", 0.26), ht = W("heater", 0.62), d30 = W("30", 0.8);
+      return <>
+        <Line t={t} t0={wm - 0.1} t1={end + 0.3} y={50} size={52}>In winter, <Grad g={G.hot}>a heater.</Grad></Line>
+        <Pin cam={cam} p={[-6.9, 3.3, 1.0]} t={t} t0={d30 - 0.15} t1={end + 0.3} size={64} weight={700}><Grad g={G.hot}>30°C</Grad></Pin>
+        <Pin cam={cam} p={[-6.9, 4.15, 1.0]} t={t} t0={ht} t1={end + 0.3} size={22} weight={500} color="#E6E9EE">Warm air, up to</Pin>
+      </>;
+    }
+    case "property": {
+      const fl = W("floors", 0.2), pl = W("pool", 0.42), any = W("anywhere", 0.76), hw = W("hot", 0.55);
+      return <>
+        <Line t={t} t0={0.25} t1={fl - 0.5} y={50} size={50}>Picture it at home.</Line>
+        <Pin cam={cam} p={[-1.5, 0.25, 1.4]} t={t} t0={fl} t1={pl - 0.5} size={22} pill={PILL}>Floor heating</Pin>
+        <Pin cam={cam} p={[(POOL_C[0]), 0.9, POOL_C[1]]} t={t} t0={pl + 0.1} t1={hw + 0.2} size={22} pill={PILL}>Warm pool</Pin>
+        <Line t={t} t0={hw - 0.1} t1={end + 0.3} y={44} size={50}><Grad g={G.hot}>Hot water,</Grad> anywhere.</Line>
+        <Line t={t} t0={any - 0.1} t1={end + 0.3} y={106} size={28} weight={500} color="#D8DCE3">Across your whole property.</Line>
+        <Pin cam={cam} p={[POOL_C[0], 0.6, POOL_C[1]]} t={t} t0={hw + 0.6} t1={end + 0.3} size={18} pill={PILL}>Pool</Pin>
+        <Pin cam={cam} p={[-3.0, 2.7, 4.8]} t={t} t0={hw + 1.0} t1={end + 0.3} size={18} pill={PILL}>Outdoor shower</Pin>
+        <Pin cam={cam} p={[-5.3, 2.5, 0.4]} t={t} t0={hw + 1.4} t1={end + 0.3} size={18} pill={PILL}>Guest house</Pin>
+      </>;
+    }
+    case "fits": {
+      const words = [["flats"], ["bungalows"], ["villas"], ["row"], ["penthouses"]];
+      const fbs = [0.0, 0.14, 0.27, 0.41, 0.55];
+      const labels = ["Flats", "Bungalows", "Villas", "Row houses", "Penthouses"];
+      const av = W(["avitor", "avatar"], 0.73);
+      return <>
+        {labels.map((l, i) => <Pin key={i} cam={cam} p={[HOME_X[i], -0.05, 1.5]} t={t} t0={W(words[i], fbs[i]) - 0.05} t1={end + 0.3} dy={26} size={av < t ? 22 : 26} weight={700}>{l}</Pin>)}
+        <Line t={t} t0={av - 0.1} t1={end + 0.3} y={52} size={52}>Tailored to <Grad g={G.both}>every home.</Grad></Line>
+        <Line t={t} t0={av + 0.6} t1={end + 0.3} y={118} size={26} weight={500} color="#D8DCE3">Five models, 3 to 16 TR, sized to your space.</Line>
       </>;
     }
     case "power": {
@@ -170,10 +209,11 @@ function Overlay({s, lt, cam}: {s: Scene; lt: number; cam: number[]}) {
     case "omt":
       return <Line t={t} t0={W("one", 0.3) - 0.2} t1={end + 0.2} y={318} size={46} weight={500}>One more thing…</Line>;
     case "promise": {
-      const every = W("every", 0.5), war = W(["three", "3"], 0.75, 1);
+      const every = W("every", 0.5), war = W(["three", "3"], 0.63);
       return <>
         <Line t={t} t0={0.1} t1={every - 0.3} y={58} size={50}>No gas inside. <Grad g={G.cool}>Only water.</Grad></Line>
-        <Line t={t} t0={war - 0.1} t1={end + 0.4} y={560} size={40} weight={600}>year comprehensive warranty.*</Line>
+        <Line t={t} t0={war - 0.1} t1={end + 0.4} y={548} size={40} weight={600}>year comprehensive warranty</Line>
+        <Line t={t} t0={W("outdoor", 0.9) - 0.15} t1={end + 0.4} y={602} size={30} weight={500} color="#D8DCE3">on the outdoor unit.*</Line>
         <Small t={t} t0={war + 0.6} t1={end + 0.4} y={686} size={14}>*Terms and conditions apply.</Small>
       </>;
     }
@@ -212,7 +252,7 @@ export const Keynote: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: "#000"}}>
       <AbsoluteFill style={{opacity: fadeAll}}>
-        <Stage t={t} />
+        <Stage t={t} clk={clockAt(t)} />
         <AbsoluteFill><Overlay s={s} lt={lt} cam={st.cam} /></AbsoluteFill>
         <AbsoluteFill style={{background: "radial-gradient(ellipse at 50% 50%, rgba(4,9,20,0) 58%, rgba(4,9,20,0.5) 100%)"}} />
       </AbsoluteFill>

@@ -4,7 +4,13 @@ import timeline from "./timeline.json";
 
 export type Word = {w: string; s: number; e: number};
 export type Scene = {name: string; start: number; end: number; vo: {key: string; start: number; dur: number; words?: Word[]}[]};
-export const TL = timeline as {total: number; scenes: Scene[]};
+export const TL = timeline as {total: number; scenes: Scene[]; clock?: number[][]};
+/** world time for particles, flows and fans: a re-cut keeps the clock of the frames it re-uses (see tools_timeline.py) */
+export function clockAt(t: number): number {
+  let off = 0;
+  for (const [t0, o] of TL.clock ?? []) if (t >= t0 - 1e-4) off = o;
+  return t - off;
+}
 export const EASE = Easing.bezier(0.16, 1, 0.3, 1);
 export const SOFT = Easing.inOut(Easing.cubic);
 export const clamp = (x: number) => Math.min(1, Math.max(0, x));
