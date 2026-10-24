@@ -30,7 +30,7 @@ PEOPLE = [
     ("Hetavi Dharamshi", "Manager - Human Resource & Administration", "+91 98337 13156"),
     ("Bhavesh Mistry", "General Manager - SCM", "+91 99781 28728"),
     ("Dev Patel", "Sr. Executive - Marketing & Brand Communication", TBD),
-    ("Vrushali", "Manager - Product Development & Merchandising", "+91 88792 70921"),
+    ("Vrushali Yadav", "Manager - Product Development", "+91 88792 70921"),
     ("Jash", "General Manager - Service Operations", TBD),
     ("Dev Waghela", "Brand Communication & Marketing", TBD),
     ("Hardik Shah", "Software & Tech Consultant", TBD),
