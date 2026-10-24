@@ -1,5 +1,5 @@
 """AVITOR visiting card, laid out like the NITCO reference: black and white, only the logo in brand colour.
-python card.py <out_dir>  ->  avitor_card_<name>.pdf (print: 3.5 x 2 in + 0.125 in bleed, crop marks, vector, CMYK) and a PNG preview.
+python card.py <out_dir>  ->  avitor_card_<name>.pdf per person, avitor_cards_all.pdf (print: 3.5 x 2 in + 0.125 in bleed, crop marks, vector, CMYK) and a PNG preview.
 The QR is a placeholder (it reads "AVITOR - QR placeholder"): swap QR_DATA for the real link before printing."""
 import os
 import sys
@@ -18,7 +18,12 @@ W, H, BLEED = 3.5, 2.0, 0.125
 PX = W / 736                               # the reference card measured at 736 px wide
 TOP = 590                                  # its top edge in that screenshot
 
-PERSON = {"name": "Diviyang Chheda", "title": "Board Member", "phone": "+91 7738388683"}
+PEOPLE = [                                 # "+91 00000 00000" = placeholder until the real number is in
+    {"name": "Diviyang Chheda", "title": "Board Member", "phone": "+91 7738388683"},
+    {"name": "Jayesh Dharamshi", "title": "Board Member", "phone": "+91 00000 00000"},
+    {"name": "Smeet Dharamshi", "title": "Sales Head", "phone": "+91 00000 00000"},
+    {"name": "Keran Dharamshi", "title": "Technical Head", "phone": "+91 00000 00000"},
+]
 COMPANY = "JIVO SMART CLIMTECH SOLUTIONS PVT. LTD."
 ADDRESS = ["A701, 7th Floor, Integrated Arcade (Karma Siddhi),", "Above Laxmi Farsan, Near Natural Ice Creams,",
            "RB Mehta Marg, Patel Chowk, Ghatkopar (E),", "Mumbai - 400077 (INDIA)", "Tel No.: +91 95941 32813"]
@@ -74,7 +79,7 @@ def qr(c, x, y, size):
             if v: c.rect((x + i * cell) * IN, (y + size - (j + 1) * cell) * IN, cell * IN * 1.02, cell * IN * 1.02, stroke=0, fill=1)
 
 
-def card(c, ox, oy):
+def card(c, ox, oy, PERSON):
     c.saveState(); c.translate(ox * IN, oy * IN)
     # logo, top-left, where NITCO sits (wordmark + tagline, brand colours on the red/blue bars, black letters)
     lw = 205 * PX
@@ -99,16 +104,10 @@ def card(c, ox, oy):
     c.restoreState()
 
 
-def build(out):
-    os.makedirs(out, exist_ok=True)
-    slug = PERSON["name"].lower().replace(" ", "_")
-    pdf = os.path.join(out, f"avitor_card_{slug}.pdf")
-    pw, ph = W + 2 * BLEED + 0.5, H + 2 * BLEED + 0.5           # page = card + bleed + room for crop marks
-    c = canvas.Canvas(pdf, pagesize=(pw * IN, ph * IN))
-    c.setTitle(f"AVITOR visiting card - {PERSON['name']}"); c.setAuthor("Jivo Smart Climtech Solutions")
+def page(c, person, ph):
     ox, oy = 0.25 + BLEED, 0.25 + BLEED
     c.setFillColor(CMYKColor(0, 0, 0, 0)); c.rect((ox - BLEED) * IN, (oy - BLEED) * IN, (W + 2 * BLEED) * IN, (H + 2 * BLEED) * IN, stroke=0, fill=1)
-    card(c, ox, oy)
+    card(c, ox, oy, person)
     c.setStrokeColor(K); c.setLineWidth(0.25)                   # crop marks, outside the bleed
     for x in (ox, ox + W):
         for y0, y1 in ((oy - BLEED - 0.22, oy - BLEED - 0.04), (oy + H + BLEED + 0.04, oy + H + BLEED + 0.22)):
@@ -116,12 +115,28 @@ def build(out):
     for y in (oy, oy + H):
         for x0, x1 in ((ox - BLEED - 0.22, ox - BLEED - 0.04), (ox + W + BLEED + 0.04, ox + W + BLEED + 0.22)):
             c.line(x0 * IN, y * IN, x1 * IN, y * IN)
-    c.showPage(); c.save()
+    c.showPage()
+    return ox, oy
+
+
+def build(out):
+    """one print PDF per person, one PDF with all of them (a page each), and a PNG preview per person"""
     import pymupdf
-    doc = pymupdf.open(pdf)
-    clip = pymupdf.Rect(ox * 72, (ph - oy - H) * 72, (ox + W) * 72, (ph - oy) * 72)
-    doc[0].get_pixmap(dpi=600, clip=clip).save(os.path.join(out, f"avitor_card_{slug}.png"))
-    print("->", pdf)
+    os.makedirs(out, exist_ok=True)
+    pw, ph = W + 2 * BLEED + 0.5, H + 2 * BLEED + 0.5           # page = card + bleed + room for crop marks
+    every = canvas.Canvas(os.path.join(out, "avitor_cards_all.pdf"), pagesize=(pw * IN, ph * IN))
+    every.setTitle("AVITOR visiting cards"); every.setAuthor("Jivo Smart Climtech Solutions")
+    for person in PEOPLE:
+        slug = person["name"].lower().replace(" ", "_")
+        pdf = os.path.join(out, f"avitor_card_{slug}.pdf")
+        c = canvas.Canvas(pdf, pagesize=(pw * IN, ph * IN))
+        c.setTitle(f"AVITOR visiting card - {person['name']}"); c.setAuthor("Jivo Smart Climtech Solutions")
+        ox, oy = page(c, person, ph); c.save()
+        page(every, person, ph)
+        clip = pymupdf.Rect(ox * 72, (ph - oy - H) * 72, (ox + W) * 72, (ph - oy) * 72)
+        pymupdf.open(pdf)[0].get_pixmap(dpi=600, clip=clip).save(os.path.join(out, f"avitor_card_{slug}.png"))
+        print("->", pdf)
+    every.save()
 
 
 if __name__ == "__main__":
