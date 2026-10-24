@@ -159,7 +159,7 @@ def card(c, ox, oy, person):
     # name and title, top-right
     text(c, name, right, px(0, 652)[1], S_NAME, "TEXTB", right=True, track=0.005)
     for k, line in enumerate(title_lines(title)):
-        text(c, line, right, px(0, 674 + 19 * k)[1], S_TITLE, "TEXT", col=K55, right=True)
+        text(c, line, right, px(0, 674 + 24 * k)[1], S_TITLE, "TEXT", col=K55, right=True)
     # contact rows, the reference's rhythm: icon ring, then the line
     ix, tx = 50 * PX, 76 * PX
     rows = [(icon_phone, phone), (icon_mail, email(name)), (icon_globe, f"www.{DOMAIN}")]
