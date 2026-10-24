@@ -10,7 +10,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfgen import canvas
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "stickers"))
-from kit import IN, logo, logo_h  # noqa: E402  (registers Inter as TEXT/TEXTM/TEXTB; the AVITOR logo paths)
+from kit import IN, INK, LOGOS  # noqa: E402  (registers Inter as TEXT/TEXTM/TEXTB; the AVITOR logo paths)
 
 K = CMYKColor(0, 0, 0, 1)                  # pure black: crisp small type, no registration fringe
 K55 = CMYKColor(0, 0, 0, 0.55)
@@ -127,14 +127,35 @@ def title_lines(title):
     return title.split(" - ", 1)
 
 
+def wordmark(c, x, top, w):
+    """AVITOR + its red/blue bar + SMART HYDRONIC SYSTEM, without the delta mark: top-left at (x, top) inches, width w"""
+    _, parts = LOGOS["lockup"]
+    parts = [p for p in parts if not p[0].startswith("mark")]
+    xs = [v for _, _, ops in parts for o in ops for v in o[1::2]]
+    ys = [v for _, _, ops in parts for o in ops for v in o[2::2]]
+    x0, y0 = min(xs), min(ys)
+    k = w * IN / (max(xs) - x0)
+    for gid, fill, ops in parts:
+        p = c.beginPath()
+        X = lambda v: x * IN + (v - x0) * k
+        Y = lambda v: top * IN - (v - y0) * k
+        for o in ops:
+            if o[0] == "M": p.moveTo(X(o[1]), Y(o[2]))
+            elif o[0] == "L": p.lineTo(X(o[1]), Y(o[2]))
+            elif o[0] == "C": p.curveTo(X(o[1]), Y(o[2]), X(o[3]), Y(o[4]), X(o[5]), Y(o[6]))
+            else: p.close()
+        c.setFillColor(K if fill == "#FFFFFF" else INK["red"] if fill in ("#F71426", "#F1041C") else INK["blue"])
+        c.drawPath(p, stroke=0, fill=1, fillMode=0)
+    return (max(ys) - y0) * k / IN
+
+
 # ---------------------------------------------------------------- one card
 def card(c, ox, oy, person):
     name, title, phone = person
     c.saveState(); c.translate(ox * IN, oy * IN)
     right = 689 * PX
-    # logo, top-left (wordmark + tagline in black, the red/blue bars in brand colour)
-    lw = 188 * PX
-    logo(c, "lockup", 42 * PX, H - 34 * PX - logo_h("lockup", lw), lw, ink=K)
+    # logo, top-left, where NITCO's sits: wordmark + tagline in black, the red/blue bar in brand colour, no delta mark
+    wordmark(c, 42 * PX, H - 38 * PX, 232 * PX)
     # name and title, top-right
     text(c, name, right, px(0, 652)[1], S_NAME, "TEXTB", right=True, track=0.005)
     for k, line in enumerate(title_lines(title)):
