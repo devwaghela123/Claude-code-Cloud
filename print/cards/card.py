@@ -28,7 +28,7 @@ PEOPLE = [
     ("Keran Dharamshi", "Director - Product & Innovation", "+91 95948 41234"),
     ("Smeet Dharamshi", "General Manager - Sales & Business Development", "+91 88288 12340"),
     ("Hetavi Dharamshi", "Manager - Human Resource & Administration", "+91 98337 13156"),
-    ("Bhavesh Mistry", "General Manager - Supply Chain & Operations", "+91 99781 28728"),
+    ("Bhavesh Mistry", "General Manager - SCM", "+91 99781 28728"),
     ("Dev Patel", "Sr. Executive - Marketing & Brand Communication", TBD),
     ("Vrushali", "Manager - Product Development & Merchandising", "+91 88792 70921"),
     ("Jash", "General Manager - Service Operations", TBD),
