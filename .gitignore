@@ -8,3 +8,6 @@ node_modules/
 film/mg/out/
 film/mg/public/
 film/mg/build/
+
+# post-processed masters are over GitHub's 100 MB limit: delivered directly, not committed
+film/out/*_master.mp4
