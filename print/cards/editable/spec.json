@@ -1,0 +1,182 @@
+{
+ "card": {
+  "w": 3.5,
+  "h": 2.0
+ },
+ "logo": {
+  "file": "logo.png",
+  "x": 0.19472826086956524,
+  "y": 0.17570652173913043,
+  "w": 1.1132608695652173,
+  "h": 0.2332420477402007
+ },
+ "qr": {
+  "file": "qr.png",
+  "x": 2.692331521739131,
+  "y": 1.1791521739130433,
+  "w": 0.5881630434782608,
+  "h": 0.588163043478261
+ },
+ "icons": [
+  {
+   "file": "icon_phone.png",
+   "x": 0.1717717391304348,
+   "y": 0.7994891304347826,
+   "w": 0.132,
+   "h": 0.13200000000000012
+  },
+  {
+   "file": "icon_mail.png",
+   "x": 0.1717717391304348,
+   "y": 0.9302635869565219,
+   "w": 0.132,
+   "h": 0.13200000000000012
+  },
+  {
+   "file": "icon_globe.png",
+   "x": 0.1717717391304348,
+   "y": 1.061038043478261,
+   "w": 0.132,
+   "h": 0.13200000000000012
+  },
+  {
+   "file": "icon_pin.png",
+   "x": 0.1717717391304348,
+   "y": 1.1918125,
+   "w": 0.132,
+   "h": 0.13200000000000012
+  }
+ ],
+ "type": {
+  "name": 9.0,
+  "title": 6.3,
+  "row": 6.4,
+  "company": 5.9,
+  "addr": 5.75
+ },
+ "base": {
+  "name": 0.29483695652173925,
+  "title": 0.3994565217391304,
+  "titleStep": 0.1141304347826087,
+  "rows": [
+   0.8859374999999998,
+   1.016711956521739,
+   1.147486413043478
+  ],
+  "company": 1.2782608695652173,
+  "addrStep": 0.09510869565217392
+ },
+ "x": {
+  "right": 3.2764945652173916,
+  "text": 0.36141304347826086
+ },
+ "company": "JIVO SMART CLIMTECH SOLUTIONS PVT. LTD.",
+ "address": [
+  "A701, 7th Floor, Integrated Arcade (Karma Siddhi),",
+  "Above Laxmi Farsan, Near Natural Ice Creams,",
+  "RB Mehta Marg, Patel Chowk, Ghatkopar (E),",
+  "Mumbai - 400077 (INDIA)"
+ ],
+ "office": [
+  "+91 98201 12340",
+  "+91 91526 13999"
+ ],
+ "people": [
+  {
+   "name": "Jayesh Dharamshi",
+   "title": [
+    "Chairman"
+   ],
+   "phone": "+91 91677 23531",
+   "email": "jayeshdharamshi@jivoscs.com",
+   "web": "www.jivoscs.com"
+  },
+  {
+   "name": "Diviyang Chheda",
+   "title": [
+    "Managing Director"
+   ],
+   "phone": "+91 98203 14722",
+   "email": "diviyangchheda@jivoscs.com",
+   "web": "www.jivoscs.com"
+  },
+  {
+   "name": "Keran Dharamshi",
+   "title": [
+    "Director",
+    "Product & Innovation"
+   ],
+   "phone": "+91 95948 41234",
+   "email": "kerandharamshi@jivoscs.com",
+   "web": "www.jivoscs.com"
+  },
+  {
+   "name": "Smeet Dharamshi",
+   "title": [
+    "General Manager",
+    "Sales & Business Development"
+   ],
+   "phone": "+91 88288 12340",
+   "email": "smeetdharamshi@jivoscs.com",
+   "web": "www.jivoscs.com"
+  },
+  {
+   "name": "Hetavi Dharamshi",
+   "title": [
+    "Manager",
+    "Human Resource & Administration"
+   ],
+   "phone": "+91 98337 13156",
+   "email": "hetavidharamshi@jivoscs.com",
+   "web": "www.jivoscs.com"
+  },
+  {
+   "name": "Bhavesh Mistry",
+   "title": [
+    "General Manager",
+    "SCM"
+   ],
+   "phone": "+91 99781 28728",
+   "email": "bhaveshmistry@jivoscs.com",
+   "web": "www.jivoscs.com"
+  },
+  {
+   "name": "Vrushali Yadav",
+   "title": [
+    "Manager",
+    "Product Development"
+   ],
+   "phone": "+91 91526 13999",
+   "email": "vrushaliyadav@jivoscs.com",
+   "web": "www.jivoscs.com"
+  },
+  {
+   "name": "Jash Dharamshi",
+   "title": [
+    "General Manager",
+    "Service Operations"
+   ],
+   "phone": "+91 99302 12340",
+   "email": "jashdharamshi@jivoscs.com",
+   "web": "www.jivoscs.com"
+  },
+  {
+   "name": "Dev Waghela",
+   "title": [
+    "Brand Communication & Marketing"
+   ],
+   "phone": "+91 95944 39233",
+   "email": "devwaghela@jivoscs.com",
+   "web": "www.jivoscs.com"
+  },
+  {
+   "name": "Hardik Shah",
+   "title": [
+    "Software & Tech Consultant"
+   ],
+   "phone": "+91 00000 00000",
+   "email": "hardikshah@jivoscs.com",
+   "web": "www.jivoscs.com"
+  }
+ ]
+}
