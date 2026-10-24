@@ -228,8 +228,8 @@ function buildWorld(scene: THREE.Scene) {
   // ---- city typologies + five models
   const blds = buildBuildings();
   blds.forEach((b, i) => { b.group.position.set(-8.75 + i * 3.5, 0, 0); root.add(b.group); });
-  const SIZES = [0.8, 1.0, 1.2, 1.45, 1.75];
-  const units5 = SIZES.map((sz, i) => { const u = buildUnit(); u.group.position.set(-5.2 + i * 2.6, 0, 0); u.group.scale.setScalar(sz); root.add(u.group); return u; });
+  const SIZES = [0.8, 1.0, 1.2, 1.45, 1.75, 1.95];               // 3, 5, 8, 12, 18, 20 TR
+  const units5 = SIZES.map((sz, i) => { const u = buildUnit(); u.group.position.set(-6.75 + i * 2.7, 0, 0); u.group.scale.setScalar(sz); root.add(u.group); return u; });
 
   // ---- homes of India, each with its AVITOR
   const homes = buildHomes();

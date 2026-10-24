@@ -4,7 +4,7 @@
 MG = [
  ("m01", "Every home needs two things. Cool air. And hot water."),
  ("m02", "Today, that takes two separate machines. Your AC pulls the heat out of your home, and throws it away."),
- ("m02b", "Today, that takes two separate machines. Your AC cools your room, while it heats up the air outside."),   # no "pulls the heat out": the AC heats the outdoor air
+ ("m02c", "Today, that takes two separate machines. Your AC cools your room, while its outdoor unit heats up the air outside."),   # an AC moves no air outside: its outdoor unit heats the ambient air
  ("m03", "Then your geyser burns power, to make that heat all over again. You pay twice."),
  ("m04", "So today, we are introducing three things. A cooling system. A water heater. And an energy saver."),
  ("m05", "A cooling system. A water heater. An energy saver. Are you getting it?"),
@@ -12,6 +12,7 @@ MG = [
  ("m07", "AVITOR cools your rooms, and turns the heat of your home into hot water. Cooling and heating. Both at the same time. Effortlessly, because that is exactly what it was built for."),
  ("m03g", "Then your geezer burns power, to make that heat all over again. You pay twice."),      # "geyser", spelt so it is said gee-zer
  ("m11g", "And it uses up to forty percent less power, than a separate AC and geezer."),
+ ("m07c", "AVITOR cools your rooms too. But instead of heating the air outside, it simultaneously heats your water. Cooling and heating. Both at the same time. Effortlessly, because that is exactly what it was built for."),
  ("m10", "A five ton AVITOR warms about five hundred and seventy liters of water, every hour. That is around ten hot showers. Every single hour."),
  ("m11", "And it uses up to forty percent less power, than a separate AC and geyser."),
  ("m12", "Cool air, down to sixteen degrees. Warm air, up to thirty. Hot water, up to fifty five. Day and night. It switches by itself."),

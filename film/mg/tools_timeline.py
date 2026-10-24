@@ -14,9 +14,9 @@ FPS = 60
 def dur(k):
     with wave.open(os.path.join(vo_dir, f"{k}.wav")) as w:
         return w.getnframes() / w.getframerate()
-SCENES = [("intro", ["m01"], 1.5, 0.9), ("waste", ["m02"], 0.4, 0.7), ("twice", ["m03"], 0.3, 1.2),
+SCENES = [("intro", ["m01"], 1.5, 0.9), ("waste", ["m02c"], 0.4, 0.7), ("twice", ["m03"], 0.3, 1.2),
           ("three", ["m04"], 0.6, 0.3), ("again", ["m05"], 0.2, 0.6), ("one", ["m06"], 0.3, 2.4),
-          ("both", ["m07"], 0.5, 1.6),                 # cool rooms + hot water: both at the same time
+          ("both", ["m07c"], 0.5, 1.6),                 # cool rooms + hot water: both at the same time
           ("liters", ["m10"], 0.5, 0.9), ("power", ["m11"], 0.3, 1.2), ("temps", ["m12"], 0.4, 1.3),
           ("heater", ["m12h"], 0.4, 1.3),              # winter: warm air like a heater
           ("compare", ["m13"], 0.4, 1.2),

@@ -44,7 +44,7 @@ const BASE: S = {
   tok: [-2.8, 1.35, 0, 0, 1.35, 0, 2.8, 1.35, 0], tokO: 0, tokS: [0, 0, 0],
   loops: 0, showers: 0, showersK: 0, cols: 0, colL: 0, colR: 0, ghost: 0, rings: 0, ringF: [0, 0, 0],
   sky: 1, dayPhase: 0.7, rain: 0, snow: 0, sunny: 0,
-  vrf: 0, vrfLine: 0, cmpUnit: 0, cmp: [...Z6], bld: [...Z6], units5: [0, 0, 0, 0, 0], three: 0, threeRise: 0, dark: 0, xray: 0,
+  vrf: 0, vrfLine: 0, cmpUnit: 0, cmp: [...Z6], bld: [...Z6], units5: [0, 0, 0, 0, 0, 0], three: 0, threeRise: 0, dark: 0, xray: 0,
   heat: 0, warmMotes: 0, floorH: 0, poolB: 0, poolH: 0, showerB: 0, cabinB: 0, site: [0, 0, 0], homes: [0, 0, 0, 0, 0],
   roomCool: [0, 0, 0], roomWarm: [0, 0, 0], supWarm: [0, 0, 0], tapHot: 0,
 };
@@ -75,11 +75,14 @@ function scene(s: Scene, t: number): S {
       break;
     }
     case "waste": {
-      st.house = 1; st.ac = sm(t, W("two", 0.25) - 0.2, 0.7); st.geyser = sm(t, W("separate", 0.35), 0.7);
-      st.cool = [0.12, 0.1, 0.12, 0];
-      const pull = W("pulls", 0.62), away = W("away", 0.92);
-      st.heatIn = sm(t, pull, 0.8); st.acSpin = 1 + 4 * sm(t, pull, 1.2);
-      st.plume = sm(t, away - 0.6, 0.8);
+      // an AC moves no room air outside: it cools the rooms while its outdoor unit heats the air outside (the warm plume)
+      st.house = 1; st.ac = sm(t, W("two", 0.15) - 0.2, 0.7); st.geyser = sm(t, W("separate", 0.2), 0.7);
+      const cool = W("cools", 0.46), out = W("outdoor", 0.68), heats = W("heats", 0.79);
+      st.cool = [0.12, 0.1, 0.12, 0].map((v) => v * (1 + 1.2 * sm(t, cool - 0.1, 0.9)));
+      st.coolMotes = sm(t, cool, 0.9);
+      st.heatIn = 0; st.acSpin = 1 + 4 * sm(t, cool - 0.2, 1.2);
+      st.plume = sm(t, heats - 0.4, 0.9);
+      void out;
       st.cam = camLerp(HOUSE_CAM, [13.6, 7.0, 11.0, 2.2, 4.7, 0.2, 30], smooth((t - 0.6) / (d - 0.6)));
       break;
     }
@@ -128,7 +131,7 @@ function scene(s: Scene, t: number): S {
     case "both": {
       st.house = sm(t, 0.0, 0.9); st.houseY = -0.6 * (1 - ease(t / 1.4)); st.unitO = 1; st.unit = [...ROOF_UNIT]; st.tankO = 1;
       st.xray = 0.55 * sm(t, 0.6, 1.0); st.flowSpd = 1.3;
-      const c0 = W("cools", 0.07), h0 = W("hot", 0.3), b0 = W("both", 0.54), built = W("built", 0.96), eff = W(["effortlessly"], 0.7);
+      const c0 = W("cools", 0.07), h0 = W("water", 0.4) - 0.35, b0 = W("both", 0.6), built = W("built", 0.96), eff = W(["effortlessly"], 0.76);
       st.sup = clamp((t - c0 + 0.3) / 1.4); st.supO = 1;
       st.coolMotes = sm(t, c0 + 0.4, 0.8); st.cool = [0.24, 0.18, 0.24, 0].map((v) => v * sm(t, c0 + 0.4, 1.0));
       st.hot = clamp((t - h0 + 0.3) / 0.9); st.hotO = 1; st.fill = 0.25 + 0.6 * smooth((t - h0) / 2.5);
@@ -275,14 +278,14 @@ function scene(s: Scene, t: number): S {
       const words = [["homes"], ["hotels", "tells"], ["hospitals"], ["offices"], ["industry"], ["defence", "defense"]];
       const fbs = [0.0, 0.09, 0.19, 0.3, 0.39, 0.49];
       const ts = words.map((w, i) => W(w, fbs[i]));
-      const five = W("five", 0.62);
+      const five = W(["six", "6"], 0.72);
       st.bld = ts.map((tt) => ease((t - tt + 0.25) / 0.9) * (1 - sm(t, five - 0.3, 0.7)));
-      st.units5 = [0, 1, 2, 3, 4].map((i) => ease((t - five - 0.2 - i * 0.18) / 0.9));
+      st.units5 = [0, 1, 2, 3, 4, 5].map((i) => ease((t - five - 0.2 - i * 0.16) / 0.9));
       let cx = -8.75;
       for (let i = 0; i < 6; i++) cx = lerp(cx, -8.75 + i * 3.5, smooth((t - ts[i] + 0.4) / 0.9));
       const fiveK = smooth((t - five + 0.5) / 1.2);
       const cx2 = lerp(cx, 0, fiveK);
-      st.cam = [cx2 + 1.6 * (1 - fiveK), lerp(4.4, 2.9, fiveK), lerp(15.5, 16.0, fiveK), cx2 * 0.92, lerp(2.5, 1.5, fiveK), 0, 30];
+      st.cam = [cx2 + 1.6 * (1 - fiveK), lerp(4.4, 2.9, fiveK), lerp(15.5, 18.2, fiveK), cx2 * 0.92, lerp(2.5, 1.5, fiveK), 0, 30];
       break;
     }
     case "recap": {

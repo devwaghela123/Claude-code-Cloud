@@ -48,12 +48,12 @@ function Overlay({s, lt, cam}: {s: Scene; lt: number; cam: number[]}) {
       </>;
     }
     case "waste": {
-      const two = W("two", 0.25), away = W("away", 0.92);
+      const two = W("two", 0.15), cool = W("cools", 0.46), heats = W("heats", 0.79);
       return <>
-        <Line t={t} t0={two - 0.2} t1={away - 0.5} y={58} size={50}>Two separate machines.</Line>
+        <Line t={t} t0={two - 0.2} t1={cool - 0.4} y={58} size={50}>Two separate machines.</Line>
         <Pin cam={cam} p={[3.35, 5.15, 0.85]} t={t} t0={two + 0.1} size={20} pill={PILL}>AC</Pin>
-        <Pin cam={cam} p={[0.42, 5.45, -0.95]} t={t} t0={W("separate", 0.35) + 0.1} size={20} pill={PILL}>Geyser</Pin>
-        <Line t={t} t0={away - 0.45} t1={end + 0.3} y={58} size={50}>Heat, <Grad g={G.hot}>thrown away.</Grad></Line>
+        <Pin cam={cam} p={[0.42, 5.45, -0.95]} t={t} t0={W("separate", 0.2) + 0.1} size={20} pill={PILL}>Geyser</Pin>
+        <Line t={t} t0={cool - 0.3} t1={end + 0.3} y={58} size={50}><Grad g={G.cool}>Cools inside.</Grad>{" "}<span style={{opacity: appear(t, heats - 0.3, 0.6)}}><Grad g={G.hot}>Heats outside.</Grad></span></Line>
       </>;
     }
     case "twice": {
@@ -92,7 +92,7 @@ function Overlay({s, lt, cam}: {s: Scene; lt: number; cam: number[]}) {
       </>;
     }
     case "both": {
-      const c0 = W("cools", 0.07), h0 = W("hot", 0.3), b0 = W("both", 0.54), eff = W(["effortlessly"], 0.7);
+      const c0 = W("cools", 0.07), h0 = W("water", 0.4) - 0.35, b0 = W("both", 0.6), eff = W(["effortlessly"], 0.76);
       const k = appear(t, b0 - 0.05, 1.1);
       return <>
         <Pin cam={cam} p={[-6.6, 3.2, 0.6]} t={t} t0={c0 + 0.3} t1={b0 - 0.2} size={46} weight={700}><Grad g={G.cool}>Cool rooms.</Grad></Pin>
@@ -153,7 +153,7 @@ function Overlay({s, lt, cam}: {s: Scene; lt: number; cam: number[]}) {
       return <>
         {labels.map((l, i) => <Pin key={i} cam={cam} p={[HOME_X[i], -0.05, 1.5]} t={t} t0={W(words[i], fbs[i]) - 0.05} t1={end + 0.3} dy={26} size={av < t ? 22 : 26} weight={700}>{l}</Pin>)}
         <Line t={t} t0={av - 0.1} t1={end + 0.3} y={52} size={52}>Tailored to <Grad g={G.both}>every home.</Grad></Line>
-        <Line t={t} t0={av + 0.6} t1={end + 0.3} y={118} size={26} weight={500} color="#D8DCE3">Five models, 3 to 18 TR, sized to your space.</Line>
+        <Line t={t} t0={av + 0.6} t1={end + 0.3} y={118} size={26} weight={500} color="#D8DCE3">Six models, 3 to 20 TR, sized to your space.</Line>
       </>;
     }
     case "power": {
@@ -198,11 +198,11 @@ function Overlay({s, lt, cam}: {s: Scene; lt: number; cam: number[]}) {
       const words = [["homes"], ["hotels", "tells"], ["hospitals"], ["offices"], ["industry"], ["defence", "defense"]];
       const fbs = [0.0, 0.09, 0.19, 0.3, 0.39, 0.49];
       const labels = ["Homes", "Hotels", "Hospitals", "Offices", "Industry", "Defence"];
-      const five = W("five", 0.62);
+      const five = W(["six", "6"], 0.72);
       return <>
         {labels.map((l, i) => <Pin key={i} cam={cam} p={[-8.75 + i * 3.5, -0.05, 1.2]} t={t} t0={W(words[i], fbs[i]) - 0.05} t1={five - 0.2} dy={26} size={26} weight={700}>{l}</Pin>)}
-        <Line t={t} t0={five - 0.1} t1={end + 0.3} y={58} size={52}>Five models. <Grad g={G.cool}>3 to 18 TR.</Grad></Line>
-        {["3", "5", "8", "12", "18"].map((n, i) => <Pin key={n} cam={cam} p={[-5.2 + i * 2.6, -0.05, 0.9]} t={t} t0={five + 0.3 + i * 0.18} dy={24} size={20} weight={600} color="#B8BDC6">{n} TR</Pin>)}
+        <Line t={t} t0={five - 0.1} t1={end + 0.3} y={58} size={52}>Six models. <Grad g={G.cool}>3 to 20 TR.</Grad></Line>
+        {["3", "5", "8", "12", "18", "20"].map((n, i) => <Pin key={n} cam={cam} p={[-6.75 + i * 2.7, -0.05, 0.9]} t={t} t0={five + 0.3 + i * 0.16} dy={24} size={20} weight={600} color="#B8BDC6">{n} TR</Pin>)}
       </>;
     }
     case "recap": {
