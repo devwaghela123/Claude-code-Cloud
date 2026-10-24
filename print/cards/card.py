@@ -23,7 +23,7 @@ DOMAIN = "jivoscs.com"
 TBD = "+91 00000 00000"                    # placeholder until the real number is in
 # name, title ("Role - Department" sets on two lines), phone. Email = first+last name @ DOMAIN.
 PEOPLE = [
-    ("Jayesh Dharamshi", "Chairman", "+91 93240 12340"),
+    ("Jayesh Dharamshi", "Chairman", "+91 91677 23531"),
     ("Diviyang Chheda", "Managing Director", "+91 98203 14722"),
     ("Kiran Dharamshi", "Director - Product & Innovation", "+91 95948 41234"),
     ("Smeet Dharamshi", "General Manager - Sales & Business Development", "+91 88288 12340"),
