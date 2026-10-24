@@ -153,7 +153,7 @@ function Overlay({s, lt, cam}: {s: Scene; lt: number; cam: number[]}) {
       return <>
         {labels.map((l, i) => <Pin key={i} cam={cam} p={[HOME_X[i], -0.05, 1.5]} t={t} t0={W(words[i], fbs[i]) - 0.05} t1={end + 0.3} dy={26} size={av < t ? 22 : 26} weight={700}>{l}</Pin>)}
         <Line t={t} t0={av - 0.1} t1={end + 0.3} y={52} size={52}>Tailored to <Grad g={G.both}>every home.</Grad></Line>
-        <Line t={t} t0={av + 0.6} t1={end + 0.3} y={118} size={26} weight={500} color="#D8DCE3">Five models, 3 to 16 TR, sized to your space.</Line>
+        <Line t={t} t0={av + 0.6} t1={end + 0.3} y={118} size={26} weight={500} color="#D8DCE3">Five models, 3 to 18 TR, sized to your space.</Line>
       </>;
     }
     case "power": {
@@ -201,8 +201,8 @@ function Overlay({s, lt, cam}: {s: Scene; lt: number; cam: number[]}) {
       const five = W("five", 0.62);
       return <>
         {labels.map((l, i) => <Pin key={i} cam={cam} p={[-8.75 + i * 3.5, -0.05, 1.2]} t={t} t0={W(words[i], fbs[i]) - 0.05} t1={five - 0.2} dy={26} size={26} weight={700}>{l}</Pin>)}
-        <Line t={t} t0={five - 0.1} t1={end + 0.3} y={58} size={52}>Five models. <Grad g={G.cool}>3 to 16 TR.</Grad></Line>
-        {["3", "5", "8", "12", "16"].map((n, i) => <Pin key={n} cam={cam} p={[-5.2 + i * 2.6, -0.05, 0.9]} t={t} t0={five + 0.3 + i * 0.18} dy={24} size={20} weight={600} color="#B8BDC6">{n} TR</Pin>)}
+        <Line t={t} t0={five - 0.1} t1={end + 0.3} y={58} size={52}>Five models. <Grad g={G.cool}>3 to 18 TR.</Grad></Line>
+        {["3", "5", "8", "12", "18"].map((n, i) => <Pin key={n} cam={cam} p={[-5.2 + i * 2.6, -0.05, 0.9]} t={t} t0={five + 0.3 + i * 0.18} dy={24} size={20} weight={600} color="#B8BDC6">{n} TR</Pin>)}
       </>;
     }
     case "recap": {
@@ -237,7 +237,7 @@ function Overlay({s, lt, cam}: {s: Scene; lt: number; cam: number[]}) {
             border: "1px solid rgba(243,214,184,0.55)", borderRadius: 999, padding: "9px 20px 9px 26px", background: "rgba(243,214,184,0.06)"}}>PATENT APPLIED</span>
         </div>
         <div style={{position: "absolute", top: 428, width: 1280, textAlign: "center", fontFamily: "SF Pro Display", fontWeight: 600, fontSize: 34,
-          color: "#F5F5F7", letterSpacing: "0.02em", opacity: lineK(0.8)}}>+91 95941 32813</div>
+          color: "#F5F5F7", letterSpacing: "0.02em", opacity: lineK(0.8)}}>+91 98201 12340 &nbsp;|&nbsp; +91 91526 13999</div>
         <div style={{position: "absolute", top: 494, width: 1280, textAlign: "center", fontFamily: "SF Pro Display", fontWeight: 400, fontSize: 19,
           lineHeight: 1.6, color: "#B9C2D0", opacity: lineK(1.0)}}>
           A701, 7th Floor, Integrated Arcade (Karma Siddhi), Above Laxmi Farsan,<br />

@@ -19,6 +19,7 @@ MG = [
  ("m13p", "Picture it at home. Warm floors in the living room. A warm pool in the garden. And hot water wherever you want it, anywhere across your property."),
  ("m13q", "Picture it at home. A chilled bedroom. A living room with warm floors. A hot shower upstairs. A cool kitchen, with hot water at the tap. A warm pool outside. All at the same time, anywhere across your property."),
  ("m14", "Homes. Hotels. Hospitals. Offices. Industry. Defence. Five models, from three to sixteen tons."),
+ ("m14n", "Homes. Hotels. Hospitals. Offices. Industry. Defence. Five models, from three to eighteen tons."),   # only "eighteen tons" is used (spliced onto m14)
  ("m14f", "Flats. Bungalows. Villas. Row houses. Penthouses. AVITOR is tailored to fit every home."),
  ("m15", "So, three things. Cool air. Hot water. Less power. One machine."),
  ("m16", "Oh, and one more thing."),
