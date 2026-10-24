@@ -30,14 +30,15 @@ PEOPLE = [
     ("Hetavi Dharamshi", "Manager - Human Resource & Administration", "+91 98337 13156"),
     ("Bhavesh Mistry", "General Manager - SCM", "+91 99781 28728"),
     ("Dev Patel", "Sr. Executive - Marketing & Brand Communication", TBD),
-    ("Vrushali Yadav", "Manager - Product Development", "+91 88792 70921"),
+    ("Vrushali Yadav", "Manager - Product Development", "+91 91526 13999"),
     ("Jash", "General Manager - Service Operations", TBD),
     ("Dev Waghela", "Brand Communication & Marketing", TBD),
     ("Hardik Shah", "Software & Tech Consultant", TBD),
 ]
 COMPANY = "JIVO SMART CLIMTECH SOLUTIONS PVT. LTD."
 ADDRESS = ["A701, 7th Floor, Integrated Arcade (Karma Siddhi),", "Above Laxmi Farsan, Near Natural Ice Creams,",
-           "RB Mehta Marg, Patel Chowk, Ghatkopar (E),", "Mumbai - 400077 (INDIA)", "Tel No.: +91 98201 12340 | +91 91526 13999"]
+           "RB Mehta Marg, Patel Chowk, Ghatkopar (E),", "Mumbai - 400077 (INDIA)"]
+OFFICE = ["+91 98201 12340", "+91 91526 13999"]    # a person whose own number is one of these does not repeat it in the address
 QR_DATA = f"https://{DOMAIN}"
 
 # type sizes (pt): smaller than the first draft, for a finer, quieter card
@@ -171,11 +172,12 @@ def card(c, ox, oy, person):
     ay = y0 + step * 3
     icon_pin(c, ix, px(0, ay)[1])
     text(c, COMPANY, tx, px(0, ay + 4.3)[1], S_CO, "TEXTM", track=0.02)
-    for k, line in enumerate(ADDRESS):
-        text(c, line, tx, px(0, ay + 4.3 + 20 * (k + 1))[1], S_ADDR, col=K if k == len(ADDRESS) - 1 else CMYKColor(0, 0, 0, 0.85))
+    lines = ADDRESS + ["Tel No.: " + " | ".join(n for n in OFFICE if n != phone)]
+    for k, line in enumerate(lines):
+        text(c, line, tx, px(0, ay + 4.3 + 20 * (k + 1))[1], S_ADDR, col=K if k == len(lines) - 1 else CMYKColor(0, 0, 0, 0.85))
     # QR (www.jivoscs.com), bottom-right, in a hairline frame
     qs = 122 * PX
-    qx, qy = right - qs, px(0, ay + 4.3 + 20 * len(ADDRESS) + 2)[1]
+    qx, qy = right - qs, px(0, ay + 4.3 + 20 * (len(ADDRESS) + 1) + 2)[1]
     c.setStrokeColor(K30); c.setLineWidth(0.35); c.rect(qx * IN, qy * IN, qs * IN, qs * IN, stroke=1, fill=0)
     qr(c, qx + 6 * PX, qy + 6 * PX, qs - 12 * PX)
     c.restoreState()
