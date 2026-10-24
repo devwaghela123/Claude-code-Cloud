@@ -4,6 +4,7 @@
 MG = [
  ("m01", "Every home needs two things. Cool air. And hot water."),
  ("m02", "Today, that takes two separate machines. Your AC pulls the heat out of your home, and throws it away."),
+ ("m02b", "Today, that takes two separate machines. Your AC cools your room, while it heats up the air outside."),   # no "pulls the heat out": the AC heats the outdoor air
  ("m03", "Then your geyser burns power, to make that heat all over again. You pay twice."),
  ("m04", "So today, we are introducing three things. A cooling system. A water heater. And an energy saver."),
  ("m05", "A cooling system. A water heater. An energy saver. Are you getting it?"),
@@ -20,6 +21,7 @@ MG = [
  ("m13q", "Picture it at home. A chilled bedroom. A living room with warm floors. A hot shower upstairs. A cool kitchen, with hot water at the tap. A warm pool outside. All at the same time, anywhere across your property."),
  ("m14", "Homes. Hotels. Hospitals. Offices. Industry. Defence. Five models, from three to sixteen tons."),
  ("m14n", "Homes. Hotels. Hospitals. Offices. Industry. Defence. Five models, from three to eighteen tons."),   # only "eighteen tons" is used (spliced onto m14)
+ ("m14t", "Homes. Hotels. Hospitals. Offices. Industry. Defence. Six models, from three to twenty tons."),   # only "Six models ... twenty tons" is used (spliced onto m14)
  ("m14f", "Flats. Bungalows. Villas. Row houses. Penthouses. AVITOR is tailored to fit every home."),
  ("m15", "So, three things. Cool air. Hot water. Less power. One machine."),
  ("m16", "Oh, and one more thing."),
