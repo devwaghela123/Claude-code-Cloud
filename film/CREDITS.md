@@ -5,6 +5,8 @@
   particles, city typologies, SF Pro numerals extruded with opentype.js), selective bloom, visuals timed to word timestamps
   (faster-whisper). No photos or deck images; only the official AVITOR logo SVGs. Rendered on Modal CPU containers
   (`tools/modal_remotion.py`). Source in `mg/`.
+  v3 re-cut: only the changed sections were re-rendered (locally) and spliced frame-exactly into v2 (`mg/tools_timeline.py`,
+  `mg/tools_splice.py`, v2 is the previous commit of `out/AVITOR_keynote_720p60.mp4`); the countdown is a separate alpha layer (`mg/src/Timer.tsx`).
 - Voice-over: Video 1 — Orpheus TTS 3B, voice "zoe" (open weights, run on Modal). Video 2 (keynote) — ElevenLabs
   "Lily" (British), model eleven_v4, natural speed (Jivo's account; free plan is non-commercial — upgrade before public use).
   Scripts: `edit/vo_lines.py` (Video 1), `edit/mg_lines.py` (Video 2; how-it-works and safe-mode lines removed).
