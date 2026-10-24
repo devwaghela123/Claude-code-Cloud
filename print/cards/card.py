@@ -23,17 +23,17 @@ DOMAIN = "jivoscs.com"
 TBD = "+91 00000 00000"                    # placeholder until the real number is in
 # name, title ("Role - Department" sets on two lines), phone. Email = first+last name @ DOMAIN.
 PEOPLE = [
-    ("Jayesh Dharamshi", "Chairman", TBD),
-    ("Diviyang Chheda", "Board Member", "+91 7738388683"),
-    ("Kiran Dharamshi", "Director - Product & Innovation", TBD),
-    ("Smeet Dharamshi", "General Manager - Sales & Business Development", TBD),
-    ("Hetavi Dharamshi", "Manager - Human Resource & Administration", TBD),
-    ("Bhavesh Mistry", "General Manager - Supply Chain & Operations", TBD),
+    ("Jayesh Dharamshi", "Chairman", "+91 93240 12340"),
+    ("Diviyang Chheda", "Board Member", "+91 77383 88683"),
+    ("Kiran Dharamshi", "Director - Product & Innovation", "+91 95948 41234"),
+    ("Smeet Dharamshi", "General Manager - Sales & Business Development", "+91 88288 12340"),
+    ("Hetavi Dharamshi", "Manager - Human Resource & Administration", "+91 95949 09092"),
+    ("Bhavesh Mistry", "General Manager - Supply Chain & Operations", "+91 99781 28728"),
     ("Dev Patel", "Sr. Executive - Marketing & Brand Communication", TBD),
-    ("Vrushali", "Manager - Product Development & Merchandising", TBD),
+    ("Vrushali", "Manager - Product Development & Merchandising", "+91 88792 70921"),
     ("Jash", "General Manager - Service Operations", TBD),
     ("Dev Waghela", "Brand Communication & Marketing", TBD),
-    ("Hardik", "Software & Tech Consultant", TBD),
+    ("Hardik Shah", "Software & Tech Consultant", TBD),
 ]
 COMPANY = "JIVO SMART CLIMTECH SOLUTIONS PVT. LTD."
 ADDRESS = ["A701, 7th Floor, Integrated Arcade (Karma Siddhi),", "Above Laxmi Farsan, Near Natural Ice Creams,",
