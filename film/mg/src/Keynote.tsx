@@ -125,16 +125,24 @@ function Overlay({s, lt, cam}: {s: Scene; lt: number; cam: number[]}) {
       </>;
     }
     case "property": {
-      const fl = W("floors", 0.2), pl = W("pool", 0.42), any = W("anywhere", 0.76), hw = W("hot", 0.55);
+      const bed = W("chilled", 0.1), liv = W("living", 0.22), shw = W("shower", 0.39), kit = W("kitchen", 0.53), tap = W("tap", 0.64),
+        pl = W("pool", 0.72), all = W("all", 0.83), any = W("anywhere", 0.9);
+      const off = all + 0.5;                                           // room labels give way to the wide shot
+      const Tag = ({p, t0, c, children}: {p: [number, number, number]; t0: number; c: string; children: React.ReactNode}) =>
+        <Pin cam={cam} p={p} t={t} t0={t0} t1={off} size={18} pill={PILL}><span style={{color: c}}>●</span>&nbsp; {children}</Pin>;
+      const COOL = "#8FC2FF", WARM = "#FFA95A";
       return <>
-        <Line t={t} t0={0.25} t1={fl - 0.5} y={50} size={50}>Picture it at home.</Line>
-        <Pin cam={cam} p={[-1.5, 0.25, 1.4]} t={t} t0={fl} t1={pl - 0.5} size={22} pill={PILL}>Floor heating</Pin>
-        <Pin cam={cam} p={[(POOL_C[0]), 0.9, POOL_C[1]]} t={t} t0={pl + 0.1} t1={hw + 0.2} size={22} pill={PILL}>Warm pool</Pin>
-        <Line t={t} t0={hw - 0.1} t1={end + 0.3} y={44} size={50}><Grad g={G.hot}>Hot water,</Grad> anywhere.</Line>
-        <Line t={t} t0={any - 0.1} t1={end + 0.3} y={106} size={28} weight={500} color="#D8DCE3">Across your whole property.</Line>
-        <Pin cam={cam} p={[POOL_C[0], 0.6, POOL_C[1]]} t={t} t0={hw + 0.6} t1={end + 0.3} size={18} pill={PILL}>Pool</Pin>
-        <Pin cam={cam} p={[-3.0, 2.7, 4.8]} t={t} t0={hw + 1.0} t1={end + 0.3} size={18} pill={PILL}>Outdoor shower</Pin>
-        <Pin cam={cam} p={[-5.3, 2.5, 0.4]} t={t} t0={hw + 1.4} t1={end + 0.3} size={18} pill={PILL}>Guest house</Pin>
+        <Line t={t} t0={0.25} t1={bed - 0.4} y={50} size={50}>Picture it at home.</Line>
+        <Tag p={[-1.5, 4.5, 2.3]} t0={bed} c={COOL}>Chilled bedroom</Tag>
+        <Tag p={[-1.5, 1.45, 2.3]} t0={liv} c={WARM}>Warm floors</Tag>
+        <Tag p={[1.5, 4.5, 2.3]} t0={shw} c={WARM}>Hot shower</Tag>
+        <Tag p={[1.5, 1.45, 2.3]} t0={kit} c={COOL}>Cool kitchen</Tag>
+        <Tag p={[1.5, 0.45, 2.3]} t0={tap} c={WARM}>Hot water at the tap</Tag>
+        <Pin cam={cam} p={[POOL_C[0], 0.9, POOL_C[1]]} t={t} t0={pl + 0.1} t1={end + 0.3} size={18} pill={PILL}><span style={{color: WARM}}>●</span>&nbsp; Warm pool</Pin>
+        <Line t={t} t0={all - 0.1} t1={end + 0.3} y={44} size={56}><Grad g={G.both}>All at the same time.</Grad></Line>
+        <Line t={t} t0={any - 0.1} t1={end + 0.3} y={112} size={28} weight={500} color="#D8DCE3">Hot water, anywhere across your property.</Line>
+        <Pin cam={cam} p={[-3.0, 2.7, 4.8]} t={t} t0={any + 0.6} t1={end + 0.3} size={18} pill={PILL}>Outdoor shower</Pin>
+        <Pin cam={cam} p={[-5.3, 2.5, 0.4]} t={t} t0={any + 1.0} t1={end + 0.3} size={18} pill={PILL}>Guest house</Pin>
       </>;
     }
     case "fits": {

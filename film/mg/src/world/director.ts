@@ -30,6 +30,7 @@ export type S = {
   heat: number; warmMotes: number;                  // heater mode: supply runs warm, warm air falls from the cassettes
   floorH: number; poolB: number; poolH: number; showerB: number; cabinB: number; site: number[];   // the estate (build 0..1, heat, lines)
   homes: number[];              // flat, bungalow, villa, row houses, penthouse
+  roomCool: number[]; roomWarm: number[]; supWarm: number[]; tapHot: number;   // per cassette [living, kitchen, bedroom]: a home running everything at once
 };
 
 const Z6 = [0, 0, 0, 0, 0, 0];
@@ -45,6 +46,7 @@ const BASE: S = {
   sky: 1, dayPhase: 0.7, rain: 0, snow: 0, sunny: 0,
   vrf: 0, vrfLine: 0, cmpUnit: 0, cmp: [...Z6], bld: [...Z6], units5: [0, 0, 0, 0, 0], three: 0, threeRise: 0, dark: 0, xray: 0,
   heat: 0, warmMotes: 0, floorH: 0, poolB: 0, poolH: 0, showerB: 0, cabinB: 0, site: [0, 0, 0], homes: [0, 0, 0, 0, 0],
+  roomCool: [0, 0, 0], roomWarm: [0, 0, 0], supWarm: [0, 0, 0], tapHot: 0,
 };
 export const ROOF_UNIT = [1.45, 6.1, -1.0, 1.9, 0];
 const HOUSE_CAM = [10.6, 6.6, 21.0, 0.3, 4.15, 0, 30];
@@ -195,18 +197,27 @@ function scene(s: Scene, t: number): S {
       break;
     }
     case "property": {
+      // one home, everything at once: a chilled bedroom, a warm living room with heated floors, a hot shower,
+      // a cool kitchen with hot water at the tap, a warm pool, and hot water out to the rest of the property
       st.house = 1; st.unitO = 1; st.unit = [...ROOF_UNIT]; st.tankO = 1; st.fill = 0.8;
-      st.dayPhase = 0.72; st.night = 0.55; st.sky = 1;
-      st.sup = 1; st.supO = 0.7; st.hot = 1; st.hotO = 0.8; st.out = 1; st.outO = 0.6; st.flowSpd = 1.3;
-      st.cool = [0, 0, 0, 0]; st.warm = [0.08, 0.06, 0.08, 0.08]; st.xray = 0.2;
-      const fl = W("floors", 0.2), pl = W("pool", 0.42), hw = W("hot", 0.55), any = W("anywhere", 0.76);
-      st.floorH = sm(t, fl - 0.3, 0.9) * (1 - 0.5 * sm(t, pl, 1.0));
+      st.dayPhase = 0.72; st.night = 0.55; st.sky = 1; st.xray = 0.3;
+      st.sup = 1; st.supO = 0.75; st.hot = 1; st.hotO = 0.85; st.flowSpd = 1.3;
+      const bed = W("chilled", 0.1), liv = W("living", 0.22), shw = W("shower", 0.39), kit = W("kitchen", 0.53), tap = W("tap", 0.64),
+        pl = W("pool", 0.72), all = W("all", 0.83), any = W("anywhere", 0.9);
+      const on2 = (t0: number) => sm(t, t0 - 0.3, 0.9);
+      st.roomCool = [0, on2(kit), on2(bed)]; st.roomWarm = [on2(liv), 0, 0];
+      st.supWarm = [0, on2(liv), 0];                                   // supply branches: [bedroom, living, kitchen]
+      st.cool = [0, 0.55 * on2(kit), 0.6 * on2(bed), 0]; st.warm = [0.42 * on2(liv), 0, 0, 0.42 * on2(shw)];
+      st.floorH = on2(liv);
+      st.out = clamp((t - shw + 0.6) / 0.9); st.outO = 1; st.shower = on2(shw);
+      st.tapHot = on2(tap);
       st.poolB = ease((t - 0.3) / 1.2); st.cabinB = ease((t - 0.6) / 1.2); st.showerB = ease((t - 0.45) / 1.2);
-      st.poolH = sm(t, pl - 0.2, 1.0);
-      st.site = [clamp((t - pl + 0.4) / 1.1), clamp((t - hw) / 1.4), clamp((t - hw - 0.5) / 1.4)];
-      const est = [12.5, 11.5, 22.5, -0.6, 3.4, 1.8, 32], room = [4.6, 3.2, 11.4, -1.4, 0.7, -0.2, 30], poolc = [11.2, 4.6, 13.2, 3.4, 0.2, 4.0, 30],
-        aerial = [9.5, 15.5, 22.0, -0.8, 4.4, 0.6, 34];
-      st.cam = camLerp(camLerp(camLerp(camLerp(HOUSE_LOW, est, smooth(t / 1.4)), room, smooth((t - fl + 1.0) / 1.5)), poolc, smooth((t - pl + 0.7) / 1.5)), aerial, smooth((t - hw + 0.4) / 2.2));
+      st.poolH = on2(pl);
+      st.site = [clamp((t - pl + 0.4) / 1.1), clamp((t - any + 0.3) / 1.4), clamp((t - any) / 1.4)];
+      const est = [12.5, 11.5, 22.5, -0.6, 4.8, 1.8, 32], front = [8.4, 5.0, 16.8, 0.0, 3.0, 0, 30], front2 = [6.4, 4.8, 15.6, 0.1, 3.0, 0, 30],
+        both = [11.6, 6.4, 16.4, 0.9, 2.7, 1.3, 31], aerial = [9.5, 15.5, 22.0, -0.8, 4.4, 0.6, 34];
+      st.cam = camLerp(camLerp(camLerp(camLerp(camLerp(HOUSE_LOW, est, smooth(t / 1.4)), front, smooth((t - bed + 0.9) / 1.4)), front2, smooth((t - bed) / (pl - bed - 1.0))),
+        both, smooth((t - pl + 0.8) / 1.6)), aerial, smooth((t - all + 0.2) / 2.0));
       break;
     }
     case "fits": {

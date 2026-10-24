@@ -113,7 +113,20 @@ function buildWorld(scene: THREE.Scene) {
     o[0] = c.x + Math.cos(a) * r; o[1] = c.y - 0.1 - ph * 2.3; o[2] = c.z + Math.sin(a) * r;
     o[3] = 0.85 * Math.sin(ph * Math.PI); o[4] = 0.2 + 0.18 * hash(i, 10);
   }, C.amber);
-  for (const p of [coolMotes, riseMotes, heatIn, plume, shower, steam, shimmer, warmMotes]) hs.add(p.points);
+  // one cassette at a time: cool or warm air per room (a home running everything at once)
+  const roomMotes = (k: number, col: THREE.Color, seed: number) => particles(110, (i, t, o) => {
+    const c = cas[k], ph = (hash(i, seed) + t * 0.21) % 1, a = hash(i, seed + 1) * 6.283, r = 0.15 + ph * (0.5 + 0.6 * hash(i, seed + 2));
+    o[0] = c.x + Math.cos(a) * r; o[1] = c.y - 0.1 - ph * 2.3; o[2] = c.z + Math.sin(a) * r;
+    o[3] = 0.85 * Math.sin(ph * Math.PI); o[4] = 0.18 + 0.18 * hash(i, seed + 3);
+  }, col);
+  const roomCool = [0, 1, 2].map((k) => roomMotes(k, C.ice, 20 + k * 5)), roomWarm = [0, 1, 2].map((k) => roomMotes(k, C.amber, 40 + k * 5));
+  const tap = stream(60, V(1.6, 1.3, -1.72), 0.3, 0.03, C.amber, 1.6);
+  const tapSteam = particles(30, (i, t, o) => {
+    const ph = (hash(i, 60) + t * 0.15) % 1;
+    o[0] = 1.6 + (hash(i, 61) - 0.5) * 0.4 + Math.sin(t + i) * 0.05; o[1] = 1.05 + ph * 0.9; o[2] = -1.75 + (hash(i, 62) - 0.5) * 0.3;
+    o[3] = 0.25 * Math.sin(ph * Math.PI); o[4] = 0.5 + ph * 0.6; o[5] = 1; o[6] = 0.9; o[7] = 0.8;
+  }, C.white);
+  for (const p of [coolMotes, riseMotes, heatIn, plume, shower, steam, shimmer, warmMotes, ...roomCool, ...roomWarm, tap, tapSteam]) hs.add(p.points);
   // ---- the estate: floor heating, pool, outdoor shower, guest cabin and the hot-water lines that reach them
   const floorHeat = buildFloorHeat(); hs.add(floorHeat.group);
   const estate = buildEstate();
@@ -257,7 +270,7 @@ function buildWorld(scene: THREE.Scene) {
   scene.add(root);
   return {root, floor, pool, sky, skyMat, sun, moon, hs, house, garden, sup, ret, hot, out, cableG, cableA, coolMotes, riseMotes, heatIn, plume, shower, steam, shimmer,
     unit, tank, loops, tokens, showers, showerStreams, showerFades, cols, colsFade, acSeg, gzSeg, avSeg, ghost, ghostFill, rings, ringsFade, ringFill, ringCaps,
-    cmp, vrf, vrfTok, vrfLine, cu, cmpTok, blds, units5, warmMotes, floorHeat, estate, site, endRings, homes, homeHalo, three, threeMat, threeFade: null as null | ((o: number) => void), rain, snow};
+    cmp, vrf, vrfTok, vrfLine, cu, cmpTok, blds, units5, warmMotes, roomCool, roomWarm, tap, tapSteam, floorHeat, estate, site, endRings, homes, homeHalo, three, threeMat, threeFade: null as null | ((o: number) => void), rain, snow};
 }
 type World = ReturnType<typeof buildWorld>;
 
@@ -320,7 +333,7 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
   const hk = st.house * dk;
   const fc = (c: THREE.Color) => c.clone().lerp(WATER, st.water);
   const supC = fc(C.blue).lerp(C.amber, st.heat);
-  w.sup.forEach((f, i) => f.set({o: st.supO * hk, reveal: clamp((st.sup - [0, 0.3, 0.55][i]) / 0.45), t, speed: st.flowSpd, color: supC}));
+  w.sup.forEach((f, i) => f.set({o: st.supO * hk, reveal: clamp((st.sup - [0, 0.3, 0.55][i]) / 0.45), t, speed: st.flowSpd, color: supC.clone().lerp(C.amber, st.supWarm[i])}));
   w.ret.forEach((f, i) => f.set({o: st.retO * hk, reveal: clamp((st.ret - [0.55, 0.3, 0][i]) / 0.45), t, speed: st.flowSpd, color: fc(C.red)}));
   w.hot.forEach((f) => f.set({o: st.hotO * hk, reveal: st.hot, t, speed: st.flowSpd, color: fc(C.amber)}));
   w.out.forEach((f) => f.set({o: st.outO * hk, reveal: st.out, t, speed: st.flowSpd, color: fc(C.gold)}));
@@ -333,6 +346,8 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
   w.shower.set(st.shower * hk, t); w.steam.set(st.shower * hk, t);
   w.shimmer.set(st.geyserHot * st.geyser * hk, t);
   w.warmMotes.set(st.warmMotes * hk, t);
+  w.roomCool.forEach((p, i) => p.set(st.roomCool[i] * hk, t)); w.roomWarm.forEach((p, i) => p.set(st.roomWarm[i] * hk, t));
+  w.tap.set(st.tapHot * hk, t); w.tapSteam.set(st.tapHot * hk, t);
   // the estate
   w.floorHeat.set(st.floorH * hk, t);
   const builds = [st.poolB, st.showerB, st.cabinB];

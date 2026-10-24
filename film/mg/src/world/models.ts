@@ -469,7 +469,7 @@ export function buildFloorHeat() {
   const g = new THREE.Group();
   const mat = new THREE.MeshBasicMaterial({map: serpentine(), color: C.amber.clone().multiplyScalar(0.9), transparent: true, opacity: 0, blending: THREE.AdditiveBlending,
     depthWrite: false, toneMapped: false});
-  for (const [x0, x1, z0, z1, y] of [[-2.9, -0.12, -2.08, 2.2, 0.2], [0.12, 2.9, -2.08, 2.2, 0.185], [-2.9, -0.12, -2.08, 2.2, 3.135]]) {
+  for (const [x0, x1, z0, z1, y] of [[-2.9, -0.12, -2.08, 2.2, 0.2]]) {         // the living room
     const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), mat);
     m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2); m.renderOrder = 6; g.add(m);
   }
