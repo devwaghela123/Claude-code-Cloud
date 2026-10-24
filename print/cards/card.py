@@ -24,7 +24,7 @@ TBD = "+91 00000 00000"                    # placeholder until the real number i
 # name, title ("Role - Department" sets on two lines), phone. Email = first+last name @ DOMAIN.
 PEOPLE = [
     ("Jayesh Dharamshi", "Chairman", "+91 93240 12340"),
-    ("Diviyang Chheda", "Managing Director", "+91 77383 88683"),
+    ("Diviyang Chheda", "Managing Director", "+91 98203 14722"),
     ("Kiran Dharamshi", "Director - Product & Innovation", "+91 95948 41234"),
     ("Smeet Dharamshi", "General Manager - Sales & Business Development", "+91 88288 12340"),
     ("Hetavi Dharamshi", "Manager - Human Resource & Administration", "+91 95949 09092"),
@@ -37,7 +37,7 @@ PEOPLE = [
 ]
 COMPANY = "JIVO SMART CLIMTECH SOLUTIONS PVT. LTD."
 ADDRESS = ["A701, 7th Floor, Integrated Arcade (Karma Siddhi),", "Above Laxmi Farsan, Near Natural Ice Creams,",
-           "RB Mehta Marg, Patel Chowk, Ghatkopar (E),", "Mumbai - 400077 (INDIA)", "Tel No.: +91 95941 32813"]
+           "RB Mehta Marg, Patel Chowk, Ghatkopar (E),", "Mumbai - 400077 (INDIA)", "Tel No.: +91 98201 12340 | +91 91526 13999"]
 QR_DATA = f"https://{DOMAIN}"
 
 # type sizes (pt): smaller than the first draft, for a finer, quieter card
