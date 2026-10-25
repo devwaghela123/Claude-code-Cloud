@@ -21,7 +21,7 @@ TOP = 590                                  # its top edge in that screenshot
 
 DOMAIN = "jivoscs.com"
 TBD = "+91 00000 00000"                    # placeholder until the real number is in
-# name, title ("Role - Department" sets on two lines), phone. Email = first name @ DOMAIN.
+# name, title ("Role - Department" sets on two lines), phone. Email = first name @ DOMAIN unless in EMAILS.
 PEOPLE = [
     ("Jayesh Dharamshi", "Chairman", "+91 91677 23531"),
     ("Diviyang Chheda", "Managing Director", "+91 98203 14722"),
@@ -32,7 +32,7 @@ PEOPLE = [
     ("Vrushali Yadav", "Manager - Product Development", "+91 91526 13999"),
     ("Jash Dharamshi", "General Manager - Service Operations", "+91 99302 12340"),
     ("Dev Waghela", "Brand Communication & Marketing", "+91 95944 39233"),
-    ("Hardik Shah", "Software & Tech Consultant", TBD),
+    ("Hardik Shah", "Software & Tech Consultant", "+91 93210 12106"),
 ]
 COMPANY = "JIVO SMART CLIMTECH SOLUTIONS PVT. LTD."
 ADDRESS = ["A701, 7th Floor, Integrated Arcade (Karma Siddhi),", "Above Laxmi Farsan, Near Natural Ice Creams,",
@@ -124,8 +124,11 @@ def slug(name):
     return name.split()[0].lower()
 
 
+EMAILS = {"Hardik Shah": "hardik@valueye.in"}     # anyone not on @jivoscs.com
+
+
 def email(name):
-    return slug(name) + "@" + DOMAIN
+    return EMAILS.get(name, slug(name) + "@" + DOMAIN)
 
 
 def title_lines(title):
