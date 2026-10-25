@@ -3,12 +3,13 @@ import {AbsoluteFill, Img, continueRender, delayRender, staticFile, useCurrentFr
 import data from "./machine_anchors.json";
 
 /* The machine film's 2D layer (transparent, laid over the Blender render): only part-name tags pinned to the real
-   parts, plus the wordmark at the start and the end. All explanation lives outside the video (film/machine/INFO.md and
-   machine_info.srt), so nothing on screen is too small to read on a phone or big enough to hide the machine.
+   parts, a short two-line caption per step at the top, and the wordmark at the start and the end. The longer
+   explanation lives outside the video (film/machine/INFO.md, machine_info.srt).
    Anchor positions come from the Blender camera, per frame (build_scene.py -> anchors.json), in 1920x1080 space. */
 const fontHandle = delayRender("machine-fonts");
-new FontFace("SF Pro Display", `url(${staticFile("fonts/SFPRODISPLAYBOLD.OTF")})`, {weight: "700"}).load()
-  .then((f) => { (document as any).fonts.add(f); continueRender(fontHandle); });
+Promise.all([["BOLD", 700], ["MEDIUM", 500]].map(([w, n]) =>
+  new FontFace("SF Pro Display", `url(${staticFile(`fonts/SFPRODISPLAY${w}.OTF`)})`, {weight: String(n)}).load().then((f) => (document as any).fonts.add(f))))
+  .then(() => continueRender(fontHandle));
 
 type A = {fps: number; frames: number; sections: Record<string, [number, number]>; anchors: Record<string, Record<string, [number, number, number]>>};
 const D = data as unknown as A;
@@ -43,13 +44,42 @@ const Tag: React.FC<{f: number; k: string; a: number; b: number; text: string; a
     </div>;
   };
 
+/* one short caption per step, top centre: a headline and one plain line. 46/34 px in 1080p space (= 31/23 px in the
+   720p film), over a soft dark fade so it reads on any shot without boxing the picture in. */
+const STEPS: [string, number, number, string, string, string][] = [
+  ["intro", 18, 116, "AVITOR on the test bench", "One machine that chills water and heats water at the same time.", "#F4F7FA"],
+  ["compressor", 0, 0, "1 · Compress", "The compressor squeezes the refrigerant gas until it's hot.", HOT],
+  ["condenser", 0, 0, "2 · Condense", "That heat goes into the water: hot water up to 55 °C.", HOT],
+  ["eev", 0, 0, "3 · Expand", "Through the expansion valve, the liquid turns ice-cold.", COLD],
+  ["evaporator", 0, 0, "4 · Evaporate", "It pulls heat out of the water: chilled water at 7 °C. Then back to step 1.", COLD],
+  ["balance", 0, 0, "Hot tank full?", "The finned air coil and fan send the spare heat outside.", HOT],
+  ["outro", 0, 0, "Chilled water and hot water. One machine.", "", "#F4F7FA"],
+];
+const Caption: React.FC<{f: number}> = ({f}) => {
+  const S = D.sections;
+  return <>{STEPS.map(([key, a0, b0, head, line, col]) => {
+    const a = a0 || S[key][0] + 8, b = b0 || (key === "outro" ? 905 : S[key][1] - 2);
+    const o = win(f, a, b, 12, 10);
+    if (o <= 0.001) return null;
+    return <div key={key} style={{position: "absolute", left: 0, right: 0, top: 0, height: 250, opacity: o,
+      background: "linear-gradient(180deg, rgba(5,8,15,0.62) 0%, rgba(5,8,15,0.35) 55%, rgba(5,8,15,0) 100%)"}}>
+      <div style={{position: "absolute", left: 0, right: 0, top: 46, textAlign: "center", fontFamily: "SF Pro Display",
+        transform: `translateY(${(1 - ease((f - a) / 12)) * 10}px)`}}>
+        <div style={{fontSize: 46, fontWeight: 700, color: col, letterSpacing: "0.005em", textShadow: "0 2px 12px rgba(0,0,0,0.5)"}}>{head}</div>
+        {line && <div style={{fontSize: 34, fontWeight: 500, color: "#EEF2F6", letterSpacing: "0.012em", marginTop: 8, textShadow: "0 2px 12px rgba(0,0,0,0.5)"}}>{line}</div>}
+      </div>
+    </div>;
+  })}</>;
+};
+
 export const Machine: React.FC = () => {
   const f = useCurrentFrame() + 1;                 // Blender frames start at 1
   const S = D.sections;
   const intro = win(f, 14, 112, 18, 14), outro = ease((f - 818) / 22);
   return (
     <AbsoluteFill style={{backgroundColor: "transparent"}}>
-      {intro > 0.001 && <Img src={staticFile("AVITOR-wordmark-R-white.svg")} style={{position: "absolute", left: 64, top: 56, width: 300, opacity: intro}} />}
+      <Caption f={f} />
+      {intro > 0.001 && <Img src={staticFile("AVITOR-wordmark-R-white.svg")} style={{position: "absolute", left: 64, bottom: 56, width: 240, opacity: intro}} />}
       <Tag f={f} k="compressor" a={S.compressor[0] + 20} b={S.compressor[1] - 4} text="Compressor" accent={HOT} />
       <Tag f={f} k="fourway" a={S.compressor[0] + 55} b={S.compressor[1] - 4} text="4-way valve" accent={HOT} dx={-70} dy={-60} />
       <Tag f={f} k="condenser" a={S.condenser[0] + 24} b={S.condenser[1] - 4} text="Condenser" accent={HOT} dy={-110} />
@@ -61,7 +91,7 @@ export const Machine: React.FC = () => {
       <Tag f={f} k="fan" a={S.balance[0] + 24} b={S.balance[1] - 4} text="Axial fan" accent={HOT} dy={-80} />
       <Tag f={f} k="coil" a={S.balance[0] + 40} b={S.balance[1] - 4} text="Finned air coil" accent={HOT} dx={-70} dy={-70} />
       <Tag f={f} k="plc" a={S.balance[0] + 55} b={S.balance[1] - 4} text="PLC" accent={GREEN} dx={70} dy={50} />
-      {outro > 0.001 && <Img src={staticFile("AVITOR-wordmark-R-white.svg")} style={{position: "absolute", left: 960 - 190, top: 70, width: 380, opacity: outro}} />}
+      {outro > 0.001 && <Img src={staticFile("AVITOR-wordmark-R-white.svg")} style={{position: "absolute", left: 960 - 170, bottom: 70, width: 340, opacity: outro}} />}
     </AbsoluteFill>
   );
 };
