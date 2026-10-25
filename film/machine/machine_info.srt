@@ -1,0 +1,27 @@
+1
+00:00:00,500 --> 00:00:03,800
+AVITOR on the test bench.
+
+2
+00:00:04,500 --> 00:00:08,800
+Compressor: squeezes the refrigerant gas until it's hot.
+
+3
+00:00:09,500 --> 00:00:13,800
+Condenser: that heat becomes your hot water, up to 55 °C.
+
+4
+00:00:14,500 --> 00:00:17,800
+Expansion valve: the liquid is let through a tiny gap and turns ice-cold.
+
+5
+00:00:18,500 --> 00:00:21,800
+Evaporator: pulls heat out of the water. Chilled water at 7 °C.
+
+6
+00:00:22,500 --> 00:00:25,800
+Hot tank full? The air coil and fan send spare heat outside.
+
+7
+00:00:26,500 --> 00:00:29,800
+Chilled water and hot water. One machine.
