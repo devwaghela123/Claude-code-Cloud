@@ -1,157 +1,122 @@
 {
- "trailingSlash": false,
- "headers": [
+ "routes": [
   {
-   "source": "/AVITOR-team.vcf",
-   "headers": [
-    {
-     "key": "Content-Type",
-     "value": "text/vcard; charset=utf-8"
-    },
-    {
-     "key": "Content-Disposition",
-     "value": "attachment"
-    }
-   ]
+   "src": "/(.*)",
+   "headers": {
+    "X-Robots-Tag": "noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate"
+   },
+   "continue": true
   },
   {
-   "source": "/jayesh/Jayesh-Dharamshi.vcf",
-   "headers": [
-    {
-     "key": "Content-Type",
-     "value": "text/vcard; charset=utf-8"
-    },
-    {
-     "key": "Content-Disposition",
-     "value": "attachment"
-    }
-   ]
+   "src": "/AVITOR-team\\.vcf",
+   "headers": {
+    "Content-Type": "text/vcard; charset=utf-8",
+    "Content-Disposition": "attachment"
+   },
+   "continue": true
   },
   {
-   "source": "/diviyang/Diviyang-Chheda.vcf",
-   "headers": [
-    {
-     "key": "Content-Type",
-     "value": "text/vcard; charset=utf-8"
-    },
-    {
-     "key": "Content-Disposition",
-     "value": "attachment"
-    }
-   ]
+   "src": "/jayesh/Jayesh-Dharamshi\\.vcf",
+   "headers": {
+    "Content-Type": "text/vcard; charset=utf-8",
+    "Content-Disposition": "attachment"
+   },
+   "continue": true
   },
   {
-   "source": "/keran/Keran-Dharamshi.vcf",
-   "headers": [
-    {
-     "key": "Content-Type",
-     "value": "text/vcard; charset=utf-8"
-    },
-    {
-     "key": "Content-Disposition",
-     "value": "attachment"
-    }
-   ]
+   "src": "/diviyang/Diviyang-Chheda\\.vcf",
+   "headers": {
+    "Content-Type": "text/vcard; charset=utf-8",
+    "Content-Disposition": "attachment"
+   },
+   "continue": true
   },
   {
-   "source": "/smeet/Smeet-Dharamshi.vcf",
-   "headers": [
-    {
-     "key": "Content-Type",
-     "value": "text/vcard; charset=utf-8"
-    },
-    {
-     "key": "Content-Disposition",
-     "value": "attachment"
-    }
-   ]
+   "src": "/keran/Keran-Dharamshi\\.vcf",
+   "headers": {
+    "Content-Type": "text/vcard; charset=utf-8",
+    "Content-Disposition": "attachment"
+   },
+   "continue": true
   },
   {
-   "source": "/hetavi/Hetavi-Dharamshi.vcf",
-   "headers": [
-    {
-     "key": "Content-Type",
-     "value": "text/vcard; charset=utf-8"
-    },
-    {
-     "key": "Content-Disposition",
-     "value": "attachment"
-    }
-   ]
+   "src": "/smeet/Smeet-Dharamshi\\.vcf",
+   "headers": {
+    "Content-Type": "text/vcard; charset=utf-8",
+    "Content-Disposition": "attachment"
+   },
+   "continue": true
   },
   {
-   "source": "/bhavesh/Bhavesh-Mistry.vcf",
-   "headers": [
-    {
-     "key": "Content-Type",
-     "value": "text/vcard; charset=utf-8"
-    },
-    {
-     "key": "Content-Disposition",
-     "value": "attachment"
-    }
-   ]
+   "src": "/hetavi/Hetavi-Dharamshi\\.vcf",
+   "headers": {
+    "Content-Type": "text/vcard; charset=utf-8",
+    "Content-Disposition": "attachment"
+   },
+   "continue": true
   },
   {
-   "source": "/vrushali/Vrushali-Yadav.vcf",
-   "headers": [
-    {
-     "key": "Content-Type",
-     "value": "text/vcard; charset=utf-8"
-    },
-    {
-     "key": "Content-Disposition",
-     "value": "attachment"
-    }
-   ]
+   "src": "/bhavesh/Bhavesh-Mistry\\.vcf",
+   "headers": {
+    "Content-Type": "text/vcard; charset=utf-8",
+    "Content-Disposition": "attachment"
+   },
+   "continue": true
   },
   {
-   "source": "/jash/Jash-Dharamshi.vcf",
-   "headers": [
-    {
-     "key": "Content-Type",
-     "value": "text/vcard; charset=utf-8"
-    },
-    {
-     "key": "Content-Disposition",
-     "value": "attachment"
-    }
-   ]
+   "src": "/vrushali/Vrushali-Yadav\\.vcf",
+   "headers": {
+    "Content-Type": "text/vcard; charset=utf-8",
+    "Content-Disposition": "attachment"
+   },
+   "continue": true
   },
   {
-   "source": "/dev/Dev-Waghela.vcf",
-   "headers": [
-    {
-     "key": "Content-Type",
-     "value": "text/vcard; charset=utf-8"
-    },
-    {
-     "key": "Content-Disposition",
-     "value": "attachment"
-    }
-   ]
+   "src": "/jash/Jash-Dharamshi\\.vcf",
+   "headers": {
+    "Content-Type": "text/vcard; charset=utf-8",
+    "Content-Disposition": "attachment"
+   },
+   "continue": true
   },
   {
-   "source": "/hardik/Hardik-Shah.vcf",
-   "headers": [
-    {
-     "key": "Content-Type",
-     "value": "text/vcard; charset=utf-8"
-    },
-    {
-     "key": "Content-Disposition",
-     "value": "attachment"
-    }
-   ]
+   "src": "/dev/Dev-Waghela\\.vcf",
+   "headers": {
+    "Content-Type": "text/vcard; charset=utf-8",
+    "Content-Disposition": "attachment"
+   },
+   "continue": true
   },
   {
-   "source": "/(.*)",
-   "headers": [
+   "src": "/hardik/Hardik-Shah\\.vcf",
+   "headers": {
+    "Content-Type": "text/vcard; charset=utf-8",
+    "Content-Disposition": "attachment"
+   },
+   "continue": true
+  },
+  {
+   "src": "/(?!robots\\.txt$).*",
+   "has": [
     {
-     "key": "X-Robots-Tag",
-     "value": "noindex"
+     "type": "header",
+     "key": "user-agent",
+     "value": ".*(Googlebot|Google-InspectionTool|GoogleOther|Google-Extended|AdsBot-Google|Mediapartners-Google|Storebot-Google|APIs-Google|FeedFetcher-Google|Google-Read-Aloud|DuplexWeb-Google|Google-Site-Verification|Google-CloudVertexBot|GoogleProducer|bingbot|BingPreview|msnbot|DuckDuckBot|YandexBot|Baiduspider|Slurp|Applebot|PetalBot|GPTBot|ChatGPT-User|OAI-SearchBot|CCBot|ClaudeBot|anthropic-ai|PerplexityBot|Bytespider|Amazonbot|meta-externalagent|AhrefsBot|SemrushBot|MJ12bot|DotBot|archive\\.org_bot|ia_archiver).*"
     }
-   ]
+   ],
+   "dest": "/blank.html"
+  },
+  {
+   "src": "/(jayesh|diviyang|keran|smeet|hetavi|bhavesh|vrushali|jash|dev|hardik)/?",
+   "dest": "/$1/index.html"
+  },
+  {
+   "handle": "filesystem"
+  },
+  {
+   "src": "/.*",
+   "status": 404,
+   "dest": "/404.html"
   }
  ]
 }

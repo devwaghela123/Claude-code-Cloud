@@ -187,6 +187,8 @@ def head(title, desc, url):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
+<meta name="robots" content="{NOINDEX}">
+<meta name="googlebot" content="{NOINDEX}">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{E(url)}">
@@ -256,11 +258,36 @@ def team_page():
 
 
 def vercel(vcfs):
-    """every .vcf served as a contact card (exact paths, so the rule always matches); pages kept out of search"""
-    hdr = [{"key": "Content-Type", "value": "text/vcard; charset=utf-8"}, {"key": "Content-Disposition", "value": "attachment"}]
-    return json.dumps({"trailingSlash": False,
-                       "headers": [{"source": v, "headers": hdr} for v in vcfs] +
-                                  [{"source": "/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex"}]}]}, indent=1) + "\n"
+    """Vercel routes (checked before the files, top to bottom):
+    every response says noindex; .vcf files open as contact cards; known crawlers (all of Google's, Bing, AI bots...)
+    get a blank page with no names or numbers, whatever they ask for; /dev and /dev/ both open dev/index.html"""
+    slugs = "|".join(C.slug(n) for n, _, _ in C.PEOPLE)
+    return json.dumps({"routes": [
+        {"src": "/(.*)", "headers": {"X-Robots-Tag": NOINDEX}, "continue": True},
+        *[{"src": v.replace(".", "\\."), "headers": {"Content-Type": "text/vcard; charset=utf-8", "Content-Disposition": "attachment"},
+           "continue": True} for v in vcfs],
+        {"src": "/(?!robots\\.txt$).*", "has": [{"type": "header", "key": "user-agent", "value": f".*({'|'.join(BOTS)}).*"}],
+         "dest": "/blank.html"},
+        {"src": f"/({slugs})/?", "dest": "/$1/index.html"},
+        {"handle": "filesystem"},
+        {"src": "/.*", "status": 404, "dest": "/404.html"},
+    ]}, indent=1) + "\n"
+
+
+# what keeps the pages out of Google (and Google Alerts) and every other search engine / AI crawler
+NOINDEX = "noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate"
+GOOGLE = ["Googlebot", "Google-InspectionTool", "GoogleOther", "Google-Extended", "AdsBot-Google", "Mediapartners-Google",
+          "Storebot-Google", "APIs-Google", "FeedFetcher-Google", "Google-Read-Aloud", "DuplexWeb-Google",
+          "Google-Site-Verification", "Google-CloudVertexBot", "GoogleProducer"]
+OTHERS = ["bingbot", "BingPreview", "msnbot", "DuckDuckBot", "YandexBot", "Baiduspider", "Slurp", "Applebot", "PetalBot",
+          "GPTBot", "ChatGPT-User", "OAI-SearchBot", "CCBot", "ClaudeBot", "anthropic-ai", "PerplexityBot", "Bytespider",
+          "Amazonbot", "meta-externalagent", "AhrefsBot", "SemrushBot", "MJ12bot", "DotBot", "archive.org_bot", "ia_archiver"]
+BOTS = [b.replace(".", "\\.") for b in GOOGLE + OTHERS]          # plain names: no escapes Vercel could reject
+ROBOTS = ("# card.jivoscs.com only: staff contact pages, not for search engines, Google Alerts or AI crawlers.\n"
+          + "".join(f"User-agent: {b}\n" for b in GOOGLE + OTHERS) + "User-agent: *\nDisallow: /\n")
+BLANK = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="{NOINDEX}">
+<title>AVITOR</title></head><body></body></html>
+"""
 
 
 ICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b0c0e"/>'
@@ -279,7 +306,7 @@ def build():
     os.makedirs(os.path.join(SITE, "assets"))
     w = lambda rel, s: open(os.path.join(SITE, rel.lstrip("/")), "w", encoding="utf-8", newline="").write(s)
     w("assets/avitor.svg", LOGO); w("assets/card.css", CSS.strip() + "\n"); w("assets/icon.svg", ICON)
-    w("404.html", NOT_FOUND); w("robots.txt", "User-agent: *\nDisallow: /\n")
+    w("404.html", NOT_FOUND); w("robots.txt", ROBOTS); w("blank.html", BLANK)
     w("index.html", team_page())
     w(TEAM_VCF, "".join(vcard(*p) for p in C.PEOPLE))
     vcfs = [TEAM_VCF]
