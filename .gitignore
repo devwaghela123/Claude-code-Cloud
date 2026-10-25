@@ -13,3 +13,4 @@ film/mg/build/
 film/out/*_master.mp4
 deliver/*.zip
 deliver/*.jpg
+deliver/*.png

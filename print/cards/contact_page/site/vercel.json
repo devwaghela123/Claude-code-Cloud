@@ -1,13 +1,19 @@
 {
  "trailingSlash": false,
- "redirects": [
-  {
-   "source": "/",
-   "destination": "https://jivoscs.com",
-   "permanent": false
-  }
- ],
  "headers": [
+  {
+   "source": "/AVITOR-team.vcf",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "text/vcard; charset=utf-8"
+    },
+    {
+     "key": "Content-Disposition",
+     "value": "attachment"
+    }
+   ]
+  },
   {
    "source": "/jayesh/Jayesh-Dharamshi.vcf",
    "headers": [

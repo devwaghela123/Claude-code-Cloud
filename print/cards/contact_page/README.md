@@ -1,7 +1,9 @@
 # AVITOR card contact pages
 
-Each visiting card's QR opens that person's page: **Save contact** (one tap, straight into the phone's contacts),
-**Call**, **WhatsApp**, email, website and the office on Google Maps. `site/` is a plain static site, no build step.
+Each visiting card's QR opens that person's page: AVITOR header, **Save contact** (one tap, straight into the phone's
+contacts), **Call**, **WhatsApp**, **Email**, **Website**, the office on Google Maps, and **View all contacts**.
+`card.jivoscs.com/` is the team page: every contact, **Save all**, and the website.
+`site/` is a plain static site (HTML + CSS + .vcf files), no build step.
 
     python contact_page/build.py      # regenerate site/ from card.py (people, numbers, emails, address)
 
@@ -12,8 +14,7 @@ Each visiting card's QR opens that person's page: **Save contact** (one tap, str
    (`card` → `cname.vercel-dns.com`).
 4. Open `https://card.jivoscs.com/dev` on a phone and tap Save contact.
 
-`vercel.json` (written by build.py) serves each `.vcf` as a contact card, sends `card.jivoscs.com/` to jivoscs.com,
-and keeps the pages out of search results.
+`vercel.json` (written by build.py) serves each `.vcf` as a contact card and keeps the pages out of search results.
 
 ## The QR codes
 The cards' QRs point at `https://card.jivoscs.com/<first name>` (`CARD_URL` in card.py). They are a mock until that
