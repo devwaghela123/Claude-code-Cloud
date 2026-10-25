@@ -11,11 +11,10 @@
   "h": 0.2332420477402007
  },
  "qr": {
-  "file": "qr.png",
   "x": 2.692331521739131,
   "y": 1.1791521739130433,
-  "w": 0.5881630434782608,
-  "h": 0.588163043478261
+  "w": 0.5881630434782609,
+  "h": 0.5881630434782609
  },
  "icons": [
   {
@@ -88,8 +87,10 @@
     "Chairman"
    ],
    "phone": "+91 91677 23531",
-   "email": "jayeshdharamshi@jivoscs.com",
-   "web": "www.jivoscs.com"
+   "email": "jayesh@jivoscs.com",
+   "web": "www.jivoscs.com",
+   "qr": "qr_jayesh.png",
+   "url": "https://card.jivoscs.com/jayesh"
   },
   {
    "name": "Diviyang Chheda",
@@ -97,8 +98,10 @@
     "Managing Director"
    ],
    "phone": "+91 98203 14722",
-   "email": "diviyangchheda@jivoscs.com",
-   "web": "www.jivoscs.com"
+   "email": "diviyang@jivoscs.com",
+   "web": "www.jivoscs.com",
+   "qr": "qr_diviyang.png",
+   "url": "https://card.jivoscs.com/diviyang"
   },
   {
    "name": "Keran Dharamshi",
@@ -107,8 +110,10 @@
     "Product & Innovation"
    ],
    "phone": "+91 95948 41234",
-   "email": "kerandharamshi@jivoscs.com",
-   "web": "www.jivoscs.com"
+   "email": "keran@jivoscs.com",
+   "web": "www.jivoscs.com",
+   "qr": "qr_keran.png",
+   "url": "https://card.jivoscs.com/keran"
   },
   {
    "name": "Smeet Dharamshi",
@@ -117,8 +122,10 @@
     "Sales & Business Development"
    ],
    "phone": "+91 88288 12340",
-   "email": "smeetdharamshi@jivoscs.com",
-   "web": "www.jivoscs.com"
+   "email": "smeet@jivoscs.com",
+   "web": "www.jivoscs.com",
+   "qr": "qr_smeet.png",
+   "url": "https://card.jivoscs.com/smeet"
   },
   {
    "name": "Hetavi Dharamshi",
@@ -127,8 +134,10 @@
     "Human Resource & Administration"
    ],
    "phone": "+91 98337 13156",
-   "email": "hetavidharamshi@jivoscs.com",
-   "web": "www.jivoscs.com"
+   "email": "hetavi@jivoscs.com",
+   "web": "www.jivoscs.com",
+   "qr": "qr_hetavi.png",
+   "url": "https://card.jivoscs.com/hetavi"
   },
   {
    "name": "Bhavesh Mistry",
@@ -137,8 +146,10 @@
     "SCM"
    ],
    "phone": "+91 99781 28728",
-   "email": "bhaveshmistry@jivoscs.com",
-   "web": "www.jivoscs.com"
+   "email": "bhavesh@jivoscs.com",
+   "web": "www.jivoscs.com",
+   "qr": "qr_bhavesh.png",
+   "url": "https://card.jivoscs.com/bhavesh"
   },
   {
    "name": "Vrushali Yadav",
@@ -147,8 +158,10 @@
     "Product Development"
    ],
    "phone": "+91 91526 13999",
-   "email": "vrushaliyadav@jivoscs.com",
-   "web": "www.jivoscs.com"
+   "email": "vrushali@jivoscs.com",
+   "web": "www.jivoscs.com",
+   "qr": "qr_vrushali.png",
+   "url": "https://card.jivoscs.com/vrushali"
   },
   {
    "name": "Jash Dharamshi",
@@ -157,8 +170,10 @@
     "Service Operations"
    ],
    "phone": "+91 99302 12340",
-   "email": "jashdharamshi@jivoscs.com",
-   "web": "www.jivoscs.com"
+   "email": "jash@jivoscs.com",
+   "web": "www.jivoscs.com",
+   "qr": "qr_jash.png",
+   "url": "https://card.jivoscs.com/jash"
   },
   {
    "name": "Dev Waghela",
@@ -166,8 +181,10 @@
     "Brand Communication & Marketing"
    ],
    "phone": "+91 95944 39233",
-   "email": "devwaghela@jivoscs.com",
-   "web": "www.jivoscs.com"
+   "email": "dev@jivoscs.com",
+   "web": "www.jivoscs.com",
+   "qr": "qr_dev.png",
+   "url": "https://card.jivoscs.com/dev"
   },
   {
    "name": "Hardik Shah",
@@ -175,8 +192,10 @@
     "Software & Tech Consultant"
    ],
    "phone": "+91 00000 00000",
-   "email": "hardikshah@jivoscs.com",
-   "web": "www.jivoscs.com"
+   "email": "hardik@jivoscs.com",
+   "web": "www.jivoscs.com",
+   "qr": "qr_hardik.png",
+   "url": "https://card.jivoscs.com/hardik"
   }
  ]
 }

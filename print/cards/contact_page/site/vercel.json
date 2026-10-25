@@ -1,0 +1,151 @@
+{
+ "trailingSlash": false,
+ "redirects": [
+  {
+   "source": "/",
+   "destination": "https://jivoscs.com",
+   "permanent": false
+  }
+ ],
+ "headers": [
+  {
+   "source": "/jayesh/Jayesh-Dharamshi.vcf",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "text/vcard; charset=utf-8"
+    },
+    {
+     "key": "Content-Disposition",
+     "value": "attachment"
+    }
+   ]
+  },
+  {
+   "source": "/diviyang/Diviyang-Chheda.vcf",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "text/vcard; charset=utf-8"
+    },
+    {
+     "key": "Content-Disposition",
+     "value": "attachment"
+    }
+   ]
+  },
+  {
+   "source": "/keran/Keran-Dharamshi.vcf",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "text/vcard; charset=utf-8"
+    },
+    {
+     "key": "Content-Disposition",
+     "value": "attachment"
+    }
+   ]
+  },
+  {
+   "source": "/smeet/Smeet-Dharamshi.vcf",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "text/vcard; charset=utf-8"
+    },
+    {
+     "key": "Content-Disposition",
+     "value": "attachment"
+    }
+   ]
+  },
+  {
+   "source": "/hetavi/Hetavi-Dharamshi.vcf",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "text/vcard; charset=utf-8"
+    },
+    {
+     "key": "Content-Disposition",
+     "value": "attachment"
+    }
+   ]
+  },
+  {
+   "source": "/bhavesh/Bhavesh-Mistry.vcf",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "text/vcard; charset=utf-8"
+    },
+    {
+     "key": "Content-Disposition",
+     "value": "attachment"
+    }
+   ]
+  },
+  {
+   "source": "/vrushali/Vrushali-Yadav.vcf",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "text/vcard; charset=utf-8"
+    },
+    {
+     "key": "Content-Disposition",
+     "value": "attachment"
+    }
+   ]
+  },
+  {
+   "source": "/jash/Jash-Dharamshi.vcf",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "text/vcard; charset=utf-8"
+    },
+    {
+     "key": "Content-Disposition",
+     "value": "attachment"
+    }
+   ]
+  },
+  {
+   "source": "/dev/Dev-Waghela.vcf",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "text/vcard; charset=utf-8"
+    },
+    {
+     "key": "Content-Disposition",
+     "value": "attachment"
+    }
+   ]
+  },
+  {
+   "source": "/hardik/Hardik-Shah.vcf",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "text/vcard; charset=utf-8"
+    },
+    {
+     "key": "Content-Disposition",
+     "value": "attachment"
+    }
+   ]
+  },
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex"
+    }
+   ]
+  }
+ ]
+}

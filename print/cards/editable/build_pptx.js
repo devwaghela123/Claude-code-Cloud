@@ -1,5 +1,5 @@
 // Editable AVITOR visiting cards: one 3.5 x 2 in slide per person, every line a plain text box (Arial, so it opens the
-// same anywhere). Logo, icons and QR are images clipped from the print PDF. Layout numbers come from spec.json
+// same anywhere). Logo, icons and each person's QR are images clipped from the print PDF. Layout numbers come from spec.json
 // (python editable/spec.py), so this file and card.py stay in step.   node editable/build_pptx.js <out.pptx>
 const path = require("path");
 const fs = require("fs");
@@ -41,7 +41,7 @@ for (const p of S.people) {
   s.background = { color: "FFFFFF" };
   s.addImage({ path: A(S.logo.file), x: S.logo.x, y: S.logo.y, w: S.logo.w, h: S.logo.h, altText: "AVITOR Smart Hydronic System", objectName: "Logo" });
   S.icons.forEach((ic, k) => s.addImage({ path: A(ic.file), x: ic.x, y: ic.y, w: ic.w, h: ic.h, altText: ["Phone", "Email", "Website", "Address"][k], objectName: "Icon " + (k + 1) }));
-  s.addImage({ path: A(S.qr.file), x: S.qr.x, y: S.qr.y, w: S.qr.w, h: S.qr.h, altText: "QR code: jivoscs.com", objectName: "QR" });
+  s.addImage({ path: A(p.qr), x: S.qr.x, y: S.qr.y, w: S.qr.w, h: S.qr.h, altText: "QR code: " + p.url, objectName: "QR" });
   const R = S.x.right, T = S.x.text, B = S.base, Z = S.type;
   line(s, p.name, { x: R, base: B.name, size: Z.name, bold: true, align: "right", w: 2.0, name: "Name" });
   block(s, p.title, { x: R - 2.0, w: 2.0, base: B.title, step: B.titleStep, size: Z.title, color: "737373", align: "right", name: "Title" });

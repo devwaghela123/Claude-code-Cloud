@@ -21,7 +21,7 @@ TOP = 590                                  # its top edge in that screenshot
 
 DOMAIN = "jivoscs.com"
 TBD = "+91 00000 00000"                    # placeholder until the real number is in
-# name, title ("Role - Department" sets on two lines), phone. Email = first+last name @ DOMAIN.
+# name, title ("Role - Department" sets on two lines), phone. Email = first name @ DOMAIN.
 PEOPLE = [
     ("Jayesh Dharamshi", "Chairman", "+91 91677 23531"),
     ("Diviyang Chheda", "Managing Director", "+91 98203 14722"),
@@ -38,7 +38,9 @@ COMPANY = "JIVO SMART CLIMTECH SOLUTIONS PVT. LTD."
 ADDRESS = ["A701, 7th Floor, Integrated Arcade (Karma Siddhi),", "Above Laxmi Farsan, Near Natural Ice Creams,",
            "RB Mehta Marg, Patel Chowk, Ghatkopar (E),", "Mumbai - 400077 (INDIA)"]
 OFFICE = ["+91 98201 12340", "+91 91526 13999"]    # a person whose own number is one of these does not repeat it in the address
-QR_DATA = f"https://{DOMAIN}"
+# each card's QR opens that person's contact page (contact_page/: save contact, call, WhatsApp, in one tap).
+# MOCK until the page is hosted: set CARD_URL to the live address, then rebuild the cards.
+CARD_URL = "https://card.jivoscs.com/{slug}"
 
 # type sizes (pt): smaller than the first draft, for a finer, quieter card
 S_NAME, S_TITLE, S_ROW, S_CO, S_ADDR = 9.0, 6.3, 6.4, 5.9, 5.75
@@ -109,8 +111,8 @@ def icon_pin(c, cx, cy):
     c.circle(x0 * IN, y0 * IN, 0.38 * r * IN, stroke=1, fill=0)
 
 
-def qr(c, x, y, size):
-    m = [list(row) for row in segno.make(QR_DATA, error="m").matrix]
+def qr(c, x, y, size, data):
+    m = [list(row) for row in segno.make(data, error="m").matrix]
     n = len(m); cell = size / n
     c.setFillColor(K)
     for j, row in enumerate(m):
@@ -118,8 +120,12 @@ def qr(c, x, y, size):
             if v: c.rect((x + i * cell) * IN, (y + size - (j + 1) * cell) * IN, cell * IN * 1.02, cell * IN * 1.02, stroke=0, fill=1)
 
 
+def slug(name):
+    return name.split()[0].lower()
+
+
 def email(name):
-    return "".join(name.lower().split()) + "@" + DOMAIN
+    return slug(name) + "@" + DOMAIN
 
 
 def title_lines(title):
@@ -174,11 +180,11 @@ def card(c, ox, oy, person):
     lines = ADDRESS + ["Tel No.: " + " | ".join(n for n in OFFICE if n != phone)]
     for k, line in enumerate(lines):
         text(c, line, tx, px(0, ay + 4.3 + 20 * (k + 1))[1], S_ADDR, col=K if k == len(lines) - 1 else CMYKColor(0, 0, 0, 0.85))
-    # QR (www.jivoscs.com), bottom-right, in a hairline frame
+    # QR (this person's contact page), bottom-right, in a hairline frame
     qs = 122 * PX
     qx, qy = right - qs, px(0, ay + 4.3 + 20 * (len(ADDRESS) + 1) + 2)[1]
     c.setStrokeColor(K30); c.setLineWidth(0.35); c.rect(qx * IN, qy * IN, qs * IN, qs * IN, stroke=1, fill=0)
-    qr(c, qx + 6 * PX, qy + 6 * PX, qs - 12 * PX)
+    qr(c, qx + 6 * PX, qy + 6 * PX, qs - 12 * PX, CARD_URL.format(slug=slug(name)))
     c.restoreState()
 
 
