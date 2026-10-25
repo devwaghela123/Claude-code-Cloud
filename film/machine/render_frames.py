@@ -13,7 +13,9 @@ if gpu:
             if any(d.type == backend for d in prefs.devices): break
         except Exception: pass
     for d in prefs.devices: d.use = d.type != "CPU"
-    sc.cycles.device = "GPU"; sc.cycles.denoiser = "OPTIX" if prefs.compute_device_type == "OPTIX" else "OPENIMAGEDENOISE"
+    sc.cycles.device = "GPU"; sc.cycles.denoiser = "OPENIMAGEDENOISE"      # OptiX denoiser can't load in the container
+    try: sc.cycles.denoising_use_gpu = True
+    except Exception: pass
     print("GPU", prefs.compute_device_type, [d.name for d in prefs.devices if d.use])
 frames = []
 for part in spec.split(","):

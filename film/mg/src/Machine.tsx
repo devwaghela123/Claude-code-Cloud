@@ -55,9 +55,10 @@ const Callout: React.FC<{f: number; k: string; a: number; b: number; n: string; 
 };
 
 const Tag: React.FC<{f: number; k: string; a: number; b: number; text: string; accent: string; dx?: number; dy?: number}> = ({f, k, a, b, text, accent, dx = 0, dy = -24}) => {
-  const o = win(f, a, b);
-  if (o <= 0.001) return null;
   const [x, y] = at(f, k);
+  const inside = Math.min(clamp((x - 150) / 80), clamp((1770 - x) / 80), clamp((y - 90) / 60), clamp((1000 - y) / 60));
+  const o = win(f, a, b) * inside;                  // a tag whose part is off-screen never peeks in at the edge
+  if (o <= 0.001) return null;
   return <div style={{position: "absolute", left: x + dx - 200, top: y + dy, width: 400, textAlign: "center", opacity: o}}>
     <span style={{fontFamily: F, fontSize: 16, fontWeight: 700, letterSpacing: "0.1em", color: INK, background: "rgba(10,16,28,0.7)",
       border: `1px solid ${accent}66`, borderRadius: 999, padding: "6px 14px"}}><span style={{color: accent}}>●</span>&nbsp; {text}</span>
@@ -127,7 +128,7 @@ export const Machine: React.FC = () => {
       <Callout f={f} k="evaporator" a={S.evaporator[0] + 22} b={S.evaporator[1] - 4} n="04" title="SHELL & TUBE EVAPORATOR" accent={COLD} dy={-240}
         tech="Refrigerant evaporates, absorbing heat from the water; vapour returns to the compressor."
         plain="In plain words: it pulls heat out of the water. Chilled water at 7 °C." />
-      <Tag f={f} k="cold_tank" a={S.evaporator[0] + 50} b={S.balance[0] + 40} text="CHILLED WATER TANK · 7 °C" accent={COLD} />
+      <Tag f={f} k="indoor" a={S.evaporator[0] + 50} b={S.balance[0] + 40} text="CHILLED WATER → INDOOR UNITS · 7 °C" accent={COLD} />
       <Callout f={f} k="fan" a={S.balance[0] + 26} b={S.balance[1] - 4} n="05" title="FINNED AIR COIL + AXIAL FAN" accent={HOT} side="right" dy={-180}
         tech="Hot tank satisfied: the PLC switches SV1/SV2 and the air coil becomes the condenser."
         plain="In plain words: spare heat goes to the air. Need more hot water? It pulls heat from the air instead." />

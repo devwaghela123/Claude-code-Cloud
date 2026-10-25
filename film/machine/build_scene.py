@@ -340,8 +340,8 @@ def tank(name, loc, band, label_col, h=1.5, r=0.28):
     return t, gm
 HOT_T = (-1.75, 0.55); COLD_T = (-1.75, -0.55)
 _, hot_glow = tank("hot_tank", HOT_T, (0.75, 0.08, 0.06), (1.0, 0.45, 0.15))
-_, cold_glow = tank("cold_tank", COLD_T, (0.06, 0.32, 0.75), (0.3, 0.75, 1.0))
-for gm, keys in [(hot_glow, [(1, 0), (320, 0), (360, 6)]), (cold_glow, [(1, 0), (590, 0), (630, 6)])]:
+# only a hot-water tank on site: the chilled water goes out to the building's indoor units (through the back wall)
+for gm, keys in [(hot_glow, [(1, 0), (320, 0), (360, 6)])]:
     s_ = gm.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
     for f, v in keys: s_.default_value = v; s_.keyframe_insert("default_value", frame=f)
 # water loops: out of the unit's open left side, along the floor to the tanks (insulated, glowing when running)
@@ -350,7 +350,7 @@ hot_loop = [u(-0.03, 0.0, 0.33) + Vector((0, 0, 0.04)), Vector((side_x - 0.05, 0
             Vector((side_x - 0.25, 0.0, 0.12)), Vector((HOT_T[0] + 0.45, HOT_T[1], 0.12)), Vector((HOT_T[0] + 0.28, HOT_T[1], 0.12)), Vector((HOT_T[0] + 0.28, HOT_T[1], 0.5))]
 tube("water_hot", hot_loop, 0.022, foam, dict(colors=[(0, (1.0, 0.30, 0.04)), (1, (1.0, 0.36, 0.05))], speed=0.5, dash=0.12, strength=3.0, reveal=[(1, 0), (305, 0), (355, 1.02)]))
 cold_loop = [u(-0.27, 0.05, 0.10) + Vector((0, 0, 0.04)), Vector((side_x - 0.05, 0.05, 0.10 * S + 0.04)), Vector((side_x - 0.2, 0.05, 0.10 * S + 0.04)),
-             Vector((side_x - 0.2, 0.05, 0.08)), Vector((COLD_T[0] + 0.45, COLD_T[1], 0.08)), Vector((COLD_T[0] + 0.28, COLD_T[1], 0.08)), Vector((COLD_T[0] + 0.28, COLD_T[1], 0.45))]
+             Vector((side_x - 0.2, 0.05, 0.08)), Vector((side_x - 0.2, 1.2, 0.08)), Vector((-0.9, 1.2, 0.08)), Vector((-0.9, 4.08, 0.08)), Vector((-0.9, 4.08, 1.7))]
 tube("water_cold", cold_loop, 0.022, foam, dict(colors=[(0, (0.08, 0.5, 1.0)), (1, (0.1, 0.55, 1.0))], speed=0.5, dash=0.12, strength=3.0, reveal=[(1, 0), (575, 0), (625, 1.02)]))
 
 # internal parts fade in with the x-ray (they are inside a closed box; alpha keeps them out of the hero shots)
@@ -430,7 +430,7 @@ sc.render.engine = "CYCLES"
 sc.cycles.samples = 96; sc.cycles.adaptive_threshold = 0.025; sc.cycles.use_denoising = True
 sc.cycles.max_bounces = 8; sc.cycles.transparent_max_bounces = 24; sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.45
-sc.render.resolution_x = 1920; sc.render.resolution_y = 1080; sc.render.resolution_percentage = 100
+sc.render.resolution_x = 1280; sc.render.resolution_y = 720; sc.render.resolution_percentage = 100
 sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"
 sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_depth = "8"
 sc.use_nodes = True                                              # soft bloom on the glowing flows and light slots
@@ -447,15 +447,15 @@ from bpy_extras.object_utils import world_to_camera_view
 ANCHORS = {"compressor": CMP + Vector((0, 0, 0.30)), "condenser": u(0.15, -0.06, 0.37), "receiver": REC + Vector((0, -0.05, 0.30)),
            "eev": EEV + Vector((0, -0.03, 0.04)), "evaporator": u(-0.05, -0.06, 0.20), "coil": u(-0.28, -0.10, 0.70),
            "fan": FAN_C + Vector((FAN_R * 0.75, -0.02, FAN_R * 0.6)), "hot_tank": Vector((HOT_T[0], HOT_T[1] - 0.28, 1.0)),
-           "cold_tank": Vector((COLD_T[0], COLD_T[1] - 0.28, 1.0)), "fourway": FWV, "plc": u(0.30, 0.08, 0.72)}
-for k in ANCHORS: ANCHORS[k] = ANCHORS[k] + Vector((0, 0, 0.04)) if k not in ("hot_tank", "cold_tank") else ANCHORS[k]
+           "indoor": Vector((-0.9, 4.0, 1.2)), "fourway": FWV, "plc": u(0.30, 0.08, 0.72)}
+for k in ANCHORS: ANCHORS[k] = ANCHORS[k] + Vector((0, 0, 0.04)) if k not in ("hot_tank", "indoor") else ANCHORS[k]
 res = {}
 for f in range(1, NF + 1):
     sc.frame_set(f)
     row = {}
     for k, p in ANCHORS.items():
         v = world_to_camera_view(sc, cam, p)
-        row[k] = [round(v.x * 1920, 1), round((1 - v.y) * 1080, 1), round(v.z, 3)]
+        row[k] = [round(v.x * 1920, 1), round((1 - v.y) * 1080, 1), round(v.z, 3)]      # overlay space (1920x1080)
     res[f] = row
 json.dump({"fps": FPS, "frames": NF, "sections": SECTIONS, "anchors": res}, open(os.path.join(W, "anchors.json"), "w"))
 print("scene saved", NF, "frames")
