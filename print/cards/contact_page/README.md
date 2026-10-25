@@ -24,7 +24,7 @@ Only this site (card.jivoscs.com), not jivoscs.com:
 After deploying, check: `curl -A Googlebot https://card.jivoscs.com/dev` must return the blank page.
 
 ## The QR codes
-The cards' QRs point at `https://card.jivoscs.com/<first name>` (`CARD_URL` in card.py). They are a mock until that
-address is live. If the pages end up somewhere else, change `CARD_URL`, then rebuild everything:
+Live at `https://contacts-page-rho.vercel.app`. Each card's QR opens `https://contacts-page-rho.vercel.app/<first name>`
+(`CARD_URL` in card.py). If the address changes (e.g. card.jivoscs.com), change `CARD_URL`, then rebuild everything:
 
     python card.py && python editable/spec.py && node editable/build_pptx.js && python contact_page/build.py

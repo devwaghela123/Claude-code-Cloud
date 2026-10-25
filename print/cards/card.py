@@ -39,8 +39,8 @@ ADDRESS = ["A701, 7th Floor, Integrated Arcade (Karma Siddhi),", "Above Laxmi Fa
            "RB Mehta Marg, Patel Chowk, Ghatkopar (E),", "Mumbai - 400077 (INDIA)"]
 OFFICE = ["+91 98201 12340", "+91 91526 13999"]    # a person whose own number is one of these does not repeat it in the address
 # each card's QR opens that person's contact page (contact_page/: save contact, call, WhatsApp, in one tap).
-# MOCK until the page is hosted: set CARD_URL to the live address, then rebuild the cards.
-CARD_URL = "https://card.jivoscs.com/{slug}"
+# live on Vercel. If the address changes, set CARD_URL and rebuild the cards and the pages (contact_page/README.md).
+CARD_URL = "https://contacts-page-rho.vercel.app/{slug}"
 
 # type sizes (pt): smaller than the first draft, for a finer, quieter card
 S_NAME, S_TITLE, S_ROW, S_CO, S_ADDR = 9.0, 6.3, 6.4, 5.9, 5.75
