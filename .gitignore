@@ -11,3 +11,4 @@ film/mg/build/
 
 # post-processed masters are over GitHub's 100 MB limit: delivered directly, not committed
 film/out/*_master.mp4
+deliver/*.zip
