@@ -1,0 +1,122 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Printer file for the AVITOR pull card. Each ?p= renders one PDF page at real size (mm), with 3 mm bleed and crop marks.
+     Built by make_pull_print.js. Artwork comes from avitor_pull_panels.js (drawn at 4 px per mm, scaled here to true mm). -->
+<style>
+@font-face{font-family:H;src:url(../stickers/fonts/Archivo-800-semi-expanded.ttf)}
+@font-face{font-family:L;src:url(../stickers/fonts/Archivo-600-semi-expanded.ttf)}
+@font-face{font-family:T;src:url(../stickers/fonts/Inter-400-normal.ttf)}
+@font-face{font-family:TM;src:url(../stickers/fonts/Inter-500-normal.ttf)}
+@font-face{font-family:TB;src:url(../stickers/fonts/Inter-600-normal.ttf)}
+@font-face{font-family:F;src:url(fonts/Fraunces.ttf);font-style:normal}
+@font-face{font-family:F;src:url(fonts/Fraunces-Italic.ttf);font-style:italic}
+:root{--ivory:#f5f0e6;--ink:#141210;--sleeve:#16120e;--gold:#c9a25c;--gold2:#e7c88a;--hot:#e0782f;--cool:#3d8fd6;--green:#2fa37a;--mute:#8b8378}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff;font-family:T}
+.band{position:absolute;left:34px;right:34px;height:96px;border-top:1px solid #d9cfbf;display:flex;align-items:center;justify-content:space-between}
+.word{font-family:H;font-size:40px;white-space:nowrap;letter-spacing:-.02em;color:var(--ink);display:flex;align-items:center;gap:14px}
+.word i{display:block;width:9px;height:9px;border-radius:50%}
+.what{flex:0 0 auto;font-size:13px;line-height:1.4;color:#6f685e;text-align:right}
+.k{font-family:L;font-size:11px;letter-spacing:.32em;text-transform:uppercase}
+.mm{position:absolute;transform-origin:0 0}
+.info{position:absolute;font-family:T;font-size:2.4mm;color:#000}
+.spec{font-family:T;font-size:10.5pt;line-height:1.45;color:#111;padding:18mm 18mm}
+.spec h1{font-family:H;font-size:18pt;margin-bottom:2mm}.spec h2{font-family:H;font-size:11pt;margin:6mm 0 2mm}
+.spec td{padding:1.2mm 3mm 1.2mm 0;vertical-align:top}.spec td:first-child{font-family:TB;width:46mm}
+</style></head><body>
+<script src="avitor_pull_panels.js"></script>
+<script>
+const P=new URLSearchParams(location.search).get('p');
+const MM=96/25.4, K=MM/4;           // design is 4 px per mm; K turns it into true mm
+const SLUG=12, BLEED=3;
+const mm=v=>v*MM+'px';
+// place design html (px at 4/mm) at x,y mm
+const art=(x,y,wmm,hmm,html,extra='')=>`<div class="mm" style="left:${mm(x)};top:${mm(y)};width:${wmm*4}px;height:${hmm*4}px;transform:scale(${K});overflow:hidden;${extra}">${html}</div>`;
+const box=(x,y,w,h,css)=>`<div style="position:absolute;left:${mm(x)};top:${mm(y)};width:${mm(w)};height:${mm(h)};${css}"></div>`;
+function crops(x,y,w,h){ // crop marks at the trim box corners, 5 mm long, 3 mm off the trim
+ const L=5,G=BLEED+0.5,s='background:#000';let o='';
+ for(const [cx,dx] of [[x,-1],[x+w,1]]) for(const [cy,dy] of [[y,-1],[y+h,1]]){
+  o+=box(dx<0?cx-G-L:cx+G,cy-0.06,L,0.12,s)+box(cx-0.06,dy<0?cy-G-L:cy+G,0.12,L,s)}
+ return o}
+function label(t){return `<div class="info" style="left:${mm(SLUG+BLEED)};top:${mm(3)}">${t}</div>`}
+function page(wmm,hmm,inner){document.body.style.width=mm(wmm);document.body.style.height=mm(hmm);
+ document.body.insertAdjacentHTML('beforeend',`<div style="position:relative;width:${mm(wmm)};height:${mm(hmm)};overflow:hidden">${inner}</div>`)}
+const svg=(w,h,body)=>`<svg style="position:absolute;left:0;top:0" width="${mm(w)}" height="${mm(h)}" viewBox="0 0 ${w} ${h}">${body}</svg>`;
+
+// ---------- sleeve, laid flat (printed side): front | back | side glue flap, bottom glue flap under the front
+const SW=120,SH=228,GF=12,BF=15;
+const sx=SLUG+BLEED, sy=SLUG+BLEED, sW=SW*2+GF, sH=SH+BF;
+const sleevePage=(inner)=>page(sW+2*(SLUG+BLEED),sH+2*(SLUG+BLEED),inner);
+const sleeveOutline=`M${sx},${sy} H${sx+2*SW} L${sx+2*SW+GF},${sy+8} V${sy+SH-8} L${sx+2*SW},${sy+SH} H${sx+SW-8} L${sx+SW-12},${sy+SH+BF} H${sx+12} L${sx+8},${sy+SH} H${sx} Z`;
+
+// ---------- card with its flap: body 112 x 225, flap 37.5 x 14.5 centred on top
+const CW=112,CB=225,FW=37.5,FH=14.5,FX=(CW-FW)/2,R=3.5;
+const cx=SLUG+BLEED, cy=SLUG+BLEED;
+const cardPage=(inner)=>page(CW+2*(SLUG+BLEED),CB+FH+2*(SLUG+BLEED),inner);
+const cardOutline=`M${cx},${cy+FH} H${cx+FX} V${cy+R} A${R},${R} 0 0 1 ${cx+FX+R},${cy} H${cx+FX+FW-R} A${R},${R} 0 0 1 ${cx+FX+FW},${cy+R} V${cy+FH} H${cx+CW} V${cy+FH+CB} H${cx} Z`;
+
+if(P=='sleeve'){
+ sleevePage(
+  // ink on front + back only; glue flaps stay bare. Bleed on cut edges, ink stops at the folds.
+  box(sx-BLEED,sy-BLEED,2*SW+BLEED,SH+BLEED,'background:var(--sleeve)')+box(sx+SW,sy+SH,SW,BLEED,'background:var(--sleeve)')+
+  art(sx,sy,SW,SH,sleeveFront())+art(sx+SW,sy,SW,SH,sleeveBack())+
+  crops(sx,sy,sW,sH)+label('AVITOR pull card · SLEEVE · outside, printed side · trim 252 × 243 mm flat (120 × 228 mm made up) · 3 mm bleed'));
+}
+if(P=='sleeve_die'){
+ sleevePage(svg(sW+2*(SLUG+BLEED),sH+2*(SLUG+BLEED),`
+  <path d="${sleeveOutline}" fill="none" stroke="#e6007e" stroke-width="0.3"/>
+  <g stroke="#00a0e6" stroke-width="0.3" stroke-dasharray="2 1.2"><line x1="${sx+SW}" y1="${sy}" x2="${sx+SW}" y2="${sy+SH}"/><line x1="${sx+2*SW}" y1="${sy}" x2="${sx+2*SW}" y2="${sy+SH}"/><line x1="${sx}" y1="${sy+SH}" x2="${sx+SW}" y2="${sy+SH}"/></g>
+  <g font-family="Inter" font-size="3.2" fill="#444"><text x="${sx+SW/2}" y="${sy+SH/2}" text-anchor="middle">FRONT</text><text x="${sx+1.5*SW}" y="${sy+SH/2}" text-anchor="middle">BACK</text>
+  <text x="${sx+2*SW+GF/2}" y="${sy+SH/2}" text-anchor="middle" transform="rotate(90 ${sx+2*SW+GF/2} ${sy+SH/2})">GLUE (no ink)</text><text x="${sx+SW/2}" y="${sy+SH+BF/2+1}" text-anchor="middle">GLUE (no ink)</text>
+  <text x="${sx+SW}" y="${sy-4}" text-anchor="middle">open at the top — card goes in here</text></g>`)+
+  crops(sx,sy,sW,sH)+label('SLEEVE · DIELINE · magenta = cut · cyan dashed = fold · not to be printed'));
+}
+if(P=='sleeve_foil'){
+ // gold foil mask: 100% black where foil goes, same position as the artwork
+ const f=`<div style="position:absolute;inset:0;background:#fff"></div>
+  <div style="position:absolute;left:0;right:0;top:380px;text-align:center"><div style="font-family:F;font-size:30px;line-height:1.3;color:#000">This Diwali,<br>we made something.</div><div style="width:28px;height:1px;background:#000;margin:28px auto 0"></div></div>
+  <div class="k" style="position:absolute;left:0;right:0;bottom:56px;text-align:center;color:#000">Shubh Deepavali</div>`;
+ sleevePage(art(sx,sy,SW,SH,f)+svg(sW+2*(SLUG+BLEED),sH+2*(SLUG+BLEED),`<path d="${sleeveOutline}" fill="none" stroke="#bbb" stroke-width="0.2"/>`)+
+  crops(sx,sy,sW,sH)+label('SLEEVE · GOLD FOIL MASK · black = hot-foil gold · front panel only · grey outline is reference'));
+}
+if(P=='card_front'||P=='card_back'){
+ const ivory='background:var(--ivory)';
+ const bg=box(cx-BLEED,cy+FH-BLEED,CW+2*BLEED,CB+2*BLEED,ivory)+box(cx+FX-BLEED,cy-BLEED,FW+2*BLEED,FH+BLEED,ivory);
+ const html=P=='card_front'?cardFront():FLAP.replace('↑','')+`<div style="position:absolute;left:0;top:58px;width:448px;height:900px;background:var(--ivory);overflow:hidden">${cardBack()}</div>`;
+ cardPage(bg+art(cx,cy,CW,CB+FH,html)+crops(cx,cy,CW,CB+FH)+label(`AVITOR pull card · CARD · ${P=='card_front'?'FRONT':'BACK'} · 112 × 239.5 mm incl. 14.5 mm flap · 3 mm bleed`));
+}
+if(P=='card_die'){
+ cardPage(svg(CW+2*(SLUG+BLEED),CB+FH+2*(SLUG+BLEED),`<path d="${cardOutline}" fill="none" stroke="#e6007e" stroke-width="0.3"/>
+  <g font-family="Inter" font-size="3.2" fill="#444"><text x="${cx+CW/2}" y="${cy+FH+CB/2}" text-anchor="middle">CARD — printed both sides</text><text x="${cx+CW/2}" y="${cy+9}" text-anchor="middle" font-size="2.6">pull flap</text></g>`)+
+  crops(cx,cy,CW,CB+FH)+label('CARD · DIELINE · magenta = cut (flap corners 3.5 mm radius) · not to be printed'));
+}
+if(P=='spec'){
+ page(210,297,`<div class="spec">
+ <h1>AVITOR pull card — print specification</h1>
+ <div>Please quote and proof before running. Pages in this PDF: sleeve artwork · sleeve dieline · sleeve gold-foil mask · card front · card back · card dieline · this sheet.</div>
+ <h2>What it is</h2>
+ <table>
+  <tr><td>Item 1: Sleeve</td><td>Pocket, open at the top. 120 × 228 mm made up (252 × 243 mm flat). Printed outside only, one side. Glue down the side flap and the bottom flap.</td></tr>
+  <tr><td>Item 2: Card</td><td>112 × 225 mm with a 37.5 × 14.5 mm pull flap centred on top (flap corners 3.5 mm radius). Printed both sides. Die-cut to shape.</td></tr>
+  <tr><td>Assembly</td><td>Card slides into the sleeve; only the flap shows. Sleeve should hold the card snugly so it does not fall out in the gift box.</td></tr>
+  <tr><td>Quantity</td><td>__________</td></tr>
+ </table>
+ <h2>Stock and finish</h2>
+ <table>
+  <tr><td>Sleeve</td><td>350 gsm uncoated board. Outside: CMYK + rich black, soft-touch matte lamination, then hot-foil gold on the front (see foil mask).</td></tr>
+  <tr><td>Card</td><td>400 gsm uncoated ivory / cotton board (e.g. Gmund Cotton or similar). CMYK both sides. No lamination.</td></tr>
+  <tr><td>Rich black (sleeve)</td><td>C60 M40 Y40 K100.</td></tr>
+  <tr><td>Gold foil</td><td>Sleeve front only: “This Diwali, we made something.”, the short rule under it, and “Shubh Deepavali”. Warm gold (match to the gold in the artwork).</td></tr>
+ </table>
+ <h2>Files</h2>
+ <table>
+  <tr><td>Bleed and marks</td><td>3 mm bleed on every edge, crop marks at the trim. Dielines are on their own pages: magenta = cut, cyan dashed = fold. Do not print the dielines.</td></tr>
+  <tr><td>Colour</td><td>Artwork is supplied in RGB. Please convert to CMYK (FOGRA39 / coated or uncoated profile to suit the stock) and show us a hard proof — the warm glow at the top of the sleeve and the ivory card colour matter most.</td></tr>
+  <tr><td>Fonts</td><td>Embedded in the PDF.</td></tr>
+  <tr><td>Photo</td><td>The machine photo on the card is a placeholder at low resolution. A high-resolution version will be supplied before the final run.</td></tr>
+ </table>
+ <h2>Contact</h2>
+ <div>Dev Waghela · dev@jivoscs.com</div>
+ </div>`);
+}
+document.title='ready';
+</script></body></html>
