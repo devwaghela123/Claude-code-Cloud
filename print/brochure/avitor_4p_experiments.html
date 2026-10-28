@@ -1,0 +1,107 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- AVITOR 4-page launch fold, three experiments that keep the machine's own monologue (film VO + keynote lines,
+     film/edit/vo_lines.py and film/mg/src/Keynote.tsx). 160 x 160 mm folded once. Pages drawn at 480 px (3 px/mm). Draft board. -->
+<style>
+@font-face{font-family:H;src:url(../stickers/fonts/Archivo-800-semi-expanded.ttf)}
+@font-face{font-family:HX;src:url(../stickers/fonts/Archivo-900-expanded.ttf)}
+@font-face{font-family:L;src:url(../stickers/fonts/Archivo-600-semi-expanded.ttf)}
+@font-face{font-family:T;src:url(../stickers/fonts/Inter-400-normal.ttf)}
+@font-face{font-family:TM;src:url(../stickers/fonts/Inter-500-normal.ttf)}
+@font-face{font-family:TB;src:url(../stickers/fonts/Inter-600-normal.ttf)}
+:root{--bg:#0b0f1a;--bg2:#111829;--hot:#f2994a;--cool:#6cb8f0;--warm:#f6c35b;--green:#4fd1a1;--mute:#8e97ab;--paper:#f3efe8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:2600px;height:2330px;background:radial-gradient(circle at 30% 10%,#e8e4dd,#cec8bf 85%);font-family:T;position:relative;overflow:hidden;color:#fff}
+.cap{position:absolute;font-family:L;font-size:20px;letter-spacing:.18em;text-transform:uppercase;color:#4a4a4a}
+.cap b{color:#111;font-family:H;letter-spacing:.06em}
+.sub{position:absolute;font-size:18px;line-height:1.5;color:#3b3b3b;width:560px}
+.sub b{font-family:TB;color:#111}
+.spread{position:absolute;width:960px;height:480px;box-shadow:0 30px 60px rgba(0,0,0,.22),0 6px 14px rgba(0,0,0,.12)}
+.page{position:absolute;top:0;width:480px;height:480px;overflow:hidden;background:var(--bg)}
+.fold{position:absolute;left:465px;top:0;width:30px;height:480px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.28) 50%,rgba(0,0,0,0))}
+.lab{position:absolute;top:-28px;font-family:L;font-size:12px;letter-spacing:.24em;color:#6a6a6a}
+.h{font-family:H;letter-spacing:-.01em;line-height:1.06}
+.k{font-family:L;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase}
+.p{position:absolute;left:44px;right:44px}
+.dot{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+</style></head><body>
+
+<div class="cap" style="left:90px;top:60px"><b>AVITOR 4-page fold</b> &nbsp;—&nbsp; three experiments, all in the machine’s own words</div>
+<div class="cap" style="left:90px;top:98px;font-size:16px;color:#666">Lines come from the film voice-over and the keynote · 160 × 160 mm · goes next to the Diwali greeting · drafts</div>
+
+<div id="b"></div>
+<script>
+const B=document.getElementById('b');
+const icon={
+ cool:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg>',
+ hot:'<svg viewBox="0 0 24 24" width="26" height="26" fill="#fff"><path d="M12 2.5c4.5 5.6 6.5 8.8 6.5 12a6.5 6.5 0 0 1-13 0c0-3.2 2-6.4 6.5-12z"/></svg>',
+ bolt:'<svg viewBox="0 0 24 24" width="26" height="26" fill="#fff"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>'};
+const glow=(c)=>`background:radial-gradient(circle,${c} 0%,${c} 55%,transparent 72%);box-shadow:0 0 30px ${c}`;
+const facts=`<div style="font-size:11.5px;line-height:1.6;color:var(--mute)">Six models, 3–20 TR · Patent applied<br>3-year warranty on the outdoor unit · www.jivoscs.com</div>`;
+const qr=(s=84)=>`<div style="width:${s}px;height:${s}px;background:#fff;border-radius:8px;padding:7px;flex:0 0 ${s}px"><img src="assets/qr.svg" style="width:100%"></div>`;
+const logo=(w=120)=>`<img src="assets/logo_white.svg" style="width:${w}px">`;
+
+function row(y,title,why,outside,inside){
+ B.insertAdjacentHTML('beforeend',`
+  <div class="cap" style="left:90px;top:${y}px">${title}</div>
+  <div class="spread" style="left:90px;top:${y+80}px"><div class="page" style="left:0"><div class="lab" style="left:0">BACK</div>${outside[0]}</div><div class="page" style="left:480px"><div class="lab" style="left:0">COVER</div>${outside[1]}</div><div class="fold"></div></div>
+  <div class="spread" style="left:1110px;top:${y+80}px"><div class="page" style="left:0"><div class="lab" style="left:0">INSIDE</div>${inside[0]}</div><div class="page" style="left:480px">${inside[1]}</div><div class="fold"></div></div>
+  <div class="sub" style="left:2110px;top:${y+80}px;width:420px">${why}</div>`)}
+
+// ===================== A · "Introducing three things" (the keynote) =====================
+row(190,'A · “Introducing three things.” — the keynote, on paper',
+ `<b>Straight from the keynote.</b> The cover sets up three products. Opening it, you realise it’s one. A little wink at a famous launch — fun, confident, and it says exactly what AVITOR is.<br><br><b>Everything matches the film:</b> same icons, same colours, same lines.`,
+ [`<div class="p" style="top:56px"><div class="h" style="font-size:40px">One machine.</div><div style="font-size:16px;color:#c9d0de;margin-top:12px;line-height:1.5">Keeps your home cool and your water hot. At the same time.</div></div>
+   <div class="p" style="top:210px;display:flex;gap:26px">${[['16°','Cool air','var(--cool)'],['30°','Warm air','var(--warm)'],['55°','Hot water','var(--hot)']].map(([a,b,c])=>`<div><div class="h" style="font-size:34px;color:${c}">${a}</div><div style="font-size:12px;color:var(--mute);margin-top:4px">${b}</div></div>`).join('')}</div>
+   <div class="p" style="bottom:40px;display:flex;gap:18px;align-items:center">${qr()}<div>${facts}</div></div>`,
+  `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,#18233d,var(--bg) 70%)"></div>
+   <div class="p" style="top:70px;text-align:center"><div class="h" style="font-size:30px">Introducing<br>three things.</div></div>
+   <div style="position:absolute;left:0;right:0;top:220px;display:flex;justify-content:center;gap:34px">
+    ${[['cool','#3d8fe0'],['hot','#f08a3a'],['bolt','#2fbf86']].map(([i,c])=>`<div class="dot" style="${glow(c)}">${icon[i]}</div>`).join('')}</div>
+   <div style="position:absolute;left:0;right:0;bottom:44px;text-align:center">${logo(110)}</div>`],
+ [`<div class="p" style="top:60px">${[['cool','#3d8fe0','A cooling system.','Cool air in every room, down to 16 °C. Warm air in winter, up to 30 °C.'],
+     ['hot','#f08a3a','A water heater.','Hot water up to 55 °C. About 570 liters an hour from a 5 TR unit.'],
+     ['bolt','#2fbf86','An energy saver.','Up to 40% less power than a separate AC and geyser.']].map(([i,c,h,t])=>`
+     <div style="display:flex;gap:20px;align-items:flex-start;margin-bottom:34px"><div class="dot" style="width:48px;height:48px;flex:0 0 48px;${glow(c)}">${icon[i]}</div>
+      <div><div style="font-family:TB;font-size:19px">${h}</div><div style="font-size:13.5px;line-height:1.5;color:#c3cad9;margin-top:4px">${t}</div></div></div>`).join('')}</div>`,
+  `<div style="position:absolute;inset:0;background:url(assets/photo_roof_dusk.jpg) 60% 40%/cover"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,26,.92),rgba(11,15,26,.2) 42%,rgba(11,15,26,.1) 70%,rgba(11,15,26,.85))"></div>
+   <div class="p" style="top:48px"><div style="font-size:16px;color:#c9d0de">Are you getting it?</div><div class="h" style="font-size:40px;margin-top:8px">These are not<br>three machines.</div></div>
+   <div class="p" style="bottom:40px;display:flex;justify-content:space-between;align-items:flex-end"><div class="h" style="font-size:22px">This is one.</div>${logo(120)}</div>`]);
+
+// ===================== B · "AVITOR stops you paying twice." (the film) =====================
+row(950,'B · “AVITOR stops you paying twice.” — the film, on paper',
+ `<b>The film’s story in four pages:</b> the hard way, the twice-paid bill, the fix, all at the same time.<br><br><b>Uses the film’s own shots</b> (the AC on the wall, the geyser coil, the rooftop, the rooms) so anyone who has seen it recognises it instantly.<br><br>Closes on the film’s last line.`,
+ [`<div class="p" style="top:52px"><div class="k" style="color:var(--mute)">All at the same time</div></div>
+   <div style="position:absolute;left:44px;right:44px;top:84px;display:flex;gap:10px">${[['photo_living.jpg','16°','Cool air','var(--cool)'],['photo_lounge.jpg','30°','Warm air','var(--warm)'],['photo_tap.jpg','55°','Hot water','var(--hot)']].map(([p,n,t,c])=>`<div style="flex:1"><div style="height:112px;border-radius:5px;background:url(assets/${p}) center/cover"></div><div class="h" style="font-size:26px;color:${c};margin-top:10px">${n}</div><div style="font-size:11.5px;color:var(--mute)">${t}</div></div>`).join('')}</div>
+   <div class="p" style="top:300px"><div class="h" style="font-size:23px">Weather changes.<br>AVITOR doesn’t.</div></div>
+   <div class="p" style="bottom:36px;display:flex;gap:16px;align-items:center">${qr(72)}${facts}</div>`,
+  `<div style="position:absolute;inset:0;background:url(assets/photo_wall_ac.jpg) 45% 50%/cover;filter:saturate(.9)"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,26,.1) 30%,rgba(11,15,26,.9) 82%)"></div>
+   <div class="p" style="bottom:44px"><div class="h" style="font-size:38px">Most homes<br>do it the <span style="color:var(--hot)">hard way.</span></div></div>
+   <div style="position:absolute;top:40px;left:44px">${logo(100)}</div>`],
+ [`<div style="position:absolute;left:0;right:0;top:0;height:250px;display:flex"><div style="flex:1;background:url(assets/photo_wall_ac.jpg) 45% 50%/cover"></div><div style="flex:1;background:url(assets/photo_geyser.jpg) center/cover"></div></div>
+   <div class="p" style="top:276px;display:flex;gap:20px"><div style="flex:1;font-size:14px;line-height:1.5;color:#c3cad9"><span style="color:#fff;font-family:TB">Heat, thrown out.</span><br>The AC pulls heat out of your rooms and throws it outside.</div>
+    <div style="flex:1;font-size:14px;line-height:1.5;color:#c3cad9"><span style="color:#fff;font-family:TB">Heat, made again.</span><br>A heater burns power to make that heat again.</div></div>
+   <div class="p" style="bottom:40px"><div class="h" style="font-size:30px">Paid for, <span style="color:var(--hot)">twice.</span></div></div>`,
+  `<div style="position:absolute;inset:0;background:url(assets/photo_roof_dusk.jpg) 60% 40%/cover"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,26,.9),rgba(11,15,26,.1) 40%,rgba(11,15,26,.1) 64%,rgba(11,15,26,.9))"></div>
+   <div class="p" style="top:44px"><div class="h" style="font-size:34px">AVITOR stops you<br>paying twice.</div></div>
+   <div class="p" style="bottom:40px;font-size:14px;line-height:1.55;color:#dfe4ee">When it cools your rooms, it doesn’t throw that heat away. It turns it into hot water for your home — up to 40% less power.</div>`]);
+
+// ===================== C · "Weather changes. AVITOR doesn't." (the tagline) =====================
+row(1710,'C · “Weather changes. AVITOR doesn’t.” — the closing line, as the whole idea',
+ `<b>Leads with the line the film ends on.</b> Light, warm paper instead of black — feels more like a gift, still all product.<br><br><b>Inside is one year in a home:</b> summer, monsoon, winter — the same machine, doing a different job each season, without anyone touching it (“it switches by itself”).`,
+ [`<div style="position:absolute;inset:0;background:var(--paper)"></div>
+   <div class="p" style="top:56px;color:#1c2030"><div class="h" style="font-size:44px">Up to 40%<br>less power.</div><div style="font-size:14px;color:#5c6070;margin-top:12px">than a separate AC and geyser.</div></div>
+   <div class="p" style="top:250px;color:#1c2030;font-size:13.5px;line-height:1.7">For bungalows, penthouses, row houses,<br>hotels and hospitals. No gas inside your home — only water.</div>
+   <div class="p" style="bottom:36px;display:flex;gap:16px;align-items:center">${qr(72).replace('background:#fff','background:#fff;border:1px solid #e2dbcf')}<div style="font-size:11.5px;line-height:1.6;color:#6b6f7c">Six models, 3–20 TR · Patent applied<br>3-year warranty on the outdoor unit · www.jivoscs.com</div></div>`,
+  `<div style="position:absolute;inset:0;background:var(--paper)"></div>
+   <div class="p" style="top:150px;color:#1c2030"><div class="h" style="font-size:44px">Weather<br>changes.</div><div class="h" style="font-size:44px;color:#c4572e;margin-top:6px">AVITOR<br>doesn’t.</div></div>
+   <div class="p" style="bottom:40px"><img src="assets/logo_dark.svg" style="width:100px"></div>`],
+ [`<div style="position:absolute;inset:0;background:var(--paper)"></div>
+   <div class="p" style="top:48px;color:#1c2030"><div class="k" style="color:#8a8378">One home, one year</div></div>
+   <div class="p" style="top:84px;color:#1c2030">${[['May','#2f7fd0','Cool air down to 16 °C in every room — and the heat it takes out becomes your hot water.'],
+     ['August','#5b7d9a','Humid days, cool rooms, hot showers. It switches modes by itself, day and night.'],
+     ['January','#c98a1e','Warm air up to 30 °C, and hot water up to 55 °C. Same machine.']].map(([m,c,t])=>`
+     <div style="display:flex;gap:18px;padding:16px 0;border-top:1px solid #ddd3c4"><div class="h" style="font-size:20px;color:${c};flex:0 0 96px">${m}</div><div style="font-size:14px;line-height:1.5;color:#3d4050">${t}</div></div>`).join('')}</div>`,
+  `<div style="position:absolute;inset:0;background:url(assets/photo_roof_day.jpg) 64% 50%/cover"></div>
+   <div style="position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,rgba(243,239,232,0),var(--paper) 70%)"></div>
+   <div class="p" style="bottom:34px;color:#1c2030"><div class="h" style="font-size:24px">One machine, all year.</div><div style="font-size:13px;color:#5c6070;margin-top:4px">Keeps your home cool and your water hot. At the same time.</div></div>`]);
+</script></body></html>

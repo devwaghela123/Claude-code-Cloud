@@ -42,3 +42,5 @@ Do not name Zenith Universal (parent) or JIVO (holding); the product is AVITOR.
 ## Direction that's working
 - One idea, said with a voice. Product shown closed, given room. Premium comes from restraint and the making
   (paper, binding), fun comes from the writing.
+- New stories for the machine (concept 07 "Nothing wasted"): the piece must speak in the machine's own monologue
+  (film VO in film/edit/vo_lines.py, keynote lines in film/mg/src/Keynote.tsx).
