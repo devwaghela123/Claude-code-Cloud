@@ -1,0 +1,136 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- AVITOR Diwali gift insert, concept 03 "Ours puts it to work": square bifold card with a printed vellum jacket.
+     Card 180 x 180 mm (opens to 360 x 180), vellum jacket wraps the front. 1 mm = 4 px. Draft board. -->
+<style>
+@font-face{font-family:H;src:url(../stickers/fonts/Archivo-800-semi-expanded.ttf)}
+@font-face{font-family:L;src:url(../stickers/fonts/Archivo-600-semi-expanded.ttf)}
+@font-face{font-family:T;src:url(../stickers/fonts/Inter-400-normal.ttf)}
+@font-face{font-family:TM;src:url(../stickers/fonts/Inter-500-normal.ttf)}
+@font-face{font-family:TB;src:url(../stickers/fonts/Inter-600-normal.ttf)}
+@font-face{font-family:F;src:url(fonts/Fraunces.ttf);font-style:normal}
+@font-face{font-family:F;src:url(fonts/Fraunces-Italic.ttf);font-style:italic}
+:root{--paper:#f6f1e8;--ink:#1c2236;--line:#2b3350;--red:#d8452f;--blue:#2f7fd0;--mute:#6e6a72;--warm:#f3b25c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:2400px;height:2330px;background:radial-gradient(circle at 30% 15%,#e9e5df,#d1ccc4 80%);font-family:T;position:relative;overflow:hidden;color:var(--ink)}
+.F{font-family:F,Georgia,serif}
+.cap{position:absolute;font-family:L;font-size:22px;letter-spacing:.18em;text-transform:uppercase;color:#4a4a4a}
+.cap b{color:#111;font-family:H;letter-spacing:.06em}
+.note{position:absolute;font-size:21px;line-height:1.55;color:#3b3b3b}
+.note b{font-family:TB;color:#111}
+.shadow{box-shadow:0 40px 80px rgba(0,0,0,.22),0 8px 18px rgba(0,0,0,.14)}
+.pg{position:absolute;width:720px;height:720px;background:var(--paper);overflow:hidden}
+.k{font-family:L;font-size:12.5px;letter-spacing:.3em;text-transform:uppercase}
+.vellum{position:absolute;inset:0;background:rgba(250,250,252,.62);backdrop-filter:blur(1.6px);-webkit-backdrop-filter:blur(1.6px)}
+</style></head><body>
+
+<div class="cap" style="left:90px;top:70px"><b>AVITOR · Diwali gift insert</b> &nbsp;—&nbsp; concept 03: “Ours puts it to work”</div>
+<div class="cap" style="left:90px;top:112px;font-size:18px;color:#666">Square bifold card 180 × 180 mm in a printed vellum jacket · draft</div>
+
+<div class="cap" style="left:90px;top:200px">① In the box — vellum on top</div>
+<div id="a" style="position:absolute;left:90px;top:250px" class="shadow"></div>
+
+<div class="cap" style="left:900px;top:200px">② Slide the vellum off — same home, sorted</div>
+<div style="position:absolute;left:1230px;top:250px;width:720px;height:720px;perspective:2200px">
+ <div id="b" style="position:absolute;inset:0;transform-style:preserve-3d"></div></div>
+
+<div class="cap" style="left:90px;top:1900px">The idea</div>
+<div class="note" style="left:90px;top:1950px;width:2220px;column-count:2;column-gap:80px">
+<b>Everyone has stood next to an AC outdoor unit</b> and felt that blast of hot air. That heat is the whole story.<br><br>
+<b>On the vellum:</b> a building like the one they live in — a row of AC boxes, each one blowing heat into the street.<br><br>
+<b>Slide it off:</b> the same building, clean. One AVITOR. The heat isn’t thrown away; it’s heating the water.<br><br>
+<b>Why it reads as a launch, not a greeting:</b> it opens on a claim, names the product the moment the vellum comes off, and the inside is “what one machine now does” — five outcomes, one line each.<br><br>
+<b>Why it still feels like family:</b> it lands on Dhanteras, the day homes buy something new. Signed off with Saal Mubarak, from people, not a company.
+</div>
+
+<div class="cap" style="left:90px;top:1060px">③ Inside</div>
+<div id="c" style="position:absolute;left:90px;top:1110px;width:1440px;height:720px" class="shadow"></div>
+
+<div class="cap" style="left:1620px;top:1060px">④ Back</div>
+<div id="d" style="position:absolute;left:1620px;top:1110px;width:360px;height:360px" class="shadow"></div>
+<div class="note" style="left:1620px;top:1510px;width:700px">
+<b>Print:</b> card on 450 gsm uncoated, letterpress-blind building lines (you feel the building with a finger). Jacket on 112 gsm vellum, printed in white + one warm red. Slips into the gift box flat.
+</div>
+
+<script>
+// ---------- the building. mode 'clean' (the card) or 'clutter' (printed on the vellum, only the AC boxes + heat)
+const W=[[205,190],[405,190],[205,300],[405,300],[205,410],[405,410],[205,520]];   // windows (x,y), 110x70
+function building(mode){
+ const clean=mode=='clean';
+ let s=`<svg viewBox="0 0 720 720" width="720" height="720" style="position:absolute;inset:0">`;
+ if(clean){
+  s+=`<g fill="none" stroke="#2b3350" stroke-width="1.6">
+   <rect x="170" y="150" width="380" height="490"/><line x1="160" y1="150" x2="560" y2="150"/><line x1="160" y1="142" x2="560" y2="142"/>
+   ${[260,370,480].map(y=>`<line x1="170" y1="${y}" x2="550" y2="${y}" stroke-opacity=".35"/>`).join('')}
+   <line x1="40" y1="640" x2="680" y2="640"/>
+   <rect x="405" y="540" width="70" height="100"/><line x1="440" y1="540" x2="440" y2="640" stroke-opacity=".4"/></g>`;
+  // windows: warm, a few plants on the sills
+  W.forEach(([x,y],i)=>{s+=`<rect x="${x}" y="${y}" width="110" height="60" fill="${i%3==1?'#f7d9a8':'#fbe6c4'}" stroke="#2b3350" stroke-width="1.6"/><line x1="${x+55}" y1="${y}" x2="${x+55}" y2="${y+60}" stroke="#2b3350" stroke-opacity=".5"/>`;
+   if(i%2==0) s+=`<path d="M${x+12},${y+60} q4,-14 8,0 q4,-18 9,0 q4,-12 7,0Z" fill="#6f8f6a"/>`});
+  // diyas on the parapet: the only Diwali mark on the building
+  for(let i=0;i<9;i++){const x=190+i*42;s+=`<circle cx="${x}" cy="137" r="7" fill="#f3b25c" opacity=".35"/><path d="M${x-5},140 q5,5 10,0Z" fill="#b8613a"/><path d="M${x},131 q2,3 0,6 q-2,-3 0,-6Z" fill="#f3a03a"/>`}
+  // the one AVITOR unit at ground level, right side
+  s+=`<g transform="translate(578,566)"><rect width="56" height="74" rx="2" fill="#e9e6e1" stroke="#2b3350" stroke-width="1.6"/><circle cx="31" cy="26" r="15" fill="none" stroke="#2b3350" stroke-width="1.3"/><circle cx="31" cy="26" r="3" fill="#2b3350"/><line x1="0" y1="46" x2="56" y2="46" stroke="#2b3350" stroke-opacity=".4"/></g>
+   <path d="M578,610 C560,610 556,600 550,600" fill="none" stroke="#2f7fd0" stroke-width="2"/><path d="M578,622 C558,622 556,628 550,628" fill="none" stroke="#d8452f" stroke-width="2"/>`;
+ } else {
+  // one split-AC box beside every window, each blowing heat; drain pipes running down the wall
+  W.forEach(([x,y],i)=>{const ax=i%2?x+118:x-62,ay=y+18;
+   s+=`<g><rect x="${ax}" y="${ay}" width="54" height="40" rx="2" fill="#fff" stroke="#3a3f55" stroke-width="1.6"/><circle cx="${ax+20}" cy="${ay+20}" r="12" fill="none" stroke="#3a3f55" stroke-width="1.3"/>
+    <line x1="${ax+4}" y1="${ay+44}" x2="${ax+50}" y2="${ay+44}" stroke="#3a3f55"/><line x1="${ax+27}" y1="${ay+40}" x2="${ax+27}" y2="${ay+44}" stroke="#3a3f55"/>
+    <path d="M${ax+40},${ay+40} L${ax+40},${640}" stroke="#3a3f55" stroke-width="1" stroke-opacity=".45" fill="none"/>`;
+   const dir=i%2?1:-1,hx=i%2?ax+56:ax-2;
+   for(let k=0;k<3;k++){const yy=ay+8+k*12;s+=`<path d="M${hx},${yy} q${dir*8},-6 ${dir*16},0 t${dir*16},0 t${dir*16},0" fill="none" stroke="#d8452f" stroke-width="2" stroke-linecap="round" opacity="${.9-k*.2}"/>`}
+   s+='</g>'});
+ }
+ return s+'</svg>'}
+
+function cover(){const d=document.createElement('div');d.className='pg';d.innerHTML=building('clean')+`
+ <div style="position:absolute;left:0;right:0;top:662px;display:flex;justify-content:center;align-items:center;gap:22px"><span class="F" style="font-size:30px;font-style:italic;color:var(--red)">Ours puts it to work.</span><span style="width:1px;height:30px;background:#cdbfae"></span><img src="assets/logo_dark.svg" style="width:118px"></div>`;return d}
+function vellum(){const d=document.createElement('div');d.className='vellum';d.innerHTML=building('clutter')+`
+ <div style="position:absolute;top:40px;left:70px;right:70px;text-align:center"><div class="F" style="font-size:34px;line-height:1.18;color:#1c2236">Every air conditioner throws<br>its heat out of the window.</div></div>`;return d}
+
+// ① closed: card + vellum
+const A=document.getElementById('a');const ca=cover();ca.append(vellum());A.append(ca);
+// ② vellum lifted (hinged at the top edge, swung up)
+const B=document.getElementById('b');const cb=cover();cb.classList.add('shadow');B.append(cb);
+const v=document.createElement('div');v.style.cssText='position:absolute;inset:0;transform:translateX(-330px) rotate(-2deg);box-shadow:8px 10px 24px rgba(0,0,0,.12)';v.append(vellum());B.append(v);
+
+// ③ inside spread
+const ICON={
+ cool:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7" /><path d="M9 4l3 2 3-2M9 20l3-2 3 2"/>',
+ water:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',
+ bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ season:'<circle cx="8" cy="8" r="3.5"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5"/><path d="M10 19h9a3.5 3.5 0 0 0-1-6.9A5 5 0 0 0 9 13.5 3 3 0 0 0 10 19z"/>',
+ home:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M12 13c2 2.5 3 4 3 5.2a3 3 0 0 1-6 0c0-1.2 1-2.7 3-5.2z"/>'};
+const ic=(n,c)=>`<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+const ROWS=[
+ ['cool','#2f7fd0','Every room, cool','One outdoor unit runs the whole home — not a row of ACs on your wall.'],
+ ['water','#d8452f','Hot water, all day','Made from the heat your rooms give away. No geyser to switch on and wait for.'],
+ ['bolt','#c99a2e','Up to 40% less power','Cooling and hot water from the same units of electricity.'],
+ ['season','#5b7d9a','Every season','No cooling needed? It draws heat from the outside air and keeps the water hot.'],
+ ['home','#2f7fd0','Only water inside','No refrigerant gas running through your walls — just water.']];
+const C=document.getElementById('c');
+const L=document.createElement('div');L.className='pg';L.style.left='0';L.innerHTML=`
+ <div style="padding:64px 64px 0">
+  <div class="k" style="color:var(--red)">What one machine now does</div>
+  <div class="F" style="font-size:40px;line-height:1.12;margin-top:16px">One machine for<br>the whole home.</div>
+  <div style="margin-top:34px">${ROWS.map(([i,c,h,t])=>`<div style="display:flex;gap:20px;align-items:flex-start;padding:14px 0;border-top:1px solid #e1d8ca">
+    <div style="flex:0 0 30px;margin-top:2px">${ic(i,c)}</div><div><div style="font-family:TB;font-size:17px">${h}</div><div style="font-size:15px;line-height:1.45;color:#57535c;margin-top:3px">${t}</div></div></div>`).join('')}</div>
+ </div>`;
+const R=document.createElement('div');R.className='pg';R.style.left='720px';R.style.background='linear-gradient(#f3ede3,#ebe2d5)';R.innerHTML=`
+ <div style="position:absolute;left:150px;right:150px;top:452px;height:26px;border-radius:50%;background:radial-gradient(rgba(60,40,20,.32),rgba(60,40,20,0) 70%)"></div>
+ <img src="assets/machine_closed.png" style="position:absolute;left:50%;top:70px;height:400px;transform:translateX(-50%)">
+ <div style="position:absolute;top:500px;left:0;right:0;text-align:center"><img src="assets/logo_dark.svg" style="width:150px">
+  <div style="font-size:13px;color:var(--mute);margin-top:10px">Patent applied · Six models, 3–20 TR · from homes to businesses</div></div>
+ <div style="position:absolute;left:56px;right:56px;bottom:44px;border-top:1px solid #d6cab8;padding-top:20px;text-align:center">
+  <div class="F" style="font-size:20px;line-height:1.4;font-style:italic;color:#3a3442">This Dhanteras, we wanted you to be among the first to know.<br>Saal Mubarak, and a very happy Diwali.</div>
+  <div class="k" style="color:var(--red);margin-top:12px;font-size:11px">— Team AVITOR</div></div>`;
+C.append(L,R);C.insertAdjacentHTML('beforeend','<div style="position:absolute;left:719px;top:0;bottom:0;width:2px;background:rgba(0,0,0,.12)"></div>');
+
+// ④ back
+const D=document.getElementById('d');const bk=document.createElement('div');bk.className='pg';bk.style.transform='scale(.5)';bk.style.transformOrigin='0 0';bk.innerHTML=`
+ <div style="position:absolute;top:120px;left:0;right:0;text-align:center"><img src="assets/logo_dark.svg" style="width:260px">
+  <div class="k" style="color:var(--mute);margin-top:16px">Smart Hydronic System</div></div>
+ <div style="position:absolute;top:290px;left:0;right:0;text-align:center"><div style="display:inline-block;width:200px;height:200px;background:#fff;border-radius:16px;padding:18px"><img src="assets/qr.svg" style="width:100%"></div>
+  <div style="font-family:L;font-size:22px;letter-spacing:.06em;margin-top:22px">www.jivoscs.com</div></div>
+ <div class="k" style="position:absolute;bottom:60px;left:0;right:0;text-align:center;color:var(--red)">Shubh Deepavali · Saal Mubarak</div>`;D.append(bk);
+</script></body></html>
