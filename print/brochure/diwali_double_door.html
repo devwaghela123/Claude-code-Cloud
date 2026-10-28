@@ -1,0 +1,167 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:H;src:url(../stickers/fonts/Archivo-800-semi-expanded.ttf)}
+@font-face{font-family:HX;src:url(../stickers/fonts/Archivo-900-expanded.ttf)}
+@font-face{font-family:L;src:url(../stickers/fonts/Archivo-600-semi-expanded.ttf)}
+@font-face{font-family:T;src:url(../stickers/fonts/Inter-400-normal.ttf)}
+@font-face{font-family:TM;src:url(../stickers/fonts/Inter-500-normal.ttf)}
+:root{--night:#0b1322;--night2:#121d33;--copper:#e2a774;--copper2:#b8703f;--ice:#8fd0ff;--ice2:#3b8fe0;--paper:#f3efe8;--ink:#0b1322}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:2400px;height:2560px;background:#d9d6d0 radial-gradient(circle at 30% 20%,#e7e4de,#cfcbc4 80%);font-family:T;color:#fff;position:relative;overflow:hidden}
+.cap{position:absolute;font-family:L;font-size:22px;letter-spacing:.18em;text-transform:uppercase;color:#4a4a4a}
+.cap b{color:#111;font-family:H;letter-spacing:.06em}
+.note{position:absolute;font-family:T;font-size:21px;line-height:1.5;color:#3b3b3b;width:640px}
+.note b{font-family:TM;color:#111}
+/* panels: 75mm x 210mm door = 375 x 1050 px */
+.door,.centre{position:absolute;top:0;height:1050px;overflow:hidden}
+.door{width:375px}.centre{width:750px}
+.shadow{box-shadow:0 40px 80px rgba(0,0,0,.28),0 8px 18px rgba(0,0,0,.18)}
+.night{background:radial-gradient(ellipse at 50% 42%,#18284a 0%,var(--night) 62%)}
+.k{font-family:L;font-size:15px;letter-spacing:.32em;text-transform:uppercase}
+.big{font-family:HX;line-height:.9;letter-spacing:-.02em}
+p{font-size:19px;line-height:1.5}
+.seamtxt{position:absolute;width:100%;text-align:center}
+.notch{position:absolute;top:905px;width:26px;height:52px;background:#d6d2cc}
+</style></head><body>
+
+<div class="cap" style="left:90px;top:70px"><b>AVITOR · Diwali gift insert</b> &nbsp;—&nbsp; concept 01: “The Double Door”</div>
+<div class="cap" style="left:90px;top:112px;font-size:18px;color:#666">Gatefold card · closed 150 × 210 mm · opens to 300 × 210 mm · draft</div>
+
+<!-- ================= 1. CLOSED FRONT ================= -->
+<div class="cap" style="left:90px;top:200px">① Closed — what they see in the box</div>
+<div id="closed" style="position:absolute;left:90px;top:250px;width:750px;height:1050px" class="shadow"></div>
+
+<!-- ================= 2. HALF OPEN (3D) ================= -->
+<div class="cap" style="left:1010px;top:200px">② Opening — the doors part, the machine is inside</div>
+<div style="position:absolute;left:1000px;top:250px;width:1320px;height:1050px;perspective:2600px">
+ <div id="stage" style="position:absolute;left:285px;top:10px;width:750px;height:1050px;transform-style:preserve-3d;transform:rotateX(6deg) rotateY(-14deg) scale(.86)"></div>
+</div>
+
+<!-- ================= 3. FULLY OPEN ================= -->
+<div class="cap" style="left:90px;top:1400px">③ Open — the inside spread</div>
+<div id="open" style="position:absolute;left:90px;top:1450px;width:1500px;height:1050px" class="shadow"></div>
+
+<!-- ================= 4. BACK ================= -->
+<div class="cap" style="left:1680px;top:1400px">④ Back</div>
+<div id="back" style="position:absolute;left:1680px;top:1450px;width:375px;height:525px;transform-origin:0 0" class="shadow"></div>
+<div class="note" style="left:1680px;top:2020px">
+<b>Print:</b> 350 gsm, matte soft-touch lamination. <b>Copper foil</b> on the grille-rangoli and “Shubh Deepavali” — copper, like the tubes inside the machine. Spot UV on the 55° / 16°. Die-cut thumb notch where the doors meet.
+</div>
+
+<template id="T">
+ <!-- grille rangoli: fan guard rings + spokes + petals; left half warm, right half cool -->
+ <svg data-g viewBox="-300 -300 600 600" width="600" height="600"></svg>
+</template>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+function grille(svg,side){ // side: 'L' warm, 'R' cool, 'B' both
+  const g=document.createElementNS(NS,'g');svg.appendChild(g);
+  const defs=document.createElementNS(NS,'defs');svg.appendChild(defs);
+  defs.innerHTML=`<radialGradient id="wg${side}"><stop offset="0" stop-color="#ffb46b" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a3c" stop-opacity="0"/></radialGradient>
+  <radialGradient id="cg${side}"><stop offset="0" stop-color="#7cc8ff" stop-opacity=".5"/><stop offset="1" stop-color="#3b8fe0" stop-opacity="0"/></radialGradient>
+  <clipPath id="lc${side}"><rect x="-300" y="-300" width="300" height="600"/></clipPath><clipPath id="rc${side}"><rect x="0" y="-300" width="300" height="600"/></clipPath>`;
+  const half=(clip,col,glow)=>{let s=`<g clip-path="url(#${clip})"><circle r="290" fill="url(#${glow})"/>`;
+    for(const r of [70,105,140,175,210,245,272]) s+=`<circle r="${r}" fill="none" stroke="${col}" stroke-width="${r==272?3.2:1.6}" opacity="${r==272?1:.85}"/>`;
+    for(let i=0;i<32;i++){const a=i*Math.PI/16;s+=`<line x1="${70*Math.cos(a)}" y1="${70*Math.sin(a)}" x2="${272*Math.cos(a)}" y2="${272*Math.sin(a)}" stroke="${col}" stroke-width="1.1" opacity=".6"/>`}
+    for(let i=0;i<16;i++){const a=(i+.5)*Math.PI/8,x=158*Math.cos(a),y=158*Math.sin(a);
+      s+=`<path d="M0,-17 C10,-6 10,6 0,17 C-10,6 -10,-6 0,-17Z" transform="translate(${x},${y}) rotate(${a*180/Math.PI+90})" fill="${col}" opacity=".9"/>`}
+    for(let i=0;i<8;i++){const a=i*Math.PI/4,x=228*Math.cos(a),y=228*Math.sin(a);s+=`<circle cx="${x}" cy="${y}" r="5" fill="${col}"/>`}
+    return s+'</g>'};
+  g.innerHTML=(side!='R'?half('lc'+side,'#e2a774','wg'+side):'')+(side!='L'?half('rc'+side,'#9fd6ff','cg'+side):'')+
+   // hub = diya flame: half copper, half ice
+   `<circle r="52" fill="#0b1322" stroke="#e2a774" stroke-width="2"/>
+    <path d="M0,-30 C14,-10 16,6 0,22 C-16,6 -14,-10 0,-30Z" fill="#ffc77d"/><path d="M0,-30 C14,-10 16,6 0,22 L0,-30Z" fill="#bfe6ff"/>`;
+}
+const LOGO_W='<img src="assets/logo_white.svg" style="width:%W%px">',LOGO_D='<img src="assets/logo_dark.svg" style="width:%W%px">';
+const lw=(w)=>LOGO_W.replace('%W%',w), ld=(w)=>LOGO_D.replace('%W%',w);
+
+// ---------- door fronts (closed). Each door shows half of a 600px grille centred on the seam.
+function doorFront(side){
+  const d=document.createElement('div');d.className='door night';d.style.width='375px';
+  const left=side=='L';
+  d.innerHTML=`
+   <div style="position:absolute;top:150px;${left?'right:-300px':'left:-300px'};width:600px;height:600px"><svg viewBox="-300 -300 600 600" width="600" height="600"></svg></div>
+   <div class="k" style="position:absolute;top:78px;${left?'right:22px':'left:22px'};color:var(--copper)">${left?'Shubh':'Deepavali'}</div>
+   <div style="position:absolute;top:790px;${left?'right:28px;text-align:right':'left:28px'}">
+     <div class="big" style="font-size:76px;color:${left?'var(--copper)':'var(--ice)'}">${left?'Hot':'Cool'}</div>
+     <div style="font-family:TM;font-size:21px;margin-top:10px;color:#dfe6f2">${left?'water.':'air.'}</div>
+   </div>
+   <div style="position:absolute;bottom:56px;${left?'right:28px;text-align:right':'left:28px'};font-family:L;font-size:14px;letter-spacing:.24em;color:#9aa7bd">${left?'ONE MACHINE':'SAME TIME'}</div>
+   ${left?'':`<div style="position:absolute;bottom:50px;right:30px">${lw(120)}</div>`}
+   <div class="notch" style="${left?'right:-13px;border-radius:26px 0 0 26px':'left:-13px;border-radius:0 26px 26px 0'}"></div>
+   <div style="position:absolute;top:0;bottom:0;${left?'right:0':'left:0'};width:2px;background:rgba(0,0,0,.45)"></div>`;
+  grille(d.querySelector('svg'),side);
+  return d;
+}
+// ---------- inside panels
+function innerHot(){const d=document.createElement('div');d.className='door';
+ d.style.background='radial-gradient(ellipse at 30% 30%,#3d1a10 0%,#1d0d0a 70%)';
+ d.innerHTML=`<div style="padding:70px 38px 0">
+  <div class="k" style="color:var(--copper)">The hot side</div>
+  <div class="big" style="font-size:128px;color:var(--copper);margin-top:26px">55°</div>
+  <div style="font-family:H;font-size:30px;line-height:1.15;margin-top:18px">Hot water,<br>all day.</div>
+  <p style="margin-top:26px;color:#f0d9c6">Every AC throws its heat out of the window. AVITOR catches that heat and puts it into your water tank instead.</p>
+  <div style="margin-top:44px;border-top:1px solid rgba(226,167,116,.4);padding-top:22px">
+   <div class="big" style="font-size:46px;color:#fff">570 L</div>
+   <p style="font-size:16px;color:#d9b89b;margin-top:6px">of hot water an hour,<br>from a single 5 TR unit</p></div>
+ </div>
+ <svg viewBox="-300 -300 600 600" width="600" height="600" style="position:absolute;bottom:-330px;left:-120px;opacity:.55"></svg>`;
+ grille(d.querySelector('svg'),'L');return d}
+function innerCool(){const d=document.createElement('div');d.className='door';
+ d.style.background='radial-gradient(ellipse at 70% 30%,#163a66 0%,#0b1322 70%)';
+ d.innerHTML=`<div style="padding:70px 38px 0;text-align:right">
+  <div class="k" style="color:var(--ice)">The cool side</div>
+  <div class="big" style="font-size:128px;color:var(--ice);margin-top:26px">16°</div>
+  <div style="font-family:H;font-size:30px;line-height:1.15;margin-top:18px">Cool air,<br>every room.</div>
+  <p style="margin-top:26px;color:#cfe3f7">7 °C water runs to a quiet indoor unit in each room. One outdoor unit for the whole home — and no gas inside it.</p>
+  <div style="margin-top:44px;border-top:1px solid rgba(143,208,255,.4);padding-top:22px">
+   <div class="big" style="font-size:46px;color:#fff">40%</div>
+   <p style="font-size:16px;color:#a9c8e6;margin-top:6px">up to 40% less power<br>for cooling + hot water</p></div>
+ </div>
+ <svg viewBox="-300 -300 600 600" width="600" height="600" style="position:absolute;bottom:-330px;right:-120px;opacity:.55"></svg>`;
+ grille(d.querySelector('svg'),'R');return d}
+function innerCentre(){const d=document.createElement('div');d.className='centre';
+ d.style.background='linear-gradient(#f6f3ee,#ebe6de)';d.style.color='var(--ink)';
+ d.innerHTML=`
+  <div style="position:absolute;top:66px;left:0;right:0;text-align:center">${ld(250)}
+   <div class="k" style="font-size:13px;color:#6b7280;margin-top:16px">Smart Hydronic System</div></div>
+  <div style="position:absolute;top:190px;left:60px;right:60px;text-align:center">
+   <div style="font-family:H;font-size:44px;line-height:1.08;letter-spacing:-.01em">One machine.<br><span style="color:#b8703f">Hot water</span> and <span style="color:#2a7fd4">cool air</span>,<br>at the same time.</div></div>
+  <div style="position:absolute;top:395px;left:175px;width:400px;height:420px;border-radius:22px;overflow:hidden;background:#ccc;box-shadow:0 18px 40px rgba(11,19,34,.18)">
+   <img src="assets/cut.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 60%"></div>
+  <div style="position:absolute;top:418px;left:44px;width:120px;text-align:right;font-family:TM;font-size:14px;line-height:1.35;color:#b8703f">heat goes<br>into water →</div>
+  <div style="position:absolute;top:640px;right:44px;width:120px;font-family:TM;font-size:14px;line-height:1.35;color:#2a7fd4">← cold goes<br>to the rooms</div>
+  <div style="position:absolute;top:850px;left:50px;right:50px;display:flex;justify-content:space-between;text-align:center;border-top:1px solid #d3ccc1;border-bottom:1px solid #d3ccc1;padding:18px 0">
+   ${[['6','models, 3–20 TR'],['3 yr','outdoor-unit warranty'],['Patent','applied']].map(([a,b])=>`<div style="flex:1"><div style="font-family:HX;font-size:30px">${a}</div><div style="font-size:13.5px;color:#555;margin-top:4px">${b}</div></div>`).join('')}
+  </div>
+  <div style="position:absolute;bottom:40px;left:0;right:0;text-align:center;font-family:TM;font-size:17px;color:#b8703f">Wishing you a Diwali that’s bright, warm — and just cool enough.</div>`;
+ return d}
+function backPanel(){const d=document.createElement('div');d.className='centre night';
+ d.innerHTML=`<div style="position:absolute;top:120px;left:0;right:0;text-align:center">${lw(330)}
+   <div class="k" style="color:#9aa7bd;margin-top:22px">Smart Hydronic System</div></div>
+  <div style="position:absolute;top:360px;left:0;right:0;text-align:center"><div style="font-family:H;font-size:34px;line-height:1.2">See it work.</div>
+   <div style="margin:34px auto 0;width:230px;height:230px;background:#fff;border-radius:18px;padding:22px"><img src="assets/qr.svg" style="width:100%"></div>
+   <div style="font-family:L;font-size:22px;letter-spacing:.08em;margin-top:30px">www.jivoscs.com</div></div>
+  <svg viewBox="-300 -300 600 600" width="600" height="600" style="position:absolute;bottom:-300px;left:75px;opacity:.35"></svg>
+  <div style="position:absolute;bottom:40px;left:0;right:0;text-align:center;font-family:L;font-size:14px;letter-spacing:.3em;color:var(--copper)">SHUBH DEEPAVALI</div>`;
+ grille(d.querySelector('svg'),'B');return d}
+
+// 1 closed
+const C=document.getElementById('closed');const fl=doorFront('L'),fr=doorFront('R');fr.style.left='375px';C.append(fl,fr);
+// 3 open
+const O=document.getElementById('open');const a=innerHot(),b=innerCentre(),c=innerCool();b.style.left='375px';c.style.left='1125px';O.append(a,b,c);
+O.insertAdjacentHTML('beforeend','<div style="position:absolute;left:374px;top:0;bottom:0;width:2px;background:rgba(0,0,0,.18)"></div><div style="position:absolute;left:1124px;top:0;bottom:0;width:2px;background:rgba(0,0,0,.18)"></div>');
+// 4 back (scaled half)
+const B=document.getElementById('back');const bp=backPanel();B.style.width='750px';B.style.height='1050px';B.style.transform='scale(.5)';B.append(bp);
+// 2 half-open 3D
+const S=document.getElementById('stage');const ctr=innerCentre();ctr.style.left='0';ctr.classList.add('shadow');S.append(ctr);
+function door3d(side,ang){const w=document.createElement('div');
+ w.style.cssText=`position:absolute;top:0;width:375px;height:1050px;transform-style:preserve-3d;${side=='L'?'left:0;transform-origin:0 50%':'left:375px;transform-origin:100% 50%'};transform:translateZ(2px) rotateY(${ang}deg)`;
+ const f=doorFront(side);f.style.left='0';f.style.backfaceVisibility='hidden';
+ const bk=side=='L'?innerHot():innerCool();bk.style.left='0';bk.style.backfaceVisibility='hidden';bk.style.transform='rotateY(180deg)';
+ const sh=document.createElement('div');sh.style.cssText='position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,0) 60%);transform:rotateY(180deg);backface-visibility:hidden';
+ if(side=='R')sh.style.background='linear-gradient(270deg,rgba(0,0,0,.25),rgba(0,0,0,0) 60%)';
+ w.append(f,bk,sh);return w}
+S.append(door3d('L',-118),door3d('R',118));
+</script></body></html>
