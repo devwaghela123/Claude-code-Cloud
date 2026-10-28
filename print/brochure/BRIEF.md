@@ -23,3 +23,16 @@ Do not name Zenith Universal (parent) or JIVO (holding); the product is AVITOR.
   (concept 03's line-drawn building and five-row feature list).
 - Cutaway or open machine.
 - Re-skinning a previous concept's content.
+- Illustrated scenes / storybook or "manga" booklets (concept 04): reads as a made-up object, not a message.
+
+## What the research says (Oct 2026)
+- Find the human insight first, then link it to one benefit; strong insights push work from functional to emotional.
+- Physical mail is rare now, so it gets opened; what people keep is the handwritten note (they keep it in a "treasure box").
+- Treating a thank-you card as a design project turns a warm gesture cold. The relationship is the point.
+- Real people beat designed imagery; avoid decorative festive clichés and branded religious imagery.
+
+## The situation, read plainly
+- The people who get this box already know us. It arrives with 30 other Diwali boxes and is read in ten seconds.
+- The news is ours: a family business made something new. In India you tell people you're close to good news
+  yourself, in person or in a letter, before the world hears it.
+- Emotions to spark: being let in first (trust), shared pride, and curiosity to see it. Not "buy this".
