@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- AVITOR launch piece, concept 07 "Nothing wasted": a small square book (160 x 160 mm, 16 pages, sewn with red thread)
+     that goes in the box next to the Diwali greeting. One sentence per page, our own film stills. Draft board, pages at 580 px. -->
+<style>
+@font-face{font-family:H;src:url(../stickers/fonts/Archivo-800-semi-expanded.ttf)}
+@font-face{font-family:L;src:url(../stickers/fonts/Archivo-600-semi-expanded.ttf)}
+@font-face{font-family:T;src:url(../stickers/fonts/Inter-400-normal.ttf)}
+@font-face{font-family:TB;src:url(../stickers/fonts/Inter-600-normal.ttf)}
+@font-face{font-family:F;src:url(fonts/Fraunces.ttf);font-style:normal}
+@font-face{font-family:F;src:url(fonts/Fraunces-Italic.ttf);font-style:italic}
+:root{--paper:#f4efe6;--ink:#1b1a1f;--red:#d63a2a;--mute:#8a8378;--black:#121214}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:2600px;height:3020px;background:radial-gradient(circle at 30% 10%,#e8e4dd,#cec8bf 85%);font-family:T;position:relative;overflow:hidden;color:var(--ink)}
+.cap{position:absolute;font-family:L;font-size:22px;letter-spacing:.18em;text-transform:uppercase;color:#4a4a4a}
+.cap b{color:#111;font-family:H;letter-spacing:.06em}
+.note{position:absolute;font-size:21px;line-height:1.55;color:#3b3b3b}
+.note b{font-family:TB;color:#111}
+.spread{position:absolute;width:1160px;height:580px;box-shadow:0 34px 70px rgba(0,0,0,.22),0 6px 14px rgba(0,0,0,.12)}
+.page{position:absolute;top:0;width:580px;height:580px;overflow:hidden;background:var(--paper)}
+.page.l{left:0}.page.r{left:580px}
+.gutter{position:absolute;left:560px;top:0;width:40px;height:580px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.10) 50%,rgba(0,0,0,0));pointer-events:none}
+.thread{position:absolute;left:579px;width:2px;height:16px;background:var(--red)}
+.F{font-family:F,Georgia,serif}
+.say{position:absolute;left:62px;right:62px;font-family:F;font-size:34px;line-height:1.22;letter-spacing:-.005em}
+.small{font-family:F;font-size:19px;line-height:1.45;color:#4a453f}
+.folio{position:absolute;bottom:26px;font-family:L;font-size:10px;letter-spacing:.3em;color:var(--mute)}
+.photo{position:absolute;inset:0;background-size:cover;background-position:center}
+</style></head><body>
+
+<div class="cap" style="left:90px;top:70px"><b>AVITOR launch piece</b> &nbsp;—&nbsp; concept 07: “Nothing wasted.”</div>
+<div class="cap" style="left:90px;top:112px;font-size:18px;color:#666">A small book · 160 × 160 mm · 16 pages · sewn with one red thread · sits next to the Diwali greeting · draft</div>
+
+<div id="board"></div>
+
+<script>
+const B=document.getElementById('board');
+function spread(x,y,label,L,R,full){
+ B.insertAdjacentHTML('beforeend',`<div class="cap" style="left:${x}px;top:${y-44}px;font-size:17px">${label}</div>
+  <div class="spread" style="left:${x}px;top:${y}px">${full?`<div style="position:absolute;inset:0;overflow:hidden">${full}</div>`:`<div class="page l">${L}</div><div class="page r">${R}</div>`}
+  <div class="gutter"></div>${[90,240,390,500].map(t=>`<div class="thread" style="top:${t}px"></div>`).join('')}</div>`)}
+function single(x,y,label,html,bg){B.insertAdjacentHTML('beforeend',`<div class="cap" style="left:${x}px;top:${y-44}px;font-size:17px">${label}</div>
+  <div class="spread" style="left:${x}px;top:${y};width:580px;top:${y}px;background:${bg}"><div class="page" style="left:0;background:${bg}">${html}</div></div>`)}
+const folio=(n,side)=>`<div class="folio" style="${side=='l'?'left:62px':'right:62px'}">${String(n).padStart(2,'0')}</div>`;
+const ph=(img,pos='center',extra='')=>`<div class="photo" style="background-image:url(assets/${img});background-position:${pos};${extra}"></div>`;
+
+// ---------- covers
+single(90,250,'Cover — soft-touch black',`
+ <div class="say" style="top:220px;color:#f4efe6;font-size:38px">Every summer,<br>your AC heats<br>the street.</div>
+ <div style="position:absolute;left:62px;bottom:52px;font-family:L;font-size:11px;letter-spacing:.32em;color:#6c6a70">A SHORT STORY ABOUT HEAT</div>`,'#121214');
+single(760,250,'Back — AVITOR debossed',`
+ <div style="position:absolute;left:0;right:0;top:250px;text-align:center"><img src="assets/logo_dark.svg" style="width:220px;filter:brightness(0) invert(.2);opacity:.9"></div>
+ <div style="position:absolute;left:0;right:0;bottom:52px;text-align:center;font-family:L;font-size:11px;letter-spacing:.32em;color:#4c4a50">NOTHING WASTED</div>`,'#121214');
+B.insertAdjacentHTML('beforeend',`<div class="note" style="left:1440px;top:250px;width:1080px">
+<b>Why this and not a brochure.</b> A brochure lists. This tells one idea, one sentence a page, and lets the reader get there a second before we say it. It reads in a minute and stays on a desk because it looks like a small book, not a leaflet.<br><br>
+<b>The message: nothing wasted.</b> Every AC throws its heat into the street, then a geyser burns power to make heat again. Every Indian home already knows how to waste nothing — the ice-cream tub becomes a dabba, the gift wrap is folded and kept. AVITOR is that instinct, built into a machine.<br><br>
+<b>The fun is in the voice, not in a mechanism.</b> A smile at the ice-cream tub, a proud Dadi at the 40%. The product still gets the biggest page: a full spread, closed, on a rooftop.<br><br>
+<b>Premium is in the making:</b> 300 gsm uncoated cotton pages, soft-touch black cover, AVITOR blind-debossed on the back, sewn with a single red thread — the one colour of heat.
+</div>`);
+
+// ---------- spreads
+spread(90,960,'Pages 2–3',
+ `<div class="say" style="top:150px">For years, every air conditioner has done the same thing.</div>
+  <div class="small" style="position:absolute;left:62px;right:62px;top:330px">Pulled the heat out of the room — and thrown it into the street.</div>${folio(2,'l')}`,
+ ph('photo_wall_ac.jpg','40% 50%')+folio(3,'r'));
+spread(1350,960,'Pages 4–5',
+ ph('photo_geyser.jpg','50% 50%')+folio(4,'l'),
+ `<div class="say" style="top:150px">Then a geyser burns more power to make heat all over again.</div>
+  <div class="small" style="position:absolute;left:62px;right:62px;top:330px">Two machines. Two bills. The same heat, paid for twice.</div>${folio(5,'r')}`);
+
+spread(90,1630,'Pages 6–7',
+ `<div class="say" style="top:96px;font-size:30px">In our homes, nothing gets thrown away.</div>
+  <div class="F" style="position:absolute;left:62px;right:62px;top:230px;font-size:22px;line-height:1.6;color:#4a453f">
+   The ice-cream tub becomes a dabba.<br>The gift wrap is folded and kept.<br>The newspaper rubber band goes on the doorknob.</div>${folio(6,'l')}`,
+ `<div class="say" style="top:220px;text-align:center;font-size:56px;font-style:italic;color:var(--red)">So why<br>the heat?</div>${folio(7,'r')}`);
+spread(1350,1630,'Pages 8–9 — the machine gets the whole spread','','',
+ ph('photo_roof_dusk.jpg','50% 40%')+`<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,18,20,.82),rgba(18,18,20,.15) 45%,rgba(18,18,20,0))"></div>
+  <div class="say" style="top:64px;color:#fff;font-size:36px;right:auto;width:420px">So we built<br>AVITOR.</div>
+  <div class="F" style="position:absolute;left:62px;bottom:54px;width:400px;font-size:18px;line-height:1.5;color:#e7e1d6">One quiet machine outside your home. Patent applied.</div>`);
+
+spread(90,2300,'Pages 10–11',
+ `<div class="say" style="top:120px">It takes the heat out of your rooms —</div>
+  <div class="say" style="top:250px;font-style:italic;color:var(--red)">and puts it into your water.</div>
+  <div class="small" style="position:absolute;left:62px;right:62px;top:420px">Cool rooms in summer. Warm rooms in winter. Hot water at every tap, all day. One machine.</div>${folio(10,'l')}`,
+ ph('photo_tap.jpg','50% 45%')+folio(11,'r'));
+spread(1350,2300,'Pages 12–13',
+ `<div class="say" style="top:150px;font-size:64px;font-family:H;letter-spacing:-.02em">Up to 40% less power.</div>
+  <div class="F" style="position:absolute;left:62px;right:62px;top:380px;font-size:24px;font-style:italic;color:#4a453f">Somewhere, a Dadi is very proud.</div>${folio(12,'l')}`,
+ `<div style="position:absolute;left:0;right:0;top:150px;text-align:center"><img src="assets/logo_dark.svg" style="width:230px">
+   <div class="F" style="font-size:30px;margin-top:30px;font-style:italic">Nothing wasted.</div></div>
+  <div style="position:absolute;left:62px;right:62px;bottom:62px;display:flex;gap:22px;align-items:center;border-top:1px solid #ddd3c4;padding-top:24px">
+   <div style="width:96px;height:96px;flex:0 0 96px"><img src="assets/qr.svg" style="width:100%"></div>
+   <div><div style="font-family:TB;font-size:15px">Come and see it run.</div>
+    <div style="font-size:13px;line-height:1.5;color:#6b655c;margin-top:4px">Six models, 3–20 TR · 3-year warranty<br>www.jivoscs.com</div></div></div>${folio(13,'r')}`);
+</script></body></html>

@@ -36,3 +36,9 @@ Do not name Zenith Universal (parent) or JIVO (holding); the product is AVITOR.
 - The news is ours: a family business made something new. In India you tell people you're close to good news
   yourself, in person or in a letter, before the world hears it.
 - Emotions to spark: being let in first (trust), shared pride, and curiosity to see it. Not "buy this".
+- Retail brochures (concept 06): problem/solution panels, stat rows, "contact us" back. Feels like a handout
+  at a Croma counter: no premium, no message.
+
+## Direction that's working
+- One idea, said with a voice. Product shown closed, given room. Premium comes from restraint and the making
+  (paper, binding), fun comes from the writing.
