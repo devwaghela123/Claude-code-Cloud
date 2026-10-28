@@ -1,0 +1,188 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- AVITOR Diwali gift insert, concept 04 "Welcome home": a fold card. The front is the client's own front door with their
+     family nameplate (printed per recipient); inside, their home on Diwali, room by room, and the one machine behind it.
+     Closed 200 x 200 mm, opens to 400 x 200 mm. 1 mm = 3.6 px. Draft board. -->
+<style>
+@font-face{font-family:H;src:url(../stickers/fonts/Archivo-800-semi-expanded.ttf)}
+@font-face{font-family:L;src:url(../stickers/fonts/Archivo-600-semi-expanded.ttf)}
+@font-face{font-family:T;src:url(../stickers/fonts/Inter-400-normal.ttf)}
+@font-face{font-family:TM;src:url(../stickers/fonts/Inter-500-normal.ttf)}
+@font-face{font-family:TB;src:url(../stickers/fonts/Inter-600-normal.ttf)}
+@font-face{font-family:F;src:url(fonts/Fraunces.ttf);font-style:normal}
+@font-face{font-family:F;src:url(fonts/Fraunces-Italic.ttf);font-style:italic}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:2400px;height:2140px;background:radial-gradient(circle at 30% 15%,#e9e5df,#d1ccc4 80%);font-family:T;position:relative;overflow:hidden;color:#231d2b}
+.F{font-family:F,Georgia,serif}
+.cap{position:absolute;font-family:L;font-size:22px;letter-spacing:.18em;text-transform:uppercase;color:#4a4a4a}
+.cap b{color:#111;font-family:H;letter-spacing:.06em}
+.note{position:absolute;font-size:21px;line-height:1.55;color:#3b3b3b}
+.note b{font-family:TB;color:#111}
+.shadow{box-shadow:0 40px 80px rgba(0,0,0,.22),0 8px 18px rgba(0,0,0,.14)}
+.pg{position:absolute;overflow:hidden}
+.k{font-family:L;font-size:12.5px;letter-spacing:.3em;text-transform:uppercase}
+</style></head><body>
+
+<div class="cap" style="left:90px;top:70px"><b>AVITOR · Diwali gift insert</b> &nbsp;—&nbsp; concept 04: “Welcome home”</div>
+<div class="cap" style="left:90px;top:112px;font-size:18px;color:#666">Fold card 200 × 200 mm, opens to 400 × 200 mm · front personalised per family · draft</div>
+
+<div class="cap" style="left:90px;top:200px">① In the box — their own front door</div>
+<div id="front" style="position:absolute;left:90px;top:250px;width:720px;height:720px" class="shadow"></div>
+
+<div class="cap" style="left:900px;top:200px">The idea</div>
+<div class="note" style="left:900px;top:250px;width:1400px">
+<b>The first thing they see is their own name.</b> Every card is printed with that family’s nameplate on the door — “The Dharamshi Family”, “The Shah Family”. Digital print does it at no extra cost. Nobody throws away a card with their name on the door.<br><br>
+<b>Opening the card is walking in.</b> Inside is their home on Diwali, room by room: Dadi’s afternoon nap, the 6 am bath, a living room full of guests, the kitchen after the feast. Life in every room.<br><br>
+<b>The launch is the thread running through it.</b> Thin blue and red lines in the walls run from every room to one quiet machine outside. Cool air to the rooms, hot water to the taps, one machine. You see it’s a whole-home system without a single spec.<br><br>
+<b>Diwali is in the details, not the headline:</b> a toran, diyas on the step, a mithai box on the table.
+</div>
+<div class="note" style="left:900px;top:760px;width:1400px">
+<b>Print:</b> 400 gsm uncoated. Gold foil only on the nameplate and the diya flames. Variable-data name per card.
+</div>
+
+<div class="cap" style="left:90px;top:1040px">② Inside — open the door</div>
+<div id="inside" style="position:absolute;left:90px;top:1090px;width:1440px;height:720px" class="shadow"></div>
+
+<div class="cap" style="left:1620px;top:1040px">③ Back</div>
+<div id="back" style="position:absolute;left:1620px;top:1090px;width:360px;height:360px" class="shadow"></div>
+
+<script>
+// ------------------------------------------------ little people (flat, faceless, warm)
+const SKIN=['#c98b62','#a86d48','#d9a07a','#8d5a3b'];
+function stand(x,y,s,{skin=0,top='#c0473a',bottom='#3b3550',hair='#2a1f1c',bun=false,kid=false}={}){
+ const k=kid?.72:1;s*=k;
+ return `<g transform="translate(${x},${y}) scale(${s})">
+  <rect x="-9" y="-34" width="7" height="34" rx="3" fill="${bottom}"/><rect x="2" y="-34" width="7" height="34" rx="3" fill="${bottom}"/>
+  <path d="M-14,-36 Q-15,-72 0,-74 Q15,-72 14,-36 Z" fill="${top}"/>
+  <circle cx="0" cy="-86" r="11" fill="${SKIN[skin]}"/>
+  <path d="M-11,-88 Q-10,-100 0,-99 Q11,-100 11,-88 Q6,-94 -11,-88Z" fill="${hair}"/>${bun?`<circle cx="9" cy="-96" r="5" fill="${hair}"/>`:''}</g>`}
+function sit(x,y,s,{skin=0,top='#2f6f8f',bottom='#3b3550',hair='#2a1f1c',bun=false,grey=false}={}){
+ const h=grey?'#cfcac4':hair;
+ return `<g transform="translate(${x},${y}) scale(${s})">
+  <path d="M-4,-30 L26,-30 Q30,-30 30,-26 L30,0 L23,0 L23,-22 L-4,-22Z" fill="${bottom}"/>
+  <path d="M-14,-26 Q-15,-62 0,-64 Q14,-62 12,-26 Z" fill="${top}"/>
+  <circle cx="0" cy="-76" r="11" fill="${SKIN[skin]}"/>
+  <path d="M-11,-78 Q-10,-90 0,-89 Q11,-90 11,-78 Q6,-84 -11,-78Z" fill="${h}"/>${bun?`<circle cx="-9" cy="-86" r="5" fill="${h}"/>`:''}</g>`}
+const steam=(x,y,n=3,c='#ffffff')=>Array.from({length:n},(_,i)=>`<path d="M${x+i*9},${y} q-5,-9 0,-18 t0,-18" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" opacity="${.75-i*.15}"/>`).join('');
+const cool=(x,y)=>`<g opacity=".8">${[0,1,2].map(i=>`<path d="M${x-26+i*26},${y} q4,14 0,28" fill="none" stroke="#7fc0f0" stroke-width="2" stroke-linecap="round"/>`).join('')}</g>`;
+const fcu=(x,y)=>`<rect x="${x-46}" y="${y}" width="92" height="24" rx="5" fill="#f7f4ef" stroke="#cfc5b8"/><rect x="${x-38}" y="${y+16}" width="76" height="3" rx="1.5" fill="#cfc5b8"/>`+cool(x,y+30);
+const capn=(x,y,t,w=260)=>`<foreignObject x="${x}" y="${y}" width="${w}" height="90"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:F;font-style:italic;font-size:17.5px;line-height:1.3;color:#5a3a2a">${t}</div></foreignObject>`;
+
+// ------------------------------------------------ ① front: their door
+function front(name){return `
+<svg viewBox="0 0 720 720" width="720" height="720">
+ <defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ead9c3"/><stop offset="1" stop-color="#dcc5a8"/></linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b3a22"/><stop offset=".5" stop-color="#7d4529"/><stop offset="1" stop-color="#5e321d"/></linearGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d38b"/><stop offset=".5" stop-color="#c99a3e"/><stop offset="1" stop-color="#e8c06b"/></linearGradient>
+  <radialGradient id="spill" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffcf7d" stop-opacity=".85"/><stop offset="1" stop-color="#ffcf7d" stop-opacity="0"/></radialGradient>
+  <radialGradient id="dglow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect width="720" height="720" fill="url(#wall)"/>
+ <!-- frame + door, open a crack: warm light falls out -->
+ <rect x="232" y="110" width="256" height="520" fill="#4a281a"/>
+ <rect x="246" y="124" width="228" height="506" fill="#ffd08a"/>
+ <path d="M246,124 L452,138 L452,630 L246,630Z" fill="url(#wood)"/>
+ <rect x="268" y="160" width="160" height="200" rx="4" fill="none" stroke="#4f2a18" stroke-width="3" opacity=".7"/>
+ <rect x="268" y="390" width="160" height="200" rx="4" fill="none" stroke="#4f2a18" stroke-width="3" opacity=".7"/>
+ <circle cx="436" cy="390" r="7" fill="url(#brass)"/>
+ <path d="M452,630 L474,630 L474,124 L452,138Z" fill="#ffe3ad"/>
+ <path d="M300,630 L560,700 L720,700 L720,720 L250,720 Z" fill="url(#spill)" opacity=".55"/>
+ <!-- toran: mango leaves and marigolds -->
+ <path d="M226,112 Q360,132 494,112" fill="none" stroke="#7a5a2a" stroke-width="2"/>
+ ${Array.from({length:13},(_,i)=>{const x=236+i*20.5,y=115+6*Math.sin(Math.PI*i/12);return i%2?`<circle cx="${x}" cy="${y+6}" r="6.5" fill="#f0a23a"/><circle cx="${x}" cy="${y+6}" r="3" fill="#e2782a"/>`:`<path d="M${x},${y} q7,14 0,30 q-7,-16 0,-30Z" fill="#5c8a3f"/>`}).join('')}
+ <!-- nameplate (gold foil, printed per family) -->
+ <rect x="510" y="300" width="160" height="58" rx="6" fill="url(#brass)"/><rect x="516" y="306" width="148" height="46" rx="4" fill="none" stroke="#8a6526" stroke-width="1"/>
+ <text x="590" y="326" text-anchor="middle" font-family="L" font-size="9" letter-spacing="2.5" fill="#5a3e12">THE</text>
+ <text x="590" y="344" text-anchor="middle" font-family="F" font-size="15.5" fill="#3e2a0a">${name}</text>
+ <!-- the step and two diyas -->
+ <rect x="200" y="630" width="320" height="16" fill="#cbb08d"/><rect x="0" y="646" width="720" height="74" fill="#c9ab86"/>
+ ${[186,534].map(x=>`<circle cx="${x}" cy="624" r="34" fill="url(#dglow)"/><path d="M${x-14},630 Q${x},646 ${x+14},630 Z" fill="#b5532f"/><path d="M${x},606 q6,10 0,22 q-6,-12 0,-22Z" fill="#ffcf6a"/><path d="M${x},614 q3,6 0,12 q-3,-6 0,-12Z" fill="#fff4cf"/>`).join('')}
+ <!-- shoes left at the door: someone's already home -->
+ <g fill="#5b4a6a"><ellipse cx="560" cy="668" rx="16" ry="6"/><ellipse cx="588" cy="672" rx="16" ry="6"/></g><g fill="#a0462f"><ellipse cx="140" cy="676" rx="12" ry="5"/><ellipse cx="160" cy="680" rx="12" ry="5"/></g>
+ <text x="360" y="62" text-anchor="middle" font-family="F" font-style="italic" font-size="25" fill="#6a3d22">This Diwali, something new comes home.</text>
+</svg>`}
+
+// ------------------------------------------------ ② inside: the same home, room by room
+function inside(){
+ const W=1440,H=720;let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+ <defs>
+  <linearGradient id="isky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1d3e"/><stop offset="1" stop-color="#3a3164"/></linearGradient>
+  <linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeedb"/><stop offset="1" stop-color="#f3dfc3"/></linearGradient>
+  <linearGradient id="bath" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f1f2"/><stop offset="1" stop-color="#d7e5e7"/></linearGradient>
+  <radialGradient id="lamp"><stop offset="0" stop-color="#ffd890" stop-opacity=".7"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect width="${W}" height="${H}" fill="url(#isky)"/>
+ ${[[60,40],[300,24],[520,60],[760,30],[980,52],[1240,26],[1380,70],[1120,96]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff" opacity=".5"/>`).join('')}
+ <rect x="0" y="640" width="${W}" height="80" fill="#17162f"/>
+ <!-- house shell -->
+ <path d="M90,150 L620,70 L1150,150 Z" fill="#3a2f55"/>
+ <rect x="110" y="150" width="1020" height="490" fill="#2f2747"/>
+ <!-- rooms -->
+ <rect x="128" y="168" width="584" height="222" fill="url(#room)"/>
+ <rect x="728" y="168" width="384" height="222" fill="url(#bath)"/>
+ <rect x="128" y="404" width="584" height="236" fill="url(#room)"/>
+ <rect x="728" y="404" width="384" height="236" fill="#fbf0e0"/>`;
+
+ // pipes in the walls: blue to the indoor units, red to the taps. One thread, one machine.
+ s+=`<g fill="none" stroke-width="3" stroke-linecap="round" opacity=".9">
+   <path d="M1230,600 L1180,600 L1180,160 L373,160 L373,178" stroke="#5aa6e6"/><path d="M1180,396 L373,396 L373,414" stroke="#5aa6e6"/>
+   <path d="M1230,614 L1166,614 L1166,398 L1060,398 L1060,250" stroke="#e46a4a"/><path d="M1166,622 L1166,628 L990,628 L990,520" stroke="#e46a4a"/></g>`;
+
+ // upstairs left: Dadi's afternoon nap, cool room
+ s+=fcu(373,178)+`<circle cx="230" cy="230" r="90" fill="url(#lamp)" opacity=".5"/>
+  <rect x="160" y="320" width="230" height="40" rx="6" fill="#b85c45"/><rect x="160" y="300" width="230" height="26" rx="8" fill="#f4e7d4"/><rect x="150" y="280" width="20" height="80" rx="4" fill="#8a4a32"/>
+  <ellipse cx="200" cy="296" rx="26" ry="12" fill="#fffaf2"/>
+  <path d="M196,300 Q260,284 360,300 L360,316 L196,316Z" fill="#6c8fb3"/><circle cx="205" cy="290" r="13" fill="${SKIN[0]}"/><path d="M193,288 Q196,276 210,278 Q216,284 214,292 Q205,282 193,288Z" fill="#d8d2cb"/>
+  <rect x="620" y="250" width="70" height="110" rx="4" fill="#d8c3a5"/><rect x="628" y="262" width="54" height="40" fill="#f8efe1"/>`+
+  capn(440,300,'Dadi’s afternoon nap.<br>Cool, all afternoon.',220);
+
+ // upstairs right: 6 am Diwali bath — hot water, no waiting
+ s+=`${Array.from({length:7},(_,i)=>`<line x1="${728+i*64}" y1="168" x2="${728+i*64}" y2="390" stroke="#c9dadd" stroke-width="1"/>`).join('')}
+  <rect x="980" y="200" width="16" height="50" fill="#b7c6c9"/><path d="M1040,250 L1080,250" stroke="#9fb0b3" stroke-width="5"/><circle cx="1060" cy="256" r="6" fill="#9fb0b3"/>
+  <path d="M770,330 L830,330 L822,384 L778,384Z" fill="#3c7fb0"/><ellipse cx="800" cy="330" rx="30" ry="6" fill="#7fb7dd"/>`+steam(786,322,3)+
+  `<rect x="1020" y="210" width="10" height="70" fill="#e6b84f"/>`+
+  stand(880,384,1,{skin:1,top:'#f2c94c',bottom:'#2f5d7c',kid:true})+stand(925,384,1,{skin:0,top:'#8b4fa3',bottom:'#4a3c5a',bun:true})+
+  `<rect x="1040" y="262" width="40" height="50" rx="6" fill="#e9eef0" opacity=".0"/>`+steam(1052,300,2)+
+  capn(745,186,'6 am on Diwali. Hot water<br>for every bath — no waiting.',230);
+
+ // downstairs left: full house, mithai on the table, still cool
+ s+=fcu(373,414)+`<circle cx="300" cy="520" r="160" fill="url(#lamp)" opacity=".55"/>
+  <rect x="150" y="556" width="300" height="56" rx="12" fill="#a8483b"/><rect x="150" y="536" width="300" height="34" rx="10" fill="#c45a49"/>
+  ${sit(205,568,1,{skin:2,top:'#2f6f8f',grey:true,bun:true})}${sit(270,568,1,{skin:3,top:'#e0a33a'})}${sit(335,568,1,{skin:0,top:'#7b3f61',bun:true})}${sit(400,568,1,{skin:1,top:'#3f7a5a'})}
+  <rect x="500" y="590" width="110" height="30" rx="4" fill="#8a5a3b"/><rect x="520" y="572" width="60" height="18" rx="3" fill="#f2c94c"/><rect x="520" y="572" width="60" height="5" fill="#d1495b"/>
+  ${stand(640,640,1,{skin:3,top:'#d1495b',bottom:'#2b2b3d',kid:true})}
+  <g>${[150,175,200].map(x=>`<path d="M${x},440 q5,4 10,0Z" fill="#b5532f"/><path d="M${x+5},430 q2,4 0,8 q-2,-4 0,-8Z" fill="#ffb84a"/>`).join('')}</g>`+
+  capn(470,440,'Twenty guests in one<br>room — still cool.',220);
+
+ // downstairs right: the kitchen after the feast
+ s+=`<rect x="740" y="540" width="360" height="100" fill="#d6c2a6"/><rect x="740" y="532" width="360" height="12" fill="#efe3d0"/>
+  <rect x="955" y="512" width="70" height="22" rx="4" fill="#c0cbd0"/><path d="M990,520 L990,500 L1004,500" fill="none" stroke="#9aa6ab" stroke-width="5"/>`+steam(976,508,3)+
+  `${[0,1,2,3].map(i=>`<ellipse cx="${1060}" cy="${528-i*6}" rx="20" ry="4" fill="#f3f3f3" stroke="#c8c8c8"/>`).join('')}
+  <rect x="760" y="470" width="70" height="62" rx="4" fill="#b0784f"/><circle cx="795" cy="500" r="14" fill="#efe3d0"/>`+
+  stand(870,640,1,{skin:2,top:'#e07a5f',bottom:'#3a3550',bun:true})+stand(912,640,1,{skin:1,top:'#3d5a80',bottom:'#2b2b3d'})+
+  capn(850,420,'After the feast, hot<br>water at the kitchen tap.',240);
+
+ // outside: the one machine
+ s+=`<g transform="translate(1196,560)"><rect width="66" height="82" rx="3" fill="#e8e5e0"/><rect width="66" height="5" fill="#f6f4f0"/><circle cx="36" cy="30" r="17" fill="none" stroke="#9a978f" stroke-width="2"/><circle cx="36" cy="30" r="4" fill="#9a978f"/><line x1="0" y1="54" x2="66" y2="54" stroke="#c9c5bd"/></g>`;
+ return s+`</svg>`}
+
+// front
+document.getElementById('front').innerHTML=`<div class="pg" style="inset:0">${front('Dharamshi Family')}</div>`;
+// inside
+const I=document.getElementById('inside');I.innerHTML=`<div class="pg" style="inset:0">${inside()}</div>
+ <div style="position:absolute;left:58px;top:38px;color:#fff6e8">
+   <div class="F" style="font-size:34px;line-height:1.15">Everything your home needs this Diwali —</div>
+   <div class="F" style="font-size:34px;line-height:1.15;font-style:italic;color:#ffcf8a">from one quiet machine outside.</div></div>
+ <div style="position:absolute;right:42px;top:200px;width:230px;color:#f3ecf8">
+   <img src="assets/logo_white.svg" style="width:170px">
+   <div style="font-size:15px;line-height:1.5;margin-top:16px;color:#d9d3e6">Meet AVITOR. It cools every room and heats your water at the same time — using the heat it takes out of the rooms.</div>
+   <div class="F" style="font-size:19px;line-height:1.35;font-style:italic;color:#ffcf8a;margin-top:16px">And the electricity bill? Up to 40% lighter.</div>
+   <div style="font-size:12px;color:#a9a2bd;margin-top:16px">Patent applied · Six models, 3–20 TR</div></div>
+ <div style="position:absolute;left:719px;top:0;bottom:0;width:2px;background:rgba(0,0,0,.25)"></div>`;
+// back
+document.getElementById('back').innerHTML=`<div class="pg" style="width:720px;height:720px;transform:scale(.5);transform-origin:0 0;background:#f4ebdd">
+ <div style="position:absolute;top:110px;left:0;right:0;text-align:center"><img src="assets/logo_dark.svg" style="width:250px"></div>
+ <div class="F" style="position:absolute;top:220px;left:80px;right:80px;text-align:center;font-size:30px;line-height:1.3;color:#3a2a22">From our home to yours —<br>a very happy Diwali.</div>
+ <div style="position:absolute;top:360px;left:0;right:0;text-align:center"><div style="display:inline-block;width:190px;height:190px;background:#fff;border-radius:16px;padding:17px"><img src="assets/qr.svg" style="width:100%"></div>
+  <div style="font-family:L;font-size:21px;letter-spacing:.06em;margin-top:20px;color:#3a2a22">www.jivoscs.com</div></div></div>`;
+</script></body></html>
