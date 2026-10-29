@@ -12,6 +12,6 @@ VO = [
  ("v10", "And inside your home, there's no gas. Only water."),
  ("v11", "Up to forty percent less power than a separate AC and geyser. Twin built in pumps. A coil that resists corrosion. And a three year comprehensive warranty."),
  ("v12", "For homes, hotels, hospitals, offices, industry, and defence."),
- ("v13", "Five models. From three to sixteen tons."),
+ ("v13", "Six models. From three to twenty tons."),
  ("v14", "Weather changes. AVITOR doesn't."),
 ]

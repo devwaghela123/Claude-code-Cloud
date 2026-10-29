@@ -1,7 +1,7 @@
 """Audio for the 3D film: voice lines placed on the timeline, music bed ducked under the voice.
 python mix.py <vo_dir> <music> <out.wav> [music_offset_s] [music_gain]
 Heat Waves (instrumental): offset 12.45 lands the beat drop (17.45 s) on the AVITOR reveal at 0:05,
-its quiet breakdown (118.5 s) under the five models, and the return (124.5 s) under the closing shot."""
+its quiet breakdown (118.5 s) under the six models, and the return (124.5 s) under the closing shot."""
 import subprocess
 import sys
 

@@ -478,10 +478,10 @@ def seg_who(t, T):
 
 def seg_models(t, T):
     img = bg()
-    img = type_in(img, rich([("Five models. ", WHITE), ("3 to 16 TR.", COOL)], 72), W / 2, 170, t, 0.1, T, anchor="mm", shadow=0)
-    sizes = [(3, 0.76), (5, 1.0), (8, 1.26), (12, 1.5), (16, 1.7)]
+    img = type_in(img, rich([("Six models. ", WHITE), ("3 to 20 TR.", COOL)], 72), W / 2, 170, t, 0.1, T, anchor="mm", shadow=0)
+    sizes = [(3, 0.76), (5, 1.0), (8, 1.26), (12, 1.5), (18, 1.72), (20, 1.84)]
     base_y = 560
-    xs = np.linspace(W / 2 - 360, W / 2 + 360, 5)
+    xs = np.linspace(W / 2 - 420, W / 2 + 420, len(sizes))
     for i, ((tr, s), x) in enumerate(zip(sizes, xs)):
         e = ease((t - 0.5 - 0.12 * i) / 0.8)
         if e <= 0:
