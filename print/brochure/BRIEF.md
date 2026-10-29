@@ -62,7 +62,7 @@ Ask: same warmth, more creative, much cheaper. Answer: one A4 sheet, letter fold
 ## Round 10: experiments, out of the rectangle (12 / 13 / 14)
 Ask: four panels, a surprise inside, a Diwali hint, not a rectangle, and no stars or triangles. Board: `avitor_x.html`
 (+ `avitor_x_art.js`: each piece is a tree of hinged panels, laid out flat for die lines or folded in CSS 3D),
-built by `node make_x.js` → `out/avitor_x_overview.jpg`, `out/avitor_x<id>_draft.jpg`, `out/avitor_x<id>_A4_mockup.pdf`
+built by `node make_x.js all x` → `out/avitor_x_overview.jpg`, `out/avitor_x<id>_draft.jpg`, `out/avitor_x<id>_mockup.pdf`
 (cut on red, fold on blue dashes).
 - **12 "Untie on Diwali night."**: a gift tag tied on the outside of the box: four arched panels folded like a fan,
   a cord through all four holes. Untied, side B is four lit windows (bedroom 16°, Dadi's room 30°, bathroom 55°,
