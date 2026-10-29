@@ -22,6 +22,16 @@ function sales(id, metal) {
  const yes = `<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${M.ink}"></span>`;
  const no = `<span style="display:inline-block;width:10px;height:1px;background:${MUTE};vertical-align:middle"></span>`;
 
+ // the middle two panels together are a 210 × 210 mm square: four 105 mm photographs, the delta where they meet
+ const PH = [['kitchen', 'Hot tap, cool air'], ['living_cool', 'Cool air, every room'], ['floor_warm', 'Warm floors, warm air'], ['bath', 'Hot shower, cool air']];
+ const photo = (n, top, label, side) => abs(`left:0;right:0;top:${top}px;height:${mm(GH / 2)}px;overflow:hidden`,
+   `<img src="assets/sales/${PH[n][0]}.jpg" style="width:100%;height:100%;object-fit:cover;display:block">` +
+   abs(`${side}:22px;${top ? 'bottom' : 'top'}:20px;text-align:${side}`, `<div style="font-family:L;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#f3ede2;text-shadow:0 1px 6px rgba(0,0,0,.6)">${label}</div>`));
+ const D = 132, symbol = side => abs(`left:${side == 'left' ? mm(GC) - D / 2 : -D / 2}px;top:${mm(GH / 2) - D / 2}px;width:${D}px;height:${D}px;border-radius:50%;background:${NAVY};box-shadow:0 0 0 2px #0c1d42,0 0 0 4px rgba(0,0,0,0)`,
+   abs(`inset:5px;border-radius:50%;border:1.5px solid transparent;background:linear-gradient(${NAVY},${NAVY}) padding-box,${M.strip.replace('180deg', '135deg')} border-box`) +
+   `<img src="../../materials/08_brand/logos_white/AVITOR-symbol-white.svg" style="position:absolute;left:50%;top:50%;width:66px;transform:translate(-50%,-56%)">`);
+ const photos = side => `${ground()}${side == 'left' ? photo(0, 0, PH[0][1], 'left') + photo(2, mm(GH / 2), PH[2][1], 'left') : photo(1, 0, PH[1][1], 'right') + photo(3, mm(GH / 2), PH[3][1], 'right')}
+   ${abs(`left:0;right:0;top:${mm(GH / 2) - 2}px;height:4px;background:${NAVY}`)}${abs(`${side == 'left' ? 'right' : 'left'}:0;top:0;bottom:0;width:2px;background:${NAVY}`)}${symbol(side)}`;
  const X = gate(id, `The brochure, ${M.name}`, {
   // front cover: B-view, the opening edge is on the right
   C1out: () => `${ground()}${strip('right:30px;top:0;bottom:0')}
@@ -35,32 +45,25 @@ function sales(id, metal) {
   Rout: () => `${ground()}${strip('left:0;top:0;bottom:0', 5)}
    ${block(250, lab('The idea') + head('AVITOR keeps<br>the heat.') + body('One outdoor unit cools every room, and moves the heat it takes out of them into your hot water.<br><br>What used to be thrown away now comes out of your taps.', 'margin-top:26px'), 60, 40)}
    ${abs('left:60px;right:40px;bottom:60px', body('Patent applied for the design and the control method.', `color:${MUTE};font-size:11px`))}`,
-  // inside, left to right
-  Lin: () => `${ground()}${block(110, lab('What it does') + head('Six things,<br>from one machine.') + `<div style="margin-top:30px">${rows([
+  // inside: information on the two doors, the home in four photographs across the middle, the symbol where they meet
+  Lin: () => `${ground()}${block(96, lab('What it does') + head('Everything,<br>from one machine.', 29) + `<div style="margin-top:24px">${rows([
     ['Cool air', 'In every room, down to 16 °C.'], ['Warm air', 'When the weather turns, up to 30 °C.'],
     ['Hot water', 'At every tap, up to 55 °C. About 570 liters an hour from a 5 TR unit.'], ['Chilled water', 'Down to 7 °C.'],
-    ['Floors', 'Underfloor heating and cooling.'], ['Pool', 'Pool heating and cooling.']], 96)}</div>
-    <div style="font-family:F;font-style:italic;font-size:19px;color:${M.ink};margin-top:24px">All at the same time.</div>`)}`,
-  C1in: () => `${ground()}${block(110, lab('How it runs') + head('It switches<br>by itself.') + body('AVITOR runs 24×7. It reads what the house needs, hour by hour, and moves between modes without anyone touching it.', 'margin-top:22px') +
-    `<div style="margin-top:22px">${rows([['Summer afternoon', 'Every room cool. The heat it removes goes into the hot-water tank.'],
-     ['Winter morning', 'Warm rooms and hot showers, with heat drawn from the outside air.'], ['Tank full, rooms cool', 'The spare heat goes outside, as any AC would.']], 118)}</div>`)}
-   ${block(600, lab('Only water inside') + body('No gas inside your home. The refrigerant stays sealed in the outdoor unit; only water runs through the house. A leak is a wet patch you can see, not gas escaping unseen.', 'margin-top:12px'))}`,
-  C2in: () => {
-   const S = [['Cool air', 1], ['Warm air', 0], ['Hot water', 0], ['Chilled water', 0], ['Underfloor heating and cooling', 0], ['Pool heating and cooling', 0]];
-   return `${ground()}${block(110, lab('Compared') + head('More than<br>a VRF.') + `<div style="margin-top:28px">
-    <div style="display:flex;padding:0 0 8px">${'<div style="flex:1"></div>'}<div style="${SF(500, 10, MUTE, 'width:70px;text-align:center;letter-spacing:.06em')}">STANDARD VRF</div><div style="${SF(500, 10, IVORY, 'width:60px;text-align:center;letter-spacing:.06em')}">AVITOR</div></div>
-    ${S.map(([a, v]) => `${hair()}<div style="display:flex;align-items:center;padding:10px 0"><div style="${SF(400, 12.5, IVORY, 'flex:1')}">${a}</div><div style="width:70px;text-align:center">${v ? yes : no}</div><div style="width:60px;text-align:center">${yes}</div></div>`).join('')}${hair()}</div>
-    ${body(`Up to <span style="color:${IVORY}">40% less power</span> than a separate AC and geyser.*`, 'margin-top:20px')}`)}
-    ${block(600, lab('Made for') + `<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:18px;margin-top:12px">${[['Homes', '1,500 sq ft and up'], ['Hospitality', 'Hotels, resorts, spas'], ['Healthcare', 'Hospitals'], ['Commercial', 'Offices'], ['Industry', 'Pharma, dairy, process plants'], ['Defence', 'Barracks, messes, camps']]
-      .map(([a, b]) => `<div style="padding:5px 0"><div style="${SF(500, 12, IVORY)}">${a}</div><div style="${SF(400, 11, MUTE)}">${b}</div></div>`).join('')}</div>`)}`},
+    ['Floors and pools', 'Underfloor heating and cooling. Pool heating and cooling.']], 104)}</div>
+    <div style="font-family:F;font-style:italic;font-size:18px;color:${M.ink};margin-top:18px">All at the same time.</div>`)}
+   ${block(560, lab('How it runs') + body('It runs 24×7 and switches by itself: cooling, heating and hot water, hour by hour, without anyone touching it. A standard VRF can only cool the air.', 'margin-top:10px'))}
+   ${block(684, lab('Only water inside') + body('No gas inside your home. The refrigerant stays sealed in the outdoor unit; a leak is a wet patch you can see.', 'margin-top:10px'))}`,
+  C1in: () => photos('left'),
+  C2in: () => photos('right'),
   Rin: () => {
    const T = [['3 TR', '12.2', '16.0', '3.8', '7.4'], ['5 TR', '20.0', '26.4', '6.4', '7.3'], ['8 TR', '30.0', '39.0', '9.0', '7.7'], ['12 TR', '50.0', '65.5', '15.5', '7.5'], ['18 TR', '', '', '', ''], ['20 TR', '', '', '', '']];
    const cell = (t, w, c = BODY, a = 'right') => `<div style="${SF(400, 12, c, `width:${w}px;text-align:${a}`)}">${t}</div>`;
-   return `${ground()}${block(110, lab('Specifications') + head('Six models,<br>3 to 20 TR.') + `<div style="margin-top:28px">
+   return `${ground()}${block(96, lab('Specifications') + head('Six models,<br>3 to 20 TR.', 29) + `<div style="margin-top:24px">
     <div style="display:flex;padding-bottom:8px">${[['Model', 62, 'left'], ['Cooling<br>kW', 66], ['Hot water<br>kW', 70], ['Power<br>kW', 60], ['TER', 50]].map(([t, w, a = 'right']) => `<div style="${SF(500, 9.5, MUTE, `width:${w}px;text-align:${a};line-height:1.3;letter-spacing:.04em`)}">${t}</div>`).join('')}</div>
-    ${T.map(r => `${hair()}<div style="display:flex;align-items:baseline;padding:10px 0">${cell(r[0], 62, IVORY, 'left')}${r[1] ? cell(r[1], 66) + cell(r[2], 70) + cell(r[3], 60) + cell(r[4], 50, M.ink) : `<div style="${SF(400, 11.5, MUTE, 'flex:1;text-align:right;font-style:italic')}">figures on request</div>`}</div>`).join('')}${hair()}</div>
-    ${body('TER is the cooling and hot water delivered together for every kW of power. Each kW returns over 7 kW.', `margin-top:16px;font-size:11px;color:${MUTE}`)}`)}
-    ${block(600, lab('In every unit') + `<div style="margin-top:12px">${rows([['Twin pumps', 'Built in.'], ['Coil', 'Anti-corrosive.'], ['Alerts', 'On your phone.'], ['Safe mode', 'Not breakdown.']], 96)}</div>`)}`},
+    ${T.map(r => `${hair()}<div style="display:flex;align-items:baseline;padding:9px 0">${cell(r[0], 62, IVORY, 'left')}${r[1] ? cell(r[1], 66) + cell(r[2], 70) + cell(r[3], 60) + cell(r[4], 50, M.ink) : `<div style="${SF(400, 11.5, MUTE, 'flex:1;text-align:right;font-style:italic')}">figures on request</div>`}</div>`).join('')}${hair()}</div>
+    ${body('TER: cooling and hot water delivered together, per kW of power. Each kW returns over 7 kW. Up to 40% less power than a separate AC and geyser.*', `margin-top:14px;font-size:11px;color:${MUTE}`)}`)}
+    ${block(560, lab('In every unit') + body('Twin built-in pumps · an anti-corrosive coil · alerts on your phone · safe mode, not breakdown.', 'margin-top:10px'))}
+    ${block(684, lab('Made for') + body('Homes from 1,500 sq ft · hotels, resorts and spas · hospitals · offices · pharma, dairy and process plants · barracks and camps.', 'margin-top:10px'))}`},
   // back cover: B-view, between R-out and C1-out
   C2out: () => `${ground()}${block(120, lab('Our commitment') + head('A 3-year comprehensive<br>warranty on the<br>outdoor unit.*', 27) +
     body('If a part ever has a problem, AVITOR goes into safe mode instead of shutting the house down, and tells you on your phone. One fault never stops the home.', 'margin-top:22px'))}
@@ -74,13 +77,14 @@ function sales(id, metal) {
   Deepest navy that still reads blue (${NAVY}), a ${M.name} strip, and <b>no picture of the outdoor unit</b>: information only.<br><br>
   <b>How it opens:</b> the cover is the wordmark and one line, <i>“Cooling, heating and hot water. One machine.”</i>, with a ${M.name} foil strip on the opening edge.
   Open the book and the doors are the argument: <b>Every home pays twice</b> | <b>AVITOR keeps the heat</b>, meeting at a second foil strip.
-  Part the doors and the inside reads left to right: <b>what it does</b> (six things, all at once) · <b>how it runs</b> (it switches by itself; only water inside) ·
-  <b>compared</b> with a standard VRF, and who it’s made for · <b>specifications</b>, six models. Back: the warranty, safe mode, and how to reach us.<br><br>
+  Part the doors and the middle is the home in <b>four photographs</b> (a 210 mm square of four 105 mm squares), the AVITOR delta where they meet:
+  hot water at the kitchen tap under cool air · cool air in the living room · warm floors and warm air · a hot shower and jacuzzi with cool air above.
+  The information sits on the two doors: <b>what it does</b> and how it runs on the left, <b>specifications</b> on the right. Back: the warranty, safe mode, and how to reach us.<br><br>
   <b>Numbers live in sentences and one quiet table</b>, never as big graphics. No family names.<br><br>
   <b>Making:</b> 350 gsm silk, soft-touch matt lamination both sides, ${M.name} hot-foil on the outside only (cover strip and door seam: one pass). Inside accents in metallic ink.
   3 creases, no die. Closed 105 × 210 mm.<br><br>
   <b>To confirm:</b> the 18 and 20 TR figures (the deck stops at 16 TR, now dropped), and the 12 TR model’s numbers after the range change.`;
- X.blurb = `Deep navy, ${M.name} foil where it opens. Doors: “Every home pays twice | AVITOR keeps the heat.” Inside: what it does, how it runs, compared with a VRF, six models. No machine picture.`;
+ X.blurb = `Deep navy, ${M.name} foil where it opens. Doors: “Every home pays twice | AVITOR keeps the heat.” Inside: the home in four photographs around the AVITOR symbol, the facts on the doors. No machine picture.`;
  return X;
 }
 XS = {'18': sales('18', 'rose'), '19': sales('19', 'gold')};

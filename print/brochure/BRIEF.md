@@ -100,3 +100,7 @@ strip, and **no picture of the outdoor unit: information only**. `node make_x.js
 - Inside: what it does (six things, all at once) · how it runs (switches by itself; only water inside) · compared with a
   standard VRF + who it's for · specifications (six models; 18 and 20 TR figures "on request" until engineering sends them).
 - Back: 3-year warranty, safe mode, QR, address, footnote. Numbers only in sentences and one quiet table.
+- Round 12b (Dev's idea): the inside middle is now the home in four photographs (2 × 2, 105 mm squares: kitchen hot tap +
+  cool air, living room cool air, warm floors + warm air, hot shower/jacuzzi + cool air), the AVITOR delta in a navy disc
+  with a metal ring where they meet; it peeks through the gap when the doors are closed. Facts moved to the two doors.
+  Images: realistic, no people, steam for hot, faint pale-blue lines for cold (prompts in `sales_image_prompts.md`).

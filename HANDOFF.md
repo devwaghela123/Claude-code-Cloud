@@ -22,7 +22,7 @@ Branch: `claude/epic-gates-sf5b58` in `devwaghela123/Claude-code-Cloud`. Commit 
 - Answers: short, bold labels, one step at a time, **at most one question per reply**, raise a flag once.
   Fill gaps and close open ends without asking. Don't dump long walls of text; don't over-simplify either.
 - He reacts fast and bluntly to designs; treat it as direction. Learn from every rejection (see BRIEF.md).
-- "liters" not "litres"; "warm air"; no delta symbol in any logo.
+- "liters" not "litres"; "warm air"; no delta symbol in logos, except where Dev asks for it (the sales brochure centre uses the AVITOR delta on its own).
 
 ## Locked facts (use exactly)
 16 °C cool air · 30 °C warm air · 7 °C chilled water · 55 °C hot water · up to 40% less power (vs a separate AC + geyser)
@@ -49,8 +49,10 @@ Don't name the parent (Zenith Universal) or holding company (JIVO) on marketing 
 - **Credentials** (Modal, ElevenLabs, BlenderKit, Sketchfab, GitHub): never stored. Ask Dev. Modal token → `~/.modal.toml` only.
   Before every commit, scan the diff for keys/tokens.
 
-## Current task: sales brochure 18 (rose gold) / 19 (gold), same gatefold, deep navy, information only
+## Current task: sales brochure 18 (rose gold) / 19 (gold), same gatefold, deep navy
 - Overview `print/brochure/out/avitor_sales_overview.jpg`; boards and A3 mock-ups per colourway (BRIEF.md round 12).
+- Inside middle = four 1:1 photographs Dev generated in ChatGPT from `print/brochure/sales_image_prompts.md`
+  (`assets/sales/*.jpg`, 1254 px = 300 dpi at 105 mm), the AVITOR delta where they meet; facts on the two doors.
 - Open: 18 TR and 20 TR figures (deck stops at 16 TR, which is dropped); confirm the 12 TR figures still hold.
 - Next once Dev picks a metal: printer file with a foil mask (`v=press` path in avitor_x.html, add the mask page).
 
