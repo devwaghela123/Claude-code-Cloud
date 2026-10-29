@@ -117,6 +117,8 @@ strip, and **no picture of the outdoor unit: information only**. `node make_x.js
 - Round 12e: nothing negative. "The problem / Every home pays twice" became "The insight / Every home needs two things.
   Cool air in the rooms, and hot water at the taps." SF Pro looked off against the serif headings: everything that isn't
   a heading went to Jost, then (Jost bold "very cheap") to **EB Garamond** medium (OFL, `fonts/eb-garamond/`); weight comes
-  from the face, never a bold cut. Type options compared in `out/avitor_sales20_type_options.png`. Printer file: `node make_x.js 20 sales press` →
+  from the face, never a bold cut. Then Dev picked **Fahkwang** (OFL, `fonts/fahkwang/`, semibold pointers) — current.
+  Idea door: "AVITOR chills, heats and saves power, all at the same time, producing 570 liters of hot water every hour."
+  (commas, never "and … and"). Type options compared in `out/avitor_sales20_type_options.png`. Printer file: `node make_x.js 20 sales press` →
   `out/avitor_sales20_PRINT.pdf` (outside and inside with 3 mm navy bleed, crop and crease marks, foil mask, finishing
   guide, spec sheet).
