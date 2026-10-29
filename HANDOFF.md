@@ -51,7 +51,7 @@ Don't name the parent (Zenith Universal) or holding company (JIVO) on marketing 
 
 ## Current task: sales brochure draft 2 = 20 (rose gold), printer file made
 - Board `print/brochure/out/avitor_sales20_draft.jpg`, A3 mock-up `avitor_sales20_mockup.pdf`, printer file
-  `avitor_sales20_PRINT.pdf` (rebuild: `node make_x.js 20 sales press`). Fonts: Fraunces headings, Jost everything else.
+  `avitor_sales20_PRINT.pdf` (rebuild: `node make_x.js 20 sales press`). Fonts: Fraunces headings, EB Garamond everything else (no bold cuts: Dev found Jost bold cheap).
 - Dev's rules here: nothing negative in the copy; no Apple-style tiles; pointers as text.
 - Open: 18/20 TR figures; quantity and quote (lamination + one foil pass).
 
