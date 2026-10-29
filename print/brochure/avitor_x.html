@@ -31,7 +31,7 @@ body.board{background:radial-gradient(circle at 30% 10%,#e8e4dd,#cdc7be 85%);pos
 .flat{position:absolute;left:0;top:0;overflow:hidden}
 </style></head><body>
 <script src="avitor_x_art.js"></script>
-<script>const SETFILE = {gate: 'avitor_gate_art.js'}[new URLSearchParams(location.search).get('set')]; if (SETFILE) document.write('<script src="' + SETFILE + '"><\/script>')</script>
+<script>for (const f of {gate: ['avitor_gate_art.js'], sales: ['avitor_gate_art.js', 'avitor_sales_art.js']}[new URLSearchParams(location.search).get('set')] || []) document.write('<script src="' + f + '"><\/script>')</script>
 <script>
 const Q = new URLSearchParams(location.search), V = Q.get('v') || 'board'; let X = XS[Q.get('x') || Object.keys(XS)[0]];
 const clipCss = d => d ? `clip-path:path(evenodd,'${d}');` : '';

@@ -90,3 +90,13 @@ Same renderer: `node make_x.js all gate` → `out/avitor_gate_overview.jpg`, `ou
 - Printer file: `node make_x.js 16 gate press` → `out/avitor_gate16_PRINT.pdf` (outside, inside, finishing guide,
   spec sheet). The cream is the cotton stock, so no background ink; gilt edges are finishing, not print. QR →
   `assets/qr_team.svg` (team contacts page).
+
+## Round 12: the sales brochure (18 rose gold / 19 gold)
+Dev: stop experimenting; a sales brochure for the new product in the same gatefold, built from the 12 October deck
+(not a shrunk copy of it). Deepest navy that still reads blue (#0c1d42, never black), a luxury rose-gold or gold
+strip, and **no picture of the outdoor unit: information only**. `node make_x.js all sales` (art in `avitor_sales_art.js`).
+- Cover: wordmark, "Cooling, heating and hot water. One machine.", foil strip on the opening edge.
+- Doors: "Every home pays twice" | "AVITOR keeps the heat", meeting at a second foil strip.
+- Inside: what it does (six things, all at once) · how it runs (switches by itself; only water inside) · compared with a
+  standard VRF + who it's for · specifications (six models; 18 and 20 TR figures "on request" until engineering sends them).
+- Back: 3-year warranty, safe mode, QR, address, footnote. Numbers only in sentences and one quiet table.

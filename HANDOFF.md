@@ -49,7 +49,12 @@ Don't name the parent (Zenith Universal) or holding company (JIVO) on marketing 
 - **Credentials** (Modal, ElevenLabs, BlenderKit, Sketchfab, GitHub): never stored. Ask Dev. Modal token → `~/.modal.toml` only.
   Before every commit, scan the diff for keys/tokens.
 
-## Current task: Diwali gatefold 16 "An introduction" (chosen), going to print
+## Current task: sales brochure 18 (rose gold) / 19 (gold), same gatefold, deep navy, information only
+- Overview `print/brochure/out/avitor_sales_overview.jpg`; boards and A3 mock-ups per colourway (BRIEF.md round 12).
+- Open: 18 TR and 20 TR figures (deck stops at 16 TR, which is dropped); confirm the 12 TR figures still hold.
+- Next once Dev picks a metal: printer file with a foil mask (`v=press` path in avitor_x.html, add the mask page).
+
+## Diwali gatefold 16 "An introduction" (chosen), going to print
 - Board `print/brochure/out/avitor_gate16_draft.jpg`; A3 mock-up `out/avitor_gate16_mockup.pdf`;
   printer file `out/avitor_gate16_PRINT.pdf` (rebuild: `node make_x.js 16 gate press`). BRIEF.md round 11 has the rules.
 - Rules Dev set: no family names, no spec numbers on premium pieces.
