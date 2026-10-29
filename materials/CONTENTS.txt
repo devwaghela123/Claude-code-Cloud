@@ -1,0 +1,11 @@
+AVITOR material pack (no videos)
+
+01_decks              PowerPoint files: Pitch deck 12 Oct (final) + PDF of it, Pitch 9 Oct (old), tech sheet (rough), business cards (editable)
+02_product_renders    6 CAD renders of the white outdoor unit: front closed, front open (tanks + pumps), side open (electrics), coil side closed, 2 open angles
+03_deck_images        Every image used in the final pitch deck: hero cutaway house (desert / snow), unit with tank, old way (ACs + geyser), pool comparison, technician, icons, graphics
+04_patent             Patent spec + drawings (Word) and figures 1-4: labelled unit views, wiring diagram, control flowchart
+05_3d_model           The AI 3D model (.glb) + the cleaned textures (white powder coat, no rust) used for the machine film
+06_machine_film_stills  7 frames from the 30 s machine film, one per step (intro, compress, condense, expand, evaporate, spare heat out, outro):
+                        with_captions/ = as in the film, clean_3d/ = same frames without text; preview_look.jpg; machine_film_INFO.md = part list + captions
+07_slide_drafts       Early slide drafts: index, feature sheet, example slide, tech sheet roughs
+08_brand              AVITOR logos as SVG (white + black): lockup, wordmark, wordmark with (R), symbol; old_logos/ = the earlier JPEG logos

@@ -1,41 +1,72 @@
-# Handoff: continuing this work in a new session
+# Handoff: start here
 
-Read this first, then `CLAUDE.md`. Work on branch `claude/epic-gates-sf5b58` (repo `devwaghela123/Claude-code-Cloud`). No PRs unless asked.
+You are picking up long-running work for **Dev Waghela** on **AVITOR® Smart Hydronic System** (Jivo Smart Climtech
+Solutions Pvt. Ltd.). Read this file, then `CLAUDE.md`, then whichever guide below fits the task. Don't make Dev
+re-explain anything that's written here.
 
-## Who and what
-- Dev Waghela (board-level, not an employee). Product: **AVITOR® Smart Hydronic System** by Jivo Smart Climtech
-  Solutions Pvt. Ltd. Don't name the parent (Zenith Universal) or holding (JIVO) on marketing pieces; the product is AVITOR.
-- **Locked facts:** 16 °C cool air · 30 °C warm air · 7 °C chilled water · 55 °C hot water · up to 40% less power
-  (vs a separate AC + geyser) · 570 liters/hr hot water from a 5 TR unit · patent applied · six models 3–20 TR
-  (3, 5, 8, 12, 18, 20) · 3-year warranty on the outdoor unit · only water inside the home (no gas).
-  Wording: "liters", "warm air". No delta symbol in logos.
-- **How Dev likes answers:** short, bold labels, one step at a time, at most one question per reply, raise a flag once.
-  Fill gaps and close open ends without asking. Plain language, explain jargon.
+Branch: `claude/epic-gates-sf5b58` in `devwaghela123/Claude-code-Cloud`. Commit and push there. No PRs unless asked.
 
-## Where things are
-- `print/cards/` business cards (PDF + editable PPTX) and `print/cards/contact_page/` (the contact site generator).
-  Live site: contacts-page-rho.vercel.app, deployed from repo `devwaghela123/contacts-page` (main).
-- `film/` the AVITOR film and keynote. The machine's own lines: `film/edit/vo_lines.py`, `film/mg/src/Keynote.tsx`.
-  (VO line v13 still says "Five models, 3 to 16 tons": outdated, should be six models, 3–20 TR.)
-- `print/brochure/` Diwali gift insert concepts. **Read `print/brochure/BRIEF.md`** for what Dev liked and rejected.
+## The guides
+| File | What's in it |
+|---|---|
+| `docs/MACHINE.md` | The machine from one line to the BOM: how it works, parts, prices, modes, valves, controller, numbers, open engineering flags |
+| `docs/RENDERS.md` | How we make everything: Blender/bpy scenes, Modal GPU renders, the keynote (Remotion), the machine film, voice, edit, print pieces |
+| `print/brochure/BRIEF.md` | Diwali gift-insert brief and Dev's likes/dislikes from 8 rounds of concepts |
+| `film/CREDITS.md` | Every source, asset and licence used in the films |
+| `film/machine/INFO.md` | Machine film shot list and plain-words captions |
+| `materials/CONTENTS.txt` | The company material pack (decks, renders, patent, 3D model, brand) |
+| `print/cards/contact_page/README.md` | Contact website: deploy, crawler blocking, rebuild |
 
-## Current task: Diwali gift-box pull card (concept 08, chosen direction)
-- Board: `print/brochure/avitor_pull_reveal.html` → `out/avitor_pull_reveal_draft.jpg`.
+## Who Dev is and how to work with him
+- Board-level (not an employee). Technical, likes engine/mechanical analogies; keep the jargon but explain it.
+- Answers: short, bold labels, one step at a time, **at most one question per reply**, raise a flag once.
+  Fill gaps and close open ends without asking. Don't dump long walls of text; don't over-simplify either.
+- He reacts fast and bluntly to designs; treat it as direction. Learn from every rejection (see BRIEF.md).
+- "liters" not "litres"; "warm air"; no delta symbol in any logo.
+
+## Locked facts (use exactly)
+16 °C cool air · 30 °C warm air · 7 °C chilled water · 55 °C hot water · up to 40% less power (vs a separate AC + geyser)
+· 570 liters/hr hot water from a 5 TR unit · patent applied · six models 3–20 TR (3, 5, 8, 12, 18, 20) · 3-year warranty
+on the outdoor unit · only water inside the home (no gas). The machine's own lines: `film/edit/vo_lines.py`,
+`film/mg/src/Keynote.tsx` ("Cools your home. Heats your water." · "AVITOR stops you paying twice." · "Weather changes. AVITOR doesn't.").
+Don't name the parent (Zenith Universal) or holding company (JIVO) on marketing pieces; the product is AVITOR.
+
+## What's in this repo
+- `materials/` — decks (final 12 Oct pitch + PDF), CAD renders, deck images, **patent spec + drawings**, the AI 3D model (.glb)
+  + clean textures, machine-film stills, slide drafts, brand logos (SVG), **BOMs** (`09_bom_and_loads/`: 3 Apr and 30 Apr 5 TR sheets,
+  4BHK electrical load).
+- `context/` — the original hand-over archives (older deck, spec docs, brand fonts, previous chat transcript + context notes).
+- `film/` — all film/keynote source and the finished videos in `film/out/`.
+- `print/` — business cards, contact site, stickers, brochure concepts.
+- `docs/` — the guides above + teaching diagrams (`docs/img/`).
+
+## What is NOT in the repo (and how to get it back)
+- **Built Blender scenes** (.blend, 250–440 MB each; over GitHub's limit) → rebuild with `film/scenes/*.py` (see RENDERS.md).
+- **Downloaded 3D assets** (~730 MB, Poly Haven + BlenderKit) → re-fetch with `film/tools/fetch_assets.py`; IDs in RENDERS.md.
+- **Raw render frames** → re-render on Modal.
+- **Keynote 200 MB master** → re-run the grade/splice (`film/mg/tools_grade.sh`, `tools_splice.py`).
+- **Voice WAVs and "Heat Waves" music** → regenerate voice (ElevenLabs/Orpheus); the music licence is not cleared, so it isn't stored.
+- **Credentials** (Modal, ElevenLabs, BlenderKit, Sketchfab, GitHub): never stored. Ask Dev. Modal token → `~/.modal.toml` only.
+  Before every commit, scan the diff for keys/tokens.
+
+## Current task: Diwali gift-box pull card (concept 08, the chosen direction)
+- Review board: `print/brochure/avitor_pull_reveal.html` → `print/brochure/out/avitor_pull_reveal_draft.jpg`.
   Shared artwork: `print/brochure/avitor_pull_panels.js`.
-- Printer file: `print/brochure/avitor_pull_print.html` + `make_pull_print.js` → `out/avitor_pull_card_PRINT.pdf`
-  (7 pages: sleeve artwork, sleeve dieline, gold-foil mask, card front, card back, card dieline, spec sheet).
-  Rebuild: `node make_pull_print.js`, then merge the `out/_*.pdf` pages (pymupdf) in that order.
-- Design: near-black soft-touch sleeve; top line "We are introducing a machine which"; centre "This Diwali, we made
-  something." (gold foil); "Shubh Deepavali" at the foot. Card pulls up by a flap with ↑ (Archivo): Heats. / Chills. /
-  Saves power. → That's one machine. → AVITOR wordmark → closed machine. Sleeve back = specs grid. Card back = wish.
-- **Open:** high-res closed-machine render (current cutout is upscaled from 471 px); quantity; confirm gift-box size;
-  whether "logo without symbol" means dropping the red/blue bar + "SMART HYDRONIC SYSTEM".
+- Printer file: `print/brochure/avitor_pull_print.html` + `make_pull_print.js` → `print/brochure/out/avitor_pull_card_PRINT.pdf`
+  (7 pages: sleeve artwork · sleeve dieline · gold-foil mask · card front · card back · card dieline · spec sheet).
+  Rebuild: `node make_pull_print.js`, then merge `out/_*.pdf` in that order with pymupdf.
+- Design: near-black soft-touch sleeve; top "We are introducing a machine which"; centre "This Diwali, we made something."
+  (gold foil); "Shubh Deepavali" at the foot. Card pulls up by a flap with ↑ (Archivo 800): Heats. / Chills. / Saves power.
+  → That's one machine. → AVITOR wordmark → closed machine. Sleeve back = specs grid. Card back = "May your home stay cool,
+  your water warm, and your Diwali bright."
+- **Open:** high-res render of the closed machine (current cutout is upscaled from a 471 px render); quantity; confirm the gift
+  box fits 120 × 228 mm; whether "logo without symbol" means dropping the red/blue bar and "SMART HYDRONIC SYSTEM".
+- Other concepts (01–07) are kept in `print/brochure/` as references; BRIEF.md says what was wrong with each.
 
 ## Other open items
-- Which BOM build goes to production (3 Apr vs 30 Apr sheet); ANIO 30D priced ₹80,000 on 3 Apr list (likely ₹8,000);
-  electricals unpriced; no 4-way valve in either BOM (film tag likely wrong).
-- Google Business text still says "Five models 3–16 TR". Cards for Seema Jadhav / project@ not made.
-
-## Credentials
-None are in this repo and none should be. Modal, ElevenLabs etc. must be given again in the new session
-(Modal token goes only in `~/.modal.toml`). Before every commit, grep the diff for keys/tokens.
+- Production build: 3 Apr vs 30 Apr BOM? ANIO 30D at ₹80,000 on 3 Apr (likely ₹8,000); electricals unpriced on 3 Apr.
+- 4-way valve: in the patent and tagged in the machine film, missing from both BOMs. Ask engineering.
+- Film VO v13 still says "Five models, 3 to 16 tons"; the Google Business text still says "Five models 3–16 TR". Both → six models, 3–20 TR.
+- ElevenLabs free plan is non-commercial: upgrade before the keynote goes public.
+- Cards for Seema Jadhav / project@ not made. Dev's local copy of the contact site needs a `git pull`.
+- An old GitHub token was pasted in chat once: make sure it was revoked.
