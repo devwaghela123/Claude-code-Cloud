@@ -22,6 +22,24 @@ function sales(id, metal) {
  const yes = `<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${M.ink}"></span>`;
  const no = `<span style="display:inline-block;width:10px;height:1px;background:${MUTE};vertical-align:middle"></span>`;
 
+ // feature tiles (as on the deck's feature slide): col 0/1 and span 1/2 on a 2-column grid inside a door panel
+ const TG = 22, TGAP = 12, TW2 = mm(GL) - 2 * TG, TW1 = (TW2 - TGAP) / 2;
+ const tile = (col, y, span, h, bgc, html, tex) => abs(`left:${TG + col * (TW1 + TGAP)}px;top:${TG + y}px;width:${span == 2 ? TW2 : TW1}px;height:${h}px;border-radius:16px;overflow:hidden;
+   background:${bgc || '#10224a'};box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)`,
+   (tex ? `<img src="assets/sales/tex/${tex}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">` + abs('inset:0;background:linear-gradient(180deg,rgba(8,16,40,.15),rgba(8,16,40,.35))') : '') +
+   abs('inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12px', html));
+ const big = (t, px, c1, c2) => `<div style="${SF(700, px, c1, `line-height:1;background:linear-gradient(90deg,${c1},${c2});-webkit-background-clip:text;color:transparent;padding:0 2px`)}">${t}</div>`;
+ const sub = (t, px = 15, w = 500) => `<div style="${SF(w, px, '#fff', 'line-height:1.25;margin-top:8px')}">${t}</div>`;
+ const temp = (a, n, b, c1, c2) => `<div style="${SF(600, 16, '#fff')}">${a}</div>${big(n, 46, c1, c2)}<div style="${SF(700, 19, '#fff', 'margin-top:4px')}">${b}</div>`;
+ const ICONS = {
+  shield: '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/><path d="M4 5.5 6 4M20 5.5 18 4"/>',
+  bag: '<rect x="4.5" y="9" width="15" height="11" rx="2"/><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2"/>',
+  drop: '<path d="M12 3c3.5 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.5 6-11z"/>',
+  bolt: '<path d="M13 2 5 13.5h6L10 22l9-12.5h-6z"/>',
+  pumps: '<path d="M4 9a6 6 0 0 1 10-3.5"/><path d="M14.5 2.5v3.5H11"/><path d="M15 10a6 6 0 0 1-10 3.5"/><path d="M4.5 16.5V13H8"/>' +
+         '<g transform="translate(13 9) scale(.75)"><path d="M4 9a6 6 0 0 1 10-3.5"/><path d="M14.5 2.5v3.5H11"/><path d="M15 10a6 6 0 0 1-10 3.5"/><path d="M4.5 16.5V13H8"/></g>'};
+ const icon = (k, c, s = 34, mb = 'margin-bottom:6px') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:block;${mb}">${ICONS[k]}</svg>`;
  // the middle two panels together are a 210 × 210 mm square: four 105 mm photographs, the delta where they meet
  const PH = [['kitchen', 'Hot tap, cool air'], ['living_cool', 'Cool air, every room'], ['floor_warm', 'Warm floors, warm air'], ['bath', 'Hot shower, cool air']];
  const photo = (n, top, label, side) => abs(`left:0;right:0;top:${top}px;height:${mm(GH / 2)}px;overflow:hidden`,
@@ -46,32 +64,38 @@ function sales(id, metal) {
    ${block(250, lab('The idea') + head('AVITOR keeps<br>the heat.') + body('One outdoor unit cools every room, and moves the heat it takes out of them into your hot water.<br><br>What used to be thrown away now comes out of your taps.', 'margin-top:26px'), 60, 40)}
    ${abs('left:60px;right:40px;bottom:60px', body('Patent applied for the design and the control method.', `color:${MUTE};font-size:11px`))}`,
   // inside: information on the two doors, the home in four photographs across the middle, the symbol where they meet
-  Lin: () => `${ground()}${block(96, lab('What it does') + head('Everything,<br>from one machine.', 29) + `<div style="margin-top:24px">${rows([
-    ['Cool air', 'In every room, down to 16 °C.'], ['Warm air', 'When the weather turns, up to 30 °C.'],
-    ['Hot water', 'At every tap, up to 55 °C. About 570 liters an hour from a 5 TR unit.'], ['Chilled water', 'Down to 7 °C.'],
-    ['Floors and pools', 'Underfloor heating and cooling. Pool heating and cooling.']], 104)}</div>
-    <div style="font-family:F;font-style:italic;font-size:18px;color:${M.ink};margin-top:18px">All at the same time.</div>`)}
-   ${block(560, lab('How it runs') + body('It runs 24×7 and switches by itself: cooling, heating and hot water, hour by hour, without anyone touching it. A standard VRF can only cool the air.', 'margin-top:10px'))}
-   ${block(684, lab('Only water inside') + body('No gas inside your home. The refrigerant stays sealed in the outdoor unit; a leak is a wet patch you can see.', 'margin-top:10px'))}`,
+  // the two doors' insides: the features as tiles, the way the deck's feature slide sets them (the delta is in the middle of the spread)
+  Lin: () => `${ground()}
+   ${tile(0, 0, 2, 150, 'linear-gradient(135deg,#123b4a,#0f2447)', `${big('24×7', 64, '#5be3c9', '#59c8ff')}${sub('Cooling and hot water, together')}`)}
+   ${tile(0, 162, 1, 140, 'linear-gradient(135deg,#17305e,#0f2146)', `${icon('shield', '#5aa2ff')}${sub('Anti-corrosive<br>coil', 16, 600)}`)}
+   ${tile(1, 162, 1, 140, 'linear-gradient(135deg,#251f5a,#111d45)', `${icon('bell', '#a78bfa')}${sub('Alerts on<br>your phone', 16, 600)}`)}
+   ${tile(0, 314, 2, 170, '', `<div style="${SF(700, 33, '#fff', 'line-height:1.1')}"><span style="color:#7fd8ff">Cooling</span> + <span style="color:#ffae55">heating</span></div>${sub('All simultaneously')}`, 'image-5-7.png')}
+   ${tile(0, 496, 2, 170, '', `${big('3-year', 62, '#ffc56b', '#ff8a3d')}${sub('comprehensive warranty*')}`, 'image-5-12.png')}
+   ${tile(0, 678, 1, 118, 'linear-gradient(135deg,#12404a,#0f2347)', `${icon('pumps', '#4fe0c8')}${sub('Twin built-in<br>pumps', 16, 600)}`)}
+   ${tile(1, 678, 1, 118, 'linear-gradient(135deg,#3a1d3a,#121d44)', `${icon('bag', '#ff7a72')}${sub('Safe mode,<br>not breakdown', 16, 600)}`)}`,
   C1in: () => photos('left'),
   C2in: () => photos('right'),
-  Rin: () => {
+  Rin: () => `${ground()}
+   ${tile(0, 0, 2, 262, '', `${icon('bolt', '#4ade80', 30)}<div style="${SF(600, 21, '#fff', 'margin-top:6px')}">Up to</div>${big('40%', 96, '#57e389', '#2fc9a6')}<div style="${SF(700, 26, '#fff', 'margin-top:-2px')}">less power*</div>${sub('than a separate AC and geyser', 13)}`, 'image-5-3.png')}
+   ${tile(0, 274, 1, 190, '', temp('Down to', '16 °C', 'cool air', '#e8f7ff', '#8fd3ff'), 'image-5-8.png')}
+   ${tile(1, 274, 1, 190, '', temp('Up to', '30 °C', 'warm air', '#ffc56b', '#ff8a3d'), 'image-5-9.png')}
+   ${tile(0, 476, 1, 190, '', temp('Down to', '7 °C', 'chilled water', '#e8f7ff', '#7fe0e6'), 'image-5-10.png')}
+   ${tile(1, 476, 1, 190, '', temp('Up to', '55 °C', 'hot water', '#ffc56b', '#ff8a3d'), 'image-5-11.png')}
+   ${tile(0, 678, 2, 104, 'linear-gradient(135deg,#17305e,#0f2146)', `<div style="display:flex;align-items:center;gap:16px;justify-content:center">${icon('drop', '#5aa2ff', 30, '')}<div style="${SF(600, 17, '#fff', 'text-align:left')}">Only water inside your home</div></div>`)}
+   ${abs('left:22px;right:22px;bottom:20px', `<div style="${SF(400, 9.5, MUTE, 'line-height:1.45')}">*Savings depend on how much cooling and hot water you use together. Warranty terms and conditions apply.</div>`)}`,
+  // back cover: B-view, between R-out and C1-out: the six models, who it's for, how to reach us
+  C2out: () => {
    const T = [['3 TR', '12.2', '16.0', '3.8', '7.4'], ['5 TR', '20.0', '26.4', '6.4', '7.3'], ['8 TR', '30.0', '39.0', '9.0', '7.7'], ['12 TR', '50.0', '65.5', '15.5', '7.5'], ['18 TR', '', '', '', ''], ['20 TR', '', '', '', '']];
    const cell = (t, w, c = BODY, a = 'right') => `<div style="${SF(400, 12, c, `width:${w}px;text-align:${a}`)}">${t}</div>`;
-   return `${ground()}${block(96, lab('Specifications') + head('Six models,<br>3 to 20 TR.', 29) + `<div style="margin-top:24px">
+   return `${ground()}${block(80, lab('Specifications') + head('Six models,<br>3 to 20 TR.', 27) + `<div style="margin-top:20px">
     <div style="display:flex;padding-bottom:8px">${[['Model', 62, 'left'], ['Cooling<br>kW', 66], ['Hot water<br>kW', 70], ['Power<br>kW', 60], ['TER', 50]].map(([t, w, a = 'right']) => `<div style="${SF(500, 9.5, MUTE, `width:${w}px;text-align:${a};line-height:1.3;letter-spacing:.04em`)}">${t}</div>`).join('')}</div>
-    ${T.map(r => `${hair()}<div style="display:flex;align-items:baseline;padding:9px 0">${cell(r[0], 62, IVORY, 'left')}${r[1] ? cell(r[1], 66) + cell(r[2], 70) + cell(r[3], 60) + cell(r[4], 50, M.ink) : `<div style="${SF(400, 11.5, MUTE, 'flex:1;text-align:right;font-style:italic')}">figures on request</div>`}</div>`).join('')}${hair()}</div>
-    ${body('TER: cooling and hot water delivered together, per kW of power. Each kW returns over 7 kW. Up to 40% less power than a separate AC and geyser.*', `margin-top:14px;font-size:11px;color:${MUTE}`)}`)}
-    ${block(560, lab('In every unit') + body('Twin built-in pumps · an anti-corrosive coil · alerts on your phone · safe mode, not breakdown.', 'margin-top:10px'))}
-    ${block(684, lab('Made for') + body('Homes from 1,500 sq ft · hotels, resorts and spas · hospitals · offices · pharma, dairy and process plants · barracks and camps.', 'margin-top:10px'))}`},
-  // back cover: B-view, between R-out and C1-out
-  C2out: () => `${ground()}${block(120, lab('Our commitment') + head('A 3-year comprehensive<br>warranty on the<br>outdoor unit.*', 27) +
-    body('If a part ever has a problem, AVITOR goes into safe mode instead of shutting the house down, and tells you on your phone. One fault never stops the home.', 'margin-top:22px'))}
-   ${abs('left:44px;right:40px;top:560px;display:flex;gap:16px;align-items:center', `<div style="width:84px;height:84px;background:${IVORY};border-radius:6px;padding:7px;flex:0 0 auto"><img src="assets/qr_team.svg" style="width:100%;display:block"></div>
-     ${body(`<span style="color:${IVORY}">See it work, or talk to us.</span><br>www.jivoscs.com`, 'font-size:12px')}`)}
-   ${block(680, body('A701, 7th Floor, Integrated Arcade (Karma Siddhi), RB Mehta Marg, Patel Chowk, Ghatkopar (E), Mumbai 400077', `font-size:10.5px;color:${MUTE}`))}
-   ${abs('left:44px;right:40px;bottom:36px', body('*Savings depend on how much cooling and hot water you use together. Warranty terms and conditions apply.', `font-size:9px;line-height:1.45;color:${MUTE}`))}
-   ${abs('left:44px;right:40px;top:520px;height:1px;background:' + M.strip.replace('180deg', '90deg'))}`,
+    ${T.map(r => `${hair()}<div style="display:flex;align-items:baseline;padding:8px 0">${cell(r[0], 62, IVORY, 'left')}${r[1] ? cell(r[1], 66) + cell(r[2], 70) + cell(r[3], 60) + cell(r[4], 50, M.ink) : `<div style="${SF(400, 11.5, MUTE, 'flex:1;text-align:right;font-style:italic')}">figures on request</div>`}</div>`).join('')}${hair()}</div>
+    ${body('TER: cooling and hot water delivered together, per kW of power. Each kW returns over 7 kW.', `margin-top:12px;font-size:10.5px;color:${MUTE}`)}`)}
+    ${block(520, lab('Made for') + body('Homes from 1,500 sq ft · hotels, resorts and spas · hospitals · offices · pharma, dairy and process plants · barracks and camps.', 'margin-top:10px;font-size:12px'))}
+    ${abs('left:44px;right:40px;top:622px;height:1px;background:' + M.strip.replace('180deg', '90deg'))}
+    ${abs('left:44px;right:40px;top:646px;display:flex;gap:16px;align-items:center', `<div style="width:80px;height:80px;background:${IVORY};border-radius:6px;padding:7px;flex:0 0 auto"><img src="assets/qr_team.svg" style="width:100%;display:block"></div>
+      ${body(`<span style="color:${IVORY}">See it work, or talk to us.</span><br>www.jivoscs.com`, 'font-size:12px')}`)}
+    ${block(752, body('A701, 7th Floor, Integrated Arcade (Karma Siddhi), RB Mehta Marg, Patel Chowk, Ghatkopar (E), Mumbai 400077', `font-size:10px;color:${MUTE}`))}`},
  });
  X.notes = `<b>The brief:</b> a sales brochure for the new product, built from the 12 October deck but written for paper, not a shrunk copy of the slides.
   Deepest navy that still reads blue (${NAVY}), a ${M.name} strip, and <b>no picture of the outdoor unit</b>: information only.<br><br>
@@ -79,12 +103,13 @@ function sales(id, metal) {
   Open the book and the doors are the argument: <b>Every home pays twice</b> | <b>AVITOR keeps the heat</b>, meeting at a second foil strip.
   Part the doors and the middle is the home in <b>four photographs</b> (a 210 mm square of four 105 mm squares), the AVITOR delta where they meet:
   hot water at the kitchen tap under cool air · cool air in the living room · warm floors and warm air · a hot shower and jacuzzi with cool air above.
-  The information sits on the two doors: <b>what it does</b> and how it runs on the left, <b>specifications</b> on the right. Back: the warranty, safe mode, and how to reach us.<br><br>
-  <b>Numbers live in sentences and one quiet table</b>, never as big graphics. No family names.<br><br>
+  On the two doors, the features as tiles, set the way the deck’s feature slide sets them (24×7, 40% less power, the four temperatures, the warranty, pumps, coil, alerts, safe mode, only water inside),
+  so the whole inside reads like that slide with the home in the middle. Back: the six models, who it’s for, and how to reach us.<br><br>
+  <b>Numbers:</b> as big tiles on the doors, by Dev’s call (this is the sales piece; the Diwali card stays number-free), and one quiet table on the back. No family names.<br><br>
   <b>Making:</b> 350 gsm silk, soft-touch matt lamination both sides, ${M.name} hot-foil on the outside only (cover strip and door seam: one pass). Inside accents in metallic ink.
   3 creases, no die. Closed 105 × 210 mm.<br><br>
   <b>To confirm:</b> the 18 and 20 TR figures (the deck stops at 16 TR, now dropped), and the 12 TR model’s numbers after the range change.`;
- X.blurb = `Deep navy, ${M.name} foil where it opens. Doors: “Every home pays twice | AVITOR keeps the heat.” Inside: the home in four photographs around the AVITOR symbol, the facts on the doors. No machine picture.`;
+ X.blurb = `Deep navy, ${M.name} foil where it opens. Doors: “Every home pays twice | AVITOR keeps the heat.” Inside: the home in four photographs around the AVITOR symbol, the features as tiles on the doors (as on the deck). No machine picture.`;
  return X;
 }
 XS = {'18': sales('18', 'rose'), '19': sales('19', 'gold')};

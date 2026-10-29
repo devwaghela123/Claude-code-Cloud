@@ -104,3 +104,8 @@ strip, and **no picture of the outdoor unit: information only**. `node make_x.js
   cool air, living room cool air, warm floors + warm air, hot shower/jacuzzi + cool air), the AVITOR delta in a navy disc
   with a metal ring where they meet; it peeks through the gap when the doors are closed. Facts moved to the two doors.
   Images: realistic, no people, steam for hot, faint pale-blue lines for cold (prompts in `sales_image_prompts.md`).
+- Round 12c: the doors' insides are now the features as tiles, set like the deck's feature slide (24×7, 40% less power,
+  16 / 30 / 7 / 55 °C, cooling + heating simultaneously, 3-year warranty, twin pumps, anti-corrosive coil, alerts, safe
+  mode, only water inside), using the deck's own textures (`assets/sales/tex/`, from materials/03_deck_images; they are
+  only 320–660 px, so ask for the originals before press). The six-model table moved to the back cover. Bottom-left photo
+  replaced with Dev's heated-floor image (pipes visible under the stone). Big numbers are fine here, on the sales piece.
