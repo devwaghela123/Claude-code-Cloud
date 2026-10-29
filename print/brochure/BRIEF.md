@@ -120,6 +120,9 @@ strip, and **no picture of the outdoor unit: information only**. `node make_x.js
   from the face, never a bold cut. Then Fahkwang (Dev's suggestion): "even worse". **Current: Figtree** (OFL,
   `fonts/figtree/`), the closest open face to SF Pro, medium for pointers, never bold (SF Pro had looked heavy only because
   weight 600 fell back to its bold cut). Second comparison: `out/avitor_sales20_type_options_2.png`.
+  Round 12i (current): Dev wants **thin SF Pro** (the iOS 7–15 look), but clearly visible. Set light: Figtree Light (300)
+  stands in, because the brand pack only has SF Pro Display Light/Thin in italic; swap in the upright SF file when Dev sends it.
+  Pointers 4% larger in full ivory, nothing under 12 px below regular.
   Idea door: "AVITOR chills, heats and saves power, all at the same time, producing 570 liters of hot water every hour."
   (commas, never "and … and"). Type options compared in `out/avitor_sales20_type_options.png`. Printer file: `node make_x.js 20 sales press` →
   `out/avitor_sales20_PRINT.pdf` (outside and inside with 3 mm navy bleed, crop and crease marks, foil mask, finishing

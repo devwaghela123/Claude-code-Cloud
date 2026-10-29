@@ -12,14 +12,21 @@ const SFG = SF;      // SF Pro (drafts 18/19); draft 2 sets everything that isn'
 // draft 2 text face: EB Garamond (Jost bold read as cheap, SF Pro as off-theme). Garamond runs small, so sizes go up 12%;
 // semibold and bold requests become medium: weight comes from the face, never from a heavy cut.
 const GAR = (w, px, c, extra = '') => `font-family:EBG;font-weight:${w >= 500 ? 500 : 400};font-size:${(px * 1.12).toFixed(1)}px;color:${c};letter-spacing:.005em;${extra}`;
-// Figtree (round 12h, current): the closest open face to SF Pro's calm, set in medium, never bold; SF Pro's 600 fell
+// Light (round 12i, current): Dev wants the thin SF Pro look of iOS 7–15, but visible. The brand pack only has SF Pro
+// Display Light/Thin in italic, so until the upright file arrives this is Figtree Light (300), which draws almost the same.
+// Readable on navy: pointers 4% larger and in full ivory, details brighter, nothing under 12 px goes below regular.
+const THIN = (w, px, c, extra = '') => {
+ const small = px < 12, wt = small ? 400 : 300, size = px * (w >= 500 && px >= 15 ? 1.04 : 1);
+ const col = c == IVORY ? '#f6f1e7' : c == BODY ? '#d3dbea' : c;
+ return `font-family:FIG;font-weight:${wt};font-size:${size.toFixed(1)}px;color:${col};letter-spacing:${small ? 0.01 : 0}em;${extra}`};
+// Figtree (round 12h): the closest open face to SF Pro's calm, set in medium, never bold; SF Pro's 600 fell
 // back to its bold cut, which is what read as heavy and off-theme before.
 const FIG = (w, px, c, extra = '') => `font-family:FIG;font-weight:${w >= 500 ? 500 : 400};font-size:${(px * (px >= 18 ? 0.94 : 1)).toFixed(1)}px;color:${c};letter-spacing:0;${extra}`;
 // Fahkwang (Dev's suggestion, round 12g; rejected): a timeless flared face with a real semibold for the pointers.
 const FAHK = (w, px, c, extra = '') => `font-family:FK;font-weight:${w >= 600 ? 600 : w >= 500 ? 500 : 400};font-size:${(px * (px >= 18 ? 0.88 : 0.93)).toFixed(1)}px;color:${c};letter-spacing:.005em;${extra}`;
 const JOST = (w, px, c, extra = '') => `font-family:Jost;font-weight:${w};font-size:${px}px;color:${c};letter-spacing:${px > 40 ? -0.01 : 0.01}em;${extra}`;
 function sales(id, metal, draft = 1) {
- const SF = draft == 2 ? FIG : SFG;
+ const SF = draft == 2 ? THIN : SFG;
  const M = METALS[metal];
  const ground = () => abs(`inset:0;background:linear-gradient(160deg,${NAVY},${NAVY_LO})`);
  const strip = (css, w = 10) => PRESS ? '' : abs(`${css};width:${w}px;background:${M.strip};box-shadow:0 0 6px rgba(0,0,0,.25)`);
@@ -148,15 +155,16 @@ function sales(id, metal, draft = 1) {
      body('From a 5 TR machine.', `margin-top:8px;font-size:11px;color:${MUTE}`), 60, 40)}
    ${abs('left:60px;right:40px;bottom:60px', body('Patent applied for the design and the control method.', `color:${MUTE};font-size:11px`))}`;
   X.name = `Draft 2, ${M.name}`;
-  X.notes = `<b>Draft 2, from Dev’s notes:</b> the Apple-style tiles are gone. The doors’ insides are plain text pointers in Figtree medium under the same serif headings.<br><br>
+  X.notes = `<b>Draft 2, from Dev’s notes:</b> the Apple-style tiles are gone. The doors’ insides are plain text pointers set light under the same serif headings.<br><br>
    <b>Far left, what it delivers:</b> cool air to 16 °C, warm air to 30 °C, chilled water to 7 °C, hot water to 55 °C (570 liters an hour from 5 TR), up to 40% less power, only water inside, and the 3-year warranty.<br><br>
    <b>Far right, made for:</b> homes, hotels, resorts and spas, hospitals, offices, plants, defence; and a pointer that the tonnage and figures for all six models are on the back.<br><br>
    <b>The idea door</b> now reads: <i>“AVITOR chills, heats and saves power, all at the same time, producing 570 liters of hot water every hour.”</i> with <i>“From a 5 TR machine.”</i> below.
    The middle (the four photographs and the delta), the cover and the back are unchanged.<br><br>
    <b>Flags:</b> the warranty was only in the removed tiles, so it is now a pointer on the left. The back still lists “Made for” too (Dev said leave the back as it is).`;
   X.notes += `<br><br><b>Round 12e:</b> the left door no longer says “The problem”: it opens on <i>“The insight · Every home needs two things. Cool air in the rooms, and hot water at the taps.”</i>
-   (the keynote’s own first line), which leads straight into <i>“The idea · AVITOR keeps the heat.”</i> Everything that isn’t a heading is set in <b>Figtree</b>, the closest open face to SF Pro, in medium for the pointers and never bold.
-   (Tried and dropped: SF Pro’s bold cut, Jost bold, EB Garamond, Fahkwang.)`;
+   (the keynote’s own first line), which leads straight into <i>“The idea · AVITOR keeps the heat.”</i> Everything that isn’t a heading is set <b>light</b>: the thin SF Pro look of iOS 7–15, kept visible (pointers slightly larger in full ivory,
+   nothing tiny goes below regular). Set in Figtree Light until the upright SF Pro Display Light file arrives; the brand pack only has it in italic.
+   (Tried and dropped: SF Pro’s bold cut, Jost bold, EB Garamond, Fahkwang, Figtree medium.)`;
   X.bleed = NAVY;
   // foil, side B as printed (mm): the cover strip, the two door edges that meet at the seam, and the hairline on the back
   X.foil = [[GL + 2 * GC - 7.5 - 2.5, -3, 2.5, GH + 6], [-3, -3, 3 + 1.25, GH + 6], [SHEET_W - 1.25, -3, 1.25 + 3, GH + 6], [GL + 11, 155.5, GC - 21, 0.25]];
