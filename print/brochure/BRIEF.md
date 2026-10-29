@@ -44,3 +44,17 @@ Do not name Zenith Universal (parent) or JIVO (holding); the product is AVITOR.
   (paper, binding), fun comes from the writing.
 - New stories for the machine (concept 07 "Nothing wasted"): the piece must speak in the machine's own monologue
   (film VO in film/edit/vo_lines.py, keynote lines in film/mg/src/Keynote.tsx).
+
+## Round 9: tri-folds (the pull card is too costly)
+Ask: same warmth, more creative, much cheaper. Answer: one A4 sheet, letter fold, digital print both sides,
+300 gsm uncoated board. No die, no foil, no lamination, no sleeve, no hand assembly. Board:
+`avitor_trifold.html` (+ `avitor_trifold_art.js`), built by `node make_trifold.js` →
+`out/avitor_trifold_overview.jpg`, `out/avitor_trifold_<09|10|11>_draft.jpg`, and print-at-home A4 mock-ups
+`out/avitor_trifold_<id>_A4_mockup.pdf` (print duplex at 100%, fold on the tick marks).
+- **09 "One machine. One sheet."**: concept 08's story on one sheet. The cover is 15 mm short, so an ivory edge with
+  three dots peeks out (the flap's job). Heats / Chills / Saves power → "Are you getting it?" → That's one machine.
+- **10 "Who changed the AC?"**: the four locked numbers are four people: Riya 16°, Dadi 30°, Mummy 55°, Papa 40%.
+  Cover is Papa's note: "Nobody touch the AC." Payoff: "This Diwali, everyone's right." Optional real sticky note.
+- **11 "Before anyone else."**: variable-data print: each card carries the reader's name and its number (No. 027 / 300).
+  Kumkum-red cover, a short letter from the family, a private preview invitation signed by Jayesh and Smeet.
+  Needs the guest list as a spreadsheet (name + honorific).
