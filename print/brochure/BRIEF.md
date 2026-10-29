@@ -84,3 +84,9 @@ Same renderer: `node make_x.js all gate` → `out/avitor_gate_overview.jpg`, `ou
   to introduce" across the doors; inside, AVITOR set like a wedding card, a catalogue plate, particulars, private viewings.
 - **17 "Hello"**: white Apple, in the machine's own voice. "Hello." (the full stop is a small warm glow); "I'm new around
   here. | Let me show you what I do."; inside 16° / 55° / the machine / 40%, "I'm AVITOR."
+- **Dev chose 16.** Fixes: no family names (doors now "It is our pleasure | to introduce"), and **no spec numbers** on
+  a premium piece: "16° and 55° on this is a bumper sticker on a Maybach". The left door says what it does in sentences;
+  the plate caption is just "Plate I. AVITOR". Figures live on the website behind the QR. Applies to every premium piece.
+- Printer file: `node make_x.js 16 gate press` → `out/avitor_gate16_PRINT.pdf` (outside, inside, finishing guide,
+  spec sheet). The cream is the cotton stock, so no background ink; gilt edges are finishing, not print. QR →
+  `assets/qr_team.svg` (team contacts page).

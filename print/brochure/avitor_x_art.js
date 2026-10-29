@@ -3,6 +3,7 @@
 // to each other; avitor_x.html lays the tree out flat (die lines, print mock-ups) or folds it in 3D.
 // A = the side printed first (as laid out flat), B = the other side, drawn as seen from side B.
 const PX = 4;
+const PRESS = new URLSearchParams(location.search).get('v') == 'press';   // printer file: paper colour and finishing are not printed
 const C = {ivory: '#f6f0e4', ink: '#141210', gold: '#c9a25c', gold2: '#e7c88a', night: '#171936', red: '#8a1c19',
            mute: '#8b8378', rule: '#d9cfbf', blank: '#efe9dd'};
 const abs = (css, html = '') => `<div style="position:absolute;${css}">${html}</div>`;

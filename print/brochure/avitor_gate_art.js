@@ -54,40 +54,71 @@ X15.blurb = 'Apple-keynote black. Cover: “Introducing”. The doors meet at a 
 // ============================================================ 16 · "An introduction"
 // If the Roys sent it: heavy cream cotton, engraved type, a family announcement, gilt edges. The only gold is the edge.
 const P16 = '#f2ede3', I16 = '#1c1b19';
-const gilt = () => abs('left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#a9853d,#e3c37c,#a9853d)') + abs('left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#a9853d,#e3c37c,#a9853d)');
+const paper16 = () => PRESS ? '' : bg(P16);     // the cream is the cotton stock itself: no ink
+const gilt = () => PRESS ? '' : abs('left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#a9853d,#e3c37c,#a9853d)') + abs('left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#a9853d,#e3c37c,#a9853d)');
 const sc16 = (t, px = 12.5, c = I16, extra = '') => `<div style="font-family:F;font-variation-settings:'opsz' 9;font-size:${px}px;letter-spacing:.34em;text-transform:uppercase;color:${c};${extra}">${t}</div>`;
 const it16 = (t, px, extra = '') => `<div style="font-family:F;font-style:italic;font-variation-settings:'opsz' 72;font-size:${px}px;line-height:1.38;color:${I16};${extra}">${t}</div>`;
 const X16 = gate('16', 'An introduction', {
- C1out: () => `${bg(P16)}${gilt()}${mid(392, sc16('An introduction', 14) + `<div style="width:36px;height:1px;background:${I16};margin:22px auto 0;opacity:.6"></div>`)}
+ C1out: () => `${paper16()}${gilt()}${mid(392, sc16('An introduction', 14) + `<div style="width:36px;height:1px;background:${I16};margin:22px auto 0;opacity:.6"></div>`)}
    ${mid(770, sc16('Diwali · MMXXVI', 10, '#6b665d'))}`,
- Lout: () => `${bg(P16)}${gilt()}${abs('right:40px;top:398px;text-align:right', it16('The Dharamshi family', 29))}`,
- Rout: () => `${bg(P16)}${gilt()}${abs('left:40px;top:398px', it16('is pleased to introduce', 29))}`,
- Lin: () => {
-  const R = [['Cool air', 'to 16 °C'], ['Warm air', 'to 30 °C'], ['Hot water', 'to 55 °C'], ['Power', 'up to 40% less'], ['Hot water, 5 TR', '570 liters an hour'], ['Models', 'six, 3 to 20 TR'], ['Warranty', '3 years, outdoor unit'], ['Patent', 'applied']];
-  return `${bg(P16)}${gilt()}${mid(150, sc16('Particulars', 12))}
-   ${abs('left:48px;right:44px;top:210px', R.map(([a, b]) => `<div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #d9d1c2;padding:13px 0">
-     <span style="font-family:F;font-size:15px;color:${I16}">${a}</span><span style="font-family:F;font-style:italic;font-size:15px;color:#4a463f">${b}</span></div>`).join('') + '<div style="border-top:1px solid #d9d1c2"></div>')}`},
- C1in: () => `${bg(P16)}${gilt()}${mid(300, `<img src="${WM_B}" style="width:250px;filter:brightness(0)">`)}
+ Lout: () => `${paper16()}${gilt()}${abs('right:40px;top:398px;text-align:right', it16('It is our pleasure', 29))}`,
+ Rout: () => `${paper16()}${gilt()}${abs('left:40px;top:398px', it16('to introduce', 29))}`,
+ Lin: () => `${paper16()}${gilt()}${mid(150, sc16('The machine', 12))}
+   ${abs('left:44px;right:40px;top:226px;text-align:center', it16('It cools every room<br>in the house,<br>and warms them<br>when the weather turns.<br><br>It heats the water<br>for every tap.<br><br>It does all of it at once,<br>from one quiet machine<br>outside the house,<br>with only water inside.', 18.5, 'line-height:1.55'))}
+   ${mid(770, sc16('Patent applied', 10, '#6b665d'))}`,
+ C1in: () => `${paper16()}${gilt()}${mid(300, `<img src="${WM_B}" style="width:250px;filter:brightness(0)">`)}
    ${mid(400, it16('a machine that cools the home<br>and heats its water,<br>at the same time', 20))}
    ${mid(560, `<div style="width:36px;height:1px;background:${I16};margin:0 auto;opacity:.5"></div>`)}
    ${mid(592, sc16('Mumbai · Diwali MMXXVI', 10.5, '#4a463f'))}`,
- C2in: () => `${bg(P16)}${gilt()}${abs('left:52px;right:52px;top:150px;height:520px;border:1px solid #cfc6b5;background:#efe9de', machine(420, 50, 'rgba(0,0,0,0)'))}
-   ${mid(700, it16('Plate I. &nbsp;AVITOR, 5 TR', 15, 'color:#4a463f'))}`,
- Rin: () => `${bg(P16)}${gilt()}${mid(150, sc16('Viewings', 12))}
+ C2in: () => `${paper16()}${gilt()}${abs(`left:52px;right:52px;top:150px;height:520px;border:1px solid #cfc6b5;background:${PRESS ? 'transparent' : '#efe9de'}`, machine(420, 50, 'rgba(0,0,0,0)'))}
+   ${mid(700, it16('Plate I. &nbsp;AVITOR', 15, 'color:#4a463f'))}`,
+ Rin: () => `${paper16()}${gilt()}${mid(150, sc16('Viewings', 12))}
    ${abs('left:48px;right:44px;top:214px;text-align:center', it16('Private viewings,<br>by appointment,<br>from Diwali.', 21))}
    ${mid(420, sc16('R.S.V.P.', 11.5))}
-   ${abs('left:50%;top:460px;transform:translateX(-50%)', qr(96, P16))}
+   ${abs('left:50%;top:460px;transform:translateX(-50%);width:96px;height:96px;padding:6px', '<img src="assets/qr_team.svg" style="width:100%;display:block">')}
    ${mid(580, it16('or call any of us', 15, 'color:#4a463f'))}
    ${mid(770, sc16('Shubh Deepavali', 10, '#6b665d'))}`,
- C2out: () => `${bg(P16)}${gilt()}${mid(740, `<img src="${WM_B}" style="width:84px;filter:brightness(0);opacity:.75">`)}`,
+ C2out: () => `${paper16()}${gilt()}${mid(740, `<img src="${WM_B}" style="width:84px;filter:brightness(0);opacity:.75">`)}`,
 });
-X16.notes = `<b>The idea:</b> if the Roys sent it. Not a brochure, a <b>family announcement</b>, the way old money announces a wedding: heavy cream cotton, engraved type, nothing loud.<br><br>
- <b>How it reads:</b> the cover says only <i>“An introduction”</i>. Open it and the sentence runs across the two doors: <i>“The Dharamshi family | is pleased to introduce”</i>.
+X16.notes = `<b>The idea:</b> if the Roys sent it. Not a brochure, an <b>announcement</b>, the way old money announces a wedding: heavy cream cotton, engraved type, nothing loud.<br><br>
+ <b>How it reads:</b> the cover says only <i>“An introduction”</i>. Open it and the sentence runs across the two doors: <i>“It is our pleasure | to introduce”</i>.
  Part the doors and the name is in the middle, set like a wedding card, <i>“a machine that cools the home and heats its water, at the same time. Mumbai · Diwali MMXXVI”</i>,
- next to a catalogue plate of the machine. Left door: the particulars. Right door: private viewings, R.S.V.P.<br><br>
+ next to a catalogue plate of the machine. Left door: what it does, in sentences. Right door: private viewings, R.S.V.P.<br><br>
+ <b>No names, no numbers.</b> No family names anywhere, and no spec figures: on a piece like this, 16° and 40% read like a bumper sticker on a Maybach.
+ The figures belong on the website the QR opens, not on the card.<br><br>
  <b>The Diwali, Succession-style:</b> it’s only in the date line, and in <b>gilt edges</b>: the edges of the card painted gold, so it glints when it’s picked up. No gold anywhere else.<br><br>
  <b>Making:</b> 600 gsm cotton (or two sheets duplexed), letterpress or blind-engraved black, gilt edge painting. Wordmark in plain black for this one.`;
-X16.blurb = 'If the Roys sent it: cream cotton, engraved type, gilt edges. Cover: “An introduction”. Doors: “The Dharamshi family | is pleased to introduce”. Inside: AVITOR, set like a wedding card.';
+X16.spec = {
+ title: 'AVITOR 16 · “An introduction” · printer specification',
+ sub: 'Diwali 2026 gift-box insert · gatefold: the side panels fold in to meet in the middle, then it closes like a book',
+ panels: [[0, GL, 'Left door'], [GL, GC, 'Centre left'], [GL + GC, GC, 'Centre right'], [GL + 2 * GC, GL, 'Right door']],
+ foldNote: 'all three creases fold towards the inside (valley on side A)',
+ rows: [
+  ['Size', `Flat ${SHEET_W} × ${GH} mm, closed ${GC} × ${GH} mm. Doors ${GL} mm, centre panels ${GC} mm each, so the doors stop 2 mm short of the middle and don’t buckle.`],
+  ['Stock', 'Cream / ecru 100% cotton board, 400–450 gsm (Lettra-type, soft and uncoated). The cream is the paper: there is no ink on any background.'],
+  ['Print', 'Both sides. Type in black only (100% K). The machine plate on the centre-right panel in 4-colour. Digital (HP Indigo or similar) is fine; letterpress for the type, with a light impression, if the budget allows.'],
+  ['Imposition', 'One-up on SRA3. Side B (outside) backs up to side A (inside): flip on the long edge. Pages 1–2 of this file.'],
+  ['Cutting', 'Straight trims only, no die.'],
+  ['Creasing', '3 creases on a creasing matrix at 103, 208 and 313 mm from the left edge of side A. All fold towards the inside.'],
+  ['Edges', 'Gilt edges: gold edge-painting on all four edges after trimming, so it glints when picked up. The only gold on the piece.'],
+  ['Folding', 'Fold the left and right doors in to meet at the centre, then fold in half on the centre crease, doors inside. Deliver folded.'],
+  ['Fits', 'The Diwali gift box (120 × 228 mm inside, to be confirmed).'],
+  ['Quantity', 'To be confirmed.'],
+  ['Proof', 'One hard proof on the real stock, creased, folded and gilded, before the run.'],
+  ['Contact', 'Dev Waghela · dev@jivoscs.com'],
+ ],
+ copy: `<b>Cover:</b> AN INTRODUCTION · DIWALI · MMXXVI &nbsp; <b>Doors:</b> It is our pleasure | to introduce<br>
+  <b>Left:</b> THE MACHINE · It cools every room in the house, and warms them when the weather turns. It heats the water for every tap.
+  It does all of it at once, from one quiet machine outside the house, with only water inside. · PATENT APPLIED<br>
+  <b>Centre left:</b> AVITOR (wordmark) · a machine that cools the home and heats its water, at the same time · MUMBAI · DIWALI MMXXVI<br>
+  <b>Centre right:</b> the machine · Plate I. AVITOR &nbsp; <b>Right:</b> VIEWINGS · Private viewings, by appointment, from Diwali. · R.S.V.P. · QR · or call any of us · SHUBH DEEPAVALI<br>
+  <b>Back:</b> AVITOR (wordmark, small)`,
+ open: `1. <b>The machine picture:</b> the current file is upscaled from a 471 px render. The plate needs a closed-machine render at least 1,300 px tall (300 dpi) before press.<br>
+  2. <b>QR:</b> opens the team contacts page (contacts-page-rho.vercel.app). Switch it to card.jivoscs.com once that domain is live.<br>
+  3. <b>Wordmark</b> printed in plain black, without the red and blue bars: confirm this is acceptable for the brand.<br>
+  4. <b>Quantity</b> and the box’s inside size.`,
+};
+X16.blurb = 'If the Roys sent it: cream cotton, engraved type, gilt edges. Cover: “An introduction”. Doors: “It is our pleasure | to introduce”. Inside: AVITOR, set like a wedding card. No names, no numbers.';
 
 // ============================================================ 17 · "Hello"
 // White Apple product page, in the machine's own voice. The only Diwali: the full stop after "Hello" is a small warm glow.

@@ -49,9 +49,14 @@ Don't name the parent (Zenith Universal) or holding company (JIVO) on marketing 
 - **Credentials** (Modal, ElevenLabs, BlenderKit, Sketchfab, GitHub): never stored. Ask Dev. Modal token → `~/.modal.toml` only.
   Before every commit, scan the diff for keys/tokens.
 
-## Current task: Diwali gatefold 15 / 16 / 17 (Dev's chosen format: sides fold in, then closes like a book)
-- Overview: `print/brochure/out/avitor_gate_overview.jpg`; boards and A3 mock-ups per draft (BRIEF.md, round 11).
-- Waiting on Dev: pick one. Then printer file with bleed, paper/finish quote (16 needs cotton + gilt edges).
+## Current task: Diwali gatefold 16 "An introduction" (chosen), going to print
+- Board `print/brochure/out/avitor_gate16_draft.jpg`; A3 mock-up `out/avitor_gate16_mockup.pdf`;
+  printer file `out/avitor_gate16_PRINT.pdf` (rebuild: `node make_x.js 16 gate press`). BRIEF.md round 11 has the rules.
+- Rules Dev set: no family names, no spec numbers on premium pieces.
+- **Open before press:** high-res closed-machine render (≥ 1,300 px tall; current is upscaled from 471 px); quantity;
+  box inside size; OK on the plain-black wordmark; QR to card.jivoscs.com once that domain is live; printer quote
+  (cotton 400–450 gsm, gilt edges).
+- 15 and 17 are kept as references (they still carry spec numbers, which Dev rejected).
 
 ## Previous: Diwali experiments 12 / 13 / 14 (four panels, not a rectangle, a surprise inside)
 - Overview: `print/brochure/out/avitor_x_overview.jpg`; boards and A4 cut-and-fold mock-ups per piece (BRIEF.md, round 10).

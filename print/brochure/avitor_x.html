@@ -142,7 +142,38 @@ function printSheet() {
  document.head.insertAdjacentHTML('beforeend', `<style>@page{size:${PW}mm ${PH}mm;margin:0}</style>`);
  return page('A') + (X.oneSided ? '' : page('B'))}
 
-let html; if (V == 'overview') html = overview(); else if (V == 'print') html = printSheet(); else html = board();
+// ---------------- printer file (?v=press): outside and inside at true size with crop and fold marks, a finishing
+// guide and a spec sheet. Paper colour and gilt edges are left out of the artwork: they are the stock and the finishing.
+function pressSheet() {
+ const [SW, SH] = X.sheet, S = 16, B = 3, PW = SW + 2 * S, PH = SH + 2 * S, K = (96 / 25.4) / PX, D = X.die, sp = X.spec;
+ const line = (x, y, w, h, css = 'background:#000') => `<div style="position:absolute;left:${x}mm;top:${y}mm;width:${w}mm;height:${h}mm;${css}"></div>`;
+ const crops = () => [[S, S], [S + SW, S], [S, S + SH], [S + SW, S + SH]].map(([x, y]) =>
+   line(x < PW / 2 ? x - B - 6 : x + B, y - .06, 6, .12) + line(x - .06, y < PH / 2 ? y - B - 6 : y + B, .12, 6)).join('');
+ const folds = side => D.fold.map(([x]) => side == 'A' ? x : SW - x).map(x =>
+   line(S + x - .06, S - B - 5.8, .12, 5, 'border-left:.12mm dashed #000') + line(S + x - .06, S + SH + B + .8, .12, 5, 'border-left:.12mm dashed #000')).join('');
+ const slug = t => `<div style="position:absolute;left:${S}mm;top:${S + SH + B + 7.5}mm;font:6.5pt T;color:#000;white-space:nowrap">${t}</div>`;
+ const art = side => `<div class="pg"><div style="position:absolute;left:${S}mm;top:${S}mm;zoom:${K}">${flat(side, false)}</div>${crops()}${folds(side)}
+   ${slug(`AVITOR ${X.id} “${X.name}” · ${side == 'A' ? 'INSIDE (side A)' : 'OUTSIDE (side B, backs up to side A: flip on the long edge)'} · trim ${SW} × ${SH} mm · dashed = crease · no ink on the paper colour`)}</div>`;
+ const guide = `<div class="pg">
+   <svg style="position:absolute;left:${S}mm;top:${S}mm;overflow:visible" width="${SW}mm" height="${SH}mm" viewBox="0 0 ${SW} ${SH}">
+    <path d="${D.cut}" fill="none" stroke="#e0302a" stroke-width=".3"/>
+    ${D.fold.map(([x1, y1, x2, y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2a6fdb" stroke-width=".3" stroke-dasharray="2 1.2"/>`).join('')}
+    ${sp.panels.map(([x, w, t]) => `<text x="${x + w / 2}" y="${SH / 2}" text-anchor="middle" font-family="T" font-size="4.2" fill="#333">${t}</text>`).join('')}
+    ${D.fold.map(([x], i) => `<text x="${x + 1.5}" y="12" font-family="T" font-size="3.2" fill="#2a6fdb">crease ${i + 1}</text>`).join('')}
+    <text x="4" y="${SH - 6}" font-family="T" font-size="3.4" fill="#e0302a">trim ${SW} × ${SH} mm (straight cuts, no die)</text></svg>
+   ${crops()}${slug(`AVITOR ${X.id} · FINISHING GUIDE · seen from the inside (side A) · ${sp.foldNote}`)}</div>`;
+ const rows = sp.rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+ const spec = `<div class="pg a4"><div style="padding:16mm 18mm;font:9.6pt/1.5 T;color:#111">
+   <div style="font:700 17pt H;margin-bottom:2mm">${sp.title}</div><div style="color:#666;margin-bottom:6mm">${sp.sub}</div>
+   <table style="border-collapse:collapse;width:100%">${rows}</table>
+   <div style="font:700 10.5pt H;margin:7mm 0 2mm">Copy, for sign-off</div><div style="color:#333">${sp.copy}</div>
+   <div style="font:700 10.5pt H;margin:7mm 0 2mm">Before this goes to press</div><div style="color:#333">${sp.open}</div></div></div>`;
+ document.head.insertAdjacentHTML('beforeend', `<style>@page{size:${PW}mm ${PH}mm;margin:0}@page a4{size:210mm 297mm;margin:0}
+  .pg{position:relative;width:${PW}mm;height:${PH}mm;overflow:hidden;break-after:page;background:#fff}.pg.a4{page:a4;width:210mm;height:297mm}
+  .pg td{padding:1.6mm 4mm 1.6mm 0;border-top:.2mm solid #ddd;vertical-align:top}.pg td:first-child{font-family:TB;width:44mm}</style>`);
+ return art('B') + art('A') + guide + spec}
+
+let html; if (V == 'overview') html = overview(); else if (V == 'print') html = printSheet(); else if (V == 'press') html = pressSheet(); else html = board();
 document.body.innerHTML = html;
 document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => {i.onload = i.onerror = r})))).then(() => setTimeout(() => document.title = 'ready', 200));
 </script></body></html>

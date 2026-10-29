@@ -14,6 +14,10 @@ const url = q => 'file://' + path.resolve(__dirname, 'avitor_x.html') + '?' + q 
   const [w, h] = await p.evaluate(() => [document.body.offsetWidth, document.body.offsetHeight]);
   await p.setViewportSize({width: w, height: 1200}); await load(q);
   await p.screenshot({path: path.resolve(__dirname, 'out', out), type: 'jpeg', quality: 88, fullPage: true, clip: {x: 0, y: 0, width: w, height: h}})};
+ if (process.argv[4] == 'press') {      // printer file only: node make_x.js 16 gate press
+  await load('x=' + process.argv[2] + '&v=press');
+  await p.pdf({path: path.resolve(__dirname, 'out', `${S.pre}${process.argv[2]}_PRINT.pdf`), printBackground: true, preferCSSPageSize: true});
+  return b.close()}
  for (const id of (process.argv[2] && process.argv[2] != 'all' ? process.argv[2] : S.ids).split(',')) {
   await shot('x=' + id, `${S.pre}${id}_draft.jpg`);
   await load('x=' + id + '&v=print');
