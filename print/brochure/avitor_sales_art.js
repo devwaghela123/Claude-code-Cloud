@@ -8,11 +8,14 @@ const METALS = {
  rose: {strip: 'linear-gradient(180deg,#a8715d,#e9bfa8 18%,#b98068 36%,#f3d2bf 55%,#b07a63 74%,#e2b39b 90%,#a06a56)', ink: '#e2b09a', name: 'rose gold'},
  gold: {strip: 'linear-gradient(180deg,#9d7b35,#ecd08f 18%,#b58f42 36%,#f5e2a8 55%,#a9853d 74%,#e3c37c 90%,#97762f)', ink: '#d9b66e', name: 'gold'},
 };
+const SFG = SF;      // SF Pro (drafts 18/19); draft 2 sets everything that isn't a heading in Jost instead
+const JOST = (w, px, c, extra = '') => `font-family:Jost;font-weight:${w};font-size:${px}px;color:${c};letter-spacing:${px > 40 ? -0.01 : 0.01}em;${extra}`;
 function sales(id, metal, draft = 1) {
+ const SF = draft == 2 ? JOST : SFG;
  const M = METALS[metal];
  const ground = () => abs(`inset:0;background:linear-gradient(160deg,${NAVY},${NAVY_LO})`);
- const strip = (css, w = 10) => abs(`${css};width:${w}px;background:${M.strip};box-shadow:0 0 6px rgba(0,0,0,.25)`);
- const lab = (t, extra = '') => `<div style="font-family:L;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:${M.ink};${extra}">${t}</div>`;
+ const strip = (css, w = 10) => PRESS ? '' : abs(`${css};width:${w}px;background:${M.strip};box-shadow:0 0 6px rgba(0,0,0,.25)`);
+ const lab = (t, extra = '') => `<div style="font-family:${draft == 2 ? 'Jost;font-weight:500;font-size:11px' : 'L;font-size:10.5px'};letter-spacing:.3em;text-transform:uppercase;color:${M.ink};${extra}">${t}</div>`;
  const head = (t, px = 31) => `<div style="font-family:F;font-variation-settings:'opsz' 72;font-weight:300;font-size:${px}px;line-height:1.14;color:${IVORY};margin-top:14px">${t}</div>`;
  const body = (t, extra = '') => `<div style="${SF(400, 12.5, BODY, 'line-height:1.6;' + extra)}">${t}</div>`;
  const hair = (extra = '') => `<div style="height:1px;background:${RULE};${extra}"></div>`;
@@ -42,9 +45,10 @@ function sales(id, metal, draft = 1) {
  const icon = (k, c, s = 34, mb = 'margin-bottom:6px') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:block;${mb}">${ICONS[k]}</svg>`;
  // the middle two panels together are a 210 × 210 mm square: four 105 mm photographs, the delta where they meet
  const PH = [['kitchen', 'Hot tap, cool air'], ['living_cool', 'Cool air, every room'], ['floor_warm', 'Warm floors, warm air'], ['bath', 'Hot shower, cool air']];
- const photo = (n, top, label, side) => abs(`left:0;right:0;top:${top}px;height:${mm(GH / 2)}px;overflow:hidden`,
+ const BL = PRESS ? mm(3) : 0;     // printer file: the photographs run 3 mm past the top and bottom trim
+ const photo = (n, top, label, side) => abs(`left:0;right:0;top:${top || -BL}px;height:${mm(GH / 2) + BL}px;overflow:hidden`,
    `<img src="assets/sales/${PH[n][0]}.jpg" style="width:100%;height:100%;object-fit:cover;display:block">` +
-   abs(`${side}:22px;${top ? 'bottom' : 'top'}:20px;text-align:${side}`, `<div style="font-family:L;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#f3ede2;text-shadow:0 1px 6px rgba(0,0,0,.6)">${label}</div>`));
+   abs(`${side}:22px;${top ? 'bottom' : 'top'}:${20 + BL}px;text-align:${side}`, `<div style="font-family:${draft == 2 ? 'Jost;font-weight:500' : 'L'};font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#f3ede2;text-shadow:0 1px 6px rgba(0,0,0,.6)">${label}</div>`));
  const D = 132, symbol = side => abs(`left:${side == 'left' ? mm(GC) - D / 2 : -D / 2}px;top:${mm(GH / 2) - D / 2}px;width:${D}px;height:${D}px;border-radius:50%;background:${NAVY};box-shadow:0 0 0 2px #0c1d42,0 0 0 4px rgba(0,0,0,0)`,
    abs(`inset:5px;border-radius:50%;border:1.5px solid transparent;background:linear-gradient(${NAVY},${NAVY}) padding-box,${M.strip.replace('180deg', '135deg')} border-box`) +
    `<img src="../../materials/08_brand/logos_white/AVITOR-symbol-white.svg" style="position:absolute;left:50%;top:50%;width:66px;transform:translate(-50%,-56%)">`);
@@ -92,7 +96,7 @@ function sales(id, metal, draft = 1) {
     ${T.map(r => `${hair()}<div style="display:flex;align-items:baseline;padding:8px 0">${cell(r[0], 62, IVORY, 'left')}${r[1] ? cell(r[1], 66) + cell(r[2], 70) + cell(r[3], 60) + cell(r[4], 50, M.ink) : `<div style="${SF(400, 11.5, MUTE, 'flex:1;text-align:right;font-style:italic')}">figures on request</div>`}</div>`).join('')}${hair()}</div>
     ${body('TER: cooling and hot water delivered together, per kW of power. Each kW returns over 7 kW.', `margin-top:12px;font-size:10.5px;color:${MUTE}`)}`)}
     ${block(520, lab('Made for') + body('Homes from 1,500 sq ft · hotels, resorts and spas · hospitals · offices · pharma, dairy and process plants · barracks and camps.', 'margin-top:10px;font-size:12px'))}
-    ${abs('left:44px;right:40px;top:622px;height:1px;background:' + M.strip.replace('180deg', '90deg'))}
+    ${PRESS ? '' : abs('left:44px;right:40px;top:622px;height:1px;background:' + M.strip.replace('180deg', '90deg'))}
     ${abs('left:44px;right:40px;top:646px;display:flex;gap:16px;align-items:center', `<div style="width:80px;height:80px;background:${IVORY};border-radius:6px;padding:7px;flex:0 0 auto"><img src="assets/qr_team.svg" style="width:100%;display:block"></div>
       ${body(`<span style="color:${IVORY}">See it work, or talk to us.</span><br>www.jivoscs.com`, 'font-size:12px')}`)}
     ${block(752, body('A701, 7th Floor, Integrated Arcade (Karma Siddhi), RB Mehta Marg, Patel Chowk, Ghatkopar (E), Mumbai 400077', `font-size:10px;color:${MUTE}`))}`},
@@ -113,7 +117,7 @@ function sales(id, metal, draft = 1) {
  // draft 2 (Dev, round 12d): no tiles. The doors' insides become plain text pointers in a bolder sans (SF Pro, already
  // the body face, so it still looks like the same card): what it delivers on the left, where it's used on the right.
  if (draft == 2) {
-  const nL = X.root.kids[0].node, nR = X.root.kids[1].node.kids[0].node;
+  const nR = X.root.kids[1].node.kids[0].node, nL = X.root.kids[0].node;
   const tick = () => `<span style="flex:0 0 auto;width:14px;height:2px;margin-top:12px;background:${M.strip.replace('180deg', '90deg')}"></span>`;
   const point = (main, detail = '') => `<div style="display:flex;gap:16px;padding:15px 0;border-top:1px solid ${RULE}">${tick()}<div>
     <div style="${SF(600, 19, IVORY, 'line-height:1.3')}">${main}</div>${detail ? `<div style="${SF(400, 12.5, BODY, 'line-height:1.45;margin-top:4px')}">${detail}</div>` : ''}</div></div>`;
@@ -128,17 +132,57 @@ function sales(id, metal, draft = 1) {
     ${point('Offices and commercial buildings')}${point('Pharma, dairy and process plants')}${point('Barracks, messes and camps')}<div style="border-top:1px solid ${RULE}"></div></div>`)}
    ${abs('left:44px;right:40px;bottom:52px;display:flex;align-items:center;gap:14px', `<div style="${SF(600, 13, M.ink, 'letter-spacing:.02em')}">Six models, 3 to 20 TR.<br><span style="font-weight:400;color:${BODY}">Tonnage and figures on the back.</span></div>
      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="${M.ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto"><path d="M4 12h15"/><path d="M14 6l6 6-6 6"/></svg>`)}`;
+  nL.B = () => `${ground()}${strip('right:0;top:0;bottom:0', 5)}
+   ${block(250, lab('The insight') + head('Every home needs<br>two things.') + `<div style="${SF(500, 15.5, IVORY, 'line-height:1.55;margin-top:26px')}">Cool air in the rooms, and hot water at the taps.</div>` +
+     body('Cooling takes heat out of a room. Hot water needs heat put in. One can feed the other.', 'margin-top:14px'), 44, 60)}`;
   nR.B = () => `${ground()}${strip('left:0;top:0;bottom:0', 5)}
    ${block(250, lab('The idea') + head('AVITOR keeps<br>the heat.') + `<div style="${SF(500, 15.5, IVORY, 'line-height:1.55;margin-top:26px')}">AVITOR chills and heats air and water, at the same time, and produces 570 liters of hot water every hour.</div>` +
      body('From a 5 TR machine.', `margin-top:8px;font-size:11px;color:${MUTE}`), 60, 40)}
    ${abs('left:60px;right:40px;bottom:60px', body('Patent applied for the design and the control method.', `color:${MUTE};font-size:11px`))}`;
   X.name = `Draft 2, ${M.name}`;
-  X.notes = `<b>Draft 2, from Dev’s notes:</b> the Apple-style tiles are gone. The doors’ insides are plain text pointers in SF Pro semibold, a bolder sans that is already the card’s body face, under the same serif headings.<br><br>
+  X.notes = `<b>Draft 2, from Dev’s notes:</b> the Apple-style tiles are gone. The doors’ insides are plain text pointers in Jost (an open Futura), heavier than the body, under the same serif headings.<br><br>
    <b>Far left, what it delivers:</b> cool air to 16 °C, warm air to 30 °C, chilled water to 7 °C, hot water to 55 °C (570 liters an hour from 5 TR), up to 40% less power, only water inside, and the 3-year warranty.<br><br>
    <b>Far right, made for:</b> homes, hotels, resorts and spas, hospitals, offices, plants, defence; and a pointer that the tonnage and figures for all six models are on the back.<br><br>
    <b>The idea door</b> now reads: <i>“AVITOR chills and heats air and water, at the same time, and produces 570 liters of hot water every hour.”</i> with <i>“From a 5 TR machine.”</i> below.
-   The middle (the four photographs and the delta), the cover, the problem door and the back are unchanged.<br><br>
+   The middle (the four photographs and the delta), the cover and the back are unchanged.<br><br>
    <b>Flags:</b> the warranty was only in the removed tiles, so it is now a pointer on the left. The back still lists “Made for” too (Dev said leave the back as it is).`;
+  X.notes += `<br><br><b>Round 12e:</b> the left door no longer says “The problem”: it opens on <i>“The insight · Every home needs two things. Cool air in the rooms, and hot water at the taps.”</i>
+   (the keynote’s own first line), which leads straight into <i>“The idea · AVITOR keeps the heat.”</i> Everything that isn’t a serif heading is now set in <b>Jost</b>,
+   an open Futura (the timeless geometric sans of Louis Vuitton and Dolce &amp; Gabbana): heavier and calmer than SF Pro, and it sits with the serif headings.`;
+  X.bleed = NAVY;
+  // foil, side B as printed (mm): the cover strip, the two door edges that meet at the seam, and the hairline on the back
+  X.foil = [[GL + 2 * GC - 7.5 - 2.5, -3, 2.5, GH + 6], [-3, -3, 3 + 1.25, GH + 6], [SHEET_W - 1.25, -3, 1.25 + 3, GH + 6], [GL + 11, 155.5, GC - 21, 0.25]];
+  X.spec = {
+   title: 'AVITOR sales brochure · draft 2 · printer specification',
+   sub: `Gatefold: the side panels fold in to meet in the middle, then it closes like a book · deep navy, ${M.name} foil`,
+   panels: [[0, GL, 'Left door'], [GL, GC, 'Centre left'], [GL + GC, GC, 'Centre right'], [GL + 2 * GC, GL, 'Right door']],
+   foldNote: 'all three creases fold towards the inside (valley on side A)',
+   rows: [
+    ['Size', `Flat ${SHEET_W} × ${GH} mm, closed ${GC} × ${GH} mm. Doors ${GL} mm, centre panels ${GC} mm each, so the doors stop 2 mm short of the middle.`],
+    ['Stock', '350 gsm silk (or 400 gsm), soft-touch matt lamination on both sides after printing.'],
+    ['Print', 'CMYK both sides. Navy background (approx. C100 M88 Y35 K45) runs 3 mm past every trim. Photographs bleed 3 mm at top and bottom.'],
+    ['Foil', `${M.name} hot-foil, outside (side B) only, one pass: the cover strip, the two door edges that meet at the seam, and the hairline on the back. See the foil mask page. Foil over the laminate.`],
+    ['Metal ink', `Inside labels, pointer dashes and the ring round the symbol: CMYK approximation of ${M.name} (or a metallic Pantone if budget allows).`],
+    ['Imposition', 'One-up on SRA3. Side B backs up to side A: flip on the long edge.'],
+    ['Cutting', 'Straight trims, no die.'],
+    ['Creasing', `3 creases at ${GL}, ${GL + GC} and ${GL + 2 * GC} mm from the left edge of side A, all folding towards the inside. Crease before laminating if the laminate cracks.`],
+    ['Folding', 'Fold the left and right doors in to meet at the centre, then fold in half on the centre crease, doors inside. Deliver folded.'],
+    ['Quantity', 'To be confirmed.'],
+    ['Proof', 'One hard proof on the real stock, laminated, foiled, creased and folded, before the run. Check the navy reads blue, not black.'],
+    ['Contact', 'Dev Waghela · dev@jivoscs.com'],
+   ],
+   copy: `<b>Cover:</b> SMART HYDRONIC SYSTEM · AVITOR · Cooling, heating and hot water. One machine. · PATENT APPLIED<br>
+    <b>Left door (outside):</b> THE INSIGHT · Every home needs two things. · Cool air in the rooms, and hot water at the taps. · Cooling takes heat out of a room. Hot water needs heat put in. One can feed the other.<br>
+    <b>Right door (outside):</b> THE IDEA · AVITOR keeps the heat. · AVITOR chills and heats air and water, at the same time, and produces 570 liters of hot water every hour. · From a 5 TR machine. · Patent applied for the design and the control method.<br>
+    <b>Inside left:</b> WHAT IT DELIVERS · One machine, all of this. · Cool air, down to 16 °C · Warm air, up to 30 °C · Chilled water, down to 7 °C · Hot water, up to 55 °C · Up to 40% less power* · Only water inside your home · 3-year comprehensive warranty* · footnote<br>
+    <b>Inside centre:</b> four photographs (Hot tap, cool air · Cool air, every room · Warm floors, warm air · Hot shower, cool air) and the AVITOR symbol<br>
+    <b>Inside right:</b> MADE FOR · Wherever cooling and hot water meet. · Homes · Hotels, resorts and spas · Hospitals · Offices and commercial buildings · Pharma, dairy and process plants · Barracks, messes and camps · Six models, 3 to 20 TR. Tonnage and figures on the back.<br>
+    <b>Back:</b> SPECIFICATIONS · Six models, 3 to 20 TR. · table · TER note · MADE FOR · QR · www.jivoscs.com · address`,
+   open: `1. <b>18 TR and 20 TR figures</b> are “on request” in the table until engineering sends them; confirm the 12 TR figures still hold.<br>
+    2. <b>Photographs</b> are 1254 px, about 300 dpi at 105 mm: fine. Larger originals, if ChatGPT can give them, would be sharper still.<br>
+    3. <b>QR</b> opens the team contacts page; switch to card.jivoscs.com when that domain is live.<br>
+    4. <b>Quantity</b>, and a printer quote for lamination + one foil pass.`,
+  };
   X.blurb = `Draft 2: no tiles. Text pointers on both doors, in a bolder sans: what it delivers on the left, where it’s used on the right, “tonnage on the back”. New idea-door copy.`;
  }
  return X;

@@ -49,7 +49,13 @@ Don't name the parent (Zenith Universal) or holding company (JIVO) on marketing 
 - **Credentials** (Modal, ElevenLabs, BlenderKit, Sketchfab, GitHub): never stored. Ask Dev. Modal token → `~/.modal.toml` only.
   Before every commit, scan the diff for keys/tokens.
 
-## Current task: sales brochure 18 (rose gold) / 19 (gold), same gatefold, deep navy
+## Current task: sales brochure draft 2 = 20 (rose gold), printer file made
+- Board `print/brochure/out/avitor_sales20_draft.jpg`, A3 mock-up `avitor_sales20_mockup.pdf`, printer file
+  `avitor_sales20_PRINT.pdf` (rebuild: `node make_x.js 20 sales press`). Fonts: Fraunces headings, Jost everything else.
+- Dev's rules here: nothing negative in the copy; no Apple-style tiles; pointers as text.
+- Open: 18/20 TR figures; quantity and quote (lamination + one foil pass).
+
+## Earlier: sales brochure 18 (rose gold) / 19 (gold), same gatefold, deep navy
 - Overview `print/brochure/out/avitor_sales_overview.jpg`; boards and A3 mock-ups per colourway (BRIEF.md round 12).
 - Inside middle = four 1:1 photographs Dev generated in ChatGPT from `print/brochure/sales_image_prompts.md`
   (`assets/sales/*.jpg`, 1254 px = 300 dpi at 105 mm), the AVITOR delta where they meet; facts on the two doors.

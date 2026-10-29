@@ -12,6 +12,10 @@
 @font-face{font-family:F;src:url(fonts/Fraunces.ttf);font-style:normal}
 @font-face{font-family:F;src:url(fonts/Fraunces-Italic.ttf);font-style:italic}
 @font-face{font-family:SF;src:url(fonts/sf/SFPRODISPLAYREGULAR.OTF);font-weight:400}
+@font-face{font-family:Jost;src:url(fonts/jost/jost-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Jost;src:url(fonts/jost/jost-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Jost;src:url(fonts/jost/jost-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Jost;src:url(fonts/jost/jost-latin-700-normal.woff2);font-weight:700}
 @font-face{font-family:SF;src:url(fonts/sf/SFPRODISPLAYMEDIUM.OTF);font-weight:500}
 @font-face{font-family:SF;src:url(fonts/sf/SFPRODISPLAYBOLD.OTF);font-weight:700}
 @page{margin:0}
@@ -79,7 +83,7 @@ function flat(side, die = true) {
  const faces = rootAt().map(({n, x, y}) => {
   const w = mm(n.w), h = mm(n.h), bx = side == 'A' ? x : SW - x - n.w;
   const cp = side == 'A' ? (n.clip ? n.clip(w, h) : '') : (n.clipB ? n.clipB(w, h) : n.clip ? n.clip(w, h) : '');
-  return `<div class="flat" style="left:${mm(bx)}px;top:${mm(y)}px;width:${w}px;height:${h}px;${clipCss(cp)}">${side == 'A' ? n.A() : n.B()}${side == 'A' && n.id == X.root.id && X.coin ? `<div style="position:absolute;left:${mm(X.coin.x - X.coin.d / 2)}px;top:${mm(X.coin.y - X.coin.d / 2)}px;width:${mm(X.coin.d)}px;height:${mm(X.coin.d)}px;border-radius:50%;border:2px dashed #b08a4a"></div>` : ''}</div>`}).join('');
+  return `<div class="flat" style="left:${mm(bx)}px;top:${mm(y)}px;width:${w}px;height:${h}px;${clipCss(cp)}${PRESS && X.bleed ? 'overflow:visible;' : ''}">${side == 'A' ? n.A() : n.B()}${side == 'A' && n.id == X.root.id && X.coin ? `<div style="position:absolute;left:${mm(X.coin.x - X.coin.d / 2)}px;top:${mm(X.coin.y - X.coin.d / 2)}px;width:${mm(X.coin.d)}px;height:${mm(X.coin.d)}px;border-radius:50%;border:2px dashed #b08a4a"></div>` : ''}</div>`}).join('');
  const D = X.die, ln = (a, st) => a.map(([x1, y1, x2, y2]) => `<line x1="${side == 'A' ? x1 : SW - x1}" y1="${y1}" x2="${side == 'A' ? x2 : SW - x2}" y2="${y2}" ${st}/>`).join('');
  const svg = die && side == 'A' ? `<svg style="position:absolute;left:0;top:0;overflow:visible" width="${mm(SW)}" height="${mm(SH)}" viewBox="0 0 ${SW} ${SH}">
    <path d="${D.cut}" fill="none" stroke="#e0302a" stroke-width=".35"/>
@@ -152,7 +156,8 @@ function pressSheet() {
  const folds = side => D.fold.map(([x]) => side == 'A' ? x : SW - x).map(x =>
    line(S + x - .06, S - B - 5.8, .12, 5, 'border-left:.12mm dashed #000') + line(S + x - .06, S + SH + B + .8, .12, 5, 'border-left:.12mm dashed #000')).join('');
  const slug = t => `<div style="position:absolute;left:${S}mm;top:${S + SH + B + 7.5}mm;font:6.5pt T;color:#000;white-space:nowrap">${t}</div>`;
- const art = side => `<div class="pg"><div style="position:absolute;left:${S}mm;top:${S}mm;zoom:${K}">${flat(side, false)}</div>${crops()}${folds(side)}
+ const bleed = X.bleed ? line(S - B, S - B, SW + 2 * B, SH + 2 * B, `background:${X.bleed}`) : '';
+ const art = side => `<div class="pg">${bleed}<div style="position:absolute;left:${S}mm;top:${S}mm;zoom:${K}">${flat(side, false)}</div>${crops()}${folds(side)}
    ${slug(`AVITOR ${X.id} “${X.name}” · ${side == 'A' ? 'INSIDE (side A)' : 'OUTSIDE (side B, backs up to side A: flip on the long edge)'} · trim ${SW} × ${SH} mm · dashed = crease · no ink on the paper colour`)}</div>`;
  const guide = `<div class="pg">
    <svg style="position:absolute;left:${S}mm;top:${S}mm;overflow:visible" width="${SW}mm" height="${SH}mm" viewBox="0 0 ${SW} ${SH}">
@@ -171,7 +176,9 @@ function pressSheet() {
  document.head.insertAdjacentHTML('beforeend', `<style>@page{size:${PW}mm ${PH}mm;margin:0}@page a4{size:210mm 297mm;margin:0}
   .pg{position:relative;width:${PW}mm;height:${PH}mm;overflow:hidden;break-after:page;background:#fff}.pg.a4{page:a4;width:210mm;height:297mm}
   .pg td{padding:1.6mm 4mm 1.6mm 0;border-top:.2mm solid #ddd;vertical-align:top}.pg td:first-child{font-family:TB;width:44mm}</style>`);
- return art('B') + art('A') + guide + spec}
+ const foil = X.foil ? `<div class="pg">${line(S, S, SW, SH, 'border:.15mm solid #999')}${X.foil.map(([x, y, w, h]) => line(S + x, S + y, w, h, 'background:#000')).join('')}${crops()}${folds('B')}
+   ${slug(`AVITOR ${X.id} · FOIL MASK · side B (outside), as printed · 100% black = foil · one pass`)}</div>` : '';
+ return art('B') + art('A') + foil + guide + spec}
 
 let html; if (V == 'overview') html = overview(); else if (V == 'print') html = printSheet(); else if (V == 'press') html = pressSheet(); else html = board();
 document.body.innerHTML = html;

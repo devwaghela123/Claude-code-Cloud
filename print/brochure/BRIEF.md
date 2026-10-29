@@ -114,3 +114,8 @@ strip, and **no picture of the outdoor unit: information only**. `node make_x.js
   570 L/hr from 5 TR, up to 40% less power, only water inside, 3-year warranty); far right = made for (homes, hotels,
   resorts and spas, hospitals, offices, plants, defence) + "tonnage and figures on the back". Idea door: "AVITOR chills and
   heats air and water, at the same time, and produces 570 liters of hot water every hour." / "From a 5 TR machine."
+- Round 12e: nothing negative. "The problem / Every home pays twice" became "The insight / Every home needs two things.
+  Cool air in the rooms, and hot water at the taps." SF Pro looked off against the serif headings: everything that isn't
+  a heading is now **Jost** (open Futura, OFL, `fonts/jost/`). Printer file: `node make_x.js 20 sales press` →
+  `out/avitor_sales20_PRINT.pdf` (outside and inside with 3 mm navy bleed, crop and crease marks, foil mask, finishing
+  guide, spec sheet).
