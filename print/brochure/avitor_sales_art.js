@@ -8,7 +8,7 @@ const METALS = {
  rose: {strip: 'linear-gradient(180deg,#a8715d,#e9bfa8 18%,#b98068 36%,#f3d2bf 55%,#b07a63 74%,#e2b39b 90%,#a06a56)', ink: '#e2b09a', name: 'rose gold'},
  gold: {strip: 'linear-gradient(180deg,#9d7b35,#ecd08f 18%,#b58f42 36%,#f5e2a8 55%,#a9853d 74%,#e3c37c 90%,#97762f)', ink: '#d9b66e', name: 'gold'},
 };
-function sales(id, metal) {
+function sales(id, metal, draft = 1) {
  const M = METALS[metal];
  const ground = () => abs(`inset:0;background:linear-gradient(160deg,${NAVY},${NAVY_LO})`);
  const strip = (css, w = 10) => abs(`${css};width:${w}px;background:${M.strip};box-shadow:0 0 6px rgba(0,0,0,.25)`);
@@ -110,10 +110,41 @@ function sales(id, metal) {
   3 creases, no die. Closed 105 × 210 mm.<br><br>
   <b>To confirm:</b> the 18 and 20 TR figures (the deck stops at 16 TR, now dropped), and the 12 TR model’s numbers after the range change.`;
  X.blurb = `Deep navy, ${M.name} foil where it opens. Doors: “Every home pays twice | AVITOR keeps the heat.” Inside: the home in four photographs around the AVITOR symbol, the features as tiles on the doors (as on the deck). No machine picture.`;
+ // draft 2 (Dev, round 12d): no tiles. The doors' insides become plain text pointers in a bolder sans (SF Pro, already
+ // the body face, so it still looks like the same card): what it delivers on the left, where it's used on the right.
+ if (draft == 2) {
+  const nL = X.root.kids[0].node, nR = X.root.kids[1].node.kids[0].node;
+  const tick = () => `<span style="flex:0 0 auto;width:14px;height:2px;margin-top:12px;background:${M.strip.replace('180deg', '90deg')}"></span>`;
+  const point = (main, detail = '') => `<div style="display:flex;gap:16px;padding:15px 0;border-top:1px solid ${RULE}">${tick()}<div>
+    <div style="${SF(600, 19, IVORY, 'line-height:1.3')}">${main}</div>${detail ? `<div style="${SF(400, 12.5, BODY, 'line-height:1.45;margin-top:4px')}">${detail}</div>` : ''}</div></div>`;
+  nL.A = () => `${ground()}${block(90, lab('What it delivers') + head('One machine,<br>all of this.', 29) + `<div style="margin-top:28px">
+    ${point('Cool air, down to 16 °C', 'In every room.')}${point('Warm air, up to 30 °C', 'When the weather turns.')}
+    ${point('Chilled water, down to 7 °C')}${point('Hot water, up to 55 °C', 'About 570 liters an hour from a 5 TR machine.')}
+    ${point('Up to 40% less power*', 'Than a separate AC and geyser.')}${point('Only water inside your home', 'The refrigerant stays sealed outside.')}
+    ${point('3-year comprehensive warranty*', 'On the outdoor unit.')}<div style="border-top:1px solid ${RULE}"></div></div>`)}
+   ${abs('left:44px;right:40px;bottom:30px', `<div style="${SF(400, 9.5, MUTE, 'line-height:1.45')}">*Savings depend on how much cooling and hot water you use together. Warranty terms and conditions apply.</div>`)}`;
+  nR.A = () => `${ground()}${block(90, lab('Made for') + head('Wherever cooling<br>and hot water meet.', 29) + `<div style="margin-top:28px">
+    ${point('Homes', 'Bungalows, villas and apartments, from 1,500 sq ft.')}${point('Hotels, resorts and spas')}${point('Hospitals')}
+    ${point('Offices and commercial buildings')}${point('Pharma, dairy and process plants')}${point('Barracks, messes and camps')}<div style="border-top:1px solid ${RULE}"></div></div>`)}
+   ${abs('left:44px;right:40px;bottom:52px;display:flex;align-items:center;gap:14px', `<div style="${SF(600, 13, M.ink, 'letter-spacing:.02em')}">Six models, 3 to 20 TR.<br><span style="font-weight:400;color:${BODY}">Tonnage and figures on the back.</span></div>
+     <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="${M.ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto"><path d="M4 12h15"/><path d="M14 6l6 6-6 6"/></svg>`)}`;
+  nR.B = () => `${ground()}${strip('left:0;top:0;bottom:0', 5)}
+   ${block(250, lab('The idea') + head('AVITOR keeps<br>the heat.') + `<div style="${SF(500, 15.5, IVORY, 'line-height:1.55;margin-top:26px')}">AVITOR chills and heats air and water, at the same time, and produces 570 liters of hot water every hour.</div>` +
+     body('From a 5 TR machine.', `margin-top:8px;font-size:11px;color:${MUTE}`), 60, 40)}
+   ${abs('left:60px;right:40px;bottom:60px', body('Patent applied for the design and the control method.', `color:${MUTE};font-size:11px`))}`;
+  X.name = `Draft 2, ${M.name}`;
+  X.notes = `<b>Draft 2, from Dev’s notes:</b> the Apple-style tiles are gone. The doors’ insides are plain text pointers in SF Pro semibold, a bolder sans that is already the card’s body face, under the same serif headings.<br><br>
+   <b>Far left, what it delivers:</b> cool air to 16 °C, warm air to 30 °C, chilled water to 7 °C, hot water to 55 °C (570 liters an hour from 5 TR), up to 40% less power, only water inside, and the 3-year warranty.<br><br>
+   <b>Far right, made for:</b> homes, hotels, resorts and spas, hospitals, offices, plants, defence; and a pointer that the tonnage and figures for all six models are on the back.<br><br>
+   <b>The idea door</b> now reads: <i>“AVITOR chills and heats air and water, at the same time, and produces 570 liters of hot water every hour.”</i> with <i>“From a 5 TR machine.”</i> below.
+   The middle (the four photographs and the delta), the cover, the problem door and the back are unchanged.<br><br>
+   <b>Flags:</b> the warranty was only in the removed tiles, so it is now a pointer on the left. The back still lists “Made for” too (Dev said leave the back as it is).`;
+  X.blurb = `Draft 2: no tiles. Text pointers on both doors, in a bolder sans: what it delivers on the left, where it’s used on the right, “tonnage on the back”. New idea-door copy.`;
+ }
  return X;
 }
-XS = {'18': sales('18', 'rose'), '19': sales('19', 'gold')};
-POSES = {'18': GATE_POSES('18'), '19': GATE_POSES('19')};
+XS = {'18': sales('18', 'rose'), '19': sales('19', 'gold'), '20': sales('20', 'rose', 2)};
+POSES = {'18': GATE_POSES('18'), '19': GATE_POSES('19'), '20': GATE_POSES('20')};
 for (const x of Object.values(XS)) {x.pick = 1; x.ovScale = .92; x.ovX = 100; x.ovY = 150}
 SET = {title: 'AVITOR brochure', sub: 'Sales brochure · gatefold: the sides fold in to meet in the middle, then it closes like a book · deep navy, metal strip, information only · draft',
        line: '18 rose gold · 19 gold · same brochure, two metals', ovTitle: 'the sales brochure, opened at the doors', ovH: 1220, ovNoteY: 1090};

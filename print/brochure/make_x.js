@@ -2,7 +2,7 @@
 // mock-ups with cut and fold lines (out/<pre><id>_mockup.pdf, A4 or A3 to fit).
 // Run: node make_x.js [ids|all] [x|gate]    e.g. node make_x.js all gate
 const {chromium} = require('playwright'); const path = require('path');
-const SETS = {x: {ids: '12,13,14', pre: 'avitor_x'}, gate: {ids: '15,16,17', pre: 'avitor_gate'}, sales: {ids: '18,19', pre: 'avitor_sales'}};
+const SETS = {x: {ids: '12,13,14', pre: 'avitor_x'}, gate: {ids: '15,16,17', pre: 'avitor_gate'}, sales: {ids: '18,19,20', pre: 'avitor_sales'}};
 const S = SETS[process.argv[3] || 'x'];
 const url = q => 'file://' + path.resolve(__dirname, 'avitor_x.html') + '?' + q + '&set=' + (process.argv[3] || 'x');
 (async () => {

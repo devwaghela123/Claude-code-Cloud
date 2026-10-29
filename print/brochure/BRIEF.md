@@ -109,3 +109,8 @@ strip, and **no picture of the outdoor unit: information only**. `node make_x.js
   mode, only water inside), using the deck's own textures (`assets/sales/tex/`, from materials/03_deck_images; they are
   only 320–660 px, so ask for the originals before press). The six-model table moved to the back cover. Bottom-left photo
   replaced with Dev's heated-floor image (pipes visible under the stone). Big numbers are fine here, on the sales piece.
+- Round 12d (draft 2 = brochure 20): Apple-style tiles removed. Doors' insides are text pointers in SF Pro semibold
+  (bolder, but the card's own body face) under the serif headings: far left = what it delivers (16 / 30 / 7 / 55 °C,
+  570 L/hr from 5 TR, up to 40% less power, only water inside, 3-year warranty); far right = made for (homes, hotels,
+  resorts and spas, hospitals, offices, plants, defence) + "tonnage and figures on the back". Idea door: "AVITOR chills and
+  heats air and water, at the same time, and produces 570 liters of hot water every hour." / "From a 5 TR machine."
