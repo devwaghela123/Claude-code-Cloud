@@ -189,4 +189,46 @@ const X14 = {
   Closed 100 × 74 mm; the machine stands 48 mm tall.`,
 };
 
-const XS = {'12': X12, '13': X13, '14': X14};
+var XS = {'12': X12, '13': X13, '14': X14};
+var SET = {title: 'AVITOR experiments', sub: 'One sheet, four panels, not a rectangle · a surprise inside · draft',
+             line: '12 a gift tag you untie · 13 a shagun lifafa with a real ₹1 coin · 14 a machine that stands up when you lift the cover'};
+X12.blurb = 'Tied on the outside of the box. Untie it on Diwali night and it stands up as four lit windows: 16°, 30°, 55°, and the machine outside.';
+X13.blurb = 'Every lifafa has one rupee more than it needs. This one has a real coin: “This one is for luck. The rest, AVITOR saves for you. Every month.”';
+X14.blurb = '“Lift slowly. Something new is coming home.” The AVITOR unit stands up out of the fold. Printed on one side only: the cheapest of the three.';
+X13.ovScale = .68;
+
+// the three moments for each piece (folded in 3D by avitor_x.html; uses its helpers at call time)
+var POSES = {
+ '12': [
+  {label: '① On the box, tied', two: () => {
+    const T = X.root, w = mm(T.w), h = mm(T.h);
+    return `<div style="position:absolute;left:0;top:0;width:860px;height:1000px;overflow:hidden">
+     <div style="position:absolute;left:-40px;top:-40px;width:620px;height:520px;background:linear-gradient(135deg,#8a1c19,#5e1210);box-shadow:0 30px 60px rgba(0,0,0,.25)"></div>
+     <div style="position:absolute;left:250px;top:-40px;width:56px;height:520px;background:linear-gradient(90deg,#b88a3e,#e7c88a 50%,#b88a3e)"></div>
+     <svg style="position:absolute;left:0;top:0" width="860" height="1000"><path d="M278 380 C300 420, 360 430, 392 ${300 + mm(HOLE[0])}" fill="none" stroke="#d9b56a" stroke-width="5"/>
+      <path d="M278 380 C250 430, 330 460, 404 ${300 + mm(HOLE[0])}" fill="none" stroke="#c9a25c" stroke-width="5"/></svg>
+     <div style="position:absolute;left:${400 - w / 2}px;top:300px;width:${w}px;height:${h}px;transform:rotate(-6deg);transform-origin:50% ${mm(HOLE[0])}px;filter:drop-shadow(0 22px 30px rgba(0,0,0,.28))">
+      <div style="position:absolute;inset:0;${clipCss(T.clip(w, h))}">${T.A()}</div></div>
+     <svg style="position:absolute;left:0;top:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))" width="860" height="1000">
+      <path d="M278 200 C300 250, 372 300, 398 ${300 + mm(HOLE[0]) - 6}" fill="none" stroke="#e2c27c" stroke-width="5" stroke-linecap="round"/>
+      <path d="M278 200 C262 270, 330 330, 392 ${300 + mm(HOLE[0]) + 4}" fill="none" stroke="#c9a25c" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="278" cy="200" r="9" fill="#d9b56a"/></svg></div>`}},
+  {label: '② Untied, opening', a: {T2: -100, T3: 100, T4: -100}, sh: {T2: .12, T3: .05, T4: .14}, x: 40, y: 170, rig: 'rotateX(8deg) rotateY(-14deg)', origin: '0 50%', sc: .9},
+  {label: '③ Turned over: four lit windows, standing', a: {T2: -42, T3: 42, T4: -42}, shB: {T1: 0, T2: .1, T3: 0, T4: .1}, x: 1010, y: 230, rig: 'rotateX(6deg) rotateY(180deg)', origin: '0 50%', sc: .82},
+ ],
+ '13': [
+  {label: '① In the box: the front, and the back with its seal', two: () => {
+    const B = X.root;
+    return `<div style="position:absolute;left:40px;top:150px;width:${mm(80)}px;height:${mm(140)}px;filter:drop-shadow(0 26px 34px rgba(0,0,0,.28))">${B.B()}</div>
+     <div style="position:absolute;left:400px;top:80px;width:520px;height:800px">${fold3d({a: {Lf: 178.6, Rt: 178.8, Bm: 177.6, Tp: 176.4}, shB: {Lf: .22, Rt: .22, Bm: .1, Tp: 0}, x: 30, y: 70, rig: 'rotateZ(4deg)'}, 520, 800)}</div>`}},
+  {label: '② The top flap: the first line', a: {Lf: 178.6, Rt: 178.8, Bm: 150, Tp: 8}, sh: {Bm: .08}, x: 300, y: 400, rig: 'rotateX(16deg) rotateZ(-3deg)'},
+  {label: '③ All open: the coin', a: {Lf: 14, Rt: 14, Bm: 12, Tp: 10}, x: 330, y: 330, sc: .88, rig: 'rotateX(22deg) rotateZ(-4deg)', sh: {Lf: .05, Rt: .03}},
+ ],
+ '14': [
+  {label: '① In the box', two: () => `<div style="position:absolute;left:30px;top:340px;width:${mm(100)}px;height:${mm(74)}px;transform:rotate(-3deg);box-shadow:0 26px 40px rgba(0,0,0,.28)">${X.root.kids[0].node.A()}</div>`},
+  {label: '② Lift: it starts to stand', a: {P1: -180, P3: 45, Bx: 45, Fr: -45, P4: -180}, hide: ['P1', 'P4'], x: 170, y: 170, sc: 1.3, origin: '50% 100%', rig: 'rotateX(-14deg) rotateY(-24deg) rotateX(45deg)', sh: {Fr: .04, Bx: .0}, persp: 2200},
+  {label: '③ Open: it stands on the desk', a: {P1: -180, P3: 90, Bx: 90, Fr: -90, P4: -180}, hide: ['P1', 'P4'], x: 170, y: 140, sc: 1.3, origin: '50% 100%', rig: 'rotateX(-20deg) rotateY(-24deg)', sh: {Fr: 0, Bx: 0, P3: 0}, persp: 2200},
+ ],
+};
+
+

@@ -71,3 +71,16 @@ built by `node make_x.js` → `out/avitor_x_overview.jpg`, `out/avitor_x<id>_dra
   "Every lifafa carries one rupee more than it needs." → "This one is for luck. The rest, AVITOR saves for you. Every month."
 - **14 "Lift slowly."**: a cut-and-fold pop-up, printed on one side only: lift the cover and the AVITOR unit stands up.
   "Every Diwali, something new comes home." / "This year, it's ours."
+
+## Round 11: the gatefold (15 / 16 / 17)
+Dev's format: one sheet, four tall panels, three vertical folds. The left and right panels fold in to meet in the middle,
+then it closes like a book (a folding phone with more folds). Copy kept to a teaser ("Introducing…"), Apple / Succession
+restraint instead of a typical Indian look; Diwali only the way Apple or the Roys would do it.
+Same renderer: `node make_x.js all gate` → `out/avitor_gate_overview.jpg`, `out/avitor_gate<id>_draft.jpg`,
+`out/avitor_gate<id>_mockup.pdf` (A3). Art in `avitor_gate_art.js`; SF Pro Display in `fonts/sf/` (Jivo's brand pack).
+- **15 "Introducing"**: black keynote. Light grows with each fold: an edge of light on the cover, a line of light where the
+  doors meet ("Cools your home. | Heats your water."), then the whole inside lit: 16°, AVITOR, the machine, 55°.
+- **16 "An introduction"**: if the Roys sent it. Cream cotton, engraved type, gilt edges. "The Dharamshi family | is pleased
+  to introduce" across the doors; inside, AVITOR set like a wedding card, a catalogue plate, particulars, private viewings.
+- **17 "Hello"**: white Apple, in the machine's own voice. "Hello." (the full stop is a small warm glow); "I'm new around
+  here. | Let me show you what I do."; inside 16° / 55° / the machine / 40%, "I'm AVITOR."
