@@ -49,7 +49,11 @@ Don't name the parent (Zenith Universal) or holding company (JIVO) on marketing 
 - **Credentials** (Modal, ElevenLabs, BlenderKit, Sketchfab, GitHub): never stored. Ask Dev. Modal token → `~/.modal.toml` only.
   Before every commit, scan the diff for keys/tokens.
 
-## Current task: Diwali tri-fold drafts 09 / 10 / 11 (cheaper than the pull card)
+## Current task: Diwali experiments 12 / 13 / 14 (four panels, not a rectangle, a surprise inside)
+- Overview: `print/brochure/out/avitor_x_overview.jpg`; boards and A4 cut-and-fold mock-ups per piece (BRIEF.md, round 10).
+- Waiting on Dev: pick one. Then a printer die line with bleed, a quote, and a real paper prototype.
+
+## Previous: Diwali tri-fold drafts 09 / 10 / 11 (cheaper than the pull card)
 - Overview: `print/brochure/out/avitor_trifold_overview.jpg`; boards and A4 mock-ups per draft (see BRIEF.md, round 9).
 - Waiting on Dev: pick a draft. Then: printer file with bleed for that one, a printer quote at the real quantity,
   and (for 11) the guest list.

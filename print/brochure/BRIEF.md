@@ -58,3 +58,16 @@ Ask: same warmth, more creative, much cheaper. Answer: one A4 sheet, letter fold
 - **11 "Before anyone else."**: variable-data print: each card carries the reader's name and its number (No. 027 / 300).
   Kumkum-red cover, a short letter from the family, a private preview invitation signed by Jayesh and Smeet.
   Needs the guest list as a spreadsheet (name + honorific).
+
+## Round 10: experiments, out of the rectangle (12 / 13 / 14)
+Ask: four panels, a surprise inside, a Diwali hint, not a rectangle, and no stars or triangles. Board: `avitor_x.html`
+(+ `avitor_x_art.js`: each piece is a tree of hinged panels, laid out flat for die lines or folded in CSS 3D),
+built by `node make_x.js` → `out/avitor_x_overview.jpg`, `out/avitor_x<id>_draft.jpg`, `out/avitor_x<id>_A4_mockup.pdf`
+(cut on red, fold on blue dashes).
+- **12 "Untie on Diwali night."**: a gift tag tied on the outside of the box: four arched panels folded like a fan,
+  a cord through all four holes. Untied, side B is four lit windows (bedroom 16°, Dadi's room 30°, bathroom 55°,
+  and outside the machine); folded as a zig-zag it stands on the shelf.
+- **13 "Shagun."**: a shagun lifafa from one sheet with four rounded flaps, a real ₹1 coin inside ("₹1 inside" seal).
+  "Every lifafa carries one rupee more than it needs." → "This one is for luck. The rest, AVITOR saves for you. Every month."
+- **14 "Lift slowly."**: a cut-and-fold pop-up, printed on one side only: lift the cover and the AVITOR unit stands up.
+  "Every Diwali, something new comes home." / "This year, it's ours."
