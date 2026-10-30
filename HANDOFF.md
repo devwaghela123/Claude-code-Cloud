@@ -49,7 +49,11 @@ Don't name the parent (Zenith Universal) or holding company (JIVO) on marketing 
 - **Credentials** (Modal, ElevenLabs, BlenderKit, Sketchfab, GitHub): never stored. Ask Dev. Modal token → `~/.modal.toml` only.
   Before every commit, scan the diff for keys/tokens.
 
-## Current task: sales brochure draft 2 = 20 (rose gold), printer file made
+## Current task: sales brochure 18 (Apple tiles, rose gold), Dev's pick, with draft 2's words
+- Printer file `print/brochure/out/avitor_sales18_PRINT.pdf`, A3 mock-up `avitor_sales18_mockup.pdf`, board
+  `avitor_sales18_draft.jpg` (rebuild: `node make_x.js 18 sales press`). 19 = same in gold.
+
+## Earlier: sales brochure draft 2 = 20 (rose gold), printer file made
 - Board `print/brochure/out/avitor_sales20_draft.jpg`, A3 mock-up `avitor_sales20_mockup.pdf`, printer file
   `avitor_sales20_PRINT.pdf` (rebuild: `node make_x.js 20 sales press`). Fonts: Fraunces headings; everything else light, the thin SF Pro look (Figtree Light stands in until Dev sends upright SF Pro Display Light/Thin; the pack only has those in italic).
 - Dev's rules here: nothing negative in the copy; no Apple-style tiles; pointers as text.

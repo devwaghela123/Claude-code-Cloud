@@ -46,7 +46,10 @@ function sales(id, metal, draft = 1) {
    background:${bgc || '#10224a'};box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)`,
    (tex ? `<img src="assets/sales/tex/${tex}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">` + abs('inset:0;background:linear-gradient(180deg,rgba(8,16,40,.15),rgba(8,16,40,.35))') : '') +
    abs('inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12px', html));
- const big = (t, px, c1, c2) => `<div style="${SF(700, px, c1, `line-height:1;background:linear-gradient(90deg,${c1},${c2});-webkit-background-clip:text;color:transparent;padding:0 2px`)}">${t}</div>`;
+ // gradient-clipped text prints as a boxed rectangle from Chrome's PDF, so the printer file uses an SVG gradient fill instead
+ const big = (t, px, c1, c2) => (PRESS || new URLSearchParams(location.search).get('v') == 'print') ? `<svg height="${px * 1.05}" width="${px * t.length * 0.62 + 8}" style="display:block;overflow:visible"><defs><linearGradient id="g${c1.slice(1)}${c2.slice(1)}"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+   <text x="50%" y="${px * 0.86}" text-anchor="middle" fill="url(#g${c1.slice(1)}${c2.slice(1)})" style="${SF(700, px, c1, 'letter-spacing:-0.02em')}">${t}</text></svg>`
+   : `<div style="${SF(700, px, c1, `line-height:1;background:linear-gradient(90deg,${c1},${c2});-webkit-background-clip:text;color:transparent;padding:0 2px`)}">${t}</div>`;
  const sub = (t, px = 15, w = 500) => `<div style="${SF(w, px, '#fff', 'line-height:1.25;margin-top:8px')}">${t}</div>`;
  const temp = (a, n, b, c1, c2) => `<div style="${SF(600, 16, '#fff')}">${a}</div>${big(n, 46, c1, c2)}<div style="${SF(700, 19, '#fff', 'margin-top:4px')}">${b}</div>`;
  const ICONS = {
@@ -119,7 +122,7 @@ function sales(id, metal, draft = 1) {
  X.notes = `<b>The brief:</b> a sales brochure for the new product, built from the 12 October deck but written for paper, not a shrunk copy of the slides.
   Deepest navy that still reads blue (${NAVY}), a ${M.name} strip, and <b>no picture of the outdoor unit</b>: information only.<br><br>
   <b>How it opens:</b> the cover is the wordmark and one line, <i>“Cooling, heating and hot water. One machine.”</i>, with a ${M.name} foil strip on the opening edge.
-  Open the book and the doors are the argument: <b>Every home pays twice</b> | <b>AVITOR keeps the heat</b>, meeting at a second foil strip.
+  Open the book and the doors are the argument: <b>Every home needs two things</b> | <b>AVITOR keeps the heat</b>, meeting at a second foil strip.
   Part the doors and the middle is the home in <b>four photographs</b> (a 210 mm square of four 105 mm squares), the AVITOR delta where they meet:
   hot water at the kitchen tap under cool air · cool air in the living room · warm floors and warm air · a hot shower and jacuzzi with cool air above.
   On the two doors, the features as tiles, set the way the deck’s feature slide sets them (24×7, 40% less power, the four temperatures, the warranty, pumps, coil, alerts, safe mode, only water inside),
@@ -128,25 +131,12 @@ function sales(id, metal, draft = 1) {
   <b>Making:</b> 350 gsm silk, soft-touch matt lamination both sides, ${M.name} hot-foil on the outside only (cover strip and door seam: one pass). Inside accents in metallic ink.
   3 creases, no die. Closed 105 × 210 mm.<br><br>
   <b>To confirm:</b> the 18 and 20 TR figures (the deck stops at 16 TR, now dropped), and the 12 TR model’s numbers after the range change.`;
- X.blurb = `Deep navy, ${M.name} foil where it opens. Doors: “Every home pays twice | AVITOR keeps the heat.” Inside: the home in four photographs around the AVITOR symbol, the features as tiles on the doors (as on the deck). No machine picture.`;
+ X.blurb = `Deep navy, ${M.name} foil where it opens. Doors: “Every home needs two things | AVITOR keeps the heat.” Inside: the home in four photographs around the AVITOR symbol, the features as tiles on the doors (as on the deck). No machine picture.`;
  // draft 2 (Dev, round 12d): no tiles. The doors' insides become plain text pointers in a bolder sans (SF Pro, already
  // the body face, so it still looks like the same card): what it delivers on the left, where it's used on the right.
- if (draft == 2) {
+ // the outside doors' words (round 12e/12g), on every version: nothing negative, commas not "and … and"
+ {
   const nR = X.root.kids[1].node.kids[0].node, nL = X.root.kids[0].node;
-  const tick = () => `<span style="flex:0 0 auto;width:14px;height:2px;margin-top:12px;background:${M.strip.replace('180deg', '90deg')}"></span>`;
-  const point = (main, detail = '') => `<div style="display:flex;gap:16px;padding:15px 0;border-top:1px solid ${RULE}">${tick()}<div>
-    <div style="${SF(600, 19, IVORY, 'line-height:1.3')}">${main}</div>${detail ? `<div style="${SF(400, 12.5, BODY, 'line-height:1.45;margin-top:4px')}">${detail}</div>` : ''}</div></div>`;
-  nL.A = () => `${ground()}${block(90, lab('What it delivers') + head('One machine,<br>all of this.', 29) + `<div style="margin-top:28px">
-    ${point('Cool air, down to 16 °C', 'In every room.')}${point('Warm air, up to 30 °C', 'When the weather turns.')}
-    ${point('Chilled water, down to 7 °C')}${point('Hot water, up to 55 °C', 'About 570 liters an hour from a 5 TR machine.')}
-    ${point('Up to 40% less power*', 'Than a separate AC and geyser.')}${point('Only water inside your home', 'The refrigerant stays sealed outside.')}
-    ${point('3-year comprehensive warranty*', 'On the outdoor unit.')}<div style="border-top:1px solid ${RULE}"></div></div>`)}
-   ${abs('left:44px;right:40px;bottom:30px', `<div style="${SF(400, 9.5, MUTE, 'line-height:1.45')}">*Savings depend on how much cooling and hot water you use together. Warranty terms and conditions apply.</div>`)}`;
-  nR.A = () => `${ground()}${block(90, lab('Made for') + head('Wherever cooling<br>and hot water meet.', 29) + `<div style="margin-top:28px">
-    ${point('Homes', 'Bungalows, villas and apartments, from 1,500&nbsp;sq&nbsp;ft.')}${point('Hotels, resorts and spas')}${point('Hospitals')}
-    ${point('Offices', 'And commercial buildings.')}${point('Pharma, dairy and process plants')}${point('Barracks, messes and camps')}<div style="border-top:1px solid ${RULE}"></div></div>`)}
-   ${abs('left:44px;right:40px;bottom:52px;display:flex;align-items:center;gap:14px', `<div style="${SF(600, 13, M.ink, 'letter-spacing:.02em')}">Six models, 3 to 20 TR.<br><span style="font-weight:400;color:${BODY}">Tonnage and figures on the back.</span></div>
-     <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="${M.ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto"><path d="M4 12h15"/><path d="M14 6l6 6-6 6"/></svg>`)}`;
   nL.B = () => `${ground()}${strip('right:0;top:0;bottom:0', 5)}
    ${block(250, lab('The insight') + head('Every home needs<br>two things.') + `<div style="${SF(500, 15.5, IVORY, 'line-height:1.55;margin-top:26px')}">Cool air in the rooms, and hot water at the taps.</div>` +
      body('Cooling takes heat out of a room. Hot water needs heat put in. One can feed the other.', 'margin-top:14px'), 44, 60)}`;
@@ -154,22 +144,14 @@ function sales(id, metal, draft = 1) {
    ${block(250, lab('The idea') + head('AVITOR keeps<br>the heat.') + `<div style="${SF(500, 15.5, IVORY, 'line-height:1.55;margin-top:26px')}">AVITOR chills, heats and saves power, all at the same time, producing 570 liters of hot water every hour.</div>` +
      body('From a 5 TR machine.', `margin-top:8px;font-size:11px;color:${MUTE}`), 60, 40)}
    ${abs('left:60px;right:40px;bottom:60px', body('Patent applied for the design and the control method.', `color:${MUTE};font-size:11px`))}`;
-  X.name = `Draft 2, ${M.name}`;
-  X.notes = `<b>Draft 2, from Dev’s notes:</b> the Apple-style tiles are gone. The doors’ insides are plain text pointers set light under the same serif headings.<br><br>
-   <b>Far left, what it delivers:</b> cool air to 16 °C, warm air to 30 °C, chilled water to 7 °C, hot water to 55 °C (570 liters an hour from 5 TR), up to 40% less power, only water inside, and the 3-year warranty.<br><br>
-   <b>Far right, made for:</b> homes, hotels, resorts and spas, hospitals, offices, plants, defence; and a pointer that the tonnage and figures for all six models are on the back.<br><br>
-   <b>The idea door</b> now reads: <i>“AVITOR chills, heats and saves power, all at the same time, producing 570 liters of hot water every hour.”</i> with <i>“From a 5 TR machine.”</i> below.
-   The middle (the four photographs and the delta), the cover and the back are unchanged.<br><br>
-   <b>Flags:</b> the warranty was only in the removed tiles, so it is now a pointer on the left. The back still lists “Made for” too (Dev said leave the back as it is).`;
-  X.notes += `<br><br><b>Round 12e:</b> the left door no longer says “The problem”: it opens on <i>“The insight · Every home needs two things. Cool air in the rooms, and hot water at the taps.”</i>
-   (the keynote’s own first line), which leads straight into <i>“The idea · AVITOR keeps the heat.”</i> Everything that isn’t a heading is set <b>light</b>: the thin SF Pro look of iOS 7–15, kept visible (pointers slightly larger in full ivory,
-   nothing tiny goes below regular). Set in Figtree Light until the upright SF Pro Display Light file arrives; the brand pack only has it in italic.
-   (Tried and dropped: SF Pro’s bold cut, Jost bold, EB Garamond, Fahkwang, Figtree medium.)`;
+ }
+ // printer data, every version
+ {
   X.bleed = NAVY;
   // foil, side B as printed (mm): the cover strip, the two door edges that meet at the seam, and the hairline on the back
   X.foil = [[GL + 2 * GC - 7.5 - 2.5, -3, 2.5, GH + 6], [-3, -3, 3 + 1.25, GH + 6], [SHEET_W - 1.25, -3, 1.25 + 3, GH + 6], [GL + 11, 155.5, GC - 21, 0.25]];
   X.spec = {
-   title: 'AVITOR sales brochure · draft 2 · printer specification',
+   title: `AVITOR sales brochure ${id} · printer specification`,
    sub: `Gatefold: the side panels fold in to meet in the middle, then it closes like a book · deep navy, ${M.name} foil`,
    panels: [[0, GL, 'Left door'], [GL, GC, 'Centre left'], [GL + GC, GC, 'Centre right'], [GL + 2 * GC, GL, 'Right door']],
    foldNote: 'all three creases fold towards the inside (valley on side A)',
@@ -190,15 +172,44 @@ function sales(id, metal, draft = 1) {
    copy: `<b>Cover:</b> SMART HYDRONIC SYSTEM · AVITOR · Cooling, heating and hot water. One machine. · PATENT APPLIED<br>
     <b>Left door (outside):</b> THE INSIGHT · Every home needs two things. · Cool air in the rooms, and hot water at the taps. · Cooling takes heat out of a room. Hot water needs heat put in. One can feed the other.<br>
     <b>Right door (outside):</b> THE IDEA · AVITOR keeps the heat. · AVITOR chills, heats and saves power, all at the same time, producing 570 liters of hot water every hour. · From a 5 TR machine. · Patent applied for the design and the control method.<br>
-    <b>Inside left:</b> WHAT IT DELIVERS · One machine, all of this. · Cool air, down to 16 °C · Warm air, up to 30 °C · Chilled water, down to 7 °C · Hot water, up to 55 °C · Up to 40% less power* · Only water inside your home · 3-year comprehensive warranty* · footnote<br>
+${draft == 2 ? `<b>Inside left:</b> WHAT IT DELIVERS · One machine, all of this. · Cool air, down to 16 °C · Warm air, up to 30 °C · Chilled water, down to 7 °C · Hot water, up to 55 °C · Up to 40% less power* · Only water inside your home · 3-year comprehensive warranty* · footnote<br>` : `<b>Inside left (tiles):</b> 24×7 · Cooling and hot water, together · Anti-corrosive coil · Alerts on your phone · Cooling + heating, all simultaneously · 3-year comprehensive warranty* · Twin built-in pumps · Safe mode, not breakdown<br>`}
+
     <b>Inside centre:</b> four photographs (Hot tap, cool air · Cool air, every room · Warm floors, warm air · Hot shower, cool air) and the AVITOR symbol<br>
-    <b>Inside right:</b> MADE FOR · Wherever cooling and hot water meet. · Homes · Hotels, resorts and spas · Hospitals · Offices, and commercial buildings · Pharma, dairy and process plants · Barracks, messes and camps · Six models, 3 to 20 TR. Tonnage and figures on the back.<br>
+    ${draft == 2 ? `<b>Inside right:</b> MADE FOR · Wherever cooling and hot water meet. · Homes · Hotels, resorts and spas · Hospitals · Offices, and commercial buildings · Pharma, dairy and process plants · Barracks, messes and camps · Six models, 3 to 20 TR. Tonnage and figures on the back.<br>` : `<b>Inside right (tiles):</b> Up to 40% less power*, than a separate AC and geyser · Down to 16 °C cool air · Up to 30 °C warm air · Down to 7 °C chilled water · Up to 55 °C hot water · Only water inside your home · footnote<br>`}
     <b>Back:</b> SPECIFICATIONS · Six models, 3 to 20 TR. · table · TER note · MADE FOR · QR · www.jivoscs.com · address`,
    open: `1. <b>18 TR and 20 TR figures</b> are “on request” in the table until engineering sends them; confirm the 12 TR figures still hold.<br>
     2. <b>Photographs</b> are 1254 px, about 300 dpi at 105 mm: fine. Larger originals, if ChatGPT can give them, would be sharper still.<br>
     3. <b>QR</b> opens the team contacts page; switch to card.jivoscs.com when that domain is live.<br>
     4. <b>Quantity</b>, and a printer quote for lamination + one foil pass.`,
   };
+ }
+ if (draft == 2) {
+  const nR = X.root.kids[1].node.kids[0].node, nL = X.root.kids[0].node;
+  const tick = () => `<span style="flex:0 0 auto;width:14px;height:2px;margin-top:12px;background:${M.strip.replace('180deg', '90deg')}"></span>`;
+  const point = (main, detail = '') => `<div style="display:flex;gap:16px;padding:15px 0;border-top:1px solid ${RULE}">${tick()}<div>
+    <div style="${SF(600, 19, IVORY, 'line-height:1.3')}">${main}</div>${detail ? `<div style="${SF(400, 12.5, BODY, 'line-height:1.45;margin-top:4px')}">${detail}</div>` : ''}</div></div>`;
+  nL.A = () => `${ground()}${block(90, lab('What it delivers') + head('One machine,<br>all of this.', 29) + `<div style="margin-top:28px">
+    ${point('Cool air, down to 16 °C', 'In every room.')}${point('Warm air, up to 30 °C', 'When the weather turns.')}
+    ${point('Chilled water, down to 7 °C')}${point('Hot water, up to 55 °C', 'About 570 liters an hour from a 5 TR machine.')}
+    ${point('Up to 40% less power*', 'Than a separate AC and geyser.')}${point('Only water inside your home', 'The refrigerant stays sealed outside.')}
+    ${point('3-year comprehensive warranty*', 'On the outdoor unit.')}<div style="border-top:1px solid ${RULE}"></div></div>`)}
+   ${abs('left:44px;right:40px;bottom:30px', `<div style="${SF(400, 9.5, MUTE, 'line-height:1.45')}">*Savings depend on how much cooling and hot water you use together. Warranty terms and conditions apply.</div>`)}`;
+  nR.A = () => `${ground()}${block(90, lab('Made for') + head('Wherever cooling<br>and hot water meet.', 29) + `<div style="margin-top:28px">
+    ${point('Homes', 'Bungalows, villas and apartments, from 1,500&nbsp;sq&nbsp;ft.')}${point('Hotels, resorts and spas')}${point('Hospitals')}
+    ${point('Offices', 'And commercial buildings.')}${point('Pharma, dairy and process plants')}${point('Barracks, messes and camps')}<div style="border-top:1px solid ${RULE}"></div></div>`)}
+   ${abs('left:44px;right:40px;bottom:52px;display:flex;align-items:center;gap:14px', `<div style="${SF(600, 13, M.ink, 'letter-spacing:.02em')}">Six models, 3 to 20 TR.<br><span style="font-weight:400;color:${BODY}">Tonnage and figures on the back.</span></div>
+     <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="${M.ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto"><path d="M4 12h15"/><path d="M14 6l6 6-6 6"/></svg>`)}`;
+  X.name = `Draft 2, ${M.name}`;
+  X.notes = `<b>Draft 2, from Dev’s notes:</b> the Apple-style tiles are gone. The doors’ insides are plain text pointers set light under the same serif headings.<br><br>
+   <b>Far left, what it delivers:</b> cool air to 16 °C, warm air to 30 °C, chilled water to 7 °C, hot water to 55 °C (570 liters an hour from 5 TR), up to 40% less power, only water inside, and the 3-year warranty.<br><br>
+   <b>Far right, made for:</b> homes, hotels, resorts and spas, hospitals, offices, plants, defence; and a pointer that the tonnage and figures for all six models are on the back.<br><br>
+   <b>The idea door</b> now reads: <i>“AVITOR chills, heats and saves power, all at the same time, producing 570 liters of hot water every hour.”</i> with <i>“From a 5 TR machine.”</i> below.
+   The middle (the four photographs and the delta), the cover and the back are unchanged.<br><br>
+   <b>Flags:</b> the warranty was only in the removed tiles, so it is now a pointer on the left. The back still lists “Made for” too (Dev said leave the back as it is).`;
+  X.notes += `<br><br><b>Round 12e:</b> the left door no longer says “The problem”: it opens on <i>“The insight · Every home needs two things. Cool air in the rooms, and hot water at the taps.”</i>
+   (the keynote’s own first line), which leads straight into <i>“The idea · AVITOR keeps the heat.”</i> Everything that isn’t a heading is set <b>light</b>: the thin SF Pro look of iOS 7–15, kept visible (pointers slightly larger in full ivory,
+   nothing tiny goes below regular). Set in Figtree Light until the upright SF Pro Display Light file arrives; the brand pack only has it in italic.
+   (Tried and dropped: SF Pro’s bold cut, Jost bold, EB Garamond, Fahkwang, Figtree medium.)`;
   X.blurb = `Draft 2: no tiles. Text pointers on both doors, in a bolder sans: what it delivers on the left, where it’s used on the right, “tonnage on the back”. New idea-door copy.`;
  }
  return X;

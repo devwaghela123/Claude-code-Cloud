@@ -127,3 +127,7 @@ strip, and **no picture of the outdoor unit: information only**. `node make_x.js
   (commas, never "and … and"). Type options compared in `out/avitor_sales20_type_options.png`. Printer file: `node make_x.js 20 sales press` →
   `out/avitor_sales20_PRINT.pdf` (outside and inside with 3 mm navy bleed, crop and crease marks, foil mask, finishing
   guide, spec sheet).
+- Round 12j: Dev went back to the Apple-tile version (18, rose gold; 19 gold) with draft 2's words: the doors now read
+  "The insight / Every home needs two things" and "AVITOR chills, heats and saves power, all at the same time, producing
+  570 liters of hot water every hour." on every version. Printer files for 18/19/20 (`node make_x.js <id> sales press`).
+  Gradient numbers print via SVG (Chrome boxes `background-clip:text` in PDFs).
