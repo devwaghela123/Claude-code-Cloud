@@ -16,3 +16,4 @@ One line per decision, newest first. Who decided in brackets. Details live in th
   Sales brochure doors: "Every property needs both, at once." | "One machine does both."
 - 2026-11-02 · Sales brochure cover line "Compact Hydronic System" set in wide engraved caps (Archivo, 125% width),
   Succession-style, not italic serif; "defence" added to Made for (Dev).
+- 2026-11-02 · Brochure photos graded (not regenerated): kitchen, living room, bath with the standard grade; warm floors with `--warm` (keeps the heat story). Raw originals in `print/brochure/assets/sales/raw/`; script `print/brochure/grade_photos.py` (Dev approved).
