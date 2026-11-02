@@ -3,6 +3,7 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-02
+- No notifications or proactive alerts, ever; Dev is always in the chat (Dev). → `CLAUDE.md`
 - Film 01 keeps "You pay twice" (the keynote's problem beat); the no-negatives rule is for print (Dev).
 - Render device reviewed: Ryzen 5 5500U laptop, integrated graphics, 16 GB. Use it to run the work (Modal, voice, AI video, editing, Remotion previews); heavy renders stay on Modal or the RTX 4060 PC. → `docs/RENDERS.md` "Devices"
 - Refrigerant is handled on site at the machine, not fully preloaded; the film says only "AVITOR keeps its gas outside, in the machine" (Dev).

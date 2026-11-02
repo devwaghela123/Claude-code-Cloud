@@ -16,3 +16,7 @@
   scripts, and every finished file. Concise, no fluff, no raw jargon dumps.
 - Where it goes: rules → this file or `docs/TASTE.md`; decisions → `docs/DECISIONS.md` (dated, one line each);
   research → `docs/research/<date>_<topic>.md` with sources; film plans → `docs/films/`; status → `HANDOFF.md`.
+
+## Notifications
+- Never send push notifications or "needs your review / done" alerts. Dev is always in the chat. Files go in the reply
+  only, never as proactive notifications.

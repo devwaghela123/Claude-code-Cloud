@@ -85,4 +85,6 @@ Raw frames for print stills: re-render at print size (≈3× the 1280 px frames)
 - **Dev's laptop** (Ryzen 5 5500U, 6 cores, integrated Radeon, 16 GB RAM, 512 GB SSD, Windows): good for driving Modal,
   ElevenLabs, AI-video sites, editing and Remotion previews. Not for Blender/Cycles (no supported GPU; CPU frames take
   minutes, a 100 s film would take days) or full Remotion renders of a whole film (hours, thermal throttling).
+- **1080p on the laptop:** keynote-style (Remotion) film yes, slowly: roughly 1–3 s a frame, so a 100 s film at 30 fps
+  is ~1–2.5 hours (double at 60 fps); measure with a 10 s test first. Blender photoreal: no (CPU only, days).
 - **Heavy renders:** Modal (≤ US$2.50 per job without asking) or the friend's RTX 4060 PC for Blender (OptiX).
