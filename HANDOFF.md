@@ -27,7 +27,7 @@ Branch: `claude/epic-gates-sf5b58` in `devwaghela123/Claude-code-Cloud`. Commit 
 
 ## Locked facts (use exactly)
 16 °C cool air · 30 °C warm air · 7 °C chilled water · 55 °C hot water · up to 40% less power (vs a separate AC + geyser)
-· 570 liters/hr hot water from a 5 TR unit · patent applied · six models 3–20 TR (3, 5, 8, 12, 18, 20) · 3-year warranty
+· 570 liters/hr hot water from a 5 TR unit · patent applied · seven models 3–20 TR (3, 5, 8, 10, 12, 16, 20) · 3-year warranty
 on the outdoor unit · only water inside the home (no gas). The machine's own lines: `film/edit/vo_lines.py`,
 `film/mg/src/Keynote.tsx` ("Cools your home. Heats your water." · "AVITOR stops you paying twice." · "Weather changes. AVITOR doesn't.").
 Don't name the parent (Zenith Universal) or holding company (JIVO) on marketing pieces; the product is AVITOR.
@@ -64,7 +64,7 @@ Don't name the parent (Zenith Universal) or holding company (JIVO) on marketing 
 - Overview `print/brochure/out/avitor_sales_overview.jpg`; boards and A3 mock-ups per colourway (BRIEF.md round 12).
 - Inside middle = four 1:1 photographs Dev generated in ChatGPT from `print/brochure/sales_image_prompts.md`
   (`assets/sales/*.jpg`, 1254 px = 300 dpi at 105 mm), the AVITOR delta where they meet; facts on the two doors.
-- Open: 18 TR and 20 TR figures (deck stops at 16 TR, which is dropped); confirm the 12 TR figures still hold.
+- The sales brochure no longer shows per-model figures (tonnages only), so 10 / 16 / 20 TR figures are not needed for it.
 - Next once Dev picks a metal: printer file with a foil mask (`v=press` path in avitor_x.html, add the mask page).
 
 ## Diwali gatefold 16 "An introduction" (chosen), going to print
@@ -102,7 +102,7 @@ Don't name the parent (Zenith Universal) or holding company (JIVO) on marketing 
 ## Other open items
 - Production build: 3 Apr vs 30 Apr BOM? ANIO 30D at ₹80,000 on 3 Apr (likely ₹8,000); electricals unpriced on 3 Apr.
 - 4-way valve: in the patent and tagged in the machine film, missing from both BOMs. Ask engineering.
-- Film VO v13 still says "Five models, 3 to 16 tons"; the Google Business text still says "Five models 3–16 TR". Both → six models, 3–20 TR.
+- **Model range is now seven: 3, 5, 8, 10, 12, 16, 20 TR** (Dev, 2 Nov). The sales brochure (18/19/20) is updated. Still saying "six": film VO v13 + models card (`film/edit/vo_lines.py`, `edit.py`, `patch_models.py`), keynote line m14t (`film/edit/mg_lines.py`), older brochure drafts, and the Google Business text ("Five models 3–16 TR").
 - ElevenLabs free plan is non-commercial: upgrade before the keynote goes public.
 - Cards for Seema Jadhav / project@ not made. Dev's local copy of the contact site needs a `git pull`.
 - An old GitHub token was pasted in chat once: make sure it was revoked.

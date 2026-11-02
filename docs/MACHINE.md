@@ -74,7 +74,7 @@ Bill impact reference: `materials/09_bom_and_loads/4BHK_electrical_load.xlsx` (c
 ACs 9.5 kW connected; 4 geysers 8 kW) — the geysers' 8 kW is what AVITOR's recovered heat replaces.
 
 ## 6. Product range and claims
-Six models 3–20 TR (3, 5, 8, 12, 18, 20). 16 / 30 / 7 / 55 °C. 570 L/hr hot water from 5 TR. Up to 40% less power vs AC + geyser.
+Seven models 3–20 TR (3, 5, 8, 10, 12, 16, 20) — corrected by Dev on 2 Nov 2026. 16 / 30 / 7 / 55 °C. 570 L/hr hot water from 5 TR. Up to 40% less power vs AC + geyser.
 3-year warranty on the outdoor unit. Patent applied (Form 2 complete spec, "Hydronic chiller system and control method for
 simultaneous heating and cooling"). Segments in the keynote: bungalows, penthouses, row houses, hotels, hospitals (VO also:
 offices, industry, defence).

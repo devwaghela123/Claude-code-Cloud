@@ -39,7 +39,7 @@ cards, contact site, brochures). Read this before proposing anything creative. F
   never one by one, which suggests it can't do them together.
 - Show it fits everywhere: Indian building types (bungalows, penthouses, row houses, flats, hotels, hospitals).
 - Many short countdown timers, one per topic, small circle top-right, subtle — to hold attention.
-- End card: "Patent applied", the two office numbers, the 7th-floor address. Six models, 3–20 TR.
+- End card: "Patent applied", the two office numbers, the 7th-floor address. Seven models, 3–20 TR (3, 5, 8, 10, 12, 16, 20).
 
 ## Words: what we say and don't say
 - Don't explain the technology publicly (no "how it converts heat"); don't mention servicing.
