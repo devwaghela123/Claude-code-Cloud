@@ -88,3 +88,11 @@ Raw frames for print stills: re-render at print size (≈3× the 1280 px frames)
 - **1080p on the laptop:** keynote-style (Remotion) film yes, slowly: roughly 1–3 s a frame, so a 100 s film at 30 fps
   is ~1–2.5 hours (double at 60 fps); measure with a 10 s test first. Blender photoreal: no (CPU only, days).
 - **Heavy renders:** Modal (≤ US$2.50 per job without asking) or the friend's RTX 4060 PC for Blender (OptiX).
+
+## Rendering on Dev's laptop (2 Nov 2026)
+- This cloud session can't reach the laptop (AnyDesk is for Dev only; Remote Control folders attach only from Mac/Linux).
+- Way to render there: run **Claude Code on the laptop itself** (Claude desktop app, or `claude` in a terminal in the
+  cloned repo). That local session runs the render scripts; this one plans and writes them. GitHub is the hand-off.
+- Laptop setup: Git, Node 22, Python 3, ffmpeg; clone `devwaghela123/Claude-code-Cloud`, branch `claude/epic-gates-sf5b58`.
+- AnyDesk for Dev's own remote use: "Full access" profile + unattended access with a strong password and 2FA,
+  restricted to his own AnyDesk ID.
