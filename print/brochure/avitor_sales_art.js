@@ -77,7 +77,7 @@ function sales(id, metal, draft = 1) {
   C1out: () => `${ground()}${strip('right:30px;top:0;bottom:0')}
    ${mid(96, lab('Smart Hydronic System', 'letter-spacing:.34em'))}
    ${mid(330, `<img src="${WM_W}" style="width:250px">`)}
-   ${mid(410, `<div style="font-family:F;font-style:italic;font-variation-settings:'opsz' 72;font-size:22px;line-height:1.4;color:${IVORY}">Cooling, heating and hot water.<br>One machine.<br>Compact Hydronic System.</div>`)}
+   ${mid(410, `<div style="font-family:F;font-style:italic;font-variation-settings:'opsz' 72;font-size:22px;line-height:1.4;color:${IVORY}">Compact Hydronic System.</div>`)}
    ${mid(766, lab('Patent applied', `color:${MUTE};font-size:9.5px`))}`,
   // the doors, read with the book open: L-out on the left, R-out on the right, the seam between them
   Lout: () => `${ground()}${strip('right:0;top:0;bottom:0', 5)}
@@ -115,7 +115,7 @@ function sales(id, metal, draft = 1) {
  });
  X.notes = `<b>The brief:</b> a sales brochure for the new product, built from the 12 October deck but written for paper, not a shrunk copy of the slides.
   Deepest navy that still reads blue (${NAVY}), a ${M.name} strip, and <b>no picture of the outdoor unit</b>: information only.<br><br>
-  <b>How it opens:</b> the cover is the wordmark and one line, <i>“Cooling, heating and hot water. One machine.”</i>, with a ${M.name} foil strip on the opening edge.
+  <b>How it opens:</b> the cover is the wordmark and one line, <i>“Compact Hydronic System.”</i>, with a ${M.name} foil strip on the opening edge.
   Open the book and the doors are the argument: <b>Every home needs two things</b> | <b>AVITOR keeps the heat</b>, meeting at a second foil strip.
   Part the doors and the middle is the home in <b>four photographs</b> (a 210 mm square of four 105 mm squares), the AVITOR delta where they meet:
   hot water at the kitchen tap under cool air · cool air in the living room · warm floors and warm air · a hot shower and jacuzzi with cool air above.
@@ -163,7 +163,7 @@ function sales(id, metal, draft = 1) {
     ['Proof', 'One hard proof on the real stock, laminated, foiled, creased and folded, before the run. Check the navy reads blue, not black.'],
     ['Contact', 'Dev Waghela · dev@jivoscs.com'],
    ],
-   copy: `<b>Cover:</b> SMART HYDRONIC SYSTEM · AVITOR · Cooling, heating and hot water. One machine. Compact Hydronic System. · PATENT APPLIED<br>
+   copy: `<b>Cover:</b> SMART HYDRONIC SYSTEM · AVITOR · Compact Hydronic System. · PATENT APPLIED<br>
     <b>Left door (outside):</b> THE INSIGHT · Every home needs two things. · Cool air in the rooms, and hot water at the taps. · Cooling takes heat out of a room. Hot water needs heat put in. One can feed the other.<br>
     <b>Right door (outside):</b> THE IDEA · AVITOR keeps the heat. · AVITOR chills, heats and saves power, all at the same time, producing 570 liters of hot water every hour. · From a 5 TR machine. · Patent applied for the design and the control method.<br>
 ${draft == 2 ? `<b>Inside left:</b> WHAT IT DELIVERS · One machine, all of this. · Cool air, down to 16 °C · Warm air, up to 30 °C · Chilled water, down to 7 °C · Hot water, up to 55 °C · Up to 40% less power* · Only water inside your home · 3-year comprehensive warranty* · footnote<br>` : `<b>Inside left (tiles):</b> 24×7 · Cooling and hot water, together · Anti-corrosive coil · Alerts on your phone · Cooling + heating, all simultaneously · 3-year comprehensive warranty* · Twin built-in pumps · Safe mode, not breakdown<br>`}
