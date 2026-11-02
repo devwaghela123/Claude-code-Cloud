@@ -83,7 +83,7 @@ function sales(id, metal, draft = 1) {
    ${block(250, lab('The problem') + head('Every home<br>pays twice.') + body('An air conditioner takes the heat out of your rooms and throws it into the street. Then a geyser burns more electricity to make heat all over again.<br><br>Two machines. Two bills. The same heat, paid for twice.', 'margin-top:26px'), 44, 60)}`,
   Rout: () => `${ground()}${strip('left:0;top:0;bottom:0', 5)}
    ${block(250, lab('The idea') + head('AVITOR keeps<br>the heat.') + body('One outdoor unit cools every room, and moves the heat it takes out of them into your hot water.<br><br>What used to be thrown away now comes out of your taps.', 'margin-top:26px'), 60, 40)}
-   ${abs('left:60px;right:40px;bottom:60px', body('Patent applied for the design and the control method.', `color:${MUTE};font-size:11px`))}`,
+   `,
   // inside: information on the two doors, the home in four photographs across the middle, the symbol where they meet
   // the two doors' insides: the features as tiles, the way the deck's feature slide sets them (the delta is in the middle of the spread)
   Lin: () => `${ground()}
@@ -136,7 +136,7 @@ function sales(id, metal, draft = 1) {
   nR.B = () => `${ground()}${strip('left:0;top:0;bottom:0', 5)}
    ${block(250, lab('The idea') + head('One machine<br>does both.') + `<div style="${SF(500, 15.5, IVORY, 'line-height:1.55;margin-top:26px')}">AVITOR chills, heats and saves power, all at the same time, producing 570 liters of hot water every hour.</div>` +
      body('From a 5 TR machine.', `margin-top:8px;font-size:11px;color:${MUTE}`), 60, 40)}
-   ${abs('left:60px;right:40px;bottom:60px', body('Patent applied for the design and the control method.', `color:${MUTE};font-size:11px`))}`;
+   `;
  }
  // printer data, every version
  {
@@ -164,7 +164,7 @@ function sales(id, metal, draft = 1) {
    ],
    copy: `<b>Cover:</b> SMART HYDRONIC SYSTEM · AVITOR · PATENT APPLIED<br>
     <b>Left door (outside):</b> THE INSIGHT · Every property needs both, at once. · Cool air in the bedrooms. Hot water in the bathrooms and the kitchen. Warmth when the weather turns. · Most properties do this with two or more machines: one to cool, another to heat. Each needs its own power, space, piping and upkeep.<br>
-    <b>Right door (outside):</b> THE IDEA · One machine does both. · AVITOR chills, heats and saves power, all at the same time, producing 570 liters of hot water every hour. · From a 5 TR machine. · Patent applied for the design and the control method.<br>
+    <b>Right door (outside):</b> THE IDEA · One machine does both. · AVITOR chills, heats and saves power, all at the same time, producing 570 liters of hot water every hour. · From a 5 TR machine.<br>
 ${draft == 2 ? `<b>Inside left:</b> WHAT IT DELIVERS · One machine, all of this. · Cool air, down to 16 °C · Warm air, up to 30 °C · Chilled water, down to 7 °C · Hot water, up to 55 °C · Up to 40% less power* · No gas, only water inside your home · 3-year comprehensive warranty* · footnote<br>` : `<b>Inside left (tiles):</b> 24×7 · Cooling and hot water, together · Anti-corrosive coil · Alerts on your phone · Cooling + heating, all simultaneously · 3-year comprehensive warranty* · Twin built-in pumps · Safe mode, not breakdown<br>`}
 
     <b>Inside centre:</b> four photographs (Hot tap, cool air · Cool air, every room · Warm floors, warm air · Hot shower, cool air) and the AVITOR symbol<br>
