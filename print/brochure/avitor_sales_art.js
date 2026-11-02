@@ -77,7 +77,7 @@ function sales(id, metal, draft = 1) {
   C1out: () => `${ground()}${strip('right:30px;top:0;bottom:0')}
    ${mid(96, lab('Smart Hydronic System', 'letter-spacing:.34em'))}
    ${mid(330, `<img src="${WM_W}" style="width:250px">`)}
-   ${mid(410, `<div style="font-family:F;font-style:italic;font-variation-settings:'opsz' 72;font-size:22px;line-height:1.4;color:${IVORY}">Cooling, heating and hot water.<br>One machine with<br>Compact Hydronic System.</div>`)}
+   ${mid(410, `<div style="font-family:F;font-style:italic;font-variation-settings:'opsz' 72;font-size:22px;line-height:1.4;color:${IVORY}">Cooling, heating and hot water.<br>One machine.<br>Compact Hydronic System.</div>`)}
    ${mid(766, lab('Patent applied', `color:${MUTE};font-size:9.5px`))}`,
   // the doors, read with the book open: L-out on the left, R-out on the right, the seam between them
   Lout: () => `${ground()}${strip('right:0;top:0;bottom:0', 5)}
@@ -106,7 +106,7 @@ function sales(id, metal, draft = 1) {
    ${tile(0, 678, 2, 104, 'linear-gradient(135deg,#17305e,#0f2146)', `<div style="display:flex;align-items:center;gap:16px;justify-content:center">${icon('drop', '#5aa2ff', 30, '')}<div style="${SF(600, 17, '#fff', 'text-align:left')}">Only water inside your home</div></div>`)}
    ${abs('left:22px;right:22px;bottom:20px', `<div style="${SF(400, 9.5, MUTE, 'line-height:1.45')}">*Savings depend on how much cooling and hot water you use together. Warranty terms and conditions apply.</div>`)}`,
   // back cover: B-view, between R-out and C1-out: the six models, who it's for, how to reach us
-  C2out: () => `${ground()}${block(170, lab('Specifications') + head('Available in<br>3, 5, 8, 12, 18<br>and 20 TR.', 27))}
+  C2out: () => `${ground()}${block(150, lab('Specifications') + head('Available in six models.', 24) + `<div style="display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border-top:1px solid ${RULE}">${[3, 5, 8, 12, 18, 20].map((n, i) => `<div style="padding:14px 0 12px ${i % 3 ? '16px' : '0'};border-bottom:1px solid ${RULE};${i % 3 ? `border-left:1px solid ${RULE};` : ''}"><span style="font-family:F;font-variation-settings:'opsz' 72;font-weight:300;font-size:34px;line-height:1;color:${IVORY}">${n}</span><span style="${SF(400, 11, M.ink, 'margin-left:5px;letter-spacing:.14em')}">TR</span></div>`).join('')}</div>` + body('TR = Tons of Refrigeration', `margin-top:12px;font-size:10.5px;color:${IVORY};opacity:.38;letter-spacing:.02em`))}
     ${block(440, lab('Made for') + body('Homes from 1,500 sq ft · hotels, resorts and spas · hospitals · offices · pharma, dairy and process plants · barracks and camps.', 'margin-top:10px;font-size:12px'))}
     ${PRESS ? '' : abs('left:44px;right:40px;top:622px;height:1px;background:' + M.strip.replace('180deg', '90deg'))}
     ${abs('left:44px;right:40px;top:646px;display:flex;gap:16px;align-items:center', `<div style="width:80px;height:80px;background:${IVORY};border-radius:6px;padding:7px;flex:0 0 auto"><img src="assets/qr.svg" style="width:100%;display:block"></div>
@@ -163,14 +163,14 @@ function sales(id, metal, draft = 1) {
     ['Proof', 'One hard proof on the real stock, laminated, foiled, creased and folded, before the run. Check the navy reads blue, not black.'],
     ['Contact', 'Dev Waghela · dev@jivoscs.com'],
    ],
-   copy: `<b>Cover:</b> SMART HYDRONIC SYSTEM · AVITOR · Cooling, heating and hot water. One machine with Compact Hydronic System. · PATENT APPLIED<br>
+   copy: `<b>Cover:</b> SMART HYDRONIC SYSTEM · AVITOR · Cooling, heating and hot water. One machine. Compact Hydronic System. · PATENT APPLIED<br>
     <b>Left door (outside):</b> THE INSIGHT · Every home needs two things. · Cool air in the rooms, and hot water at the taps. · Cooling takes heat out of a room. Hot water needs heat put in. One can feed the other.<br>
     <b>Right door (outside):</b> THE IDEA · AVITOR keeps the heat. · AVITOR chills, heats and saves power, all at the same time, producing 570 liters of hot water every hour. · From a 5 TR machine. · Patent applied for the design and the control method.<br>
 ${draft == 2 ? `<b>Inside left:</b> WHAT IT DELIVERS · One machine, all of this. · Cool air, down to 16 °C · Warm air, up to 30 °C · Chilled water, down to 7 °C · Hot water, up to 55 °C · Up to 40% less power* · Only water inside your home · 3-year comprehensive warranty* · footnote<br>` : `<b>Inside left (tiles):</b> 24×7 · Cooling and hot water, together · Anti-corrosive coil · Alerts on your phone · Cooling + heating, all simultaneously · 3-year comprehensive warranty* · Twin built-in pumps · Safe mode, not breakdown<br>`}
 
     <b>Inside centre:</b> four photographs (Hot tap, cool air · Cool air, every room · Warm floors, warm air · Hot shower, cool air) and the AVITOR symbol<br>
     ${draft == 2 ? `<b>Inside right:</b> MADE FOR · Wherever cooling and hot water meet. · Homes · Hotels, resorts and spas · Hospitals · Offices, and commercial buildings · Pharma, dairy and process plants · Barracks, messes and camps · Six models, 3 to 20 TR. Tonnage and figures on the back.<br>` : `<b>Inside right (tiles):</b> Up to 40% less power*, than a separate AC and geyser · Down to 16 °C cool air · Up to 30 °C warm air · Down to 7 °C chilled water · Up to 55 °C hot water · Only water inside your home · footnote<br>`}
-    <b>Back:</b> SPECIFICATIONS · Available in 3, 5, 8, 12, 18 and 20 TR. · MADE FOR · QR (www.jivoscs.com) · address · Tel: +91 98201 12340 | +91 91526 13999`,
+    <b>Back:</b> SPECIFICATIONS · Available in six models: 3 / 5 / 8 / 12 / 18 / 20 TR (grid) · TR = Tons of Refrigeration · MADE FOR · QR (www.jivoscs.com) · address · Tel: +91 98201 12340 | +91 91526 13999`,
    open: `1. <b>18 TR and 20 TR figures</b> are “on request” in the table until engineering sends them; confirm the 12 TR figures still hold.<br>
     2. <b>Photographs</b> are 1254 px, about 300 dpi at 105 mm: fine. Larger originals, if ChatGPT can give them, would be sharper still.<br>
     3. <b>QR</b> opens the team contacts page; switch to card.jivoscs.com when that domain is live.<br>
