@@ -77,7 +77,7 @@ function sales(id, metal, draft = 1) {
   C1out: () => `${ground()}${strip('right:30px;top:0;bottom:0')}
    ${mid(96, lab('Smart Hydronic System', 'letter-spacing:.34em'))}
    ${mid(330, `<img src="${WM_W}" style="width:250px">`)}
-   ${mid(410, `<div style="font-family:F;font-style:italic;font-variation-settings:'opsz' 72;font-size:22px;line-height:1.4;color:${IVORY}">Compact Hydronic System.</div>`)}
+   ${mid(408, `<div style="font-family:AVX;font-stretch:125%;font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:${IVORY}">Compact Hydronic System</div>`)}
    ${mid(766, lab('Patent applied', `color:${MUTE};font-size:9.5px`))}`,
   // the doors, read with the book open: L-out on the left, R-out on the right, the seam between them
   Lout: () => `${ground()}${strip('right:0;top:0;bottom:0', 5)}
@@ -107,7 +107,7 @@ function sales(id, metal, draft = 1) {
    ${abs('left:22px;right:22px;bottom:20px', `<div style="${SF(400, 9.5, MUTE, 'line-height:1.45')}">*Savings depend on how much cooling and hot water you use together. Warranty terms and conditions apply.</div>`)}`,
   // back cover: B-view, between R-out and C1-out: the seven models, who it's for, how to reach us
   C2out: () => `${ground()}${block(150, lab('Specifications') + head('Available in seven models.', 24) + `<div style="display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;border-top:1px solid ${RULE}">${[3, 5, 8, 10, 12, 16, 20].map((n, i) => `<div style="padding:14px 0 12px ${i % 4 ? '12px' : '0'};border-bottom:1px solid ${RULE};${i % 4 ? `border-left:1px solid ${RULE};` : ''}"><span style="font-family:F;font-variation-settings:'opsz' 72;font-weight:300;font-size:30px;line-height:1;color:${IVORY}">${n}</span><span style="${SF(400, 11, M.ink, 'margin-left:5px;letter-spacing:.14em')}">TR</span></div>`).join('')}</div>` + body('TR = Tons of Refrigeration', `margin-top:12px;font-size:10.5px;color:${IVORY};opacity:.38;letter-spacing:.02em`))}
-    ${block(440, lab('Made for') + body('Homes from 1,500 sq ft · hotels, resorts and spas · hospitals · offices · pharma, dairy and process plants · barracks and camps.', 'margin-top:10px;font-size:12px'))}
+    ${block(440, lab('Made for') + body('Homes from 1,500 sq ft · hotels, resorts and spas · hospitals · offices · pharma, dairy and process plants · barracks, camps and defence.', 'margin-top:10px;font-size:12px'))}
     ${PRESS ? '' : abs('left:44px;right:40px;top:622px;height:1px;background:' + M.strip.replace('180deg', '90deg'))}
     ${abs('left:44px;right:40px;top:646px;display:flex;gap:16px;align-items:center', `<div style="width:80px;height:80px;background:${IVORY};border-radius:6px;padding:7px;flex:0 0 auto"><img src="assets/qr.svg" style="width:100%;display:block"></div>
       ${body(`<span style="color:${IVORY}">See it work, or talk to us.</span><br>www.jivoscs.com`, 'font-size:12px')}`)}
@@ -132,10 +132,10 @@ function sales(id, metal, draft = 1) {
  {
   const nR = X.root.kids[1].node.kids[0].node, nL = X.root.kids[0].node;
   nL.B = () => `${ground()}${strip('right:0;top:0;bottom:0', 5)}
-   ${block(250, lab('The insight') + head('Every home needs<br>two things.') + `<div style="${SF(500, 15.5, IVORY, 'line-height:1.55;margin-top:26px')}">Cool air in the rooms, and hot water at the taps.</div>` +
-     body('Cooling takes heat out of a room. Hot water needs heat put in. One can feed the other.', 'margin-top:14px'), 44, 60)}`;
+   ${block(250, lab('The insight') + head('Every property<br>needs both, at once.') + `<div style="${SF(500, 15.5, IVORY, 'line-height:1.55;margin-top:26px')}">Cool air in the bedrooms. Hot water in the bathrooms and the kitchen. Warmth when the weather turns.</div>` +
+     body('Most properties do this with two or more machines: one to cool, another to heat. Each needs its own power, space, piping and upkeep.', 'margin-top:14px'), 44, 60)}`;
   nR.B = () => `${ground()}${strip('left:0;top:0;bottom:0', 5)}
-   ${block(250, lab('The idea') + head('AVITOR keeps<br>the heat.') + `<div style="${SF(500, 15.5, IVORY, 'line-height:1.55;margin-top:26px')}">AVITOR chills, heats and saves power, all at the same time, producing 570 liters of hot water every hour.</div>` +
+   ${block(250, lab('The idea') + head('One machine<br>does both.') + `<div style="${SF(500, 15.5, IVORY, 'line-height:1.55;margin-top:26px')}">AVITOR chills, heats and saves power, all at the same time, producing 570 liters of hot water every hour.</div>` +
      body('From a 5 TR machine.', `margin-top:8px;font-size:11px;color:${MUTE}`), 60, 40)}
    ${abs('left:60px;right:40px;bottom:60px', body('Patent applied for the design and the control method.', `color:${MUTE};font-size:11px`))}`;
  }
@@ -163,9 +163,9 @@ function sales(id, metal, draft = 1) {
     ['Proof', 'One hard proof on the real stock, laminated, foiled, creased and folded, before the run. Check the navy reads blue, not black.'],
     ['Contact', 'Dev Waghela · dev@jivoscs.com'],
    ],
-   copy: `<b>Cover:</b> SMART HYDRONIC SYSTEM · AVITOR · Compact Hydronic System. · PATENT APPLIED<br>
-    <b>Left door (outside):</b> THE INSIGHT · Every home needs two things. · Cool air in the rooms, and hot water at the taps. · Cooling takes heat out of a room. Hot water needs heat put in. One can feed the other.<br>
-    <b>Right door (outside):</b> THE IDEA · AVITOR keeps the heat. · AVITOR chills, heats and saves power, all at the same time, producing 570 liters of hot water every hour. · From a 5 TR machine. · Patent applied for the design and the control method.<br>
+   copy: `<b>Cover:</b> SMART HYDRONIC SYSTEM · AVITOR · COMPACT HYDRONIC SYSTEM (wide engraved caps) · PATENT APPLIED<br>
+    <b>Left door (outside):</b> THE INSIGHT · Every property needs both, at once. · Cool air in the bedrooms. Hot water in the bathrooms and the kitchen. Warmth when the weather turns. · Most properties do this with two or more machines: one to cool, another to heat. Each needs its own power, space, piping and upkeep.<br>
+    <b>Right door (outside):</b> THE IDEA · One machine does both. · AVITOR chills, heats and saves power, all at the same time, producing 570 liters of hot water every hour. · From a 5 TR machine. · Patent applied for the design and the control method.<br>
 ${draft == 2 ? `<b>Inside left:</b> WHAT IT DELIVERS · One machine, all of this. · Cool air, down to 16 °C · Warm air, up to 30 °C · Chilled water, down to 7 °C · Hot water, up to 55 °C · Up to 40% less power* · Only water inside your home · 3-year comprehensive warranty* · footnote<br>` : `<b>Inside left (tiles):</b> 24×7 · Cooling and hot water, together · Anti-corrosive coil · Alerts on your phone · Cooling + heating, all simultaneously · 3-year comprehensive warranty* · Twin built-in pumps · Safe mode, not breakdown<br>`}
 
     <b>Inside centre:</b> four photographs (Hot tap, cool air · Cool air, every room · Warm floors, warm air · Hot shower, cool air) and the AVITOR symbol<br>
