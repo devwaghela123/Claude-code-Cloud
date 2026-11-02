@@ -1,0 +1,144 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- AVITOR tri-fold drafts 09 / 10 / 11. One A4 sheet, letter fold, no die, no foil, no lamination, no assembly.
+     ?d=09|10|11            review board for one draft (folding sequence, 3D view, notes)
+     ?v=overview            the three side by side, with the cost comparison
+     ?d=..&v=print          print-at-home mock-up: 2 pages, A4 landscape, outside then inside (duplex, then fold)
+     Built by make_trifold.js. Artwork in avitor_trifold_art.js (4 px per mm). -->
+<style>
+@font-face{font-family:H;src:url(../stickers/fonts/Archivo-800-semi-expanded.ttf)}
+@font-face{font-family:L;src:url(../stickers/fonts/Archivo-600-semi-expanded.ttf)}
+@font-face{font-family:T;src:url(../stickers/fonts/Inter-400-normal.ttf)}
+@font-face{font-family:TB;src:url(../stickers/fonts/Inter-600-normal.ttf)}
+@font-face{font-family:F;src:url(fonts/Fraunces.ttf);font-style:normal}
+@font-face{font-family:F;src:url(fonts/Fraunces-Italic.ttf);font-style:italic}
+@font-face{font-family:HW;src:url(fonts/HomemadeApple-Regular.ttf)}
+@font-face{font-family:SIG;src:url(fonts/MrsSaintDelafield-Regular.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:T;color:#141210}
+body.board{background:radial-gradient(circle at 30% 10%,#e8e4dd,#cdc7be 85%);position:relative;overflow:hidden}
+.k{font-family:L;font-size:11px;letter-spacing:.32em;text-transform:uppercase}
+.cap{position:absolute;font-family:L;font-size:19px;letter-spacing:.18em;text-transform:uppercase;color:#4a4a4a}
+.cap b{color:#111;font-family:H;letter-spacing:.06em}
+.st{position:absolute;font-family:L;font-size:16px;letter-spacing:.18em;text-transform:uppercase;color:#4a4a4a}
+.note{position:absolute;font-size:20px;line-height:1.55;color:#3b3b3b}
+.note b{font-family:TB;color:#111}
+.face{position:absolute;top:0;height:840px;overflow:hidden}
+.sh{box-shadow:0 30px 60px rgba(0,0,0,.24),0 5px 12px rgba(0,0,0,.14)}
+.scene{position:absolute;perspective:3400px}
+.p3{position:absolute;top:0;height:840px;transform-style:preserve-3d}
+.f3{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden}
+.f3.b{transform:rotateY(180deg)}
+@page{size:297mm 210mm;margin:0}
+.page{position:relative;width:297mm;height:210mm;overflow:hidden;break-after:page;background:#fff}
+table.cost{border-collapse:collapse;font-size:19px;line-height:1.4}
+table.cost td,table.cost th{padding:14px 26px 14px 0;border-top:1px solid #b9b2a7;text-align:left;vertical-align:top}
+table.cost th{font-family:L;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#4a4a4a;font-weight:normal}
+</style></head><body>
+<script src="avitor_trifold_art.js"></script>
+<script>
+const Q = new URLSearchParams(location.search), V = Q.get('v') || 'board', D = DRAFTS[Q.get('d') || '09'];
+const px = mm => mm * PX;
+const face = (d, f, x, w, extra = '') => `<div class="face" style="left:${x}px;width:${w}px;${extra}">${d[f]()}</div>`;
+const crease = x => `<div style="position:absolute;left:${x - 14}px;top:0;width:28px;height:840px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.07) 48%,rgba(255,255,255,.18) 52%,rgba(0,0,0,0))"></div>`;
+
+// ---- folding states, drawn as the reader sees them
+function closed(d) {
+ const {L, M, R} = d.W;
+ return `<div style="position:relative;width:${px(M)}px;height:840px" class="sh">
+  ${face(d, 'Rout', px(M - R), px(R))}
+  ${face(d, 'Lout', 0, px(L), L < M ? 'box-shadow:6px 0 10px rgba(0,0,0,.22)' : '')}</div>`}
+function open1(d) {
+ const {L, M, R} = d.W;
+ return `<div style="position:relative;width:${px(L + M)}px;height:840px">
+  <div class="sh" style="position:absolute;left:0;top:0;width:${px(L + M)}px;height:840px"></div>
+  <div class="face" style="left:${px(L)}px;width:${px(M - R)}px"><div style="position:absolute;left:0;top:0;width:${px(M)}px;height:840px">${d.Min()}</div></div>
+  ${face(d, 'Lin', 0, px(L))}${face(d, 'Rout', px(L + M - R), px(R), 'box-shadow:-5px 0 9px rgba(0,0,0,.16)')}${crease(px(L))}</div>`}
+function open2(d) {
+ const {L, M, R} = d.W;
+ return `<div class="sh" style="position:relative;width:${px(L + M + R)}px;height:840px">
+  ${face(d, 'Lin', 0, px(L))}${face(d, 'Min', px(L), px(M))}${face(d, 'Rin', px(L + M), px(R))}${crease(px(L))}${crease(px(L + M))}</div>`}
+function back(d) {return `<div class="sh" style="position:relative;width:${px(d.W.M)}px;height:840px">${face(d, 'Mout', 0, px(d.W.M))}</div>`}
+
+// ---- the sheet half open, in 3D: L swung toward the reader, R half way
+function view3d(d, aL = 32, aR = 62, rig = 'rotateX(9deg) rotateY(-16deg)', sc = 1) {
+ const {L, M, R} = d.W, shade = a => `<div class="f3" style="background:rgba(30,20,10,${(a / 260).toFixed(3)});pointer-events:none"></div>`;
+ return `<div class="scene" style="left:0;top:0;width:${px(L + M + R)}px;height:840px;transform:scale(${sc});transform-origin:0 0">
+  <div style="position:absolute;left:${px(L)}px;top:0;width:${px(M)}px;height:840px;transform-style:preserve-3d;transform:${rig}">
+   <div class="f3" style="box-shadow:0 40px 80px rgba(0,0,0,.25)">${d.Min()}</div><div class="f3 b">${d.Mout()}</div>
+   <div class="p3" style="left:${px(M)}px;width:${px(R)}px;transform-origin:0 50%;transform:rotateY(-${aR}deg)">
+    <div class="f3">${d.Rin()}${shade(aR * 0.7)}</div><div class="f3 b">${d.Rout()}</div></div>
+   <div class="p3" style="left:${-px(L)}px;width:${px(L)}px;transform-origin:100% 50%;transform:rotateY(${aL}deg)">
+    <div class="f3">${d.Lin()}${shade(aL * 0.4)}</div><div class="f3 b">${d.Lout()}</div></div>
+  </div></div>`}
+
+const NOTES = {
+ '09': `<b>What it is:</b> concept 08, the one you chose, as one sheet. No sleeve, no flap to die-cut, no foil, nothing to slide in by hand.<br><br>
+  <b>How it reads:</b> the cover is 15 mm short, so the tucked panel shows as an ivory edge with three dots (the job the pull card’s flap did).
+  Cover: <i>“We are introducing a machine which”</i> · <i>“This Diwali, we made something.”</i> Open it: <b>Heats. Chills. Saves power.</b> facing
+  <b>“Are you getting it?”</b> (the keynote line Jivo kept). Open the last fold: <b>That’s one machine.</b>, the wordmark, the machine. Back: the Diwali wish and the numbers.<br><br>
+  <b>Why it still feels premium:</b> the black is printed on uncoated board, so it comes out matte, close to soft-touch, for free. The gold is ink, not foil.
+  Panels 90 / 105 / 102 mm, closed 105 × 210 mm.`,
+ '10': `<b>The insight:</b> every Indian home has one argument that never ends: the AC. Our four locked numbers are four people in that home.
+  Riya wants <b>16°</b>, Dadi wants <b>30°</b>, Mummy wants <b>55°</b> water for the Diwali snan, Papa wants the bill <b>40%</b> lower.<br><br>
+  <b>How it reads:</b> the cover is Papa’s note on the fridge: <i>“Nobody touch the AC.”</i> Each fold is the next voice. The tucked flap ends on
+  <b>“And Papa?”</b>, so the last fold opens on his line, and then the answer: <b>“This Diwali, everyone’s right.”</b> One machine, every room its own temperature,
+  hot water at the same time (the film’s own line, v07).<br><br>
+  <b>Why it works:</b> the product is told only through people, and the joke is one everyone in the box will recognise from their own home. No illustration, no spec list.
+  Panels 100 / 100 / 97 mm, closed 100 × 210 mm.<br><br>
+  <b>Optional, ₹2–3 a card:</b> Papa’s note as a real printed sticky note stuck on the cover. It’s the one thing people will peel off and keep.`,
+ '11': `<b>The insight:</b> in India you tell the people close to you good news yourself, before the world hears it. Being told first feels like trust.<br><br>
+  <b>The making is the idea:</b> it’s printed on a digital press, so every card carries <b>its reader’s name</b> (cover, letter, invitation) and
+  <b>its own number</b>, “No. 027 / 300”: the first 300 people to know. Variable data costs nothing extra on a digital press; it just needs the guest list as a spreadsheet.<br><br>
+  <b>How it reads:</b> cover: <i>“Rajesh ji, before anyone else.”</i> Open it: a short letter from the family, facing <b>“Here it is. →”</b>.
+  Open the last fold: <i>“We call it”</i> AVITOR, and the machine. Back: a private preview, <i>“come and see it run, with your family, before the launch”</i>, signed by Jayesh and Smeet.<br><br>
+  The cover is kumkum red with the name in cream: the one card in the Diwali box addressed to them. Folded in three like a real letter, because it is one. Panels 100 / 100 / 97 mm, closed 100 × 210 mm.`,
+};
+
+function board(d) {
+ const {L, M, R} = d.W, x1 = 100, x2 = x1 + px(M) + 90, x3 = x2 + px(L + M) + 90;
+ document.body.className = 'board';
+ document.body.style.cssText = `width:${x3 + px(L + M + R) + 100}px;height:2240px`;
+ return `<div class="cap" style="left:100px;top:62px"><b>AVITOR tri-fold</b> &nbsp;—&nbsp; draft ${d.id}: “${d.name}”</div>
+  <div class="cap" style="left:100px;top:98px;font-size:16px;color:#666">One A4 sheet, letter fold · closed ${M} × 210 mm · 300 gsm uncoated board, digital print both sides · no die, no foil, no lamination, no assembly · draft</div>
+  <div class="st" style="left:${x1}px;top:190px">① In the box</div><div style="position:absolute;left:${x1}px;top:240px">${closed(d)}</div>
+  <div class="st" style="left:${x2}px;top:190px">② Open the cover</div><div style="position:absolute;left:${x2}px;top:240px">${open1(d)}</div>
+  <div class="st" style="left:${x3}px;top:190px">③ Open the last fold</div><div style="position:absolute;left:${x3}px;top:240px">${open2(d)}</div>
+  <div class="st" style="left:${x1}px;top:1190px">④ The back</div><div style="position:absolute;left:${x1}px;top:1240px">${back(d)}</div>
+  <div class="st" style="left:${x2}px;top:1190px">⑤ In the hand</div><div style="position:absolute;left:${x2 + 60}px;top:1250px;width:1200px;height:900px">${view3d(d, 24, 40, 'rotateX(8deg) rotateY(-12deg)', 0.92)}</div>
+  <div class="st" style="left:${x3 + 380}px;top:1190px">How it reads, and why</div>
+  <div class="note" style="left:${x3 + 380}px;top:1240px;width:${px(L + M + R) - 380}px">${NOTES[d.id]}</div>`}
+
+function overview() {
+ document.body.className = 'board'; document.body.style.cssText = 'width:2800px;height:2420px';
+ const col = (d, x) => {
+  const {M} = d.W;
+  return `<div class="st" style="left:${x}px;top:200px"><b style="font-family:H;color:#111">${d.id}</b> &nbsp;“${d.name}”</div>
+   <div style="position:absolute;left:${x}px;top:250px">${closed(d)}</div>
+   <div style="position:absolute;left:${x}px;top:1150px;width:840px;height:820px">${view3d(d, 24, 40, 'rotateX(8deg) rotateY(-12deg)', 0.66)}</div>`};
+ return `<div class="cap" style="left:100px;top:62px"><b>AVITOR tri-fold</b> &nbsp;—&nbsp; three drafts, one sheet each</div>
+  <div class="cap" style="left:100px;top:98px;font-size:16px;color:#666">Learned from concepts 01–08 · costs a fraction of the pull card · every draft prints on one A4 sheet and folds into a box that takes 120 × 228 mm</div>
+  ${col(DRAFTS['09'], 100)}${col(DRAFTS['10'], 980)}${col(DRAFTS['11'], 1860)}
+  <div class="st" style="left:100px;top:1810px">Why it costs less than the pull card</div>
+  <table class="cost" style="position:absolute;left:100px;top:1860px;width:2600px">
+   <tr><th></th><th>Pull card (08)</th><th>Tri-fold (09 / 10 / 11)</th></tr>
+   <tr><td><b>Pieces</b></td><td>2: sleeve + card</td><td>1 sheet, A4</td></tr>
+   <tr><td><b>One-time costs</b></td><td>2 cutting dies, a foil block</td><td>none (2 creases on the folding machine)</td></tr>
+   <tr><td><b>Finishing</b></td><td>soft-touch lamination, gold foil twice, sleeve glued</td><td>none: matte from the uncoated board, gold as ink</td></tr>
+   <tr><td><b>Hand work</b></td><td>every card slid into its sleeve</td><td>none</td></tr>
+   <tr><td><b>Rough cost, 300 pcs</b></td><td>about ₹90–150 a piece</td><td>about ₹20–35 a piece (11 adds names and numbers at no extra cost)</td></tr>
+  </table>
+  <div class="note" style="left:100px;top:2320px;width:2600px;font-size:17px;color:#666">Costs are rough Mumbai digital-print estimates, to be confirmed with a printer quote once we know the quantity.</div>`}
+
+function printSheets(d) {
+ const {L, M, R} = d.W, K = (96 / 25.4) / PX;
+ const sheet = (fs, ws, folds, label) => `<div class="page">
+  <div style="position:absolute;left:0;top:0;width:${px(297)}px;height:840px;zoom:${K}">
+   ${(() => {let x = 0; return fs.map((f, i) => {const h = face(d, f, px(x), px(ws[i])); x += ws[i]; return h}).join('')})()}
+   ${folds.map(f => `<div style="position:absolute;left:${px(f) - 1}px;top:0;width:2px;height:16px;background:#999"></div><div style="position:absolute;left:${px(f) - 1}px;bottom:0;width:2px;height:16px;background:#999"></div>`).join('')}
+  </div></div>`;
+ document.body.style.background = '#fff';
+ return sheet(['Rout', 'Mout', 'Lout'], [R, M, L], [R, R + M], 'outside') + sheet(['Lin', 'Min', 'Rin'], [L, M, R], [L, L + M], 'inside')}
+
+document.body.innerHTML = V === 'overview' ? overview() : V === 'print' ? printSheets(D) : board(D);
+document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => {i.onload = i.onerror = r})))).then(() => document.title = 'ready');
+</script></body></html>

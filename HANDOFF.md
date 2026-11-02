@@ -23,7 +23,7 @@ Branch: `claude/epic-gates-sf5b58` in `devwaghela123/Claude-code-Cloud`. Commit 
 - Answers: short, bold labels, one step at a time, **at most one question per reply**, raise a flag once.
   Fill gaps and close open ends without asking. Don't dump long walls of text; don't over-simplify either.
 - He reacts fast and bluntly to designs; treat it as direction. Learn from every rejection (see BRIEF.md).
-- "liters" not "litres"; "warm air"; no delta symbol in any logo.
+- "liters" not "litres"; "warm air"; no delta symbol in logos, except where Dev asks for it (the sales brochure centre uses the AVITOR delta on its own).
 
 ## Locked facts (use exactly)
 16 °C cool air · 30 °C warm air · 7 °C chilled water · 55 °C hot water · up to 40% less power (vs a separate AC + geyser)
@@ -50,7 +50,42 @@ Don't name the parent (Zenith Universal) or holding company (JIVO) on marketing 
 - **Credentials** (Modal, ElevenLabs, BlenderKit, Sketchfab, GitHub): never stored. Ask Dev. Modal token → `~/.modal.toml` only.
   Before every commit, scan the diff for keys/tokens.
 
-## Current task: Diwali gift-box pull card (concept 08, the chosen direction)
+## Current task: sales brochure 18 (Apple tiles, rose gold), Dev's pick, with draft 2's words
+- Printer file `print/brochure/out/avitor_sales18_PRINT.pdf`, A3 mock-up `avitor_sales18_mockup.pdf`, board
+  `avitor_sales18_draft.jpg` (rebuild: `node make_x.js 18 sales press`). 19 = same in gold.
+
+## Earlier: sales brochure draft 2 = 20 (rose gold), printer file made
+- Board `print/brochure/out/avitor_sales20_draft.jpg`, A3 mock-up `avitor_sales20_mockup.pdf`, printer file
+  `avitor_sales20_PRINT.pdf` (rebuild: `node make_x.js 20 sales press`). Fonts: Fraunces headings; everything else light, the thin SF Pro look (Figtree Light stands in until Dev sends upright SF Pro Display Light/Thin; the pack only has those in italic).
+- Dev's rules here: nothing negative in the copy; no Apple-style tiles; pointers as text.
+- Open: 18/20 TR figures; quantity and quote (lamination + one foil pass).
+
+## Earlier: sales brochure 18 (rose gold) / 19 (gold), same gatefold, deep navy
+- Overview `print/brochure/out/avitor_sales_overview.jpg`; boards and A3 mock-ups per colourway (BRIEF.md round 12).
+- Inside middle = four 1:1 photographs Dev generated in ChatGPT from `print/brochure/sales_image_prompts.md`
+  (`assets/sales/*.jpg`, 1254 px = 300 dpi at 105 mm), the AVITOR delta where they meet; facts on the two doors.
+- Open: 18 TR and 20 TR figures (deck stops at 16 TR, which is dropped); confirm the 12 TR figures still hold.
+- Next once Dev picks a metal: printer file with a foil mask (`v=press` path in avitor_x.html, add the mask page).
+
+## Diwali gatefold 16 "An introduction" (chosen), going to print
+- Board `print/brochure/out/avitor_gate16_draft.jpg`; A3 mock-up `out/avitor_gate16_mockup.pdf`;
+  printer file `out/avitor_gate16_PRINT.pdf` (rebuild: `node make_x.js 16 gate press`). BRIEF.md round 11 has the rules.
+- Rules Dev set: no family names, no spec numbers on premium pieces.
+- **Open before press:** high-res closed-machine render (≥ 1,300 px tall; current is upscaled from 471 px); quantity;
+  box inside size; OK on the plain-black wordmark; QR to card.jivoscs.com once that domain is live; printer quote
+  (cotton 400–450 gsm, gilt edges).
+- 15 and 17 are kept as references (they still carry spec numbers, which Dev rejected).
+
+## Previous: Diwali experiments 12 / 13 / 14 (four panels, not a rectangle, a surprise inside)
+- Overview: `print/brochure/out/avitor_x_overview.jpg`; boards and A4 cut-and-fold mock-ups per piece (BRIEF.md, round 10).
+- Waiting on Dev: pick one. Then a printer die line with bleed, a quote, and a real paper prototype.
+
+## Previous: Diwali tri-fold drafts 09 / 10 / 11 (cheaper than the pull card)
+- Overview: `print/brochure/out/avitor_trifold_overview.jpg`; boards and A4 mock-ups per draft (see BRIEF.md, round 9).
+- Waiting on Dev: pick a draft. Then: printer file with bleed for that one, a printer quote at the real quantity,
+  and (for 11) the guest list.
+
+## Previous task: Diwali gift-box pull card (concept 08, the chosen direction; parked as too costly)
 - Review board: `print/brochure/avitor_pull_reveal.html` → `print/brochure/out/avitor_pull_reveal_draft.jpg`.
   Shared artwork: `print/brochure/avitor_pull_panels.js`.
 - Printer file: `print/brochure/avitor_pull_print.html` + `make_pull_print.js` → `print/brochure/out/avitor_pull_card_PRINT.pdf`

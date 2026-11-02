@@ -1,0 +1,196 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- AVITOR experiments 12 / 13 / 14: four-panel, non-rectangular pieces with a surprise inside.
+     ?x=12|13|14          review board: three moments folded in 3D, the flat sheet both sides with die lines, notes
+     ?v=overview          the three side by side
+     ?x=..&v=print        print-at-home mock-up on A4 with cut (solid) and fold (dashed) lines
+     Built by make_x.js. Artwork and geometry in avitor_x_art.js. -->
+<style>
+@font-face{font-family:H;src:url(../stickers/fonts/Archivo-800-semi-expanded.ttf)}
+@font-face{font-family:L;src:url(../stickers/fonts/Archivo-600-semi-expanded.ttf)}
+@font-face{font-family:T;src:url(../stickers/fonts/Inter-400-normal.ttf)}
+@font-face{font-family:TB;src:url(../stickers/fonts/Inter-600-normal.ttf)}
+@font-face{font-family:F;src:url(fonts/Fraunces.ttf);font-style:normal}
+@font-face{font-family:F;src:url(fonts/Fraunces-Italic.ttf);font-style:italic}
+@font-face{font-family:SF;src:url(fonts/sf/SFPRODISPLAYREGULAR.OTF);font-weight:400}
+@font-face{font-family:FIG;src:url(fonts/figtree/figtree-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:FIG;src:url(fonts/figtree/figtree-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:FIG;src:url(fonts/figtree/figtree-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:FIG;src:url(fonts/figtree/figtree-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:FK;src:url(fonts/fahkwang/fahkwang-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:FK;src:url(fonts/fahkwang/fahkwang-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:FK;src:url(fonts/fahkwang/fahkwang-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:EBG;src:url(fonts/eb-garamond/eb-garamond-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:EBG;src:url(fonts/eb-garamond/eb-garamond-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:EBG;src:url(fonts/eb-garamond/eb-garamond-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Jost;src:url(fonts/jost/jost-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Jost;src:url(fonts/jost/jost-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Jost;src:url(fonts/jost/jost-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Jost;src:url(fonts/jost/jost-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:SF;src:url(fonts/sf/SFPRODISPLAYMEDIUM.OTF);font-weight:500}
+@font-face{font-family:SF;src:url(fonts/sf/SFPRODISPLAYBOLD.OTF);font-weight:700}
+@page{margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:T;color:#141210}
+body.board{background:radial-gradient(circle at 30% 10%,#e8e4dd,#cdc7be 85%);position:relative;overflow:hidden}
+.k{font-family:L;font-size:11px;letter-spacing:.32em;text-transform:uppercase}
+.cap{position:absolute;font-family:L;font-size:19px;letter-spacing:.18em;text-transform:uppercase;color:#4a4a4a}
+.cap b{color:#111;font-family:H;letter-spacing:.06em}
+.st{position:absolute;font-family:L;font-size:16px;letter-spacing:.18em;text-transform:uppercase;color:#4a4a4a}
+.note{position:absolute;font-size:19px;line-height:1.55;color:#3b3b3b}
+.note b{font-family:TB;color:#111}
+.stage{position:absolute;perspective:2600px}
+.n3{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.f3{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden}
+.f3.b{transform:rotateY(180deg)}
+.flat{position:absolute;left:0;top:0;overflow:hidden}
+</style></head><body>
+<script src="avitor_x_art.js"></script>
+<script>for (const f of {gate: ['avitor_gate_art.js'], sales: ['avitor_gate_art.js', 'avitor_sales_art.js']}[new URLSearchParams(location.search).get('set')] || []) document.write('<script src="' + f + '"><\/script>')</script>
+<script>
+const Q = new URLSearchParams(location.search), V = Q.get('v') || 'board'; let X = XS[Q.get('x') || Object.keys(XS)[0]];
+const clipCss = d => d ? `clip-path:path(evenodd,'${d}');` : '';
+const shadeDiv = s => s ? `<div style="position:absolute;inset:0;background:rgba(25,18,10,${s})"></div>` : '';
+
+// ---------------- folded in 3D. pose.a[id] = fold angle toward side A (deg), pose.sh[id] = shade 0..1
+function node3d(n, pose) {
+ const w = mm(n.w), h = mm(n.h), ca = n.clip ? n.clip(w, h) : '', cb = n.clipB ? n.clipB(w, h) : ca;
+ const sA = (pose.sh || {})[n.id] || 0, sB = (pose.shB || {})[n.id] ?? sA;
+ return `<div class="n3" style="width:${w}px;height:${h}px">
+  <div class="f3" style="${clipCss(ca)}">${n.A()}${n.id == X.root.id && X.coin ? coin3d() : ''}${shadeDiv(sA)}</div>
+  <div class="f3 b" style="${clipCss(cb)}">${n.B()}${shadeDiv(sB)}</div>
+  ${(n.kids || []).map(c => child3d(n, c, pose)).join('')}</div>`}
+function child3d(p, c, pose) {
+ const n = c.node, a = (pose.a || {})[n.id] || 0, z = (pose.z || {})[n.id] || 0;
+ if ((pose.hide || []).includes(n.id)) return '';      // panels folded flat behind others: invisible, and they z-fight
+ let x, y, o, r;
+ if (c.hinge == 'left') {x = c.x ?? p.w; y = c.y ?? 0; o = '0 50%'; r = `rotateY(${-a}deg)`}
+ if (c.hinge == 'right') {x = c.x ?? -n.w; y = c.y ?? 0; o = '100% 50%'; r = `rotateY(${a}deg)`}
+ if (c.hinge == 'top') {x = c.x ?? 0; y = c.y ?? p.h; o = '50% 0'; r = `rotateX(${a}deg)`}
+ if (c.hinge == 'bottom') {x = c.x ?? 0; y = c.y ?? -n.h; o = '50% 100%'; r = `rotateX(${-a}deg)`}
+ return `<div class="n3" style="left:${mm(x)}px;top:${mm(y)}px;width:${mm(n.w)}px;height:${mm(n.h)}px;transform-origin:${o};transform:translateZ(${z}px) ${r}">${node3d(n, pose)}</div>`}
+const coin3d = () => X.coin ? `<div style="position:absolute;left:${mm(X.coin.x - X.coin.d / 2)}px;top:${mm(X.coin.y - X.coin.d / 2)}px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))">${coin(mm(X.coin.d))}</div>` : '';
+function fold3d(pose, w, h) {
+ const r = X.root;
+ return `<div class="stage" style="left:0;top:0;width:${w}px;height:${h}px;perspective:${pose.persp || 2600}px;transform:scale(${pose.sc || 1});transform-origin:0 0">
+  <div class="n3" style="left:${pose.x}px;top:${pose.y}px;width:${mm(r.w)}px;height:${mm(r.h)}px;transform-origin:${pose.origin || '50% 50%'};transform:${pose.rig}">${node3d(r, pose)}</div></div>`}
+
+// ---------------- laid out flat: side A as printed, or side B as seen from the back; with die lines on A
+function layout(n, x, y, out = []) {
+ out.push({n, x, y});
+ for (const c of n.kids || []) {
+  const m = c.node; let cx, cy;
+  if (c.hinge == 'left') {cx = x + (c.x ?? n.w); cy = y + (c.y ?? 0)}
+  if (c.hinge == 'right') {cx = x + (c.x ?? -m.w); cy = y + (c.y ?? 0)}
+  if (c.hinge == 'top') {cx = x + (c.x ?? 0); cy = y + (c.y ?? n.h)}
+  if (c.hinge == 'bottom') {cx = x + (c.x ?? 0); cy = y + (c.y ?? -m.h)}
+  layout(m, cx, cy, out)}
+ return out}
+function rootAt() {    // where the root sits on the flat sheet
+ const L = layout(X.root, 0, 0), mx = Math.min(...L.map(p => p.x)), my = Math.min(...L.map(p => p.y));
+ return layout(X.root, -mx, -my)}
+function flat(side, die = true) {
+ const [SW, SH] = X.sheet;
+ const faces = rootAt().map(({n, x, y}) => {
+  const w = mm(n.w), h = mm(n.h), bx = side == 'A' ? x : SW - x - n.w;
+  const cp = side == 'A' ? (n.clip ? n.clip(w, h) : '') : (n.clipB ? n.clipB(w, h) : n.clip ? n.clip(w, h) : '');
+  return `<div class="flat" style="left:${mm(bx)}px;top:${mm(y)}px;width:${w}px;height:${h}px;${clipCss(cp)}${PRESS && X.bleed ? 'overflow:visible;' : ''}">${side == 'A' ? n.A() : n.B()}${side == 'A' && n.id == X.root.id && X.coin ? `<div style="position:absolute;left:${mm(X.coin.x - X.coin.d / 2)}px;top:${mm(X.coin.y - X.coin.d / 2)}px;width:${mm(X.coin.d)}px;height:${mm(X.coin.d)}px;border-radius:50%;border:2px dashed #b08a4a"></div>` : ''}</div>`}).join('');
+ const D = X.die, ln = (a, st) => a.map(([x1, y1, x2, y2]) => `<line x1="${side == 'A' ? x1 : SW - x1}" y1="${y1}" x2="${side == 'A' ? x2 : SW - x2}" y2="${y2}" ${st}/>`).join('');
+ const svg = die && side == 'A' ? `<svg style="position:absolute;left:0;top:0;overflow:visible" width="${mm(SW)}" height="${mm(SH)}" viewBox="0 0 ${SW} ${SH}">
+   <path d="${D.cut}" fill="none" stroke="#e0302a" stroke-width=".35"/>
+   ${(D.holes || []).map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#e0302a" stroke-width=".35"/>`).join('')}
+   ${ln(D.slits || [], 'stroke="#e0302a" stroke-width=".35"')}
+   ${ln(D.fold || [], 'stroke="#2a6fdb" stroke-width=".35" stroke-dasharray="2 1.2"')}
+   ${ln(D.mountain || [], 'stroke="#2a6fdb" stroke-width=".35" stroke-dasharray="4 1 .6 1"')}</svg>` : '';
+ return `<div style="position:relative;width:${mm(SW)}px;height:${mm(SH)}px">${faces}${svg}</div>`}
+
+// ---------------- the three moments for each piece
+function moment(p) {return p.two ? p.two() : fold3d(p, 860, 1000)}
+
+function board() {
+ if (X.gate) return gateBoard();
+ const P = POSES[X.id], [SW, SH] = X.sheet, sc = Math.min(1, 1000 / mm(SH), (X.oneSided ? 1300 : 650) / mm(SW));
+ document.body.className = 'board'; document.body.style.cssText = `width:2800px;height:${Math.max(1960, 1350 + mm(SH) * sc + 140)}px`;
+ return `<div class="cap" style="left:100px;top:62px"><b>${SET.title} ${X.id}</b> &nbsp;—&nbsp; “${X.name}”</div>
+  <div class="cap" style="left:100px;top:98px;font-size:16px;color:#666">${SET.sub}</div>
+  ${P.map((p, i) => `<div class="st" style="left:${100 + i * 900}px;top:180px">${p.label}</div><div style="position:absolute;left:${100 + i * 900}px;top:220px;width:860px;height:1000px">${moment(p)}</div>`).join('')}
+  <div class="st" style="left:100px;top:1300px">④ The sheet, side A${X.oneSided ? ' (the only printed side)' : ''} · <span style="color:#e0302a">cut</span> · <span style="color:#2a6fdb">fold</span></div>
+  <div style="position:absolute;left:100px;top:1350px;transform:scale(${sc});transform-origin:0 0;box-shadow:0 20px 40px rgba(0,0,0,.18)">${flat('A')}</div>
+  ${X.oneSided ? '' : `<div class="st" style="left:${140 + mm(SW) * sc}px;top:1300px">⑤ Side B</div>
+  <div style="position:absolute;left:${140 + mm(SW) * sc}px;top:1350px;transform:scale(${sc});transform-origin:0 0;box-shadow:0 20px 40px rgba(0,0,0,.18)">${flat('B')}</div>`}
+  <div class="st" style="left:1560px;top:1300px">How it works, and why</div>
+  <div class="note" style="left:1560px;top:1350px;width:1140px">${X.notes}</div>`}
+
+function overview() {
+ const ids = Object.keys(XS), keep = X;
+ document.body.className = 'board'; document.body.style.cssText = `width:2800px;height:${SET.ovH || 1260}px`;
+ let h = `<div class="cap" style="left:100px;top:62px"><b>${SET.title}</b> &nbsp;—&nbsp; ${SET.ovTitle || 'one sheet, four panels, a surprise inside'}</div>
+  <div class="cap" style="left:100px;top:98px;font-size:16px;color:#666">${SET.line}</div>`;
+ ids.forEach((id, i) => {
+  X = XS[id]; const p = POSES[id][X.pick ?? 2];
+  h += `<div class="st" style="left:${100 + i * 900}px;top:190px"><b style="font-family:H;color:#111">${id}</b> &nbsp;“${X.name}”</div>
+   <div style="position:absolute;left:${(X.ovX ?? 170) + i * 900}px;top:${X.ovY ?? 240}px;width:860px;height:1000px;transform:scale(${X.ovScale || .8});transform-origin:0 0">${moment(p)}</div>
+   <div class="note" style="left:${100 + i * 900}px;top:${SET.ovNoteY || 1100}px;width:800px;font-size:17px">${X.blurb}</div>`});
+ X = keep; return h}
+
+// gatefold boards: three moments, then the whole inside spread, then the outside with die lines
+function gateBoard() {
+ const P = POSES[X.id], [SW, SH] = X.sheet, so = 0.62;
+ document.body.className = 'board'; document.body.style.cssText = `width:2800px;height:${2300 + mm(SH) * so + 120}px`;
+ return `<div class="cap" style="left:100px;top:62px"><b>${SET.title} ${X.id}</b> &nbsp;—&nbsp; “${X.name}”</div>
+  <div class="cap" style="left:100px;top:98px;font-size:16px;color:#666">${SET.sub}</div>
+  ${P.map((p, i) => `<div class="st" style="left:${100 + i * 900}px;top:180px">${p.label}</div><div style="position:absolute;left:${100 + i * 900}px;top:220px;width:860px;height:1000px">${moment(p)}</div>`).join('')}
+  <div class="st" style="left:100px;top:1250px">④ All the way open: the inside</div>
+  <div style="position:absolute;left:100px;top:1300px;box-shadow:0 30px 60px rgba(0,0,0,.22)">${flat('A', false)}${[X.root.kids[0].node.w, X.root.kids[0].node.w + X.root.w, X.root.kids[0].node.w + X.root.w + X.root.kids[1].node.w].map(x => `<div style="position:absolute;left:${mm(x) - 12}px;top:0;width:24px;height:${mm(SH)}px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.07) 48%,rgba(255,255,255,.12) 52%,rgba(0,0,0,0))"></div>`).join('')}</div>
+  <div class="st" style="left:${180 + mm(SW)}px;top:1250px">How it opens, and why</div>
+  <div class="note" style="left:${180 + mm(SW)}px;top:1300px;width:${2700 - 180 - mm(SW)}px">${X.notes}</div>
+  <div class="st" style="left:100px;top:2250px">⑤ The outside, as printed · <span style="color:#e0302a">cut</span> · <span style="color:#2a6fdb">fold</span> (folds and cut drawn on the inside sheet)</div>
+  <div style="position:absolute;left:100px;top:2300px;transform:scale(${so});transform-origin:0 0;box-shadow:0 20px 40px rgba(0,0,0,.18)">${flat('B')}</div>
+  <div style="position:absolute;left:${160 + mm(SW) * so}px;top:2300px;transform:scale(${so});transform-origin:0 0;box-shadow:0 20px 40px rgba(0,0,0,.18)">${flat('A')}</div>`}
+
+function printSheet() {
+ const [SW, SH] = X.sheet, land = SW > SH, big = Math.max(SW, SH) > 297, PW = big ? (land ? 420 : 297) : (land ? 297 : 210), PH = big ? (land ? 297 : 420) : (land ? 210 : 297), K = (96 / 25.4) / PX;
+ const ox = (PW - SW) / 2, oy = (PH - SH) / 2;
+ const page = side => `<div style="position:relative;width:${PW}mm;height:${PH}mm;overflow:hidden;break-after:page">
+  <div style="position:absolute;left:${(side == 'A' ? ox : PW - ox - SW)}mm;top:${oy}mm;zoom:${K}">${flat(side)}</div>
+  <div style="position:absolute;left:6mm;bottom:4mm;font-size:7pt;color:#999">AVITOR ${X.id} “${X.name}” · side ${side} · print at 100% ${X.oneSided ? '(one side only)' : 'on both sides (flip on long edge)'} · red = cut, blue dashed = fold${X.coin ? ' · dashed circle = the ₹1 coin' : ''}</div></div>`;
+ document.head.insertAdjacentHTML('beforeend', `<style>@page{size:${PW}mm ${PH}mm;margin:0}</style>`);
+ return page('A') + (X.oneSided ? '' : page('B'))}
+
+// ---------------- printer file (?v=press): outside and inside at true size with crop and fold marks, a finishing
+// guide and a spec sheet. Paper colour and gilt edges are left out of the artwork: they are the stock and the finishing.
+function pressSheet() {
+ const [SW, SH] = X.sheet, S = 16, B = 3, PW = SW + 2 * S, PH = SH + 2 * S, K = (96 / 25.4) / PX, D = X.die, sp = X.spec;
+ const line = (x, y, w, h, css = 'background:#000') => `<div style="position:absolute;left:${x}mm;top:${y}mm;width:${w}mm;height:${h}mm;${css}"></div>`;
+ const crops = () => [[S, S], [S + SW, S], [S, S + SH], [S + SW, S + SH]].map(([x, y]) =>
+   line(x < PW / 2 ? x - B - 6 : x + B, y - .06, 6, .12) + line(x - .06, y < PH / 2 ? y - B - 6 : y + B, .12, 6)).join('');
+ const folds = side => D.fold.map(([x]) => side == 'A' ? x : SW - x).map(x =>
+   line(S + x - .06, S - B - 5.8, .12, 5, 'border-left:.12mm dashed #000') + line(S + x - .06, S + SH + B + .8, .12, 5, 'border-left:.12mm dashed #000')).join('');
+ const slug = t => `<div style="position:absolute;left:${S}mm;top:${S + SH + B + 7.5}mm;font:6.5pt T;color:#000;white-space:nowrap">${t}</div>`;
+ const bleed = X.bleed ? line(S - B, S - B, SW + 2 * B, SH + 2 * B, `background:${X.bleed}`) : '';
+ const art = side => `<div class="pg">${bleed}<div style="position:absolute;left:${S}mm;top:${S}mm;zoom:${K}">${flat(side, false)}</div>${crops()}${folds(side)}
+   ${slug(`AVITOR ${X.id} “${X.name}” · ${side == 'A' ? 'INSIDE (side A)' : 'OUTSIDE (side B, backs up to side A: flip on the long edge)'} · trim ${SW} × ${SH} mm · dashed = crease · no ink on the paper colour`)}</div>`;
+ const guide = `<div class="pg">
+   <svg style="position:absolute;left:${S}mm;top:${S}mm;overflow:visible" width="${SW}mm" height="${SH}mm" viewBox="0 0 ${SW} ${SH}">
+    <path d="${D.cut}" fill="none" stroke="#e0302a" stroke-width=".3"/>
+    ${D.fold.map(([x1, y1, x2, y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2a6fdb" stroke-width=".3" stroke-dasharray="2 1.2"/>`).join('')}
+    ${sp.panels.map(([x, w, t]) => `<text x="${x + w / 2}" y="${SH / 2}" text-anchor="middle" font-family="T" font-size="4.2" fill="#333">${t}</text>`).join('')}
+    ${D.fold.map(([x], i) => `<text x="${x + 1.5}" y="12" font-family="T" font-size="3.2" fill="#2a6fdb">crease ${i + 1}</text>`).join('')}
+    <text x="4" y="${SH - 6}" font-family="T" font-size="3.4" fill="#e0302a">trim ${SW} × ${SH} mm (straight cuts, no die)</text></svg>
+   ${crops()}${slug(`AVITOR ${X.id} · FINISHING GUIDE · seen from the inside (side A) · ${sp.foldNote}`)}</div>`;
+ const rows = sp.rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+ const spec = `<div class="pg a4"><div style="padding:16mm 18mm;font:9.6pt/1.5 T;color:#111">
+   <div style="font:700 17pt H;margin-bottom:2mm">${sp.title}</div><div style="color:#666;margin-bottom:6mm">${sp.sub}</div>
+   <table style="border-collapse:collapse;width:100%">${rows}</table>
+   <div style="font:700 10.5pt H;margin:7mm 0 2mm">Copy, for sign-off</div><div style="color:#333">${sp.copy}</div>
+   <div style="font:700 10.5pt H;margin:7mm 0 2mm">Before this goes to press</div><div style="color:#333">${sp.open}</div></div></div>`;
+ document.head.insertAdjacentHTML('beforeend', `<style>@page{size:${PW}mm ${PH}mm;margin:0}@page a4{size:210mm 297mm;margin:0}
+  .pg{position:relative;width:${PW}mm;height:${PH}mm;overflow:hidden;break-after:page;background:#fff}.pg.a4{page:a4;width:210mm;height:297mm}
+  .pg td{padding:1.6mm 4mm 1.6mm 0;border-top:.2mm solid #ddd;vertical-align:top}.pg td:first-child{font-family:TB;width:44mm}</style>`);
+ const foil = X.foil ? `<div class="pg">${line(S, S, SW, SH, 'border:.15mm solid #999')}${X.foil.map(([x, y, w, h]) => line(S + x, S + y, w, h, 'background:#000')).join('')}${crops()}${folds('B')}
+   ${slug(`AVITOR ${X.id} · FOIL MASK · side B (outside), as printed · 100% black = foil · one pass`)}</div>` : '';
+ return art('B') + art('A') + foil + guide + spec}
+
+let html; if (V == 'overview') html = overview(); else if (V == 'print') html = printSheet(); else if (V == 'press') html = pressSheet(); else html = board();
+document.body.innerHTML = html;
+document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => {i.onload = i.onerror = r})))).then(() => setTimeout(() => document.title = 'ready', 200));
+</script></body></html>
