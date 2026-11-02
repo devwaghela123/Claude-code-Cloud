@@ -11,3 +11,8 @@ One line per decision, newest first. Who decided in brackets. Details live in th
 - Compare against **standard VRF + geysers**, never claim "the only" or "the first": heat-recovery hot water and
   water-to-room VRF already exist abroad (research). → `docs/research/2026-11-02_niche_films.md`
 - Seven models, 3–20 TR (3, 5, 8, 10, 12, 16, 20) (Dev). Brochure cover: "Compact Hydronic System" (Dev).
+- 2026-11-02 · Never describe AVITOR as taking heat out of rooms in marketing copy. Lead with the need instead: a property
+  wants cooling and heating in many places at once, usually done with two or more machines; AVITOR does both (Dev).
+  Sales brochure doors: "Every property needs both, at once." | "One machine does both."
+- 2026-11-02 · Sales brochure cover line "Compact Hydronic System" set in wide engraved caps (Archivo, 125% width),
+  Succession-style, not italic serif; "defence" added to Made for (Dev).
