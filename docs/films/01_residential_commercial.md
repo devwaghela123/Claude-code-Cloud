@@ -18,7 +18,7 @@ the offices are cooled all day, the homes all evening, and the hot water never s
 | 0–8 | Hook | "Every building needs two things. Cool air, and hot water." | Dusk; the building with offices lit below, homes lit above; slow push-in. |
 | 8–22 | Today | "Today, that takes two systems. The air conditioning cools the rooms, and pushes their heat into the street. Then a geyser in every bathroom burns power to make that heat all over again." | Facade crowded with outdoor units breathing heat haze; cut to a geyser on a bathroom wall; two meters spinning. No villain music, just plain. |
 | 22–42 | AVITOR | "AVITOR is one machine. It chills, heats and saves power, all at the same time. The heat it takes out of the rooms becomes the building's hot water. Offices cool through the day, homes through the night, and hot water at every tap." | The facade units disappear; one AVITOR on the roof. Building cut open: cool air in the office and the bedroom, hot tap in the kitchen, shower upstairs, **all at once** (never one by one). |
-| 42–64 | The install | "It's simpler to install, too. A VRF runs refrigerant gas through every floor, brazed, pressure-tested and charged on site. AVITOR arrives sealed. Only water runs through the building, so a leak is just a wet patch you can see. And the geysers come off the walls." | The building split down the middle: left half VRF (copper lines to every room, brazing sparks, gas bottle, geyser + power point in each bathroom); right half AVITOR (one unit, water pipes, ceiling cassettes, clean bathroom walls). |
+| 42–64 | The install | "Both need pipes. A VRF's pipes carry refrigerant gas to every room: brazed, pressure-tested and charged on site. AVITOR's pipes carry water, laid and tested by the same people who plumb the building. Its gas stays sealed in the outdoor unit, so a leak is just a wet patch you can see. And the geysers come off the walls." | The building split down the middle: left half VRF (copper lines to every room, brazing sparks, gas bottle, geyser + power point in each bathroom); right half AVITOR (one unit, water pipes, ceiling cassettes, clean bathroom walls). |
 | 64–84 | What it means | "For a home: hot water in every bathroom, warm air when the weather turns, warm floors, even a warm pool. For an office or a showroom: the same cool air, on up to forty percent less power. For the whole building: fewer machines on the facade, and no gas behind the ceilings." | Three short vignettes, each in its own space: a bathroom + warm floor, an office floor at noon, the clean facade from the street. "Up to 40% less power*" as one quiet line, footnoted. |
 | 84–100 | Close | "Seven models, from three to twenty tons. One for a home, a few for a whole building. A three-year warranty on the outdoor unit. Weather changes. AVITOR doesn't." | Seven units in a row, small to large; end card: wordmark, "Patent applied", office numbers, address. |
 
@@ -27,7 +27,8 @@ the offices are cooled all day, the homes all evening, and the hot water never s
 |---|---|
 | Cools and makes hot water at the same time; 16 / 30 / 7 / 55 °C; up to 40% less power*; seven models 3–20 TR; 3-year warranty; only water inside | locked (HANDOFF) |
 | VRF: refrigerant pipes brazed, nitrogen-tested, vacuumed and charged on site | researched (`docs/research/2026-11-02_niche_films.md`) |
-| AVITOR "arrives sealed": refrigerant charged and sealed at the factory, no gas work on site | **ask engineering** |
+| AVITOR arrives charged: no gas work on site | norm for packaged water units (`docs/research/2026-11-02_installation_pack.md`); **one-line confirmation from engineering** |
+| Water side: pipes joined, water-tested 24 h at ~7–10 bar, flushed, insulated | from the installation pack |
 | Water pipes: material, insulation, longest run and height vs a VRF's limits | **ask engineering** |
 | Several units side by side for one building; how big a building one 20 TR serves | **ask engineering** |
 | Retrofit into a building that already has VRF cassettes | **ask engineering** |
@@ -42,6 +43,7 @@ the offices are cooled all day, the homes all evening, and the hot water never s
 - **Prove it first:** two 3-second test clips (the dusk building push-in and the split install) before the full film.
 
 ## Open
+- Commercial beat could add the second comparison: a traditional chiller plant (cooling tower, plant room, separate boiler) vs AVITOR on the roof.
 - The render device (GPU, Blender version, any AI-video subscription).
 - Engineering answers above.
 - ElevenLabs paid plan before release.
