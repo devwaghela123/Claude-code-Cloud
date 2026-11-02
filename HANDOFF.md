@@ -11,6 +11,7 @@ Branch: `claude/epic-gates-sf5b58` in `devwaghela123/Claude-code-Cloud`. Commit 
 |---|---|
 | `docs/MACHINE.md` | The machine from one line to the BOM: how it works, parts, prices, modes, valves, controller, numbers, open engineering flags |
 | `docs/RENDERS.md` | How we make everything: Blender/bpy scenes, Modal GPU renders, the keynote (Remotion), the machine film, voice, edit, print pieces |
+| `docs/DECISIONS.md` | Dated log of every decision and rule |
 | `docs/NICHE_FILMS.md` | **Next: the niche films** (plan for discussion: niches ranked, install comparison, honest limits, spine) |
 | `docs/TASTE.md` | **Dev's taste**: what good looks like for films, keynote, voice, words, type, and how he wants work done |
 | `print/brochure/BRIEF.md` | Diwali gift-insert brief and Dev's likes/dislikes from 8 rounds of concepts |
@@ -53,6 +54,8 @@ Don't name the parent (Zenith Universal) or holding company (JIVO) on marketing 
 
 ## Current task: niche films (planning, discussion first)
 - Plan in `docs/NICHE_FILMS.md`. ~100 s each, 6–9 films, rendering on another device. Nothing rendered yet.
+- **Film 01: Residential and commercial spaces** → `docs/films/01_residential_commercial.md` (beat sheet, draft VO, claims check).
+- Decisions: `docs/DECISIONS.md`. Research: `docs/research/`. Rule: everything goes to GitHub first (`CLAUDE.md`).
 
 ## Sales brochure 18 (Apple tiles, rose gold), Dev's pick, with draft 2's words
 - Printer file `print/brochure/out/avitor_sales18_PRINT.pdf`, A3 mock-up `avitor_sales18_mockup.pdf`, board

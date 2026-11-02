@@ -10,3 +10,9 @@
 - Keynote (Remotion, headless Chrome WebGL): GPU path on Modal still needs a one-time test; CPU fan-out
   (`film/tools/modal_remotion.py`) is the proven fallback (~20 min, ~$2 per full video).
 - Never commit or publish credentials (Modal token lives only in `~/.modal.toml`; ElevenLabs key via `XI_KEY` env).
+
+## Memory: GitHub first
+- Everything that matters goes into the repo, then gets pushed: decisions, rules Dev sets, research findings, plans,
+  scripts, and every finished file. Concise, no fluff, no raw jargon dumps.
+- Where it goes: rules → this file or `docs/TASTE.md`; decisions → `docs/DECISIONS.md` (dated, one line each);
+  research → `docs/research/<date>_<topic>.md` with sources; film plans → `docs/films/`; status → `HANDOFF.md`.

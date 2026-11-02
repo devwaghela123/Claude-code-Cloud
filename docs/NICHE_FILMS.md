@@ -80,7 +80,10 @@ Shorts and LinkedIn, where 100 seconds is long.
 - **Render:** the keynote-style parts are cheap CPU renders (~US$2 a film on Modal); the photoreal parts go to the other
   device. Prove the look with two 3-second test clips before any full film (taste guide).
 
-## 7. Still open
+## 7. Order
+Dev chose **Residential and commercial spaces** first (2 Nov). Plan: `docs/films/01_residential_commercial.md`.
+Research: `docs/research/2026-11-02_niche_films.md`.
+
+## 8. Still open
 - What the other render device is (GPU, Blender version, any AI-video subscription).
 - Engineering answers in §3 and §4.
-- Which three films first: proposed **hotels, spas & salons, villas**, because they're easiest to show and fastest to sell.
