@@ -11,6 +11,7 @@ Branch: `claude/epic-gates-sf5b58` in `devwaghela123/Claude-code-Cloud`. Commit 
 |---|---|
 | `docs/MACHINE.md` | The machine from one line to the BOM: how it works, parts, prices, modes, valves, controller, numbers, open engineering flags |
 | `docs/RENDERS.md` | How we make everything: Blender/bpy scenes, Modal GPU renders, the keynote (Remotion), the machine film, voice, edit, print pieces |
+| `docs/NICHE_FILMS.md` | **Next: the niche films** (plan for discussion: niches ranked, install comparison, honest limits, spine) |
 | `docs/TASTE.md` | **Dev's taste**: what good looks like for films, keynote, voice, words, type, and how he wants work done |
 | `print/brochure/BRIEF.md` | Diwali gift-insert brief and Dev's likes/dislikes from 8 rounds of concepts |
 | `film/CREDITS.md` | Every source, asset and licence used in the films |
@@ -50,7 +51,10 @@ Don't name the parent (Zenith Universal) or holding company (JIVO) on marketing 
 - **Credentials** (Modal, ElevenLabs, BlenderKit, Sketchfab, GitHub): never stored. Ask Dev. Modal token → `~/.modal.toml` only.
   Before every commit, scan the diff for keys/tokens.
 
-## Current task: sales brochure 18 (Apple tiles, rose gold), Dev's pick, with draft 2's words
+## Current task: niche films (planning, discussion first)
+- Plan in `docs/NICHE_FILMS.md`. ~100 s each, 6–9 films, rendering on another device. Nothing rendered yet.
+
+## Sales brochure 18 (Apple tiles, rose gold), Dev's pick, with draft 2's words
 - Printer file `print/brochure/out/avitor_sales18_PRINT.pdf`, A3 mock-up `avitor_sales18_mockup.pdf`, board
   `avitor_sales18_draft.jpg` (rebuild: `node make_x.js 18 sales press`). 19 = same in gold.
 
