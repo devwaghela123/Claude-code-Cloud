@@ -78,3 +78,14 @@ Seven models 3–20 TR (3, 5, 8, 10, 12, 16, 20) — corrected by Dev on 2 Nov 2
 3-year warranty on the outdoor unit. Patent applied (Form 2 complete spec, "Hydronic chiller system and control method for
 simultaneous heating and cooling"). Segments in the keynote: bungalows, penthouses, row houses, hotels, hospitals (VO also:
 offices, industry, defence).
+
+## 7. Installation and sizing (Dev, 2 Nov 2026)
+- **Gas:** "installed directly" in the machine; no gas work in the building (wording to confirm: factory-charged).
+- **Pipes in the home:** UPVC, concealed and protected (not exposed). The **indoor units are copper inside**: the cassette's
+  coil is copper tubes with aluminium fins, with water (not gas) flowing through it.
+  *Check:* UPVC is a cold-water pipe in Indian practice (rated ~45–60 °C); hot-water lines are normally CPVC (IS 15778,
+  up to ~82–93 °C). For 55 °C hot water, confirm the hot-water lines are CPVC (or PPR), not UPVC.
+- **Bigger buildings:** several units can run side by side, but the 16 and 20 TR models exist so fewer machines are needed.
+- **Hot-water storage:** one large tank or several smaller ones; sized by usage and the machine's tonnage, customisable
+  per owner, using **Jivo's own sizing calculator software**.
+- **Retrofit into a building with VRF:** not possible yet; in development. Don't claim it.

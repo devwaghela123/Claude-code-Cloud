@@ -3,6 +3,7 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-02
+- Install facts from Dev: gas in the machine, concealed UPVC pipes, copper-coil indoor units, several units possible (big models preferred), storage sized by Jivo's calculator, no VRF retrofit yet. → `docs/MACHINE.md` §7
 - Install comparison is "gas pipes vs water pipes", never "plumbing only" (installation pack: water side also needs a 24-hour test, flushing, insulation). → `docs/research/2026-11-02_installation_pack.md`
 - Everything we discuss, decide, research or make is stored in GitHub first (Dev). → `CLAUDE.md` "Memory: GitHub first"
 - Niche films: ~100 s each, 6–9 films, one per buyer; show how AVITOR fits the niche, the install vs VRF, the benefits vs

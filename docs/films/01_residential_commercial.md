@@ -29,10 +29,10 @@ the offices are cooled all day, the homes all evening, and the hot water never s
 | VRF: refrigerant pipes brazed, nitrogen-tested, vacuumed and charged on site | researched (`docs/research/2026-11-02_niche_films.md`) |
 | AVITOR arrives charged: no gas work on site | norm for packaged water units (`docs/research/2026-11-02_installation_pack.md`); **one-line confirmation from engineering** |
 | Water side: pipes joined, water-tested 24 h at ~7–10 bar, flushed, insulated | from the installation pack |
-| Water pipes: material, insulation, longest run and height vs a VRF's limits | **ask engineering** |
-| Several units side by side for one building; how big a building one 20 TR serves | **ask engineering** |
-| Retrofit into a building that already has VRF cassettes | **ask engineering** |
-| Hot-water storage size for a building (day cooling → evening showers) | **ask engineering**; until then say nothing about storing the day's heat |
+| Water pipes | UPVC, concealed (Dev); hot-water lines to confirm CPVC/PPR (UPVC is a cold-water pipe). Indoor units: copper coil, water inside |
+| Several units side by side for one building | yes; 16 and 20 TR exist so fewer machines are needed (Dev) |
+| Retrofit into a building that already has VRF | **not yet** (in development): don't claim it |
+| Hot-water storage | one big tank or several; sized per building by usage and tonnage with Jivo's own calculator (Dev). Say "sized for your building", no litres |
 | No rupee, tariff or install-time numbers | rule (research found no reliable figures) |
 
 ## How it gets made (proposal; depends on the render device)
