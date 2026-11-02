@@ -1,7 +1,7 @@
 # Handoff: start here
 
 You are picking up long-running work for **Dev Waghela** on **AVITOR® Smart Hydronic System** (Jivo Smart Climtech
-Solutions Pvt. Ltd.). Read this file, then `CLAUDE.md`, then whichever guide below fits the task. Don't make Dev
+Solutions Pvt. Ltd.). Read this file, then `CLAUDE.md` and `docs/TASTE.md`, then whichever guide below fits the task. Don't make Dev
 re-explain anything that's written here.
 
 Branch: `claude/epic-gates-sf5b58` in `devwaghela123/Claude-code-Cloud`. Commit and push there. No PRs unless asked.
