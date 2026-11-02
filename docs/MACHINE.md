@@ -80,7 +80,8 @@ simultaneous heating and cooling"). Segments in the keynote: bungalows, penthous
 offices, industry, defence).
 
 ## 7. Installation and sizing (Dev, 2 Nov 2026)
-- **Gas:** "installed directly" in the machine; no gas work in the building (wording to confirm: factory-charged).
+- **Gas:** refrigerant is handled **on site at the machine** (not fully preloaded), but it never leaves the outdoor unit:
+  only water goes into the building. Never say "arrives sealed" or "no gas work on site".
 - **Pipes in the home:** UPVC, concealed and protected (not exposed). The **indoor units are copper inside**: the cassette's
   coil is copper tubes with aluminium fins, with water (not gas) flowing through it.
   *Check:* UPVC is a cold-water pipe in Indian practice (rated ~45–60 °C); hot-water lines are normally CPVC (IS 15778,
@@ -89,3 +90,5 @@ offices, industry, defence).
 - **Hot-water storage:** one large tank or several smaller ones; sized by usage and the machine's tonnage, customisable
   per owner, using **Jivo's own sizing calculator software**.
 - **Retrofit into a building with VRF:** not possible yet; in development. Don't claim it.
+- **Existing homes:** AVITOR can feed the existing geyser lines, so the geysers come off the walls.
+- **Pipe materials:** don't name them in films; if asked, follow the installation documents (CPVC/PPR for hot water is the Indian norm).

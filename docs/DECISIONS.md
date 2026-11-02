@@ -3,6 +3,9 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-02
+- Refrigerant is handled on site at the machine, not fully preloaded; the film says only "AVITOR keeps its gas outside, in the machine" (Dev).
+- Niche films stay at the keynote's technical depth: what it does, not how; no pipe materials or install steps on screen (Dev).
+- Film 01 script v2: mixed-use building, home and work beats, install as "gas through every floor vs gas kept outside", existing geyser lines reused, the calculator, seven models. → `docs/films/01_residential_commercial.md`
 - Install facts from Dev: gas in the machine, concealed UPVC pipes, copper-coil indoor units, several units possible (big models preferred), storage sized by Jivo's calculator, no VRF retrofit yet. → `docs/MACHINE.md` §7
 - Install comparison is "gas pipes vs water pipes", never "plumbing only" (installation pack: water side also needs a 24-hour test, flushing, insulation). → `docs/research/2026-11-02_installation_pack.md`
 - Everything we discuss, decide, research or make is stored in GitHub first (Dev). → `CLAUDE.md` "Memory: GitHub first"
