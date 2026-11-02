@@ -80,3 +80,9 @@ Raw frames for print stills: re-render at print size (≈3× the 1280 px frames)
   printer PDFs via `avitor_pull_print.html` + `make_pull_print.js`). Brief and Dev's likes/dislikes: `print/brochure/BRIEF.md`.
 - Brand: logos in `materials/08_brand/` (use no delta symbol; wordmark only). Fonts: SF Pro Display (Jivo's, in
   `context/Archive.zip` → `05_brand/font`), Archivo + Inter (OFL), Fraunces (OFL) for serif.
+
+## Devices (2 Nov 2026)
+- **Dev's laptop** (Ryzen 5 5500U, 6 cores, integrated Radeon, 16 GB RAM, 512 GB SSD, Windows): good for driving Modal,
+  ElevenLabs, AI-video sites, editing and Remotion previews. Not for Blender/Cycles (no supported GPU; CPU frames take
+  minutes, a 100 s film would take days) or full Remotion renders of a whole film (hours, thermal throttling).
+- **Heavy renders:** Modal (≤ US$2.50 per job without asking) or the friend's RTX 4060 PC for Blender (OptiX).
