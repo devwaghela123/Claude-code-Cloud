@@ -11,6 +11,7 @@ Branch: `claude/epic-gates-sf5b58` in `devwaghela123/Claude-code-Cloud`. Commit 
 |---|---|
 | `docs/MACHINE.md` | The machine from one line to the BOM: how it works, parts, prices, modes, valves, controller, numbers, open engineering flags |
 | `docs/RENDERS.md` | How we make everything: Blender/bpy scenes, Modal GPU renders, the keynote (Remotion), the machine film, voice, edit, print pieces |
+| `docs/TASTE.md` | **Dev's taste**: what good looks like for films, keynote, voice, words, type, and how he wants work done |
 | `print/brochure/BRIEF.md` | Diwali gift-insert brief and Dev's likes/dislikes from 8 rounds of concepts |
 | `film/CREDITS.md` | Every source, asset and licence used in the films |
 | `film/machine/INFO.md` | Machine film shot list and plain-words captions |
