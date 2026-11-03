@@ -1,0 +1,11 @@
+{
+ "name": "001_setup",
+ "steps": [
+  "{BLENDER} -b --factory-startup --python {REPO}\\film\\tools\\pc\\gpu_test.py -- {OUT}\\gpu_test.json",
+  "{PY} -c \"import numpy, cv2, PIL; print('python ok', numpy.__version__, cv2.__version__)\"",
+  "{FFMPEG} -version | Select-Object -First 1"
+ ],
+ "outputs": [
+  "render/results/gpu_test.json"
+ ]
+}

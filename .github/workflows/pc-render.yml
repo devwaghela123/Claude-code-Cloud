@@ -1,0 +1,74 @@
+# Renders on the RTX 4060 PC (self-hosted runner, label rtx4060, folder "C:\Users\Jash\Downloads\avitor rendering").
+# Push a job file to render/pc/ on this branch; the PC runs it (film/tools/pc/job.ps1) and pushes results back.
+# Everything stays inside the "avitor rendering" folder: portable Git, Blender and ffmpeg live in its tools\ folder.
+name: PC render (RTX 4060)
+on:
+  push:
+    branches: ["claude/epic-gates-sf5b58"]
+    paths: ["render/pc/*.json"]
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Job file, e.g. render/pc/001_setup.json"
+        required: true
+concurrency:
+  group: pc-render
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: [self-hosted, Windows, rtx4060]
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - name: Portable Git (inside the avitor rendering folder)
+        run: |
+          $ErrorActionPreference = "Stop"
+          $root = (Resolve-Path "$env:RUNNER_WORKSPACE\..\..\..").Path
+          $git = Join-Path $root "tools\mingit"
+          if (-not (Test-Path "$git\cmd\git.exe")) {
+            New-Item -ItemType Directory -Force -Path $git | Out-Null
+            $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/git-for-windows/git/releases/latest" -Headers @{ "User-Agent" = "avitor-render" }
+            $asset = $rel.assets | Where-Object { $_.name -match '^MinGit-[0-9.]+-64-bit\.zip$' } | Select-Object -First 1
+            Invoke-WebRequest -Uri $asset.browser_download_url -OutFile "$git\mingit.zip"
+            tar -xf "$git\mingit.zip" -C "$git"
+            Remove-Item "$git\mingit.zip"
+          }
+          Add-Content -Path $env:GITHUB_PATH -Value "$git\cmd"
+          "AV_ROOT=$root" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            film/lib
+            film/scenes
+            film/tools
+            render
+            print/brochure/fonts/sf
+            materials/08_brand
+      - name: Run the job
+        env:
+          JOB: ${{ github.event.inputs.job }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          & "$env:GITHUB_WORKSPACE\film\tools\pc\job.ps1"
+      - name: Push results to the branch
+        if: always()
+        run: |
+          git config user.name "rtx4060"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A render/results film/out/drafts 2>$null
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) { exit 0 }
+          git commit -q -m "PC render result"
+          for ($i = 1; $i -le 4; $i++) {
+            git push -q origin "HEAD:$env:GITHUB_REF_NAME"
+            if ($LASTEXITCODE -eq 0) { exit 0 }
+            git fetch -q --depth=50 origin "$env:GITHUB_REF_NAME"
+            git rebase -q FETCH_HEAD
+            Start-Sleep -Seconds (4 * $i)
+          }
+          exit 1
