@@ -8,5 +8,5 @@
  "outputs": [
   "render/results/gpu_test.json"
  ],
- "note": "downloads portable Git, Blender 5.2.2, ffmpeg into the avitor rendering folder; GPU test"
+ "note": "retry: call operator fix"
 }

@@ -54,13 +54,15 @@ foreach ($jf in $jobs) {
   $status = "ok"
   $times = @()
   foreach ($s in $job.steps) {
-    $cmd = $s.Replace("{BLENDER}", "`"$blender`"").Replace("{PY}", "`"$py`"").Replace("{FFMPEG}", "`"$ffmpeg`"")
+    # "& 'path'" so PowerShell runs the program instead of reading the quoted path as text
+    $cmd = $s.Replace("{BLENDER}", "& '$blender'").Replace("{PY}", "& '$py'").Replace("{FFMPEG}", "& '$ffmpeg'")
     $cmd = $cmd.Replace("{REPO}", $repo).Replace("{ROOT}", $root).Replace("{OUT}", $out)
     $ts = Get-Date
     "`n>>> $cmd" | Out-File $log -Append -Encoding utf8
     $lines = & powershell -NoProfile -Command $cmd 2>&1
     $code = $LASTEXITCODE
     $lines | Select-Object -Last 120 | Out-File $log -Append -Encoding utf8
+    $lines | Select-Object -Last 40 | ForEach-Object { Write-Host $_ }
     $times += [math]::Round(((Get-Date) - $ts).TotalSeconds, 1)
     if ($code -ne 0) { $status = "failed (exit $code)"; break }
   }
