@@ -16,6 +16,7 @@ import bpy
 import bmesh
 from mathutils import Vector
 import avitor
+import kit
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 VARIANT, SHOT, OUT = argv[0], argv[1], argv[2]
@@ -86,13 +87,24 @@ def glow(name, color, strength):
     return m
 
 
-WALL = noisy("wall", (0.80, 0.78, 0.74), (0.86, 0.84, 0.80), 3.0, 0.85)
+WALL = noisy("wall", (0.84, 0.80, 0.74), (0.88, 0.85, 0.79), 3.0, 0.85)          # warm white paint
 OAK = noisy("oak", (0.42, 0.29, 0.18), (0.58, 0.43, 0.28), 2.0, 0.45, (1.0, 14.0, 1.0))
 MARBLE = noisy("marble", (0.74, 0.74, 0.72), (0.90, 0.90, 0.88), 6.0, 0.25)
 SLAB = noisy("slab", (0.55, 0.55, 0.53), (0.65, 0.65, 0.63), 5.0, 0.8)
-TOWER = noisy("tower", (0.74, 0.73, 0.70), (0.82, 0.81, 0.78), 2.0, 0.85)
-FABRIC = mat("fabric", (0.55, 0.52, 0.47), 0.9)
-FABRIC2 = mat("fabric_dark", (0.20, 0.22, 0.25), 0.9)
+TOWER = noisy("tower", (0.76, 0.67, 0.54), (0.84, 0.76, 0.63), 2.0, 0.8)          # sand facade
+FABRIC = mat("fabric", (0.62, 0.44, 0.16), 0.85)          # ochre
+CHARCOAL = mat("charcoal", (0.07, 0.075, 0.08), 0.5)
+TINT = mat("tinted_glass", (0.05, 0.12, 0.13), 0.05, 0.3)
+GREEN = noisy("greenery", (0.05, 0.16, 0.04), (0.14, 0.28, 0.07), 9.0, 0.8)
+OLIVE = mat("olive_cabinet", (0.20, 0.24, 0.13), 0.45)
+NAVY_T = mat("throw_navy", (0.04, 0.07, 0.16), 0.9)
+RUST_T = mat("throw_rust", (0.45, 0.14, 0.06), 0.9)
+SAGE_T = mat("throw_sage", (0.30, 0.38, 0.28), 0.9)
+CURTAIN = mat("curtain", (0.80, 0.74, 0.64), 0.95)
+ACCENT = {"teal": mat("accent_teal", (0.04, 0.19, 0.20), 0.8), "sage": mat("accent_sage", (0.36, 0.44, 0.34), 0.85),
+          "terracotta": mat("accent_terracotta", (0.55, 0.24, 0.14), 0.85), "dusty": mat("accent_blue", (0.24, 0.33, 0.44), 0.85),
+          "ochre": mat("accent_ochre", (0.62, 0.44, 0.17), 0.85), "green_tile": mat("bath_green_tile", (0.03, 0.17, 0.12), 0.15)}
+FABRIC2 = mat("fabric_dark", (0.03, 0.17, 0.17), 0.8)    # teal velvet
 LINEN = mat("linen", (0.86, 0.84, 0.80), 0.95)
 WALNUT = noisy("walnut", (0.16, 0.10, 0.06), (0.26, 0.17, 0.10), 3.0, 0.4, (1.0, 10.0, 1.0))
 STONE = mat("counter", (0.88, 0.87, 0.84), 0.2)
@@ -164,7 +176,7 @@ def tube(name, pts, r, m):
 # ---------------------------------------------------------------- the flat (x 0..17, y 0..12, floor at z = 0)
 H = 3.0                       # floor to ceiling; the cut is at the ceiling so we look in from above
 T = 0.15                      # wall thickness
-box("slab", (-0.3, -2.2, -0.30), (18.6, 12.3, 0.0), SLAB)
+box("slab", (-0.3, -2.2, -0.30), (18.6, 12.3, 0.0), CHARCOAL)
 box("floor", (0, 0, 0), (17, 12, 0.02), OAK)
 BATHS = {"master": (13.5, 0.0, 17.0, 3.0), "bath2": (4.0, 6.8, 6.2, 9.2), "bath3": (4.0, 9.6, 6.2, 12.0),
          "bath4": (10.2, 10.0, 12.2, 12.0)}
@@ -230,28 +242,91 @@ for ob in list(bpy.data.objects):
 box("wall", (0, 5.42, 0), (0.8, 5.58, H), WALL)
 box("wall", (7.6, 5.42, 0), (9.0, 5.58, H), WALL)
 
-# furniture (simple, real proportions)
-box("rug", (1.0, 1.0, 0.02), (5.0, 4.0, 0.035), FABRIC)
-box("sofa_seat", (1.2, 3.6, 0.0), (4.8, 4.5, 0.45), FABRIC2)
-box("sofa_back", (1.2, 4.3, 0.0), (4.8, 4.5, 0.85), FABRIC2)
-box("coffee", (2.2, 2.0, 0.0), (3.8, 3.0, 0.38), WALNUT)
-box("dining", (5.6, 1.6, 0.72), (7.4, 3.8, 0.76), WALNUT)
-for x in (5.4, 7.6):
-    for y in (1.9, 2.7, 3.5):
-        box("chair", (x - 0.22, y - 0.22, 0.0), (x + 0.22, y + 0.22, 0.46), FABRIC)
-for name, (x0, y0, x1, y1), rot in (("master", (9.0, 1.0, 11.0, 3.2), 0), ("bed2", (0.6, 9.0, 2.6, 11.8), 1),
-                                    ("bed3", (7.2, 9.3, 9.2, 11.8), 1), ("bed4", (10.6, 7.3, 12.4, 9.6), 1)):
-    box(f"{name}_bed", (x0, y0, 0.0), (x1, y1, 0.55), LINEN)
-    if rot:
-        box(f"{name}_head", (x0, y1 - 0.08, 0.0), (x1, y1, 1.1), WALNUT)
-    else:
-        box(f"{name}_head", (x1 - 0.08, y0, 0.0), (x1, y1, 1.1), WALNUT)
-box("kitchen_counter", (16.35, 6.95, 0.0), (16.95, 10.4, 0.9), STONE)
-box("kitchen_counter2", (13.75, 9.8, 0.0), (16.35, 10.4, 0.9), STONE)
-box("island", (14.4, 7.6, 0.0), (15.6, 8.8, 0.9), STONE)
-box("sink", (16.45, 9.1, 0.86), (16.85, 9.7, 0.91), CHROME)
+# ---------------------------------------------------------------- finishes and furniture (real colours)
+def tex(name, fallback):
+    blend = os.path.join(A, "tex", name, f"{name}_1k.blend")
+    return kit.material_from(blend) if A and os.path.exists(blend) else fallback
+
+
+def textured(name, mn, mx, m, tile):
+    ob = box(name, mn, mx, m)
+    kit.world_uv(ob, tile)
+    return ob
+
+
+def asset(aid, loc, rot_deg=0.0, scale=1.0):
+    blend = os.path.join(A, "models", aid, f"{aid}_1k.blend")
+    if not (A and os.path.exists(blend)):
+        return None
+    return kit.append_asset(blend, C, location=loc, rot_z=math.radians(rot_deg), scale=scale, name=aid)
+
+
+MARBLE_T = tex("marble_01", MARBLE)
+PARQUET = tex("herringbone_parquet", OAK)
+TILES = tex("large_floor_tiles_02", MARBLE)
+RUG = tex("fabric_pattern_07", FABRIC)
+textured("floor_marble", (0, 0, 0.0), (17, 12, 0.02), MARBLE_T, 1.6)
+for name, (x0, y0, x1, y1) in (("master", (8.0, 0.0, 13.5, 5.5)), ("bed2", (0.0, 6.8, 4.0, 12.0)),
+                               ("bed3", (6.2, 6.8, 10.2, 12.0)), ("bed4", (10.2, 6.8, 13.6, 10.0))):
+    textured(f"floor_{name}", (x0, y0, 0.0), (x1, y1, 0.026), PARQUET, 1.2)
 for k, (x0, y0, x1, y1) in BATHS.items():
-    box(f"{k}_vanity", (x0 + 0.15, y0 + 0.15, 0.0), (x0 + 1.0, y0 + 0.65, 0.85), STONE)
+    textured(f"{k}_tiles", (x0, y0, 0.0), (x1, y1, 0.032), TILES, 1.2)
+# accent walls (paint on the room side of an existing wall)
+for (mn, mx, key) in (((0.08, 0.2, 0.03), (0.10, 5.35, H), "teal"),                 # living
+                      ((13.40, 0.1, 0.03), (13.42, 3.5, H), "sage"),                # master, behind the bed
+                      ((0.08, 6.9, 0.03), (0.10, 11.9, H), "terracotta"),           # bedroom 2
+                      ((6.28, 6.9, 0.03), (6.30, 11.9, H), "dusty"),                # bedroom 3
+                      ((10.3, 9.90, 0.03), (13.5, 9.92, H), "ochre")):              # bedroom 4
+    box(f"accent_{key}", mn, mx, ACCENT[key])
+for k, (x0, y0, x1, y1) in BATHS.items():                                         # green tile shower wall
+    box(f"{k}_green_tile", (x1 - 1.15, y1 - 0.095, 0.03), (x1 - 0.08, y1 - 0.075, 2.3), ACCENT["green_tile"])
+# living and dining
+textured("rug", (1.2, 1.0, 0.02), (4.8, 4.0, 0.034), RUG, 2.0)
+if not asset("sofa_02", (3.0, 4.55, 0.02), 0):
+    box("sofa_seat", (1.2, 3.9, 0.0), (4.8, 4.8, 0.45), FABRIC2)
+asset("modern_arm_chair_01", (1.35, 1.5, 0.02), 150)
+asset("modern_arm_chair_01", (4.65, 1.5, 0.02), 210)
+asset("modern_coffee_table_01", (3.0, 2.8, 0.03), 0)
+if not asset("dining_table", (6.5, 2.7, 0.02), 90):
+    box("dining", (5.6, 1.6, 0.72), (7.4, 3.8, 0.76), WALNUT)
+for (x, y, r) in ((5.65, 2.2, 90), (5.65, 3.2, 90), (7.35, 2.2, -90), (7.35, 3.2, -90)):
+    asset("dining_chair_02", (x, y, 0.02), r)
+for (x, y, aid) in ((0.55, 0.55, "potted_plant_02"), (7.45, 4.95, "potted_plant_04"), (12.95, 0.55, "potted_plant_02"),
+                    (0.55, 7.35, "potted_plant_04"), (9.65, 7.35, "potted_plant_02"), (16.5, 5.0, "potted_plant_04")):
+    asset(aid, (x, y, 0.02), (x * 37) % 360)
+for (mn, mx) in (((0.3, 0.06, 0.02), (0.75, 0.16, H - 0.1)), ((7.25, 0.06, 0.02), (7.7, 0.16, H - 0.1)),
+                 ((8.4, 0.06, 0.02), (8.85, 0.16, H - 0.1)), ((12.65, 0.06, 0.02), (13.1, 0.16, H - 0.1))):
+    box("curtain", mn, mx, CURTAIN)
+# bedrooms: walnut frame, white linen, a coloured throw, two pillows, side tables
+for name, (x0, y0, x1, y1), head, throw in (("master", (11.2, 0.9, 13.3, 3.1), "x1", NAVY_T),
+                                            ("bed2", (0.6, 9.0, 2.6, 11.8), "y1", RUST_T),
+                                            ("bed3", (7.2, 9.3, 9.2, 11.8), "y1", SAGE_T),
+                                            ("bed4", (10.6, 7.3, 12.4, 9.8), "y1", NAVY_T)):
+    box(f"{name}_frame", (x0, y0, 0.0), (x1, y1, 0.32), WALNUT)
+    box(f"{name}_mattress", (x0 + 0.04, y0 + 0.04, 0.32), (x1 - 0.04, y1 - 0.04, 0.55), LINEN)
+    if head == "x1":
+        box(f"{name}_head", (x1 - 0.1, y0 - 0.1, 0.0), (x1, y1 + 0.1, 1.15), WALNUT)
+        box(f"{name}_throw", (x0 + 0.02, y0 + 0.02, 0.55), (x0 + 0.75, y1 - 0.02, 0.6), throw)
+        for yy in (y0 + 0.55, y1 - 0.55):
+            box(f"{name}_pillow", (x1 - 0.5, yy - 0.32, 0.55), (x1 - 0.15, yy + 0.32, 0.68), LINEN)
+        asset("side_table_01", (x1 - 0.3, y0 - 0.45, 0.02), 0)
+    else:
+        box(f"{name}_head", (x0 - 0.1, y1 - 0.1, 0.0), (x1 + 0.1, y1, 1.15), WALNUT)
+        box(f"{name}_throw", (x0 + 0.02, y0 + 0.02, 0.55), (x1 - 0.02, y0 + 0.75, 0.6), throw)
+        for xx in (x0 + 0.5, x1 - 0.5):
+            box(f"{name}_pillow", (xx - 0.32, y1 - 0.5, 0.55), (xx + 0.32, y1 - 0.15, 0.68), LINEN)
+        asset("side_table_01", (x1 + 0.4, y1 - 0.35, 0.02), 0)
+# kitchen: olive cabinets, stone tops, island, a vase
+for (mn, mx) in (((16.35, 6.95, 0.0), (16.95, 10.4, 0.86)), ((13.75, 9.8, 0.0), (16.35, 10.4, 0.86)),
+                 ((14.4, 7.6, 0.0), (15.6, 8.8, 0.86))):
+    box("cabinet", mn, mx, OLIVE)
+    box("worktop", (mn[0] - 0.02, mn[1] - 0.02, 0.86), (mx[0] + 0.02, mx[1] + 0.02, 0.9), STONE)
+box("sink", (16.45, 9.1, 0.86), (16.85, 9.7, 0.91), CHROME)
+box("upper_cabinets", (16.6, 6.95, 1.5), (16.95, 9.0, 2.3), OLIVE)
+asset("ceramic_vase_02", (15.0, 8.2, 0.9), 0)
+for k, (x0, y0, x1, y1) in BATHS.items():
+    box(f"{k}_vanity", (x0 + 0.15, y0 + 0.15, 0.0), (x0 + 1.0, y0 + 0.65, 0.85), WALNUT)
+    box(f"{k}_basin", (x0 + 0.35, y0 + 0.25, 0.85), (x0 + 0.8, y0 + 0.55, 0.92), PORCELAIN)
     cyl(f"{k}_wc", 0.2, 0.42, (x1 - 0.45, y0 + 0.45, 0.21), PORCELAIN)
     box(f"{k}_shower_glass", (x1 - 1.15, y1 - 1.2, 0.03), (x1 - 1.12, y1 - 0.15, 2.1), GLASS)
     cyl(f"{k}_shower", 0.12, 0.02, (x1 - 0.6, y1 - 0.6, 2.2), CHROME)
@@ -267,13 +342,9 @@ for k, (x, y) in CASS.items():
 # ---------------------------------------------------------------- the service ledge (east side, beside the utility)
 LX0, LX1, LY0, LY1 = 17.0, 18.5, 9.2, 12.2
 box("ledge_floor", (LX0, LY0, -0.30), (LX1, LY1, 0.12), CONCRETE)
-box("ledge_side_a", (LX0, LY0 - 0.2, -0.3), (LX1, LY0, H + 0.3), CONCRETE)
-box("ledge_side_b", (LX0, LY1, -0.3), (LX1, LY1 + 0.2, H + 0.3), CONCRETE)
+box("ledge_side_a", (LX0, LY0 - 0.2, -0.3), (LX1, LY0, H + 0.3), TOWER)
+box("ledge_side_b", (LX0, LY1, -0.3), (LX1, LY1 + 0.2, H + 0.3), TOWER)
 box("ledge_upstand", (LX1 - 0.15, LY0, 0.12), (LX1, LY1, 0.55), CONCRETE)
-for i in range(16):                             # slatted screen above, as on the site photo
-    y = LY0 + 0.08 + i * (LY1 - LY0 - 0.16) / 15
-    box("slat", (LX1 - 0.12, y - 0.025, 1.9), (LX1 - 0.04, y + 0.025, H + 0.3), SLAT)
-box("slat_rail", (LX1 - 0.14, LY0, 1.85), (LX1 - 0.02, LY1, 1.92), DARK)
 for y in (LY0 + 0.25, LY1 - 0.25):              # white drain stacks
     cyl("drain", 0.055, H + 0.6, (LX0 + 0.12, y, (H + 0.6) / 2 - 0.3), PVC)
 UNIT_C = Vector((17.75, 10.7, 0.12))
@@ -284,8 +355,13 @@ def tower_below():
     box("tower_body", (-0.3, -0.3, -40.0), (18.6, 12.3, -0.31), TOWER)
     for f in range(1, 13):
         z = -3.2 * f
-        box("band", (-0.32, -0.32, z - 0.05), (18.62, 12.32, z + 0.2), SLAB)
-        box("glass_band", (0.3, -0.34, z + 0.6), (16.5, -0.31, z + 2.6), DARK)
+        box("band", (-0.32, -0.32, z - 0.05), (18.62, 12.32, z + 0.2), CHARCOAL)
+        box("glass_band", (0.3, -0.34, z + 0.45), (16.5, -0.31, z + 2.75), TINT)
+        box("glass_band_side", (-0.34, 0.6, z + 0.6), (-0.31, 11.4, z + 2.4), TINT)
+        box("bal_slab", (0.0, -2.0, z - 0.05), (8.0, -0.32, z + 0.2), CHARCOAL)
+        box("bal_rail", (0.0, -2.0, z + 0.2), (8.0, -1.96, z + 1.2), GLASS)
+        box("bal_planter", (0.2, -1.9, z + 0.2), (7.8, -1.55, z + 0.62), CHARCOAL)
+        box("bal_green", (0.25, -1.88, z + 0.62), (7.75, -1.57, z + 1.0), GREEN)
         box("ledge_below", (LX0, LY0, z - 0.3), (LX1, LY1, z + 0.12), CONCRETE)
         if VARIANT == "vrf":
             vrf_unit(Vector((UNIT_C.x, UNIT_C.y, z + 0.12)), simple=True)
@@ -398,6 +474,14 @@ fill = bpy.context.object
 fill.data.energy = 1800
 fill.data.size = 14
 fill.data.color = (1.0, 0.95, 0.88)
+LAMPS = []
+for (x, y) in ((3.0, 2.8), (6.5, 2.7), (12.2, 2.0), (1.6, 9.4), (8.2, 9.6), (11.5, 8.5), (15.2, 8.3)):
+    bpy.ops.object.light_add(type="POINT", location=(x, y, 2.5))
+    lp = bpy.context.object
+    lp.data.energy = 60
+    lp.data.color = (1.0, 0.78, 0.52)
+    lp.data.shadow_soft_size = 0.4
+    LAMPS.append(lp)
 
 
 # ---------------------------------------------------------------- animation helpers
@@ -538,6 +622,8 @@ else:                          # plates for the day test: one still per time of 
     n = 1
     cam_path([(1, (-10, -17, 15.5), (8.5, 6.0, -0.5), 32)])
     if SHOT == "plate_night":
+        for lp in LAMPS:
+            lp.data.energy = 140
         bg.inputs["Strength"].default_value = 0.05
         fill.data.energy = 600
         fill.data.color = (1.0, 0.75, 0.5)

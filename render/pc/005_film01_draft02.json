@@ -1,0 +1,29 @@
+{
+ "name": "005_film01_draft02",
+ "note": "Film 01 draft 2: real colours inside and out, open ledge, real furniture; EEVEE on the RTX 4060, every 2nd frame, 720p30, no voice",
+ "steps": [
+  "{PY} -m pip install -q --disable-pip-version-check opencv-python-headless pillow",
+  "$env:ASSETS='{ROOT}\\assets'; {PY} '{REPO}\\film\\tools\\fetch_assets.py' ph_model sofa_02 1k ; {PY} '{REPO}\\film\\tools\\fetch_assets.py' ph_model modern_arm_chair_01 1k ; {PY} '{REPO}\\film\\tools\\fetch_assets.py' ph_model modern_coffee_table_01 1k ; {PY} '{REPO}\\film\\tools\\fetch_assets.py' ph_model dining_chair_02 1k ; {PY} '{REPO}\\film\\tools\\fetch_assets.py' ph_model dining_table 1k ; {PY} '{REPO}\\film\\tools\\fetch_assets.py' ph_model potted_plant_02 1k ; {PY} '{REPO}\\film\\tools\\fetch_assets.py' ph_model potted_plant_04 1k ; {PY} '{REPO}\\film\\tools\\fetch_assets.py' ph_model side_table_01 1k ; {PY} '{REPO}\\film\\tools\\fetch_assets.py' ph_model ceramic_vase_02 1k",
+  "$env:ASSETS='{ROOT}\\assets'; {PY} '{REPO}\\film\\tools\\fetch_assets.py' ph_tex marble_01 1k ; {PY} '{REPO}\\film\\tools\\fetch_assets.py' ph_tex herringbone_parquet 1k ; {PY} '{REPO}\\film\\tools\\fetch_assets.py' ph_tex large_floor_tiles_02 1k ; {PY} '{REPO}\\film\\tools\\fetch_assets.py' ph_tex fabric_pattern_07 1k ; {PY} '{REPO}\\film\\tools\\fetch_assets.py' ph_hdri qwantani_late_afternoon_puresky 4k",
+  "$env:ASSETS='{ROOT}\\assets'; $env:DEVICE='GPU'; {BLENDER} -b --factory-startup --python '{REPO}\\film\\scenes\\flat_4bhk.py' -- neutral s1 '{ROOT}\\work\\film01_draft02' 1280 720 EEVEE 32 2",
+  "$env:ASSETS='{ROOT}\\assets'; $env:DEVICE='GPU'; {BLENDER} -b --factory-startup --python '{REPO}\\film\\scenes\\flat_4bhk.py' -- vrf s2 '{ROOT}\\work\\film01_draft02' 640 720 EEVEE 32 2",
+  "$env:ASSETS='{ROOT}\\assets'; $env:DEVICE='GPU'; {BLENDER} -b --factory-startup --python '{REPO}\\film\\scenes\\flat_4bhk.py' -- avitor s2 '{ROOT}\\work\\film01_draft02' 640 720 EEVEE 32 2",
+  "$env:ASSETS='{ROOT}\\assets'; $env:DEVICE='GPU'; {BLENDER} -b --factory-startup --python '{REPO}\\film\\scenes\\flat_4bhk.py' -- vrf s3 '{ROOT}\\work\\film01_draft02' 640 720 EEVEE 32 2",
+  "$env:ASSETS='{ROOT}\\assets'; $env:DEVICE='GPU'; {BLENDER} -b --factory-startup --python '{REPO}\\film\\scenes\\flat_4bhk.py' -- avitor s3 '{ROOT}\\work\\film01_draft02' 640 720 EEVEE 32 2",
+  "$env:ASSETS='{ROOT}\\assets'; $env:DEVICE='GPU'; {BLENDER} -b --factory-startup --python '{REPO}\\film\\scenes\\flat_4bhk.py' -- vrf s5 '{ROOT}\\work\\film01_draft02' 640 720 EEVEE 32 2",
+  "$env:ASSETS='{ROOT}\\assets'; $env:DEVICE='GPU'; {BLENDER} -b --factory-startup --python '{REPO}\\film\\scenes\\flat_4bhk.py' -- avitor s5 '{ROOT}\\work\\film01_draft02' 640 720 EEVEE 32 2",
+  "$env:ASSETS='{ROOT}\\assets'; $env:DEVICE='GPU'; {BLENDER} -b --factory-startup --python '{REPO}\\film\\scenes\\flat_4bhk.py' -- vrf s6 '{ROOT}\\work\\film01_draft02' 640 720 EEVEE 32 2",
+  "$env:ASSETS='{ROOT}\\assets'; $env:DEVICE='GPU'; {BLENDER} -b --factory-startup --python '{REPO}\\film\\scenes\\flat_4bhk.py' -- avitor s6 '{ROOT}\\work\\film01_draft02' 640 720 EEVEE 32 2",
+  "$env:ASSETS='{ROOT}\\assets'; $env:DEVICE='GPU'; {BLENDER} -b --factory-startup --python '{REPO}\\film\\scenes\\flat_4bhk.py' -- avitor s8 '{ROOT}\\work\\film01_draft02' 1280 720 EEVEE 32 2",
+  "$env:ASSETS='{ROOT}\\assets'; $env:DEVICE='GPU'; {BLENDER} -b --factory-startup --python '{REPO}\\film\\scenes\\flat_4bhk.py' -- vrf plate_day '{ROOT}\\work\\film01_draft02' 640 720 EEVEE 64",
+  "$env:ASSETS='{ROOT}\\assets'; $env:DEVICE='GPU'; {BLENDER} -b --factory-startup --python '{REPO}\\film\\scenes\\flat_4bhk.py' -- avitor plate_day '{ROOT}\\work\\film01_draft02' 640 720 EEVEE 64",
+  "$env:ASSETS='{ROOT}\\assets'; $env:DEVICE='GPU'; {BLENDER} -b --factory-startup --python '{REPO}\\film\\scenes\\flat_4bhk.py' -- vrf plate_eve '{ROOT}\\work\\film01_draft02' 640 720 EEVEE 64",
+  "$env:ASSETS='{ROOT}\\assets'; $env:DEVICE='GPU'; {BLENDER} -b --factory-startup --python '{REPO}\\film\\scenes\\flat_4bhk.py' -- avitor plate_eve '{ROOT}\\work\\film01_draft02' 640 720 EEVEE 64",
+  "$env:ASSETS='{ROOT}\\assets'; $env:DEVICE='GPU'; {BLENDER} -b --factory-startup --python '{REPO}\\film\\scenes\\flat_4bhk.py' -- vrf plate_night '{ROOT}\\work\\film01_draft02' 640 720 EEVEE 64",
+  "$env:ASSETS='{ROOT}\\assets'; $env:DEVICE='GPU'; {BLENDER} -b --factory-startup --python '{REPO}\\film\\scenes\\flat_4bhk.py' -- avitor plate_night '{ROOT}\\work\\film01_draft02' 640 720 EEVEE 64",
+  "$env:FFMPEG='{FFMPEG_PATH}'; $env:STEP='2'; {PY} '{REPO}\\film\\tools\\flat_comp.py' '{ROOT}\\work\\film01_draft02' '{REPO}\\print\\brochure\\fonts\\sf' '{OUT}\\film01_draft02_720p30.mp4'"
+ ],
+ "outputs": [
+  "render/results/videos/film01_draft02_720p30.mp4"
+ ]
+}

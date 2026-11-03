@@ -7,7 +7,7 @@ $root = $env:AV_ROOT
 $repo = $env:GITHUB_WORKSPACE
 $tools = Join-Path $root "tools"
 $work = Join-Path $root "work"
-New-Item -ItemType Directory -Force -Path $tools, $work, "$repo\render\results", "$repo\film\out\drafts" | Out-Null
+New-Item -ItemType Directory -Force -Path $tools, $work, "$repo\render\results\videos", "$repo\film\out\drafts" | Out-Null
 
 $BV = "5.2.2"
 $blenderDir = Join-Path $tools "blender\blender-$BV-windows-x64"
