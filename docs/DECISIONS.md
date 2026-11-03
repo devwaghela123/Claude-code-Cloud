@@ -3,6 +3,8 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-03
+- Film 01 has **two headline claims, each a big moment, not an aside: "Up to 40% less power" and "No geysers"** (Dev). The 40% still waits on B1 (valid vs VRF + geysers?).
+- The RTX 4060 PC is a company PC: nothing installed system-wide; everything lives in one folder (`C:\AVITOR`), driven from GitHub (proposed: a GitHub Actions self-hosted runner, started by hand, with portable Blender and ffmpeg) (Dev, Claude).
 - Film 01 shows **one 4BHK Mumbai flat** (~2,200 sq ft, 4 bathrooms), not whole towers: the same flat on both sides; the building appears only as context, each flat with its own unit on its own ledge (Dev). → `docs/research/2026-11-03_mumbai_4bhk.md`
 - The VRF side is kept to a minority of the film, factual, never mocking; most of the time goes to AVITOR (Dev).
 - AVITOR rendered exactly: real proportions, front fan guard, rear coil, water ports on the left, logo on the front, correct piping; the VRF unit is generic (Dev's site photo as reference, not copied) (Dev).
