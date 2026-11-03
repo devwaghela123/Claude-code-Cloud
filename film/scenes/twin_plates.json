@@ -1,0 +1,166 @@
+[
+ {
+  "name": "t0600",
+  "hdri": "qwantani_sunrise_puresky_8k.hdr",
+  "sun_az": -15,
+  "rooms_on": [
+   0,
+   1
+  ],
+  "room_str": 3.0,
+  "shop": 1.5,
+  "office": 0.6,
+  "lamps": 3.0,
+  "trails": 4.0,
+  "city": 1.0,
+  "haze": [
+   0.9641,
+   0.8587,
+   0.866
+  ],
+  "exp": 0.0
+ },
+ {
+  "name": "t0900",
+  "hdri": "qwantani_mid_morning_puresky_8k.hdr",
+  "sun_az": -50,
+  "rooms_on": [],
+  "room_str": 0,
+  "shop": 1.2,
+  "office": 1.2,
+  "lamps": 0,
+  "trails": 0,
+  "city": 0,
+  "haze": [
+   0.2483,
+   0.2621,
+   0.29
+  ],
+  "exp": -0.2
+ },
+ {
+  "name": "t1200",
+  "hdri": "qwantani_noon_puresky_8k.hdr",
+  "sun_az": -100,
+  "rooms_on": [],
+  "room_str": 0,
+  "shop": 1.2,
+  "office": 1.2,
+  "lamps": 0,
+  "trails": 0,
+  "city": 0,
+  "haze": [
+   0.2287,
+   0.254,
+   0.2913
+  ],
+  "exp": -0.3
+ },
+ {
+  "name": "t1500",
+  "hdri": "qwantani_afternoon_puresky_8k.hdr",
+  "sun_az": -135,
+  "rooms_on": [],
+  "room_str": 0,
+  "shop": 1.2,
+  "office": 1.2,
+  "lamps": 0,
+  "trails": 0,
+  "city": 0,
+  "haze": [
+   0.2754,
+   0.3127,
+   0.3545
+  ],
+  "exp": -0.2
+ },
+ {
+  "name": "t1645",
+  "hdri": "qwantani_late_afternoon_puresky_8k.hdr",
+  "sun_az": -155,
+  "rooms_on": [
+   0
+  ],
+  "room_str": 1.5,
+  "shop": 1.6,
+  "office": 1.2,
+  "lamps": 0,
+  "trails": 0,
+  "city": 0,
+  "haze": [
+   0.4674,
+   0.4865,
+   0.5009
+  ],
+  "exp": 0.0
+ },
+ {
+  "name": "t1830",
+  "hdri": "qwantani_sunset_puresky_8k.hdr",
+  "sun_az": -170,
+  "rooms_on": [
+   0,
+   1,
+   2
+  ],
+  "room_str": 3.5,
+  "shop": 2.2,
+  "office": 1.4,
+  "lamps": 4.0,
+  "trails": 6.0,
+  "city": 1.5,
+  "haze": [
+   1.0599,
+   0.8832,
+   0.6986
+  ],
+  "exp": 0.0
+ },
+ {
+  "name": "t2000",
+  "hdri": "qwantani_dusk_2_puresky_8k.hdr",
+  "sun_az": -175,
+  "rooms_on": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "room_str": 8.0,
+  "shop": 4.0,
+  "office": 2.0,
+  "lamps": 10.0,
+  "trails": 12.0,
+  "city": 3.5,
+  "haze": [
+   0.7537,
+   0.6178,
+   0.8234
+  ],
+  "exp": -1.0
+ },
+ {
+  "name": "t2300",
+  "hdri": "qwantani_night_puresky_8k.hdr",
+  "sun_az": -175,
+  "rooms_on": [
+   0,
+   1,
+   2,
+   4
+  ],
+  "room_str": 9.0,
+  "shop": 5.0,
+  "office": 0.3,
+  "lamps": 14.0,
+  "trails": 14.0,
+  "city": 5.0,
+  "haze": [
+   0.4365,
+   0.4093,
+   0.3713
+  ],
+  "exp": -1.6
+ }
+]

@@ -3,6 +3,8 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-03
+- Modal can't run from a cloud session even when allowlisted: its client needs gRPC/HTTP-2, the session proxy carries only HTTPS. Launch Modal from the laptop; small jobs render on the session's CPU (Claude).
+- Film 01 teaser rendered as plates + compositing (one Cycles still per time of day, motion in the composite); the same method can carry the time-lapse tests in the full film (Claude). → `docs/films/01_residential_commercial.md`
 - Film 01 is **residential & commercial** again (flats + offices/shops, villas as a short tile), not flats only (Dev).
 - Concept v4 "The Twin Test": two identical towers, fair side-by-side tests (power for a day, morning rush, install, a bad day) ≈ 40%, plus the v3 photoreal x-ray inside story (Dev's battery-ad idea, Claude's structure). → `docs/films/01_residential_commercial.md`
 - Length up to 2:40 allowed; target ~2:25 (Dev). Full-render cost approved (Dev).

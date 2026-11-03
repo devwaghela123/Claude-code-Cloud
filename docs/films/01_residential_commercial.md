@@ -38,8 +38,12 @@ shots, Remotion for the x-ray, the power bars, split-screen, grey-out freezes, l
 towers are one model rendered in two states, so the tests cost little extra. ~2:25 at 60 fps ≈ 8,700 frames; full
 render on Modal L4s in ~8–12 min, roughly US$2.5–5 (approved); report spend each time.
 
-**First proof:** two 3-second clips: Test 1's grey-out moment (both towers, bars, the freeze) and the real-to-x-ray
-transition inside the flat.
+**Teaser made (3 Nov):** `film/out/film01_twin_test_teaser_720p60.mp4`, 11 s, no voice. Test 1 in one shot: 6 AM →
+4:48 PM the AC + geysers tower runs out, greys out and freezes in its card; AVITOR runs to midnight, scans to x-ray and
+hot water climbs every floor. Built by `film/scenes/twin_test.py` (8 Cycles plates, one per time of day, real Poly Haven
+skies from one location + 2 x-ray layers) and `film/tools/twin_comp.py` (time-lapse, heat haze over every split unit,
+split cards, x-ray climb, type, sound design). Compute: ~5.5 min plates + ~2 min composite on 4 CPU cores, US$0.
+Next proof: the real-to-x-ray transition inside the flat.
 
 ## To confirm
 - The shaft is reached from inside the building; cassettes sit in a false ceiling.
