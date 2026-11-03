@@ -1,5 +1,9 @@
 # Film 01: Residential & commercial spaces, "The Twin Test" (concept v4, 3 Nov 2026)
 
+**Production follows the shot script v5: `01_shot_script.md`.** This page keeps the idea and the fairness rules; v4's
+errors (one machine per building, roof placement for flats, split ACs instead of VRF, the noise contrast, the old
+geyser lines) are fixed there (inspection log #1–5, #14, #22).
+
 Supersedes v1–v3 (git history). ~2:25 (Dev allows up to 2:40), 720p60, 9:16 + 20–30 s cut-downs. Voice: Lily. No humans.
 Facts: `HANDOFF.md`, `docs/MACHINE.md` §7. Taste: `docs/TASTE.md`. Full-render cost approved by Dev (3 Nov).
 

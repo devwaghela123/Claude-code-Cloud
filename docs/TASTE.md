@@ -41,6 +41,15 @@ cards, contact site, brochures). Read this before proposing anything creative. F
 - Many short countdown timers, one per topic, small circle top-right, subtle — to hold attention.
 - End card: "Patent applied", the two office numbers, the 7th-floor address. Seven models, 3–20 TR (3, 5, 8, 10, 12, 16, 20).
 
+## Readability (Dev on the Film 01 teaser, 3 Nov)
+- **If the point is the machines, the camera goes to the machines.** The teaser's AC units were ~10 px with orange haze
+  and read as noise. A compared subject fills ≥ ~8% of frame height, better a quarter.
+- **One new idea at a time, held long enough to read** (≥ 3 s; text ≥ 1.5 s + 0.3 s per word). Seven ideas in 11 s
+  lost Dev completely. Counters and clocks tick slowly enough to follow.
+- **Motion is a claim.** Animation implies physics: hot water rising up one riser said "one central machine", which is
+  wrong. Every flow on screen must match the real plumbing (one AVITOR per home in a block of flats).
+- Like-for-like comparisons: same shaft, same unit count where that's the truth; show the real difference big.
+
 ## Words: what we say and don't say
 - Don't explain the technology publicly (no "how it converts heat"); don't mention servicing schedules or maintenance.
   Niche films may show **ease of repair** (Dev, 3 Nov): one machine in one place, safe mode, phone alerts, warranty.

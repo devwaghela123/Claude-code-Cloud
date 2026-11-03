@@ -3,6 +3,12 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-03
+- **One AVITOR can't carry a whole residential building**, even at 20 TR: one per home (in the shaft); offices and shops get their own bank side by side. Never picture one machine or one riser feeding a tower (Dev).
+- Shot script + ruthless inspection before every render, in `docs/INSPECTION.md`; rule in `CLAUDE.md` (Dev).
+- Film 01 shot script v5: shaft descents past 30 VRF outdoor units + 90 geysers vs 30 AVITORs + none, then inside, morning rush, shaft heat, install, bad day, the same-power day test, close (~2:36). → `docs/films/01_shot_script.md` (Claude, on Dev's camera-move idea).
+- Compare like-for-like with **VRF + geysers** (not splits); noise isn't a difference (both have 30 outdoor units); the existing-geyser-line reuse leaves Film 01 (implies VRF retrofit) (Claude, inspection).
+- Teaser v1 (`film/out/film01_twin_test_teaser_720p60.mp4`) is a reference only, not for sharing: unreadable left side, too fast, single-riser error (Dev).
+- Modal bridge through GitHub Actions proposed; creating the workflow with the Modal secrets needs Dev's explicit OK (Claude).
 - Modal can't run from a cloud session even when allowlisted: its client needs gRPC/HTTP-2, the session proxy carries only HTTPS. Launch Modal from the laptop; small jobs render on the session's CPU (Claude).
 - Film 01 teaser rendered as plates + compositing (one Cycles still per time of day, motion in the composite); the same method can carry the time-lapse tests in the full film (Claude). → `docs/films/01_residential_commercial.md`
 - Film 01 is **residential & commercial** again (flats + offices/shops, villas as a short tile), not flats only (Dev).

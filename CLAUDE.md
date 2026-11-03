@@ -11,6 +11,12 @@
   (`film/tools/modal_remotion.py`) is the proven fallback (~20 min, ~$2 per full video).
 - Never commit or publish credentials (Modal token lives only in `~/.modal.toml`; ElevenLabs key via `XI_KEY` env).
 
+## Scripts and inspection (before any render)
+- Every film gets a **shot script** (camera, picture, on-screen info, voice-over, fact tags per shot) in `docs/films/`,
+  then the **ruthless inspection** in `docs/INSPECTION.md`: facts, what the picture implies, fair comparison, cascades,
+  readability, taste, make-ability. Fix, log, then ask Dev for the greenlight. Repeat the visual passes on the first
+  proof frames. Fast: one line per finding.
+
 ## Memory: GitHub first
 - Everything that matters goes into the repo, then gets pushed: decisions, rules Dev sets, research findings, plans,
   scripts, and every finished file. Concise, no fluff, no raw jargon dumps.
