@@ -56,6 +56,7 @@ foreach ($jf in $jobs) {
   foreach ($s in $job.steps) {
     # "& 'path'" so PowerShell runs the program instead of reading the quoted path as text
     $cmd = $s.Replace("{BLENDER}", "& '$blender'").Replace("{PY}", "& '$py'").Replace("{FFMPEG}", "& '$ffmpeg'")
+    $cmd = $cmd.Replace("{FFMPEG_PATH}", $ffmpeg)
     $cmd = $cmd.Replace("{REPO}", $repo).Replace("{ROOT}", $root).Replace("{OUT}", $out)
     $ts = Get-Date
     "`n>>> $cmd" | Out-File $log -Append -Encoding utf8

@@ -199,7 +199,8 @@ def hour_frame(v, h):
     if day is None:
         return None
     if h <= 16.8:
-        return day * 0.85 + eve * 0.15 * ease((h - 6) / 10.8)
+        a = 0.15 * ease((h - 6) / 10.8)
+        return day * (1 - a) + eve * a
     if h <= 19.5:
         a = ease((h - 16.8) / 2.7)
         return day * (1 - a) + eve * a
@@ -226,6 +227,8 @@ for n in range(N):
     if name == "s1":
         img = seq("s1_neutral", i)
         fr = fit(img, W, H) if img is not None else np.zeros((H, W, 3), np.float32)
+        gy = (1 - np.clip(np.arange(H, dtype=np.float32) / (H * 0.35), 0, 1))[:, None, None]
+        fr = fr * (1 - 0.45 * gy)
         o.text((70, 70), "One 4BHK in Mumbai.", F_H2, fade(lt, 0.8, 6.2))
         o.text((72, 124), "About 2,200 sq ft  ·  4 bedrooms  ·  4 bathrooms", F_CAP, fade(lt, 1.4, 6.2))
     elif name in ("s2", "s3", "s5", "s6"):
@@ -283,6 +286,8 @@ for n in range(N):
         img = seq("s8_avitor", i)
         fr = fit(img, W, H) if img is not None else np.zeros((H, W, 3), np.float32)
         k = fade(lt, 0.6, DUR - a + 1)
+        gx = (1 - np.clip(np.arange(W, dtype=np.float32) / (W * 0.55), 0, 1))[None, :, None]
+        fr = fr * (1 - 0.6 * gx * k)
         o.text((70, 70), "AVITOR", F_BIG, k)
         o.text((72, 150), "Up to 40% less power.  No geysers.", F_H2, fade(lt, 1.4, DUR - a + 1))
         o.text((72, 204), "Cools your home. Heats your water.", F_CAP, fade(lt, 2.2, DUR - a + 1))
