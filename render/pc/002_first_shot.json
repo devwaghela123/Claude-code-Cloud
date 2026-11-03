@@ -1,0 +1,13 @@
+{
+ "name": "002_first_shot",
+ "note": "first render: the service ledge, VRF (left) vs AVITOR (right), 8 s, 720p30, Cycles on the RTX 4060",
+ "steps": [
+  "$env:ASSETS='{ROOT}\\assets'; {PY} '{REPO}\\film\\tools\\fetch_assets.py' ph_hdri qwantani_late_afternoon_puresky 4k",
+  "$env:ASSETS='{ROOT}\\assets'; $env:DEVICE='GPU'; {BLENDER} -b --factory-startup --python '{REPO}\\film\\scenes\\flat_4bhk.py' -- vrf s2 '{OUT}' 640 720 CYCLES 24",
+  "$env:ASSETS='{ROOT}\\assets'; $env:DEVICE='GPU'; {BLENDER} -b --factory-startup --python '{REPO}\\film\\scenes\\flat_4bhk.py' -- avitor s2 '{OUT}' 640 720 CYCLES 24",
+  "{FFMPEG} -y -loglevel error -framerate 30 -i '{OUT}\\s2_vrf\\f%04d.png' -framerate 30 -i '{OUT}\\s2_avitor\\f%04d.png' -filter_complex hstack -c:v libx264 -pix_fmt yuv420p -crf 18 '{OUT}\\draft01_s2_ledge.mp4'"
+ ],
+ "outputs": [
+  "film/out/drafts/draft01_s2_ledge.mp4"
+ ]
+}
