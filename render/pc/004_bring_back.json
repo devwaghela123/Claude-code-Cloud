@@ -1,0 +1,8 @@
+{
+ "name": "004_bring_back",
+ "note": "copy the finished MP4s from the PC's work folder into the repo (render/results/videos)",
+ "steps": [
+  "New-Item -ItemType Directory -Force -Path '{REPO}\\render\\results\\videos' | Out-Null; Get-ChildItem '{ROOT}\\work' -Recurse -Filter *.mp4 | Copy-Item -Destination '{REPO}\\render\\results\\videos' -Force; Get-ChildItem '{REPO}\\render\\results\\videos'"
+ ],
+ "outputs": []
+}

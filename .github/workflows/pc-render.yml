@@ -49,6 +49,7 @@ jobs:
             render
             print/brochure/fonts/sf
             materials/08_brand
+            film/out/drafts
       - name: Run the job
         env:
           JOB: ${{ github.event.inputs.job }}
