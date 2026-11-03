@@ -54,7 +54,8 @@ Don't name the parent (Zenith Universal) or holding company (JIVO) on marketing 
 
 ## Current task: niche films (planning, discussion first)
 - Plan in `docs/NICHE_FILMS.md`. ~100 s each, 6–9 films, rendering on another device. Nothing rendered yet.
-- **Film 01: Residential and commercial spaces** → `docs/films/01_residential_commercial.md` (beat sheet, draft VO, claims check).
+- **Film 01: Residential and commercial spaces**, concept v4 "The Twin Test" (~2:25, 720p60, cost approved) →
+  `docs/films/01_residential_commercial.md`. **Waiting for Dev's greenlight**; then two 3-s proof clips.
 - Decisions: `docs/DECISIONS.md`. Research: `docs/research/`. Rule: everything goes to GitHub first (`CLAUDE.md`).
 
 ## Sales brochure 18 (Apple tiles, rose gold), Dev's pick, with draft 2's words

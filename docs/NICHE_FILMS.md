@@ -20,9 +20,9 @@ footnote says exactly that. So rank niches by simultaneous demand, not by how bi
 
 ## 2. Where Dev's list needs a change
 - **Hospitals are missing.** They're in the deck and are probably the strongest single case. Add.
-- **"Residential and commercial" are two different buyers.** A family buys comfort and the bill; a business buys
-  running cost and uptime. And plain offices need almost no hot water, so they're AVITOR's weakest fit. Fold
-  "commercial" into the films where hot water is real (hotels, kitchens, hospitals, spas). No separate office film.
+- **"Residential and commercial" are two buyers** (comfort and the bill vs running cost and uptime), and plain offices
+  need little hot water. Dev kept them together (3 Nov): Film 01 shows mixed-use towers, flats above, offices and shops
+  below, so the commercial side shows washrooms and pantries; hot-water-heavy businesses still get their own films.
 - **"Townships" overpromises.** The biggest unit is 20 TR, so AVITOR doesn't cool a township from one plant. Frame it as
   villas and gated communities: one AVITOR per villa, one for the clubhouse pool and gym.
 - **"Factories" is too broad.** Name the processes where both sides are used: dairy, food, pharma, beverages.
@@ -81,7 +81,7 @@ Shorts and LinkedIn, where 100 seconds is long.
   device. Prove the look with two 3-second test clips before any full film (taste guide).
 
 ## 7. Order
-Dev chose **Residential and commercial spaces** first (2 Nov). Plan: `docs/films/01_residential_commercial.md`.
+Dev chose **Residential and commercial spaces** first (2 Nov); concept v4 "The Twin Test" (3 Nov). Plan: `docs/films/01_residential_commercial.md`.
 Research: `docs/research/2026-11-02_niche_films.md`.
 
 ## 8. Still open
