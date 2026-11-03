@@ -42,7 +42,8 @@ cards, contact site, brochures). Read this before proposing anything creative. F
 - End card: "Patent applied", the two office numbers, the 7th-floor address. Seven models, 3–20 TR (3, 5, 8, 10, 12, 16, 20).
 
 ## Words: what we say and don't say
-- Don't explain the technology publicly (no "how it converts heat"); don't mention servicing.
+- Don't explain the technology publicly (no "how it converts heat"); don't mention servicing schedules or maintenance.
+  Niche films may show **ease of repair** (Dev, 3 Nov): one machine in one place, safe mode, phone alerts, warranty.
 - Never say it pulls indoor air outside / captures and reuses room air. Say: a normal AC cools your room while it heats
   the air outside; AVITOR keeps that heat and heats your water — effortlessly and simultaneously.
 - "3-year comprehensive warranty on the outdoor unit." "Up to 40% less power." "liters". "warm air".

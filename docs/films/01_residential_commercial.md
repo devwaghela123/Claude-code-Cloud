@@ -1,66 +1,66 @@
-# Film 01: Residential and commercial spaces (script v2, 2 Nov 2026)
+# Film 01: Flats, for the 1,500 sq ft+ homeowner (concept v3, 3 Nov 2026)
 
-A new film for this niche (not a re-cut). ~100 s, 16:9 master + 9:16 + a 20–30 s cut-down. Voice: Lily (ElevenLabs),
-natural pace. **Technical depth = the keynote's:** say what it does, never how the cycle works; no servicing talk.
-Visual language = the keynote's (blue-hour palette, 3D world, words landing on the spoken word, small topic timers).
-Taste: `docs/TASTE.md`. Facts: `HANDOFF.md`, `docs/MACHINE.md` §7.
+Supersedes v1/v2 (git history). ~100 s, 720p60 master (Dev), 9:16 + 20–30 s cut-downs. Voice: Lily. No humans.
+Facts: `HANDOFF.md`, `docs/MACHINE.md` §7. Taste: `docs/TASTE.md`.
 
-## Who it's for
-Owners (a family home, an office, a clinic, a showroom) and the people who choose the system for a whole building
-(developers, architects, consultants). One building carries both: a Mumbai **mixed-use building**, work below, homes above.
+## Why v1/v2 wouldn't sell a flat
+- **Wrong point of view.** A mixed-use building seen from the street is a developer's view. A flat owner has to see
+  *his* flat: his bedroom, his bathroom wall, his balcony.
+- **Features, not reasons.** "Cools and heats at once" is a spec. What he feels every day is waiting for the geyser,
+  the outdoor unit eating his balcony, the hot water running out after two showers, a technician hanging outside
+  the 14th floor.
+- **Install was an abstract diagram.** He wants to know what happens to *his home*: where the machine goes, what gets
+  broken, what's left on the walls.
+- **Repair and safety were missing,** and they are what a family actually worries about.
+- **Commercial diluted it.** Offices get their own film; this one is only the flat.
+- **The keynote's cartoon world can't make a ₹-crore flat look desirable.** It needs photoreal.
 
-## Script (~225 words)
-| Time | Voice-over | Picture | On screen |
-|---|---|---|---|
-| 0:00–0:09 | "Homes and workplaces have one thing in common. They both need cool air, and hot water." | Blue hour. A mixed-use building: a showroom and offices lit below, homes lit above. Slow push-in. | "Cool air." · "Hot water." |
-| 0:09–0:22 | "Today, that takes two separate machines. The AC cools your rooms, while its outdoor unit heats the air outside. Then a geyser burns power, to make heat all over again. You pay twice." | Facade full of outdoor units, warm haze rising off them. A geyser on every bathroom wall. Two meters turning. | "Two machines." · "You pay twice." |
-| 0:22–0:40 | "AVITOR is one machine. It cools your rooms, and instead of heating the air outside, it heats your water. Cooling, heating, and saving power, all at the same time." | The facade units fade away; one AVITOR on the roof. The building opens up: office cool, kitchen tap hot, bedroom cool, shower hot, **all running at once**. | "One machine." · "All at the same time." |
-| 0:40–0:52 | "At home, every room is cool when you want it, and warm when the weather turns. Hot water at every tap. A warm floor. Even a warm pool." | The home floors: a cool bedroom, the living room's warm floor, a steaming shower, the terrace pool. | Pins: "16° cool air" · "30° warm air" · "55° hot water" |
-| 0:52–1:02 | "At work, offices, clinics and showrooms stay cool all day, and the washrooms and the pantry get their hot water from the same machine. On up to forty percent less power." | The office floor at noon, the showroom, a pantry tap steaming. | "Up to 40% less power*" |
-| 1:02–1:20 | "It goes in differently, too. A VRF carries refrigerant gas through every floor, to every room. AVITOR keeps its gas outside, in the machine. Inside, only water flows, through pipes just like your plumbing. And in a home that's already built, it uses the geyser lines already in the walls." | The building split down the middle: left, VRF gas lines to every room; right, AVITOR on the roof, water pipes inside. Then an existing bathroom: the geyser lifts off the wall, the same pipe now runs hot from AVITOR. | "VRF + geysers" \| "AVITOR" · "Only water inside." |
-| 1:20–1:31 | "Every building is different, so we size AVITOR to yours, the machine and the tank, with our own calculator. Seven models, from three to twenty tons." | The calculator (Dev's app screenshots, production), then seven units in a row, small to large. | "3 · 5 · 8 · 10 · 12 · 16 · 20 TR" |
-| 1:31–1:40 | "A three-year warranty on the outdoor unit. Weather changes. AVITOR doesn't." | The building at night, every window lit; end card. | Wordmark · "Patent applied" · office numbers · address · *Savings footnote |
+## The concept: "See the heat move"
+**Photoreal flat + an x-ray layer.** Real interiors make him want it; at the key moments the picture slides into a
+**thermal x-ray**, the keynote's clarity, showing where the heat goes: out of the bedrooms, into the shaft, into the
+tank, out of the shower. Then back to real. Neither the keynote (all graphics) nor Video 1 (all 3D), but both,
+joined by one signature transition.
 
-## Claims check
-| Claim | Status |
-|---|---|
-| Cools and heats water at the same time; 16 / 30 / 55 °C; up to 40% less power*; seven models 3–20 TR; 3-year warranty | locked (HANDOFF) |
-| The AC's outdoor unit heats the air outside; AVITOR heats your water instead | approved keynote wording (m02c, m07c) |
-| VRF carries refrigerant gas to every room | researched |
-| AVITOR's gas stays in the outdoor machine; only water inside | Dev. **Refrigerant is handled on site at the machine** (not fully preloaded), so never say "arrives sealed" or "no gas work on site" |
-| Pipes "just like your plumbing" | Dev: concealed UPVC. Name no pipe material on screen |
-| Existing homes reuse the geyser lines | Dev |
-| Sized per building with our own calculator | Dev; screenshots at production |
-| Warm floor, warm pool | deck (underfloor heating, pool heating) |
-| No VRF retrofit, no litres of storage, no rupees, no install times | rules |
+A 2,000 sq ft, 14th-floor Mumbai flat, one day compressed from 6 AM to midnight, told only through traces of life:
+steam on a mirror, an open book, a schoolbag, a cup. The AVITOR stands in the building's **shaft** (Dev).
 
-## Making it
-Keynote-style 3D world (Remotion + three.js) for the building, the cut-open views, the split install and the lineup,
-so the machine and diagrams stay exact; photoreal AI rooms only where a beat needs them (the home floors, the pantry).
-Prove it with two 3-second test clips (the hook push-in and the split install) before the full film.
-
-## Storyboard v1 (concept for Dev's review, 3 Nov 2026; nothing built yet)
-Keynote world (Remotion + three.js, blue-hour palette). Reuses the keynote's AVITOR unit, tank (red stripe, four
-insulated pipes), flows, floor heat, pool, buildings and VRF models; new: the mixed-use building, geysers, gas-line
-paths, the calculator panel, the seven-unit lineup. No people. Small topic timers top-right.
-| # | Time | Shot |
+## Script v3 (~245 words)
+| Time | Voice-over | Picture |
 |---|---|---|
-| 1 | 0:00–0:05 | Blue-hour street; slow push-in to the mixed-use building (showroom, two office floors, homes above, terrace). "Cool air." · "Hot water." land on the words. |
-| 2 | 0:05–0:09 | Camera rises up the facade; windows show a lit office floor, then a lit living room. |
-| 3 | 0:09–0:15 | Outdoor units pop onto every ledge, one by one, until the facade is crowded. "Two machines." |
-| 4 | 0:15–0:19 | One floor cut open: cool blue air inside, warm haze streaming out of its outdoor unit into the street. |
-| 5 | 0:19–0:22 | A geyser glows on each bathroom wall; a meter spins. "You pay twice." |
-| 6 | 0:22–0:28 | The outdoor units vanish in reverse; tilt up to the terrace: one AVITOR, big in frame, tank beside it. "One machine." |
-| 7 | 0:28–0:40 | The front wall dissolves: blue flows to the cassettes on every floor, warm flows to taps and showers, all at once. "All at the same time." |
-| 8 | 0:40–0:52 | Glide through the homes: cool bedroom (16°), warm floor (30°), steaming shower (55°), warm terrace pool. |
-| 9 | 0:52–1:02 | Office floor at noon, the showroom, a steaming pantry tap. "Up to 40% less power*". |
-| 10 | 1:02–1:10 | The building splits: left, glowing gas lines climb to every room (VRF + geysers); right, the gas stays in the box on the roof. |
-| 11 | 1:10–1:14 | Right half: water pipes in the walls, like plumbing. "Only water inside." |
-| 12 | 1:14–1:20 | An existing bathroom: the geyser fades off the wall; the same pipe now runs warm from AVITOR. |
-| 13 | 1:20–1:27 | The calculator (Dev's app screens) floating in the scene, settling on a size. |
-| 14 | 1:27–1:31 | Seven units in a row, small to large: 3 · 5 · 8 · 10 · 12 · 16 · 20 TR. |
-| 15 | 1:31–1:40 | Pull back to the building at night, every window lit; warranty line; end card. |
+| 0:00–0:08 | "Six in the morning. The shower is already hot. Nobody switched on a geyser." | Dawn through the window; a rain shower starts, steam rolls, the mirror fogs. Clean bathroom wall: no geyser. |
+| 0:08–0:20 | "In most homes, that takes two machines. The AC cools your rooms, while its outdoor unit heats the air outside. Then a geyser burns power to make heat all over again. You pay twice." | Thermal x-ray of the flat next door: outdoor units on the balcony and ledges, heat pouring into the street; a geyser glowing on every bathroom wall. Camera drops past a ledge unit, 14 floors of air below. |
+| 0:20–0:36 | "AVITOR is one machine, standing in your building's shaft. It cools your rooms, and instead of heating the air outside, it heats your water. All at the same time." | The shaft door glides open: the AVITOR, big in frame, tank beside it. X-ray: heat drifts out of the bedrooms, into the shaft, into the tank, out of the shower, **all at once**. |
+| 0:36–0:50 | "Every room gets its own temperature. Cool in the bedroom, warm in the living room when the weather turns, a warm floor underfoot. Hot water at every tap, the moment you turn it on." | Room by room in one long glide: faint blue air lines from the bedroom cassette (16°), the living-room floor glowing warm in x-ray (30°), the kitchen tap steaming (55°). |
+| 0:50–1:02 | "Putting it in is easy on your home. The machine goes in the shaft. Water pipes follow your plumbing, even your old geyser lines, to slim cassettes in the ceiling. No gas lines through your bedrooms. Nothing on your balcony." | X-ray build sequence: unit into the shaft, water lines tracing the existing plumbing routes, cassettes settling into the false ceiling, the geyser lifting off the wall, the balcony emptied and returned to plants and a chair. |
+| 1:02–1:16 | "Care is easy too. One machine, in one place, reached from inside the building. If a part ever has a problem, it goes into safe mode, keeps your home running, and tells you on your phone. A three-year comprehensive warranty on the outdoor unit." | The shaft door from the corridor; a phone on a side table lights up with a calm alert; the flat stays cool and lit throughout. |
+| 1:16–1:28 | "No gas in your rooms. No heater on your bathroom wall. Nothing hanging outside your windows. Just water. And a leak is only ever a wet patch you can see." | Three quick, quiet frames: bedroom ceiling, bathroom wall, the clean facade from outside; one drop on a floor tile. |
+| 1:28–1:40 | "Up to forty percent less power. Seven models, from three to twenty tons. Weather changes. AVITOR doesn't." | Midnight, the city through the window; end card: wordmark, "Patent applied", office numbers, address, *footnote. |
 
-**Render target (Dev):** 720p, 60 fps (6,000 frames), on Modal CPU fan-out with enough containers to finish in 5–8 min
-(~US$1). Modal is blocked from the cloud session's network; the laptop's Claude Code session can launch it instead.
-**Before the full film:** two 3-second test clips (shots 1 and 10).
+## What a 1,500 sq ft+ owner gets, and where the film says it
+| He wants | The film shows | Source |
+|---|---|---|
+| Comfort | every room its own temperature, at once; warm floor; hot water instantly | deck, HANDOFF |
+| Lower bills | up to 40% less power* | locked |
+| Space | nothing on the balcony; no geyser on the bathroom wall | Dev (shaft placement, geyser lines reused) |
+| Easy install | machine in the shaft, pipes along the plumbing and old geyser lines, cassettes in the false ceiling | Dev |
+| Easy repair | one machine, one place, reached from inside the building; safe mode; phone alert; warranty | deck, patent |
+| Safety | no gas in the rooms; no heater in the bathroom; nothing outside the windows; leaks are visible water | deck, Dev |
+
+**To confirm (assumed in the script):** the shaft is reached from inside the building (corridor or utility door);
+cassettes need a false ceiling, which premium flats have.
+
+## How it's made (decided)
+| Layer | Tool | Why |
+|---|---|---|
+| Photoreal flat, shaft, machine | **Blender 4.2+ EEVEE Next** (ray-traced EEVEE), our accurate AVITOR model | Near-photoreal at ~1–2 s a frame instead of Cycles' ~10 s, so 720p60 stays inside the budget; volumetric steam, glass, warm light |
+| Two hero shots (machine macro, steam in light) | Blender Cycles | where only path tracing looks right |
+| Thermal x-ray, airflow lines, labels, timers, phone alert | **Remotion** (the keynote toolkit) over the 3D plates, with masks from Blender | exact, re-timeable to the voice, cheap to re-cut |
+| Voice | ElevenLabs Lily | same voice as the keynote |
+**Rejected:** AI video for main shots (mangles the product, no continuity); Unreal Engine 5 (best realism per frame but a
+new pipeline that can't run in the cloud; not worth the risk for this film).
+
+**Render (720p60, 6,000 frames):** EEVEE on Modal L4 GPUs, 20–30 in parallel → ~6–10 min, roughly US$1.5–3; Remotion
+layer ~US$0.5. A full render may cross US$2.50, so ask first (CLAUDE.md); tests cost cents. Free alternative: the
+friend's RTX 4060 PC overnight. Re-cuts render only the changed shots. Modal is launched from the laptop (blocked here).
+
+**First proof:** two 3-second clips: the shaft door opening on the AVITOR, and the photoreal-to-x-ray transition.

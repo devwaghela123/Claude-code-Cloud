@@ -90,5 +90,6 @@ offices, industry, defence).
 - **Hot-water storage:** one large tank or several smaller ones; sized by usage and the machine's tonnage, customisable
   per owner, using **Jivo's own sizing calculator software**.
 - **Retrofit into a building with VRF:** not possible yet; in development. Don't claim it.
+- **Flats:** the outdoor unit goes in the building's **shaft area** (Dev, 3 Nov).
 - **Existing homes:** AVITOR can feed the existing geyser lines, so the geysers come off the walls.
 - **Pipe materials:** don't name them in films; if asked, follow the installation documents (CPVC/PPR for hot water is the Indian norm).
