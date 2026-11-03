@@ -3,7 +3,11 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-03
-- Film 01 becomes **flats for the 1,500 sq ft+ owner**; commercial gets its own film (Claude, on Dev's "flats as the highlight"). → `docs/films/01_residential_commercial.md`
+- Film 01 is **residential & commercial** again (flats + offices/shops, villas as a short tile), not flats only (Dev).
+- Concept v4 "The Twin Test": two identical towers, fair side-by-side tests (power for a day, morning rush, install, a bad day) ≈ 40%, plus the v3 photoreal x-ray inside story (Dev's battery-ad idea, Claude's structure). → `docs/films/01_residential_commercial.md`
+- Length up to 2:40 allowed; target ~2:25 (Dev). Full-render cost approved (Dev).
+- Never claim "silent"; Test 1 uses the 40% claim as a same-budget illustration with a footnote; ASCI-safe (Claude). → `docs/research/2026-11-03_comparative_ads.md`
+- ~~Film 01 flats only~~ (superseded the same day by v4).
 - Concept: photoreal flat + a thermal **x-ray** layer, "See the heat move"; adds install, repair and safety beats (Claude, autonomous per Dev).
 - Render: Blender EEVEE Next plates + Remotion x-ray/graphics layer; Cycles only for two hero shots; no AI video or Unreal for main shots (Claude).
 - Master 720p60 (Dev). Ease of repair may be shown in niche films (Dev). Flats: outdoor unit in the shaft (Dev).

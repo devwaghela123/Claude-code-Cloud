@@ -1,66 +1,46 @@
-# Film 01: Flats, for the 1,500 sq ft+ homeowner (concept v3, 3 Nov 2026)
+# Film 01: Residential & commercial spaces, "The Twin Test" (concept v4, 3 Nov 2026)
 
-Supersedes v1/v2 (git history). ~100 s, 720p60 master (Dev), 9:16 + 20–30 s cut-downs. Voice: Lily. No humans.
-Facts: `HANDOFF.md`, `docs/MACHINE.md` §7. Taste: `docs/TASTE.md`.
+Supersedes v1–v3 (git history). ~2:25 (Dev allows up to 2:40), 720p60, 9:16 + 20–30 s cut-downs. Voice: Lily. No humans.
+Facts: `HANDOFF.md`, `docs/MACHINE.md` §7. Taste: `docs/TASTE.md`. Full-render cost approved by Dev (3 Nov).
 
-## Why v1/v2 wouldn't sell a flat
-- **Wrong point of view.** A mixed-use building seen from the street is a developer's view. A flat owner has to see
-  *his* flat: his bedroom, his bathroom wall, his balcony.
-- **Features, not reasons.** "Cools and heats at once" is a spec. What he feels every day is waiting for the geyser,
-  the outdoor unit eating his balcony, the hot water running out after two showers, a technician hanging outside
-  the 14th floor.
-- **Install was an abstract diagram.** He wants to know what happens to *his home*: where the machine goes, what gets
-  broken, what's left on the walls.
-- **Repair and safety were missing,** and they are what a family actually worries about.
-- **Commercial diluted it.** Offices get their own film; this one is only the flat.
-- **The keynote's cartoon world can't make a ₹-crore flat look desirable.** It needs photoreal.
+## The idea
+Two **identical towers** side by side: flats above, offices and shops below. Same city, same heat, same homes, same
+day. The only difference is the system: left, ACs + geysers; right, AVITOR. The film runs a few **fair tests** on
+them, in the spirit of the old battery ads (one torch climbs the whole way, the other stops on the second floor). Each
+test makes one complex fact obvious without a single hard word. Between the tests, the v3 photoreal **"See the heat
+move"** x-ray takes us inside a flat, an office and a villa. Tests ≈ 40% of the film, inside story ≈ 60%.
 
-## The concept: "See the heat move"
-**Photoreal flat + an x-ray layer.** Real interiors make him want it; at the key moments the picture slides into a
-**thermal x-ray**, the keynote's clarity, showing where the heat goes: out of the bedrooms, into the shaft, into the
-tank, out of the shower. Then back to real. Neither the keynote (all graphics) nor Video 1 (all 3D), but both,
-joined by one signature transition.
+## Structure and voice-over (~335 words)
+| Time | Part | Voice-over | Picture · fact carried |
+|---|---|---|---|
+| 0:00–0:10 | Two buildings | "Two identical buildings. Same homes. Same offices. Same heat outside. One difference." | Dawn, the twin towers. Labels: "AC + geysers" · "AVITOR". |
+| 0:10–0:40 | **Test 1: one day's power** | "Give both the same power for one whole day. The first cools its rooms and throws the heat into the street. Then its geysers burn more power to heat the water. By late afternoon, it has run out. AVITOR keeps the heat it takes out of the rooms, and turns it into hot water. Same comfort, on up to forty percent less power. It lasts all day." | Equal power bars fill. Time-lapse 6 AM → midnight. Left: units hum on every ledge, geysers glow, its bar drains; at ~4:45 PM it greys out and freezes. Right keeps going, calm, to midnight. **Fact: up to 40% less power*** (same budget, 60% of the day vs all of it). |
+| 0:40–1:00 | **Test 2: the morning rush** | "Seven in the morning. Everyone wants a hot shower, at once. Here, every geyser has to heat up first. Here, the water is already hot, on every floor, all the way to the top. A five ton AVITOR makes about five hundred and seventy liters of hot water an hour." | Left: geysers glowing one by one, flats waiting. Right: hot water climbs floor by floor to the top, like the torch up the rope. **Fact: 570 L/hr from 5 TR, hot water ready.** |
+| 1:00–1:28 | Inside (x-ray) | "Inside, every room gets its own temperature, all at the same time. Cool in the bedroom, warm in the living room when the weather turns, a warm floor underfoot. Downstairs, the offices and the showroom stay cool all day, and the washrooms and the pantry get their hot water from the same machine. And for a villa, it warms the floors, and even the pool." | Photoreal flat → thermal x-ray: heat leaving the rooms, into the shaft, into the tank, out of the shower; the office floor; a short villa tile. **Facts: 16° / 30° / 55°, simultaneous, warm floor, pool.** |
+| 1:28–1:48 | **Test 3: putting it in** | "Putting it in is easy on the building. Here, gas lines run to every room, and a machine hangs off every balcony. Here, AVITOR sits in the shaft, or on the roof. Only water flows inside, through your plumbing, and even your old geyser lines." | Split x-ray: left, glowing gas lines in every wall, units on every balcony; right, one unit in the shaft, water along the plumbing, old geyser lines lit, cassettes in the false ceiling, balconies empty. **Facts: no gas indoors, reuses geyser lines, nothing on the balcony.** |
+| 1:48–2:04 | **Test 4: a bad day** | "And on a bad day? Here, one failed unit leaves a room without cooling, often fixed from a ledge outside. Here, AVITOR goes into safe mode, keeps the building running, and tells you on your phone. One machine, in one place, reached from inside." | Left: one room turns red and stays red; a ledge 14 floors up. Right: a fault icon, safe mode, the home stays cool; a phone lights up; the shaft door from the corridor. **Facts: safe mode, alerts, easy repair.** |
+| 2:04–2:14 | Safety | "No gas in your rooms. No heater on your bathroom wall. Nothing hanging outside your windows. And a leak is only ever a wet patch you can see." | Three quiet frames; one drop on a tile. |
+| 2:14–2:25 | Close | "Seven models, from three to twenty tons. A three-year comprehensive warranty on the outdoor unit. Weather changes. AVITOR doesn't." | Both towers at night: left still grey, right glowing; the seven units; end card + footnote. |
 
-A 2,000 sq ft, 14th-floor Mumbai flat, one day compressed from 6 AM to midnight, told only through traces of life:
-steam on a mirror, an open book, a schoolbag, a cup. The AVITOR stands in the building's **shaft** (Dev).
+## Rules for the tests (so they're honest)
+- **Same building, same day, same comfort**; only the system changes. Compare with generic "AC + geysers", never a brand.
+- **Test 1's numbers come from the claim itself:** "up to 40% less" means AC + geysers need ~1.67× the power, so on
+  AVITOR's daily budget they last ~60% of the day (≈ 4:45 PM of a 6 AM–midnight day). Footnote on screen:
+  "*Illustration. Up to 40%; savings depend on how much cooling and hot water you use together."
+- **Noise:** never "silent". AVITOR has a compressor and fans too. What's true: one machine, in the shaft, nothing at
+  your windows. Sound design does the work: many hums on the left, one distant hum on the right.
+- India's ad code (ASCI Chapter IV) allows comparisons that are factual, can be substantiated and don't denigrate.
+  → `docs/research/2026-11-03_comparative_ads.md`
 
-## Script v3 (~245 words)
-| Time | Voice-over | Picture |
-|---|---|---|
-| 0:00–0:08 | "Six in the morning. The shower is already hot. Nobody switched on a geyser." | Dawn through the window; a rain shower starts, steam rolls, the mirror fogs. Clean bathroom wall: no geyser. |
-| 0:08–0:20 | "In most homes, that takes two machines. The AC cools your rooms, while its outdoor unit heats the air outside. Then a geyser burns power to make heat all over again. You pay twice." | Thermal x-ray of the flat next door: outdoor units on the balcony and ledges, heat pouring into the street; a geyser glowing on every bathroom wall. Camera drops past a ledge unit, 14 floors of air below. |
-| 0:20–0:36 | "AVITOR is one machine, standing in your building's shaft. It cools your rooms, and instead of heating the air outside, it heats your water. All at the same time." | The shaft door glides open: the AVITOR, big in frame, tank beside it. X-ray: heat drifts out of the bedrooms, into the shaft, into the tank, out of the shower, **all at once**. |
-| 0:36–0:50 | "Every room gets its own temperature. Cool in the bedroom, warm in the living room when the weather turns, a warm floor underfoot. Hot water at every tap, the moment you turn it on." | Room by room in one long glide: faint blue air lines from the bedroom cassette (16°), the living-room floor glowing warm in x-ray (30°), the kitchen tap steaming (55°). |
-| 0:50–1:02 | "Putting it in is easy on your home. The machine goes in the shaft. Water pipes follow your plumbing, even your old geyser lines, to slim cassettes in the ceiling. No gas lines through your bedrooms. Nothing on your balcony." | X-ray build sequence: unit into the shaft, water lines tracing the existing plumbing routes, cassettes settling into the false ceiling, the geyser lifting off the wall, the balcony emptied and returned to plants and a chair. |
-| 1:02–1:16 | "Care is easy too. One machine, in one place, reached from inside the building. If a part ever has a problem, it goes into safe mode, keeps your home running, and tells you on your phone. A three-year comprehensive warranty on the outdoor unit." | The shaft door from the corridor; a phone on a side table lights up with a calm alert; the flat stays cool and lit throughout. |
-| 1:16–1:28 | "No gas in your rooms. No heater on your bathroom wall. Nothing hanging outside your windows. Just water. And a leak is only ever a wet patch you can see." | Three quick, quiet frames: bedroom ceiling, bathroom wall, the clean facade from outside; one drop on a floor tile. |
-| 1:28–1:40 | "Up to forty percent less power. Seven models, from three to twenty tons. Weather changes. AVITOR doesn't." | Midnight, the city through the window; end card: wordmark, "Patent applied", office numbers, address, *footnote. |
+## How it's made
+Unchanged from v3: Blender EEVEE Next photoreal plates (towers, flat, office, shaft, villa tile), Cycles for two hero
+shots, Remotion for the x-ray, the power bars, split-screen, grey-out freezes, labels and the phone alert. The twin
+towers are one model rendered in two states, so the tests cost little extra. ~2:25 at 60 fps ≈ 8,700 frames; full
+render on Modal L4s in ~8–12 min, roughly US$2.5–5 (approved); report spend each time.
 
-## What a 1,500 sq ft+ owner gets, and where the film says it
-| He wants | The film shows | Source |
-|---|---|---|
-| Comfort | every room its own temperature, at once; warm floor; hot water instantly | deck, HANDOFF |
-| Lower bills | up to 40% less power* | locked |
-| Space | nothing on the balcony; no geyser on the bathroom wall | Dev (shaft placement, geyser lines reused) |
-| Easy install | machine in the shaft, pipes along the plumbing and old geyser lines, cassettes in the false ceiling | Dev |
-| Easy repair | one machine, one place, reached from inside the building; safe mode; phone alert; warranty | deck, patent |
-| Safety | no gas in the rooms; no heater in the bathroom; nothing outside the windows; leaks are visible water | deck, Dev |
+**First proof:** two 3-second clips: Test 1's grey-out moment (both towers, bars, the freeze) and the real-to-x-ray
+transition inside the flat.
 
-**To confirm (assumed in the script):** the shaft is reached from inside the building (corridor or utility door);
-cassettes need a false ceiling, which premium flats have.
-
-## How it's made (decided)
-| Layer | Tool | Why |
-|---|---|---|
-| Photoreal flat, shaft, machine | **Blender 4.2+ EEVEE Next** (ray-traced EEVEE), our accurate AVITOR model | Near-photoreal at ~1–2 s a frame instead of Cycles' ~10 s, so 720p60 stays inside the budget; volumetric steam, glass, warm light |
-| Two hero shots (machine macro, steam in light) | Blender Cycles | where only path tracing looks right |
-| Thermal x-ray, airflow lines, labels, timers, phone alert | **Remotion** (the keynote toolkit) over the 3D plates, with masks from Blender | exact, re-timeable to the voice, cheap to re-cut |
-| Voice | ElevenLabs Lily | same voice as the keynote |
-**Rejected:** AI video for main shots (mangles the product, no continuity); Unreal Engine 5 (best realism per frame but a
-new pipeline that can't run in the cloud; not worth the risk for this film).
-
-**Render (720p60, 6,000 frames):** EEVEE on Modal L4 GPUs, 20–30 in parallel → ~6–10 min, roughly US$1.5–3; Remotion
-layer ~US$0.5. A full render may cross US$2.50, so ask first (CLAUDE.md); tests cost cents. Free alternative: the
-friend's RTX 4060 PC overnight. Re-cuts render only the changed shots. Modal is launched from the laptop (blocked here).
-
-**First proof:** two 3-second clips: the shaft door opening on the AVITOR, and the photoreal-to-x-ray transition.
+## To confirm
+- The shaft is reached from inside the building; cassettes sit in a false ceiling.
+- Safe mode keeps the building cooling (deck: "one fault never shuts the house").
