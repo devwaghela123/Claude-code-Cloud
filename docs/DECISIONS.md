@@ -7,6 +7,7 @@ One line per decision, newest first. Who decided in brackets. Details live in th
 - Concept: photoreal flat + a thermal **x-ray** layer, "See the heat move"; adds install, repair and safety beats (Claude, autonomous per Dev).
 - Render: Blender EEVEE Next plates + Remotion x-ray/graphics layer; Cycles only for two hero shots; no AI video or Unreal for main shots (Claude).
 - Master 720p60 (Dev). Ease of repair may be shown in niche films (Dev). Flats: outdoor unit in the shaft (Dev).
+
 ## 2026-11-02
 - Laptop renders run through a local Claude Code session on the laptop; this cloud session plans and writes; GitHub is the hand-off. → `docs/RENDERS.md`
 - No notifications or proactive alerts, ever; Dev is always in the chat (Dev). → `CLAUDE.md`
