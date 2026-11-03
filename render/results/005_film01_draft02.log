@@ -1,0 +1,1433 @@
+﻿job 005_film01_draft02 on DESKTOP-DNCJ49A 2026-11-03T20:33:26
+
+>>> & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\5.2\python\bin\python.exe' -m pip install -q --disable-pip-version-check opencv-python-headless pillow
+
+>>> $env:ASSETS='C:\Users\Jash\Downloads\avitor rendering\assets'; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\5.2\python\bin\python.exe' 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\fetch_assets.py' ph_model sofa_02 1k ; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\5.2\python\bin\python.exe' 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\fetch_assets.py' ph_model modern_arm_chair_01 1k ; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\5.2\python\bin\python.exe' 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\fetch_assets.py' ph_model modern_coffee_table_01 1k ; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\5.2\python\bin\python.exe' 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\fetch_assets.py' ph_model dining_chair_02 1k ; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\5.2\python\bin\python.exe' 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\fetch_assets.py' ph_model dining_table 1k ; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\5.2\python\bin\python.exe' 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\fetch_assets.py' ph_model potted_plant_02 1k ; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\5.2\python\bin\python.exe' 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\fetch_assets.py' ph_model potted_plant_04 1k ; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\5.2\python\bin\python.exe' 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\fetch_assets.py' ph_model side_table_01 1k ; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\5.2\python\bin\python.exe' 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\fetch_assets.py' ph_model ceramic_vase_02 1k
+C:\Users\Jash\Downloads\avitor rendering\assets/models/sofa_02/sofa_02_1k.blend
+C:\Users\Jash\Downloads\avitor rendering\assets/models/modern_arm_chair_01/modern_arm_chair_01_1k.blend
+C:\Users\Jash\Downloads\avitor rendering\assets/models/modern_coffee_table_01/modern_coffee_table_01_1k.blend
+C:\Users\Jash\Downloads\avitor rendering\assets/models/dining_chair_02/dining_chair_02_1k.blend
+C:\Users\Jash\Downloads\avitor rendering\assets/models/dining_table/dining_table_1k.blend
+C:\Users\Jash\Downloads\avitor rendering\assets/models/potted_plant_02/potted_plant_02_1k.blend
+C:\Users\Jash\Downloads\avitor rendering\assets/models/potted_plant_04/potted_plant_04_1k.blend
+C:\Users\Jash\Downloads\avitor rendering\assets/models/side_table_01/side_table_01_1k.blend
+C:\Users\Jash\Downloads\avitor rendering\assets/models/ceramic_vase_02/ceramic_vase_02_1k.blend
+
+>>> $env:ASSETS='C:\Users\Jash\Downloads\avitor rendering\assets'; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\5.2\python\bin\python.exe' 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\fetch_assets.py' ph_tex marble_01 1k ; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\5.2\python\bin\python.exe' 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\fetch_assets.py' ph_tex herringbone_parquet 1k ; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\5.2\python\bin\python.exe' 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\fetch_assets.py' ph_tex large_floor_tiles_02 1k ; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\5.2\python\bin\python.exe' 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\fetch_assets.py' ph_tex fabric_pattern_07 1k ; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\5.2\python\bin\python.exe' 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\fetch_assets.py' ph_hdri qwantani_late_afternoon_puresky 4k
+C:\Users\Jash\Downloads\avitor rendering\assets/tex/marble_01/marble_01_1k.blend
+C:\Users\Jash\Downloads\avitor rendering\assets/tex/herringbone_parquet/herringbone_parquet_1k.blend
+C:\Users\Jash\Downloads\avitor rendering\assets/tex/large_floor_tiles_02/large_floor_tiles_02_1k.blend
+C:\Users\Jash\Downloads\avitor rendering\assets/tex/fabric_pattern_07/fabric_pattern_07_1k.blend
+C:\Users\Jash\Downloads\avitor rendering\assets/hdri/qwantani_late_afternoon_puresky_4k.hdr
+
+>>> $env:ASSETS='C:\Users\Jash\Downloads\avitor rendering\assets'; $env:DEVICE='GPU'; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b --factory-startup --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py' -- neutral s1 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02' 1280 720 EEVEE 32 2
+powershell.exe : C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:57: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+At C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\pc\job.ps1:63 char:14
++     $lines = & powershell -NoProfile -Command $cmd 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Jash\D... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:42: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:80: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:453: DeprecationWarning: 
+'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+00:05.469  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0001.png'
+00:06.328  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0003.png'
+00:07.156  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0005.png'
+00:08.000  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0007.png'
+00:08.844  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0009.png'
+00:09.688  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0011.png'
+00:10.531  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0013.png'
+00:11.375  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0015.png'
+00:12.219  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0017.png'
+00:13.047  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0019.png'
+00:13.875  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0021.png'
+00:14.688  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0023.png'
+00:15.500  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0025.png'
+00:16.281  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0027.png'
+00:17.094  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0029.png'
+00:17.891  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0031.png'
+00:18.719  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0033.png'
+00:19.547  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0035.png'
+00:20.359  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0037.png'
+00:21.172  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0039.png'
+00:21.969  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0041.png'
+00:22.766  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0043.png'
+00:23.563  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0045.png'
+00:24.359  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0047.png'
+00:25.172  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0049.png'
+00:26.000  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0051.png'
+00:26.813  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0053.png'
+00:27.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0055.png'
+00:28.438  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0057.png'
+00:29.250  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0059.png'
+00:30.078  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0061.png'
+00:30.906  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0063.png'
+00:31.734  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0065.png'
+00:32.563  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0067.png'
+00:33.406  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0069.png'
+00:34.297  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0071.png'
+00:35.141  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0073.png'
+00:35.984  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0075.png'
+00:36.828  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0077.png'
+00:37.688  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0079.png'
+00:38.531  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0081.png'
+00:39.375  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0083.png'
+00:40.234  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0085.png'
+00:41.094  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0087.png'
+00:41.969  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0089.png'
+00:42.859  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0091.png'
+00:43.734  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0093.png'
+00:44.609  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0095.png'
+00:45.516  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0097.png'
+00:46.422  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0099.png'
+00:47.313  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0101.png'
+00:48.234  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0103.png'
+00:49.141  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0105.png'
+00:50.063  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0107.png'
+00:50.984  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0109.png'
+00:51.922  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0111.png'
+00:52.859  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0113.png'
+00:53.813  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0115.png'
+00:54.750  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0117.png'
+00:55.703  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0119.png'
+00:56.641  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0121.png'
+00:57.594  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0123.png'
+00:58.563  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0125.png'
+00:59.500  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0127.png'
+01:00.453  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0129.png'
+01:01.422  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0131.png'
+01:02.406  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0133.png'
+01:03.375  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0135.png'
+01:04.328  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0137.png'
+01:05.281  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0139.png'
+01:06.219  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0141.png'
+01:07.156  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0143.png'
+01:08.094  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0145.png'
+01:09.031  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0147.png'
+01:09.969  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0149.png'
+01:10.906  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0151.png'
+01:11.844  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0153.png'
+01:12.781  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0155.png'
+01:13.734  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0157.png'
+01:14.688  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0159.png'
+01:15.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0161.png'
+01:16.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0163.png'
+01:17.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0165.png'
+01:18.531  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0167.png'
+01:19.484  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0169.png'
+01:20.438  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0171.png'
+01:21.391  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0173.png'
+01:22.344  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0175.png'
+01:23.297  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0177.png'
+01:24.297  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s1_neutral\f0179.png'
+DONE s1_neutral 180
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+>>> $env:ASSETS='C:\Users\Jash\Downloads\avitor rendering\assets'; $env:DEVICE='GPU'; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b --factory-startup --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py' -- vrf s2 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02' 640 720 EEVEE 32 2
+00:06.406  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0009.png'
+00:06.953  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0011.png'
+00:07.500  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0013.png'
+00:08.046  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0015.png'
+00:08.593  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0017.png'
+00:09.156  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0019.png'
+00:09.703  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0021.png'
+00:10.250  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0023.png'
+00:10.781  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0025.png'
+00:11.328  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0027.png'
+00:11.875  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0029.png'
+00:12.421  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0031.png'
+00:12.953  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0033.png'
+00:13.484  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0035.png'
+00:14.000  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0037.png'
+00:14.531  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0039.png'
+00:15.046  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0041.png'
+00:15.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0043.png'
+00:16.093  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0045.png'
+00:16.609  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0047.png'
+00:17.125  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0049.png'
+00:17.656  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0051.png'
+00:18.187  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0053.png'
+00:18.718  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0055.png'
+00:19.265  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0057.png'
+00:19.796  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0059.png'
+00:20.312  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0061.png'
+00:20.828  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0063.png'
+00:21.375  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0065.png'
+00:21.890  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0067.png'
+00:22.421  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0069.png'
+00:22.937  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0071.png'
+00:23.468  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0073.png'
+00:24.000  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0075.png'
+00:24.531  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0077.png'
+00:25.062  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0079.png'
+00:25.593  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0081.png'
+00:26.109  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0083.png'
+00:26.640  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0085.png'
+00:27.156  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0087.png'
+00:27.671  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0089.png'
+00:28.218  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0091.png'
+00:28.718  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0093.png'
+00:29.234  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0095.png'
+00:29.718  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0097.png'
+00:30.203  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0099.png'
+00:30.687  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0101.png'
+00:31.156  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0103.png'
+00:31.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0105.png'
+00:32.093  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0107.png'
+00:32.546  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0109.png'
+00:33.015  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0111.png'
+00:33.484  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0113.png'
+00:33.953  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0115.png'
+00:34.421  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0117.png'
+00:34.890  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0119.png'
+00:35.359  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0121.png'
+00:35.796  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0123.png'
+00:36.250  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0125.png'
+00:36.671  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0127.png'
+00:37.109  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0129.png'
+00:37.562  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0131.png'
+00:38.000  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0133.png'
+00:38.421  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0135.png'
+00:38.843  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0137.png'
+00:39.265  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0139.png'
+00:39.671  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0141.png'
+00:40.078  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0143.png'
+00:40.453  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0145.png'
+00:40.812  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0147.png'
+00:41.187  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0149.png'
+00:41.546  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0151.png'
+00:41.921  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0153.png'
+00:42.296  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0155.png'
+00:42.671  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0157.png'
+00:43.046  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0159.png'
+00:43.421  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0161.png'
+00:43.796  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0163.png'
+00:44.171  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0165.png'
+00:44.562  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0167.png'
+00:44.921  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0169.png'
+00:45.281  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0171.png'
+00:45.640  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0173.png'
+00:45.984  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0175.png'
+00:46.296  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0177.png'
+00:46.609  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0179.png'
+00:46.937  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0181.png'
+00:47.265  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0183.png'
+00:47.562  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0185.png'
+00:47.875  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0187.png'
+00:48.187  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0189.png'
+00:48.500  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0191.png'
+00:48.812  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0193.png'
+00:49.140  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0195.png'
+00:49.437  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0197.png'
+00:49.750  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0199.png'
+00:50.062  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0201.png'
+00:50.343  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0203.png'
+00:50.640  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0205.png'
+00:50.937  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0207.png'
+00:51.265  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0209.png'
+00:51.562  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0211.png'
+00:51.875  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0213.png'
+00:52.171  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0215.png'
+00:52.468  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0217.png'
+00:52.765  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0219.png'
+00:53.062  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0221.png'
+00:53.359  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0223.png'
+00:53.656  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0225.png'
+00:53.968  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0227.png'
+00:54.265  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0229.png'
+00:54.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0231.png'
+00:54.859  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0233.png'
+00:55.156  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0235.png'
+00:55.453  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0237.png'
+00:55.765  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_vrf\f0239.png'
+DONE s2_vrf 240
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+>>> $env:ASSETS='C:\Users\Jash\Downloads\avitor rendering\assets'; $env:DEVICE='GPU'; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b --factory-startup --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py' -- avitor s2 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02' 640 720 EEVEE 32 2
+00:08.891  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0009.png'
+00:09.594  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0011.png'
+00:10.328  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0013.png'
+00:11.047  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0015.png'
+00:11.750  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0017.png'
+00:12.469  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0019.png'
+00:13.219  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0021.png'
+00:13.938  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0023.png'
+00:14.672  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0025.png'
+00:15.391  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0027.png'
+00:16.109  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0029.png'
+00:16.844  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0031.png'
+00:17.563  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0033.png'
+00:18.266  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0035.png'
+00:18.984  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0037.png'
+00:19.688  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0039.png'
+00:20.391  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0041.png'
+00:21.109  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0043.png'
+00:21.813  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0045.png'
+00:22.531  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0047.png'
+00:23.234  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0049.png'
+00:23.922  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0051.png'
+00:24.547  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0053.png'
+00:25.266  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0055.png'
+00:25.969  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0057.png'
+00:26.672  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0059.png'
+00:27.313  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0061.png'
+00:27.938  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0063.png'
+00:28.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0065.png'
+00:29.203  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0067.png'
+00:29.859  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0069.png'
+00:30.547  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0071.png'
+00:31.266  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0073.png'
+00:31.969  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0075.png'
+00:32.703  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0077.png'
+00:33.422  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0079.png'
+00:34.125  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0081.png'
+00:34.828  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0083.png'
+00:35.531  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0085.png'
+00:36.234  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0087.png'
+00:36.938  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0089.png'
+00:37.656  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0091.png'
+00:38.375  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0093.png'
+00:39.000  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0095.png'
+00:39.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0097.png'
+00:40.219  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0099.png'
+00:40.828  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0101.png'
+00:41.406  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0103.png'
+00:41.984  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0105.png'
+00:42.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0107.png'
+00:43.156  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0109.png'
+00:43.766  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0111.png'
+00:44.328  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0113.png'
+00:44.906  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0115.png'
+00:45.469  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0117.png'
+00:46.031  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0119.png'
+00:46.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0121.png'
+00:47.188  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0123.png'
+00:47.734  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0125.png'
+00:48.313  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0127.png'
+00:48.875  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0129.png'
+00:49.422  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0131.png'
+00:49.984  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0133.png'
+00:50.531  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0135.png'
+00:51.078  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0137.png'
+00:51.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0139.png'
+00:52.125  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0141.png'
+00:52.656  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0143.png'
+00:53.156  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0145.png'
+00:53.656  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0147.png'
+00:54.141  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0149.png'
+00:54.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0151.png'
+00:55.141  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0153.png'
+00:55.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0155.png'
+00:56.109  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0157.png'
+00:56.594  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0159.png'
+00:57.094  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0161.png'
+00:57.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0163.png'
+00:58.063  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0165.png'
+00:58.547  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0167.png'
+00:59.047  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0169.png'
+00:59.547  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0171.png'
+01:00.031  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0173.png'
+01:00.484  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0175.png'
+01:00.953  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0177.png'
+01:01.406  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0179.png'
+01:01.859  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0181.png'
+01:02.313  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0183.png'
+01:02.766  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0185.png'
+01:03.203  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0187.png'
+01:03.656  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0189.png'
+01:04.141  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0191.png'
+01:04.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0193.png'
+01:05.031  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0195.png'
+01:05.469  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0197.png'
+01:05.906  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0199.png'
+01:06.344  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0201.png'
+01:06.797  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0203.png'
+01:07.234  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0205.png'
+01:07.672  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0207.png'
+01:08.109  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0209.png'
+01:08.531  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0211.png'
+01:08.969  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0213.png'
+01:09.406  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0215.png'
+01:09.844  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0217.png'
+01:10.281  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0219.png'
+01:10.719  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0221.png'
+01:11.172  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0223.png'
+01:11.609  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0225.png'
+01:12.047  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0227.png'
+01:12.484  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0229.png'
+01:12.922  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0231.png'
+01:13.344  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0233.png'
+01:13.828  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0235.png'
+01:14.250  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0237.png'
+01:14.688  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s2_avitor\f0239.png'
+DONE s2_avitor 240
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+>>> $env:ASSETS='C:\Users\Jash\Downloads\avitor rendering\assets'; $env:DEVICE='GPU'; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b --factory-startup --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py' -- vrf s3 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02' 640 720 EEVEE 32 2
+01:20.406  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0189.png'
+01:21.187  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0191.png'
+01:21.969  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0193.png'
+01:22.750  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0195.png'
+01:23.531  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0197.png'
+01:24.328  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0199.png'
+01:25.125  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0201.png'
+01:25.922  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0203.png'
+01:26.719  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0205.png'
+01:27.515  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0207.png'
+01:28.312  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0209.png'
+01:29.125  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0211.png'
+01:29.922  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0213.png'
+01:30.734  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0215.png'
+01:31.547  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0217.png'
+01:32.344  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0219.png'
+01:33.187  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0221.png'
+01:34.000  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0223.png'
+01:34.812  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0225.png'
+01:35.640  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0227.png'
+01:36.437  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0229.png'
+01:37.265  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0231.png'
+01:38.078  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0233.png'
+01:38.890  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0235.png'
+01:39.703  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0237.png'
+01:40.515  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0239.png'
+01:41.344  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0241.png'
+01:42.187  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0243.png'
+01:43.000  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0245.png'
+01:43.828  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0247.png'
+01:44.640  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0249.png'
+01:45.484  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0251.png'
+01:46.312  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0253.png'
+01:47.140  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0255.png'
+01:47.969  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0257.png'
+01:48.797  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0259.png'
+01:49.640  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0261.png'
+01:50.469  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0263.png'
+01:51.297  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0265.png'
+01:52.140  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0267.png'
+01:52.969  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0269.png'
+01:53.812  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0271.png'
+01:54.640  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0273.png'
+01:55.484  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0275.png'
+01:56.312  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0277.png'
+01:57.156  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0279.png'
+01:57.984  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0281.png'
+01:58.812  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0283.png'
+01:59.687  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0285.png'
+02:00.531  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0287.png'
+02:01.359  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0289.png'
+02:02.203  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0291.png'
+02:03.031  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0293.png'
+02:03.859  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0295.png'
+02:04.703  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0297.png'
+02:05.531  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0299.png'
+02:06.359  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0301.png'
+02:07.203  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0303.png'
+02:08.031  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0305.png'
+02:08.859  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0307.png'
+02:09.687  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0309.png'
+02:10.547  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0311.png'
+02:11.375  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0313.png'
+02:12.219  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0315.png'
+02:13.047  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0317.png'
+02:13.890  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0319.png'
+02:14.750  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0321.png'
+02:15.594  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0323.png'
+02:16.469  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0325.png'
+02:17.312  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0327.png'
+02:18.140  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0329.png'
+02:18.984  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0331.png'
+02:19.844  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0333.png'
+02:20.687  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0335.png'
+02:21.562  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0337.png'
+02:22.422  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0339.png'
+02:23.265  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0341.png'
+02:24.125  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0343.png'
+02:24.984  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0345.png'
+02:25.844  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0347.png'
+02:26.687  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0349.png'
+02:27.594  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0351.png'
+02:28.437  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0353.png'
+02:29.281  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0355.png'
+02:30.140  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0357.png'
+02:30.984  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0359.png'
+02:31.859  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0361.png'
+02:32.703  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0363.png'
+02:33.547  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0365.png'
+02:34.390  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0367.png'
+02:35.250  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0369.png'
+02:36.094  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0371.png'
+02:36.953  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0373.png'
+02:37.797  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0375.png'
+02:38.687  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0377.png'
+02:39.547  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0379.png'
+02:40.390  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0381.png'
+02:41.234  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0383.png'
+02:42.078  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0385.png'
+02:42.984  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0387.png'
+02:43.828  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0389.png'
+02:44.672  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0391.png'
+02:45.547  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0393.png'
+02:46.390  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0395.png'
+02:47.250  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0397.png'
+02:48.140  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0399.png'
+02:48.984  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0401.png'
+02:49.828  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0403.png'
+02:50.719  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0405.png'
+02:51.562  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0407.png'
+02:52.422  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0409.png'
+02:53.265  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0411.png'
+02:54.109  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0413.png'
+02:54.969  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0415.png'
+02:55.828  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0417.png'
+02:56.687  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_vrf\f0419.png'
+DONE s3_vrf 420
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+>>> $env:ASSETS='C:\Users\Jash\Downloads\avitor rendering\assets'; $env:DEVICE='GPU'; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b --factory-startup --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py' -- avitor s3 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02' 640 720 EEVEE 32 2
+01:22.171  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0189.png'
+01:22.984  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0191.png'
+01:23.781  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0193.png'
+01:24.593  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0195.png'
+01:25.406  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0197.png'
+01:26.234  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0199.png'
+01:27.046  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0201.png'
+01:27.875  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0203.png'
+01:28.718  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0205.png'
+01:29.546  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0207.png'
+01:30.390  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0209.png'
+01:31.218  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0211.png'
+01:32.046  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0213.png'
+01:32.875  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0215.png'
+01:33.765  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0217.png'
+01:34.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0219.png'
+01:35.453  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0221.png'
+01:36.281  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0223.png'
+01:37.125  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0225.png'
+01:37.968  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0227.png'
+01:38.812  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0229.png'
+01:39.671  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0231.png'
+01:40.515  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0233.png'
+01:41.343  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0235.png'
+01:42.187  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0237.png'
+01:43.046  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0239.png'
+01:43.890  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0241.png'
+01:44.750  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0243.png'
+01:45.609  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0245.png'
+01:46.453  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0247.png'
+01:47.312  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0249.png'
+01:48.156  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0251.png'
+01:49.046  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0253.png'
+01:49.906  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0255.png'
+01:50.765  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0257.png'
+01:51.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0259.png'
+01:52.484  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0261.png'
+01:53.359  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0263.png'
+01:54.218  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0265.png'
+01:55.093  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0267.png'
+01:55.953  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0269.png'
+01:56.812  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0271.png'
+01:57.671  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0273.png'
+01:58.546  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0275.png'
+01:59.421  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0277.png'
+02:00.281  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0279.png'
+02:01.140  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0281.png'
+02:02.015  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0283.png'
+02:02.890  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0285.png'
+02:03.765  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0287.png'
+02:04.640  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0289.png'
+02:05.515  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0291.png'
+02:06.359  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0293.png'
+02:07.234  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0295.png'
+02:08.078  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0297.png'
+02:08.953  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0299.png'
+02:09.843  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0301.png'
+02:10.703  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0303.png'
+02:11.562  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0305.png'
+02:12.437  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0307.png'
+02:13.296  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0309.png'
+02:14.171  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0311.png'
+02:15.031  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0313.png'
+02:15.906  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0315.png'
+02:16.796  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0317.png'
+02:17.671  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0319.png'
+02:18.562  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0321.png'
+02:19.437  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0323.png'
+02:20.328  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0325.png'
+02:21.218  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0327.png'
+02:22.093  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0329.png'
+02:22.968  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0331.png'
+02:23.859  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0333.png'
+02:24.734  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0335.png'
+02:25.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0337.png'
+02:26.515  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0339.png'
+02:27.406  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0341.png'
+02:28.296  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0343.png'
+02:29.203  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0345.png'
+02:30.093  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0347.png'
+02:30.968  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0349.png'
+02:31.859  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0351.png'
+02:32.750  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0353.png'
+02:33.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0355.png'
+02:34.515  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0357.png'
+02:35.406  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0359.png'
+02:36.296  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0361.png'
+02:37.171  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0363.png'
+02:38.062  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0365.png'
+02:38.937  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0367.png'
+02:39.828  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0369.png'
+02:40.718  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0371.png'
+02:41.609  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0373.png'
+02:42.515  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0375.png'
+02:43.390  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0377.png'
+02:44.265  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0379.png'
+02:45.140  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0381.png'
+02:46.015  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0383.png'
+02:46.890  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0385.png'
+02:47.765  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0387.png'
+02:48.656  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0389.png'
+02:49.562  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0391.png'
+02:50.453  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0393.png'
+02:51.328  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0395.png'
+02:52.203  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0397.png'
+02:53.093  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0399.png'
+02:53.968  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0401.png'
+02:54.843  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0403.png'
+02:55.718  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0405.png'
+02:56.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0407.png'
+02:57.500  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0409.png'
+02:58.390  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0411.png'
+02:59.281  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0413.png'
+03:00.156  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0415.png'
+03:01.062  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0417.png'
+03:01.937  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s3_avitor\f0419.png'
+DONE s3_avitor 420
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+>>> $env:ASSETS='C:\Users\Jash\Downloads\avitor rendering\assets'; $env:DEVICE='GPU'; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b --factory-startup --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py' -- vrf s5 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02' 640 720 EEVEE 32 2
+00:33.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0069.png'
+00:34.453  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0071.png'
+00:35.312  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0073.png'
+00:36.171  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0075.png'
+00:37.046  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0077.png'
+00:37.906  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0079.png'
+00:38.765  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0081.png'
+00:39.640  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0083.png'
+00:40.546  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0085.png'
+00:41.468  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0087.png'
+00:42.375  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0089.png'
+00:43.250  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0091.png'
+00:44.125  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0093.png'
+00:45.000  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0095.png'
+00:45.890  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0097.png'
+00:46.765  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0099.png'
+00:47.640  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0101.png'
+00:48.531  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0103.png'
+00:49.437  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0105.png'
+00:50.296  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0107.png'
+00:51.156  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0109.png'
+00:52.015  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0111.png'
+00:52.875  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0113.png'
+00:53.750  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0115.png'
+00:54.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0117.png'
+00:55.484  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0119.png'
+00:56.375  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0121.png'
+00:57.265  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0123.png'
+00:58.140  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0125.png'
+00:59.015  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0127.png'
+00:59.890  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0129.png'
+01:00.781  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0131.png'
+01:01.687  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0133.png'
+01:02.546  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0135.png'
+01:03.406  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0137.png'
+01:04.265  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0139.png'
+01:05.140  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0141.png'
+01:06.000  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0143.png'
+01:06.859  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0145.png'
+01:07.718  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0147.png'
+01:08.609  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0149.png'
+01:09.484  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0151.png'
+01:10.359  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0153.png'
+01:11.218  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0155.png'
+01:12.125  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0157.png'
+01:13.000  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0159.png'
+01:13.890  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0161.png'
+01:14.781  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0163.png'
+01:15.687  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0165.png'
+01:16.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0167.png'
+01:17.453  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0169.png'
+01:18.343  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0171.png'
+01:19.218  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0173.png'
+01:20.093  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0175.png'
+01:20.984  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0177.png'
+01:21.859  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0179.png'
+01:22.734  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0181.png'
+01:23.640  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0183.png'
+01:24.515  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0185.png'
+01:25.390  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0187.png'
+01:26.265  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0189.png'
+01:27.156  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0191.png'
+01:28.046  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0193.png'
+01:28.921  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0195.png'
+01:29.843  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0197.png'
+01:30.765  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0199.png'
+01:31.656  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0201.png'
+01:32.593  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0203.png'
+01:33.484  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0205.png'
+01:34.390  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0207.png'
+01:35.296  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0209.png'
+01:36.218  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0211.png'
+01:37.109  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0213.png'
+01:38.015  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0215.png'
+01:38.921  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0217.png'
+01:39.828  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0219.png'
+01:40.796  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0221.png'
+01:41.718  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0223.png'
+01:42.687  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0225.png'
+01:43.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0227.png'
+01:44.546  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0229.png'
+01:45.468  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0231.png'
+01:46.375  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0233.png'
+01:47.312  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0235.png'
+01:48.234  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0237.png'
+01:49.140  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0239.png'
+01:50.093  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0241.png'
+01:51.000  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0243.png'
+01:51.906  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0245.png'
+01:52.796  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0247.png'
+01:53.687  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0249.png'
+01:54.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0251.png'
+01:55.468  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0253.png'
+01:56.359  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0255.png'
+01:57.234  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0257.png'
+01:58.125  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0259.png'
+01:59.015  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0261.png'
+01:59.890  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0263.png'
+02:00.781  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0265.png'
+02:01.656  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0267.png'
+02:02.546  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0269.png'
+02:03.437  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0271.png'
+02:04.343  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0273.png'
+02:05.234  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0275.png'
+02:06.125  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0277.png'
+02:07.000  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0279.png'
+02:07.890  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0281.png'
+02:08.796  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0283.png'
+02:09.687  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0285.png'
+02:10.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0287.png'
+02:11.468  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0289.png'
+02:12.343  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0291.png'
+02:13.234  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0293.png'
+02:14.125  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0295.png'
+02:15.000  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0297.png'
+02:15.890  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_vrf\f0299.png'
+DONE s5_vrf 300
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+>>> $env:ASSETS='C:\Users\Jash\Downloads\avitor rendering\assets'; $env:DEVICE='GPU'; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b --factory-startup --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py' -- avitor s5 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02' 640 720 EEVEE 32 2
+00:36.375  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0069.png'
+00:37.266  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0071.png'
+00:38.157  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0073.png'
+00:39.047  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0075.png'
+00:39.953  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0077.png'
+00:40.844  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0079.png'
+00:41.735  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0081.png'
+00:42.641  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0083.png'
+00:43.532  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0085.png'
+00:44.422  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0087.png'
+00:45.313  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0089.png'
+00:46.203  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0091.png'
+00:47.094  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0093.png'
+00:48.000  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0095.png'
+00:48.891  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0097.png'
+00:49.782  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0099.png'
+00:50.688  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0101.png'
+00:51.594  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0103.png'
+00:52.485  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0105.png'
+00:53.375  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0107.png'
+00:54.266  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0109.png'
+00:55.141  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0111.png'
+00:56.032  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0113.png'
+00:56.938  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0115.png'
+00:57.828  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0117.png'
+00:58.719  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0119.png'
+00:59.610  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0121.png'
+01:00.500  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0123.png'
+01:01.391  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0125.png'
+01:02.282  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0127.png'
+01:03.188  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0129.png'
+01:04.078  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0131.png'
+01:04.985  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0133.png'
+01:05.875  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0135.png'
+01:06.782  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0137.png'
+01:07.672  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0139.png'
+01:08.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0141.png'
+01:09.500  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0143.png'
+01:10.422  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0145.png'
+01:11.328  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0147.png'
+01:12.219  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0149.png'
+01:13.125  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0151.png'
+01:14.032  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0153.png'
+01:14.922  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0155.png'
+01:15.828  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0157.png'
+01:16.735  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0159.png'
+01:17.641  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0161.png'
+01:18.547  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0163.png'
+01:19.453  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0165.png'
+01:20.344  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0167.png'
+01:21.250  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0169.png'
+01:22.172  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0171.png'
+01:23.078  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0173.png'
+01:23.985  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0175.png'
+01:24.891  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0177.png'
+01:25.797  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0179.png'
+01:26.703  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0181.png'
+01:27.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0183.png'
+01:28.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0185.png'
+01:29.469  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0187.png'
+01:30.391  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0189.png'
+01:31.297  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0191.png'
+01:32.203  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0193.png'
+01:33.110  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0195.png'
+01:34.016  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0197.png'
+01:34.922  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0199.png'
+01:35.844  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0201.png'
+01:36.750  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0203.png'
+01:37.703  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0205.png'
+01:38.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0207.png'
+01:39.532  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0209.png'
+01:40.438  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0211.png'
+01:41.360  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0213.png'
+01:42.266  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0215.png'
+01:43.188  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0217.png'
+01:44.110  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0219.png'
+01:45.032  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0221.png'
+01:46.000  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0223.png'
+01:46.922  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0225.png'
+01:47.860  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0227.png'
+01:48.782  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0229.png'
+01:49.719  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0231.png'
+01:50.657  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0233.png'
+01:51.594  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0235.png'
+01:52.547  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0237.png'
+01:53.485  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0239.png'
+01:54.407  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0241.png'
+01:55.344  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0243.png'
+01:56.282  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0245.png'
+01:57.203  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0247.png'
+01:58.141  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0249.png'
+01:59.063  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0251.png'
+01:59.985  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0253.png'
+02:00.907  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0255.png'
+02:01.828  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0257.png'
+02:02.750  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0259.png'
+02:03.657  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0261.png'
+02:04.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0263.png'
+02:05.500  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0265.png'
+02:06.422  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0267.png'
+02:07.344  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0269.png'
+02:08.266  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0271.png'
+02:09.188  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0273.png'
+02:10.110  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0275.png'
+02:11.078  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0277.png'
+02:12.000  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0279.png'
+02:12.922  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0281.png'
+02:13.844  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0283.png'
+02:14.797  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0285.png'
+02:15.750  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0287.png'
+02:16.672  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0289.png'
+02:17.594  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0291.png'
+02:18.516  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0293.png'
+02:19.438  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0295.png'
+02:20.360  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0297.png'
+02:21.282  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s5_avitor\f0299.png'
+DONE s5_avitor 300
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+>>> $env:ASSETS='C:\Users\Jash\Downloads\avitor rendering\assets'; $env:DEVICE='GPU'; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b --factory-startup --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py' -- vrf s6 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02' 640 720 EEVEE 32 2
+00:18.109  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0069.png'
+00:18.547  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0071.png'
+00:18.968  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0073.png'
+00:19.406  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0075.png'
+00:19.812  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0077.png'
+00:20.234  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0079.png'
+00:20.656  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0081.png'
+00:21.062  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0083.png'
+00:21.484  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0085.png'
+00:21.890  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0087.png'
+00:22.312  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0089.png'
+00:22.718  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0091.png'
+00:23.140  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0093.png'
+00:23.562  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0095.png'
+00:23.968  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0097.png'
+00:24.390  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0099.png'
+00:24.781  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0101.png'
+00:25.187  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0103.png'
+00:25.593  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0105.png'
+00:26.000  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0107.png'
+00:26.406  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0109.png'
+00:26.812  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0111.png'
+00:27.203  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0113.png'
+00:27.593  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0115.png'
+00:28.015  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0117.png'
+00:28.422  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0119.png'
+00:28.828  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0121.png'
+00:29.234  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0123.png'
+00:29.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0125.png'
+00:30.062  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0127.png'
+00:30.453  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0129.png'
+00:30.859  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0131.png'
+00:31.250  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0133.png'
+00:31.640  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0135.png'
+00:32.015  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0137.png'
+00:32.406  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0139.png'
+00:32.781  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0141.png'
+00:33.172  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0143.png'
+00:33.562  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0145.png'
+00:33.937  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0147.png'
+00:34.312  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0149.png'
+00:34.687  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0151.png'
+00:35.109  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0153.png'
+00:35.500  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0155.png'
+00:35.890  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0157.png'
+00:36.265  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0159.png'
+00:36.656  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0161.png'
+00:37.062  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0163.png'
+00:37.453  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0165.png'
+00:37.843  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0167.png'
+00:38.234  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0169.png'
+00:38.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0171.png'
+00:39.031  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0173.png'
+00:39.422  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0175.png'
+00:39.828  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0177.png'
+00:40.218  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0179.png'
+00:40.640  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0181.png'
+00:41.031  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0183.png'
+00:41.453  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0185.png'
+00:41.843  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0187.png'
+00:42.281  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0189.png'
+00:42.672  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0191.png'
+00:43.078  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0193.png'
+00:43.468  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0195.png'
+00:43.859  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0197.png'
+00:44.250  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0199.png'
+00:44.640  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0201.png'
+00:45.031  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0203.png'
+00:45.422  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0205.png'
+00:45.812  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0207.png'
+00:46.203  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0209.png'
+00:46.640  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0211.png'
+00:47.031  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0213.png'
+00:47.406  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0215.png'
+00:47.797  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0217.png'
+00:48.187  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0219.png'
+00:48.547  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0221.png'
+00:48.922  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0223.png'
+00:49.297  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0225.png'
+00:49.656  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0227.png'
+00:50.031  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0229.png'
+00:50.390  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0231.png'
+00:50.765  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0233.png'
+00:51.125  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0235.png'
+00:51.500  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0237.png'
+00:51.859  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0239.png'
+00:52.234  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0241.png'
+00:52.593  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0243.png'
+00:52.953  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0245.png'
+00:53.328  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0247.png'
+00:53.687  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0249.png'
+00:54.047  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0251.png'
+00:54.422  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0253.png'
+00:54.781  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0255.png'
+00:55.140  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0257.png'
+00:55.515  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0259.png'
+00:55.875  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0261.png'
+00:56.234  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0263.png'
+00:56.593  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0265.png'
+00:56.953  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0267.png'
+00:57.312  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0269.png'
+00:57.687  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0271.png'
+00:58.047  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0273.png'
+00:58.406  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0275.png'
+00:58.781  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0277.png'
+00:59.140  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0279.png'
+00:59.500  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0281.png'
+00:59.859  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0283.png'
+01:00.234  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0285.png'
+01:00.609  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0287.png'
+01:00.984  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0289.png'
+01:01.359  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0291.png'
+01:01.718  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0293.png'
+01:02.093  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0295.png'
+01:02.453  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0297.png'
+01:02.828  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_vrf\f0299.png'
+DONE s6_vrf 300
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+>>> $env:ASSETS='C:\Users\Jash\Downloads\avitor rendering\assets'; $env:DEVICE='GPU'; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b --factory-startup --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py' -- avitor s6 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02' 640 720 EEVEE 32 2
+00:23.797  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0069.png'
+00:24.313  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0071.png'
+00:24.828  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0073.png'
+00:25.328  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0075.png'
+00:25.860  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0077.png'
+00:26.391  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0079.png'
+00:26.907  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0081.png'
+00:27.438  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0083.png'
+00:27.969  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0085.png'
+00:28.532  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0087.png'
+00:29.063  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0089.png'
+00:29.594  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0091.png'
+00:30.125  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0093.png'
+00:30.657  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0095.png'
+00:31.188  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0097.png'
+00:31.719  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0099.png'
+00:32.250  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0101.png'
+00:32.766  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0103.png'
+00:33.297  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0105.png'
+00:33.813  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0107.png'
+00:34.328  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0109.png'
+00:34.844  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0111.png'
+00:35.407  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0113.png'
+00:35.922  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0115.png'
+00:36.453  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0117.png'
+00:36.969  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0119.png'
+00:37.500  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0121.png'
+00:38.032  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0123.png'
+00:38.547  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0125.png'
+00:39.063  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0127.png'
+00:39.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0129.png'
+00:40.094  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0131.png'
+00:40.610  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0133.png'
+00:41.110  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0135.png'
+00:41.610  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0137.png'
+00:42.110  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0139.png'
+00:42.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0141.png'
+00:43.110  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0143.png'
+00:43.594  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0145.png'
+00:44.078  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0147.png'
+00:44.594  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0149.png'
+00:45.078  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0151.png'
+00:45.563  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0153.png'
+00:46.047  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0155.png'
+00:46.547  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0157.png'
+00:47.032  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0159.png'
+00:47.547  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0161.png'
+00:48.047  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0163.png'
+00:48.547  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0165.png'
+00:49.047  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0167.png'
+00:49.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0169.png'
+00:50.078  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0171.png'
+00:50.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0173.png'
+00:51.078  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0175.png'
+00:51.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0177.png'
+00:52.078  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0179.png'
+00:52.594  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0181.png'
+00:53.094  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0183.png'
+00:53.610  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0185.png'
+00:54.125  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0187.png'
+00:54.672  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0189.png'
+00:55.188  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0191.png'
+00:55.703  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0193.png'
+00:56.203  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0195.png'
+00:56.719  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0197.png'
+00:57.219  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0199.png'
+00:57.735  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0201.png'
+00:58.235  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0203.png'
+00:58.766  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0205.png'
+00:59.266  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0207.png'
+00:59.766  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0209.png'
+01:00.266  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0211.png'
+01:00.797  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0213.png'
+01:01.282  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0215.png'
+01:01.782  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0217.png'
+01:02.266  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0219.png'
+01:02.750  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0221.png'
+01:03.219  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0223.png'
+01:03.688  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0225.png'
+01:04.157  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0227.png'
+01:04.610  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0229.png'
+01:05.063  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0231.png'
+01:05.547  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0233.png'
+01:06.016  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0235.png'
+01:06.485  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0237.png'
+01:06.953  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0239.png'
+01:07.407  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0241.png'
+01:07.875  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0243.png'
+01:08.328  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0245.png'
+01:08.813  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0247.png'
+01:09.282  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0249.png'
+01:09.766  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0251.png'
+01:10.250  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0253.png'
+01:10.735  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0255.png'
+01:11.219  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0257.png'
+01:11.719  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0259.png'
+01:12.203  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0261.png'
+01:12.688  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0263.png'
+01:13.172  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0265.png'
+01:13.657  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0267.png'
+01:14.141  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0269.png'
+01:14.641  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0271.png'
+01:15.125  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0273.png'
+01:15.610  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0275.png'
+01:16.094  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0277.png'
+01:16.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0279.png'
+01:17.125  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0281.png'
+01:17.610  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0283.png'
+01:18.094  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0285.png'
+01:18.641  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0287.png'
+01:19.125  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0289.png'
+01:19.641  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0291.png'
+01:20.141  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0293.png'
+01:20.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0295.png'
+01:21.110  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0297.png'
+01:21.594  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s6_avitor\f0299.png'
+DONE s6_avitor 300
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+>>> $env:ASSETS='C:\Users\Jash\Downloads\avitor rendering\assets'; $env:DEVICE='GPU'; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b --factory-startup --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py' -- avitor s8 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02' 1280 720 EEVEE 32 2
+powershell.exe : C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:57: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+At C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\pc\job.ps1:63 char:14
++     $lines = & powershell -NoProfile -Command $cmd 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Jash\D... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:42: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:80: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:453: DeprecationWarning: 
+'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+00:06.016  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0001.png'
+00:06.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0003.png'
+00:07.203  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0005.png'
+00:07.797  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0007.png'
+00:08.375  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0009.png'
+00:08.969  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0011.png'
+00:09.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0013.png'
+00:10.156  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0015.png'
+00:10.735  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0017.png'
+00:11.313  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0019.png'
+00:11.891  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0021.png'
+00:12.469  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0023.png'
+00:13.063  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0025.png'
+00:13.641  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0027.png'
+00:14.235  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0029.png'
+00:14.813  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0031.png'
+00:15.406  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0033.png'
+00:15.985  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0035.png'
+00:16.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0037.png'
+00:17.156  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0039.png'
+00:17.735  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0041.png'
+00:18.328  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0043.png'
+00:18.906  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0045.png'
+00:19.500  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0047.png'
+00:20.110  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0049.png'
+00:20.688  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0051.png'
+00:21.281  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0053.png'
+00:21.875  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0055.png'
+00:22.469  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0057.png'
+00:23.047  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0059.png'
+00:23.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0061.png'
+00:24.219  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0063.png'
+00:24.797  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0065.png'
+00:25.360  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0067.png'
+00:25.953  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0069.png'
+00:26.516  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0071.png'
+00:27.156  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0073.png'
+00:27.735  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0075.png'
+00:28.328  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0077.png'
+00:28.922  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0079.png'
+00:29.531  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0081.png'
+00:30.156  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0083.png'
+00:30.750  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0085.png'
+00:31.360  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0087.png'
+00:31.953  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0089.png'
+00:32.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0091.png'
+00:33.188  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0093.png'
+00:33.813  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0095.png'
+00:34.438  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0097.png'
+00:35.063  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0099.png'
+00:35.688  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0101.png'
+00:36.328  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0103.png'
+00:36.969  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0105.png'
+00:37.610  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0107.png'
+00:38.266  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0109.png'
+00:38.922  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0111.png'
+00:39.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0113.png'
+00:40.297  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0115.png'
+00:40.953  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0117.png'
+00:41.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0119.png'
+00:42.297  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0121.png'
+00:42.985  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0123.png'
+00:43.656  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0125.png'
+00:44.360  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0127.png'
+00:45.031  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0129.png'
+00:45.719  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0131.png'
+00:46.453  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0133.png'
+00:47.141  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0135.png'
+00:47.875  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0137.png'
+00:48.625  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0139.png'
+00:49.406  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0141.png'
+00:50.172  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0143.png'
+00:50.938  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0145.png'
+00:51.703  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0147.png'
+00:52.469  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0149.png'
+00:53.235  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0151.png'
+00:54.000  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0153.png'
+00:54.750  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0155.png'
+00:55.516  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0157.png'
+00:56.313  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0159.png'
+00:57.078  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0161.png'
+00:57.860  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0163.png'
+00:58.656  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0165.png'
+00:59.438  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0167.png'
+01:00.219  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0169.png'
+01:01.016  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0171.png'
+01:01.797  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0173.png'
+01:02.578  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0175.png'
+01:03.360  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0177.png'
+01:04.156  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\s8_avitor\f0179.png'
+DONE s8_avitor 180
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+>>> $env:ASSETS='C:\Users\Jash\Downloads\avitor rendering\assets'; $env:DEVICE='GPU'; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b --factory-startup --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py' -- vrf plate_day 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02' 640 720 EEVEE 64
+powershell.exe : C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:57: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+At C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\pc\job.ps1:63 char:14
++     $lines = & powershell -NoProfile -Command $cmd 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Jash\D... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:42: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:80: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:453: DeprecationWarning: 
+'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+00:04.953  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\plate_day_vrf.png'
+DONE plate_day_vrf 1
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+>>> $env:ASSETS='C:\Users\Jash\Downloads\avitor rendering\assets'; $env:DEVICE='GPU'; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b --factory-startup --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py' -- avitor plate_day 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02' 640 720 EEVEE 64
+powershell.exe : C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:57: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+At C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\pc\job.ps1:63 char:14
++     $lines = & powershell -NoProfile -Command $cmd 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Jash\D... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:42: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:80: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:453: DeprecationWarning: 
+'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+00:06.781  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\plate_day_avitor.png'
+DONE plate_day_avitor 1
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+>>> $env:ASSETS='C:\Users\Jash\Downloads\avitor rendering\assets'; $env:DEVICE='GPU'; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b --factory-startup --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py' -- vrf plate_eve 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02' 640 720 EEVEE 64
+powershell.exe : C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:57: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+At C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\pc\job.ps1:63 char:14
++     $lines = & powershell -NoProfile -Command $cmd 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Jash\D... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:42: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:80: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:453: DeprecationWarning: 
+'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+00:05.032  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\plate_eve_vrf.png'
+DONE plate_eve_vrf 1
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+>>> $env:ASSETS='C:\Users\Jash\Downloads\avitor rendering\assets'; $env:DEVICE='GPU'; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b --factory-startup --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py' -- avitor plate_eve 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02' 640 720 EEVEE 64
+powershell.exe : C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:57: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+At C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\pc\job.ps1:63 char:14
++     $lines = & powershell -NoProfile -Command $cmd 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Jash\D... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:42: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:80: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:453: DeprecationWarning: 
+'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+00:07.204  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\plate_eve_avitor.png'
+DONE plate_eve_avitor 1
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+>>> $env:ASSETS='C:\Users\Jash\Downloads\avitor rendering\assets'; $env:DEVICE='GPU'; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b --factory-startup --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py' -- vrf plate_night 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02' 640 720 EEVEE 64
+powershell.exe : C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:57: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+At C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\pc\job.ps1:63 char:14
++     $lines = & powershell -NoProfile -Command $cmd 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Jash\D... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:42: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:80: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:453: DeprecationWarning: 
+'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+00:05.641  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\plate_night_vrf.png'
+DONE plate_night_vrf 1
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+>>> $env:ASSETS='C:\Users\Jash\Downloads\avitor rendering\assets'; $env:DEVICE='GPU'; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b --factory-startup --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py' -- avitor plate_night 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02' 640 720 EEVEE 64
+powershell.exe : C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:57: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+At C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\pc\job.ps1:63 char:14
++     $lines = & powershell -NoProfile -Command $cmd 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Jash\D... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:42: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:80: DeprecationWarning: 
+'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\scenes\flat_4bhk.py:453: DeprecationWarning: 
+'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+00:07.406  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02\plate_night_avitor.png'
+DONE plate_night_avitor 1
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+>>> $env:FFMPEG='C:\Users\Jash\Downloads\avitor rendering\tools\ffmpeg\ffmpeg-master-latest-win64-gpl\bin\ffmpeg.exe'; $env:STEP='2'; & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\5.2\python\bin\python.exe' 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\flat_comp.py' 'C:\Users\Jash\Downloads\avitor rendering\work\film01_draft02' 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\print\brochure\fonts\sf' 'C:\Users\Jash\Downloads\avitor rendering\work\005_film01_draft02\film01_draft02_720p30.mp4'
+frame 0 / 2190
+frame 150 / 2190
+frame 300 / 2190
+frame 450 / 2190
+frame 600 / 2190
+frame 750 / 2190
+frame 900 / 2190
+frame 1050 / 2190
+frame 1200 / 2190
+frame 1350 / 2190
+frame 1500 / 2190
+frame 1650 / 2190
+frame 1800 / 2190
+frame 1950 / 2190
+frame 2100 / 2190
+done C:\Users\Jash\Downloads\avitor rendering\work\005_film01_draft02\film01_draft02_720p30.mp4
