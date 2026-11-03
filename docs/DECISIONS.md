@@ -3,6 +3,10 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-03
+- Film 01 shows **one 4BHK Mumbai flat** (~2,200 sq ft, 4 bathrooms), not whole towers: the same flat on both sides; the building appears only as context, each flat with its own unit on its own ledge (Dev). → `docs/research/2026-11-03_mumbai_4bhk.md`
+- The VRF side is kept to a minority of the film, factual, never mocking; most of the time goes to AVITOR (Dev).
+- AVITOR rendered exactly: real proportions, front fan guard, rear coil, water ports on the left, logo on the front, correct piping; the VRF unit is generic (Dev's site photo as reference, not copied) (Dev).
+- First draft renders on the RTX 4060 PC (i5-13400, 16 GB) at 720p30, no voice-over; final render and voice after (Dev). Access via Remote Control from the chat.
 - **One AVITOR can't carry a whole residential building**, even at 20 TR: one per home (in the shaft); offices and shops get their own bank side by side. Never picture one machine or one riser feeding a tower (Dev).
 - Shot script + ruthless inspection before every render, in `docs/INSPECTION.md`; rule in `CLAUDE.md` (Dev).
 - Film 01 shot script v5: shaft descents past 30 VRF outdoor units + 90 geysers vs 30 AVITORs + none, then inside, morning rush, shaft heat, install, bad day, the same-power day test, close (~2:36). → `docs/films/01_shot_script.md` (Claude, on Dev's camera-move idea).
