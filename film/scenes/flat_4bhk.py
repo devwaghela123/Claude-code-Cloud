@@ -595,6 +595,7 @@ else:
     for attr, val in (("use_raytracing", True), ("use_shadows", True), ("use_gtao", True)):
         if hasattr(ee, attr):
             setattr(ee, attr, val)
+sc.render.use_persistent_data = True          # keep the scene between frames (no rebuild per frame)
 sc.render.image_settings.file_format = "PNG"
 os.makedirs(OUT, exist_ok=True)
 tag = f"{SHOT}_{VARIANT}"

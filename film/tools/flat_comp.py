@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 FR, FD, OUT = sys.argv[1:4]
 W, H, FPS = 1280, 720, 30
 FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
+STEP = int(os.environ.get("STEP", "1"))
 rng = np.random.default_rng(1)
 NAVY = np.array([0x0c, 0x1d, 0x42], np.float32) / 255 * 0.6
 
@@ -53,7 +54,7 @@ def seq(name, i):
         _cache[name] = files
     if not files:
         return None
-    f = files[min(max(i, 0), len(files) - 1)]
+    f = files[min(max(i // STEP, 0), len(files) - 1)]     # drafts may render every 2nd frame
     return cv2.imread(f, cv2.IMREAD_COLOR)[:, :, ::-1].astype(np.float32) / 255
 
 
