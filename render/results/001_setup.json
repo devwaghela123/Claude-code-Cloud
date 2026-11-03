@@ -1,0 +1,10 @@
+﻿{
+    "name":  "001_setup",
+    "gpu":  "NVIDIA GeForce RTX 4060",
+    "finished":  "2026-11-03T20:00:23",
+    "step_seconds":  [
+                         5.3
+                     ],
+    "status":  "failed (exit 1)",
+    "seconds":  5.3
+}

@@ -1,0 +1,15 @@
+﻿job 001_setup on DESKTOP-DNCJ49A 2026-11-03T20:00:18
+
+>>> & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b --factory-startup --python C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\pc\gpu_test.py -- C:\Users\Jash\Downloads\avitor rendering\work\001_setup\gpu_test.json
+powershell.exe : OSError: Python file "C:\Users\Jash\Downloads\avitor" could not be opened: No such file or directory
+At C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\pc\job.ps1:62 char:14
++     $lines = & powershell -NoProfile -Command $cmd 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (OSError: Python...le or directory:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+00:04.313  reports          | ERROR Cannot read file "C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\pc\gpu_test.py": No such file or directory
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
