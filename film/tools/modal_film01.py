@@ -72,7 +72,18 @@ def _render_group(group, common):
     os.environ.update(ASSETS="/assets", DEVICE="GPU", GPU_API=group.get("api", "CUDA"))
     sys.path.insert(0, "/root/film/scenes")
     import film01_prod as F
-    log = {"id": group["id"], "gpu": group["gpu"], "variant": group["variant"], "frames": [], "stopped": None}
+    log = {"id": group["id"], "gpu": group["gpu"], "variant": group["variant"], "frames": [], "stopped": None, "reused": 0}
+    def tag_of(shot, nop, fr):
+        return f"{shot}_{group['variant']}{'_np' if nop else ''}_{fr:03d}"
+    def stored(tag):
+        return not group.get("rerender") and all(os.path.exists(f"/cache/{tag}.{e}") for e in ("png", "npz", "json"))
+    todo = [(sh, f0, f1, nop) for sh, f0, f1, nop in group["tasks"]
+            if not all(stored(tag_of(sh, nop, fr)) for fr in range(f0, f1 + 1))]
+    if not todo:
+        log["reused"] = sum(f1 - f0 + 1 for _, f0, f1, _ in group["tasks"])
+        log["total_s"] = round(time.time() - t0, 1)
+        yield ("log", log)
+        return
     F.build(group["variant"])
     log["build_s"] = round(time.time() - t0, 1)
     budget = group["seconds"]
@@ -86,7 +97,10 @@ def _render_group(group, common):
                 log["stopped"] = f"time budget reached before {shot} frame {fr}"
                 done = True
                 break
-            tag = f"{shot}_{group['variant']}{'_np' if nop else ''}_{fr:03d}"
+            tag = tag_of(shot, nop, fr)
+            if stored(tag):
+                log["reused"] += 1
+                continue
             ts = time.time()
             secs = F.render(fr, f"/tmp/{tag}")
             anchors = F.project(F.anchors(shot))
@@ -128,10 +142,8 @@ def cost(gpu, seconds):
 def main(job: str, out: str, plan: str = ""):
     J = json.load(open(job))
     os.makedirs(os.path.join(out, "frames"), exist_ok=True)
-    if J.get("fresh"):                              # the set changed: frames from older jobs must not mix in
-        for e in frames_vol.listdir("/"):
-            frames_vol.remove_file(e.path, recursive=True)
-        print("frame store cleared (fresh job)")
+    # (no file-by-file wipe: it took ~1 s a file. Frames are keyed by shot name; a changed shot gets re-rendered via
+    #  "rerender": true in its group, everything already stored is reused.)
     planned = sum(cost(g["gpu"], g["seconds"] + COLD_START_S) for g in J["groups"])
     print(f"planned worst case ${planned:.3f} (budget ${J['budget_usd']})")
     if planned > J["budget_usd"] * 1.02:
