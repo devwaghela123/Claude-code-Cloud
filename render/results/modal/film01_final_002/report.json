@@ -1,0 +1,25 @@
+{
+ "job": "film01_final_002",
+ "wall_s": 21.7,
+ "estimated_cost_usd": 0.03,
+ "budget_usd": 0.1,
+ "groups": [
+  {
+   "id": "cutaway",
+   "gpu": "L40S",
+   "variant": "avitor",
+   "frames": [
+    [
+     "p8_cassette_avitor_001",
+     3.81,
+     4.16
+    ]
+   ],
+   "stopped": null,
+   "build_s": 9.9,
+   "total_s": 18.4,
+   "mean_frame_s": 4.16,
+   "cost_per_frame_usd": 0.00258
+  }
+ ]
+}
