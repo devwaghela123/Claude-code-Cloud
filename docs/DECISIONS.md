@@ -3,6 +3,7 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-04
+- First full render `film01_final_001` (2:14, all 1,061 frames, ~$1.11 on L40S). Voice via the repo secret `XI_KEY` (added by Dev, verified 15:04 UTC: ElevenLabs **free tier**, ~3.9k of 10k characters left; one full voicing = ~1.5k). Free tier is non-commercial: upgrade before the film goes public (Dev to decide).
 - **Film 01 final script v7** (`docs/films/01_final_script.md`), from Dev's notes on test 001 + the 12 Oct deck: "you pay twice" opening, factual VRF negatives (gas in every ceiling, brazed joints, unseen leaks, repair inside the ceiling), the leak doubt answered, replacement (close the valves, swap the machine, keep the pipes), phone app with one-tap service, deck specifics (Dev + Claude).
 - **B1 closed by Dev:** "up to 40% less power" is a claim against any separate cooling + hot-water setup, any size ("5 or 500 BHK"); footnote keeps "savings depend on use" (Dev).
 - Grade: darker paint and tiles, evening interiors, AgX High Contrast, highlight roll-off, the house dimmed around the pipes; nothing should blend into white (Dev).

@@ -60,6 +60,10 @@ Don't name the parent (Zenith Universal) or holding company (JIVO) on marketing 
   `film/tools/prod_comp.py`, Modal runner `film/tools/modal_film01.py` via `.github/workflows/modal-render.yml`
   (push a job to `render/modal/`). First test: `render/modal/film01_test_001.json` ($0.50 cap) → results in
   `render/results/modal/<name>/`. Open: B1 (40% vs VRF + geysers), hot-water return claim (F18), real sticker photos.
+- **Film 01 final (v7):** script `docs/films/01_final_script.md`, cut `film/tools/film01_cut.py`, voice
+  `film/tools/film01_vo.py` (repo secret `XI_KEY`), sound `film/tools/prod_sound.py`. Renders: `render/modal/film01_final_*.json`
+  → `render/results/modal/<name>/`. Frames live in the Modal volume `avitor-film01-frames`; a job with `"groups": []`
+  re-cuts and re-voices with no GPU.
 - **Rule:** shot script → inspection (`docs/INSPECTION.md`) → greenlight → render.
 - **Modal:** unreachable from cloud sessions (gRPC); runs from GitHub Actions with the repo secrets MODAL_TOKEN_ID /
   MODAL_TOKEN_SECRET. Teaser v1 and drafts 1–2 are reference only.
