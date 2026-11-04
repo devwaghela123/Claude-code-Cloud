@@ -1,0 +1,22 @@
+{
+  "name": "film01_final_001",
+  "note": "Film 01 final (script v7, docs/films/01_final_script.md): every shot, 720p30, Cycles on L40S. Worst case about $1.55.",
+  "cut": "film01",
+  "fresh": true,
+  "budget_usd": 1.60,
+  "res": [1280, 720],
+  "samples": 96,
+  "groups": [
+    {"id": "vrf", "gpu": "L40S", "variant": "vrf", "seconds": 320,
+     "tasks": [["p2_plan", 1, 1, false], ["p2_plan", 1, 1, true], ["p3_corner", 1, 1, false], ["p4_bath", 1, 1, false],
+               ["m6_plenum_v", 1, 120, false]]},
+    {"id": "avitor_stills_hero", "gpu": "L40S", "variant": "avitor", "seconds": 330,
+     "tasks": [["p2_plan", 1, 1, false], ["p2_plan", 1, 1, true], ["p3_corner", 1, 1, false], ["p4_bath", 1, 1, false],
+               ["p7_bed", 1, 1, false], ["p8_cassette", 1, 1, false], ["m10_hero", 1, 150, false]]},
+    {"id": "plumbing", "gpu": "L40S", "variant": "avitor", "seconds": 420, "tasks": [["m5_ports", 1, 240, false]]},
+    {"id": "ceiling", "gpu": "L40S", "variant": "avitor", "seconds": 420, "tasks": [["m6_plenum", 1, 180, false]]},
+    {"id": "valves", "gpu": "L40S", "variant": "avitor", "seconds": 300, "tasks": [["m9_valves", 1, 150, false]]},
+    {"id": "tower", "gpu": "L40S", "variant": "avitor", "seconds": 420, "tasks": [["m1_tower", 1, 210, false]]},
+    {"id": "roof", "gpu": "L40S", "variant": "commercial", "seconds": 70, "tasks": [["p9_roof", 1, 1, false]]}
+  ]
+}
