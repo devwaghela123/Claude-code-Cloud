@@ -2,6 +2,14 @@
 
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
+## 2026-11-04
+- Film 01 moves to the **first production output** (residential & commercial), not another draft; 30 fps, 45 max, 1080p (Dev).
+- The film's core is **how easy AVITOR's plumbing is** (water pipes, hot water to every bathroom from the same machine); VRF stays a small, clear part (Dev).
+- Pipes and connections must be exact: every pipe ends on a real port, no floating, no overlaps; a pipe check script gates every render (Dev, Claude). → `docs/research/2026-11-04_hvac_drawings_and_render.md`
+- Indoor units follow real layouts: 1-way linear cassettes + ducted fan-coils with slot grilles, drains on both systems, hot-water return loop (Claude, from Dev's drawings).
+- Apple approach: understood in one viewing, without dropping the knowledge (Dev).
+- Wording: never say the machine "pulls heat out of rooms"; say what an AC does with heat: "Every AC throws its heat outside. AVITOR keeps it for your hot water." (Dev's rule, Claude's line).
+
 ## 2026-11-03
 - Film 01 has **two headline claims, each a big moment, not an aside: "Up to 40% less power" and "No geysers"** (Dev). The 40% still waits on B1 (valid vs VRF + geysers?).
 - The RTX 4060 PC is a company PC: nothing installed system-wide; everything lives in one folder (`C:\AVITOR`), driven from GitHub (proposed: a GitHub Actions self-hosted runner, started by hand, with portable Blender and ffmpeg) (Dev, Claude).
