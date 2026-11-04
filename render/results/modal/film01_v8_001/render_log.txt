@@ -1,0 +1,1184 @@
+/tmp/m_ac_vrf_111.exr'
+[studio_b] m_studio_studio_129
+[ac_b] m_ac_vrf_111
+05:34.735  render           | Saved: '/tmp/m_studio_studio_017.exr'
+[ac_a] m_ac_vrf_052
+02:08.911  render           | Saved: '/tmp/m_studio_studio_130.exr'
+[studio_a] m_studio_studio_017
+02:18.354  render           | Saved: '/tmp/m_ac_vrf_053.exr'
+02:12.136  render           | Saved: '/tmp/m_ac_vrf_112.exr'
+[studio_b] m_studio_studio_130
+05:36.859  render           | Saved: '/tmp/m_studio_studio_018.exr'
+[ac_b] m_ac_vrf_112
+[ac_a] m_ac_vrf_053
+[studio_a] m_studio_studio_018
+02:11.194  render           | Saved: '/tmp/m_studio_studio_131.exr'
+02:20.669  render           | Saved: '/tmp/m_ac_vrf_054.exr'
+02:14.522  render           | Saved: '/tmp/m_ac_vrf_113.exr'
+[studio_b] m_studio_studio_131
+05:38.988  render           | Saved: '/tmp/m_studio_studio_019.exr'
+[ac_b] m_ac_vrf_113
+[ac_a] m_ac_vrf_054
+[studio_a] m_studio_studio_019
+02:13.510  render           | Saved: '/tmp/m_studio_studio_132.exr'
+02:23.024  render           | Saved: '/tmp/m_ac_vrf_055.exr'
+02:16.903  render           | Saved: '/tmp/m_ac_vrf_114.exr'
+[studio_b] m_studio_studio_132
+05:41.130  render           | Saved: '/tmp/m_studio_studio_020.exr'
+[ac_b] m_ac_vrf_114
+[ac_a] m_ac_vrf_055
+[studio_a] m_studio_studio_020
+02:15.795  render           | Saved: '/tmp/m_studio_studio_133.exr'
+02:25.339  render           | Saved: '/tmp/m_ac_vrf_056.exr'
+[studio_b] m_studio_studio_133
+02:19.292  render           | Saved: '/tmp/m_ac_vrf_115.exr'
+05:43.263  render           | Saved: '/tmp/m_studio_studio_021.exr'
+[studio_a] m_studio_studio_021
+[ac_b] m_ac_vrf_115
+[ac_a] m_ac_vrf_056
+02:18.110  render           | Saved: '/tmp/m_studio_studio_134.exr'
+02:27.667  render           | Saved: '/tmp/m_ac_vrf_057.exr'
+[studio_b] m_studio_studio_134
+05:45.390  render           | Saved: '/tmp/m_studio_studio_022.exr'
+02:21.667  render           | Saved: '/tmp/m_ac_vrf_116.exr'
+[studio_a] m_studio_studio_022
+[ac_b] m_ac_vrf_116
+[ac_a] m_ac_vrf_057
+02:20.401  render           | Saved: '/tmp/m_studio_studio_135.exr'
+05:47.521  render           | Saved: '/tmp/m_studio_studio_023.exr'
+02:30.021  render           | Saved: '/tmp/m_ac_vrf_058.exr'
+[studio_b] m_studio_studio_135
+02:24.051  render           | Saved: '/tmp/m_ac_vrf_117.exr'
+[studio_a] m_studio_studio_023
+[ac_b] m_ac_vrf_117
+[ac_a] m_ac_vrf_058
+02:22.724  render           | Saved: '/tmp/m_studio_studio_136.exr'
+05:49.645  render           | Saved: '/tmp/m_studio_studio_024.exr'
+[studio_b] m_studio_studio_136
+02:32.358  render           | Saved: '/tmp/m_ac_vrf_059.exr'
+02:26.436  render           | Saved: '/tmp/m_ac_vrf_118.exr'
+[studio_a] m_studio_studio_024
+[ac_a] m_ac_vrf_059
+02:25.034  render           | Saved: '/tmp/m_studio_studio_137.exr'
+[ac_b] m_ac_vrf_118
+05:51.773  render           | Saved: '/tmp/m_studio_studio_025.exr'
+02:34.745  render           | Saved: '/tmp/m_ac_vrf_060.exr'
+[studio_b] m_studio_studio_137
+[studio_a] m_studio_studio_025
+02:28.805  render           | Saved: '/tmp/m_ac_vrf_119.exr'
+[ac_a] m_ac_vrf_060
+[ac_b] m_ac_vrf_119
+02:27.334  render           | Saved: '/tmp/m_studio_studio_138.exr'
+05:53.904  render           | Saved: '/tmp/m_studio_studio_026.exr'
+[studio_b] m_studio_studio_138
+[studio_a] m_studio_studio_026
+02:31.177  render           | Saved: '/tmp/m_ac_vrf_120.exr'
+[ac_b] m_ac_vrf_120
+05:56.011  render           | Saved: '/tmp/m_studio_studio_027.exr'
+02:29.614  render           | Saved: '/tmp/m_studio_studio_139.exr'
+[studio_a] m_studio_studio_027
+[studio_b] m_studio_studio_139
+05:58.145  render           | Saved: '/tmp/m_studio_studio_028.exr'
+02:31.911  render           | Saved: '/tmp/m_studio_studio_140.exr'
+[studio_a] m_studio_studio_028
+[studio_b] m_studio_studio_140
+06:00.289  render           | Saved: '/tmp/m_studio_studio_029.exr'
+02:34.183  render           | Saved: '/tmp/m_studio_studio_141.exr'
+[studio_a] m_studio_studio_029
+[studio_b] m_studio_studio_141
+06:02.431  render           | Saved: '/tmp/m_studio_studio_030.exr'
+02:36.490  render           | Saved: '/tmp/m_studio_studio_142.exr'
+[studio_a] m_studio_studio_030
+[studio_b] m_studio_studio_142
+MEP CHECK: 24 runs, 48 ports, 66 supports, 0 problems
+06:04.580  render           | Saved: '/tmp/m_studio_studio_031.exr'
+02:38.768  render           | Saved: '/tmp/m_studio_studio_143.exr'
+[studio_a] m_studio_studio_031
+[studio_b] m_studio_studio_143
+06:06.755  render           | Saved: '/tmp/m_studio_studio_032.exr'
+02:41.077  render           | Saved: '/tmp/m_studio_studio_144.exr'
+[studio_a] m_studio_studio_032
+MEP CHECK: 24 runs, 48 ports, 66 supports, 0 problems
+02:44.022  render           | Saved: '/tmp/m5_ports_avitor_076.exr'
+[studio_b] m_studio_studio_144
+[ports_b] m5_ports_avitor_076
+06:08.935  render           | Saved: '/tmp/m_studio_studio_033.exr'
+[studio_a] m_studio_studio_033
+02:43.347  render           | Saved: '/tmp/m_studio_studio_145.exr'
+[studio_b] m_studio_studio_145
+02:46.933  render           | Saved: '/tmp/m5_ports_avitor_077.exr'
+06:11.069  render           | Saved: '/tmp/m_studio_studio_034.exr'
+02:53.709  render           | Saved: '/tmp/m5_ports_avitor_001.exr'
+[ports_b] m5_ports_avitor_077
+[studio_a] m_studio_studio_034
+02:45.666  render           | Saved: '/tmp/m_studio_studio_146.exr'
+[studio_b] m_studio_studio_146
+06:13.215  render           | Saved: '/tmp/m_studio_studio_035.exr'
+02:49.851  render           | Saved: '/tmp/m5_ports_avitor_078.exr'
+[ports_a] m5_ports_avitor_001
+[studio_a] m_studio_studio_035
+02:56.615  render           | Saved: '/tmp/m5_ports_avitor_002.exr'
+02:47.967  render           | Saved: '/tmp/m_studio_studio_147.exr'
+[ports_b] m5_ports_avitor_078
+[studio_b] m_studio_studio_147
+06:15.416  render           | Saved: '/tmp/m_studio_studio_036.exr'
+[ports_a] m5_ports_avitor_002
+[studio_a] m_studio_studio_036
+02:52.766  render           | Saved: '/tmp/m5_ports_avitor_079.exr'
+02:50.273  render           | Saved: '/tmp/m_studio_studio_148.exr'
+02:59.556  render           | Saved: '/tmp/m5_ports_avitor_003.exr'
+06:17.562  render           | Saved: '/tmp/m_studio_studio_037.exr'
+[studio_b] m_studio_studio_148
+[ports_b] m5_ports_avitor_079
+[studio_a] m_studio_studio_037
+[ports_a] m5_ports_avitor_003
+02:52.562  render           | Saved: '/tmp/m_studio_studio_149.exr'
+02:55.674  render           | Saved: '/tmp/m5_ports_avitor_080.exr'
+06:19.703  render           | Saved: '/tmp/m_studio_studio_038.exr'
+03:02.420  render           | Saved: '/tmp/m5_ports_avitor_004.exr'
+[studio_b] m_studio_studio_149
+[studio_a] m_studio_studio_038
+[ports_b] m5_ports_avitor_080
+02:54.878  render           | Saved: '/tmp/m_studio_studio_150.exr'
+06:21.831  render           | Saved: '/tmp/m_studio_studio_039.exr'
+[ports_a] m5_ports_avitor_004
+[studio_b] m_studio_studio_150
+02:58.593  render           | Saved: '/tmp/m5_ports_avitor_081.exr'
+[studio_a] m_studio_studio_039
+03:05.367  render           | Saved: '/tmp/m5_ports_avitor_005.exr'
+[ports_b] m5_ports_avitor_081
+06:23.973  render           | Saved: '/tmp/m_studio_studio_040.exr'
+[studio_a] m_studio_studio_040
+03:01.498  render           | Saved: '/tmp/m5_ports_avitor_082.exr'
+[ports_a] m5_ports_avitor_005
+03:08.224  render           | Saved: '/tmp/m5_ports_avitor_006.exr'
+06:26.111  render           | Saved: '/tmp/m_studio_studio_041.exr'
+[ports_b] m5_ports_avitor_082
+[studio_a] m_studio_studio_041
+[ports_a] m5_ports_avitor_006
+06:28.244  render           | Saved: '/tmp/m_studio_studio_042.exr'
+03:04.404  render           | Saved: '/tmp/m5_ports_avitor_083.exr'
+03:11.069  render           | Saved: '/tmp/m5_ports_avitor_007.exr'
+[studio_a] m_studio_studio_042
+[ports_b] m5_ports_avitor_083
+06:30.431  render           | Saved: '/tmp/m_studio_studio_043.exr'
+[studio_a] m_studio_studio_043
+03:07.313  render           | Saved: '/tmp/m5_ports_avitor_084.exr'
+[ports_a] m5_ports_avitor_007
+MEP CHECK: 24 runs, 48 ports, 66 supports, 0 problems
+03:13.881  render           | Saved: '/tmp/m5_ports_avitor_008.exr'
+[ports_b] m5_ports_avitor_084
+06:32.554  render           | Saved: '/tmp/m_studio_studio_044.exr'
+[ports_a] m5_ports_avitor_008
+[studio_a] m_studio_studio_044
+03:10.235  render           | Saved: '/tmp/m5_ports_avitor_085.exr'
+03:16.846  render           | Saved: '/tmp/m5_ports_avitor_009.exr'
+06:34.702  render           | Saved: '/tmp/m_studio_studio_045.exr'
+[ports_b] m5_ports_avitor_085
+[studio_a] m_studio_studio_045
+06:36.883  render           | Saved: '/tmp/m_studio_studio_046.exr'
+03:13.148  render           | Saved: '/tmp/m5_ports_avitor_086.exr'
+[ports_a] m5_ports_avitor_009
+03:19.696  render           | Saved: '/tmp/m5_ports_avitor_010.exr'
+[studio_a] m_studio_studio_046
+03:11.233  render           | Saved: '/tmp/m6_plenum_avitor_001.exr'
+[ports_b] m5_ports_avitor_086
+[ceiling_a] m6_plenum_avitor_001
+[ports_a] m5_ports_avitor_010
+06:39.032  render           | Saved: '/tmp/m_studio_studio_047.exr'
+[studio_a] m_studio_studio_047
+03:16.054  render           | Saved: '/tmp/m5_ports_avitor_087.exr'
+03:22.601  render           | Saved: '/tmp/m5_ports_avitor_011.exr'
+[ports_b] m5_ports_avitor_087
+06:41.184  render           | Saved: '/tmp/m_studio_studio_048.exr'
+03:14.873  render           | Saved: '/tmp/m6_plenum_avitor_002.exr'
+[ports_a] m5_ports_avitor_011
+[studio_a] m_studio_studio_048
+[ceiling_a] m6_plenum_avitor_002
+03:18.973  render           | Saved: '/tmp/m5_ports_avitor_088.exr'
+03:25.468  render           | Saved: '/tmp/m5_ports_avitor_012.exr'
+06:43.297  render           | Saved: '/tmp/m_studio_studio_049.exr'
+[ports_b] m5_ports_avitor_088
+[studio_a] m_studio_studio_049
+[ports_a] m5_ports_avitor_012
+03:18.484  render           | Saved: '/tmp/m6_plenum_avitor_003.exr'
+06:45.419  render           | Saved: '/tmp/m_studio_studio_050.exr'
+[ceiling_a] m6_plenum_avitor_003
+03:21.886  render           | Saved: '/tmp/m5_ports_avitor_089.exr'
+03:28.369  render           | Saved: '/tmp/m5_ports_avitor_013.exr'
+[studio_a] m_studio_studio_050
+[ports_b] m5_ports_avitor_089
+[ports_a] m5_ports_avitor_013
+06:47.528  render           | Saved: '/tmp/m_studio_studio_051.exr'
+[studio_a] m_studio_studio_051
+03:22.112  render           | Saved: '/tmp/m6_plenum_avitor_004.exr'
+03:24.797  render           | Saved: '/tmp/m5_ports_avitor_090.exr'
+03:31.216  render           | Saved: '/tmp/m5_ports_avitor_014.exr'
+[ceiling_a] m6_plenum_avitor_004
+06:49.640  render           | Saved: '/tmp/m_studio_studio_052.exr'
+[ports_b] m5_ports_avitor_090
+[ports_a] m5_ports_avitor_014
+[studio_a] m_studio_studio_052
+03:27.717  render           | Saved: '/tmp/m5_ports_avitor_091.exr'
+03:34.026  render           | Saved: '/tmp/m5_ports_avitor_015.exr'
+06:51.729  render           | Saved: '/tmp/m_studio_studio_053.exr'
+03:25.725  render           | Saved: '/tmp/m6_plenum_avitor_005.exr'
+[ports_b] m5_ports_avitor_091
+[studio_a] m_studio_studio_053
+[ports_a] m5_ports_avitor_015
+[ceiling_a] m6_plenum_avitor_005
+06:53.815  render           | Saved: '/tmp/m_studio_studio_054.exr'
+03:36.907  render           | Saved: '/tmp/m5_ports_avitor_016.exr'
+[studio_a] m_studio_studio_054
+03:30.631  render           | Saved: '/tmp/m5_ports_avitor_092.exr'
+[ports_b] m5_ports_avitor_092
+[ports_a] m5_ports_avitor_016
+03:29.341  render           | Saved: '/tmp/m6_plenum_avitor_006.exr'
+06:55.965  render           | Saved: '/tmp/m_studio_studio_055.exr'
+[ceiling_a] m6_plenum_avitor_006
+[studio_a] m_studio_studio_055
+03:39.747  render           | Saved: '/tmp/m5_ports_avitor_017.exr'
+03:33.535  render           | Saved: '/tmp/m5_ports_avitor_093.exr'
+06:58.116  render           | Saved: '/tmp/m_studio_studio_056.exr'
+[ports_b] m5_ports_avitor_093
+[ports_a] m5_ports_avitor_017
+[studio_a] m_studio_studio_056
+03:32.969  render           | Saved: '/tmp/m6_plenum_avitor_007.exr'
+07:00.213  render           | Saved: '/tmp/m_studio_studio_057.exr'
+03:42.652  render           | Saved: '/tmp/m5_ports_avitor_018.exr'
+[ceiling_a] m6_plenum_avitor_007
+03:36.456  render           | Saved: '/tmp/m5_ports_avitor_094.exr'
+[studio_a] m_studio_studio_057
+[ports_b] m5_ports_avitor_094
+[ports_a] m5_ports_avitor_018
+07:02.322  render           | Saved: '/tmp/m_studio_studio_058.exr'
+03:36.643  render           | Saved: '/tmp/m6_plenum_avitor_008.exr'
+03:45.572  render           | Saved: '/tmp/m5_ports_avitor_019.exr'
+[studio_a] m_studio_studio_058
+03:39.400  render           | Saved: '/tmp/m5_ports_avitor_095.exr'
+[ceiling_a] m6_plenum_avitor_008
+[ports_b] m5_ports_avitor_095
+[ports_a] m5_ports_avitor_019
+07:04.439  render           | Saved: '/tmp/m_studio_studio_059.exr'
+[studio_a] m_studio_studio_059
+03:48.461  render           | Saved: '/tmp/m5_ports_avitor_020.exr'
+03:42.326  render           | Saved: '/tmp/m5_ports_avitor_096.exr'
+07:06.573  render           | Saved: '/tmp/m_studio_studio_060.exr'
+03:40.277  render           | Saved: '/tmp/m6_plenum_avitor_009.exr'
+[ports_b] m5_ports_avitor_096
+[ports_a] m5_ports_avitor_020
+[studio_a] m_studio_studio_060
+[ceiling_a] m6_plenum_avitor_009
+07:08.674  render           | Saved: '/tmp/m_studio_studio_061.exr'
+03:51.306  render           | Saved: '/tmp/m5_ports_avitor_021.exr'
+03:45.233  render           | Saved: '/tmp/m5_ports_avitor_097.exr'
+[ports_a] m5_ports_avitor_021
+03:43.853  render           | Saved: '/tmp/m6_plenum_avitor_010.exr'
+[ports_b] m5_ports_avitor_097
+[studio_a] m_studio_studio_061
+07:10.781  render           | Saved: '/tmp/m_studio_studio_062.exr'
+[ceiling_a] m6_plenum_avitor_010
+[studio_a] m_studio_studio_062
+03:54.112  render           | Saved: '/tmp/m5_ports_avitor_022.exr'
+03:48.169  render           | Saved: '/tmp/m5_ports_avitor_098.exr'
+07:12.880  render           | Saved: '/tmp/m_studio_studio_063.exr'
+[ports_a] m5_ports_avitor_022
+[ports_b] m5_ports_avitor_098
+[studio_a] m_studio_studio_063
+03:47.487  render           | Saved: '/tmp/m6_plenum_avitor_011.exr'
+03:56.979  render           | Saved: '/tmp/m5_ports_avitor_023.exr'
+[ceiling_a] m6_plenum_avitor_011
+07:15.006  render           | Saved: '/tmp/m_studio_studio_064.exr'
+03:51.097  render           | Saved: '/tmp/m5_ports_avitor_099.exr'
+[studio_a] m_studio_studio_064
+[ports_a] m5_ports_avitor_023
+[ports_b] m5_ports_avitor_099
+07:17.121  render           | Saved: '/tmp/m_studio_studio_065.exr'
+03:59.889  render           | Saved: '/tmp/m5_ports_avitor_024.exr'
+03:51.186  render           | Saved: '/tmp/m6_plenum_avitor_012.exr'
+[studio_a] m_studio_studio_065
+03:54.045  render           | Saved: '/tmp/m5_ports_avitor_100.exr'
+[ports_a] m5_ports_avitor_024
+[ports_b] m5_ports_avitor_100
+07:19.255  render           | Saved: '/tmp/m_studio_studio_066.exr'
+[ceiling_a] m6_plenum_avitor_012
+[studio_a] m_studio_studio_066
+03:56.970  render           | Saved: '/tmp/m5_ports_avitor_101.exr'
+04:02.766  render           | Saved: '/tmp/m5_ports_avitor_025.exr'
+03:54.857  render           | Saved: '/tmp/m6_plenum_avitor_013.exr'
+07:21.376  render           | Saved: '/tmp/m_studio_studio_067.exr'
+[ports_a] m5_ports_avitor_025
+[ports_b] m5_ports_avitor_101
+[studio_a] m_studio_studio_067
+[ceiling_a] m6_plenum_avitor_013
+07:23.504  render           | Saved: '/tmp/m_studio_studio_068.exr'
+03:59.894  render           | Saved: '/tmp/m5_ports_avitor_102.exr'
+[studio_a] m_studio_studio_068
+[ports_a] m5_ports_avitor_026
+[ports_b] m5_ports_avitor_102
+03:58.515  render           | Saved: '/tmp/m6_plenum_avitor_014.exr'
+07:25.660  render           | Saved: '/tmp/m_studio_studio_069.exr'
+[ceiling_a] m6_plenum_avitor_014
+04:05.711  render           | Saved: '/tmp/m5_ports_avitor_026.exr'
+04:08.628  render           | Saved: '/tmp/m5_ports_avitor_027.exr'
+[studio_a] m_studio_studio_069
+04:02.805  render           | Saved: '/tmp/m5_ports_avitor_103.exr'
+[ports_a] m5_ports_avitor_027
+[ports_b] m5_ports_avitor_103
+07:27.810  render           | Saved: '/tmp/m_studio_studio_070.exr'
+[studio_a] m_studio_studio_070
+04:02.173  render           | Saved: '/tmp/m6_plenum_avitor_015.exr'
+04:11.487  render           | Saved: '/tmp/m5_ports_avitor_028.exr'
+[ceiling_a] m6_plenum_avitor_015
+04:05.738  render           | Saved: '/tmp/m5_ports_avitor_104.exr'
+07:29.929  render           | Saved: '/tmp/m_studio_studio_071.exr'
+[ports_a] m5_ports_avitor_028
+[ports_b] m5_ports_avitor_104
+[studio_a] m_studio_studio_071
+00:00.070  system.path      | WARNING Could not get a list of mounted file-systems
+07:32.113  render           | Saved: '/tmp/m_studio_studio_072.exr'
+04:05.826  render           | Saved: '/tmp/m6_plenum_avitor_016.exr'
+04:14.370  render           | Saved: '/tmp/m5_ports_avitor_029.exr'
+04:08.652  render           | Saved: '/tmp/m5_ports_avitor_105.exr'
+[studio_a] m_studio_studio_072
+[ports_a] m5_ports_avitor_029
+[ceiling_a] m6_plenum_avitor_016
+[ports_b] m5_ports_avitor_105
+00:00.085  system.path      | WARNING Could not get a list of mounted file-systems
+00:00.087  system.path      | WARNING Could not get a list of mounted file-systems
+07:34.246  render           | Saved: '/tmp/m_studio_studio_073.exr'
+00:00.084  system.path      | WARNING Could not get a list of mounted file-systems
+04:17.224  render           | Saved: '/tmp/m5_ports_avitor_030.exr'
+[studio_a] m_studio_studio_073
+04:11.577  render           | Saved: '/tmp/m5_ports_avitor_106.exr'
+04:09.521  render           | Saved: '/tmp/m6_plenum_avitor_017.exr'
+[ports_a] m5_ports_avitor_030
+07:36.384  render           | Saved: '/tmp/m_studio_studio_074.exr'
+[ports_b] m5_ports_avitor_106
+MEP CHECK: 24 runs, 48 ports, 66 supports, 0 problems
+[ceiling_a] m6_plenum_avitor_017
+[studio_a] m_studio_studio_074
+00:06.870  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+04:20.082  render           | Saved: '/tmp/m5_ports_avitor_031.exr'
+04:14.514  render           | Saved: '/tmp/m5_ports_avitor_107.exr'
+07:38.505  render           | Saved: '/tmp/m_studio_studio_075.exr'
+[ports_a] m5_ports_avitor_031
+[studio_a] m_studio_studio_075
+[ports_b] m5_ports_avitor_107
+04:13.188  render           | Saved: '/tmp/m6_plenum_avitor_018.exr'
+[ceiling_a] m6_plenum_avitor_018
+04:22.935  render           | Saved: '/tmp/m5_ports_avitor_032.exr'
+MEP CHECK: 24 runs, 48 ports, 66 supports, 0 problems
+04:17.425  render           | Saved: '/tmp/m5_ports_avitor_108.exr'
+[ports_a] m5_ports_avitor_032
+00:11.268  render           | Saved: '/tmp/m_room_valves_avitor_001.exr'
+[ports_b] m5_ports_avitor_108
+04:16.806  render           | Saved: '/tmp/m6_plenum_avitor_019.exr'
+00:09.396  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+04:25.805  render           | Saved: '/tmp/m5_ports_avitor_033.exr'
+[ceiling_a] m6_plenum_avitor_019
+MEP CHECK: 24 runs, 48 ports, 66 supports, 0 problems04:20.364  render           | Saved: '/tmp/m5_ports_avitor_109.exr'
+
+[valves] m_room_valves_avitor_001
+[ports_a] m5_ports_avitor_033
+00:10.056  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+[ports_b] m5_ports_avitor_109
+MEP CHECK: 24 runs, 48 ports, 66 supports, 0 problems
+00:15.164  render           | Saved: '/tmp/m_room_valves_avitor_002.exr'
+04:28.679  render           | Saved: '/tmp/m5_ports_avitor_034.exr'
+04:20.464  render           | Saved: '/tmp/m6_plenum_avitor_020.exr'
+MEP CHECK: 28 runs, 56 ports, 16 supports, 0 problems
+04:23.292  render           | Saved: '/tmp/m5_ports_avitor_110.exr'
+00:13.393  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+[ports_a] m5_ports_avitor_034
+[ceiling_a] m6_plenum_avitor_020
+[valves] m_room_valves_avitor_002
+[ports_b] m5_ports_avitor_110
+00:14.519  render           | Saved: '/tmp/p8_cassette_avitor_001.exr'
+04:31.486  render           | Saved: '/tmp/m5_ports_avitor_035.exr'
+00:14.498  render           | Saved: '/tmp/m_ledge_avitor_001.exr'
+00:18.958  render           | Saved: '/tmp/m_room_valves_avitor_003.exr'
+04:26.229  render           | Saved: '/tmp/m5_ports_avitor_111.exr'
+[ports_a] m5_ports_avitor_035
+00:16.483  render           | Saved: '/tmp/p9_roof_commercial_001.exr'
+04:24.121  render           | Saved: '/tmp/m6_plenum_avitor_021.exr'
+07:50.588  render           | Saved: '/tmp/m6_plenum_avitor_076.exr'
+[ledge] m_ledge_avitor_001
+[ports_b] m5_ports_avitor_111
+[ceiling_a] m6_plenum_avitor_021
+[ceiling_b] m6_plenum_avitor_076
+[roof] p9_roof_commercial_001
+[valves] m_room_valves_avitor_003
+04:34.426  render           | Saved: '/tmp/m5_ports_avitor_036.exr'
+00:17.395  render           | Saved: '/tmp/m_ledge_avitor_002.exr'
+[stills] p8_cassette_avitor_001
+[ledge] m_ledge_avitor_002
+04:29.154  render           | Saved: '/tmp/m5_ports_avitor_112.exr'
+[ports_a] m5_ports_avitor_036
+00:22.778  render           | Saved: '/tmp/m_room_valves_avitor_004.exr'
+[ports_b] m5_ports_avitor_112
+07:54.079  render           | Saved: '/tmp/m6_plenum_avitor_077.exr'
+04:27.764  render           | Saved: '/tmp/m6_plenum_avitor_022.exr'
+[valves] m_room_valves_avitor_004
+[ceiling_b] m6_plenum_avitor_077
+00:20.177  render           | Saved: '/tmp/m_ledge_avitor_003.exr'
+04:37.315  render           | Saved: '/tmp/m5_ports_avitor_037.exr'
+[ceiling_a] m6_plenum_avitor_022
+[ledge] m_ledge_avitor_003
+04:32.085  render           | Saved: '/tmp/m5_ports_avitor_113.exr'
+[ports_a] m5_ports_avitor_037
+[ports_b] m5_ports_avitor_113
+00:23.047  render           | Saved: '/tmp/p8_closed_avitor_001.exr'
+00:26.602  render           | Saved: '/tmp/m_room_valves_avitor_005.exr'
+07:57.589  render           | Saved: '/tmp/m6_plenum_avitor_078.exr'
+00:23.054  render           | Saved: '/tmp/m_ledge_avitor_004.exr'
+04:31.419  render           | Saved: '/tmp/m6_plenum_avitor_023.exr'
+04:40.210  render           | Saved: '/tmp/m5_ports_avitor_038.exr'
+[stills] p8_closed_avitor_001
+[ceiling_b] m6_plenum_avitor_078
+[valves] m_room_valves_avitor_005
+[ceiling_a] m6_plenum_avitor_023
+[ledge] m_ledge_avitor_004
+04:35.039  render           | Saved: '/tmp/m5_ports_avitor_114.exr'
+[ports_a] m5_ports_avitor_038
+[ports_b] m5_ports_avitor_114
+00:25.808  render           | Saved: '/tmp/m_ledge_avitor_005.exr'
+08:01.053  render           | Saved: '/tmp/m6_plenum_avitor_079.exr'
+04:43.084  render           | Saved: '/tmp/m5_ports_avitor_039.exr'
+00:30.385  render           | Saved: '/tmp/m_room_valves_avitor_006.exr'
+[ledge] m_ledge_avitor_005
+04:35.128  render           | Saved: '/tmp/m6_plenum_avitor_024.exr'
+[ceiling_b] m6_plenum_avitor_079
+04:37.966  render           | Saved: '/tmp/m5_ports_avitor_115.exr'
+[ports_a] m5_ports_avitor_039
+[ceiling_a] m6_plenum_avitor_024
+[valves] m_room_valves_avitor_006
+[ports_b] m5_ports_avitor_115
+00:28.575  render           | Saved: '/tmp/m_ledge_avitor_006.exr'
+04:45.989  render           | Saved: '/tmp/m5_ports_avitor_040.exr'
+00:30.033  render           | Saved: '/tmp/p4_bath_avitor_001.exr'
+[ledge] m_ledge_avitor_006
+08:04.519  render           | Saved: '/tmp/m6_plenum_avitor_080.exr'
+04:40.905  render           | Saved: '/tmp/m5_ports_avitor_116.exr'
+[ports_a] m5_ports_avitor_040
+[stills] p4_bath_avitor_001
+00:34.167  render           | Saved: '/tmp/m_room_valves_avitor_007.exr'
+04:38.792  render           | Saved: '/tmp/m6_plenum_avitor_025.exr'
+[ceiling_b] m6_plenum_avitor_080
+[ports_b] m5_ports_avitor_116
+00:31.276  render           | Saved: '/tmp/m_ledge_avitor_007.exr'
+[ceiling_a] m6_plenum_avitor_025
+[valves] m_room_valves_avitor_007
+04:48.886  render           | Saved: '/tmp/m5_ports_avitor_041.exr'
+[ledge] m_ledge_avitor_007
+[ports_a] m5_ports_avitor_041
+04:43.851  render           | Saved: '/tmp/m5_ports_avitor_117.exr'
+08:07.975  render           | Saved: '/tmp/m6_plenum_avitor_081.exr'
+[ports_b] m5_ports_avitor_117
+[ceiling_b] m6_plenum_avitor_081
+00:37.947  render           | Saved: '/tmp/m_room_valves_avitor_008.exr'
+04:42.450  render           | Saved: '/tmp/m6_plenum_avitor_026.exr'
+00:34.229  render           | Saved: '/tmp/m_ledge_avitor_008.exr'
+04:51.695  render           | Saved: '/tmp/m5_ports_avitor_042.exr'
+[ceiling_a] m6_plenum_avitor_026
+[ledge] m_ledge_avitor_008
+[ports_a] m5_ports_avitor_042
+04:46.798  render           | Saved: '/tmp/m5_ports_avitor_118.exr'
+[valves] m_room_valves_avitor_008
+08:11.427  render           | Saved: '/tmp/m6_plenum_avitor_082.exr'
+[ports_b] m5_ports_avitor_118
+00:36.968  render           | Saved: '/tmp/m_ledge_avitor_009.exr'
+[ceiling_b] m6_plenum_avitor_082
+04:54.542  render           | Saved: '/tmp/m5_ports_avitor_043.exr'
+04:46.155  render           | Saved: '/tmp/m6_plenum_avitor_027.exr'
+00:41.723  render           | Saved: '/tmp/m_room_valves_avitor_009.exr'
+[ledge] m_ledge_avitor_009
+[ports_a] m5_ports_avitor_043
+[ceiling_a] m6_plenum_avitor_027
+04:49.774  render           | Saved: '/tmp/m5_ports_avitor_119.exr'
+[valves] m_room_valves_avitor_009
+00:39.678  render           | Saved: '/tmp/m_ledge_avitor_010.exr'
+[ports_b] m5_ports_avitor_119
+08:14.822  render           | Saved: '/tmp/m6_plenum_avitor_083.exr'
+04:57.399  render           | Saved: '/tmp/m5_ports_avitor_044.exr'
+[ledge] m_ledge_avitor_010
+[ceiling_b] m6_plenum_avitor_083
+[ports_a] m5_ports_avitor_044
+04:49.842  render           | Saved: '/tmp/m6_plenum_avitor_028.exr'
+00:45.469  render           | Saved: '/tmp/m_room_valves_avitor_010.exr'
+04:52.725  render           | Saved: '/tmp/m5_ports_avitor_120.exr'
+00:42.289  render           | Saved: '/tmp/m_ledge_avitor_011.exr'
+[ceiling_a] m6_plenum_avitor_028
+[valves] m_room_valves_avitor_010
+[ports_b] m5_ports_avitor_120
+05:00.211  render           | Saved: '/tmp/m5_ports_avitor_045.exr'
+[ledge] m_ledge_avitor_011
+08:18.211  render           | Saved: '/tmp/m6_plenum_avitor_084.exr'
+[ceiling_b] m6_plenum_avitor_084
+[ports_a] m5_ports_avitor_045
+04:55.682  render           | Saved: '/tmp/m5_ports_avitor_121.exr'
+04:53.519  render           | Saved: '/tmp/m6_plenum_avitor_029.exr'
+00:45.193  render           | Saved: '/tmp/m_ledge_avitor_012.exr'
+00:49.221  render           | Saved: '/tmp/m_room_valves_avitor_011.exr'
+[ports_b] m5_ports_avitor_121
+05:03.065  render           | Saved: '/tmp/m5_ports_avitor_046.exr'
+[ceiling_a] m6_plenum_avitor_029
+[ledge] m_ledge_avitor_012
+[valves] m_room_valves_avitor_011
+08:21.624  render           | Saved: '/tmp/m6_plenum_avitor_085.exr'
+[ports_a] m5_ports_avitor_046
+[ceiling_b] m6_plenum_avitor_085
+04:58.635  render           | Saved: '/tmp/m5_ports_avitor_122.exr'
+00:47.901  render           | Saved: '/tmp/m_ledge_avitor_013.exr'
+[ledge] m_ledge_avitor_013
+[ports_b] m5_ports_avitor_122
+05:05.911  render           | Saved: '/tmp/m5_ports_avitor_047.exr'
+04:57.171  render           | Saved: '/tmp/m6_plenum_avitor_030.exr'
+00:52.975  render           | Saved: '/tmp/m_room_valves_avitor_012.exr'
+[ceiling_a] m6_plenum_avitor_030
+[ports_a] m5_ports_avitor_047
+08:24.998  render           | Saved: '/tmp/m6_plenum_avitor_086.exr'
+[valves] m_room_valves_avitor_012
+00:50.676  render           | Saved: '/tmp/m_ledge_avitor_014.exr'
+05:01.596  render           | Saved: '/tmp/m5_ports_avitor_123.exr'
+[ceiling_b] m6_plenum_avitor_086
+[ledge] m_ledge_avitor_014
+05:08.762  render           | Saved: '/tmp/m5_ports_avitor_048.exr'
+[ports_b] m5_ports_avitor_123
+05:00.829  render           | Saved: '/tmp/m6_plenum_avitor_031.exr'
+[ports_a] m5_ports_avitor_048
+00:56.753  render           | Saved: '/tmp/m_room_valves_avitor_013.exr'
+[ceiling_a] m6_plenum_avitor_031
+00:53.416  render           | Saved: '/tmp/m_ledge_avitor_015.exr'
+08:28.388  render           | Saved: '/tmp/m6_plenum_avitor_087.exr'
+05:04.560  render           | Saved: '/tmp/m5_ports_avitor_124.exr'
+[valves] m_room_valves_avitor_013
+[ledge] m_ledge_avitor_015
+[ceiling_b] m6_plenum_avitor_087
+[ports_b] m5_ports_avitor_124
+[ports_a] m5_ports_avitor_049
+05:11.648  render           | Saved: '/tmp/m5_ports_avitor_049.exr'
+05:04.483  render           | Saved: '/tmp/m6_plenum_avitor_032.exr'
+00:56.337  render           | Saved: '/tmp/m_ledge_avitor_016.exr'
+05:07.506  render           | Saved: '/tmp/m5_ports_avitor_125.exr'
+01:00.526  render           | Saved: '/tmp/m_room_valves_avitor_014.exr'
+[ceiling_a] m6_plenum_avitor_032
+08:31.829  render           | Saved: '/tmp/m6_plenum_avitor_088.exr'
+[ledge] m_ledge_avitor_016
+05:14.438  render           | Saved: '/tmp/m5_ports_avitor_050.exr'
+[ports_b] m5_ports_avitor_125
+[ceiling_b] m6_plenum_avitor_088
+[ports_a] m5_ports_avitor_050
+00:59.106  render           | Saved: '/tmp/m_ledge_avitor_017.exr'
+05:10.501  render           | Saved: '/tmp/m5_ports_avitor_126.exr'
+05:08.128  render           | Saved: '/tmp/m6_plenum_avitor_033.exr'
+[valves] m_room_valves_avitor_014
+[ledge] m_ledge_avitor_017
+08:35.196  render           | Saved: '/tmp/m6_plenum_avitor_089.exr'
+05:17.271  render           | Saved: '/tmp/m5_ports_avitor_051.exr'
+01:04.307  render           | Saved: '/tmp/m_room_valves_avitor_015.exr'
+[ports_b] m5_ports_avitor_126
+[ceiling_a] m6_plenum_avitor_033
+[ceiling_b] m6_plenum_avitor_089
+[ports_a] m5_ports_avitor_051
+[valves] m_room_valves_avitor_015
+01:01.842  render           | Saved: '/tmp/m_ledge_avitor_018.exr'
+05:13.464  render           | Saved: '/tmp/m5_ports_avitor_127.exr'
+[ledge] m_ledge_avitor_018
+05:20.092  render           | Saved: '/tmp/m5_ports_avitor_052.exr'
+05:11.800  render           | Saved: '/tmp/m6_plenum_avitor_034.exr'
+[ports_b] m5_ports_avitor_127
+08:38.543  render           | Saved: '/tmp/m6_plenum_avitor_090.exr'
+[ports_a] m5_ports_avitor_052
+01:08.196  render           | Saved: '/tmp/m_room_valves_avitor_016.exr'
+[ceiling_a] m6_plenum_avitor_034
+[ceiling_b] m6_plenum_avitor_090
+01:04.760  render           | Saved: '/tmp/m_ledge_avitor_019.exr'
+[valves] m_room_valves_avitor_016
+05:16.418  render           | Saved: '/tmp/m5_ports_avitor_128.exr'
+[ledge] m_ledge_avitor_019
+05:22.953  render           | Saved: '/tmp/m5_ports_avitor_053.exr'
+[ports_b] m5_ports_avitor_128
+[ports_a] m5_ports_avitor_053
+08:41.860  render           | Saved: '/tmp/m6_plenum_avitor_091.exr'
+05:15.486  render           | Saved: '/tmp/m6_plenum_avitor_035.exr'
+01:07.665  render           | Saved: '/tmp/m_ledge_avitor_020.exr'
+[ceiling_b] m6_plenum_avitor_091
+[ceiling_a] m6_plenum_avitor_035
+01:11.967  render           | Saved: '/tmp/m_room_valves_avitor_017.exr'
+05:19.384  render           | Saved: '/tmp/m5_ports_avitor_129.exr'
+05:25.815  render           | Saved: '/tmp/m5_ports_avitor_054.exr'
+[ledge] m_ledge_avitor_020
+[valves] m_room_valves_avitor_017
+[ports_b] m5_ports_avitor_129
+[ports_a] m5_ports_avitor_054
+08:45.180  render           | Saved: '/tmp/m6_plenum_avitor_092.exr'
+01:10.518  render           | Saved: '/tmp/m_ledge_avitor_021.exr'
+05:19.149  render           | Saved: '/tmp/m6_plenum_avitor_036.exr'
+[ceiling_b] m6_plenum_avitor_092
+[ledge] m_ledge_avitor_021
+05:22.350  render           | Saved: '/tmp/m5_ports_avitor_130.exr'
+05:28.645  render           | Saved: '/tmp/m5_ports_avitor_055.exr'
+[ceiling_a] m6_plenum_avitor_036
+01:15.735  render           | Saved: '/tmp/m_room_valves_avitor_018.exr'
+[ports_b] m5_ports_avitor_130
+[ports_a] m5_ports_avitor_055
+[valves] m_room_valves_avitor_018
+01:13.571  render           | Saved: '/tmp/m_ledge_avitor_022.exr'
+08:48.499  render           | Saved: '/tmp/m6_plenum_avitor_093.exr'
+05:31.486  render           | Saved: '/tmp/m5_ports_avitor_056.exr'
+05:25.323  render           | Saved: '/tmp/m5_ports_avitor_131.exr'
+05:22.819  render           | Saved: '/tmp/m6_plenum_avitor_037.exr'
+[ledge] m_ledge_avitor_022
+[ceiling_b] m6_plenum_avitor_093
+[ceiling_a] m6_plenum_avitor_037
+[ports_b] m5_ports_avitor_131
+01:19.501  render           | Saved: '/tmp/m_room_valves_avitor_019.exr'
+[ports_a] m5_ports_avitor_056
+01:16.295  render           | Saved: '/tmp/m_ledge_avitor_023.exr'
+[valves] m_room_valves_avitor_019
+08:51.808  render           | Saved: '/tmp/m6_plenum_avitor_094.exr'
+05:34.317  render           | Saved: '/tmp/m5_ports_avitor_057.exr'
+[ledge] m_ledge_avitor_023
+05:28.275  render           | Saved: '/tmp/m5_ports_avitor_132.exr'
+[ceiling_b] m6_plenum_avitor_094
+05:26.470  render           | Saved: '/tmp/m6_plenum_avitor_038.exr'
+[ports_b] m5_ports_avitor_132
+[ports_a] m5_ports_avitor_057
+[ceiling_a] m6_plenum_avitor_038
+01:19.172  render           | Saved: '/tmp/m_ledge_avitor_024.exr'
+01:23.292  render           | Saved: '/tmp/m_room_valves_avitor_020.exr'
+[ledge] m_ledge_avitor_024
+05:37.191  render           | Saved: '/tmp/m5_ports_avitor_058.exr'
+05:31.218  render           | Saved: '/tmp/m5_ports_avitor_133.exr'
+08:55.155  render           | Saved: '/tmp/m6_plenum_avitor_095.exr'
+[valves] m_room_valves_avitor_020
+[ceiling_b] m6_plenum_avitor_095
+[ports_a] m5_ports_avitor_058
+[ports_b] m5_ports_avitor_133
+05:30.133  render           | Saved: '/tmp/m6_plenum_avitor_039.exr'
+01:21.924  render           | Saved: '/tmp/m_ledge_avitor_025.exr'
+[ceiling_a] m6_plenum_avitor_039
+05:39.991  render           | Saved: '/tmp/m5_ports_avitor_059.exr'
+[ledge] m_ledge_avitor_025
+01:27.085  render           | Saved: '/tmp/m_room_valves_avitor_021.exr'
+05:34.172  render           | Saved: '/tmp/m5_ports_avitor_134.exr'
+08:58.514  render           | Saved: '/tmp/m6_plenum_avitor_096.exr'
+[ports_a] m5_ports_avitor_059
+[ports_b] m5_ports_avitor_134
+[ceiling_b] m6_plenum_avitor_096
+[valves] m_room_valves_avitor_021
+01:25.311  render           | Saved: '/tmp/m_ledge_avitor_026.exr'
+05:33.835  render           | Saved: '/tmp/m6_plenum_avitor_040.exr'
+05:42.820  render           | Saved: '/tmp/m5_ports_avitor_060.exr'
+05:37.133  render           | Saved: '/tmp/m5_ports_avitor_135.exr'
+[ceiling_a] m6_plenum_avitor_040
+[ledge] m_ledge_avitor_026
+[ports_a] m5_ports_avitor_060
+09:01.791  render           | Saved: '/tmp/m6_plenum_avitor_097.exr'
+01:31.018  render           | Saved: '/tmp/m_room_valves_avitor_022.exr'
+[ports_b] m5_ports_avitor_135
+[ceiling_b] m6_plenum_avitor_097
+[valves] m_room_valves_avitor_022
+05:45.731  render           | Saved: '/tmp/m5_ports_avitor_061.exr'
+05:37.514  render           | Saved: '/tmp/m6_plenum_avitor_041.exr'
+05:40.085  render           | Saved: '/tmp/m5_ports_avitor_136.exr'
+01:29.566  render           | Saved: '/tmp/m_ledge_avitor_027.exr'
+[ports_a] m5_ports_avitor_061
+[ceiling_a] m6_plenum_avitor_041
+[ports_b] m5_ports_avitor_136
+09:05.082  render           | Saved: '/tmp/m6_plenum_avitor_098.exr'
+[ledge] m_ledge_avitor_027
+01:34.896  render           | Saved: '/tmp/m_room_valves_avitor_023.exr'
+[ceiling_b] m6_plenum_avitor_098
+05:48.643  render           | Saved: '/tmp/m5_ports_avitor_062.exr'
+[valves] m_room_valves_avitor_023
+05:43.038  render           | Saved: '/tmp/m5_ports_avitor_137.exr'
+[ports_a] m5_ports_avitor_062
+01:32.721  render           | Saved: '/tmp/m_ledge_avitor_028.exr'
+05:41.180  render           | Saved: '/tmp/m6_plenum_avitor_042.exr'
+[ledge] m_ledge_avitor_028
+[ports_b] m5_ports_avitor_137
+09:08.388  render           | Saved: '/tmp/m6_plenum_avitor_099.exr'
+[ceiling_a] m6_plenum_avitor_042
+05:51.509  render           | Saved: '/tmp/m5_ports_avitor_063.exr'
+[ceiling_b] m6_plenum_avitor_099
+01:38.757  render           | Saved: '/tmp/m_room_valves_avitor_024.exr'
+05:45.996  render           | Saved: '/tmp/m5_ports_avitor_138.exr'
+01:35.432  render           | Saved: '/tmp/m_ledge_avitor_029.exr'
+[ports_a] m5_ports_avitor_063
+[ports_b] m5_ports_avitor_138
+[valves] m_room_valves_avitor_024
+05:44.849  render           | Saved: '/tmp/m6_plenum_avitor_043.exr'
+[ledge] m_ledge_avitor_029
+09:11.684  render           | Saved: '/tmp/m6_plenum_avitor_100.exr'
+[ceiling_a] m6_plenum_avitor_043
+05:54.489  render           | Saved: '/tmp/m5_ports_avitor_064.exr'
+[ceiling_b] m6_plenum_avitor_100
+05:48.973  render           | Saved: '/tmp/m5_ports_avitor_139.exr'
+01:38.513  render           | Saved: '/tmp/m_ledge_avitor_030.exr'
+[ports_a] m5_ports_avitor_064
+01:42.516  render           | Saved: '/tmp/m_room_valves_avitor_025.exr'
+[ports_b] m5_ports_avitor_139
+[ledge] m_ledge_avitor_030
+[valves] m_room_valves_avitor_025
+09:14.949  render           | Saved: '/tmp/m6_plenum_avitor_101.exr'
+05:57.449  render           | Saved: '/tmp/m5_ports_avitor_065.exr'
+05:48.838  render           | Saved: '/tmp/m6_plenum_avitor_044.exr'
+[ceiling_b] m6_plenum_avitor_101
+05:51.935  render           | Saved: '/tmp/m5_ports_avitor_140.exr'
+01:41.334  render           | Saved: '/tmp/m_ledge_avitor_031.exr'
+[ceiling_a] m6_plenum_avitor_044
+[ports_a] m5_ports_avitor_065
+[ports_b] m5_ports_avitor_140
+[ledge] m_ledge_avitor_031
+01:46.269  render           | Saved: '/tmp/m_room_valves_avitor_026.exr'
+06:00.254  render           | Saved: '/tmp/m5_ports_avitor_066.exr'
+09:18.197  render           | Saved: '/tmp/m6_plenum_avitor_102.exr'
+[valves] m_room_valves_avitor_026
+05:54.904  render           | Saved: '/tmp/m5_ports_avitor_141.exr'
+[ceiling_b] m6_plenum_avitor_102
+01:44.211  render           | Saved: '/tmp/m_ledge_avitor_032.exr'
+05:52.539  render           | Saved: '/tmp/m6_plenum_avitor_045.exr'
+[ports_a] m5_ports_avitor_066
+[ports_b] m5_ports_avitor_141
+[ceiling_a] m6_plenum_avitor_045
+[ledge] m_ledge_avitor_032
+01:50.012  render           | Saved: '/tmp/m_room_valves_avitor_027.exr'
+06:03.090  render           | Saved: '/tmp/m5_ports_avitor_067.exr'
+09:21.441  render           | Saved: '/tmp/m6_plenum_avitor_103.exr'
+05:57.869  render           | Saved: '/tmp/m5_ports_avitor_142.exr'
+01:47.040  render           | Saved: '/tmp/m_ledge_avitor_033.exr'
+[ports_a] m5_ports_avitor_067
+[valves] m_room_valves_avitor_027
+[ceiling_b] m6_plenum_avitor_103
+05:56.231  render           | Saved: '/tmp/m6_plenum_avitor_046.exr'
+[ports_b] m5_ports_avitor_142
+[ledge] m_ledge_avitor_033
+[ceiling_a] m6_plenum_avitor_046
+06:05.916  render           | Saved: '/tmp/m5_ports_avitor_068.exr'
+01:53.758  render           | Saved: '/tmp/m_room_valves_avitor_028.exr'
+09:24.720  render           | Saved: '/tmp/m6_plenum_avitor_104.exr'
+[ports_a] m5_ports_avitor_068
+01:49.881  render           | Saved: '/tmp/m_ledge_avitor_034.exr'
+06:00.827  render           | Saved: '/tmp/m5_ports_avitor_143.exr'
+[ceiling_b] m6_plenum_avitor_104
+[ledge] m_ledge_avitor_034
+[ports_b] m5_ports_avitor_143
+[valves] m_room_valves_avitor_028
+05:59.926  render           | Saved: '/tmp/m6_plenum_avitor_047.exr'
+06:08.785  render           | Saved: '/tmp/m5_ports_avitor_069.exr'
+[ceiling_a] m6_plenum_avitor_047
+01:52.720  render           | Saved: '/tmp/m_ledge_avitor_035.exr'
+[ports_a] m5_ports_avitor_069
+06:03.787  render           | Saved: '/tmp/m5_ports_avitor_144.exr'
+09:27.978  render           | Saved: '/tmp/m6_plenum_avitor_105.exr'
+01:57.513  render           | Saved: '/tmp/m_room_valves_avitor_029.exr'
+[ledge] m_ledge_avitor_035
+[ports_b] m5_ports_avitor_144
+[ceiling_b] m6_plenum_avitor_105
+06:11.707  render           | Saved: '/tmp/m5_ports_avitor_070.exr'
+[valves] m_room_valves_avitor_029
+06:03.607  render           | Saved: '/tmp/m6_plenum_avitor_048.exr'
+01:55.508  render           | Saved: '/tmp/m_ledge_avitor_036.exr'
+[ports_a] m5_ports_avitor_070
+06:06.752  render           | Saved: '/tmp/m5_ports_avitor_145.exr'
+[ceiling_a] m6_plenum_avitor_048
+[ledge] m_ledge_avitor_036
+09:31.237  render           | Saved: '/tmp/m6_plenum_avitor_106.exr'
+[ports_b] m5_ports_avitor_145
+[ceiling_b] m6_plenum_avitor_106
+02:01.272  render           | Saved: '/tmp/m_room_valves_avitor_030.exr'
+06:14.613  render           | Saved: '/tmp/m5_ports_avitor_071.exr'
+01:58.442  render           | Saved: '/tmp/m_ledge_avitor_037.exr'
+[valves] m_room_valves_avitor_030
+[ports_a] m5_ports_avitor_071
+06:09.740  render           | Saved: '/tmp/m5_ports_avitor_146.exr'
+06:07.372  render           | Saved: '/tmp/m6_plenum_avitor_049.exr'
+[ledge] m_ledge_avitor_037
+09:34.501  render           | Saved: '/tmp/m6_plenum_avitor_107.exr'
+[ports_b] m5_ports_avitor_146
+[ceiling_a] m6_plenum_avitor_049
+06:17.429  render           | Saved: '/tmp/m5_ports_avitor_072.exr'
+[ceiling_b] m6_plenum_avitor_107
+02:05.037  render           | Saved: '/tmp/m_room_valves_avitor_031.exr'
+02:01.304  render           | Saved: '/tmp/m_ledge_avitor_038.exr'
+[ports_a] m5_ports_avitor_072
+06:12.720  render           | Saved: '/tmp/m5_ports_avitor_147.exr'
+[valves] m_room_valves_avitor_031
+[ledge] m_ledge_avitor_038
+06:11.081  render           | Saved: '/tmp/m6_plenum_avitor_050.exr'
+[ports_b] m5_ports_avitor_147
+09:37.734  render           | Saved: '/tmp/m6_plenum_avitor_108.exr'
+06:20.312  render           | Saved: '/tmp/m5_ports_avitor_073.exr'
+[ceiling_a] m6_plenum_avitor_050
+[ceiling_b] m6_plenum_avitor_108
+02:04.244  render           | Saved: '/tmp/m_ledge_avitor_039.exr'
+[ports_a] m5_ports_avitor_073
+06:15.707  render           | Saved: '/tmp/m5_ports_avitor_148.exr'
+02:08.810  render           | Saved: '/tmp/m_room_valves_avitor_032.exr'
+[ledge] m_ledge_avitor_039
+[ports_b] m5_ports_avitor_148
+06:23.214  render           | Saved: '/tmp/m5_ports_avitor_074.exr'
+09:40.957  render           | Saved: '/tmp/m6_plenum_avitor_109.exr'
+06:14.810  render           | Saved: '/tmp/m6_plenum_avitor_051.exr'
+02:07.156  render           | Saved: '/tmp/m_ledge_avitor_040.exr'
+[ceiling_b] m6_plenum_avitor_109
+[ports_a] m5_ports_avitor_074
+[ceiling_a] m6_plenum_avitor_051
+[valves] m_room_valves_avitor_032
+06:18.683  render           | Saved: '/tmp/m5_ports_avitor_149.exr'
+[ledge] m_ledge_avitor_040
+02:12.575  render           | Saved: '/tmp/m_room_valves_avitor_033.exr'
+[ports_b] m5_ports_avitor_149
+06:26.070  render           | Saved: '/tmp/m5_ports_avitor_075.exr'
+09:44.107  render           | Saved: '/tmp/m6_plenum_avitor_110.exr'
+[valves] m_room_valves_avitor_033
+02:10.023  render           | Saved: '/tmp/m_ledge_avitor_041.exr'
+[ports_a] m5_ports_avitor_075
+06:18.553  render           | Saved: '/tmp/m6_plenum_avitor_052.exr'
+[ceiling_b] m6_plenum_avitor_110
+06:21.673  render           | Saved: '/tmp/m5_ports_avitor_150.exr'
+[ledge] m_ledge_avitor_041
+[ceiling_a] m6_plenum_avitor_052
+[ports_b] m5_ports_avitor_150
+09:47.234  render           | Saved: '/tmp/m6_plenum_avitor_111.exr'
+02:16.318  render           | Saved: '/tmp/m_room_valves_avitor_034.exr'
+02:12.843  render           | Saved: '/tmp/m_ledge_avitor_042.exr'
+[ceiling_b] m6_plenum_avitor_111
+[valves] m_room_valves_avitor_034
+[ledge] m_ledge_avitor_042
+06:22.279  render           | Saved: '/tmp/m6_plenum_avitor_053.exr'
+[ceiling_a] m6_plenum_avitor_053
+09:50.335  render           | Saved: '/tmp/m6_plenum_avitor_112.exr'
+02:15.874  render           | Saved: '/tmp/m_ledge_avitor_043.exr'
+02:20.088  render           | Saved: '/tmp/m_room_valves_avitor_035.exr'
+[ceiling_b] m6_plenum_avitor_112
+[ledge] m_ledge_avitor_043
+[valves] m_room_valves_avitor_035
+06:26.011  render           | Saved: '/tmp/m6_plenum_avitor_054.exr'
+[ceiling_a] m6_plenum_avitor_054
+09:53.432  render           | Saved: '/tmp/m6_plenum_avitor_113.exr'
+02:18.679  render           | Saved: '/tmp/m_ledge_avitor_044.exr'
+[ceiling_b] m6_plenum_avitor_113
+[ledge] m_ledge_avitor_044
+02:23.859  render           | Saved: '/tmp/m_room_valves_avitor_036.exr'
+[valves] m_room_valves_avitor_036
+06:29.767  render           | Saved: '/tmp/m6_plenum_avitor_055.exr'
+09:56.486  render           | Saved: '/tmp/m6_plenum_avitor_114.exr'
+02:21.731  render           | Saved: '/tmp/m_ledge_avitor_045.exr'
+[ceiling_a] m6_plenum_avitor_055
+[ceiling_b] m6_plenum_avitor_114
+[ledge] m_ledge_avitor_045
+02:27.625  render           | Saved: '/tmp/m_room_valves_avitor_037.exr'
+02:24.569  render           | Saved: '/tmp/m_ledge_avitor_046.exr'
+09:59.609  render           | Saved: '/tmp/m6_plenum_avitor_115.exr'
+[valves] m_room_valves_avitor_037
+06:33.635  render           | Saved: '/tmp/m6_plenum_avitor_056.exr'
+[ledge] m_ledge_avitor_046
+[ceiling_b] m6_plenum_avitor_115
+[ceiling_a] m6_plenum_avitor_056
+02:27.410  render           | Saved: '/tmp/m_ledge_avitor_047.exr'
+02:31.407  render           | Saved: '/tmp/m_room_valves_avitor_038.exr'
+10:02.671  render           | Saved: '/tmp/m6_plenum_avitor_116.exr'
+[ledge] m_ledge_avitor_047
+[ceiling_b] m6_plenum_avitor_116
+06:37.498  render           | Saved: '/tmp/m6_plenum_avitor_057.exr'
+[valves] m_room_valves_avitor_038
+[ceiling_a] m6_plenum_avitor_057
+02:30.225  render           | Saved: '/tmp/m_ledge_avitor_048.exr'
+10:05.728  render           | Saved: '/tmp/m6_plenum_avitor_117.exr'
+[ledge] m_ledge_avitor_048
+02:35.178  render           | Saved: '/tmp/m_room_valves_avitor_039.exr'
+[ceiling_b] m6_plenum_avitor_117
+[valves] m_room_valves_avitor_039
+06:41.326  render           | Saved: '/tmp/m6_plenum_avitor_058.exr'
+02:33.052  render           | Saved: '/tmp/m_ledge_avitor_049.exr'
+[ceiling_a] m6_plenum_avitor_058
+[ledge] m_ledge_avitor_049
+10:08.750  render           | Saved: '/tmp/m6_plenum_avitor_118.exr'
+[ceiling_b] m6_plenum_avitor_118
+02:38.914  render           | Saved: '/tmp/m_room_valves_avitor_040.exr'
+02:35.943  render           | Saved: '/tmp/m_ledge_avitor_050.exr'
+[valves] m_room_valves_avitor_040
+06:45.134  render           | Saved: '/tmp/m6_plenum_avitor_059.exr'
+[ledge] m_ledge_avitor_050
+10:11.795  render           | Saved: '/tmp/m6_plenum_avitor_119.exr'
+[ceiling_a] m6_plenum_avitor_059
+[ceiling_b] m6_plenum_avitor_119
+02:42.673  render           | Saved: '/tmp/m_room_valves_avitor_041.exr'
+02:38.997  render           | Saved: '/tmp/m_ledge_avitor_051.exr'
+[valves] m_room_valves_avitor_041
+[ledge] m_ledge_avitor_051
+10:14.853  render           | Saved: '/tmp/m6_plenum_avitor_120.exr'
+06:48.910  render           | Saved: '/tmp/m6_plenum_avitor_060.exr'
+[ceiling_b] m6_plenum_avitor_120
+[ceiling_a] m6_plenum_avitor_060
+02:41.693  render           | Saved: '/tmp/m_ledge_avitor_052.exr'
+02:46.387  render           | Saved: '/tmp/m_room_valves_avitor_042.exr'
+[ledge] m_ledge_avitor_052
+10:17.905  render           | Saved: '/tmp/m6_plenum_avitor_121.exr'
+[valves] m_room_valves_avitor_042
+[ceiling_b] m6_plenum_avitor_121
+06:52.657  render           | Saved: '/tmp/m6_plenum_avitor_061.exr'
+02:44.350  render           | Saved: '/tmp/m_ledge_avitor_053.exr'
+[ledge] m_ledge_avitor_053
+[ceiling_a] m6_plenum_avitor_061
+10:20.929  render           | Saved: '/tmp/m6_plenum_avitor_122.exr'
+02:50.143  render           | Saved: '/tmp/m_room_valves_avitor_043.exr'
+02:47.023  render           | Saved: '/tmp/m_ledge_avitor_054.exr'
+[ceiling_b] m6_plenum_avitor_122
+[valves] m_room_valves_avitor_043
+[ledge] m_ledge_avitor_054
+06:56.428  render           | Saved: '/tmp/m6_plenum_avitor_062.exr'
+[ceiling_a] m6_plenum_avitor_062
+10:23.951  render           | Saved: '/tmp/m6_plenum_avitor_123.exr'
+02:49.739  render           | Saved: '/tmp/m_ledge_avitor_055.exr'
+02:53.855  render           | Saved: '/tmp/m_room_valves_avitor_044.exr'
+[ceiling_b] m6_plenum_avitor_123
+[ledge] m_ledge_avitor_055
+[valves] m_room_valves_avitor_044
+07:00.182  render           | Saved: '/tmp/m6_plenum_avitor_063.exr'
+10:26.948  render           | Saved: '/tmp/m6_plenum_avitor_124.exr'
+02:52.447  render           | Saved: '/tmp/m_ledge_avitor_056.exr'
+[ceiling_a] m6_plenum_avitor_063
+[ceiling_b] m6_plenum_avitor_124
+[ledge] m_ledge_avitor_056
+02:57.596  render           | Saved: '/tmp/m_room_valves_avitor_045.exr'
+[valves] m_room_valves_avitor_045
+02:55.145  render           | Saved: '/tmp/m_ledge_avitor_057.exr'
+10:29.931  render           | Saved: '/tmp/m6_plenum_avitor_125.exr'
+07:03.905  render           | Saved: '/tmp/m6_plenum_avitor_064.exr'
+[ledge] m_ledge_avitor_057
+[ceiling_b] m6_plenum_avitor_125
+[ceiling_a] m6_plenum_avitor_064
+03:01.315  render           | Saved: '/tmp/m_room_valves_avitor_046.exr'
+02:57.858  render           | Saved: '/tmp/m_ledge_avitor_058.exr'
+10:32.911  render           | Saved: '/tmp/m6_plenum_avitor_126.exr'
+[valves] m_room_valves_avitor_046
+[ledge] m_ledge_avitor_058
+[ceiling_b] m6_plenum_avitor_126
+07:07.628  render           | Saved: '/tmp/m6_plenum_avitor_065.exr'
+[ceiling_a] m6_plenum_avitor_065
+03:00.602  render           | Saved: '/tmp/m_ledge_avitor_059.exr'
+10:35.908  render           | Saved: '/tmp/m6_plenum_avitor_127.exr'
+03:05.075  render           | Saved: '/tmp/m_room_valves_avitor_047.exr'
+[ledge] m_ledge_avitor_059
+[ceiling_b] m6_plenum_avitor_127
+[valves] m_room_valves_avitor_047
+07:11.336  render           | Saved: '/tmp/m6_plenum_avitor_066.exr'
+03:03.340  render           | Saved: '/tmp/m_ledge_avitor_060.exr'
+[ceiling_a] m6_plenum_avitor_066
+10:38.898  render           | Saved: '/tmp/m6_plenum_avitor_128.exr'
+[ledge] m_ledge_avitor_060
+03:08.805  render           | Saved: '/tmp/m_room_valves_avitor_048.exr'
+[ceiling_b] m6_plenum_avitor_128
+[valves] m_room_valves_avitor_048
+03:06.071  render           | Saved: '/tmp/m_ledge_avitor_061.exr'
+07:15.049  render           | Saved: '/tmp/m6_plenum_avitor_067.exr'
+[ledge] m_ledge_avitor_061
+10:41.879  render           | Saved: '/tmp/m6_plenum_avitor_129.exr'
+[ceiling_a] m6_plenum_avitor_067
+[ceiling_b] m6_plenum_avitor_129
+03:12.554  render           | Saved: '/tmp/m_room_valves_avitor_049.exr'
+03:08.827  render           | Saved: '/tmp/m_ledge_avitor_062.exr'
+[ledge] m_ledge_avitor_062
+[valves] m_room_valves_avitor_049
+10:44.886  render           | Saved: '/tmp/m6_plenum_avitor_130.exr'
+07:18.761  render           | Saved: '/tmp/m6_plenum_avitor_068.exr'
+[ceiling_b] m6_plenum_avitor_130
+[ceiling_a] m6_plenum_avitor_068
+03:11.570  render           | Saved: '/tmp/m_ledge_avitor_063.exr'
+03:16.287  render           | Saved: '/tmp/m_room_valves_avitor_050.exr'
+[ledge] m_ledge_avitor_063
+10:47.927  render           | Saved: '/tmp/m6_plenum_avitor_131.exr'
+[valves] m_room_valves_avitor_050
+07:22.451  render           | Saved: '/tmp/m6_plenum_avitor_069.exr'
+[ceiling_b] m6_plenum_avitor_131
+03:14.332  render           | Saved: '/tmp/m_ledge_avitor_064.exr'
+[ceiling_a] m6_plenum_avitor_069
+[ledge] m_ledge_avitor_064
+10:50.931  render           | Saved: '/tmp/m6_plenum_avitor_132.exr'
+03:20.039  render           | Saved: '/tmp/m_room_valves_avitor_051.exr'
+[ceiling_b] m6_plenum_avitor_132
+03:17.102  render           | Saved: '/tmp/m_ledge_avitor_065.exr'
+[valves] m_room_valves_avitor_051
+07:26.122  render           | Saved: '/tmp/m6_plenum_avitor_070.exr'
+[ledge] m_ledge_avitor_065
+[ceiling_a] m6_plenum_avitor_070
+10:53.903  render           | Saved: '/tmp/m6_plenum_avitor_133.exr'
+03:19.878  render           | Saved: '/tmp/m_ledge_avitor_066.exr'
+03:23.761  render           | Saved: '/tmp/m_room_valves_avitor_052.exr'
+[ceiling_b] m6_plenum_avitor_133
+[ledge] m_ledge_avitor_066
+[valves] m_room_valves_avitor_052
+07:29.776  render           | Saved: '/tmp/m6_plenum_avitor_071.exr'
+10:56.898  render           | Saved: '/tmp/m6_plenum_avitor_134.exr'
+[ceiling_a] m6_plenum_avitor_071
+03:22.663  render           | Saved: '/tmp/m_ledge_avitor_067.exr'
+[ceiling_b] m6_plenum_avitor_134
+[ledge] m_ledge_avitor_067
+03:27.670  render           | Saved: '/tmp/m_room_valves_avitor_053.exr'
+[valves] m_room_valves_avitor_053
+10:59.883  render           | Saved: '/tmp/m6_plenum_avitor_135.exr'
+07:33.489  render           | Saved: '/tmp/m6_plenum_avitor_072.exr'
+03:25.450  render           | Saved: '/tmp/m_ledge_avitor_068.exr'
+[ceiling_a] m6_plenum_avitor_072
+[ceiling_b] m6_plenum_avitor_135
+[ledge] m_ledge_avitor_068
+03:31.458  render           | Saved: '/tmp/m_room_valves_avitor_054.exr'
+11:02.851  render           | Saved: '/tmp/m6_plenum_avitor_136.exr'
+03:28.291  render           | Saved: '/tmp/m_ledge_avitor_069.exr'
+[valves] m_room_valves_avitor_054
+07:37.241  render           | Saved: '/tmp/m6_plenum_avitor_073.exr'
+[ceiling_b] m6_plenum_avitor_136
+[ledge] m_ledge_avitor_069
+[ceiling_a] m6_plenum_avitor_073
+11:05.813  render           | Saved: '/tmp/m6_plenum_avitor_137.exr'
+03:31.318  render           | Saved: '/tmp/m_ledge_avitor_070.exr'
+03:35.235  render           | Saved: '/tmp/m_room_valves_avitor_055.exr'
+[ceiling_b] m6_plenum_avitor_137
+[ledge] m_ledge_avitor_070
+07:40.935  render           | Saved: '/tmp/m6_plenum_avitor_074.exr'
+[valves] m_room_valves_avitor_055
+[ceiling_a] m6_plenum_avitor_074
+11:08.802  render           | Saved: '/tmp/m6_plenum_avitor_138.exr'
+03:34.121  render           | Saved: '/tmp/m_ledge_avitor_071.exr'
+[ceiling_b] m6_plenum_avitor_138
+[ledge] m_ledge_avitor_071
+03:39.187  render           | Saved: '/tmp/m_room_valves_avitor_056.exr'
+07:44.580  render           | Saved: '/tmp/m6_plenum_avitor_075.exr'
+[valves] m_room_valves_avitor_056
+03:36.921  render           | Saved: '/tmp/m_ledge_avitor_072.exr'
+11:11.795  render           | Saved: '/tmp/m6_plenum_avitor_139.exr'
+[ceiling_a] m6_plenum_avitor_075
+[ledge] m_ledge_avitor_072
+[ceiling_b] m6_plenum_avitor_139
+03:43.033  render           | Saved: '/tmp/m_room_valves_avitor_057.exr'
+03:39.727  render           | Saved: '/tmp/m_ledge_avitor_073.exr'
+11:14.784  render           | Saved: '/tmp/m6_plenum_avitor_140.exr'
+[valves] m_room_valves_avitor_057
+[ledge] m_ledge_avitor_073
+[ceiling_b] m6_plenum_avitor_140
+03:42.539  render           | Saved: '/tmp/m_ledge_avitor_074.exr'
+03:46.811  render           | Saved: '/tmp/m_room_valves_avitor_058.exr'
+11:17.769  render           | Saved: '/tmp/m6_plenum_avitor_141.exr'
+[ledge] m_ledge_avitor_074
+[ceiling_b] m6_plenum_avitor_141
+[valves] m_room_valves_avitor_058
+03:45.362  render           | Saved: '/tmp/m_ledge_avitor_075.exr'
+11:20.778  render           | Saved: '/tmp/m6_plenum_avitor_142.exr'
+[ledge] m_ledge_avitor_075
+03:50.640  render           | Saved: '/tmp/m_room_valves_avitor_059.exr'
+[ceiling_b] m6_plenum_avitor_142
+[valves] m_room_valves_avitor_059
+03:48.202  render           | Saved: '/tmp/m_ledge_avitor_076.exr'
+11:23.776  render           | Saved: '/tmp/m6_plenum_avitor_143.exr'
+[ledge] m_ledge_avitor_076
+[ceiling_b] m6_plenum_avitor_143
+03:54.393  render           | Saved: '/tmp/m_room_valves_avitor_060.exr'
+03:51.023  render           | Saved: '/tmp/m_ledge_avitor_077.exr'
+[valves] m_room_valves_avitor_060
+[ledge] m_ledge_avitor_077
+11:26.757  render           | Saved: '/tmp/m6_plenum_avitor_144.exr'
+[ceiling_b] m6_plenum_avitor_144
+03:53.853  render           | Saved: '/tmp/m_ledge_avitor_078.exr'
+03:58.138  render           | Saved: '/tmp/m_room_valves_avitor_061.exr'
+[ledge] m_ledge_avitor_078
+11:29.738  render           | Saved: '/tmp/m6_plenum_avitor_145.exr'
+[valves] m_room_valves_avitor_061
+[ceiling_b] m6_plenum_avitor_145
+03:56.702  render           | Saved: '/tmp/m_ledge_avitor_079.exr'
+[ledge] m_ledge_avitor_079
+11:32.759  render           | Saved: '/tmp/m6_plenum_avitor_146.exr'
+04:01.878  render           | Saved: '/tmp/m_room_valves_avitor_062.exr'
+[ceiling_b] m6_plenum_avitor_146
+[valves] m_room_valves_avitor_062
+03:59.549  render           | Saved: '/tmp/m_ledge_avitor_080.exr'
+[ledge] m_ledge_avitor_080
+11:35.769  render           | Saved: '/tmp/m6_plenum_avitor_147.exr'
+04:05.635  render           | Saved: '/tmp/m_room_valves_avitor_063.exr'
+[ceiling_b] m6_plenum_avitor_147
+04:02.419  render           | Saved: '/tmp/m_ledge_avitor_081.exr'
+[valves] m_room_valves_avitor_063
+[ledge] m_ledge_avitor_081
+11:38.801  render           | Saved: '/tmp/m6_plenum_avitor_148.exr'
+[ceiling_b] m6_plenum_avitor_148
+04:05.301  render           | Saved: '/tmp/m_ledge_avitor_082.exr'
+04:09.356  render           | Saved: '/tmp/m_room_valves_avitor_064.exr'
+[ledge] m_ledge_avitor_082
+[valves] m_room_valves_avitor_064
+11:41.845  render           | Saved: '/tmp/m6_plenum_avitor_149.exr'
+[ceiling_b] m6_plenum_avitor_149
+04:08.194  render           | Saved: '/tmp/m_ledge_avitor_083.exr'
+[ledge] m_ledge_avitor_083
+04:13.123  render           | Saved: '/tmp/m_room_valves_avitor_065.exr'
+11:44.865  render           | Saved: '/tmp/m6_plenum_avitor_150.exr'
+[valves] m_room_valves_avitor_065
+[ceiling_b] m6_plenum_avitor_150
+04:11.099  render           | Saved: '/tmp/m_ledge_avitor_084.exr'
+[ledge] m_ledge_avitor_084
+04:16.851  render           | Saved: '/tmp/m_room_valves_avitor_066.exr'
+04:13.991  render           | Saved: '/tmp/m_ledge_avitor_085.exr'
+[valves] m_room_valves_avitor_066
+[ledge] m_ledge_avitor_085
+04:20.604  render           | Saved: '/tmp/m_room_valves_avitor_067.exr'
+04:16.893  render           | Saved: '/tmp/m_ledge_avitor_086.exr'
+[valves] m_room_valves_avitor_067
+[ledge] m_ledge_avitor_086
+04:19.786  render           | Saved: '/tmp/m_ledge_avitor_087.exr'
+04:24.371  render           | Saved: '/tmp/m_room_valves_avitor_068.exr'
+[ledge] m_ledge_avitor_087
+[valves] m_room_valves_avitor_068
+04:22.686  render           | Saved: '/tmp/m_ledge_avitor_088.exr'
+[ledge] m_ledge_avitor_088
+04:28.119  render           | Saved: '/tmp/m_room_valves_avitor_069.exr'
+[valves] m_room_valves_avitor_069
+04:25.601  render           | Saved: '/tmp/m_ledge_avitor_089.exr'
+[ledge] m_ledge_avitor_089
+04:31.865  render           | Saved: '/tmp/m_room_valves_avitor_070.exr'
+04:28.530  render           | Saved: '/tmp/m_ledge_avitor_090.exr'
+[valves] m_room_valves_avitor_070
+[ledge] m_ledge_avitor_090
+04:35.621  render           | Saved: '/tmp/m_room_valves_avitor_071.exr'
+[valves] m_room_valves_avitor_071
+04:39.378  render           | Saved: '/tmp/m_room_valves_avitor_072.exr'
+[valves] m_room_valves_avitor_072
+04:43.145  render           | Saved: '/tmp/m_room_valves_avitor_073.exr'
+[valves] m_room_valves_avitor_073
+04:46.893  render           | Saved: '/tmp/m_room_valves_avitor_074.exr'
+[valves] m_room_valves_avitor_074
+04:50.648  render           | Saved: '/tmp/m_room_valves_avitor_075.exr'
+[valves] m_room_valves_avitor_075
+04:54.398  render           | Saved: '/tmp/m_room_valves_avitor_076.exr'
+[valves] m_room_valves_avitor_076
+04:58.185  render           | Saved: '/tmp/m_room_valves_avitor_077.exr'
+[valves] m_room_valves_avitor_077
+05:01.941  render           | Saved: '/tmp/m_room_valves_avitor_078.exr'
+[valves] m_room_valves_avitor_078
+05:05.710  render           | Saved: '/tmp/m_room_valves_avitor_079.exr'
+[valves] m_room_valves_avitor_079
+05:09.493  render           | Saved: '/tmp/m_room_valves_avitor_080.exr'
+[valves] m_room_valves_avitor_080
+05:13.506  render           | Saved: '/tmp/m_room_valves_avitor_081.exr'
+[valves] m_room_valves_avitor_081
+05:17.480  render           | Saved: '/tmp/m_room_valves_avitor_082.exr'
+[valves] m_room_valves_avitor_082
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+scene 4 heat: 104s, 0 frame errors
+scene 13 close: 104s, 0 frame errors
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+scene 6 power: 113s, 0 frame errors
+scene 11 app: 133s, 0 frame errors
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
