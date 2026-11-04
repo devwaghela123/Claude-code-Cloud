@@ -1,0 +1,24 @@
+✓ Initialized. View run at 
+https://modal.com/apps/devwaghela44/main/ap-YKhcKu5J5RqCiIOXA5qtVJ
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/tools/modal_film0
+│   1.py
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/materials/08_brand/log
+│   os_black
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/lib
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/scenes
+├── ✓ Uploaded film/tools/fetch_assets.py
+├── ✓ Created Function render_l4.
+└── ✓ Created Function render_l40s.
+planned worst case $0.000 (budget $0.0)
+{
+ "job": "film01_final_003",
+ "wall_s": 0.0,
+ "estimated_cost_usd": 0,
+ "budget_usd": 0.0
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/devwaghela44/main/ap-YKhcKu5J5RqCiIOXA5qtVJ
