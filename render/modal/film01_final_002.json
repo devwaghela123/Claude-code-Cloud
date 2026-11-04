@@ -1,0 +1,12 @@
+{
+  "name": "film01_final_002",
+  "note": "Voice (Lily, if the XI_KEY secret exists) + re-cut with the tick fix; re-renders only the cassette cutaway (softer light). Every other frame comes from the Modal frame store.",
+  "cut": "film01",
+  "fresh": false,
+  "budget_usd": 0.10,
+  "res": [1280, 720],
+  "samples": 96,
+  "groups": [
+    {"id": "cutaway", "gpu": "L40S", "variant": "avitor", "seconds": 60, "tasks": [["p8_cassette", 1, 1, false]]}
+  ]
+}
