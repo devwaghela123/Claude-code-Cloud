@@ -17,8 +17,8 @@ true against VRF + geysers, or only against split ACs + geysers?). Replaces the 
   slim one-way cassettes in the bedrooms, a hidden ceiling unit with a long slot grille in the living room, the pipe
   bundle in the corridor ceiling, a drain from every indoor unit (both systems), the machine and its tank in the
   utility corner outside the kitchen.
-- **Colour key** (labelled the first time each appears): blue = cold water, orange = hot water, copper = refrigerant gas
-  (VRF only), red glow = an electric heater working.
+- **Colour key** (labelled the first time each appears): blue = cold water, orange = hot water, violet = refrigerant gas
+  (VRF only; copper read too close to hot-water orange in the proofs), red glow = an electric heater working.
 - **Pipes are exact:** every pipe starts and ends on a real connection, is held by a hanger or clamp at least every
   1.5 m, never crosses another pipe, and drains fall towards the bathrooms. A check script blocks the render otherwise.
 
@@ -34,7 +34,7 @@ true against VRF + geysers, or only against split ACs + geysers?). Replaces the 
 
 ### 2 · The usual way · 0:09–0:30 (the only VRF scene)
 **You see:** the same flat from above with the roof lifted off; the ceiling turns to glass. In the utility corner, a
-VRF outdoor unit. Copper gas pipes run through the corridor ceiling and branch to every room's indoor unit. Then four
+VRF outdoor unit. Violet gas pipes run through the corridor ceiling and branch to every room's indoor unit. Then four
 geysers light up red, one in each bathroom, each on its own power point. A small counter: "1 outdoor unit · 4 geysers".
 Then a close-up of the outdoor unit: its fan spins and hot air shimmers out of it.
 **You read:** "gas pipes" and "geyser" as small labels (once each); then "Every AC throws its heat outside."
@@ -128,6 +128,8 @@ Timing: 9 + 21 + 10 + 8 + 17 + 17 + 14 + 10 + 10 + 8 = 124 s.
 | 12 | Some voice lines repeated the screen text word for word. | The screen carries the claim and the voice the reason, except the two headlines. |
 | 13 | SF Pro used for public type: licence risk. | Figtree (OFL). |
 | 14 | "40% less power" still waits on B1. | Kept, with the footnote; blocks public release only. |
+| 15 | Proof frames: copper gas lines and orange hot water look alike in the plan view. | Gas is violet in the x-ray key. |
+| 16 | Proof frames: bathroom tiles read as a cave; bedroom showed no bed; roof sat in a void; tank hid the four connections. | White large-format tiles; new bedroom, roof (city behind) and plumbing cameras. |
 
 ## The first production test (≈ $0.50 on Modal)
 Small pieces of every scene, at full production quality (Cycles, 720p30): real 3D camera moves for scenes 5, 6
