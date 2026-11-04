@@ -3,6 +3,8 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-04
+- **First production film: 720p, 30 fps, production quality (Cycles, not draft), rendered on Modal**; budget target ~$3–4 per film, ~9 more films to follow (Dev). Real cost measured by a ~$0.30 test before the full job.
+- The two HVAC layout PDFs are kept in `docs/reference/hvac_layouts/` (private repo, Dev).
 - Film 01 moves to the **first production output** (residential & commercial), not another draft; 30 fps, 45 max, 1080p (Dev).
 - The film's core is **how easy AVITOR's plumbing is** (water pipes, hot water to every bathroom from the same machine); VRF stays a small, clear part (Dev).
 - Pipes and connections must be exact: every pipe ends on a real port, no floating, no overlaps; a pipe check script gates every render (Dev, Claude). → `docs/research/2026-11-04_hvac_drawings_and_render.md`

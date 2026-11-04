@@ -2,7 +2,7 @@
 
 Source: two consultant HVAC layouts for one Mumbai high-rise duplex (lower + upper level), shared by Dev on 4 Nov:
 one "chiller" (AVITOR-type: chilled water + hot water) option, one Mitsubishi VRF option. **Read for piping and sizing
-only; the home's layout, client and consultant are not used in any film.** Drawings are not stored in the repo.
+only; the home's layout, client and consultant are not used in any film.** PDFs: `docs/reference/hvac_layouts/` (private repo, Dev).
 
 ## What the drawings show
 **AVITOR-type (chiller) option**
