@@ -10,7 +10,7 @@ import bpy
 import bmesh
 from mathutils import Vector, Matrix
 
-W, D, H = 0.99, 0.60, 1.27
+W, D, H = 0.99, 0.46, 1.27     # 5 TR, deck spec sheet: 990 x 460 x 1270 mm
 POST = 0.05
 RED = (0.62, 0.004, 0.012)
 BLUE = (0.002, 0.045, 0.70)

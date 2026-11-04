@@ -31,6 +31,7 @@ def reset():
         d.clear()
     for l in (SUPPORTS, RODS, SOLIDS, WALLS):
         l.clear()
+    VALVES.clear()
 
 
 def port(name, p, d=(0, 0, 0), kind="device"):
@@ -417,7 +418,7 @@ def support_materials():
 # ---------------------------------------------------------------- pipe shaders (look + AOVs for the compositor)
 def setup_aovs(view_layer):
     names = {a.name for a in view_layer.aovs}
-    for nm, tp in (("pu", "VALUE"), ("pk", "COLOR"), ("pd", "VALUE"), ("fx", "COLOR"), ("id", "VALUE")):
+    for nm, tp in (("pu", "VALUE"), ("pk", "COLOR"), ("pd", "VALUE"), ("fx", "COLOR"), ("id", "VALUE"), ("dr", "VALUE")):
         if nm not in names:
             a = view_layer.aovs.add()
             a.name, a.type = nm, tp
@@ -486,6 +487,8 @@ def pipe_material(kind, flow, finish="foam"):
             rmix.inputs[2].default_value = 0.72
             nt.links.new(band.outputs[0], rmix.inputs[0])
             nt.links.new(rmix.outputs[0], b.inputs["Roughness"])
+    if kind == "drain":
+        _aov(nt, "dr", value=1.0)
     if kind in ("cold", "hot", "gas"):
         _aov(nt, "pu", link_value=sep.outputs["X"])
         _aov(nt, "pk", color={"hot": (1, 0, 0), "gas": (0, 1, 0), "cold": (0, 0, 1)}[kind])
@@ -640,3 +643,60 @@ def check(max_span=1.6, verbose=True):
         for e in errs:
             print("  -", e)
     return errs
+
+
+VALVES = []      # (name, centre, pipe direction, handle object)
+
+
+def valve(coll, name, run_name, p, kind):
+    """Ball valve on a run at point p: brass body, union nuts, lever handle (red hot / blue cold).
+    The handle is its own object so a shot can turn it."""
+    rn = RUNS[run_name]
+    _, _, i = _closest_on_poly(rn["raw"], Vector(p))
+    d = (rn["raw"][i + 1] - rn["raw"][i]).normalized()
+    p = Vector(p)
+    r = rn["r"]
+    M = support_materials()
+    if "brass" not in _SUP:
+        mt = bpy.data.materials.new("MEP_brass")
+        mt.use_nodes = True
+        b = mt.node_tree.nodes["Principled BSDF"]
+        b.inputs["Base Color"].default_value = (0.78, 0.60, 0.30, 1)
+        b.inputs["Roughness"].default_value = 0.28
+        b.inputs["Metallic"].default_value = 1.0
+        _SUP["brass"] = mt
+        for k, col in (("lever_hot", (0.70, 0.03, 0.02)), ("lever_cold", (0.02, 0.12, 0.70))):
+            ml = bpy.data.materials.new(f"MEP_{k}")
+            ml.use_nodes = True
+            bb = ml.node_tree.nodes["Principled BSDF"]
+            bb.inputs["Base Color"].default_value = (*col, 1)
+            bb.inputs["Roughness"].default_value = 0.35
+            _SUP[k] = ml
+    cyl_between(coll, p - d * 0.05, p + d * 0.05, r + 0.012, _SUP["brass"], 28, f"{name}_body")
+    for sgn in (-1, 1):
+        cyl_between(coll, p + d * (sgn * 0.05), p + d * (sgn * 0.075), r + 0.016, _SUP["brass"], 6, f"{name}_nut")
+    side = d.cross(Vector((0, 0, 1)))
+    if side.length < 0.1:
+        side = Vector((1, 0, 0)) if abs(d.x) < 0.9 else Vector((0, 1, 0))
+    side.normalize()
+    stem_top = p + side * (r + 0.05)
+    cyl_between(coll, p + side * (r + 0.01), stem_top, 0.008, _SUP["brass"], 12, f"{name}_stem")
+    # lever: a separate object pivoting on the stem (open = along the pipe)
+    me = bpy.data.meshes.new(f"{name}_lever")
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts:
+        v.co = Vector((v.co.x * 0.026, v.co.y * 0.010, (v.co.z + 0.5) * 0.17))
+    bm.to_mesh(me)
+    bm.free()
+    lever = bpy.data.objects.new(f"{name}_lever", me)
+    coll.objects.link(lever)
+    lever.data.materials.append(_SUP["lever_hot" if kind == "hot" else "lever_cold"])
+    lever.rotation_mode = "QUATERNION"
+    # local z of the lever points along the pipe when open; rotation about the stem axis closes it
+    q = d.to_track_quat("Z", "Y")
+    lever.rotation_quaternion = q
+    lever.location = stem_top
+    lever["stem_axis"] = list(side)
+    VALVES.append((name, p, d, lever))
+    return lever

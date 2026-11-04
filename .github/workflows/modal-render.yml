@@ -62,12 +62,26 @@ jobs:
           mkdir -p "render/out/$NAME/all"
           modal volume get avitor-film01-frames / "render/out/$NAME/all" --force || true
           cp -n render/out/$NAME/frames/* "render/out/$NAME/all/" 2>/dev/null || true
+      - name: Voice (ElevenLabs Lily)
+        if: steps.pick.outputs.job != ''
+        env:
+          XI_KEY: ${{ secrets.XI_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          CUT=$(python -c "import json;print(json.load(open('${{ steps.pick.outputs.job }}')).get('cut',''))")
+          echo "CUT=$CUT" >> "$GITHUB_ENV"
+          if [ "$CUT" = "film01" ]; then python film/tools/film01_vo.py "render/out/$NAME/vo" 2>&1 | tee vo_log.txt || true; fi
       - name: Composite
         if: steps.pick.outputs.job != ''
         run: |
           mkdir -p "render/results/modal/$NAME"
-          python film/tools/prod_comp.py "render/out/$NAME/all" "render/out/$NAME/anchors.json" \
-            "render/results/modal/$NAME/$NAME.mp4" "render/results/modal/$NAME/sheet.jpg" 2>&1 | tee comp_log.txt
+          if [ "$CUT" = "film01" ]; then
+            python film/tools/film01_cut.py "render/out/$NAME/all" "render/out/$NAME/vo" \
+              "render/results/modal/$NAME/$NAME.mp4" "render/results/modal/$NAME/sheet.jpg" 2>&1 | tee comp_log.txt
+          else
+            python film/tools/prod_comp.py "render/out/$NAME/all" "render/out/$NAME/anchors.json" \
+              "render/results/modal/$NAME/$NAME.mp4" "render/results/modal/$NAME/sheet.jpg" 2>&1 | tee comp_log.txt
+          fi
       - name: Keep the report and a few full-size stills
         if: always() && steps.pick.outputs.job != ''
         run: |
@@ -75,6 +89,8 @@ jobs:
           cp "render/out/$NAME/report.json" "$D/" 2>/dev/null || true
           tail -c 60000 render_log.txt > "$D/render_log.txt" 2>/dev/null || true
           cp comp_log.txt "$D/" 2>/dev/null || true
+          cp vo_log.txt "$D/" 2>/dev/null || true
+          cp render/out/$NAME/vo/vo.json "$D/" 2>/dev/null || true
           python - "$NAME" <<'PY'
           import glob, os, sys
           from PIL import Image
@@ -82,7 +98,7 @@ jobs:
           src, dst = f"render/out/{name}/frames", f"render/results/modal/{name}/stills"
           for p in sorted(glob.glob(src + "/*.png")):
               b = os.path.basename(p)[:-4]
-              if b.endswith("_001") or b.endswith("_045") or b.endswith("_090"):
+              if b.endswith("_001") or b.endswith("_090") or b.endswith("_150"):
                   Image.open(p).convert("RGB").save(f"{dst}/{b}.jpg", quality=90)
           PY
       - name: Push results to the branch

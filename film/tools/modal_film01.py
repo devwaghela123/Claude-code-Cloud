@@ -107,6 +107,10 @@ def cost(gpu, seconds):
 def main(job: str, out: str):
     J = json.load(open(job))
     os.makedirs(os.path.join(out, "frames"), exist_ok=True)
+    if J.get("fresh"):                              # the set changed: frames from older jobs must not mix in
+        for e in frames_vol.listdir("/"):
+            frames_vol.remove_file(e.path, recursive=True)
+        print("frame store cleared (fresh job)")
     planned = sum(cost(g["gpu"], g["seconds"] + COLD_START_S) for g in J["groups"])
     print(f"planned worst case ${planned:.3f} (budget ${J['budget_usd']})")
     if planned > J["budget_usd"] * 1.02:

@@ -3,6 +3,11 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-04
+- **Film 01 final script v7** (`docs/films/01_final_script.md`), from Dev's notes on test 001 + the 12 Oct deck: "you pay twice" opening, factual VRF negatives (gas in every ceiling, brazed joints, unseen leaks, repair inside the ceiling), the leak doubt answered, replacement (close the valves, swap the machine, keep the pipes), phone app with one-tap service, deck specifics (Dev + Claude).
+- **B1 closed by Dev:** "up to 40% less power" is a claim against any separate cooling + hot-water setup, any size ("5 or 500 BHK"); footnote keeps "savings depend on use" (Dev).
+- Grade: darker paint and tiles, evening interiors, AgX High Contrast, highlight roll-off, the house dimmed around the pipes; nothing should blend into white (Dev).
+- AVITOR model depth corrected to the deck's 5 TR spec, 990 × 460 × 1270 mm (Claude, from the deck).
+- Voice: Lily via a repo secret `XI_KEY` read only by the GitHub runner; never stored (Claude).
 - Test 001 on Modal: all scenes rendered for ~$0.30 of $0.50; **L40S is the GPU for production** (1.2 s, $0.00075 per 720p frame); the remaining ~$0.20 is kept for round 2 after Dev's notes (Claude).
 - **Production script v6.1 final** (`docs/films/01_production_script.md`): single 4BHK, plumbing story at the core, VRF ~17%, two headline cards, Apple pacing; 14 critique fixes logged (Claude, on Dev's brief).
 - Every render is gated by the pipe check (`film/lib/mep.py`): ports at both ends, supports ≤ 1.6 m apart, no crossings, drains fall ≥ 1:100; a failed check renders nothing (Claude).

@@ -103,9 +103,9 @@ def tile_mat():
     uv = nt.nodes.new("ShaderNodeUVMap")
     br = nt.nodes.new("ShaderNodeTexBrick")
     br.offset = 0.0
-    br.inputs["Color1"].default_value = (0.80, 0.78, 0.74, 1)
-    br.inputs["Color2"].default_value = (0.83, 0.81, 0.77, 1)
-    br.inputs["Mortar"].default_value = (0.55, 0.54, 0.52, 1)
+    br.inputs["Color1"].default_value = (0.20, 0.19, 0.18, 1)        # dark stone porcelain
+    br.inputs["Color2"].default_value = (0.23, 0.22, 0.21, 1)
+    br.inputs["Mortar"].default_value = (0.40, 0.39, 0.37, 1)
     br.inputs["Scale"].default_value = 1.0
     br.inputs["Mortar Size"].default_value = 0.004
     br.inputs["Brick Width"].default_value = 0.6
@@ -123,8 +123,8 @@ def tile_mat():
 
 def materials():
     M = dict(
-        wall=noisy("wall", (0.84, 0.80, 0.74), (0.88, 0.85, 0.79), 3.0, 0.85),
-        ceiling=mat("ceiling", (0.90, 0.89, 0.86), 0.9),
+        wall=noisy("wall", (0.64, 0.60, 0.55), (0.69, 0.65, 0.60), 3.0, 0.85),        # warm greige, not white
+        ceiling=mat("ceiling", (0.74, 0.72, 0.69), 0.9),
         slab=noisy("slab", (0.50, 0.50, 0.48), (0.60, 0.60, 0.58), 5.0, 0.9),
         tower=noisy("tower", (0.50, 0.47, 0.43), (0.58, 0.55, 0.50), 2.0, 0.75),
         tile_wall=tile_mat(),
@@ -572,14 +572,14 @@ def plant(c, ox, oy, exit_="wall", tag=""):
     P = lambda x, y, z=0.0: Vector((ox + (x - 17.0), oy + (y - 9.2), z))     # ledge coordinates -> world
     stand_z = 0.44
     unit_c = P(17.90, 11.45)
-    avitor.build_stand(c, unit_c.x, unit_c.y, 0.66, 1.05, height=stand_z - 0.12)
+    avitor.build_stand(c, unit_c.x, unit_c.y, 0.56, 1.05, height=stand_z - 0.12)
     for ob in [o for o in bpy.data.objects if o.name.startswith("ST_")]:
         if abs(ob.location.z) < 1e-6:
             ob.location.z = 0.12
     unit = avitor.build_unit(c, logo_svg=LOGO if os.path.exists(LOGO) else None,
                              location=(unit_c.x, unit_c.y, stand_z), rot_z=math.radians(90))
     unit.name = f"AVITOR_unit{tag}"
-    mep.solid(f"avitor{tag}", (unit_c.x - 0.30, unit_c.y - 0.50, stand_z), (unit_c.x + 0.30, unit_c.y + 0.50, stand_z + avitor.H))
+    mep.solid(f"avitor{tag}", (unit_c.x - avitor.D / 2, unit_c.y - 0.50, stand_z), (unit_c.x + avitor.D / 2, unit_c.y + 0.50, stand_z + avitor.H))
     stubs = [Vector(s) for s in unit["stubs"]]      # [hot outer, hot inner, chilled outer, chilled inner]
     names = ["hot_in", "hot_out", "chw_out", "chw_in"]   # outer hot = back from tank; inner hot = out to tank
     for nm, s in zip(names, stubs):
@@ -675,6 +675,11 @@ def build_avitor():
     branches_water(c)
     drains(c)
     bundle_supports(c, ["main_hot_R", "main_hot_S", "main_cold_S", "main_cold_R"])
+    # isolation valves on the four home pipes, at hand height on the ledge (swap the machine, keep the pipes)
+    G["valves"] = [mep.valve(c, "valve_cold_S", "main_cold_S", (LX0 + 0.12, LY0 + 1.10, 1.55), "cold"),
+                   mep.valve(c, "valve_cold_R", "main_cold_R", (LX0 + 0.12, LY0 + 1.26, 1.55), "cold"),
+                   mep.valve(c, "valve_hot_R", "main_hot_R", (LX0 + 0.15, LY0 + 0.60, 1.55), "hot"),
+                   mep.valve(c, "valve_hot_S", "main_hot_S", (17.45, LY0 + 0.75, 1.85), "hot")]
 
 
 def _branch_cold(c, mains, unit, xs, xr, ys_port, yr_port, z_port, r, kind="cold", via_down=False):
@@ -1014,6 +1019,14 @@ def camera(keys):
 
 
 SHOTS = {
+    "m1_tower": dict(v="avitor", n=210, over=1.0, sky="dusk", look="exterior",
+                     cam=[(1, (-56, -70, -2.0), (8.5, 2.0, 1.6), 70), (210, (-44, -55, -0.2), (8.5, 2.0, 1.8), 70)]),
+    "m6_plenum_v": dict(v="vrf", n=120, over=1.0, sky="day", look="plenum",
+                        cam=[(1, (15.7, 6.15, 2.74), (7.0, 6.15, 2.98), 15), (120, (13.9, 6.15, 2.74), (5.2, 6.15, 2.98), 15)]),
+    "m9_valves": dict(v="avitor", n=150, over=1.0, sky="day", look="ledge", dof=2.8,
+                      cam=[(1, (19.35, 9.55, 2.15), (17.18, 10.12, 1.62), 34), (150, (19.15, 10.35, 1.95), (17.18, 10.12, 1.60), 34)]),
+    "p8_cassette": dict(v="avitor", n=1, over=1.10, sky="dusk", look="cutaway", dof=5.6,
+                        cam=[(1, (10.62, 9.35, 2.32), (11.20, 7.62, 2.97), 20)]),
     # name: variant, frames (1 = still), oversize, camera keys, look
     "p1_tower": dict(v="avitor", n=1, over=1.15, sky="dusk", look="exterior",
                      cam=[(1, (-52, -66, -1.0), (8.5, 2.0, 1.9), 70)]),
@@ -1021,18 +1034,18 @@ SHOTS = {
                     cam=[(1, (9.2, -9.5, 21.0), (9.2, 6.2, 0.0), 38)]),
     "p3_corner": dict(v="*", n=1, over=1.12, sky="day", look="ledge",
                       cam=[(1, (20.3, 8.55, 2.05), (17.70, 10.75, 1.05), 26)]),
-    "p4_bath": dict(v="*", n=1, over=1.10, sky="day", look="interior",
+    "p4_bath": dict(v="*", n=1, over=1.10, sky="dusk", look="interior",
                     cam=[(1, (14.70, 0.70, 1.55), (16.2, 2.9, 1.62), 24)]),
-    "m5_ports": dict(v="avitor", n=90, over=1.0, sky="day", look="ledge",
-                     cam=[(1, (20.0, 9.95, 1.45), (17.85, 10.55, 0.78), 30), (90, (19.7, 10.85, 1.10), (17.85, 10.55, 0.80), 30)]),
-    "m6_plenum": dict(v="avitor", n=90, over=1.0, sky="day", look="plenum",
-                      cam=[(1, (15.7, 6.15, 2.74), (7.0, 6.15, 2.98), 15), (90, (13.5, 6.15, 2.74), (4.8, 6.15, 2.98), 15)]),
-    "p7_bed": dict(v="avitor", n=1, over=1.10, sky="day", look="interior",
+    "m5_ports": dict(v="avitor", n=240, over=1.0, sky="day", look="ledge", dof=2.8,
+                     cam=[(1, (20.2, 9.75, 1.55), (17.85, 10.55, 0.80), 30), (240, (19.55, 10.95, 1.05), (17.85, 10.55, 0.80), 30)]),
+    "m6_plenum": dict(v="avitor", n=180, over=1.0, sky="day", look="plenum",
+                      cam=[(1, (15.7, 6.15, 2.74), (7.0, 6.15, 2.98), 15), (180, (12.9, 6.15, 2.74), (4.2, 6.15, 2.98), 15)]),
+    "p7_bed": dict(v="avitor", n=1, over=1.10, sky="dusk", look="interior",
                    cam=[(1, (9.9, 11.7, 1.75), (7.8, 7.9, 1.85), 16)]),
     "p9_roof": dict(v="commercial", n=1, over=1.12, sky="day", look="roof",
                     cam=[(1, (8.3, -3.6, 1.9), (3.6, 3.6, 0.8), 24)]),
-    "m10_hero": dict(v="avitor", n=60, over=1.0, sky="day", look="ledge",
-                     cam=[(1, (21.4, 12.05, 1.55), (17.90, 11.30, 0.95), 38), (60, (21.0, 11.75, 1.35), (17.90, 11.30, 0.92), 38)]),
+    "m10_hero": dict(v="avitor", n=150, over=1.0, sky="day", look="ledge", dof=4.0,
+                     cam=[(1, (21.6, 12.10, 1.60), (17.90, 11.30, 0.95), 38), (150, (20.9, 11.70, 1.32), (17.90, 11.30, 0.92), 38)]),
 }
 
 
@@ -1045,7 +1058,7 @@ def setup_shot(name, res=(1280, 720), samples=96, nopipes=False):
         bpy.data.objects.remove(ob)
     look = sh["look"]
     hide = {"plan": ("upper", "ceilings", "slab", "tower"), "exterior": (), "ledge": ("tower",), "interior": ("tower",),
-            "plenum": ("tower",), "roof": ()}[look]
+            "plenum": ("tower",), "roof": (), "cutaway": ("tower", "ceilings")}[look]
     for cn, c in G.items():
         if isinstance(c, bpy.types.Collection):
             c.hide_render = cn in hide
@@ -1056,13 +1069,21 @@ def setup_shot(name, res=(1280, 720), samples=96, nopipes=False):
     else:
         for rn in mep.RUNS.values():
             rn["ob"].hide_render = False
-    world(sh["sky"], strength={"dusk": 1.2}.get(sh["sky"], 1.0), rot={"plan": 40, "ledge": 160, "roof": 60}.get(look, 110))
+    strength = {"interior": 0.25, "cutaway": 0.25, "exterior": 1.1}.get(look, 1.0)
+    world(sh["sky"], strength=strength, rot={"plan": 40, "ledge": 160, "roof": 60}.get(look, 110))
     if look in ("plan", "ledge", "roof"):
         kit.sun(205 if look != "ledge" else 25, 48 if look == "plan" else 32, 3.2, color=(1.0, 0.86, 0.70), angle_deg=1.5)
-    if look == "interior":
-        kit.sun(240, 38, 2.6, color=(1.0, 0.85, 0.68), angle_deg=1.5)
-        for (x, y) in ((15.2, 1.5), (16.2, 2.4), (8.2, 9.8), (8.2, 8.0), (2.2, 9.5), (11.8, 8.6)):
-            area("downlight", (x, y, BC - 0.03 if x > 13 else FC - 0.04), 0.12, 45, (1.0, 0.82, 0.62), shape="DISK")
+    if look in ("interior", "cutaway"):
+        for (x, y) in ((14.6, 1.0), (15.6, 2.2), (16.5, 1.2), (8.2, 9.8), (7.4, 8.2), (9.2, 10.6), (2.2, 9.5), (11.0, 8.9),
+                       (12.0, 7.2)):
+            area("downlight", (x, y, BC - 0.03 if x > 13 else FC - 0.04), 0.10, 38, (1.0, 0.78, 0.55), shape="DISK",
+                 rot=(0, 0, 0))
+        area("lamp_glow", (9.6, 11.45, 0.95), 0.25, 30, (1.0, 0.70, 0.42))
+        area("cove", (12.0, 3.0, FC - 0.05), 1.2, 25, (1.0, 0.80, 0.60))
+    if look == "ledge":                          # warm kitchen light through the utility door, so it isn't a void
+        area("kitchen_glow", (16.0, 11.0, KC - 0.05), 1.0, 60, (1.0, 0.82, 0.62))
+    if look == "cutaway":
+        area("ceiling_fill", (11.0, 8.4, SS - 0.03), 0.6, 6, (1.0, 0.92, 0.82), rot=(math.pi, 0, 0))
     if look == "plenum":
         for (x, y) in G.get("trap_lights", []):
             area("trap_light", (x, y, CC - 0.45), 0.55, 300, (1.0, 0.90, 0.78))
@@ -1071,12 +1092,24 @@ def setup_shot(name, res=(1280, 720), samples=96, nopipes=False):
     if look == "exterior":
         for lp in range(6):
             area("room_glow", (1.5 + lp * 2.6, 2.5, 2.6), 2.0, 120, (1.0, 0.75, 0.48))
-    camera(sh["cam"])
+    cam = camera(sh["cam"])
+    if sh.get("dof"):
+        cam.data.dof.use_dof = True
+        cam.data.dof.focus_object = bpy.data.objects["target"]
+        cam.data.dof.aperture_fstop = sh["dof"]
     over = sh["over"]
     sc.render.resolution_x, sc.render.resolution_y = int(res[0] * over), int(res[1] * over)
     sc.render.resolution_percentage = 100
     sc.frame_start, sc.frame_end = 1, sh["n"]
     render_settings(samples, motion=sh["n"] > 1)
+    sc.view_settings.exposure = {"plan": -0.25, "ledge": -0.35, "roof": -0.35, "exterior": 0.0, "plenum": 0.1}.get(look, 0.0)
+    if name == "m9_valves":                     # the handles close a quarter turn: swap the machine, keep the pipes
+        for (vn, p, d, lever) in mep.VALVES:
+            lever.keyframe_insert("rotation_quaternion", frame=55)
+            ax = Vector(lever["stem_axis"])
+            from mathutils import Quaternion
+            lever.rotation_quaternion = Quaternion(ax, math.radians(90)) @ d.to_track_quat("Z", "Y")
+            lever.keyframe_insert("rotation_quaternion", frame=95)
 
 
 def render_settings(samples, motion):
@@ -1103,7 +1136,10 @@ def render_settings(samples, motion):
     sc.render.motion_blur_shutter = 0.5
     sc.render.use_persistent_data = True
     sc.view_settings.view_transform = "AgX"
-    sc.view_settings.look = "AgX - Medium High Contrast"
+    try:
+        sc.view_settings.look = "AgX - High Contrast"
+    except TypeError:
+        sc.view_settings.look = "AgX - Medium High Contrast"
     dev = os.environ.get("DEVICE", "CPU")
     if dev == "GPU":
         prefs = bpy.context.preferences.addons["cycles"].preferences
@@ -1127,6 +1163,22 @@ def anchors(name):
         if "fan_top" in G:
             out["fan_top"] = list(G["fan_top"])
         out["unit"] = [17.90, 11.45, 1.10]
+    if name in ("m5_ports", "m9_valves"):
+        out["pumps"] = [17.90, 11.0, 0.62]
+        for (vn, p, d, lever) in mep.VALVES:
+            out[vn] = list(p)
+    if name == "m6_plenum_v":
+        tees = [v["p"] for k, v in P.items() if k.startswith("tee:")]
+        for i, p in enumerate(sorted(tees, key=lambda q: -q.x)):
+            out[f"joint{i}"] = list(p)
+        out["bundle"] = [12.0, 6.27, ZB]
+    if name == "m6_plenum":
+        out["bundle"] = [12.0, 6.15, ZB]
+        out["trapeze"] = [13.95, 6.15, ZB - 0.06]
+    if name == "p8_cassette":
+        out["drain"] = list(P["bed4.D"]["p"] + Vector((-0.06, 0, 0)))
+        out["chw"] = list(P["bed4.S"]["p"] + Vector((-0.10, 0, 0)))
+        out["unit"] = [11.6, 7.55, FC + 0.09]
     if name == "p2_plan":
         for k in ("bed3.S", "master.S", "mbath.hw_S", "bath2.hw_S", "fcu.S"):
             if k in P:
@@ -1135,6 +1187,9 @@ def anchors(name):
             out[f"geyser{i}"] = list(p)
         out["ledge"] = [17.80, 10.6, 1.0]
         out["bundle"] = [9.5, 6.15, ZB]
+        if G.get("variant") == "vrf":
+            for i, (k, v) in enumerate(sorted(((k, v) for k, v in P.items() if k.startswith("tee:")), key=lambda kv: -kv[1]["p"].x)):
+                out[f"joint{i}"] = list(v["p"])
     if name == "p4_bath":
         out["wall"] = list(G["wet"]["mbath"][0] + Vector((0, 0, 1.95)))
         out["head"] = list(G["wet"]["mbath"][0] + Vector((0, -0.32, 2.0)))
@@ -1183,9 +1238,10 @@ def render(frame, prefix):
             return np.zeros(passes["ViewLayer.Combined.R"].shape + (len(chans),), np.float32)
         return np.stack(got, -1)
     pu, pk, pd, fx, idv = ch("pu", "X"), ch("pk", "RGB"), ch("pd", "X"), ch("fx", "RGB"), ch("id", "X")
+    dr = ch("dr", "X")
     np.savez_compressed(prefix + ".npz", pu=pu.astype(np.float16), pk=(np.clip(pk, 0, 1) * 255).astype(np.uint8),
                         pd=np.clip(pd * 127, -127, 127).astype(np.int8), fx=(np.clip(fx, 0, 1) * 255).astype(np.uint8),
-                        id=np.clip(idv * 20, 0, 255).astype(np.uint8))
+                        id=np.clip(idv * 20, 0, 255).astype(np.uint8), dr=(np.clip(dr, 0, 1) * 255).astype(np.uint8))
     return secs
 
 
