@@ -136,3 +136,15 @@ Small pieces of every scene, at full production quality (Cycles, 720p30): real 3
 (inside the ceiling) and 10; single frames with slow camera drift, wipes and pipe animations for the rest. The pipes'
 draw-in and the water flow come from data the render writes into every pixel (distance along each pipe), so they
 animate without rendering every frame. A budget guard stops the GPUs before $0.50.
+
+## Test 001 on Modal (4 Nov): what came back, what's wrong, what's fixed
+Result: `render/results/modal/film01_test_001/` (53 s sampler, 720p30, every scene; report.json has seconds and cost).
+Spent about **$0.30** of the $0.50 cap (estimate from container seconds at list prices; Modal's usage page is exact).
+| Finding | Status |
+|---|---|
+| "hot water, to the taps" label ran off the top of the frame | fixed (offset, labels clamped inside the frame) |
+| Hot pipes read brown on black insulation in the close-ups | fixed (stronger hot tint in real-look shots) |
+| Ceiling clip got 51 of 90 frames, so it froze ~1.5 s; plumbing clip 75 of 90 | fixed in the cut (clip scenes last as long as their frames); next run on L40S |
+| Frames lived only on the GitHub machine, so a re-cut meant a re-render | fixed: every frame is now kept in the Modal volume `avitor-film01-frames` |
+| Tower opener and bedroom are plain next to the rest | open: facade detail, sunset grade, bedroom styling |
+| Cool-air wisps under the cassette barely visible | open |

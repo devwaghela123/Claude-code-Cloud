@@ -6,7 +6,8 @@ Job file: {"name", "budget_usd", "res": [w, h], "samples", "groups": [{"id", "gp
            "seconds", "tasks": [[shot, first_frame, last_frame, nopipes], ...]}]}
 Each group is one container: it builds the set once (the pipe check must pass), then renders its tasks in order and
 stops by itself before its `seconds` run out. Containers shut down 2 s after their last frame. Frames stream back as
-they finish (PNG + AOV .npz + projected label anchors); a report with seconds and estimated cost is written to --out.
+they finish (PNG + AOV .npz + projected label anchors) and are also kept in the Modal volume avitor-film01-frames,
+so a later job only renders what changed; a report with seconds and estimated cost is written to --out.
 """
 import json
 import os
@@ -43,6 +44,9 @@ image = (
 )
 
 
+frames_vol = modal.Volume.from_name("avitor-film01-frames", create_if_missing=True)
+
+
 def _render_group(group, common):
     import sys
     t0 = time.time()
@@ -70,14 +74,19 @@ def _render_group(group, common):
             wall = time.time() - ts
             est = wall * 1.1 + 0.3
             log["frames"].append([tag, round(secs, 2), round(wall, 2)])
-            yield ("frame", tag, open(f"/tmp/{tag}.png", "rb").read(), open(f"/tmp/{tag}.npz", "rb").read(), anchors)
+            png, npz = open(f"/tmp/{tag}.png", "rb").read(), open(f"/tmp/{tag}.npz", "rb").read()
+            for ext, data in (("png", png), ("npz", npz), ("json", json.dumps(anchors).encode())):
+                open(f"/cache/{tag}.{ext}", "wb").write(data)       # kept on Modal: never render a frame twice
+            yield ("frame", tag, png, npz, anchors)
         if done:
             break
+    frames_vol.commit()
     log["total_s"] = round(time.time() - t0, 1)
     yield ("log", log)
 
 
-common_fn = dict(image=image, cpu=CPU, memory=MEM_GB * 1024, timeout=1500, max_containers=8, scaledown_window=2)
+common_fn = dict(image=image, cpu=CPU, memory=MEM_GB * 1024, timeout=1500, max_containers=8, scaledown_window=2,
+                 volumes={"/cache": frames_vol})
 
 
 @app.function(gpu="L4", **common_fn)

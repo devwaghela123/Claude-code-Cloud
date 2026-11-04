@@ -3,6 +3,7 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-04
+- Test 001 on Modal: all scenes rendered for ~$0.30 of $0.50; **L40S is the GPU for production** (1.2 s, $0.00075 per 720p frame); the remaining ~$0.20 is kept for round 2 after Dev's notes (Claude).
 - **Production script v6.1 final** (`docs/films/01_production_script.md`): single 4BHK, plumbing story at the core, VRF ~17%, two headline cards, Apple pacing; 14 critique fixes logged (Claude, on Dev's brief).
 - Every render is gated by the pipe check (`film/lib/mep.py`): ports at both ends, supports ≤ 1.6 m apart, no crossings, drains fall ≥ 1:100; a failed check renders nothing (Claude).
 - Flow, draw-in, heater glow and tank fill are composited from render passes (distance along the pipe network, pipe kind, direction), not re-rendered: cheaper, and the flow always runs the right way (Claude).

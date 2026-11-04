@@ -64,3 +64,14 @@ L40S ≈ 2.5–3× an RTX 4060 in Cycles (estimate; 4060 ≈ 3,100 Blender score
 
 45 fps = × 1.5 on every row. Ten GPUs cost the same as one (same GPU-hours) plus ~2–5 min start-up each; they only
 make it faster. Modal can't be driven from a cloud session (gRPC); it needs the GitHub Actions bridge (Dev's OK pending).
+
+## Measured on Modal, test 001 (4 Nov, 720p, Cycles 96 spp adaptive + OIDN, CUDA)
+| GPU | Shot | Seconds per frame | Cost per frame (GPU + 4 CPU + 12 GB) |
+|---|---|---|---|
+| L40S | hero clip, 1280 x 720 | 1.2 | $0.00075 |
+| L4 | plumbing clip, 1280 x 720 | 3.4 | $0.0010 |
+| L4 | ceiling clip, 1280 x 720 | 4.9 | $0.0015 |
+| L4 | stills, 1472 x 828 | 4.3–7.2 | $0.0013–0.0022 |
+Set build inside a container: 5–21 s. Container start ~30 s. **L40S is faster and cheaper per frame: use it.**
+Full 2:04 at 720p30 = 3,720 frames: every frame rendered on L40S ≈ **$2.8–4.2**; with drift-on-stills and cards for
+~40% of the time ≈ **$1.7–2.5**; 10 L40S containers ≈ 10–15 min. 1080p30 ≈ 2.25x the pixels ≈ $6–9.

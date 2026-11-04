@@ -53,11 +53,20 @@ jobs:
         run: |
           set -o pipefail
           modal run film/tools/modal_film01.py --job "${{ steps.pick.outputs.job }}" --out "render/out/$NAME" 2>&1 | tee render_log.txt
+      - name: Fetch every cached frame (earlier jobs too)
+        if: steps.pick.outputs.job != ''
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          mkdir -p "render/out/$NAME/all"
+          modal volume get avitor-film01-frames / "render/out/$NAME/all" --force || true
+          cp -n render/out/$NAME/frames/* "render/out/$NAME/all/" 2>/dev/null || true
       - name: Composite
         if: steps.pick.outputs.job != ''
         run: |
           mkdir -p "render/results/modal/$NAME"
-          python film/tools/prod_comp.py "render/out/$NAME/frames" "render/out/$NAME/anchors.json" \
+          python film/tools/prod_comp.py "render/out/$NAME/all" "render/out/$NAME/anchors.json" \
             "render/results/modal/$NAME/$NAME.mp4" "render/results/modal/$NAME/sheet.jpg" 2>&1 | tee comp_log.txt
       - name: Keep the report and a few full-size stills
         if: always() && steps.pick.outputs.job != ''

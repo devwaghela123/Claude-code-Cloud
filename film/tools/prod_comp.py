@@ -100,7 +100,8 @@ def pipes(d, t, k=0.85, front=None, nop=None, pulse=0.9, speed=1.1, lam=1.6, kin
     else:
         m, base, edge = cov, img, 0
     luma = img.mean(-1, keepdims=True)
-    out = base * (1 - k * m[..., None]) + col * (k * m[..., None]) * (0.55 + 0.6 * luma)
+    kk = k + (1 - k) * 0.45 * pk[..., 0] / covs if k < 0.6 else k      # black foam: hot needs more push to read orange
+    out = base * (1 - (kk * m)[..., None]) + col * (kk * m)[..., None] * (0.55 + 0.6 * luma)
     add = col * (edge[..., None] * 1.1 if front is not None else 0)
     if pulse:
         ph = np.mod((u - dirn * speed * t) / lam, 1.0)
@@ -236,7 +237,9 @@ class Type:
             return
         a = int(255 * min(alpha, 1))
         x, y = p
-        tx, ty = x + dx, y + dy
+        if not (12 < x < W - 12 and 12 < y < H - 12):
+            return
+        tx, ty = min(max(x + dx, 40), W - 40), min(max(y + dy, 40), H - 40)
         self.dr.ellipse((x - 5, y - 5, x + 5, y + 5), outline=(255, 255, 255, a), width=2)
         self.dr.line((x + (4 if dx > 0 else -4), y + (dy / abs(dy) * 4 if dy else 0), tx, ty), fill=(255, 255, 255, a), width=2)
         self.text((tx + (8 if dx > 0 else -8), ty), s, size, alpha, 500, anchor="lm" if dx > 0 else "rm")
@@ -376,7 +379,7 @@ def s06_ports(t, T):
     v, view = frame_view(img, zz, (0.5, 0.5))
     ty = Type(vignette(v))
     ty.label(to_out(view, d, "av.chw_out"), "cold water, to the rooms", fade(t, 0.5), dx=-90, dy=-120)
-    ty.label(to_out(view, d, "tk.hw_S"), "hot water, to the taps", fade(t, 1.3), dx=90, dy=-70)
+    ty.label(to_out(view, d, "tk.hw_S"), "hot water, to the taps", fade(t, 1.3), dx=110, dy=90)
     ty.text((84, H - 90), "Only water goes into your home.", 36, fade(t, 2.2))
     return ty.out()
 
@@ -476,11 +479,29 @@ TIMELINE = [(4.0, s01_mumbai), (5.0, s02_usual), (3.4, s03_heat), (3.6, s04_turn
             (4.6, s11_power), (3.4, s12_bigger), (5.6, s13_close)]
 
 
+def fit_clips():
+    """A clip scene lasts as long as its frames (plus a short settle), never a frozen second and a half."""
+    for i, (T, fn) in enumerate(TIMELINE):
+        pre = {s06_ports: "m5_ports_avitor", s08_ceiling: "m6_plenum_avitor"}.get(fn)
+        if pre:
+            n = len(tags(pre))
+            if n:
+                TIMELINE[i] = (min(T, max(2.0, n / FPS + 0.35)), fn)
+
+
 def main():
     global FR, ANC
     FR, anc, out = sys.argv[1], sys.argv[2], sys.argv[3]
     sheet = sys.argv[4] if len(sys.argv) > 4 else None
-    ANC = json.load(open(anc)) if os.path.exists(anc) else {}
+    ANC = {}
+    for j in glob.glob(os.path.join(FR, "*.json")):
+        try:
+            ANC[os.path.basename(j)[:-5]] = json.load(open(j))
+        except ValueError:
+            pass
+    if os.path.exists(anc):
+        ANC.update(json.load(open(anc)))
+    fit_clips()
     ff = os.environ.get("FFMPEG", "ffmpeg")
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     p = subprocess.Popen([ff, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
