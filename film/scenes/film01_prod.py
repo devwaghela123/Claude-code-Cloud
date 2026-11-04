@@ -1083,7 +1083,7 @@ def setup_shot(name, res=(1280, 720), samples=96, nopipes=False):
     if look == "ledge":                          # warm kitchen light through the utility door, so it isn't a void
         area("kitchen_glow", (16.0, 11.0, KC - 0.05), 1.0, 60, (1.0, 0.82, 0.62))
     if look == "cutaway":
-        area("ceiling_fill", (11.0, 8.4, SS - 0.03), 0.6, 6, (1.0, 0.92, 0.82), rot=(math.pi, 0, 0))
+        area("ceiling_fill", (11.0, 8.9, 1.2), 1.0, 10, (1.0, 0.86, 0.70), rot=(math.radians(-145), 0, 0))   # soft uplight towards the unit
     if look == "plenum":
         for (x, y) in G.get("trap_lights", []):
             area("trap_light", (x, y, CC - 0.45), 0.55, 300, (1.0, 0.90, 0.78))

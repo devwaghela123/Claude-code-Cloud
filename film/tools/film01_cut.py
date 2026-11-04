@@ -340,10 +340,14 @@ def phone_ui(t):
         y0 = 474
         col = (40, 170, 90, int(255 * btn)) if done else (*BLUE, int(255 * btn))
         dr.rounded_rectangle((sx0 + 22, y0, sx1 - 22, y0 + 54), 27, fill=col)
-        lab = "Service booked  ✓" if done else "Book service"
+        lab = "Service booked" if done else "Book service"
         f = F(18, 600)
-        tw = dr.textlength(lab, font=f)
-        dr.text(((sx0 + sx1) / 2 - tw / 2, y0 + 15), lab, font=f, fill=(255, 255, 255, int(255 * btn)))
+        tw = dr.textlength(lab, font=f) + (26 if done else 0)
+        x0t = (sx0 + sx1) / 2 - tw / 2
+        dr.text((x0t, y0 + 15), lab, font=f, fill=(255, 255, 255, int(255 * btn)))
+        if done:                                    # a drawn tick (the font has no check-mark glyph)
+            cx = x0t + tw - 12
+            dr.line((cx - 7, y0 + 28, cx - 2, y0 + 33, cx + 7, y0 + 21), fill=(255, 255, 255, int(255 * btn)), width=3)
         if done:
             dr.text((sx0 + 22, y0 + 66), "Tomorrow, 11:00", font=F(14, 500), fill=(160, 220, 180))
         tap = (t - 4.5) / 0.5
