@@ -1,0 +1,865 @@
+✓ Initialized. View run at 
+https://modal.com/apps/devwaghela44/main/ap-COJAUStD2PUR0KkyiXzG1P
+Building image im-TNwyl7SbiW3MYGMNyDuDIM
+
+=> Step 0: FROM base
+
+=> Step 1: RUN apt-get update
+Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages.diff/Index [21.8 kB]
+Ign:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages.diff/Index
+Get:6 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+Get:7 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [361 kB]
+Fetched 9421 kB in 1s (7429 kB/s)
+Reading package lists...
+
+=> Step 2: RUN apt-get install -y libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 libx11-6 libgomp1
+Reading package lists...
+Building dependency tree...
+Reading state information...
+libx11-6 is already the newest version (2:1.8.4-2+deb12u2).
+libx11-6 set to manually installed.
+libgomp1 is already the newest version (12.2.0-14+deb12u1).
+libgomp1 set to manually installed.
+The following additional packages will be installed:
+  libdrm-amdgpu1 libdrm-common libdrm-intel1 libdrm-nouveau2 libdrm-radeon1
+  libdrm2 libedit2 libegl-mesa0 libelf1 libgbm1 libgl1-mesa-dri libglapi-mesa
+  libglvnd0 libglx-mesa0 libglx0 libicu72 libllvm15 libpciaccess0
+  libsensors-config libsensors5 libwayland-client0 libwayland-server0
+  libx11-xcb1 libxcb-dri2-0 libxcb-dri3-0 libxcb-glx0 libxcb-present0
+  libxcb-randr0 libxcb-shm0 libxcb-sync1 libxcb-xfixes0 libxext6 libxml2
+  libxshmfence1 libz3-4 x11-common xkb-data
+Suggested packages:
+  pciutils lm-sensors
+The following NEW packages will be installed:
+  libdrm-amdgpu1 libdrm-common libdrm-intel1 libdrm-nouveau2 libdrm-radeon1
+  libdrm2 libedit2 libegl-mesa0 libegl1 libelf1 libgbm1 libgl1 libgl1-mesa-dri
+  libglapi-mesa libglvnd0 libglx-mesa0 libglx0 libice6 libicu72 libllvm15
+  libpciaccess0 libsensors-config libsensors5 libsm6 libwayland-client0
+  libwayland-server0 libx11-xcb1 libxcb-dri2-0 libxcb-dri3-0 libxcb-glx0
+  libxcb-present0 libxcb-randr0 libxcb-shm0 libxcb-sync1 libxcb-xfixes0
+  libxext6 libxfixes3 libxi6 libxkbcommon0 libxml2 libxrender1 libxshmfence1
+  libxxf86vm1 libz3-4 x11-common xkb-data
+0 upgraded, 46 newly installed, 0 to remove and 69 not upgraded.
+Need to get 51.3 MB of archives.
+After this operation, 221 MB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian bookworm/main amd64 libdrm-common all 2.4.114-1 [7112 B]
+Get:2 http://deb.debian.org/debian bookworm/main amd64 libdrm2 amd64 2.4.114-1+b1 [37.5 kB]
+Get:3 http://deb.debian.org/debian bookworm/main amd64 libdrm-amdgpu1 amd64 2.4.114-1+b1 [20.9 kB]
+Get:4 http://deb.debian.org/debian bookworm/main amd64 libpciaccess0 amd64 0.17-2 [51.4 kB]
+Get:5 http://deb.debian.org/debian bookworm/main amd64 libdrm-intel1 amd64 2.4.114-1+b1 [64.0 kB]
+Get:6 http://deb.debian.org/debian bookworm/main amd64 libdrm-nouveau2 amd64 2.4.114-1+b1 [19.1 kB]
+Get:7 http://deb.debian.org/debian bookworm/main amd64 libdrm-radeon1 amd64 2.4.114-1+b1 [21.8 kB]
+Get:8 http://deb.debian.org/debian bookworm/main amd64 libedit2 amd64 3.1-20221030-2 [93.0 kB]
+Get:9 http://deb.debian.org/debian bookworm/main amd64 libwayland-server0 amd64 1.21.0-1 [35.9 kB]
+Get:10 http://deb.debian.org/debian bookworm/main amd64 libgbm1 amd64 22.3.6-1+deb12u2 [38.1 kB]
+Get:11 http://deb.debian.org/debian bookworm/main amd64 libglapi-mesa amd64 22.3.6-1+deb12u2 [35.9 kB]
+Get:12 http://deb.debian.org/debian bookworm/main amd64 libwayland-client0 amd64 1.21.0-1 [28.3 kB]
+Get:13 http://deb.debian.org/debian bookworm/main amd64 libx11-xcb1 amd64 2:1.8.4-2+deb12u2 [192 kB]
+Get:14 http://deb.debian.org/debian bookworm/main amd64 libxcb-dri2-0 amd64 1.15-1 [107 kB]
+Get:15 http://deb.debian.org/debian bookworm/main amd64 libxcb-dri3-0 amd64 1.15-1 [107 kB]
+Get:16 http://deb.debian.org/debian bookworm/main amd64 libxcb-present0 amd64 1.15-1 [105 kB]
+Get:17 http://deb.debian.org/debian bookworm/main amd64 libxcb-randr0 amd64 1.15-1 [117 kB]
+Get:18 http://deb.debian.org/debian bookworm/main amd64 libxcb-sync1 amd64 1.15-1 [109 kB]
+Get:19 http://deb.debian.org/debian bookworm/main amd64 libxcb-xfixes0 amd64 1.15-1 [109 kB]
+Get:20 http://deb.debian.org/debian bookworm/main amd64 libxshmfence1 amd64 1.3-1 [8820 B]
+Get:21 http://deb.debian.org/debian bookworm/main amd64 libegl-mesa0 amd64 22.3.6-1+deb12u2 [114 kB]
+Get:22 http://deb.debian.org/debian bookworm/main amd64 libelf1 amd64 0.188-2.1 [174 kB]
+Get:23 http://deb.debian.org/debian bookworm/main amd64 libglvnd0 amd64 1.6.0-1 [51.8 kB]
+Get:24 http://deb.debian.org/debian bookworm/main amd64 libxcb-glx0 amd64 1.15-1 [122 kB]
+Get:25 http://deb.debian.org/debian bookworm/main amd64 libxcb-shm0 amd64 1.15-1 [105 kB]
+Get:26 http://deb.debian.org/debian bookworm/main amd64 libxext6 amd64 2:1.3.4-1+b1 [52.9 kB]
+Get:27 http://deb.debian.org/debian bookworm/main amd64 libxfixes3 amd64 1:6.0.0-2 [22.7 kB]
+Get:28 http://deb.debian.org/debian bookworm/main amd64 libxxf86vm1 amd64 1:1.1.4-1+b2 [20.8 kB]
+Get:29 http://deb.debian.org/debian bookworm/main amd64 libicu72 amd64 72.1-3+deb12u1 [9376 kB]
+Get:30 http://deb.debian.org/debian bookworm/main amd64 libxml2 amd64 2.9.14+dfsg-1.3~deb12u6 [689 kB]
+Get:31 http://deb.debian.org/debian bookworm/main amd64 libz3-4 amd64 4.8.12-3.1 [7216 kB]
+Get:32 http://deb.debian.org/debian bookworm/main amd64 libllvm15 amd64 1:15.0.6-4+b1 [23.1 MB]
+Get:33 http://deb.debian.org/debian bookworm/main amd64 libsensors-config all 1:3.6.0-7.1 [14.3 kB]
+Get:34 http://deb.debian.org/debian bookworm/main amd64 libsensors5 amd64 1:3.6.0-7.1 [34.2 kB]
+Get:35 http://deb.debian.org/debian bookworm/main amd64 libgl1-mesa-dri amd64 22.3.6-1+deb12u2 [7240 kB]
+Get:36 http://deb.debian.org/debian bookworm/main amd64 libglx-mesa0 amd64 22.3.6-1+deb12u2 [148 kB]
+Get:37 http://deb.debian.org/debian bookworm/main amd64 libglx0 amd64 1.6.0-1 [34.4 kB]
+Get:38 http://deb.debian.org/debian bookworm/main amd64 libgl1 amd64 1.6.0-1 [88.4 kB]
+Get:39 http://deb.debian.org/debian bookworm/main amd64 x11-common all 1:7.7+23 [252 kB]
+Get:40 http://deb.debian.org/debian bookworm/main amd64 libice6 amd64 2:1.0.10-1 [58.5 kB]
+Get:41 http://deb.debian.org/debian bookworm/main amd64 libsm6 amd64 2:1.2.3-1 [35.1 kB]
+Get:42 http://deb.debian.org/debian bookworm/main amd64 libxi6 amd64 2:1.8-1+b1 [84.2 kB]
+Get:43 http://deb.debian.org/debian bookworm/main amd64 xkb-data all 2.35.1-1 [764 kB]
+Get:44 http://deb.debian.org/debian bookworm/main amd64 libxkbcommon0 amd64 1.5.0-1 [106 kB]
+Get:45 http://deb.debian.org/debian bookworm/main amd64 libxrender1 amd64 1:0.9.10-1.1 [33.2 kB]
+Get:46 http://deb.debian.org/debian bookworm/main amd64 libegl1 amd64 1.6.0-1 [33.7 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 51.3 MB in 0s (136 MB/s)
+Selecting previously unselected package libdrm-common.
+(Reading database ... 
+[1A(Reading database ... 5%
+[1A(Reading database ... 10%
+[1A(Reading database ... 15%
+[1A(Reading database ... 20%
+[1A(Reading database ... 25%
+[1A(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%
+[1A(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%
+[1A(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%
+[1A(Reading database ... 75%(Reading database ... 80%
+[1A(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%
+[1A(Reading database ... 100%(Reading database ... 16446 files and directories currently installed.)
+Preparing to unpack .../00-libdrm-common_2.4.114-1_all.deb ...
+Unpacking libdrm-common (2.4.114-1) ...
+Selecting previously unselected package libdrm2:amd64.
+Preparing to unpack .../01-libdrm2_2.4.114-1+b1_amd64.deb ...
+Unpacking libdrm2:amd64 (2.4.114-1+b1) ...
+Selecting previously unselected package libdrm-amdgpu1:amd64.
+Preparing to unpack .../02-libdrm-amdgpu1_2.4.114-1+b1_amd64.deb ...
+Unpacking libdrm-amdgpu1:amd64 (2.4.114-1+b1) ...
+Selecting previously unselected package libpciaccess0:amd64.
+Preparing to unpack .../03-libpciaccess0_0.17-2_amd64.deb ...
+Unpacking libpciaccess0:amd64 (0.17-2) ...
+Selecting previously unselected package libdrm-intel1:amd64.
+Preparing to unpack .../04-libdrm-intel1_2.4.114-1+b1_amd64.deb ...
+Unpacking libdrm-intel1:amd64 (2.4.114-1+b1) ...
+Selecting previously unselected package libdrm-nouveau2:amd64.
+Preparing to unpack .../05-libdrm-nouveau2_2.4.114-1+b1_amd64.deb ...
+Unpacking libdrm-nouveau2:amd64 (2.4.114-1+b1) ...
+Selecting previously unselected package libdrm-radeon1:amd64.
+Preparing to unpack .../06-libdrm-radeon1_2.4.114-1+b1_amd64.deb ...
+Unpacking libdrm-radeon1:amd64 (2.4.114-1+b1) ...
+Selecting previously unselected package libedit2:amd64.
+Preparing to unpack .../07-libedit2_3.1-20221030-2_amd64.deb ...
+Unpacking libedit2:amd64 (3.1-20221030-2) ...
+Selecting previously unselected package libwayland-server0:amd64.
+Preparing to unpack .../08-libwayland-server0_1.21.0-1_amd64.deb ...
+Unpacking libwayland-server0:amd64 (1.21.0-1) ...
+Selecting previously unselected package libgbm1:amd64.
+Preparing to unpack .../09-libgbm1_22.3.6-1+deb12u2_amd64.deb ...
+Unpacking libgbm1:amd64 (22.3.6-1+deb12u2) ...
+Selecting previously unselected package libglapi-mesa:amd64.
+Preparing to unpack .../10-libglapi-mesa_22.3.6-1+deb12u2_amd64.deb ...
+Unpacking libglapi-mesa:amd64 (22.3.6-1+deb12u2) ...
+Selecting previously unselected package libwayland-client0:amd64.
+Preparing to unpack .../11-libwayland-client0_1.21.0-1_amd64.deb ...
+Unpacking libwayland-client0:amd64 (1.21.0-1) ...
+Selecting previously unselected package libx11-xcb1:amd64.
+Preparing to unpack .../12-libx11-xcb1_2%3a1.8.4-2+deb12u2_amd64.deb ...
+Unpacking libx11-xcb1:amd64 (2:1.8.4-2+deb12u2) ...
+Selecting previously unselected package libxcb-dri2-0:amd64.
+Preparing to unpack .../13-libxcb-dri2-0_1.15-1_amd64.deb ...
+Unpacking libxcb-dri2-0:amd64 (1.15-1) ...
+Selecting previously unselected package libxcb-dri3-0:amd64.
+Preparing to unpack .../14-libxcb-dri3-0_1.15-1_amd64.deb ...
+Unpacking libxcb-dri3-0:amd64 (1.15-1) ...
+Selecting previously unselected package libxcb-present0:amd64.
+Preparing to unpack .../15-libxcb-present0_1.15-1_amd64.deb ...
+Unpacking libxcb-present0:amd64 (1.15-1) ...
+Selecting previously unselected package libxcb-randr0:amd64.
+Preparing to unpack .../16-libxcb-randr0_1.15-1_amd64.deb ...
+Unpacking libxcb-randr0:amd64 (1.15-1) ...
+Selecting previously unselected package libxcb-sync1:amd64.
+Preparing to unpack .../17-libxcb-sync1_1.15-1_amd64.deb ...
+Unpacking libxcb-sync1:amd64 (1.15-1) ...
+Selecting previously unselected package libxcb-xfixes0:amd64.
+Preparing to unpack .../18-libxcb-xfixes0_1.15-1_amd64.deb ...
+Unpacking libxcb-xfixes0:amd64 (1.15-1) ...
+Selecting previously unselected package libxshmfence1:amd64.
+Preparing to unpack .../19-libxshmfence1_1.3-1_amd64.deb ...
+Unpacking libxshmfence1:amd64 (1.3-1) ...
+Selecting previously unselected package libegl-mesa0:amd64.
+Preparing to unpack .../20-libegl-mesa0_22.3.6-1+deb12u2_amd64.deb ...
+Unpacking libegl-mesa0:amd64 (22.3.6-1+deb12u2) ...
+Selecting previously unselected package libelf1:amd64.
+Preparing to unpack .../21-libelf1_0.188-2.1_amd64.deb ...
+Unpacking libelf1:amd64 (0.188-2.1) ...
+Selecting previously unselected package libglvnd0:amd64.
+Preparing to unpack .../22-libglvnd0_1.6.0-1_amd64.deb ...
+Unpacking libglvnd0:amd64 (1.6.0-1) ...
+Selecting previously unselected package libxcb-glx0:amd64.
+Preparing to unpack .../23-libxcb-glx0_1.15-1_amd64.deb ...
+Unpacking libxcb-glx0:amd64 (1.15-1) ...
+Selecting previously unselected package libxcb-shm0:amd64.
+Preparing to unpack .../24-libxcb-shm0_1.15-1_amd64.deb ...
+Unpacking libxcb-shm0:amd64 (1.15-1) ...
+Selecting previously unselected package libxext6:amd64.
+Preparing to unpack .../25-libxext6_2%3a1.3.4-1+b1_amd64.deb ...
+Unpacking libxext6:amd64 (2:1.3.4-1+b1) ...
+Selecting previously unselected package libxfixes3:amd64.
+Preparing to unpack .../26-libxfixes3_1%3a6.0.0-2_amd64.deb ...
+Unpacking libxfixes3:amd64 (1:6.0.0-2) ...
+Selecting previously unselected package libxxf86vm1:amd64.
+Preparing to unpack .../27-libxxf86vm1_1%3a1.1.4-1+b2_amd64.deb ...
+Unpacking libxxf86vm1:amd64 (1:1.1.4-1+b2) ...
+Selecting previously unselected package libicu72:amd64.
+Preparing to unpack .../28-libicu72_72.1-3+deb12u1_amd64.deb ...
+Unpacking libicu72:amd64 (72.1-3+deb12u1) ...
+Selecting previously unselected package libxml2:amd64.
+Preparing to unpack .../29-libxml2_2.9.14+dfsg-1.3~deb12u6_amd64.deb ...
+Unpacking libxml2:amd64 (2.9.14+dfsg-1.3~deb12u6) ...
+Selecting previously unselected package libz3-4:amd64.
+Preparing to unpack .../30-libz3-4_4.8.12-3.1_amd64.deb ...
+Unpacking libz3-4:amd64 (4.8.12-3.1) ...
+Selecting previously unselected package libllvm15:amd64.
+Preparing to unpack .../31-libllvm15_1%3a15.0.6-4+b1_amd64.deb ...
+Unpacking libllvm15:amd64 (1:15.0.6-4+b1) ...
+Selecting previously unselected package libsensors-config.
+Preparing to unpack .../32-libsensors-config_1%3a3.6.0-7.1_all.deb ...
+Unpacking libsensors-config (1:3.6.0-7.1) ...
+Selecting previously unselected package libsensors5:amd64.
+Preparing to unpack .../33-libsensors5_1%3a3.6.0-7.1_amd64.deb ...
+Unpacking libsensors5:amd64 (1:3.6.0-7.1) ...
+Selecting previously unselected package libgl1-mesa-dri:amd64.
+Preparing to unpack .../34-libgl1-mesa-dri_22.3.6-1+deb12u2_amd64.deb ...
+Unpacking libgl1-mesa-dri:amd64 (22.3.6-1+deb12u2) ...
+Selecting previously unselected package libglx-mesa0:amd64.
+Preparing to unpack .../35-libglx-mesa0_22.3.6-1+deb12u2_amd64.deb ...
+Unpacking libglx-mesa0:amd64 (22.3.6-1+deb12u2) ...
+Selecting previously unselected package libglx0:amd64.
+Preparing to unpack .../36-libglx0_1.6.0-1_amd64.deb ...
+Unpacking libglx0:amd64 (1.6.0-1) ...
+Selecting previously unselected package libgl1:amd64.
+Preparing to unpack .../37-libgl1_1.6.0-1_amd64.deb ...
+Unpacking libgl1:amd64 (1.6.0-1) ...
+Selecting previously unselected package x11-common.
+Preparing to unpack .../38-x11-common_1%3a7.7+23_all.deb ...
+Unpacking x11-common (1:7.7+23) ...
+Selecting previously unselected package libice6:amd64.
+Preparing to unpack .../39-libice6_2%3a1.0.10-1_amd64.deb ...
+Unpacking libice6:amd64 (2:1.0.10-1) ...
+Selecting previously unselected package libsm6:amd64.
+Preparing to unpack .../40-libsm6_2%3a1.2.3-1_amd64.deb ...
+Unpacking libsm6:amd64 (2:1.2.3-1) ...
+Selecting previously unselected package libxi6:amd64.
+Preparing to unpack .../41-libxi6_2%3a1.8-1+b1_amd64.deb ...
+Unpacking libxi6:amd64 (2:1.8-1+b1) ...
+Selecting previously unselected package xkb-data.
+Preparing to unpack .../42-xkb-data_2.35.1-1_all.deb ...
+Unpacking xkb-data (2.35.1-1) ...
+Selecting previously unselected package libxkbcommon0:amd64.
+Preparing to unpack .../43-libxkbcommon0_1.5.0-1_amd64.deb ...
+Unpacking libxkbcommon0:amd64 (1.5.0-1) ...
+Selecting previously unselected package libxrender1:amd64.
+Preparing to unpack .../44-libxrender1_1%3a0.9.10-1.1_amd64.deb ...
+Unpacking libxrender1:amd64 (1:0.9.10-1.1) ...
+Selecting previously unselected package libegl1:amd64.
+Preparing to unpack .../45-libegl1_1.6.0-1_amd64.deb ...
+Unpacking libegl1:amd64 (1.6.0-1) ...
+Setting up libxcb-dri3-0:amd64 (1.15-1) ...
+Setting up libwayland-server0:amd64 (1.21.0-1) ...
+Setting up libx11-xcb1:amd64 (2:1.8.4-2+deb12u2) ...
+Setting up libpciaccess0:amd64 (0.17-2) ...
+Setting up libicu72:amd64 (72.1-3+deb12u1) ...
+Setting up libxcb-xfixes0:amd64 (1.15-1) ...
+Setting up libxrender1:amd64 (1:0.9.10-1.1) ...
+Setting up libglvnd0:amd64 (1.6.0-1) ...
+Setting up libxcb-glx0:amd64 (1.15-1) ...
+Setting up libedit2:amd64 (3.1-20221030-2) ...
+Setting up x11-common (1:7.7+23) ...
+invoke-rc.d: could not determine current runlevel
+invoke-rc.d: policy-rc.d denied execution of restart.
+Setting up libsensors-config (1:3.6.0-7.1) ...
+Setting up libxext6:amd64 (2:1.3.4-1+b1) ...
+Setting up xkb-data (2.35.1-1) ...
+Setting up libxcb-shm0:amd64 (1.15-1) ...
+Setting up libxxf86vm1:amd64 (1:1.1.4-1+b2) ...
+Setting up libxcb-present0:amd64 (1.15-1) ...
+Setting up libz3-4:amd64 (4.8.12-3.1) ...
+Setting up libxfixes3:amd64 (1:6.0.0-2) ...
+Setting up libxcb-sync1:amd64 (1.15-1) ...
+Setting up libsensors5:amd64 (1:3.6.0-7.1) ...
+Setting up libglapi-mesa:amd64 (22.3.6-1+deb12u2) ...
+Setting up libxcb-dri2-0:amd64 (1.15-1) ...
+Setting up libxshmfence1:amd64 (1.3-1) ...
+Setting up libxcb-randr0:amd64 (1.15-1) ...
+Setting up libdrm-common (2.4.114-1) ...
+Setting up libelf1:amd64 (0.188-2.1) ...
+Setting up libxml2:amd64 (2.9.14+dfsg-1.3~deb12u6) ...
+Setting up libxkbcommon0:amd64 (1.5.0-1) ...
+Setting up libwayland-client0:amd64 (1.21.0-1) ...
+Setting up libice6:amd64 (2:1.0.10-1) ...
+Setting up libxi6:amd64 (2:1.8-1+b1) ...
+Setting up libdrm2:amd64 (2.4.114-1+b1) ...
+Setting up libllvm15:amd64 (1:15.0.6-4+b1) ...
+Setting up libsm6:amd64 (2:1.2.3-1) ...
+Setting up libdrm-amdgpu1:amd64 (2.4.114-1+b1) ...
+Setting up libdrm-nouveau2:amd64 (2.4.114-1+b1) ...
+Setting up libgbm1:amd64 (22.3.6-1+deb12u2) ...
+Setting up libdrm-radeon1:amd64 (2.4.114-1+b1) ...
+Setting up libdrm-intel1:amd64 (2.4.114-1+b1) ...
+Setting up libgl1-mesa-dri:amd64 (22.3.6-1+deb12u2) ...
+Setting up libegl-mesa0:amd64 (22.3.6-1+deb12u2) ...
+Setting up libegl1:amd64 (1.6.0-1) ...
+Setting up libglx-mesa0:amd64 (22.3.6-1+deb12u2) ...
+Setting up libglx0:amd64 (1.6.0-1) ...
+Setting up libgl1:amd64 (1.6.0-1) ...
+Processing triggers for libc-bin (2.36-9+deb12u10) ...
+Saving image...
+Image saved, took 3.08s
+
+Built image im-TNwyl7SbiW3MYGMNyDuDIM in 15.96s
+
+
+Building image im-8DrJSrq4W1V81SQ77GZdLf
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install OpenEXR bpy==5.2.2 numpy
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting OpenEXR
+  Downloading http://pypi-mirror.modal.local:5555/simple/openexr/openexr-3.5.3-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (10 kB)
+Collecting bpy==5.2.2
+  Downloading http://pypi-mirror.modal.local:5555/simple/bpy/bpy-5.2.2-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (2.0 kB)
+Collecting numpy
+  Downloading http://pypi-mirror.modal.local:5555/simple/numpy/numpy-2.5.4-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting cattrs (from bpy==5.2.2)
+  Downloading http://pypi-mirror.modal.local:5555/simple/cattrs/cattrs-26.2.1-py3-none-any.whl.metadata (8.5 kB)
+Collecting cython (from bpy==5.2.2)
+  Downloading http://pypi-mirror.modal.local:5555/simple/cython/cython-3.3.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (13 kB)
+Collecting requests (from bpy==5.2.2)
+  Downloading http://pypi-mirror.modal.local:5555/simple/requests/requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting zstandard (from bpy==5.2.2)
+  Downloading http://pypi-mirror.modal.local:5555/simple/zstandard/zstandard-0.25.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.3 kB)
+Collecting attrs>=25.4.0 (from cattrs->bpy==5.2.2)
+  Downloading http://pypi-mirror.modal.local:5555/simple/attrs/attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting typing-extensions>=4.14.0 (from cattrs->bpy==5.2.2)
+  Downloading http://pypi-mirror.modal.local:5555/simple/typing-extensions/typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting charset_normalizer<4,>=2 (from requests->bpy==5.2.2)
+  Downloading http://pypi-mirror.modal.local:5555/simple/charset-normalizer/charset_normalizer-3.5.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (46 kB)
+Collecting idna<4,>=2.5 (from requests->bpy==5.2.2)
+  Downloading http://pypi-mirror.modal.local:5555/simple/idna/idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests->bpy==5.2.2)
+  Downloading http://pypi-mirror.modal.local:5555/simple/urllib3/urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests->bpy==5.2.2)
+  Downloading http://pypi-mirror.modal.local:5555/simple/certifi/certifi-2026.10.23-py3-none-any.whl.metadata (2.5 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/bpy/bpy-5.2.2-cp313-cp313-manylinux_2_28_x86_64.whl (401.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 401.7/401.7 MB 210.2 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/numpy/numpy-2.5.4-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.7/16.7 MB 846.7 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/openexr/openexr-3.5.3-cp313-cp313-manylinux_2_28_x86_64.whl (1.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 438.1 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/cattrs/cattrs-26.2.1-py3-none-any.whl (74 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/attrs/attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/typing-extensions/typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/cython/cython-3.3.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 313.5 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/requests/requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/charset-normalizer/charset_normalizer-3.5.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (254 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/idna/idna-3.20-py3-none-any.whl (69 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/urllib3/urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/certifi/certifi-2026.10.23-py3-none-any.whl (135 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/zstandard/zstandard-0.25.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 606.8 MB/s eta 0:00:00
+Installing collected packages: zstandard, urllib3, typing-extensions, numpy, idna, cython, charset_normalizer, certifi, attrs, requests, OpenEXR, cattrs, bpy
+
+Successfully installed OpenEXR-3.5.3 attrs-26.1.0 bpy-5.2.2 cattrs-26.2.1 certifi-2026.10.23 charset_normalizer-3.5.2 cython-3.3.1 idna-3.20 numpy-2.5.4 requests-2.34.2 typing-extensions-4.16.0 urllib3-2.8.0 zstandard-0.25.0
+
+[notice] A new release of pip is available: 25.1.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 1.33s
+
+Built image im-8DrJSrq4W1V81SQ77GZdLf in 13.10s
+
+
+Building image im-Ts4R20he6KtvSmnaEMVfIJ
+
+=> Step 0: FROM base
+
+=> Step 1: ENV ASSETS=/assets
+Saving image...
+Image saved, took 7.13s
+
+Built image im-Ts4R20he6KtvSmnaEMVfIJ in 7.78s
+
+
+Building image im-mCol76OvefQB6RU1thVV8W
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 2.52s
+
+Built image im-mCol76OvefQB6RU1thVV8W in 4.02s
+
+
+Building image im-oVtKvmncpgqtGocwWtJuT8
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python /root/fetch_assets.py ph_model sofa_02 1k
+/assets/models/sofa_02/sofa_02_1k.blend
+
+=> Step 2: RUN python /root/fetch_assets.py ph_model modern_arm_chair_01 1k
+/assets/models/modern_arm_chair_01/modern_arm_chair_01_1k.blend
+
+=> Step 3: RUN python /root/fetch_assets.py ph_model modern_coffee_table_01 1k
+/assets/models/modern_coffee_table_01/modern_coffee_table_01_1k.blend
+
+=> Step 4: RUN python /root/fetch_assets.py ph_model dining_table 1k
+/assets/models/dining_table/dining_table_1k.blend
+
+=> Step 5: RUN python /root/fetch_assets.py ph_model dining_chair_02 1k
+/assets/models/dining_chair_02/dining_chair_02_1k.blend
+
+=> Step 6: RUN python /root/fetch_assets.py ph_model potted_plant_02 1k
+/assets/models/potted_plant_02/potted_plant_02_1k.blend
+
+=> Step 7: RUN python /root/fetch_assets.py ph_model potted_plant_04 1k
+/assets/models/potted_plant_04/potted_plant_04_1k.blend
+
+=> Step 8: RUN python /root/fetch_assets.py ph_model side_table_01 1k
+/assets/models/side_table_01/side_table_01_1k.blend
+
+=> Step 9: RUN python /root/fetch_assets.py ph_model ceramic_vase_02 1k
+/assets/models/ceramic_vase_02/ceramic_vase_02_1k.blend
+
+=> Step 10: RUN python /root/fetch_assets.py ph_tex marble_01 1k
+/assets/tex/marble_01/marble_01_1k.blend
+
+=> Step 11: RUN python /root/fetch_assets.py ph_tex herringbone_parquet 1k
+/assets/tex/herringbone_parquet/herringbone_parquet_1k.blend
+
+=> Step 12: RUN python /root/fetch_assets.py ph_tex large_floor_tiles_02 1k
+/assets/tex/large_floor_tiles_02/large_floor_tiles_02_1k.blend
+
+=> Step 13: RUN python /root/fetch_assets.py ph_tex fabric_pattern_07 1k
+/assets/tex/fabric_pattern_07/fabric_pattern_07_1k.blend
+
+=> Step 14: RUN python /root/fetch_assets.py ph_hdri qwantani_late_afternoon_puresky 2k
+/assets/hdri/qwantani_late_afternoon_puresky_2k.hdr
+
+=> Step 15: RUN python /root/fetch_assets.py ph_hdri qwantani_dusk_2_puresky 2k
+/assets/hdri/qwantani_dusk_2_puresky_2k.hdr
+Saving image...
+Image saved, took 1.75s
+
+Built image im-oVtKvmncpgqtGocwWtJuT8 in 12.76s
+
+
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/tools/modal_film0
+│   1.py
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/materials/08_brand/log
+│   os_black
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/lib
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/scenes
+├── ✓ Uploaded film/tools/fetch_assets.py
+├── ✓ Created Function render_l4.
+└── ✓ Created Function render_l40s.
+planned worst case $0.469 (budget $0.5)
+00:00.146  system.path      | WARNING Could not get a list of mounted file-systems
+MEP CHECK: 24 runs, 48 ports, 66 supports, 0 problems
+00:11.668  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:00.082  system.path      | WARNING Could not get a list of mounted file-systems
+00:16.614  render           | Saved: '/tmp/p2_plan_avitor_001.exr'
+[avitor_stills] p2_plan_avitor_001
+MEP CHECK: 24 runs, 48 ports, 66 supports, 0 problems
+00:06.012  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:08.279  render           | Saved: '/tmp/m10_hero_avitor_001.exr'
+00:09.573  render           | Saved: '/tmp/m10_hero_avitor_002.exr'
+00:22.474  render           | Saved: '/tmp/p2_plan_avitor_np_001.exr'
+[hero_clip_l40s] m10_hero_avitor_001
+[hero_clip_l40s] m10_hero_avitor_002
+[avitor_stills] p2_plan_avitor_np_001
+00:10.747  render           | Saved: '/tmp/m10_hero_avitor_003.exr'
+[hero_clip_l40s] m10_hero_avitor_003
+00:11.930  render           | Saved: '/tmp/m10_hero_avitor_004.exr'
+[hero_clip_l40s] m10_hero_avitor_004
+00:13.132  render           | Saved: '/tmp/m10_hero_avitor_005.exr'
+[hero_clip_l40s] m10_hero_avitor_005
+00:14.309  render           | Saved: '/tmp/m10_hero_avitor_006.exr'
+[hero_clip_l40s] m10_hero_avitor_006
+00:27.906  render           | Saved: '/tmp/p3_corner_avitor_001.exr'
+00:15.466  render           | Saved: '/tmp/m10_hero_avitor_007.exr'
+[hero_clip_l40s] m10_hero_avitor_007
+[avitor_stills] p3_corner_avitor_001
+00:16.624  render           | Saved: '/tmp/m10_hero_avitor_008.exr'
+[hero_clip_l40s] m10_hero_avitor_008
+00:17.775  render           | Saved: '/tmp/m10_hero_avitor_009.exr'
+[hero_clip_l40s] m10_hero_avitor_009
+00:18.939  render           | Saved: '/tmp/m10_hero_avitor_010.exr'
+[hero_clip_l40s] m10_hero_avitor_010
+00:20.095  render           | Saved: '/tmp/m10_hero_avitor_011.exr'
+[hero_clip_l40s] m10_hero_avitor_011
+00:21.248  render           | Saved: '/tmp/m10_hero_avitor_012.exr'
+[hero_clip_l40s] m10_hero_avitor_012
+00:22.395  render           | Saved: '/tmp/m10_hero_avitor_013.exr'
+[hero_clip_l40s] m10_hero_avitor_013
+00:23.561  render           | Saved: '/tmp/m10_hero_avitor_014.exr'
+[hero_clip_l40s] m10_hero_avitor_014
+00:24.725  render           | Saved: '/tmp/m10_hero_avitor_015.exr'
+[hero_clip_l40s] m10_hero_avitor_015
+00:37.697  render           | Saved: '/tmp/p4_bath_avitor_001.exr'
+[avitor_stills] p4_bath_avitor_001
+00:25.899  render           | Saved: '/tmp/m10_hero_avitor_016.exr'
+[hero_clip_l40s] m10_hero_avitor_016
+00:27.063  render           | Saved: '/tmp/m10_hero_avitor_017.exr'
+[hero_clip_l40s] m10_hero_avitor_017
+00:28.236  render           | Saved: '/tmp/m10_hero_avitor_018.exr'
+[hero_clip_l40s] m10_hero_avitor_018
+00:29.407  render           | Saved: '/tmp/m10_hero_avitor_019.exr'
+[hero_clip_l40s] m10_hero_avitor_019
+00:30.577  render           | Saved: '/tmp/m10_hero_avitor_020.exr'
+[hero_clip_l40s] m10_hero_avitor_020
+00:31.772  render           | Saved: '/tmp/m10_hero_avitor_021.exr'
+[hero_clip_l40s] m10_hero_avitor_021
+00:32.949  render           | Saved: '/tmp/m10_hero_avitor_022.exr'
+[hero_clip_l40s] m10_hero_avitor_022
+00:34.133  render           | Saved: '/tmp/m10_hero_avitor_023.exr'
+[hero_clip_l40s] m10_hero_avitor_023
+00:47.746  render           | Saved: '/tmp/p7_bed_avitor_001.exr'
+00:35.328  render           | Saved: '/tmp/m10_hero_avitor_024.exr'
+[hero_clip_l40s] m10_hero_avitor_024
+[avitor_stills] p7_bed_avitor_001
+00:36.500  render           | Saved: '/tmp/m10_hero_avitor_025.exr'
+[hero_clip_l40s] m10_hero_avitor_025
+00:37.673  render           | Saved: '/tmp/m10_hero_avitor_026.exr'
+[hero_clip_l40s] m10_hero_avitor_026
+00:38.842  render           | Saved: '/tmp/m10_hero_avitor_027.exr'
+[hero_clip_l40s] m10_hero_avitor_027
+00:40.000  render           | Saved: '/tmp/m10_hero_avitor_028.exr'
+[hero_clip_l40s] m10_hero_avitor_028
+00:41.174  render           | Saved: '/tmp/m10_hero_avitor_029.exr'
+[hero_clip_l40s] m10_hero_avitor_029
+00:54.160  render           | Saved: '/tmp/p1_tower_avitor_001.exr'
+[avitor_stills] p1_tower_avitor_001
+00:42.347  render           | Saved: '/tmp/m10_hero_avitor_030.exr'
+[hero_clip_l40s] m10_hero_avitor_030
+00:43.519  render           | Saved: '/tmp/m10_hero_avitor_031.exr'
+[hero_clip_l40s] m10_hero_avitor_031
+00:44.720  render           | Saved: '/tmp/m10_hero_avitor_032.exr'
+[hero_clip_l40s] m10_hero_avitor_032
+00:45.892  render           | Saved: '/tmp/m10_hero_avitor_033.exr'
+[hero_clip_l40s] m10_hero_avitor_033
+00:47.068  render           | Saved: '/tmp/m10_hero_avitor_034.exr'
+[hero_clip_l40s] m10_hero_avitor_034
+00:48.260  render           | Saved: '/tmp/m10_hero_avitor_035.exr'
+[hero_clip_l40s] m10_hero_avitor_035
+00:49.437  render           | Saved: '/tmp/m10_hero_avitor_036.exr'
+[hero_clip_l40s] m10_hero_avitor_036
+00:50.606  render           | Saved: '/tmp/m10_hero_avitor_037.exr'
+[hero_clip_l40s] m10_hero_avitor_037
+00:51.797  render           | Saved: '/tmp/m10_hero_avitor_038.exr'
+[hero_clip_l40s] m10_hero_avitor_038
+00:52.972  render           | Saved: '/tmp/m10_hero_avitor_039.exr'
+[hero_clip_l40s] m10_hero_avitor_039
+MEP CHECK: 24 runs, 48 ports, 66 supports, 0 problems
+00:54.149  render           | Saved: '/tmp/m10_hero_avitor_040.exr'
+[hero_clip_l40s] m10_hero_avitor_040
+00:55.320  render           | Saved: '/tmp/m10_hero_avitor_041.exr'
+[hero_clip_l40s] m10_hero_avitor_041
+00:56.510  render           | Saved: '/tmp/m10_hero_avitor_042.exr'
+[hero_clip_l40s] m10_hero_avitor_042
+00:57.703  render           | Saved: '/tmp/m10_hero_avitor_043.exr'
+[hero_clip_l40s] m10_hero_avitor_043
+00:58.888  render           | Saved: '/tmp/m10_hero_avitor_044.exr'
+[hero_clip_l40s] m10_hero_avitor_044
+01:00.078  render           | Saved: '/tmp/m10_hero_avitor_045.exr'
+[hero_clip_l40s] m10_hero_avitor_045
+01:13.332  render           | Saved: '/tmp/m6_plenum_avitor_001.exr'
+[ceiling_clip] m6_plenum_avitor_001
+01:01.272  render           | Saved: '/tmp/m10_hero_avitor_046.exr'
+[hero_clip_l40s] m10_hero_avitor_046
+01:02.477  render           | Saved: '/tmp/m10_hero_avitor_047.exr'
+[hero_clip_l40s] m10_hero_avitor_047
+01:03.680  render           | Saved: '/tmp/m10_hero_avitor_048.exr'
+[hero_clip_l40s] m10_hero_avitor_048
+01:04.858  render           | Saved: '/tmp/m10_hero_avitor_049.exr'
+[hero_clip_l40s] m10_hero_avitor_049
+01:18.067  render           | Saved: '/tmp/m6_plenum_avitor_002.exr'
+[ceiling_clip] m6_plenum_avitor_002
+01:06.032  render           | Saved: '/tmp/m10_hero_avitor_050.exr'
+[hero_clip_l40s] m10_hero_avitor_050
+01:07.211  render           | Saved: '/tmp/m10_hero_avitor_051.exr'
+[hero_clip_l40s] m10_hero_avitor_051
+01:08.408  render           | Saved: '/tmp/m10_hero_avitor_052.exr'
+[hero_clip_l40s] m10_hero_avitor_052
+01:09.621  render           | Saved: '/tmp/m10_hero_avitor_053.exr'
+[hero_clip_l40s] m10_hero_avitor_053
+01:22.831  render           | Saved: '/tmp/m6_plenum_avitor_003.exr'
+[ceiling_clip] m6_plenum_avitor_003
+01:10.804  render           | Saved: '/tmp/m10_hero_avitor_054.exr'
+[hero_clip_l40s] m10_hero_avitor_054
+01:11.992  render           | Saved: '/tmp/m10_hero_avitor_055.exr'
+[hero_clip_l40s] m10_hero_avitor_055
+01:13.195  render           | Saved: '/tmp/m10_hero_avitor_056.exr'
+[hero_clip_l40s] m10_hero_avitor_056
+01:14.397  render           | Saved: '/tmp/m10_hero_avitor_057.exr'
+[hero_clip_l40s] m10_hero_avitor_057
+01:27.629  render           | Saved: '/tmp/m6_plenum_avitor_004.exr'
+[ceiling_clip] m6_plenum_avitor_004
+01:15.578  render           | Saved: '/tmp/m10_hero_avitor_058.exr'
+[hero_clip_l40s] m10_hero_avitor_058
+01:16.749  render           | Saved: '/tmp/m10_hero_avitor_059.exr'
+[hero_clip_l40s] m10_hero_avitor_059
+01:17.969  render           | Saved: '/tmp/m10_hero_avitor_060.exr'
+[hero_clip_l40s] m10_hero_avitor_060
+01:32.425  render           | Saved: '/tmp/m6_plenum_avitor_005.exr'
+[ceiling_clip] m6_plenum_avitor_005
+01:37.216  render           | Saved: '/tmp/m6_plenum_avitor_006.exr'
+[ceiling_clip] m6_plenum_avitor_006
+01:41.981  render           | Saved: '/tmp/m6_plenum_avitor_007.exr'
+[ceiling_clip] m6_plenum_avitor_007
+01:46.743  render           | Saved: '/tmp/m6_plenum_avitor_008.exr'
+[ceiling_clip] m6_plenum_avitor_008
+01:51.509  render           | Saved: '/tmp/m6_plenum_avitor_009.exr'
+[ceiling_clip] m6_plenum_avitor_009
+01:56.253  render           | Saved: '/tmp/m6_plenum_avitor_010.exr'
+[ceiling_clip] m6_plenum_avitor_010
+02:00.999  render           | Saved: '/tmp/m6_plenum_avitor_011.exr'
+[ceiling_clip] m6_plenum_avitor_011
+02:05.745  render           | Saved: '/tmp/m6_plenum_avitor_012.exr'
+[ceiling_clip] m6_plenum_avitor_012
+02:10.486  render           | Saved: '/tmp/m6_plenum_avitor_013.exr'
+[ceiling_clip] m6_plenum_avitor_013
+02:15.209  render           | Saved: '/tmp/m6_plenum_avitor_014.exr'
+[ceiling_clip] m6_plenum_avitor_014
+02:19.935  render           | Saved: '/tmp/m6_plenum_avitor_015.exr'
+[ceiling_clip] m6_plenum_avitor_015
+02:24.680  render           | Saved: '/tmp/m6_plenum_avitor_016.exr'
+[ceiling_clip] m6_plenum_avitor_016
+02:29.416  render           | Saved: '/tmp/m6_plenum_avitor_017.exr'
+[ceiling_clip] m6_plenum_avitor_017
+02:34.164  render           | Saved: '/tmp/m6_plenum_avitor_018.exr'
+[ceiling_clip] m6_plenum_avitor_018
+02:38.942  render           | Saved: '/tmp/m6_plenum_avitor_019.exr'
+[ceiling_clip] m6_plenum_avitor_019
+02:43.712  render           | Saved: '/tmp/m6_plenum_avitor_020.exr'
+[ceiling_clip] m6_plenum_avitor_020
+02:48.497  render           | Saved: '/tmp/m6_plenum_avitor_021.exr'
+[ceiling_clip] m6_plenum_avitor_021
+02:53.290  render           | Saved: '/tmp/m6_plenum_avitor_022.exr'
+[ceiling_clip] m6_plenum_avitor_022
+02:58.085  render           | Saved: '/tmp/m6_plenum_avitor_023.exr'
+[ceiling_clip] m6_plenum_avitor_023
+03:02.910  render           | Saved: '/tmp/m6_plenum_avitor_024.exr'
+[ceiling_clip] m6_plenum_avitor_024
+03:07.765  render           | Saved: '/tmp/m6_plenum_avitor_025.exr'
+[ceiling_clip] m6_plenum_avitor_025
+03:12.611  render           | Saved: '/tmp/m6_plenum_avitor_026.exr'
+[ceiling_clip] m6_plenum_avitor_026
+03:17.461  render           | Saved: '/tmp/m6_plenum_avitor_027.exr'
+[ceiling_clip] m6_plenum_avitor_027
+03:22.322  render           | Saved: '/tmp/m6_plenum_avitor_028.exr'
+[ceiling_clip] m6_plenum_avitor_028
+03:27.211  render           | Saved: '/tmp/m6_plenum_avitor_029.exr'
+[ceiling_clip] m6_plenum_avitor_029
+03:32.128  render           | Saved: '/tmp/m6_plenum_avitor_030.exr'
+[ceiling_clip] m6_plenum_avitor_030
+03:37.101  render           | Saved: '/tmp/m6_plenum_avitor_031.exr'
+[ceiling_clip] m6_plenum_avitor_031
+03:42.136  render           | Saved: '/tmp/m6_plenum_avitor_032.exr'
+[ceiling_clip] m6_plenum_avitor_032
+03:47.254  render           | Saved: '/tmp/m6_plenum_avitor_033.exr'
+[ceiling_clip] m6_plenum_avitor_033
+03:52.313  render           | Saved: '/tmp/m6_plenum_avitor_034.exr'
+[ceiling_clip] m6_plenum_avitor_034
+03:57.326  render           | Saved: '/tmp/m6_plenum_avitor_035.exr'
+[ceiling_clip] m6_plenum_avitor_035
+04:02.329  render           | Saved: '/tmp/m6_plenum_avitor_036.exr'
+[ceiling_clip] m6_plenum_avitor_036
+04:07.336  render           | Saved: '/tmp/m6_plenum_avitor_037.exr'
+[ceiling_clip] m6_plenum_avitor_037
+04:12.323  render           | Saved: '/tmp/m6_plenum_avitor_038.exr'
+[ceiling_clip] m6_plenum_avitor_038
+04:17.316  render           | Saved: '/tmp/m6_plenum_avitor_039.exr'
+[ceiling_clip] m6_plenum_avitor_039
+04:22.287  render           | Saved: '/tmp/m6_plenum_avitor_040.exr'
+[ceiling_clip] m6_plenum_avitor_040
+04:27.230  render           | Saved: '/tmp/m6_plenum_avitor_041.exr'
+[ceiling_clip] m6_plenum_avitor_041
+04:32.161  render           | Saved: '/tmp/m6_plenum_avitor_042.exr'
+[ceiling_clip] m6_plenum_avitor_042
+04:37.063  render           | Saved: '/tmp/m6_plenum_avitor_043.exr'
+[ceiling_clip] m6_plenum_avitor_043
+04:41.935  render           | Saved: '/tmp/m6_plenum_avitor_044.exr'
+[ceiling_clip] m6_plenum_avitor_044
+04:46.792  render           | Saved: '/tmp/m6_plenum_avitor_045.exr'
+[ceiling_clip] m6_plenum_avitor_045
+04:51.613  render           | Saved: '/tmp/m6_plenum_avitor_046.exr'
+[ceiling_clip] m6_plenum_avitor_046
+04:56.380  render           | Saved: '/tmp/m6_plenum_avitor_047.exr'
+[ceiling_clip] m6_plenum_avitor_047
+05:01.106  render           | Saved: '/tmp/m6_plenum_avitor_048.exr'
+[ceiling_clip] m6_plenum_avitor_048
+05:05.787  render           | Saved: '/tmp/m6_plenum_avitor_049.exr'
+[ceiling_clip] m6_plenum_avitor_049
+05:10.445  render           | Saved: '/tmp/m6_plenum_avitor_050.exr'
+[ceiling_clip] m6_plenum_avitor_050
+05:15.057  render           | Saved: '/tmp/m6_plenum_avitor_051.exr'
+[ceiling_clip] m6_plenum_avitor_051
+MEP CHECK: 15 runs, 30 ports, 38 supports, 0 problems
+05:25.531  render           | Saved: '/tmp/p2_plan_vrf_001.exr'
+[vrf_stills] p2_plan_vrf_001
+05:31.152  render           | Saved: '/tmp/p2_plan_vrf_np_001.exr'
+[vrf_stills] p2_plan_vrf_np_001
+05:35.883  render           | Saved: '/tmp/p3_corner_vrf_001.exr'
+[vrf_stills] p3_corner_vrf_001
+05:44.979  render           | Saved: '/tmp/p4_bath_vrf_001.exr'
+[vrf_stills] p4_bath_vrf_001
+MEP CHECK: 24 runs, 48 ports, 66 supports, 0 problems
+06:01.095  render           | Saved: '/tmp/m5_ports_avitor_001.exr'
+[ports_clip] m5_ports_avitor_001
+06:04.412  render           | Saved: '/tmp/m5_ports_avitor_002.exr'
+[ports_clip] m5_ports_avitor_002
+06:07.750  render           | Saved: '/tmp/m5_ports_avitor_003.exr'
+[ports_clip] m5_ports_avitor_003
+06:11.074  render           | Saved: '/tmp/m5_ports_avitor_004.exr'
+[ports_clip] m5_ports_avitor_004
+06:14.401  render           | Saved: '/tmp/m5_ports_avitor_005.exr'
+[ports_clip] m5_ports_avitor_005
+06:17.738  render           | Saved: '/tmp/m5_ports_avitor_006.exr'
+[ports_clip] m5_ports_avitor_006
+06:21.162  render           | Saved: '/tmp/m5_ports_avitor_007.exr'
+[ports_clip] m5_ports_avitor_007
+06:24.511  render           | Saved: '/tmp/m5_ports_avitor_008.exr'
+[ports_clip] m5_ports_avitor_008
+06:28.410  render           | Saved: '/tmp/m5_ports_avitor_009.exr'
+[ports_clip] m5_ports_avitor_009
+06:31.774  render           | Saved: '/tmp/m5_ports_avitor_010.exr'
+[ports_clip] m5_ports_avitor_010
+06:35.139  render           | Saved: '/tmp/m5_ports_avitor_011.exr'
+[ports_clip] m5_ports_avitor_011
+06:38.499  render           | Saved: '/tmp/m5_ports_avitor_012.exr'
+[ports_clip] m5_ports_avitor_012
+06:41.849  render           | Saved: '/tmp/m5_ports_avitor_013.exr'
+[ports_clip] m5_ports_avitor_013
+06:45.187  render           | Saved: '/tmp/m5_ports_avitor_014.exr'
+[ports_clip] m5_ports_avitor_014
+06:48.530  render           | Saved: '/tmp/m5_ports_avitor_015.exr'
+[ports_clip] m5_ports_avitor_015
+06:51.878  render           | Saved: '/tmp/m5_ports_avitor_016.exr'
+[ports_clip] m5_ports_avitor_016
+06:55.380  render           | Saved: '/tmp/m5_ports_avitor_017.exr'
+[ports_clip] m5_ports_avitor_017
+06:58.708  render           | Saved: '/tmp/m5_ports_avitor_018.exr'
+[ports_clip] m5_ports_avitor_018
+07:02.015  render           | Saved: '/tmp/m5_ports_avitor_019.exr'
+[ports_clip] m5_ports_avitor_019
+07:05.313  render           | Saved: '/tmp/m5_ports_avitor_020.exr'
+[ports_clip] m5_ports_avitor_020
+07:08.626  render           | Saved: '/tmp/m5_ports_avitor_021.exr'
+[ports_clip] m5_ports_avitor_021
+07:11.934  render           | Saved: '/tmp/m5_ports_avitor_022.exr'
+[ports_clip] m5_ports_avitor_022
+07:15.262  render           | Saved: '/tmp/m5_ports_avitor_023.exr'
+[ports_clip] m5_ports_avitor_023
+07:18.576  render           | Saved: '/tmp/m5_ports_avitor_024.exr'
+[ports_clip] m5_ports_avitor_024
+07:21.884  render           | Saved: '/tmp/m5_ports_avitor_025.exr'
+[ports_clip] m5_ports_avitor_025
+07:25.196  render           | Saved: '/tmp/m5_ports_avitor_026.exr'
+[ports_clip] m5_ports_avitor_026
+07:28.516  render           | Saved: '/tmp/m5_ports_avitor_027.exr'
+[ports_clip] m5_ports_avitor_027
+07:31.845  render           | Saved: '/tmp/m5_ports_avitor_028.exr'
+[ports_clip] m5_ports_avitor_028
+07:35.161  render           | Saved: '/tmp/m5_ports_avitor_029.exr'
+[ports_clip] m5_ports_avitor_029
+07:38.487  render           | Saved: '/tmp/m5_ports_avitor_030.exr'
+[ports_clip] m5_ports_avitor_030
+07:41.840  render           | Saved: '/tmp/m5_ports_avitor_031.exr'
+[ports_clip] m5_ports_avitor_031
+07:45.169  render           | Saved: '/tmp/m5_ports_avitor_032.exr'
+[ports_clip] m5_ports_avitor_032
+07:48.508  render           | Saved: '/tmp/m5_ports_avitor_033.exr'
+[ports_clip] m5_ports_avitor_033
+07:51.843  render           | Saved: '/tmp/m5_ports_avitor_034.exr'
+[ports_clip] m5_ports_avitor_034
+07:55.189  render           | Saved: '/tmp/m5_ports_avitor_035.exr'
+[ports_clip] m5_ports_avitor_035
+07:58.521  render           | Saved: '/tmp/m5_ports_avitor_036.exr'
+[ports_clip] m5_ports_avitor_036
+08:01.868  render           | Saved: '/tmp/m5_ports_avitor_037.exr'
+[ports_clip] m5_ports_avitor_037
+08:05.221  render           | Saved: '/tmp/m5_ports_avitor_038.exr'
+[ports_clip] m5_ports_avitor_038
+08:08.579  render           | Saved: '/tmp/m5_ports_avitor_039.exr'
+[ports_clip] m5_ports_avitor_039
+08:12.000  render           | Saved: '/tmp/m5_ports_avitor_040.exr'
+[ports_clip] m5_ports_avitor_040
+08:15.352  render           | Saved: '/tmp/m5_ports_avitor_041.exr'
+[ports_clip] m5_ports_avitor_041
+08:18.835  render           | Saved: '/tmp/m5_ports_avitor_042.exr'
+[ports_clip] m5_ports_avitor_042
+08:22.223  render           | Saved: '/tmp/m5_ports_avitor_043.exr'
+[ports_clip] m5_ports_avitor_043
+08:25.560  render           | Saved: '/tmp/m5_ports_avitor_044.exr'
+[ports_clip] m5_ports_avitor_044
+08:28.926  render           | Saved: '/tmp/m5_ports_avitor_045.exr'
+[ports_clip] m5_ports_avitor_045
+08:32.271  render           | Saved: '/tmp/m5_ports_avitor_046.exr'
+[ports_clip] m5_ports_avitor_046
+08:35.648  render           | Saved: '/tmp/m5_ports_avitor_047.exr'
+[ports_clip] m5_ports_avitor_047
+08:39.046  render           | Saved: '/tmp/m5_ports_avitor_048.exr'
+[ports_clip] m5_ports_avitor_048
+08:42.384  render           | Saved: '/tmp/m5_ports_avitor_049.exr'
+[ports_clip] m5_ports_avitor_049
+08:45.746  render           | Saved: '/tmp/m5_ports_avitor_050.exr'
+[ports_clip] m5_ports_avitor_050
+08:49.097  render           | Saved: '/tmp/m5_ports_avitor_051.exr'
+[ports_clip] m5_ports_avitor_051
+08:52.438  render           | Saved: '/tmp/m5_ports_avitor_052.exr'
+[ports_clip] m5_ports_avitor_052
+08:55.774  render           | Saved: '/tmp/m5_ports_avitor_053.exr'
+[ports_clip] m5_ports_avitor_053
+08:59.118  render           | Saved: '/tmp/m5_ports_avitor_054.exr'
+[ports_clip] m5_ports_avitor_054
+09:02.475  render           | Saved: '/tmp/m5_ports_avitor_055.exr'
+[ports_clip] m5_ports_avitor_055
+09:05.808  render           | Saved: '/tmp/m5_ports_avitor_056.exr'
+[ports_clip] m5_ports_avitor_056
+09:09.159  render           | Saved: '/tmp/m5_ports_avitor_057.exr'
+[ports_clip] m5_ports_avitor_057
+09:12.518  render           | Saved: '/tmp/m5_ports_avitor_058.exr'
+[ports_clip] m5_ports_avitor_058
+09:15.850  render           | Saved: '/tmp/m5_ports_avitor_059.exr'
+[ports_clip] m5_ports_avitor_059
+09:19.193  render           | Saved: '/tmp/m5_ports_avitor_060.exr'
+[ports_clip] m5_ports_avitor_060
+09:22.526  render           | Saved: '/tmp/m5_ports_avitor_061.exr'
+[ports_clip] m5_ports_avitor_061
+09:25.865  render           | Saved: '/tmp/m5_ports_avitor_062.exr'
+[ports_clip] m5_ports_avitor_062
+09:29.213  render           | Saved: '/tmp/m5_ports_avitor_063.exr'
+[ports_clip] m5_ports_avitor_063
+09:32.555  render           | Saved: '/tmp/m5_ports_avitor_064.exr'
+[ports_clip] m5_ports_avitor_064
+09:35.900  render           | Saved: '/tmp/m5_ports_avitor_065.exr'
+[ports_clip] m5_ports_avitor_065
+09:39.238  render           | Saved: '/tmp/m5_ports_avitor_066.exr'
+[ports_clip] m5_ports_avitor_066
+09:42.576  render           | Saved: '/tmp/m5_ports_avitor_067.exr'
+[ports_clip] m5_ports_avitor_067
+09:45.910  render           | Saved: '/tmp/m5_ports_avitor_068.exr'
+[ports_clip] m5_ports_avitor_068
+09:49.255  render           | Saved: '/tmp/m5_ports_avitor_069.exr'
+[ports_clip] m5_ports_avitor_069
+09:52.584  render           | Saved: '/tmp/m5_ports_avitor_070.exr'
+[ports_clip] m5_ports_avitor_070
+09:55.912  render           | Saved: '/tmp/m5_ports_avitor_071.exr'
+[ports_clip] m5_ports_avitor_071
+09:59.239  render           | Saved: '/tmp/m5_ports_avitor_072.exr'
+[ports_clip] m5_ports_avitor_072
+10:02.552  render           | Saved: '/tmp/m5_ports_avitor_073.exr'
+[ports_clip] m5_ports_avitor_073
+10:05.862  render           | Saved: '/tmp/m5_ports_avitor_074.exr'
+[ports_clip] m5_ports_avitor_074
+10:09.154  render           | Saved: '/tmp/m5_ports_avitor_075.exr'
+[ports_clip] m5_ports_avitor_075
+MEP CHECK: 28 runs, 56 ports, 16 supports, 0 problems
+10:34.221  render           | Saved: '/tmp/p9_roof_commercial_001.exr'
+[roof] p9_roof_commercial_001
+{
+ "job": "film01_test_001",
+ "wall_s": 643.5,
+ "estimated_cost_usd": 0.304,
+ "budget_usd": 0.5
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/devwaghela44/main/ap-COJAUStD2PUR0KkyiXzG1P
