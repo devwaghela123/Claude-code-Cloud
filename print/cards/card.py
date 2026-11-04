@@ -23,7 +23,7 @@ DOMAIN = "jivoscs.com"
 TBD = "+91 00000 00000"                    # placeholder until the real number is in
 # name, title ("Role - Department" sets on two lines), phone. Email = first name @ DOMAIN unless in EMAILS.
 PEOPLE = [
-    ("Jayessh", "Chairman", "+91 91677 23531"),
+    ("Jayessh Dharamshi", "Chairman", "+91 91677 23531"),
     ("Diviyang Chheda", "Managing Director", "+91 98203 14722"),
     ("Keran Dharamshi", "Director - Product & Innovation", "+91 95948 41234"),
     ("Smeet Dharamshi", "General Manager - Sales & Business Development", "+91 88288 12340"),
@@ -120,7 +120,7 @@ def qr(c, x, y, size, data):
             if v: c.rect((x + i * cell) * IN, (y + size - (j + 1) * cell) * IN, cell * IN * 1.02, cell * IN * 1.02, stroke=0, fill=1)
 
 
-SLUGS = {"Jayessh": "jayesh"}   # card spelling differs from the mailbox / contact-page address
+SLUGS = {"Jayessh Dharamshi": "jayesh"}   # card spelling differs from the mailbox / contact-page address
 
 
 def slug(name):

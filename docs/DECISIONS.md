@@ -52,4 +52,4 @@ One line per decision, newest first. Who decided in brackets. Details live in th
 - 2026-11-02 · Brochure photos graded (not regenerated): kitchen, living room, bath with the standard grade; warm floors with `--warm` (keeps the heat story). Raw originals in `print/brochure/assets/sales/raw/`; script `print/brochure/grade_photos.py` (Dev approved).
 - 2026-11-02 · Sales brochure: "Compact Hydronic System" moved off the cover to under the TR grid on the back; far-left pointer now "No gas, only water inside your home"; heated-floor photo regraded with `--warm --pipes` so the pipes read (Dev).
 - 2026-11-02 · Sales brochure: "Patent applied for the design and the control method." removed completely (Dev).
-- 2026-11-04 · Business card: Jayesh's card name is "Jayessh" (no surname); email and QR stay jayesh@ / contacts-page …/jayesh (Dev).
+- 2026-11-04 · Business card: Jayesh's card name is "Jayessh Dharamshi"; email and QR stay jayesh@ / contacts-page …/jayesh (Dev).
