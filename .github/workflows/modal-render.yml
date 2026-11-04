@@ -1,0 +1,85 @@
+# Renders Film 01 production jobs on Modal GPUs: pay per second, a hard dollar budget per job (see the job file).
+# Push a job file to render/modal/ on this branch; a GitHub-hosted runner starts Modal (the cloud chat session can't:
+# Modal's client needs gRPC), composites the frames, and pushes the MP4, stills and cost report back to the branch.
+name: Modal render
+on:
+  push:
+    branches: ["claude/lucid-darwin-8iwvcd"]
+    paths: ["render/modal/*.json"]
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Job file, e.g. render/modal/film01_test_001.json"
+        required: true
+concurrency:
+  group: modal-render
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tools
+        run: |
+          pip install -q modal numpy pillow opencv-python-headless
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: Pick the job
+        id: pick
+        run: |
+          J="${{ github.event.inputs.job }}"
+          if [ -z "$J" ]; then J=$(git diff --name-only HEAD~1 HEAD -- 'render/modal/*.json' | head -1); fi
+          echo "job=$J" >> "$GITHUB_OUTPUT"
+          if [ -n "$J" ]; then echo "NAME=$(python -c "import json;print(json.load(open('$J'))['name'])")" >> "$GITHUB_ENV"; fi
+      - name: Render on Modal
+        if: steps.pick.outputs.job != ''
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          set -o pipefail
+          modal run film/tools/modal_film01.py --job "${{ steps.pick.outputs.job }}" --out "render/out/$NAME" 2>&1 | tee render_log.txt
+      - name: Composite
+        if: steps.pick.outputs.job != ''
+        run: |
+          mkdir -p "render/results/modal/$NAME"
+          python film/tools/prod_comp.py "render/out/$NAME/frames" "render/out/$NAME/anchors.json" \
+            "render/results/modal/$NAME/$NAME.mp4" "render/results/modal/$NAME/sheet.jpg" 2>&1 | tee comp_log.txt
+      - name: Keep the report and a few full-size stills
+        if: always() && steps.pick.outputs.job != ''
+        run: |
+          D="render/results/modal/$NAME"; mkdir -p "$D/stills"
+          cp "render/out/$NAME/report.json" "$D/" 2>/dev/null || true
+          tail -c 60000 render_log.txt > "$D/render_log.txt" 2>/dev/null || true
+          cp comp_log.txt "$D/" 2>/dev/null || true
+          python - "$NAME" <<'PY'
+          import glob, os, sys
+          from PIL import Image
+          name = sys.argv[1]
+          src, dst = f"render/out/{name}/frames", f"render/results/modal/{name}/stills"
+          for p in sorted(glob.glob(src + "/*.png")):
+              b = os.path.basename(p)[:-4]
+              if b.endswith("_001") or b.endswith("_045") or b.endswith("_090"):
+                  Image.open(p).convert("RGB").save(f"{dst}/{b}.jpg", quality=90)
+          PY
+      - name: Push results to the branch
+        if: always() && steps.pick.outputs.job != ''
+        run: |
+          git config user.name "modal-render"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add render/results/modal
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Modal render result: $NAME"
+          for i in 1 2 3 4; do
+            git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            git fetch -q origin "$GITHUB_REF_NAME" && git rebase -q FETCH_HEAD
+            sleep $((4 * i))
+          done
+          exit 1

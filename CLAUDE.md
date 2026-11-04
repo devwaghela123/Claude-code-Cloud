@@ -17,6 +17,10 @@
   readability, taste, make-ability. Fix, log, then ask Dev for the greenlight. Repeat the visual passes on the first
   proof frames. Fast: one line per finding.
 
+## Pipes and connections (Dev, 4 Nov)
+- Pipes must be exact: every pipe starts and ends on a real port, is supported at least every 1.5 m, never crosses or
+  floats, drains fall. Build pipework only through `film/lib/mep.py`; its check must pass before anything renders.
+
 ## Memory: GitHub first
 - Everything that matters goes into the repo, then gets pushed: decisions, rules Dev sets, research findings, plans,
   scripts, and every finished file. Concise, no fluff, no raw jargon dumps.

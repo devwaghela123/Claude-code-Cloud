@@ -3,6 +3,11 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-04
+- **Production script v6.1 final** (`docs/films/01_production_script.md`): single 4BHK, plumbing story at the core, VRF ~17%, two headline cards, Apple pacing; 14 critique fixes logged (Claude, on Dev's brief).
+- Every render is gated by the pipe check (`film/lib/mep.py`): ports at both ends, supports ≤ 1.6 m apart, no crossings, drains fall ≥ 1:100; a failed check renders nothing (Claude).
+- Flow, draw-in, heater glow and tank fill are composited from render passes (distance along the pipe network, pipe kind, direction), not re-rendered: cheaper, and the flow always runs the right way (Claude).
+- Public type is Figtree (OFL); SF Pro stays out of public films (licence covers Apple-platform mock-ups only) (Claude).
+- Modal runs through a GitHub-hosted runner (`.github/workflows/modal-render.yml`), per-job dollar budget, containers stop themselves; first test capped at $0.50 (Dev: "50 cents worth", "without needing my permission").
 - **First production film: 720p, 30 fps, production quality (Cycles, not draft), rendered on Modal**; budget target ~$3–4 per film, ~9 more films to follow (Dev). Real cost measured by a ~$0.30 test before the full job.
 - The two HVAC layout PDFs are kept in `docs/reference/hvac_layouts/` (private repo, Dev).
 - Film 01 moves to the **first production output** (residential & commercial), not another draft; 30 fps, 45 max, 1080p (Dev).
