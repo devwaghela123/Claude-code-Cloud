@@ -36,8 +36,9 @@ jobs:
           python-version: "3.12"
       - name: Tools
         run: |
-          pip install -q modal numpy pillow opencv-python-headless
+          pip install -q modal numpy pillow opencv-python-headless skia-python
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          sudo apt-get install -y -q libegl1 >/dev/null 2>&1 || true
       - name: Pick the job
         id: pick
         run: |
@@ -45,6 +46,35 @@ jobs:
           if [ -z "$J" ]; then J=$(git diff --name-only HEAD~1 HEAD -- 'render/modal/*.json' | head -1); fi
           echo "job=$J" >> "$GITHUB_OUTPUT"
           if [ -n "$J" ]; then echo "NAME=$(python -c "import json;print(json.load(open('$J'))['name'])")" >> "$GITHUB_ENV"; fi
+          if [ -n "$J" ]; then echo "CUT=$(python -c "import json;print(json.load(open('$J')).get('cut',''))")" >> "$GITHUB_ENV"; fi
+      - name: Voice v8 (Lily, cached on Modal so it is never paid for twice)
+        if: steps.pick.outputs.job != '' && env.CUT == 'v8'
+        env:
+          XI_KEY: ${{ secrets.XI_KEY }}
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          D="render/out/$NAME/vo"; mkdir -p "$D"
+          python - "$D" get <<'PY'
+          import modal, os, sys
+          v = modal.Volume.from_name("avitor-film01-vo", create_if_missing=True)
+          d = sys.argv[1]
+          try:
+              for e in v.listdir("/v8"):
+                  open(os.path.join(d, os.path.basename(e.path)), "wb").write(b"".join(v.read_file(e.path)))
+              print("voice cache:", os.listdir(d))
+          except Exception as ex:
+              print("no voice cache yet:", ex)
+          PY
+          python film/tools/film01_vo.py "$D" v8 2>&1 | tee vo_log.txt || true
+          python - "$D" <<'PY'
+          import modal, sys
+          v = modal.Volume.from_name("avitor-film01-vo", create_if_missing=True)
+          with v.batch_upload(force=True) as b:
+              b.put_directory(sys.argv[1], "/v8")
+          print("voice cached")
+          PY
+          python film/tools/film01_v8_cut.py plan "$D" "render/out/$NAME/plan.json"
       - name: Render on Modal
         if: steps.pick.outputs.job != ''
         env:
@@ -52,9 +82,10 @@ jobs:
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
         run: |
           set -o pipefail
-          modal run film/tools/modal_film01.py --job "${{ steps.pick.outputs.job }}" --out "render/out/$NAME" 2>&1 | tee render_log.txt
+          P=""; if [ "$CUT" = "v8" ]; then P="--plan render/out/$NAME/plan.json"; fi
+          modal run film/tools/modal_film01.py --job "${{ steps.pick.outputs.job }}" --out "render/out/$NAME" $P 2>&1 | tee render_log.txt
       - name: Fetch every cached frame (earlier jobs too)
-        if: steps.pick.outputs.job != ''
+        if: steps.pick.outputs.job != '' && env.CUT != 'v8'
         env:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
@@ -63,19 +94,21 @@ jobs:
           modal volume get avitor-film01-frames / "render/out/$NAME/all" --force || true
           cp -n render/out/$NAME/frames/* "render/out/$NAME/all/" 2>/dev/null || true
       - name: Voice (ElevenLabs Lily)
-        if: steps.pick.outputs.job != ''
+        if: steps.pick.outputs.job != '' && env.CUT != 'v8'
         env:
           XI_KEY: ${{ secrets.XI_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
-          CUT=$(python -c "import json;print(json.load(open('${{ steps.pick.outputs.job }}')).get('cut',''))")
-          echo "CUT=$CUT" >> "$GITHUB_ENV"
           if [ "$CUT" = "film01" ]; then python film/tools/film01_vo.py "render/out/$NAME/vo" 2>&1 | tee vo_log.txt || true; fi
       - name: Composite
         if: steps.pick.outputs.job != ''
         run: |
           mkdir -p "render/results/modal/$NAME"
-          if [ "$CUT" = "film01" ]; then
+          if [ "$CUT" = "v8" ]; then
+            python film/tools/film01_v8_finish.py "render/out/$NAME/segs" "render/out/$NAME/plan.json" "render/out/$NAME/vo" \
+              "render/results/modal/$NAME/$NAME.mp4" 2>&1 | tee comp_log.txt
+            cp "render/out/$NAME/plan.json" "render/results/modal/$NAME/" || true
+          elif [ "$CUT" = "film01" ]; then
             python film/tools/film01_cut.py "render/out/$NAME/all" "render/out/$NAME/vo" \
               "render/results/modal/$NAME/$NAME.mp4" "render/results/modal/$NAME/sheet.jpg" 2>&1 | tee comp_log.txt
           else

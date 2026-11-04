@@ -648,7 +648,7 @@ def check(max_span=1.6, verbose=True):
 VALVES = []      # (name, centre, pipe direction, handle object)
 
 
-def valve(coll, name, run_name, p, kind):
+def valve(coll, name, run_name, p, kind, side=None):
     """Ball valve on a run at point p: brass body, union nuts, lever handle (red hot / blue cold).
     The handle is its own object so a shot can turn it."""
     rn = RUNS[run_name]
@@ -675,7 +675,7 @@ def valve(coll, name, run_name, p, kind):
     cyl_between(coll, p - d * 0.05, p + d * 0.05, r + 0.012, _SUP["brass"], 28, f"{name}_body")
     for sgn in (-1, 1):
         cyl_between(coll, p + d * (sgn * 0.05), p + d * (sgn * 0.075), r + 0.016, _SUP["brass"], 6, f"{name}_nut")
-    side = d.cross(Vector((0, 0, 1)))
+    side = Vector(side) if side is not None else d.cross(Vector((0, 0, 1)))
     if side.length < 0.1:
         side = Vector((1, 0, 0)) if abs(d.x) < 0.9 else Vector((0, 1, 0))
     side.normalize()

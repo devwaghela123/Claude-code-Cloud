@@ -45,6 +45,25 @@ image = (
 
 
 frames_vol = modal.Volume.from_name("avitor-film01-frames", create_if_missing=True)
+cut_image = (
+    modal.Image.debian_slim(python_version="3.12")
+    .apt_install("ffmpeg", "libegl1", "libgl1", "libfontconfig1")
+    .pip_install("skia-python", "numpy", "opencv-python-headless", "pillow")
+    .add_local_dir("film/tools", "/root/film/tools")
+    .add_local_dir("film/brand", "/root/film/brand")
+)
+
+
+@app.function(image=cut_image, cpu=4.0, memory=8192, timeout=1800, max_containers=16, volumes={"/cache": frames_vol})
+def cut_scene(i: int, plan: dict) -> bytes:
+    """One scene of the v8 cut, rendered from the stored frames (runs in parallel with the other scenes)."""
+    import sys
+    sys.path.insert(0, "/root/film/tools")
+    import film01_v8_cut as C
+    t = time.time()
+    errs = C.render_scene("/cache", plan["scenes"], i, f"/tmp/seg_{i:02d}.mp4")
+    print(f"scene {i} {plan['scenes'][i]['name']}: {time.time() - t:.0f}s, {errs} frame errors")
+    return open(f"/tmp/seg_{i:02d}.mp4", "rb").read()
 
 
 def _render_group(group, common):
@@ -100,11 +119,13 @@ def render_l40s(group: dict, common: dict):
 
 
 def cost(gpu, seconds):
+    if gpu == "CPU":
+        return (4 * CPU_RATE + 8 * MEM_RATE) * seconds
     return (RATE[gpu] + CPU * CPU_RATE + MEM_GB * MEM_RATE) * seconds
 
 
 @app.local_entrypoint()
-def main(job: str, out: str):
+def main(job: str, out: str, plan: str = ""):
     J = json.load(open(job))
     os.makedirs(os.path.join(out, "frames"), exist_ok=True)
     if J.get("fresh"):                              # the set changed: frames from older jobs must not mix in
@@ -141,7 +162,7 @@ def main(job: str, out: str):
         t.start()
     for t in th:
         t.join()
-    spent = sum(cost(l["gpu"], l.get("total_s", 0) + COLD_START_S) for l in logs)
+    spent = sum(cost(l["gpu"], l.get("total_s", 0) + (COLD_START_S if l["gpu"] != "CPU" else 0)) for l in logs)
     rep = {"job": J["name"], "wall_s": round(time.time() - t0, 1), "estimated_cost_usd": round(spent, 3),
            "budget_usd": J["budget_usd"], "groups": logs}
     for l in logs:
@@ -149,6 +170,15 @@ def main(job: str, out: str):
         if fr:
             l["mean_frame_s"] = round(sum(f[2] for f in fr) / len(fr), 2)
             l["cost_per_frame_usd"] = round(cost(l["gpu"], l["mean_frame_s"]), 5)
+    if plan:                                        # v8: cut every scene in parallel on CPUs, from the stored frames
+        PL = json.load(open(plan))
+        os.makedirs(os.path.join(out, "segs"), exist_ok=True)
+        tc = time.time()
+        for i, data in enumerate(cut_scene.map(range(len(PL["scenes"])), kwargs={"plan": PL})):
+            open(os.path.join(out, "segs", f"seg_{i:02d}.mp4"), "wb").write(data)
+        cut_s = time.time() - tc
+        print(f"cut {len(PL['scenes'])} scenes in {cut_s:.0f}s")
+        logs.append({"id": "cut", "gpu": "CPU", "total_s": cut_s * min(len(PL["scenes"]), 16) * 0.6})
     json.dump(anchors, open(os.path.join(out, "anchors.json"), "w"))
     json.dump(rep, open(os.path.join(out, "report.json"), "w"), indent=1)
     print(json.dumps({k: v for k, v in rep.items() if k != "groups"}, indent=1))

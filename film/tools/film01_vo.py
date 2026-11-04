@@ -37,6 +37,32 @@ LINES = {   # TTS spellings: "geezer" voices "geyser" correctly; "Avitor" avoids
     "v12": "For homes from fifteen hundred square feet. Hotels, hospitals, offices, and industry.",
     "v13": "Avitor. Weather changes. Avitor doesn't.",
 }
+LINES_V8 = {
+    "v01": "Every property needs two things, all day. Cool air. And hot water.",
+    "v02": "Today, that takes two machines. Your AC throws the heat from your rooms outside. Then a geezer in every "
+           "bathroom burns power to make heat again. You pay twice.",
+    "v03": "Most are VRFs. Gas through copper in every ceiling, brazed joint by joint. One leak usually shuts the whole "
+           "system down. And it only cools, so you still pay again to make your heat.",
+    "v04": "Avitor does both, in one machine. It cools your rooms, and instead of throwing that heat away, it puts it "
+           "into your hot water.",
+    "v05": "When the tank is full, the spare heat goes outside. Day and night, it switches by itself.",
+    "v06": "Up to five hundred and seventy litres of hot water an hour, from a five-ton Avitor. For showers and taps, warm "
+           "floors, a heated pool, even a jacuzzi. Air from sixteen to thirty degrees. Water from seven to fifty-five.",
+    "v07": "With the geezers gone, and one machine doing both jobs, it uses up to forty percent less power than a separate "
+           "AC and geezers.",
+    "v08": "Installing it? Water pipes. The machine goes on your terrace, ledge or shaft, its tank beside it. Pipes run to "
+           "every room and bathroom, on hangers, insulated, tested with water for twenty-four hours. Then the ceiling "
+           "closes. The gas stays at the machine.",
+    "v09": "Already living there? Avitor can feed the hot-water lines your geezers use today.",
+    "v10": "Water in your ceiling? Every AC already drains water there. And a leak is a wet patch you can see. Not gas you "
+           "can't.",
+    "v11": "Servicing one room? Only that room pauses. Every other room stays cool. The hot water keeps flowing.",
+    "v12": "Control it all from the Avitor app. If anything goes wrong, our team is notified automatically. So you can "
+           "sleep peacefully.",
+    "v13": "Flats, villas, row houses and penthouses. Hotels, hospitals and offices run several, side by side. Every one "
+           "with a three-year comprehensive warranty.",
+    "v14": "Tell us about your property. We'll size Avitor for it. Weather changes. Avitor doesn't.",
+}
 LILY_FALLBACK = "pFZP5JQG7iQjIQuC4Bku"          # ElevenLabs premade "Lily"
 MODELS = ("eleven_v4", "eleven_v3", "eleven_multilingual_v2")
 
@@ -62,6 +88,9 @@ def lily(key):
 
 def main():
     out = sys.argv[1]
+    global LINES
+    if len(sys.argv) > 2 and sys.argv[2] == "v8":
+        LINES = LINES_V8
     key = os.environ.get("XI_KEY") or os.environ.get("ELEVENLABS_API_KEY")
     if not key:
         print("NO_VOICE_KEY: add the repo secret XI_KEY to voice the film")

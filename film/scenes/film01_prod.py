@@ -675,7 +675,10 @@ def build_avitor():
     branches_water(c)
     drains(c)
     bundle_supports(c, ["main_hot_R", "main_hot_S", "main_cold_S", "main_cold_R"])
-    # isolation valves on the four home pipes, at hand height on the ledge (swap the machine, keep the pipes)
+    # every indoor unit has its own pair of valves: shut one room for service, the rest keep running (MACHINE §5)
+    G["room_valves"] = [mep.valve(c, "valve_bed4_S", "br_bed4_S", (10.92, 7.50, FC + 0.10), "cold", side=(0, 0, -1)),
+                        mep.valve(c, "valve_bed4_R", "br_bed4_R", (10.86, 7.62, FC + 0.10), "cold", side=(0, 0, -1))]
+    # isolation valves on the four home pipes, at hand height on the ledge
     G["valves"] = [mep.valve(c, "valve_cold_S", "main_cold_S", (LX0 + 0.12, LY0 + 1.10, 1.55), "cold"),
                    mep.valve(c, "valve_cold_R", "main_cold_R", (LX0 + 0.12, LY0 + 1.26, 1.55), "cold"),
                    mep.valve(c, "valve_hot_R", "main_hot_R", (LX0 + 0.15, LY0 + 0.60, 1.55), "hot"),
@@ -923,6 +926,14 @@ def build_roof():
     for i in range(4):
         oy = -1.2 + i * 3.1
         ox = 3.0
+        deck_plant(c, ox, oy, i)
+        G["plants"].append((ox, oy))
+
+
+def deck_plant(c, ox, oy, i):
+    """One AVITOR + tank on a deck, its home pipes dropping into a pipe curb (roof or studio plinth)."""
+    M = G["M"]
+    if True:
         mep.WALLS.append((Vector((ox - 0.5, oy, -0.3)), Vector((ox - 0.2, oy + 3.0, 0.0))))
         runs, lane, wx = plant(c, ox, oy, exit_="curb", tag=f"_{i}")
         box(f"pipe_frame_{i}", (ox + 0.02, oy + 0.45, 0.30), (ox + 0.06, oy + 1.45, 1.95), avitor.materials()["galv"])
@@ -933,7 +944,38 @@ def build_roof():
             b = f"curb{i}.{key}"
             mep.port(b, pts[-1], (0, 0, 1))
             mep.run(c, f"{key}_{i}", kind, flow, pts, r, a, b, m)
-        G["plants"].append((ox, oy))
+
+
+def build_studio():
+    """AVITOR hero on a deep-navy cyclorama: never a flat background (gradient floor-to-wall, rim lights)."""
+    M = G["M"]
+    navy = noisy("studio_navy", (0.010, 0.016, 0.040), (0.016, 0.026, 0.060), 0.6, 0.55)
+    box("studio_floor", (-12, -12, -0.2), (14, 14, 0.12), navy)
+    me = bpy.data.meshes.new("cyc")
+    bm = bmesh.new()
+    R, z0 = 7.0, 0.12
+    verts = []
+    for k in range(25):                                   # curved back wall (quarter-pipe sweep into a wall)
+        a = math.radians(-70 + 140 * k / 24)
+        row = []
+        for j in range(12):
+            t = j / 11
+            rr = R + 2.5 * (1 - math.cos(t * math.pi / 2))
+            zz = z0 + 2.5 * math.sin(t * math.pi / 2) + (6 * max(0, t - 0.999))
+            row.append(bm.verts.new((0.9 - rr * math.cos(a), 1.6 + rr * math.sin(a), zz if j < 11 else 9.0)))
+        verts.append(row)
+    for k in range(24):
+        for j in range(11):
+            f = bm.faces.new((verts[k][j], verts[k + 1][j], verts[k + 1][j + 1], verts[k][j + 1]))
+            f.smooth = True
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new("cyc", me)
+    coll("set").objects.link(ob)
+    ob.data.materials.append(navy)
+    c = coll("mep")
+    deck_plant(c, 0.0, 0.0, 0)
+    G["studio_c"] = Vector((0.85, 1.55, 0.85))
 
 
 # ---------------------------------------------------------------- light
@@ -981,6 +1023,8 @@ def build(variant):
     t0 = time.time()
     if variant == "commercial":
         build_roof()
+    elif variant == "studio":
+        build_studio()
     else:
         build_flat()
         build_ledge()
@@ -1018,8 +1062,26 @@ def camera(keys):
     return cam
 
 
+def _orbit(c, r, z, angles, frames, lens):
+    return [(f, (c[0] + r * math.cos(math.radians(a)), c[1] + r * math.sin(math.radians(a)), z), (c[0], c[1], 0.85), lens)
+            for a, f in zip(angles, frames)]
+
+
 SHOTS = {
-    "m1_tower": dict(v="avitor", n=210, over=1.0, sky="dusk", look="exterior",
+    "m_studio": dict(v="studio", n=150, over=1.0, sky="dusk", look="studio", dof=4.0,
+                     cam=_orbit((0.85, 1.55), 4.6, 1.45, (-32, -8, 16), (1, 75, 150), 50)),
+    "m_ac": dict(v="vrf", n=120, over=1.0, sky="day", look="ledge", dof=4.0,
+                 cam=[(1, (20.6, 9.45, 2.75), (17.85, 11.42, 1.55), 30), (120, (20.3, 9.85, 2.60), (17.85, 11.42, 1.55), 30)]),
+    "p_geyser": dict(v="vrf", n=1, over=1.08, sky="dusk", look="interior", dof=3.5,
+                     cam=[(1, (15.55, 1.35, 1.70), (16.20, 2.66, 1.95), 32)]),
+    "m_ledge": dict(v="avitor", n=120, over=1.0, sky="day", look="ledge",
+                    cam=[(1, (20.7, 8.9, 2.5), (17.70, 10.70, 1.00), 28), (120, (20.3, 9.6, 2.2), (17.70, 10.70, 1.00), 28)]),
+    "m_room_valves": dict(v="avitor", n=120, over=1.0, sky="dusk", look="cutaway", dof=2.8,
+                          turn=("valve_bed4_S", "valve_bed4_R", 40, 80),
+                          cam=[(1, (10.55, 8.45, 2.40), (10.95, 7.58, 2.92), 26), (120, (10.45, 8.30, 2.50), (10.95, 7.58, 2.92), 26)]),
+    "p8_closed": dict(v="avitor", n=1, over=1.10, sky="dusk", look="interior", dof=5.6,
+                      cam=[(1, (10.62, 9.35, 2.32), (11.20, 7.62, 2.97), 20)]),
+    "m1_tower": dict(v="avitor", n=150, over=1.0, sky="dusk", look="exterior",
                      cam=[(1, (-56, -70, -2.0), (8.5, 2.0, 1.6), 70), (210, (-44, -55, -0.2), (8.5, 2.0, 1.8), 70)]),
     "m6_plenum_v": dict(v="vrf", n=120, over=1.0, sky="day", look="plenum",
                         cam=[(1, (15.7, 6.15, 2.74), (7.0, 6.15, 2.98), 15), (120, (13.9, 6.15, 2.74), (5.2, 6.15, 2.98), 15)]),
@@ -1058,7 +1120,7 @@ def setup_shot(name, res=(1280, 720), samples=96, nopipes=False):
         bpy.data.objects.remove(ob)
     look = sh["look"]
     hide = {"plan": ("upper", "ceilings", "slab", "tower"), "exterior": (), "ledge": ("tower",), "interior": ("tower",),
-            "plenum": ("tower",), "roof": (), "cutaway": ("tower", "ceilings")}[look]
+            "plenum": ("tower",), "roof": (), "cutaway": ("tower", "ceilings"), "studio": ()}[look]
     for cn, c in G.items():
         if isinstance(c, bpy.types.Collection):
             c.hide_render = cn in hide
@@ -1069,7 +1131,7 @@ def setup_shot(name, res=(1280, 720), samples=96, nopipes=False):
     else:
         for rn in mep.RUNS.values():
             rn["ob"].hide_render = False
-    strength = {"interior": 0.25, "cutaway": 0.25, "exterior": 1.1}.get(look, 1.0)
+    strength = {"interior": 0.25, "cutaway": 0.25, "exterior": 1.1, "studio": 0.04}.get(look, 1.0)
     world(sh["sky"], strength=strength, rot={"plan": 40, "ledge": 160, "roof": 60}.get(look, 110))
     if look in ("plan", "ledge", "roof"):
         kit.sun(205 if look != "ledge" else 25, 48 if look == "plan" else 32, 3.2, color=(1.0, 0.86, 0.70), angle_deg=1.5)
@@ -1080,6 +1142,12 @@ def setup_shot(name, res=(1280, 720), samples=96, nopipes=False):
                  rot=(0, 0, 0))
         area("lamp_glow", (9.6, 11.45, 0.95), 0.25, 30, (1.0, 0.70, 0.42))
         area("cove", (12.0, 3.0, FC - 0.05), 1.2, 25, (1.0, 0.80, 0.60))
+    if look == "studio":
+        c = G["studio_c"]
+        area("key", (c.x + 3.2, c.y - 2.4, 3.2), 2.2, 420, (1.0, 0.95, 0.88), rot=(math.radians(55), 0, math.radians(55)))
+        area("rim_red", (c.x - 2.2, c.y - 2.8, 2.0), 1.2, 260, (0.90, 0.03, 0.05), rot=(math.radians(70), 0, math.radians(-40)))
+        area("rim_blue", (c.x - 2.4, c.y + 3.0, 2.2), 1.2, 260, (0.05, 0.25, 1.0), rot=(math.radians(70), 0, math.radians(-140)))
+        area("top", (c.x, c.y, 4.5), 3.0, 120, (0.85, 0.9, 1.0))
     if look == "ledge":                          # warm kitchen light through the utility door, so it isn't a void
         area("kitchen_glow", (16.0, 11.0, KC - 0.05), 1.0, 60, (1.0, 0.82, 0.62))
     if look == "cutaway":
@@ -1102,14 +1170,17 @@ def setup_shot(name, res=(1280, 720), samples=96, nopipes=False):
     sc.render.resolution_percentage = 100
     sc.frame_start, sc.frame_end = 1, sh["n"]
     render_settings(samples, motion=sh["n"] > 1)
-    sc.view_settings.exposure = {"plan": -0.25, "ledge": -0.35, "roof": -0.35, "exterior": 0.0, "plenum": 0.1}.get(look, 0.0)
-    if name == "m9_valves":                     # the handles close a quarter turn: swap the machine, keep the pipes
-        for (vn, p, d, lever) in mep.VALVES:
-            lever.keyframe_insert("rotation_quaternion", frame=55)
+    sc.view_settings.exposure = {"plan": -0.25, "ledge": -0.35, "roof": -0.35, "exterior": 0.0, "plenum": 0.1,
+                                 "studio": 0.0}.get(look, 0.0)
+    turn = sh.get("turn") or (("valve_cold_S", "valve_cold_R", "valve_hot_R", "valve_hot_S", 55, 95) if name == "m9_valves" else None)
+    if turn:                                    # the handles close a quarter turn
+        names, f0, f1 = turn[:-2], turn[-2], turn[-1]
+        for (vn, p, d, lever) in [v for v in mep.VALVES if v[0] in names]:
+            lever.keyframe_insert("rotation_quaternion", frame=f0)
             ax = Vector(lever["stem_axis"])
             from mathutils import Quaternion
             lever.rotation_quaternion = Quaternion(ax, math.radians(90)) @ d.to_track_quat("Z", "Y")
-            lever.keyframe_insert("rotation_quaternion", frame=95)
+            lever.keyframe_insert("rotation_quaternion", frame=f1)
 
 
 def render_settings(samples, motion):
@@ -1163,6 +1234,18 @@ def anchors(name):
         if "fan_top" in G:
             out["fan_top"] = list(G["fan_top"])
         out["unit"] = [17.90, 11.45, 1.10]
+    if name == "m_ac" and "fan_top" in G:
+        out["fan_top"] = list(G["fan_top"])
+    if name == "p_geyser" and G.get("geysers"):
+        out["geyser"] = list(G["geysers"][0])
+    if name == "m_room_valves":
+        for (vn, p, d, lever) in mep.VALVES:
+            if "bed4" in vn:
+                out[vn] = list(p)
+        out["unit"] = [11.6, 7.55, FC + 0.09]
+    if name == "m_ledge":
+        out["unit"] = [17.90, 11.45, 1.10]
+        out["tank"] = [TANK_C[0], TANK_C[1], 1.0]
     if name in ("m5_ports", "m9_valves"):
         out["pumps"] = [17.90, 11.0, 0.62]
         for (vn, p, d, lever) in mep.VALVES:
