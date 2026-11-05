@@ -1,6 +1,6 @@
-# Film 01 v10: residential & commercial, full film: shot script (5 Nov 2026) · for Dev's greenlight
+# Film 01 v10: residential & commercial, full film: shot script (5 Nov 2026) · greenlit by Dev (≈ $6, ≤ 1 h of Modal)
 
-~2:30 · 1080p30 · Lily (ElevenLabs Starter, commercial use OK) · Cycles on Modal · one 4BHK flat + one commercial plant deck.
+~2:03 · 1080p30 · Lily (ElevenLabs Starter, commercial use OK) · Cycles on Modal · one 4BHK flat + one commercial plant deck.
 Built on the v9 proof set (`film/scenes/film01_v9_flat.py`). No frames or models from earlier films except the AVITOR unit.
 Words are ours, rewritten from v8.1 (Dev, 5 Nov). Jobs's structure (villain → one machine → threes → proof), an
 industrial machine's tone (plain, calm, specific; no gadget theatrics). Research: `docs/research/2026-11-05_jobs_and_odu_placement.md`.
@@ -52,3 +52,27 @@ in shot 3; water in shots 6–7; a warm low chord under 12. Voice -16 LUFS, deli
   AVITORs; meters and end card in the cut tool.
 - Frames: ~4,300 at 1080p30. Cycles on L40S, ~4–5 s a frame, 8 GPUs per shot, about 16 at once.
 - **Estimate: US$9–13 of Modal credit, ~25–35 min of render time.** Voice ~1,700 characters of the 30,091 left this month.
+
+## As built (5 Nov)
+- **Voice as recorded:** `film/tools/film01_v10_vo.py`, 12 lines, 1:47.
+  - Changes from the table above: line 4 adds "When the tank is full, it switches by itself." (deck s.6; honest about
+    spare heat).
+  - Line 5 says "The gas stays inside the machine." (MACHINE §7: never "sealed").
+  - Line 7 is reordered so the brand isn't heard as "Avatar": "A five-ton Avitor makes up to 570 liters…".
+- **Scenes:**
+  - `film/scenes/film01_v9_flat.py` covers the flat, in two states (`STATE=avitor|vrf`): room, shaft, shaft2, ceiling,
+    pipes (10 bar gauge), drop (wet patch), alert (controller light), vrf_shaft, vrf_ceiling.
+  - The other sets: `film01_v10_rooms.py` (bathroom with geyser / rain shower, bedroom, kitchen tap),
+    `film01_v10_tower.py` (tower at dusk, louvred shaft on every floor), `film01_v10_deck.py` (hotel plant deck, four
+    AVITORs on shared headers).
+  - New libraries: `film/lib/city.py`, `film/lib/vrf.py` (plain, unbadged top-discharge VRF unit).
+- **Render:** `film/tools/modal_batch.py`, with one batch for all 18 shots, chunks interleaved and the OptiX cache on
+  the volume. 64 spp looked the same as 160 spp in a side-by-side, at about 2.4 s a frame instead of 4.7 s.
+- **Cut:** `film/tools/film01_v10_cut.py`.
+  - Picture: the VRF shots get a slightly cooler, flatter grade. "No geysers." is a dissolve on the same bathroom frame.
+    One clock, 8:40 PM, is held across the four "all at once" shots. The meters are labelled "AC + geysers" vs AVITOR,
+    with the footnote "*Illustration…".
+  - End card: wordmark, seven models, warranty, patent applied, web, phones, address.
+  - Sound: generated (city, equal unit hum on both sides, the geyser ticking, water, a low chord). −16 LUFS, 48 kHz.
+- **The VRF jab, as built:** "it only cools", "gas in every ceiling" (bare brazed copper joints, no glow: gas is
+  invisible), "not gas you can't" see. No shutdown claim.

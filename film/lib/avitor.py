@@ -645,13 +645,13 @@ def pipe_run(coll, name, pts, kind, radius=0.034, clamp_every=0.8, flow=True):
         s = acc
         while s < L - 0.15:
             obs.append(cyl(f"{name}_clamp", coll, radius + 0.006, 0.025, a + d * s, rot, M["galv"], verts=32, bevel=0.002))
-            if not tape_done and L > 0.5:
+            if not tape_done and L > 0.5 and kind != "gas":
                 obs.append(cyl(f"{name}_tape", coll, radius + 0.0015, 0.05, a + d * (s + 0.12), rot,
                                M["tape_red" if kind == "hot" else "tape_blue"], verts=32))
                 tape_done = True
             s += clamp_every
         acc = max(0.2, s - L)
     if flow:
-        col = (1.0, 0.28, 0.02) if kind == "hot" else (0.05, 0.35, 1.0)
+        col = {"hot": (1.0, 0.28, 0.02), "gas": (0.85, 0.42, 0.18)}.get(kind, (0.05, 0.35, 1.0))   # gas: copper
         obs.append(poly_tube(f"{name}_flow", coll, path, radius + 0.005, mat_flow(f"FLOW_{kind}", col), uv=True))
     return obs

@@ -9,7 +9,7 @@ into the living-room false ceiling (chilled pair to a 1-way linear cassette, hot
 floor shows the warm-floor loop fed by the same hot water. Sizes from the consultant drawings
 (docs/research/2026-11-04_hvac_drawings_and_render.md); copper and UPVC pipes (Dev).
 
-python film01_v9_flat.py -- <out.blend> <shot: room|shaft|ceiling|floor>     env: ASSETS (fresh Poly Haven set), AVITOR_LOGO_SVG
+python film01_v9_flat.py -- <out.blend> <shot: see SHOTS>     env STATE=avitor|vrf     env: ASSETS (fresh Poly Haven set), AVITOR_LOGO_SVG
 Built and rendered with bpy 5.2.
 """
 import math
@@ -23,8 +23,10 @@ from mathutils import Euler, Matrix, Vector
 import avitor
 import kit
 import shots
+import vrf
 
 OUT, SHOT = sys.argv[-2], sys.argv[-1]
+STATE = os.environ.get("STATE", "avitor")          # avitor | vrf (the same flat, the other system)
 A = os.environ["ASSETS"]
 MD = f"{A}/models"
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -73,6 +75,22 @@ board = avitor.mat_basic("insulation_board", (0.62, 0.70, 0.78), rough=0.7)
 cut = avitor.mat_basic("cut_edge", (0.95, 0.62, 0.30), rough=0.6)
 upvc = avitor.mat_basic("upvc_white", (0.86, 0.86, 0.84), rough=0.35)
 glass = kit.glass_material()
+
+def linear_keys(idblock):
+    """Make every keyframe on an ID linear (works with Blender 5 layered actions and older flat ones)."""
+    ad = getattr(idblock, "animation_data", None)
+    act = ad.action if ad else None
+    if not act:
+        return
+    curves = list(getattr(act, "fcurves", []) or [])
+    for layer in getattr(act, "layers", []):
+        for strip in layer.strips:
+            for bag in getattr(strip, "channelbags", []):
+                curves += list(bag.fcurves)
+    for fc in curves:
+        for kp in fc.keyframe_points:
+            kp.interpolation = "LINEAR"
+
 
 def emit(name, color, strength):
     m = bpy.data.materials.new(name)
@@ -209,64 +227,91 @@ bt = bpy.context.object
 bt.data.shape, bt.data.size, bt.data.size_y, bt.data.energy, bt.data.color = "RECTANGLE", 0.06, 1.6, 45, (0.92, 0.96, 1.0)
 bt.visible_camera = bt.visible_glossy = False
 
-# ---------------------------------------------------------------- AVITOR, stand and tank in the shaft
-# Fan face to the east louvres (100 mm gap), working space behind it by the door, tank at the south end.
-STAND_H, SC = 0.32, 1.22
-before = set(bpy.data.objects)
-avitor.build_stand(C, 0.0, 0.0, 1.25, 0.72, height=STAND_H, block_mat=screed)
-unit = avitor.build_unit(C, logo_svg=os.environ["AVITOR_LOGO_SVG"], location=(0, 0, STAND_H))
-kit.slab("tank_pad", C, (-1.6, -0.4, 0), (-0.9, 0.3, 0.08), screed, tile=2.0, bevel=0.008)
-stubs = [Vector(v) for v in unit["stubs"]]
-tank = avitor.build_tank(C, location=(-1.25, -0.05, 0.08))
-satin = avitor.mat_basic("tank_satin", (0.78, 0.79, 0.80), rough=0.22, metal=1.0)
-for ob in tank.children:
-    if ob.name.startswith(("TK_body", "TK_dome")):
-        ob.data.materials.clear()
-        ob.data.materials.append(satin)
-tk = Vector((-1.25 + 0.22 + 0.06, 0, 0))
-for k, st in enumerate(stubs[:2]):                                    # unit <-> tank, straight and parallel
-    end = Vector((tk.x, st.y, st.z))
-    avitor.cyl("TK_fit", C, 0.024, 0.07, (end.x - 0.035, st.y, st.z), (0, math.pi / 2, 0), M["steel"], bevel=0.003)
-    avitor.pipe_run(C, f"tank_hot_{k}", [st, end], "hot", clamp_every=10)
-for k, z in enumerate((0.42, 0.72)):                                  # the house's hot supply / return leave the tank's back
-    avitor.cyl("TK_house_fit", C, 0.022, 0.06, (-1.25, 0.25, z), (math.pi / 2, 0, 0), M["steel"], bevel=0.003)
-rig = bpy.data.objects.new("equipment_rig", None)
-C.objects.link(rig)
-for ob in set(bpy.data.objects) - before:
-    if ob.parent is None and ob is not rig:
-        ob.parent = rig
-RIG = Vector((6.44, 7.55, 0.0))
-rig.location, rig.rotation_euler, rig.scale = RIG, (0, 0, math.pi / 2), (SC, SC, SC)
-bpy.context.view_layer.update()
-W = rig.matrix_world
-cold_stubs = [W @ v for v in stubs[2:]]
-tank_house = [W @ Vector((-1.25, 0.28, z)) for z in (0.42, 0.72)]
-print("COLD STUBS", [tuple(round(c, 2) for c in v) for v in cold_stubs], "TANK HOUSE", [tuple(round(c, 2) for c in v) for v in tank_house])
-
-# ---------------------------------------------------------------- the four-pipe bundle: up the shaft -> through the wall -> living-room plenum
 ZP = 2.86
-XH = (6.88, 6.76)       # hot pair nearest the right wall in the plenum
-XC = (6.12, 6.25)       # chilled pair on the cassette side, so it turns off to the cassette without crossing
 CAS = (3.42, 4.60, 3.77, 4.23)                  # 1-way linear cassette, panel 1180 x 465 (1.5 TR)
-for k, st in enumerate(cold_stubs):             # out of the unit's tank side, across under the tank link, up, then into the flat
-    yk = 6.60 + 0.10 * k
-    yt = 4.12 - 0.12 * k
-    pts = [st, Vector((st.x, yk, st.z)), Vector((XC[k], yk, st.z)), Vector((XC[k], yk, ZP)),
-           Vector((XC[k], yt, ZP)), Vector((CAS[1] + 0.02, yt, ZP)), Vector((CAS[1] - 0.05, yt, ZF + TF + 0.11))]
-    avitor.pipe_run(C, f"chw_{k}", pts, "cold", radius=0.030, clamp_every=1.5)
-for k, st in enumerate(tank_house):             # out of the tank's back, up the shaft wall, over the tank, into the flat
-    yk, zk = 5.95 + 0.16 * k, 2.50 + 0.12 * k
-    pts = [st, Vector((5.98, st.y, st.z)), Vector((5.98, yk, st.z)), Vector((5.98, yk, zk)),
-           Vector((XH[k], yk, zk)), Vector((XH[k], yk, ZP)), Vector((XH[k], 0.8, ZP))]
-    avitor.pipe_run(C, f"hw_{k}", pts, "hot", radius=0.026, clamp_every=1.5)
-# hangers: strut channel under the bundle and threaded rods to the slab every 1.5 m in the plenum
-for y in (5.2, 3.65):
-    avitor.box("strut", C, (6.05, y - 0.02, ZP - 0.058), (6.95, y + 0.02, ZP - 0.034), M["galv"], bevel=0.002)
-    for x in (6.07, 6.93):
-        avitor.cyl("rod", C, 0.005, ZT - (ZP - 0.058), (x, y, (ZT + ZP - 0.058) / 2), (0, 0, 0), M["galv"], verts=12)
-# wall sleeves where the bundle passes through the solid wall
-for x in XH + XC:
-    avitor.cyl("sleeve", C, 0.045, 0.22, (x, RY1 + 0.1, ZP), (math.pi / 2, 0, 0), upvc, verts=32)
+if STATE == "avitor":
+    # ---------------------------------------------------------------- AVITOR, stand and tank in the shaft
+    # Fan face to the east louvres (100 mm gap), working space behind it by the door, tank at the south end.
+    STAND_H, SC = 0.32, 1.22
+    before = set(bpy.data.objects)
+    avitor.build_stand(C, 0.0, 0.0, 1.25, 0.72, height=STAND_H, block_mat=screed)
+    unit = avitor.build_unit(C, logo_svg=os.environ["AVITOR_LOGO_SVG"], location=(0, 0, STAND_H))
+    kit.slab("tank_pad", C, (-1.6, -0.4, 0), (-0.9, 0.3, 0.08), screed, tile=2.0, bevel=0.008)
+    stubs = [Vector(v) for v in unit["stubs"]]
+    tank = avitor.build_tank(C, location=(-1.25, -0.05, 0.08))
+    satin = avitor.mat_basic("tank_satin", (0.78, 0.79, 0.80), rough=0.22, metal=1.0)
+    for ob in tank.children:
+        if ob.name.startswith(("TK_body", "TK_dome")):
+            ob.data.materials.clear()
+            ob.data.materials.append(satin)
+    tk = Vector((-1.25 + 0.22 + 0.06, 0, 0))
+    for k, st in enumerate(stubs[:2]):                                    # unit <-> tank, straight and parallel
+        end = Vector((tk.x, st.y, st.z))
+        avitor.cyl("TK_fit", C, 0.024, 0.07, (end.x - 0.035, st.y, st.z), (0, math.pi / 2, 0), M["steel"], bevel=0.003)
+        avitor.pipe_run(C, f"tank_hot_{k}", [st, end], "hot", clamp_every=10)
+    for k, z in enumerate((0.42, 0.72)):                                  # the house's hot supply / return leave the tank's back
+        avitor.cyl("TK_house_fit", C, 0.022, 0.06, (-1.25, 0.25, z), (math.pi / 2, 0, 0), M["steel"], bevel=0.003)
+    rig = bpy.data.objects.new("equipment_rig", None)
+    C.objects.link(rig)
+    for ob in set(bpy.data.objects) - before:
+        if ob.parent is None and ob is not rig:
+            ob.parent = rig
+    RIG = Vector((6.44, 7.55, 0.0))
+    rig.location, rig.rotation_euler, rig.scale = RIG, (0, 0, math.pi / 2), (SC, SC, SC)
+    bpy.context.view_layer.update()
+    W = rig.matrix_world
+    cold_stubs = [W @ v for v in stubs[2:]]
+    tank_house = [W @ Vector((-1.25, 0.28, z)) for z in (0.42, 0.72)]
+    print("COLD STUBS", [tuple(round(c, 2) for c in v) for v in cold_stubs], "TANK HOUSE", [tuple(round(c, 2) for c in v) for v in tank_house])
+
+    # ---------------------------------------------------------------- the four-pipe bundle: up the shaft -> through the wall -> living-room plenum
+    XH = (6.88, 6.76)       # hot pair nearest the right wall in the plenum
+    XC = (6.12, 6.25)       # chilled pair on the cassette side, so it turns off to the cassette without crossing
+    for k, st in enumerate(cold_stubs):             # out of the unit's tank side, across under the tank link, up, then into the flat
+        yk = 6.60 + 0.10 * k
+        yt = 4.12 - 0.12 * k
+        pts = [st, Vector((st.x, yk, st.z)), Vector((XC[k], yk, st.z)), Vector((XC[k], yk, ZP)),
+               Vector((XC[k], yt, ZP)), Vector((CAS[1] + 0.02, yt, ZP)), Vector((CAS[1] - 0.05, yt, ZF + TF + 0.11))]
+        avitor.pipe_run(C, f"chw_{k}", pts, "cold", radius=0.030, clamp_every=1.5)
+    for k, st in enumerate(tank_house):             # out of the tank's back, up the shaft wall, over the tank, into the flat
+        yk, zk = 5.95 + 0.16 * k, 2.50 + 0.12 * k
+        pts = [st, Vector((5.98, st.y, st.z)), Vector((5.98, yk, st.z)), Vector((5.98, yk, zk)),
+               Vector((XH[k], yk, zk)), Vector((XH[k], yk, ZP)), Vector((XH[k], 0.8, ZP))]
+        avitor.pipe_run(C, f"hw_{k}", pts, "hot", radius=0.026, clamp_every=1.5)
+    # hangers: strut channel under the bundle and threaded rods to the slab every 1.5 m in the plenum
+    for y in (5.2, 3.65):
+        avitor.box("strut", C, (6.05, y - 0.02, ZP - 0.058), (6.95, y + 0.02, ZP - 0.034), M["galv"], bevel=0.002)
+        for x in (6.07, 6.93):
+            avitor.cyl("rod", C, 0.005, ZT - (ZP - 0.058), (x, y, (ZT + ZP - 0.058) / 2), (0, 0, 0), M["galv"], verts=12)
+    # wall sleeves where the bundle passes through the solid wall
+    for x in XH + XC:
+        avitor.cyl("sleeve", C, 0.045, 0.22, (x, RY1 + 0.1, ZP), (math.pi / 2, 0, 0), upvc, verts=32)
+else:
+    # ------------------------------------------------------------ the same shaft with a VRF instead (like-for-like)
+    # A plain top-discharge VRF outdoor unit; two refrigerant lines (liquid + gas), insulated, rise in the shaft and run
+    # through the same wall into every ceiling, with bare brazed copper joints where they branch.
+    vrig, vstubs = vrf.build_vrf_unit(C, (6.42, 7.55, 0.12), rot_z=-math.pi / 2)   # service side to the door, coil to the louvres
+    kit.slab("vrf_plinth", C, (5.90, 7.05, 0.006), (6.94, 8.05, 0.12), screed, tile=2.0, bevel=0.006)
+    copper = avitor.mat_basic("copper_bare", (0.80, 0.42, 0.24), rough=0.28, metal=1.0)
+    XG = (6.12, 6.25)                                     # same lanes as AVITOR's chilled pair
+    for k, st in enumerate(vstubs):
+        yk = 6.60 + 0.10 * k
+        yt = 4.12 - 0.12 * k
+        r = (0.020, 0.030)[k]
+        pts = [st, Vector((st.x, yk, st.z)), Vector((XG[k], yk, st.z)), Vector((XG[k], yk, ZP)),
+               Vector((XG[k], 0.8, ZP))]
+        avitor.pipe_run(C, f"ref_{k}", pts, "gas", radius=r, clamp_every=1.5, flow=False)   # gas: nothing to see
+        br = [Vector((XG[k], yt, ZP)), Vector((CAS[1] + 0.02, yt, ZP)), Vector((CAS[1] - 0.05, yt, ZF + TF + 0.11))]
+        avitor.pipe_run(C, f"ref_branch_{k}", br, "gas", radius=r * 0.8, clamp_every=1.5, flow=False)
+        for y in (yt, 2.2):                               # brazed branch joints, bare copper, at each tee
+            avitor.cyl("brazed_joint", C, r + 0.008, 0.09, (XG[k], y, ZP), (math.pi / 2, 0, 0), copper, verts=32, bevel=0.003)
+        avitor.cyl("brazed_joint", C, r * 0.8 + 0.008, 0.08, (XG[k] - 0.07, yt, ZP), (0, math.pi / 2, 0), copper, verts=32, bevel=0.003)
+    for y in (5.2, 3.65):
+        avitor.box("strut", C, (6.05, y - 0.02, ZP - 0.058), (6.35, y + 0.02, ZP - 0.034), M["galv"], bevel=0.002)
+        for x in (6.07, 6.33):
+            avitor.cyl("rod", C, 0.005, ZT - (ZP - 0.058), (x, y, (ZT + ZP - 0.058) / 2), (0, 0, 0), M["galv"], verts=12)
+    for x in XG:
+        avitor.cyl("sleeve", C, 0.045, 0.22, (x, RY1 + 0.1, ZP), (math.pi / 2, 0, 0), upvc, verts=32)
 
 # the linear cassette (panel, slot, louvre, body above the board) and its UPVC condensate drain
 cx0, cx1, cy0, cy1 = CAS
@@ -430,22 +475,100 @@ for L in (sky, dl, pl):
 shots.render_defaults(sc, samples=160)
 sc.render.fps = 30
 sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
-for nm, k in (("FLOW_hot", 5.0), ("FLOW_cold", 3.0)):
+for nm, k in (("FLOW_hot", 5.0), ("FLOW_cold", 3.0), ("FLOW_gas", 1.6)):
+    if nm not in bpy.data.materials:
+        continue
     nt = bpy.data.materials[nm].node_tree
     nt.nodes["flow_gate"].inputs[1].default_value = 1.0
     nt.nodes["flow_emit"].inputs["Strength"].default_value = k
     mp = nt.nodes["flow_mapping"]
-    for f, v in ((1, 0.0), (151, -1.4)):
+    for f, v in ((1, 0.0), (301, -2.8)):                 # steady speed for shots up to 10 s
         mp.inputs["Location"].default_value[0] = v
         mp.inputs["Location"].keyframe_insert("default_value", index=0, frame=f)
+    linear_keys(nt)
+
+# ---------------------------------------------------------------- props for the v10 close-ups
+if STATE == "avitor":
+    # the water pressure test: a gauge teed off the chilled line in the plenum, needle at 10 bar on a 0-16 dial
+    gx, gy, gz = XC[0] - 0.035, 4.90, ZP
+    avitor.cyl("gauge_stem", C, 0.008, 0.07, (gx - 0.035, gy, gz), (0, math.pi / 2, 0), M["steel"], verts=16)
+    avitor.cyl("gauge_case", C, 0.055, 0.03, (gx - 0.085, gy, gz), (0, math.pi / 2, 0), M["steel"], verts=64, bevel=0.004)
+    avitor.cyl("gauge_face", C, 0.050, 0.003, (gx - 0.1015, gy, gz), (0, math.pi / 2, 0), avitor.mat_basic("gauge_face", (0.92, 0.92, 0.90), 0.6), verts=64)
+    tick = avitor.mat_basic("gauge_ink", (0.03, 0.03, 0.03), 0.5)
+    for i in range(0, 17, 4):                            # major ticks 0, 4, 8, 12, 16 bar over 270 degrees
+        a = math.radians(225 - 270 * i / 16)
+        c = Vector((gx - 0.1052, gy + 0.038 * math.cos(a), gz + 0.038 * math.sin(a)))
+        t = avitor.box("gauge_tick", C, (-0.0004, -0.0016, -0.006), (0.0004, 0.0016, 0.006), tick, bevel=0)
+        t.location, t.rotation_euler = c, (a - math.pi / 2, 0, 0)
+    a = math.radians(225 - 270 * 10 / 16)
+    nd = avitor.box("gauge_needle", C, (-0.0005, -0.0012, 0.0), (0.0005, 0.0012, 0.034), avitor.mat_basic("gauge_needle", (0.75, 0.05, 0.03), 0.4), bevel=0)
+    nd.location, nd.rotation_euler = (gx - 0.1056, gy, gz), (a - math.pi / 2, 0, 0)
+    avitor.cyl("gauge_pin", C, 0.003, 0.002, (gx - 0.1062, gy, gz), (0, math.pi / 2, 0), tick, verts=16)
+    # AVITOR's controller on the shaft wall, its status light pulses when it reports to the team
+    avitor.box("controller", C, (SX1, 8.06, 1.66), (SX1 + 0.07, 8.36, 1.98), avitor.mat_basic("controller", (0.80, 0.80, 0.79), 0.45), bevel=0.006)
+    avitor.box("controller_screen", C, (SX1 + 0.070, 8.10, 1.80), (SX1 + 0.073, 8.32, 1.94), avitor.mat_basic("screen_glass", (0.01, 0.012, 0.015), 0.15), bevel=0.002)
+    led_m = emit("status_led", (0.15, 0.85, 1.0), 0.6)
+    avitor.cyl("status_led", C, 0.007, 0.006, (SX1 + 0.073, 8.21, 1.72), (0, math.pi / 2, 0), led_m, verts=24)
+    scr_m = emit("screen_line", (0.15, 0.85, 1.0), 0.0)
+    avitor.box("screen_line", C, (SX1 + 0.0735, 8.13, 1.86), (SX1 + 0.0745, 8.29, 1.875), scr_m, bevel=0)
+    for m_, vals in ((led_m, ((1, 0.6), (60, 0.6), (66, 14.0), (84, 14.0), (96, 3.0), (165, 3.0))),
+                     (scr_m, ((1, 0.0), (64, 0.0), (72, 4.0), (165, 4.0)))):
+        es = m_.node_tree.nodes["Emission"].inputs["Strength"]
+        for f, v in vals:
+            es.default_value = v
+            es.keyframe_insert("default_value", frame=f)
+    # one water drop falls to the marble under the open ceiling, and spreads into a small wet patch you can see
+    water = bpy.data.materials.new("water")
+    water.use_nodes = True
+    wb = water.node_tree.nodes["Principled BSDF"]
+    wb.inputs["Base Color"].default_value = (0.9, 0.95, 1.0, 1)
+    wb.inputs["Roughness"].default_value = 0.02
+    wb.inputs["IOR"].default_value = 1.33
+    wb.inputs["Transmission Weight"].default_value = 1.0
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.006, location=(5.0, 3.2, 1.4), segments=24, ring_count=12)
+    drop = bpy.context.object
+    drop.data.materials.append(water)
+    drop.scale = (1, 1, 1.3)
+    for f, z in ((1, 1.4), (24, 1.4), (40, 0.006)):
+        drop.location.z = z
+        drop.keyframe_insert("location", index=2, frame=f)
+    drop.hide_render = False
+    drop.keyframe_insert("hide_render", frame=40)
+    drop.hide_render = True
+    drop.keyframe_insert("hide_render", frame=41)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, location=(5.0, 3.2, 0.0), segments=48, ring_count=12)
+    patch = bpy.context.object
+    wet = bpy.data.materials.new("wet_sheen")                    # a wet patch reads as a glossy, slightly darker stain
+    wet.use_nodes = True
+    wsb = wet.node_tree.nodes["Principled BSDF"]
+    wsb.inputs["Base Color"].default_value = (0.50, 0.48, 0.45, 1)
+    wsb.inputs["Roughness"].default_value = 0.02
+    wsb.inputs["Specular IOR Level"].default_value = 0.7
+    patch.data.materials.append(wet)
+    dis = patch.modifiers.new("edge", "DISPLACE")
+    nt_ = bpy.data.textures.new("patch_noise", "CLOUDS")
+    nt_.noise_scale = 0.6
+    dis.texture, dis.strength, dis.direction = nt_, 0.35, "X"
+    for f, r in ((1, 0.0005), (40, 0.004), (70, 0.045), (180, 0.075)):
+        patch.scale = (r, r * 0.8, 0.0005)              # a film of water, not a puddle
+        patch.keyframe_insert("scale", frame=f)
+    for o in (patch,):
+        for p_ in o.data.polygons:
+            p_.use_smooth = True
 
 # ---------------------------------------------------------------- shots (each its own file so containers stay small)
 SHOTS = {
     # name: frames, cam from, cam to, target from, target to, lens, f-stop
-    "room": (120, (1.2, 0.9, 1.30), (1.75, 1.65, 1.32), (5.2, 6.2, 1.25), (5.5, 6.3, 1.30), 26, 4.0),
-    "shaft": (120, (5.46, 6.25, 1.85), (5.50, 6.38, 1.68), (6.75, 8.15, 1.05), (6.72, 8.12, 1.02), 18, 4.0),
-    "ceiling": (120, (4.75, 2.35, 1.45), (5.15, 2.80, 1.60), (6.45, 4.75, 2.80), (6.35, 4.60, 2.82), 20, 4.0),
+    "room": (255, (1.2, 0.9, 1.30), (1.85, 1.80, 1.32), (5.2, 6.2, 1.25), (5.5, 6.3, 1.30), 26, 4.0),
+    "shaft": (240, (5.46, 6.25, 1.85), (5.52, 6.45, 1.62), (6.75, 8.15, 1.05), (6.72, 8.12, 1.00), 18, 4.0),
+    "shaft2": (225, (5.55, 7.05, 0.55), (5.60, 6.95, 0.95), (6.25, 5.85, 2.45), (6.25, 5.80, 2.60), 18, 4.0),
+    "ceiling": (285, (4.75, 2.35, 1.45), (5.20, 2.85, 1.62), (6.45, 4.75, 2.80), (6.35, 4.60, 2.82), 20, 4.0),
     "floor": (120, (4.05, 0.85, 0.82), (3.65, 0.95, 0.64), (2.0, 1.35, -0.03), (2.05, 1.3, -0.04), 26, 3.2),
+    "pipes": (195, (5.30, 4.35, 2.40), (5.45, 4.70, 2.48), (6.10, 4.92, 2.86), (6.12, 5.02, 2.86), 50, 3.5),
+    "drop": (180, (4.35, 2.55, 0.30), (4.45, 2.65, 0.26), (5.0, 3.2, 0.02), (5.0, 3.2, 0.01), 50, 2.8),
+    "alert": (165, (5.95, 7.62, 1.80), (5.88, 7.72, 1.80), (5.36, 8.21, 1.80), (5.36, 8.21, 1.80), 35, 2.4),
+    "vrf_shaft": (165, (5.46, 6.25, 1.85), (5.50, 6.38, 1.68), (6.75, 8.15, 1.05), (6.72, 8.12, 1.02), 18, 4.0),
+    "vrf_ceiling": (195, (4.75, 2.35, 1.45), (5.15, 2.80, 1.60), (6.45, 4.75, 2.80), (6.35, 4.60, 2.82), 20, 4.0),
 }
 n, p0, p1, t0, t1, lens, fs = SHOTS[SHOT]
 shots.camera_shot(sc, C, f"v9_{SHOT}", 1, n, lambda e, a=Vector(p0), b=Vector(p1): a.lerp(b, e),
