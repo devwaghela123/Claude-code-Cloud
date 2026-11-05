@@ -101,7 +101,7 @@ function buildWorld(scene: THREE.Scene) {
   bars.add(contactShadow(5, 2, 0.7));
   const barsFade = prepFade(bars);
   // ---- the car and its road
-  const car = buildTesla(); car.group.rotation.y = Math.PI; root.add(car.group);
+  const car = buildTesla(); root.add(car.group);
   // a straight road for the drive: asphalt, lane dashes and lamp posts that stream past as the camera tracks the car
   const roadG = new THREE.Group(); root.add(roadG);
   roadG.add(slab(-80, 0.0, -3.2, 260, 0.012, 3.2, M.stone("#22231F"), 0.0));
@@ -270,7 +270,7 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
   // ---- the car drives; the camera tracks it (director), so the road, dashes and lamps stream past
   w.car.group.position.set(st.drive + st.roadX, 0, 0); w.car.fade(st.carO * dk);
   w.roadG.position.x = st.roadX % 84; w.road.group.position.x = st.roadX % 84;
-  w.car.wheels.forEach((wh) => (wh.rotation.z = st.drive / 0.363));   // the model is turned to face +X
+  w.car.wheels.forEach((wh) => (wh.rotation.z = -st.drive / w.car.radius));   // axle along Z, rolling toward +X
   w.roadFade(st.carO * dk);
   w.road.set({o: st.carO * st.road * dk, reveal: st.road, t, speed: 1.4});
   // ---- studio loop

@@ -47,63 +47,53 @@ export function buildCar(): Car {
   return {group: g, fade: prepFade(g), wheels, lamps};
 }
 
-/* ---------------------------------------------------------------- the electric car: Dev's Tesla model (SketchUp), cut from
-   559k to 45k triangles (gltfpack) with its four wheels kept as separate nodes on their real axles so they can roll.
-   Model: X = length (front at -X; the stage turns it to face +X), Y = up, Z = width, metres. Materials are ours, picked by the model's own colours. */
-export type Tesla = {group: THREE.Group; fade: (o: number) => void; wheels: THREE.Object3D[]; front: number};
-/* loaded once, at import; the stage waits for it and draws again when it lands */
+/* ---------------------------------------------------------------- the electric car: Dev's Tesla Model 3 (Sketchfab glTF),
+   684k -> 200k triangles (gltfpack, 30%), its own materials and textures kept. The four wheels were split out in Blender
+   onto pivots at their axles (wheelpivot_*) so they roll. Placed here with its front at +X, wheels on y = 0, ~4.69 m long. */
+export type Tesla = {group: THREE.Group; fade: (o: number) => void; wheels: THREE.Object3D[]; radius: number};
+/* loaded once, at import; the stage waits for it before it builds the world */
+let loadedCar: THREE.Group | null = null;
 export const evCarReady: Promise<THREE.Group | null> = fetch(staticFile("ev_car.glb")).then((r) => r.arrayBuffer())
   .then((buf) => new Promise<THREE.Group | null>((res) => new GLTFLoader().parse(buf, "", (gl) => res(gl.scene), () => res(null)))).catch(() => null)
   .then((scn) => { loadedCar = scn; return scn; });
-let loadedCar: THREE.Group | null = null;
 export function buildTesla(): Tesla {
-  const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-  const mats = {
-    paint: new THREE.MeshPhysicalMaterial({color: "#E6E7EA", roughness: 0.22, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.06}),
-    glass: new THREE.MeshPhysicalMaterial({color: "#07090C", roughness: 0.04, metalness: 0.4, clearcoat: 1}),
-    trim: new THREE.MeshStandardMaterial({color: "#2A2C30", roughness: 0.5, metalness: 0.3}),
-    rim: new THREE.MeshStandardMaterial({color: "#9A9DA3", roughness: 0.3, metalness: 0.85}),
-    tyre: new THREE.MeshStandardMaterial({color: "#141517", roughness: 0.9}),
-    tail: new THREE.MeshBasicMaterial({color: new THREE.Color("#FF2A1C").multiplyScalar(1.3), toneMapped: false}),
-  };
-  const all: THREE.Material[] = Object.values(mats);
-  for (const m of all) m.side = THREE.DoubleSide;          // SketchUp faces are not consistently wound
+  const g = new THREE.Group();
   const wheels: THREE.Object3D[] = [];
-  const attach = (scn: THREE.Group | null) => {
-    if (!scn) return;
-    scn = scn.clone(true);
-    const keep: THREE.Object3D[] = [];
-    scn.traverse((o) => {
+  let radius = 0.34;
+  if (loadedCar) {
+    const car = loadedCar.clone(true);
+    const holder = new THREE.Group(); holder.add(car);
+    holder.rotation.y = -Math.PI / 2;                    // model front (-Z) -> +X
+    holder.updateMatrixWorld(true);
+    const bb = new THREE.Box3().setFromObject(car), size = bb.getSize(new THREE.Vector3());
+    const len = Math.max(size.x, size.z), k = 4.69 / len;
+    holder.scale.setScalar(k); holder.updateMatrixWorld(true);
+    const bb2 = new THREE.Box3().setFromObject(car), c = bb2.getCenter(new THREE.Vector3());
+    holder.position.set(-c.x, -bb2.min.y, -c.z);
+    g.add(holder);
+    car.traverse((o) => {
+      if (/^wheelpivot/.test(o.name)) wheels.push(o);
       const m = o as THREE.Mesh; if (!m.isMesh) return;
-      const isWheel = /^wheel/.test(m.name) || /^wheel/.test(m.parent?.name ?? "");
-      const mc = ((m.material as THREE.MeshStandardMaterial).color ?? new THREE.Color(0.5, 0.5, 0.5));
-      const c = [mc.r, mc.g, mc.b];                       // the model's own colour (as stored), only used to pick our material
-      const v = (c[0] + c[1] + c[2]) / 3, red = c[0] > 0.25 && c[1] < 0.08;
-      m.material = red ? mats.tail : isWheel ? (v < 0.2 ? mats.tyre : mats.rim) : v > 0.8 ? mats.paint : v < 0.16 ? mats.glass : mats.trim;
-      m.castShadow = true; m.receiveShadow = true; keep.push(m);
+      m.castShadow = true; m.receiveShadow = true;
+      const mats = (Array.isArray(m.material) ? m.material : [m.material]) as THREE.MeshStandardMaterial[];
+      mats.forEach((mt, i) => {
+        const nm = mt.name.toLowerCase(), cl = mt.clone();
+        if (/front light|front_light/.test(nm)) { cl.emissive = new THREE.Color("#F4F7FF"); cl.emissiveIntensity = 2.2; }
+        if (/rear light|breaklight|rear_light/.test(nm)) { cl.emissive = new THREE.Color("#FF2A1C"); cl.emissiveIntensity = 1.6; }
+        if (Array.isArray(m.material)) (m.material as THREE.Material[])[i] = cl; else m.material = cl;
+      });
     });
-    scn.updateMatrixWorld(true);
-    // one pivot per wheel at its axle; the wheel meshes hang under it
-    const piv = new Map<string, THREE.Group>();
-    for (const m of keep) {
-      const nm = (/^wheel(\d\d)/.exec(m.name) ?? /^wheel(\d\d)/.exec(m.parent?.name ?? ""))?.[1];
-      const wp = new THREE.Vector3(); m.getWorldPosition(wp);
-      const q = new THREE.Quaternion(); m.getWorldQuaternion(q);
-      if (nm) {
-        let p = piv.get(nm); if (!p) { p = new THREE.Group(); p.position.copy(wp); body.add(p); piv.set(nm, p); wheels.push(p); }
-        m.position.set(0, 0, 0); m.quaternion.copy(q); p.add(m);
-      } else { m.position.copy(wp); m.quaternion.copy(q); body.add(m); }
+    // re-pivot each wheel on a fresh group at its own centre (axle along our Z), keeping it exactly where it is
+    g.updateMatrixWorld(true);
+    const found = wheels.splice(0);
+    for (const w of found) {
+      const wb = new THREE.Box3().setFromObject(w), wc = wb.getCenter(new THREE.Vector3());
+      radius = wb.getSize(new THREE.Vector3()).y / 2;
+      const p = new THREE.Group(); p.position.copy(wc); g.add(p); p.updateMatrixWorld(true); p.attach(w); wheels.push(p);
     }
-  };
-  if (loadedCar) attach(loadedCar); else evCarReady.then(attach);
-  for (const z of [-0.56, 0.56]) { const l = glow(box(0.03, 0.05, 0.26, lit("#F4F7FF", 1.5), -2.33, 0.68, z, 0.01)); g.add(l); all.push(l.material as THREE.Material); }
+  }
   g.add(contactShadow(5.0, 2.3, 0.75));
-  const fade0 = prepFade(g);
-  const base = all.map((m) => (m as any).opacity ?? 1);
-  return {group: g, wheels, front: 1, fade: (o: number) => {
-    fade0(o);
-    all.forEach((m, i) => { (m as any).opacity = base[i] * o; m.transparent = o < 0.999; m.depthWrite = o > 0.5; });
-  }};
+  return {group: g, wheels, radius, fade: prepFade(g)};
 }
 
 /* ---------------------------------------------------------------- places */
