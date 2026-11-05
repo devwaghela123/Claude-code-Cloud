@@ -6,7 +6,7 @@ living-room false ceiling (chilled pair to a 1-way linear cassette, hot pair on 
 floor shows the warm-floor loop fed by the same hot water. Sizes from the consultant drawings
 (docs/research/2026-11-04_hvac_drawings_and_render.md); copper and UPVC pipes (Dev).
 
-python film01_v9_flat.py -- <out.blend> <shot: deck|ceiling|floor|all>     env: ASSETS (fresh Poly Haven set), AVITOR_LOGO_SVG
+python film01_v9_flat.py -- <out.blend> <shot: room|deck|ceiling|floor>     env: ASSETS (fresh Poly Haven set), AVITOR_LOGO_SVG
 Built and rendered with bpy 5.2.
 """
 import math
@@ -355,6 +355,9 @@ bpy.ops.object.light_add(type="AREA", location=(4.5, DY1 + 1.5, 2.4))
 sky = bpy.context.object
 sky.rotation_euler = Euler((math.radians(70), 0, math.radians(180)))
 sky.data.size, sky.data.energy, sky.data.color = 4.0, 130, (0.55, 0.65, 1.0)
+# the big fill lights light the set but are never seen: not by the camera, not through the glass, not in reflections
+for L in (sky, dl, pl):
+    L.visible_camera = L.visible_glossy = L.visible_transmission = False
 
 # ---------------------------------------------------------------- water moving: soft pulses along every run
 shots.render_defaults(sc, samples=160)
@@ -372,6 +375,7 @@ for nm, k in (("FLOW_hot", 5.0), ("FLOW_cold", 3.0)):
 # ---------------------------------------------------------------- shots (each its own file so containers stay small)
 SHOTS = {
     # name: frames, cam from, cam to, target from, target to, lens, f-stop
+    "room": (120, (1.2, 0.9, 1.30), (1.75, 1.65, 1.32), (5.2, 6.2, 1.25), (5.5, 6.3, 1.30), 26, 4.0),
     "deck": (150, (3.2, 6.05, 1.15), (3.9, 6.35, 1.05), (6.3, 7.35, 0.95), (6.3, 7.15, 0.9), 28, 1.2),
     "ceiling": (120, (4.75, 2.35, 1.45), (5.15, 2.80, 1.60), (6.45, 4.75, 2.80), (6.35, 4.60, 2.82), 20, 4.0),
     "floor": (120, (4.05, 0.85, 0.82), (3.65, 0.95, 0.64), (2.0, 1.35, -0.03), (2.05, 1.3, -0.04), 26, 3.2),

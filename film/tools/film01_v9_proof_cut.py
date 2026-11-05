@@ -1,6 +1,7 @@
-"""Film 01 v9 proof: cut the three 4BHK shots, grade them lightly, set Apple-style type in the frame, write the MP4.
+"""Film 01 v9 proof: cut the four 4BHK shots, grade them lightly, set Apple-style type in the frame, write the MP4.
 
-python film01_v9_proof_cut.py <frames_deck> <frames_ceiling> <frames_floor> <anchors_ceiling.json> <font_dir> <out.mp4>
+python film01_v9_proof_cut.py <frames_room> <frames_deck> <frames_ceiling> <frames_floor> <anchors_ceiling.json> <font_dir> <out.mp4>
+Shots: room (picture only) → deck → ceiling → floor, 4 s each.
 Type: one headline per shot (SF Pro Display), two small labels pinned to the pipes in the ceiling shot (they follow the camera).
 """
 import json
@@ -10,7 +11,7 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-FD, FC, FF, ANCH, FONTS, OUT = sys.argv[1:7]
+FR, FD, FC, FF, ANCH, FONTS, OUT = sys.argv[1:8]
 W, H, FPS = 1920, 1080, 30
 anch = json.load(open(ANCH))
 bold = ImageFont.truetype(f"{FONTS}/SF-BOLD.ttf", 66)
@@ -43,11 +44,14 @@ def fade_text(base, text, font, xy, t, anchor="ls"):
     layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     x, y = xy[0], xy[1] + 14 * (1 - e)
-    d.text((x, y + 2), text, font=font, fill=(0, 0, 0, int(110 * e)), anchor=anchor)
+    halo = Image.new("RGBA", base.size, (0, 0, 0, 0))     # a soft dark halo so white type holds over bright glass or a pale floor
+    ImageDraw.Draw(halo).text((x, y + 3), text, font=font, fill=(0, 0, 0, int(150 * e)), anchor=anchor)
+    halo = halo.filter(ImageFilter.GaussianBlur(14))
     d.text((x, y), text, font=font, fill=(255, 255, 255, int(255 * e)), anchor=anchor)
     blur = 6 * (1 - e)
     if blur > 0.3:
         layer = layer.filter(ImageFilter.GaussianBlur(blur))
+    base.alpha_composite(halo)
     base.alpha_composite(layer)
     return base
 
@@ -78,21 +82,21 @@ def headline(img, text, f, n, start):
     return fade_text(img, text, bold, (120, 960), min((f - start) / 18, out))
 
 
-SHOTS = [(FD, 150, "deck"), (FC, 120, "ceiling"), (FF, 120, "floor")]
+SHOTS = [(FR, 120, 0, "room"), (FD, 120, 30, "deck"), (FC, 120, 0, "ceiling"), (FF, 120, 0, "floor")]   # deck: the last 4 s of its push
 ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                        "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p",
                        "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
-for frames, n, name in SHOTS:
+for frames, n, off, name in SHOTS:
     for f in range(1, n + 1):
-        img = grade(Image.open(f"{frames}/f{f:04d}.png").convert("RGB")).convert("RGBA")
+        img = grade(Image.open(f"{frames}/f{f + off:04d}.png").convert("RGB")).convert("RGBA")
         if name == "deck":
-            img = headline(img, "One machine. Both at once.", f, n, 30)
+            img = headline(img, "One machine. Both at once.", f, n, 14)
         elif name == "ceiling":
             a = anch[str(f)]
             img = pin(img, "chilled water", a["chilled"], "left", (f - 12) / 16)
             img = pin(img, "hot water", a["hot"], "right", (f - 20) / 16)
             img = headline(img, "Water, not gas.", f, n, 34)
-        else:
+        elif name == "floor":
             img = headline(img, "Warm floors, from the same hot water.", f, n, 26)
         ff.stdin.write(np.asarray(img.convert("RGB")).tobytes())
 ff.stdin.close()
