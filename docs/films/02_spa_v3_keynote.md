@@ -65,3 +65,22 @@ Behind: an open service yard with AVITOR and its hot-water tank. Ceiling cassett
 - **Seven models, 3–20 TR** (locked; the old keynote preview's "five, 3–16" is out of date). End card: the two office numbers.
 - 55 °C ceiling respected: basins, showers, warm floors only; no steam room, no sauna.
 - Comparison vs **VRF + water heaters** (DECISIONS: like-for-like), never "the only".
+
+## v3.1 (Dev's notes on f02_v3_001, 5 Nov)
+- Machine: real brand marks (wordmark with red/blue bars on the front, lockup on the side). Yard unit and tank drawn 1.7x so they read;
+  tank still 0.9x AVITOR. Pipes: two blue (chilled out/back), two red (to the tank); the tank's hot line to the spa is red too.
+- Type rebuilt to the AI-slop rules (`docs/research/2026-11-05_ai_slop.md`): one title at a time, no overlap, no gradient text, on the word.
+  Root cause of the off-sync lines fixed: the old word lookup fell back to the wrong line when a word was in a later sentence.
+- 570 explained before it's used: "While it cools your spa, a five-ton AVITOR heats up to 570 liters every hour, from heat a normal AC would
+  throw away. That's about fifty hot hair washes, every hour. For free." Studio shot: AVITOR, its tank filling, the count beside it.
+- Treatment rooms explained (massages, facials, body therapies). Gym is its own scene (a full class heats a room; AVITOR keeps it cool),
+  then the treadmill equivalence, then showers on their own.
+- Treadmill maths: 5 TR at full load, VRF ≈ 4.7 kW + electric water heating ≈ 21 kW ≈ 25.7 kW; up to 40% ≈ 10 kWh saved per hour;
+  commercial treadmill at ~10 km/h ≈ 2 kW ≈ 0.2 kWh/km → up to 50 km per hour. Footnoted. Replaces the hair dryers.
+- "The hard way": almost every gym, spa and salon runs twin systems; the VRF throws its heat outside (energy you paid for); heat pumps or
+  geysers make heat again; you pay twice; two machines, two bills, separate warranties.
+- Power: bars, then the spa at night with everything running ("ready all day, every room cool, on far less power").
+- Safe mode: the paused room is greyed out; the rest keep running.
+- Where it fits: buildings rebuilt with facades, signage, glazing, trees; all four in frame.
+- **Flags:** "for free" is Dev's line; it's true only while cooling and hot water run together (footnoted). Saunas left out: 55 °C is the
+  hot-water ceiling, a sauna needs 80–100 °C.

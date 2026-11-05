@@ -1,6 +1,7 @@
 /* Film 02 v3 gear, all new: AVITOR (to the product renders), its hot-water tank (0.9 x its height), a ceiling cassette,
    a standard top-discharge VRF outdoor unit, commercial water heaters, a salon hair dryer, a phone, small buildings. */
 import * as THREE from "three";
+import {continueRender, delayRender, staticFile} from "remotion";
 import {C, M, box, slab, cyl, sphere, radial, contactShadow, prepFade, glow, V} from "../world/kit";
 import {particles, hash, Particles} from "../world/fx";
 
@@ -11,15 +12,23 @@ const panel = (c = "#D9D6CF") => new THREE.MeshPhysicalMaterial({color: c, rough
    the finned coil behind a square grille at the back, four pipe ports on the left side. Origin at the floor, centre. */
 export const AV = {W: 1.0, D: 0.46, H: 1.3};
 export type Avitor = {group: THREE.Group; fade: (o: number) => void; fan: THREE.Group; led: THREE.MeshBasicMaterial; ports: THREE.Vector3[]};
-let wm: THREE.Texture | null = null;
-function wordmark() {
-  if (wm) return wm;
-  const c = document.createElement("canvas"); c.width = 1024; c.height = 200;
-  const x = c.getContext("2d")!;
-  x.font = `700 132px "SF Pro Display"`; x.textAlign = "center"; x.textBaseline = "middle";
-  x.fillStyle = "#30333A"; x.fillText("AVITOR", 512, 96);
-  wm = new THREE.CanvasTexture(c); wm.colorSpace = THREE.SRGBColorSpace; wm.anisotropy = 8; return wm;
+/* the real brand marks (black wordmark with its red and blue bars, and the lockup), drawn into canvases once loaded */
+const brandTex: {tex: THREE.CanvasTexture; file: string; w: number; h: number}[] = [];
+const brandHandle = delayRender("brand marks");
+let brandLeft = 2;
+function brand(file: string, w: number, h: number) {
+  const hit = brandTex.find((b) => b.file === file); if (hit) return hit.tex;
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  brandTex.push({tex, file, w, h});
+  const img = new Image();
+  img.onload = () => { const x = c.getContext("2d")!; x.clearRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h); tex.needsUpdate = true; if (--brandLeft === 0) continueRender(brandHandle); };
+  img.onerror = () => { if (--brandLeft === 0) continueRender(brandHandle); };
+  img.src = staticFile(file);
+  return tex;
 }
+const wordmark = () => brand("AVITOR-wordmark-R-black.svg", 1428, 349);
+const lockup = () => brand("AVITOR-lockup-black.svg", 1200, 600);
 export function buildAvitor(): Avitor {
   const g = new THREE.Group();
   const {W, D, H} = AV;
@@ -52,8 +61,10 @@ export function buildAvitor(): Avitor {
   for (let i = 0; i <= 10; i++) g.add(slab(-W / 2 + 0.08 + i * (W - 0.16) / 10 - 0.006, 0.66, -D / 2 - 0.004, -W / 2 + 0.08 + i * (W - 0.16) / 10 + 0.006, 1.28, -D / 2 + 0.004, wire));
   for (let j = 0; j <= 8; j++) g.add(slab(-W / 2 + 0.08, 0.66 + j * 0.0775 - 0.006, -D / 2 - 0.004, W / 2 - 0.08, 0.66 + j * 0.0775 + 0.006, -D / 2 + 0.004, wire));
   // wordmark, lower front
-  const logo = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.059), new THREE.MeshBasicMaterial({map: wordmark(), transparent: true}));
-  logo.position.set(0, 0.42, D / 2 - 0.018); g.add(logo);
+  const logo = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.46 * 349 / 1428), new THREE.MeshStandardMaterial({map: wordmark(), transparent: true, roughness: 0.5}));
+  logo.position.set(0, 0.36, D / 2 - 0.017); g.add(logo);
+  const side = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.15), new THREE.MeshStandardMaterial({map: lockup(), transparent: true, roughness: 0.5}));
+  side.rotation.y = Math.PI / 2; side.position.set(W / 2 - 0.027, 0.95, 0); g.add(side);
   const led = M.glow(C.green, 2.4) as THREE.MeshBasicMaterial;
   g.add(glow(box(0.1, 0.01, 0.006, led, W / 2 - 0.16, 1.22, D / 2 - 0.016)));
   // four ports, left side: chilled out/in (blue rings), hot out/in (red rings)
@@ -241,50 +252,105 @@ export function buildPhone(): Phone {
   return {group: g, fade: prepFade(g), draw};
 }
 
-/* ---------------------------------------------------------------- small buildings for "where it fits" (each with its AVITOR) */
+/* ---------------------------------------------------------------- a commercial treadmill, belt that really runs */
+export type Mill = {group: THREE.Group; fade: (o: number) => void; run: (t: number) => void};
+export function buildTreadmill(): Mill {
+  const g = new THREE.Group();
+  const dark = M.paint("#1C1E23", 0.45), metal = M.paint("#8D9198", 0.35);
+  g.add(box(0.92, 0.16, 2.05, dark, 0, 0.12, 0, 0.04));
+  for (const sx of [-1, 1]) g.add(box(0.1, 0.06, 1.9, metal, sx * 0.41, 0.23, 0.05, 0.02));
+  const c = document.createElement("canvas"); c.width = 64; c.height = 512;
+  const x = c.getContext("2d")!; x.fillStyle = "#151619"; x.fillRect(0, 0, 64, 512);
+  x.fillStyle = "#24262B"; for (let i = 0; i < 16; i++) x.fillRect(0, i * 32, 64, 3);
+  const bt = new THREE.CanvasTexture(c); bt.wrapS = bt.wrapT = THREE.RepeatWrapping; bt.repeat.set(1, 2);
+  const belt = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 1.75), new THREE.MeshStandardMaterial({map: bt, roughness: 0.9}));
+  belt.rotation.x = -Math.PI / 2; belt.position.set(0, 0.205, 0.1); g.add(belt);
+  g.add(box(0.92, 0.3, 0.42, M.paint("#2A2D33", 0.4), 0, 0.3, -0.92, 0.06));
+  for (const sx of [-1, 1]) { const u = box(0.07, 1.25, 0.09, metal, sx * 0.4, 0.86, -0.86, 0.03); u.rotation.x = -0.18; g.add(u);
+    const h = box(0.05, 0.05, 0.55, metal, sx * 0.4, 1.12, -0.55, 0.02); g.add(h); }
+  const con = box(0.84, 0.36, 0.12, M.paint("#22252A", 0.4), 0, 1.5, -1.0, 0.04); con.rotation.x = -0.5; g.add(con);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.2), new THREE.MeshBasicMaterial({color: new THREE.Color("#7FC4FF").multiplyScalar(0.55), toneMapped: false}));
+  scr.position.set(0, 1.52, -0.935); scr.rotation.x = -0.5; g.add(scr);
+  g.add(contactShadow(1.6, 2.6, 0.8));
+  return {group: g, fade: prepFade(g), run: (t) => { bt.offset.y = -t * 1.6; }};
+}
+
+/* ---------------------------------------------------------------- buildings for "where it fits": facades with real detail */
 export type Bld = {group: THREE.Group; fade: (o: number) => void};
 function lit(c = "#FFC98A", k = 0.9) { return new THREE.MeshBasicMaterial({color: new THREE.Color(c).multiplyScalar(k), toneMapped: false}); }
-function miniAv(g: THREE.Group, x: number, y: number, z: number, s = 0.32, ry = 0) {
+function miniAv(g: THREE.Group, x: number, y: number, z: number, s = 0.34, ry = 0) {
   const a = buildAvitor(); a.group.scale.setScalar(s); a.group.position.set(x, y, z); a.group.rotation.y = ry; g.add(a.group);
+}
+function sign(text: string, w: number, h: number) {
+  const c = document.createElement("canvas"); c.width = 512; c.height = Math.round(512 * h / w);
+  const x = c.getContext("2d")!; x.fillStyle = "#1E2024"; x.fillRect(0, 0, c.width, c.height);
+  x.font = `600 ${Math.round(c.height * 0.5)}px "SF Pro Display"`; x.textAlign = "center"; x.textBaseline = "middle";
+  x.fillStyle = "#F2E6D2"; x.fillText(text, c.width / 2, c.height * 0.54);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map: tex, toneMapped: false}));
+}
+function tree(g: THREE.Group, x: number, z: number, s = 1) {
+  g.add(cyl(0.04 * s, 0.5 * s, M.paint("#4A3A2C", 0.9), x, 0.25 * s, z, 10));
+  const lf = M.leaf("#40593F");
+  for (let i = 0; i < 6; i++) { const a = i * 1.05, r = 0.12 * s; g.add(sphere(0.2 * s, lf, x + Math.cos(a) * r, (0.62 + 0.12 * (i % 2)) * s, z + Math.sin(a) * r)); }
+}
+/* a window grid: frames + glass, some panes lit warm */
+function windows(g: THREE.Group, x0: number, x1: number, y0: number, y1: number, z: number, cols: number, rows: number, litK = 0.45, seed = 1) {
+  const fw = (x1 - x0) / cols, fh = (y1 - y0) / rows, frame = M.paint("#2B2D31", 0.5);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const on = Math.sin((r * 7 + c * 3 + seed) * 12.9898) * 43758.5 % 1;
+    const xa = x0 + c * fw + 0.03, xb = x0 + (c + 1) * fw - 0.03, ya = y0 + r * fh + 0.04, yb = y0 + (r + 1) * fh - 0.04;
+    g.add(slab(xa - 0.015, ya - 0.015, z, xb + 0.015, yb + 0.015, z + 0.012, frame));
+    g.add(slab(xa, ya, z + 0.012, xb, yb, z + 0.016, Math.abs(on) < litK ? lit("#FFC98A", 0.55 + 0.3 * Math.abs(on)) : lit("#5D6F8A", 0.16)));
+  }
 }
 export function buildPlaces(): Bld[] {
   const out: Bld[] = [];
-  const wall = M.render("#D8D2C7"), darkWall = M.anthracite(), glass = lit("#FFC98A", 0.75), dim = lit("#E7B57D", 0.35);
-  { // day spa: low courtyard bungalow, timber screen, lit glass
+  const wall = M.render("#CFC6B8"), dark = M.anthracite(), stoneB = M.stone("#8C857A");
+  { // day spa: a low courtyard pavilion, deep roof, timber screen, stone base
     const g = new THREE.Group();
-    g.add(slab(-1.4, 0, -0.9, 1.4, 0.95, 0.9, wall, 0.01));
-    g.add(slab(-1.5, 0.95, -1.0, 1.5, 1.03, 1.0, M.paint("#2D3036", 0.6)));
-    g.add(slab(-1.1, 0.12, 0.9, 0.6, 0.8, 0.905, glass));
-    for (let i = 0; i < 9; i++) g.add(slab(0.7 + i * 0.07, 0.05, 0.92, 0.73 + i * 0.07, 0.9, 0.96, M.timber()));
-    miniAv(g, 1.15, 0, -1.25);
-    g.add(contactShadow(3.6, 2.6, 0.7)); out.push({group: g, fade: prepFade(g)});
+    g.add(slab(-1.35, 0, -0.9, 1.35, 0.12, 0.95, stoneB));
+    g.add(slab(-1.25, 0.12, -0.8, 1.25, 1.0, 0.8, wall, 0.01));
+    g.add(slab(-1.5, 1.0, -1.0, 1.5, 1.1, 1.08, M.paint("#2A2C31", 0.6)));
+    windows(g, -1.1, 0.3, 0.2, 0.92, 0.8, 4, 1, 0.9, 2);
+    for (let i = 0; i < 9; i++) g.add(slab(0.4 + i * 0.09, 0.12, 0.82, 0.44 + i * 0.09, 0.98, 0.86, M.timber()));
+    const sg = sign("DAY SPA", 0.9, 0.16); sg.position.set(-0.4, 1.05, 1.085); g.add(sg);
+    tree(g, -1.6, 0.9, 1.1); tree(g, 1.7, 0.6, 0.9);
+    g.add(slab(-0.25, 0, 0.95, 0.25, 0.02, 1.6, M.paint("#6E685F", 0.9)));
+    miniAv(g, 1.0, 1.1, -0.55);
+    g.add(contactShadow(3.8, 2.8, 0.7)); out.push({group: g, fade: prepFade(g)});
   }
-  { // salon: shopfront at the foot of a 3-storey block
+  { // salon: shopfront at the foot of a 3-storey block, awning, framed upper windows
     const g = new THREE.Group();
-    g.add(slab(-0.9, 0, -0.8, 0.9, 2.7, 0.8, wall, 0.01));
-    g.add(slab(-0.8, 0.08, 0.8, 0.8, 0.78, 0.805, glass));
-    for (const y of [1.05, 1.9]) for (const x of [-0.5, 0.0, 0.5]) g.add(slab(x - 0.17, y, 0.8, x + 0.17, y + 0.5, 0.805, dim));
-    g.add(slab(-0.92, 0.8, 0.8, 0.92, 0.9, 0.95, M.paint("#2D3036", 0.6)));
-    miniAv(g, 0.55, 2.7, -0.45);
-    g.add(contactShadow(2.4, 2.2, 0.7)); out.push({group: g, fade: prepFade(g)});
+    g.add(slab(-1.0, 0, -0.8, 1.0, 2.85, 0.8, M.render("#BDB3A5"), 0.01));
+    windows(g, -0.9, 0.9, 0.08, 0.86, 0.8, 3, 1, 0.95, 3);
+    g.add(slab(-1.0, 0.88, 0.8, 1.0, 0.96, 1.1, M.paint("#3B2F2A", 0.7)));
+    const sg = sign("SALON", 0.9, 0.18); sg.position.set(0, 1.08, 0.805); g.add(sg);
+    windows(g, -0.85, 0.85, 1.3, 2.7, 0.8, 3, 2, 0.4, 4);
+    for (const y of [1.3, 2.0]) g.add(slab(-0.9, y - 0.06, 0.8, 0.9, y - 0.02, 0.95, M.paint("#2B2D31", 0.5)));
+    miniAv(g, 0.5, 2.85, -0.4);
+    g.add(contactShadow(2.6, 2.4, 0.7)); out.push({group: g, fade: prepFade(g)});
   }
-  { // gym: dark box, tall glass, a row of treadmill silhouettes
+  { // gym: dark ribbed box, a long glass band with treadmills behind it
     const g = new THREE.Group();
-    g.add(slab(-1.2, 0, -0.8, 1.2, 1.45, 0.8, darkWall, 0.01));
-    g.add(slab(-1.1, 0.1, 0.8, 1.1, 1.3, 0.805, lit("#BFD8FF", 0.55)));
-    for (let i = 0; i < 6; i++) g.add(slab(-0.95 + i * 0.36, 0.1, 0.62, -0.75 + i * 0.36, 0.42, 0.78, M.dark()));
-    miniAv(g, -0.7, 1.45, -0.4);
-    g.add(contactShadow(3.0, 2.2, 0.7)); out.push({group: g, fade: prepFade(g)});
+    g.add(slab(-1.3, 0, -0.85, 1.3, 1.7, 0.85, dark, 0.01));
+    for (let i = 0; i < 18; i++) g.add(slab(-1.28 + i * 0.15, 0.9, 0.85, -1.24 + i * 0.15, 1.7, 0.88, M.paint("#3A3E45", 0.5)));
+    windows(g, -1.2, 1.2, 0.08, 0.85, 0.85, 6, 1, 0.99, 5);
+    for (let i = 0; i < 6; i++) g.add(slab(-1.05 + i * 0.4, 0.1, 0.62, -0.85 + i * 0.4, 0.42, 0.8, M.dark()));
+    const sg = sign("GYM", 0.6, 0.2); sg.position.set(0.7, 1.3, 0.885); g.add(sg);
+    miniAv(g, -0.7, 1.7, -0.4);
+    g.add(contactShadow(3.2, 2.4, 0.7)); out.push({group: g, fade: prepFade(g)});
   }
-  { // hotel tower: one wellness floor lit warm
+  { // hotel: podium + tower, one wellness floor lit warm
     const g = new THREE.Group();
-    g.add(slab(-0.8, 0, -0.8, 0.8, 4.6, 0.8, M.render("#CFC9BF"), 0.01));
-    for (let f = 0; f < 12; f++) {
-      const y = 0.3 + f * 0.36, well = f === 3;
-      g.add(slab(-0.7, y, 0.8, 0.7, y + 0.22, 0.805, well ? lit("#FFC98A", 1.0) : f % 3 === 0 ? dim : lit("#8FA6C6", 0.18)));
-    }
-    miniAv(g, 0.4, 4.6, -0.35); miniAv(g, -0.15, 4.6, -0.35);
-    g.add(contactShadow(2.2, 2.2, 0.7)); out.push({group: g, fade: prepFade(g)});
+    g.add(slab(-1.3, 0, -0.9, 1.3, 0.75, 0.9, stoneB));
+    windows(g, -1.2, 1.2, 0.08, 0.7, 0.9, 6, 1, 0.9, 6);
+    g.add(slab(-0.75, 0.75, -0.65, 0.75, 4.9, 0.65, M.render("#C9C1B4"), 0.01));
+    windows(g, -0.68, 0.68, 0.85, 4.8, 0.65, 4, 11, 0.35, 7);
+    g.add(slab(-0.7, 1.95, 0.651, 0.7, 2.27, 0.67, lit("#FFC98A", 1.0)));                   // the wellness floor
+    const sg = sign("HOTEL", 0.7, 0.16); sg.position.set(0, 4.97, 0.651); g.add(sg);
+    miniAv(g, 0.75, 0.75, -0.45); miniAv(g, 1.1, 0.75, -0.45);
+    g.add(contactShadow(3.0, 2.4, 0.7)); out.push({group: g, fade: prepFade(g)});
   }
   return out;
 }

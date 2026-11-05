@@ -14,8 +14,9 @@ import {buildCassette, Cassette, AV} from "./gear";
 
 export const Y = {ret: 3.3, sup: 3.18, hot: 3.06, cas: 2.95, wall: 2.25, outer: 2.9};
 export const Z = {ret: 0.25, sup: 0.0, hot: -0.25};
-export const UNIT_AT = V(5.6, 0, -7.6);        // AVITOR, front (fan) facing the open yard (-z)
-export const TANK_AT = V(6.6, 0, -6.4);
+export const YS = 1.7;                          // the yard unit and tank are drawn big enough to read (Dev, 5 Nov)
+export const UNIT_AT = V(4.5, 0, -7.7);        // AVITOR, front (fan) facing the open yard (-z)
+export const TANK_AT = V(6.85, 0, -6.35);
 const RISER = {ret: 8.25, sup: 8.1, hot: 7.95};
 
 type P3 = [number, number, number];
@@ -229,12 +230,13 @@ function buildRoom(def: typeof ROOMS[number]): Room {
   // cassettes and their chilled pair (supply at x - 0.08, return at x + 0.08), from the corridor edge into the room
   const cas: Cassette[] = [];
   const flows: Room["flows"] = [];
-  const phys = new THREE.MeshStandardMaterial({color: "#5E636B", roughness: 0.6});
+  const PIPE = {sup: new THREE.MeshStandardMaterial({color: "#2C5BC4", roughness: 0.7}), ret: new THREE.MeshStandardMaterial({color: "#2C5BC4", roughness: 0.7}),
+    hot: new THREE.MeshStandardMaterial({color: "#C2352B", roughness: 0.7})};
   const addPath = (k: "sup" | "ret" | "hot", pts: P3[]) => {
     const loc = pts.map(([x, y, z]) => [L(x), y, Lz(z)] as P3);
     const v = plumb(loc, 0.1);
-    g.add(tube(v, 0.028, phys, 80));
-    const col = k === "hot" ? C.amber : k === "sup" ? C.blue : C.ice;
+    g.add(tube(v, 0.028, PIPE[k], 80));
+    const col = k === "hot" ? C.red : k === "sup" ? C.blue : C.ice;
     const f = flowPipe(v, 0.03, col); g.add(f.group); flows.push({k, f});
   };
   for (const [x, z] of casAt) {
@@ -294,23 +296,24 @@ export function buildVenue(): Venue {
   const ins = new THREE.MeshStandardMaterial({color: "#1E2024", roughness: 0.95});
   const spine: Venue["spine"] = [], yard: Venue["yard"] = [];
   const yardPhys = new THREE.Group(); base.add(yardPhys);
-  const add = (list: any[], k: string, pts: P3[], mat: THREE.Material, r: number, parent: THREE.Group) => {
+  const BLUE = new THREE.MeshStandardMaterial({color: "#2C5BC4", roughness: 0.75}), RED = new THREE.MeshStandardMaterial({color: "#C2352B", roughness: 0.75});
+  const add = (list: any[], k: string, pts: P3[], _mat: THREE.Material, r: number, parent: THREE.Group) => {
     const v = plumb(pts, 0.14);
-    parent.add(tube(v, r, mat, 160));
-    const col = k === "hot" || k === "loop" ? C.amber : k === "sup" ? C.blue : C.ice;
+    parent.add(tube(v, r, k === "hot" || k === "loop" ? RED : BLUE, 160));
+    const col = k === "hot" || k === "loop" ? C.red : k === "sup" ? C.blue : C.ice;
     const f = flowPipe(v, r + 0.004, col); parent.add(f.group); list.push({k, f});
   };
-  const u = UNIT_AT, px = u.x + AV.W / 2 + 0.09, pz = u.z - 0.07;     // ports face +x (unit turned to face the yard)
-  // chilled supply and return: ports -> along x -> along z to the back wall -> up -> over the wall -> corridor -> spine
-  const runs: [("sup" | "ret"), number, number][] = [["sup", 0.86, RISER.sup], ["ret", 0.72, RISER.ret]];
-  for (const [k, y, xr] of runs) {
-    const Yk = Y[k], Zk = Z[k];
-    add(yard, k, [[px, y, pz], [xr, y, pz], [xr, y, -5.42], [xr, Yk, -5.42], [xr, Yk, Zk]], ins, 0.045, base);
-  }
-  // hot: AVITOR <-> tank (the heating loop), then tank top -> riser -> spine
-  add(yard, "loop", [[px, 0.42, pz], [TANK_AT.x - 0.08, 0.42, pz], [TANK_AT.x - 0.08, 0.42, TANK_AT.z - 0.29]], ins, 0.04, base);
-  add(yard, "loop", [[px, 0.28, pz], [TANK_AT.x + 0.08, 0.28, pz], [TANK_AT.x + 0.08, 0.28, TANK_AT.z - 0.29]], ins, 0.04, base);
-  add(yard, "hot", [[TANK_AT.x, 1.16, TANK_AT.z], [TANK_AT.x, 1.45, TANK_AT.z], [RISER.hot, 1.45, TANK_AT.z], [RISER.hot, 1.45, -5.42], [RISER.hot, Y.hot, -5.42], [RISER.hot, Y.hot, Z.hot]], ins, 0.045, base);
+  const u = UNIT_AT, px = u.x + (AV.W / 2 + 0.09) * YS, pz = u.z - 0.07 * YS;     // ports face +x (unit turned to face the yard)
+  // chilled supply and return (blue): ports -> along x -> along z to the back wall -> up -> over the wall -> corridor -> spine
+  const runs: [("sup" | "ret"), number, number][] = [["sup", 0.86 * YS, RISER.sup], ["ret", 0.72 * YS, RISER.ret]];
+  for (const [k, y, xr] of runs) add(yard, k, [[px, y, pz], [xr, y, pz], [xr, y, -5.42], [xr, Y[k], -5.42], [xr, Y[k], Z[k]]], ins, 0.06, base);
+  // hot (red): AVITOR <-> tank, the heating loop
+  const tz = TANK_AT.z - 0.3 * YS - 0.01;
+  add(yard, "loop", [[px, 0.42 * YS, pz], [TANK_AT.x - 0.14, 0.42 * YS, pz], [TANK_AT.x - 0.14, 0.42 * YS, tz]], ins, 0.055, base);
+  add(yard, "loop", [[px, 0.28 * YS, pz], [TANK_AT.x + 0.14, 0.28 * YS, pz], [TANK_AT.x + 0.14, 0.28 * YS, tz]], ins, 0.055, base);
+  // hot supply to the spa: tank top -> riser -> spine
+  const top = 1.17 * YS;
+  add(yard, "hot", [[TANK_AT.x, top - 0.02, TANK_AT.z], [TANK_AT.x, top + 0.3, TANK_AT.z], [RISER.hot, top + 0.3, TANK_AT.z], [RISER.hot, top + 0.3, -5.42], [RISER.hot, Y.hot, -5.42], [RISER.hot, Y.hot, Z.hot]], ins, 0.055, base);
   // spines along the corridor, ending at the last room's branch
   add(spine, "ret", [[RISER.ret, Y.ret, Z.ret], [-7.6, Y.ret, Z.ret]], phys, 0.034, base);
   add(spine, "sup", [[RISER.sup, Y.sup, Z.sup], [-7.6, Y.sup, Z.sup]], phys, 0.034, base);

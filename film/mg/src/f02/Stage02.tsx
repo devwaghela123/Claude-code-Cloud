@@ -13,15 +13,18 @@ import {Pass} from "three/examples/jsm/postprocessing/Pass.js";
 import {RoomEnvironment} from "three/examples/jsm/environments/RoomEnvironment.js";
 import {C, M, box, slab, radial, prepFade, clamp, smooth, lerp, contactShadow, glow} from "../world/kit";
 import {particles, hash} from "../world/fx";
-import {buildAvitor, buildTank, buildVRF, buildHeater, buildDryer, buildPhone, buildPlaces} from "./gear";
-import {buildVenue, ROOMS} from "./spa";
-import {stateAt, S, LIFT} from "./dir";
+import {buildAvitor, buildTank, buildVRF, buildHeater, buildTreadmill, buildPhone, buildPlaces, AV} from "./gear";
+import {flowPipe} from "../world/fx";
+import {tube, plumb} from "../world/kit";
+import {buildVenue, ROOMS, TANK_AT} from "./spa";
+import {stateAt, S, LIFT, STUDIO_UNIT, STUDIO_TANK} from "./dir";
 
 const WATER = new THREE.Color("#5FD3FF");
 const TR = [3, 5, 8, 10, 12, 16, 20];
 export const UNITS7_X = (() => { const s = TR.map((t) => 0.5 + 0.7 * (t - 3) / 17); const gap = 0.35; const tot = s.reduce((a, b) => a + b, 0) + gap * 6;
   let x = -tot / 2; return s.map((v) => { const c = x + v / 2; x += v + gap; return [c, v]; }); })();
-export const PLACES_X = [-6.3, -2.2, 2.0, 6.0];
+export const PLACES_X = [-4.9, -1.65, 1.5, 4.7];
+const HOT = new THREE.Color("#FF5C3A");
 export const TOKP = [[-1.45, 0.95, 0.35], [0, 1.95, 0.25], [1.45, 0.95, 0.35]];
 
 function buildWorld(scene: THREE.Scene) {
@@ -54,6 +57,14 @@ function buildWorld(scene: THREE.Scene) {
 
   // ---- the spa
   const venue = buildVenue(); root.add(venue.group);
+  // body heat in a full class: warm motes rising off the gym floor
+  const gymR = venue.rooms[2];
+  const heat = particles(90, (i, t, o) => {
+    const ph = (hash(i) + t * 0.16 * (0.7 + 0.6 * hash(i, 1))) % 1;
+    o[0] = (hash(i, 2) - 0.5) * (gymR.w - 0.8); o[1] = 0.3 + ph * 2.2; o[2] = (hash(i, 3) - 0.5) * (gymR.d - 0.8);
+    o[3] = 0.35 * Math.sin(ph * Math.PI); o[4] = 1.0 + ph; o[5] = 1.0; o[6] = 0.55; o[7] = 0.3;
+  }, C.amber);
+  gymR.group.add(heat.points);
   const veil = new THREE.Mesh(new THREE.BoxGeometry(19.0, 3.8, 16.2), new THREE.MeshBasicMaterial({color: "#05070C", transparent: true, opacity: 0, depthWrite: false}));
   veil.position.set(0.1, 1.55, -2.35); veil.userData.noOcclude = true; veil.renderOrder = 5; root.add(veil);
   const faultHalo = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4), new THREE.MeshBasicMaterial({map: radial([[0, "rgba(255,170,60,0.9)"], [1, "rgba(0,0,0,0)"]]), transparent: true,
@@ -70,11 +81,10 @@ function buildWorld(scene: THREE.Scene) {
   const tokCol = [C.ice, C.amber, C.gold];
   const toks = tokCol.map((c) => {
     const g = new THREE.Group();
-    g.add(glow(new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.018, 12, 96), new THREE.MeshBasicMaterial({color: c.clone().multiplyScalar(2.2), toneMapped: false, transparent: true}))));
+    g.add(glow(new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.018, 12, 96), new THREE.MeshBasicMaterial({color: c.clone().multiplyScalar(0.95), toneMapped: false, transparent: true}))));
     const disc = new THREE.Mesh(new THREE.CircleGeometry(0.29, 64), new THREE.MeshBasicMaterial({map: radial([[0, "rgba(20,26,38,0.9)"], [1, "rgba(10,12,18,0.75)"]]), transparent: true, depthWrite: false}));
     disc.position.z = -0.005; g.add(disc);
-    const halo = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshBasicMaterial({map: radial([[0, `rgba(${c.r * 255 | 0},${c.g * 255 | 0},${c.b * 255 | 0},0.35)`], [1, "rgba(0,0,0,0)"]]),
-      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false})); halo.position.z = -0.02; g.add(halo);
+
     root.add(g); return {g, fade: prepFade(g)};
   });
   // ---- the old way: VRF + three water heaters
@@ -90,14 +100,25 @@ function buildWorld(scene: THREE.Scene) {
   bars.add(glow(ghostBox));
   bars.add(contactShadow(5, 2, 0.7));
   const barsFade = prepFade(bars);
-  // ---- five hair dryers
-  const dryers = [-1.8, -0.9, 0, 0.9, 1.8].map((x) => { const d = buildDryer(); d.group.position.set(x * 1.35, 0, 0); d.group.scale.setScalar(1.6); d.group.rotation.y = -0.5; root.add(d.group); return d; });
+  // ---- the treadmill (studio)
+  const mill = buildTreadmill(); mill.group.position.set(-0.55, 0, 0); mill.group.rotation.y = 0.9; root.add(mill.group);
+  // ---- studio: the red heating loop between AVITOR's ports and the tank
+  const loopG = new THREE.Group(); root.add(loopG);
+  const RED = new THREE.MeshStandardMaterial({color: "#C2352B", roughness: 0.75});
+  const su = STUDIO_UNIT, stk = STUDIO_TANK;
+  const portX = (y: number) => { const v = new THREE.Vector3(-AV.W / 2 - 0.09, y, 0.07).applyAxisAngle(new THREE.Vector3(0, 1, 0), su[4]); return [su[0] + v.x, y, su[2] + v.z] as [number, number, number]; };
+  const loops = [0.42, 0.28].map((y, i) => { const p0 = portX(y); const pts = plumb([p0, [stk[0] + 0.32, y, p0[2] + (i ? 0.02 : -0.02)]], 0.1);
+    loopG.add(tube(pts, 0.03, RED, 40)); const f = flowPipe(pts, 0.034, HOT); loopG.add(f.group); return f; });
+  const loopFade = prepFade(loopG);
+  // ---- a grey veil for a paused room
+  const greyBox = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({color: "#5A5E66", transparent: true, opacity: 0, depthWrite: false}));
+  greyBox.userData.noOcclude = true; greyBox.renderOrder = 6; root.add(greyBox);
   // ---- phone
   const phone = buildPhone(); root.add(phone.group);
   // ---- where it fits, and the seven models
   const places = buildPlaces(); places.forEach((p, i) => { p.group.position.set(PLACES_X[i], 0, 0); root.add(p.group); });
   const units7 = UNITS7_X.map(([x, s]) => { const u = buildAvitor(); u.group.position.set(x, 0, 0); u.group.scale.setScalar(s); u.group.rotation.y = -0.35; root.add(u.group); return u; });
-  return {root, floor, pool, skyMat, city, venue, veil, faultHalo, unit, tank, sweep, rings, toks, vrf, heaters, bars, segV, segH, segA, ghostBox, barsFade, H_V, H_H, H_A, dryers, phone, places, units7};
+  return {root, floor, pool, skyMat, city, venue, veil, faultHalo, unit, tank, sweep, rings, toks, vrf, heaters, bars, segV, segH, segA, ghostBox, barsFade, H_V, H_H, H_A, heat, mill, loopG, loops, loopFade, greyBox, phone, places, units7};
 }
 type World = ReturnType<typeof buildWorld>;
 
@@ -127,14 +148,15 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
     r.fade(vOn ? 1 : 0);
     const dim = isLifted[i] ? 0 : st.dimOthers;
     r.light.intensity = 7.5 * st.lights * dk * (1 - 0.6 * st.xray) * (1 - 0.8 * dim) * (1 + 0.6 * st.night);
-    r.tint.color.copy(C.blue).multiplyScalar(0.09 * st.cool[i]).add(C.amber.clone().multiplyScalar(0.16 * st.warm[i])).multiplyScalar(dk);
+    r.tint.color.copy(C.blue).multiplyScalar(0.09 * st.cool[i] * (i === 4 ? 1 - st.fault : 1)).add(C.amber.clone().multiplyScalar(0.16 * st.warm[i])).multiplyScalar(dk);
     r.cool.set(st.cool[i] * dk * (1 - 0.5 * dim), t + i * 3.1);
-    r.cas.forEach((c) => { c.led.color.copy(C.ice).lerp(C.amber, i === 4 ? st.fault : 0).multiplyScalar(2.2 * (st.cool[i] > 0.05 || st.fault > 0.05 ? 1 : 0.25)); });
-    if (r.warm) r.warm.set({o: st.warm[i] * dk * (0.35 + 0.65 * Math.max(st.xray, isLifted[i] ? 1 : 0)), t, speed: 0.8, color: C.amber});
+    r.cas.forEach((c) => { c.led.color.copy(C.ice).lerp(new THREE.Color("#FFB347"), i === 4 ? st.fault : 0).multiplyScalar(2.2 * (st.cool[i] > 0.05 || st.fault > 0.05 ? 1 : 0.25)); });
+    if (r.warm) r.warm.set({o: st.warm[i] * dk * (0.35 + 0.65 * Math.max(st.xray, isLifted[i] ? 1 : 0)), t, speed: 0.8, color: HOT});
     if (r.warmGlow) (r.warmGlow.material as THREE.MeshBasicMaterial).opacity = st.warm[i] * 0.8 * dk;
     r.water.forEach((p) => p.set(st.water[i] * dk, t + i));
     r.steam.forEach((p) => p.set(st.water[i] * dk * 0.7, t + i));
-    const flowCol = (kk: string) => (kk === "hot" ? C.amber : kk === "sup" ? C.blue : C.ice).clone().lerp(WATER, st.onlyWater);
+    const GREY = new THREE.Color("#6A6E76");
+    const flowCol = (kk: string) => (kk === "hot" ? HOT : kk === "sup" ? C.blue : C.ice).clone().lerp(WATER, st.onlyWater).lerp(GREY, i === 4 ? st.fault : 0);
     r.flows.forEach(({k: kk, f}) => {
       const base = kk === "hot" ? st.hotO : st.chillO;
       const paused = i === 4 && kk !== "hot" ? 1 - 0.85 * st.fault : 1;
@@ -143,14 +165,14 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
     });
     void def;
   });
-  const flowCol = (kk: string) => (kk === "hot" || kk === "loop" ? C.amber : kk === "sup" ? C.blue : C.ice).clone().lerp(WATER, st.onlyWater);
+  const flowCol = (kk: string) => (kk === "hot" || kk === "loop" ? HOT : kk === "sup" ? C.blue : C.ice).clone().lerp(WATER, st.onlyWater);
   V.spine.forEach(({k, f}) => f.set({o: (k === "hot" ? st.hotO : st.chillO) * st.xray * dk, reveal: st.spineR, t, speed: 1.1, color: flowCol(k)}));
   V.yard.forEach(({k, f}) => f.set({o: (k === "hot" || k === "loop" ? st.hotO : st.chillO) * Math.max(st.xray, 0.0) * dk, reveal: st.yardR, t, speed: 1.1, color: flowCol(k)}));
   (w.veil.material as THREE.MeshBasicMaterial).opacity = 0.62 * st.dimOthers * (vOn ? 1 : 0);
   w.veil.visible = st.dimOthers > 0.01 && vOn; w.veil.position.y = 1.55 + st.venueY;
-  const r4 = V.rooms[4];
-  w.faultHalo.visible = st.fault > 0.01 && vOn;
-  w.faultHalo.position.set(r4.cx + r4.cas[0].group.position.x, 2.9 + st.venueY, r4.cz + r4.cas[0].group.position.z);
+  w.faultHalo.visible = false;
+  const r4h = V.rooms[4];
+  w.faultHalo.position.set(r4h.cx, 2.9 + st.venueY, r4h.cz);
   (w.faultHalo.material as THREE.MeshBasicMaterial).opacity = st.fault * (0.75 + 0.25 * Math.sin(t * 5)) * dk;
 
   // ---- AVITOR + tank
@@ -162,12 +184,12 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
   const blink = st.blink > 0.01 ? 0.5 + 0.5 * Math.sign(Math.sin(t * 7)) : 1;
   w.unit.led.color.copy(C.green).lerp(C.amber, st.led).multiplyScalar(2.4 * blink);
   const [tx, ty, tz, ts] = st.tank;
-  w.tank.group.position.set(tx, ty + st.venueY, tz); w.tank.group.scale.setScalar(ts); w.tank.fade(st.tankO * dk); w.tank.setFill(st.fill, t);
+  w.tank.group.position.set(tx, ty + (Math.abs(tx - TANK_AT.x) < 0.5 ? st.venueY : 0), tz); w.tank.group.scale.setScalar(ts); w.tank.fade(st.tankO * dk); w.tank.setFill(st.fill, t);
   w.sweep.visible = st.sweep > -0.99 && st.sweep < 1.59 && st.unitO > 0.1;
   w.sweep.position.set(ux + lerp(-0.8, 0.8, clamp((st.sweep + 1) / 2.6)), 0.7, uz + 0.32);
   (w.sweep.material as THREE.MeshBasicMaterial).opacity = Math.sin(clamp((st.sweep + 1) / 2.6) * Math.PI) * 0.3 * st.unitO;
   w.rings.forEach((m, i) => { const ph = (t * 0.7 + i / 3) % 1; m.visible = st.signal > 0.01;
-    m.position.set(ux, 1.45 + st.venueY, uz); m.scale.setScalar(0.4 + 3.2 * ph); (m.material as THREE.MeshBasicMaterial).opacity = st.signal * (1 - ph) * 0.8 * dk; });
+    m.position.set(ux, 1.45 * us + (onYard ? st.venueY : 0), uz); m.scale.setScalar(0.4 + 3.2 * ph); (m.material as THREE.MeshBasicMaterial).opacity = st.signal * (1 - ph) * 0.8 * dk; });
 
   // ---- tokens orbit the machine
   w.toks.forEach((k, i) => {
@@ -189,9 +211,15 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
   w.ghostBox.scale.set(1, gh, 1); w.ghostBox.position.set(1.3, w.H_A + gh / 2, 0);
   (w.ghostBox.material as THREE.LineBasicMaterial).opacity = st.ghost * st.barsO * dk * (0.65 + 0.35 * Math.sin(t * 4));
   w.ghostBox.visible = st.ghost * st.barsO > 0.01;
-  // ---- dryers
-  w.dryers.forEach((d, i) => { const on = clamp(st.dryersK - i); d.fade(st.dryersO * (0.45 + 0.55 * on) * dk);
-    d.glowMat.color.copy(C.green).multiplyScalar(0.2 + 2.2 * on); (d.halo.material as THREE.MeshBasicMaterial).opacity = on * st.dryersO * dk; });
+  w.heat.set(st.people * dk * (vOn ? 1 : 0), t);
+  // ---- treadmill + studio loop
+  w.mill.fade(st.millO * dk); w.mill.run(st.belt);
+  w.loopFade(st.loopO * dk); w.loops.forEach((f) => f.set({o: st.loopO * dk, t, speed: 1.0, color: HOT}));
+  // ---- the paused room, greyed out
+  const r4 = V.rooms[4];
+  w.greyBox.visible = st.fault > 0.01 && vOn;
+  w.greyBox.scale.set(r4.w + 0.05, 3.1, r4.d + 0.05); w.greyBox.position.set(r4.cx, 1.55 + st.venueY, r4.cz);
+  (w.greyBox.material as THREE.MeshBasicMaterial).opacity = 0.62 * st.fault * dk;
   // ---- phone
   w.phone.group.position.set(0.7, 1.15 + st.phoneY, 0); w.phone.group.rotation.set(-0.05, -0.18 + 0.05 * Math.sin(t * 0.6), 0.02);
   w.phone.fade(st.phoneO * dk); if (st.phoneO > 0.01) w.phone.draw(st.phoneS, st.press, t);
@@ -251,7 +279,7 @@ function Post() {
   const comp = useMemo(() => {
     const bloom = new EffectComposer(gl); bloom.renderToScreen = false; bloom.setSize(1280, 720);
     bloom.addPass(new GlowPass(scene, camera));
-    bloom.addPass(new UnrealBloomPass(new THREE.Vector2(1280, 720), 0.7, 0.5, 0.0));
+    bloom.addPass(new UnrealBloomPass(new THREE.Vector2(1280, 720), 0.45, 0.4, 0.0));
     const fin = new EffectComposer(gl); fin.setSize(1280, 720);
     fin.addPass(new RenderPass(scene, camera));
     const ao = new GTAOPass(scene, camera, 1280, 720);

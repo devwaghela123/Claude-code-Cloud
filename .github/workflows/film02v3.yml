@@ -67,7 +67,7 @@ jobs:
           D=render/results/film02v3/$NAME; mkdir -p $D /tmp/vo
           cd film/mg
           npm ci --no-audit --no-fund
-          mkdir -p public/fonts && cp ../../print/brochure/fonts/sf/*.OTF public/fonts/ && cp ../../materials/08_brand/logos_white/*.svg public/
+          mkdir -p public/fonts && cp ../../print/brochure/fonts/sf/*.OTF public/fonts/ && cp ../../materials/08_brand/logos_white/*.svg ../../materials/08_brand/logos_black/*.svg public/
           npx remotion bundle src/index.ts --out-dir build
           FR=$(python -c "import json;print(json.load(open('../../$JOB'))['frames'])")
           RG=$(python -c "import json;print(json.load(open('../../$JOB')).get('ranges',''))")
