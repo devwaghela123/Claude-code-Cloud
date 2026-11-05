@@ -22,17 +22,17 @@ type Shot = {
   cam: number[]; pal: Pal;
   cool?: number[]; warm?: number[]; baths?: number; pool?: number; xray?: number; bp?: number; heat?: number;
   studio?: "hero" | "vignettes" | "tank" | "lineup" | "phone";
-  rings?: number; alert?: number; tilt?: number;
+  rings?: number; alert?: number; tilt?: number; inside?: number;
   title?: string; sub?: string; pins?: [number[], string, string?][]; panel?: [string, string, string?]; foot?: string; tag: string;
 };
 const COOL = "#7DB8FF", HOT = "#FF7A4D", GREEN = "#4FD6A0";
 const SHOTS: Shot[] = [
   // A. The glass house: one villa through one day, seen like architectural photography; no cutaways, we look in through glass
-  {tag: "A1", set: "villa", pal: "dawn", cam: [13.2, 1.8, 3.6, 9.2, 1.0, -2.6, 36], title: "This is AVITOR.", sub: "Out in the side yard. Running the whole villa."},
-  {tag: "A2", set: "villa", pal: "dawn", cam: [-14, 4.5, -22, 0.5, 3.4, -4, 32], baths: 1, warm: [1, 1, 0, 0, 0], title: "6 am. Every bathroom has hot water, at once.", sub: "About 10 hot showers an hour, from one 5 TR AVITOR."},
+  {tag: "A1", set: "villa", pal: "dawn", cam: [12.4, 1.45, -0.2, 9.4, 0.85, -3.0, 38], title: "This is AVITOR.", sub: "Out in the side yard. Running the whole villa."},
+  {tag: "A2", set: "villa", pal: "dawn", cam: [1.6, 5.7, -1.2, 1.3, 5.3, -5.0, 52], baths: 1, inside: 1, warm: [1, 1, 1, 1, 1], title: "6 am. Hot water in every bathroom, at once.", sub: "About 10 hot showers an hour, from one 5 TR AVITOR."},
   {tag: "A3", set: "villa", pal: "day", cam: [-15, 4.5, 21, -0.5, 2.8, 0, 32], cool: [1, 1, 1, 1, 1], pool: 1, title: "Cool bedrooms. A warm pool. At the same time."},
   {tag: "A4", set: "villa", pal: "dusk", cam: [16, 13, 17, 1.5, 1.2, -1.0, 34], xray: 1, cool: [1, 1, 1, 1, 1], warm: [1, 0, 0, 0, 0], pool: 1, baths: 1, title: "Only water runs through the house.", sub: "Two blue lines for cooling, two red for hot water. No gas inside."},
-  {tag: "A5", set: "villa", pal: "night", cam: [15, 3.0, 20, -0.8, 3.0, 0, 30], warm: [1, 1, 1, 1, 1], title: "Winter nights: warm air, up to 30°.", sub: "Weather changes. AVITOR doesn't."},
+  {tag: "A5", set: "villa", pal: "night", cam: [11.5, 3.4, 15.5, -0.8, 3.0, 0, 34], warm: [1, 1, 1, 1, 1], title: "Winter nights: warm air, up to 30°.", sub: "Weather changes. AVITOR doesn't."},
   // B. From above: the gated community as a living map, tilt-shift, data drawn on the world
   {tag: "B1", set: "community", pal: "dusk", cam: [70, 78, 92, 0, 0, 0, 30], tilt: 0.6, title: "A gated community.", sub: "One AVITOR for every villa. One for the clubhouse."},
   {tag: "B2", set: "community", pal: "dusk", cam: [-12, 14, -4, -26, 0, 20, 34], tilt: 1, pins: [[[-32.6, 2.4, 20.0], "AVITOR"], [[-18.6, 2.4, 20.0], "AVITOR"], [[-46.6, 2.4, 20.0], "AVITOR"]], title: "Every villa runs on its own machine.", sub: "Cool rooms, hot water and a warm pool, all at once."},
@@ -114,6 +114,7 @@ function apply(w: W, s: Shot, key: THREE.DirectionalLight, rim: THREE.Directiona
   const V = w.villa, onV = s.set === "villa" || s.set === "plan";
   V.group.visible = onV;
   V.shell.visible = onV && bp < 0.99;
+  V.group.children.forEach((o) => { if (o !== V.shell && o !== V.pipes && o !== V.unit.group && o !== V.tank.group) o.visible = !(s.set === "plan" && bp > 0.6) && !(s.set === "plan" && bp > 0.4 && (o as any).isMesh === false); });
   w.vbp.lines.visible = onV && bp > 0.01; w.vbp.mat.opacity = 0.85 * bp;
   const xr = s.xray ?? 0;
   V.lawn.opacity = 1 - 0.85 * xr; V.lawn.color.set(s.pal === "day" ? "#4A6B3E" : s.pal === "blue" ? "#0E2747" : "#33452E");
@@ -131,7 +132,7 @@ function apply(w: W, s: Shot, key: THREE.DirectionalLight, rim: THREE.Directiona
     z.tint.color.copy(C.blue).multiplyScalar(0.12 * cool[i]).add(new THREE.Color("#FF9A3D").multiplyScalar(0.16 * warm[i]));
   });
   V.ghost.forEach((m) => ((m.material as THREE.MeshBasicMaterial).color.set("#FFB46A").multiplyScalar(0.55 * (s.baths ?? 0))));
-  V.showers.forEach((p) => p.set((s.baths ?? 0) * (xr > 0 ? 1 : 0.0), t)); V.steam.forEach((p) => p.set((s.baths ?? 0) * 0.6, t));
+  V.showers.forEach((p) => p.set((s.baths ?? 0) * (xr > 0 || s.inside ? 1 : 0.0), t)); V.steam.forEach((p) => p.set((s.baths ?? 0) * 0.6, t));
   V.pool.emissive.set(s.pool ? "#2BA8A0" : "#167C93"); V.pool.emissiveIntensity = 0.45 + 0.3 * (s.pool ?? 0) + 0.2 * night;
   V.poolSteam.set((s.pool ?? 0) * 0.9, t);
   V.unit.fan.rotation.z = -1.3; V.tank.setFill(0.8, t);
@@ -214,7 +215,8 @@ export const C03: React.FC = () => {
         return <div key={k} style={{position: "absolute", left: x - 250, top: y - 16, width: 500, textAlign: "center", fontFamily: F}}>
           <span style={{fontWeight: 600, fontSize: 15, color: "#F5F5F7", background: "rgba(20,22,28,0.8)", padding: "5px 12px", borderRadius: 999}}>
             {col && <span style={{display: "inline-block", width: 7, height: 7, borderRadius: 9, background: col, marginRight: 7, verticalAlign: "middle"}} />}{txt}</span></div>; })}
-      {s.panel && <div style={{position: "absolute", left: 700, top: 200, width: 520, fontFamily: F}}>
+      {s.panel && <div style={{position: "absolute", left: s.set === "community" ? 760 : 700, top: s.set === "community" ? 170 : 200, width: s.set === "community" ? 440 : 520, fontFamily: F,
+        ...(s.set === "community" ? {background: "rgba(12,15,22,0.82)", borderRadius: 22, padding: "26px 30px", boxSizing: "border-box" as const} : {})}}>
         <div style={{fontWeight: 700, fontSize: 108, lineHeight: 1, color: s.tag === "D3" ? HOT : GREEN, letterSpacing: "-0.03em"}}>{s.panel[0]}</div>
         <div style={{fontWeight: 600, fontSize: 27, color: "#F5F5F7", marginTop: 14}}>{s.panel[1]}</div>
         {s.panel[2] && <div style={{fontWeight: 500, fontSize: 19, color: "#B9BEC7", marginTop: 10}}>{s.panel[2]}</div>}</div>}

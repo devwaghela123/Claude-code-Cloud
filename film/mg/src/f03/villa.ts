@@ -88,6 +88,18 @@ export function buildVilla(): Villa {
   shell.add(slab(0.4, 0.5, -4.9, 4.3, 2.8, -4.55, M.paint("#3A3A3D", 0.6)));                 // kitchen wall run
   for (const x of [-1.6, -0.8]) pendant(shell, x, 2.9, 0.2);
   for (const x of [1.6, 2.8]) pendant(shell, x, 2.9, -1.4);
+  // the bath behind bedroom 2, fitted out (the camera goes in here)
+  const tile = new THREE.MeshStandardMaterial({map: rep(stone("#B9B2A6"), 3, 2), roughness: 0.4});
+  shell.add(slab(-0.7, 4.1, -5.28, 3.3, 7.1, -5.22, tile));
+  shell.add(box(1.6, 0.85, 0.55, M.oak("#5C4430"), 2.3, 4.55, -4.95, 0.03), box(1.65, 0.05, 0.6, M.paint("#E9E5DD", 0.25), 2.3, 5.0, -4.95, 0.02));
+  shell.add(cyl(0.22, 0.12, M.paint("#F2F0EB", 0.2), 2.3, 5.08, -4.95, 32, 0.25));
+  shell.add(cyl(0.012, 0.25, M.steel(), 2.3, 5.2, -5.15, 10), box(0.03, 0.03, 0.14, M.steel(), 2.3, 5.32, -5.08));
+  const mir = new THREE.MeshPhysicalMaterial({color: "#9EB0C2", metalness: 1, roughness: 0.06});
+  shell.add(slab(1.6, 5.4, -5.2, 3.0, 6.6, -5.18, mir));
+  const scr = M.glass(); scr.opacity = 0.16; shell.add(slab(1.35, 4.1, -5.25, 1.39, 6.6, -3.9, scr));
+  shell.add(slab(-0.7, 4.1, -5.22, 1.35, 4.13, -3.9, new THREE.MeshStandardMaterial({map: rep(stone("#6E6A64"), 2, 1), roughness: 0.5})));
+  shell.add(cyl(0.13, 0.02, M.steel(), 0.8, 6.62, -4.9, 24), cyl(0.012, 0.35, M.steel(), 0.8, 6.8, -5.1, 10));
+  const tap = stream(26, V(2.3, 5.28, -5.02), 0.22, 0.02, C.gold, 1.6); shell.add(tap.points);
   // first-floor bedrooms
   for (const x of [-2.9, 1.3, 5.45]) bed(shell, x, -2.2);
   // ghosts: a frosted panel for each bath (glows warm when the shower runs)
@@ -157,7 +169,7 @@ export function buildVilla(): Villa {
   const floorLoop = flowPipe(plumb(lp2, 0.2), 0.035, new THREE.Color("#FF5C3A"), {density: 2.0}); pipes.add(floorLoop.group);
   const windows = lit("#FFC98A", 0.0);
   g.add(contactShadow(20, 18, 0.5));
-  return {group: g, unit, tank, zones, pool, poolSteam, showers, steam, flows, pipes, floorLoop, lawn, ghost, windows, shell};
+  return {group: g, unit, tank, zones, pool, poolSteam, showers: [...showers, tap], steam, flows, pipes, floorLoop, lawn, ghost, windows, shell};
 }
 
 /* ---------------------------------------------------------------- a lighter villa for the community (seen from the air) */
