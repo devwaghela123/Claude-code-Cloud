@@ -28,11 +28,11 @@ image = (
 app = modal.App("avitor-remotion")
 
 
-@app.function(image=image, cpu=CPU, memory=16384, timeout=1800, max_containers=16, scaledown_window=2)
+@app.function(image=image, cpu=CPU, memory=32768, timeout=2400, max_containers=16, scaledown_window=2)
 def render_slice(a: int, b: int, comp: str, conc: int) -> bytes:
     out = f"/tmp/s{a:05d}.mp4"
     cmd = ["npx", "remotion", "render", "/bundle", comp, out, f"--frames={a}-{b}", "--gl=swangle", f"--concurrency={conc}",
-           "--crf=14", "--muted", "--timeout=300000", "--log=info"]
+           "--crf=14", "--muted", "--timeout=900000", "--log=info"]
     subprocess.run(cmd, cwd="/app", check=True)
     with open(out, "rb") as f:
         return f.read()
