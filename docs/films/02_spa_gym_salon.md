@@ -80,3 +80,9 @@ room tone, water, hum, one swell; one grade and grain over all. Shots: exterior 
 - Corridor plate had a blue carpet runner → the travertine seed.
 - Length 2:47 → quiet beats lengthened to ~3:00 (no extra words).
 - Cut moved to Modal CPUs (one container per shot); the runner took 38 min for v1.
+
+## Full cut v2 delivered (5 Nov): `render/results/film02/f02_full_002/f02_full_002.mp4`, 3:00
+Spend: v1 $0.62 (plates $0.12, Blender $0.50) + v2 $0.33 (plates $0.08, cut $0.25) ≈ **$0.95 total** on Modal.
+Passed: no bent lines, rooftop shows rows of AC units, shower room with several showers, one blue-hour look, 23 lines
+with none clipped. Known weak: rooftop shows no water heaters (only the voice names them); the studio behind AVITOR
+is still dark; plates are AI stills, so no motion inside the frame (water, people) apart from the camera.
