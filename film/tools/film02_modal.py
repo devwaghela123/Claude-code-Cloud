@@ -86,3 +86,51 @@ def main(job: str, out: str):
     cost = (secs + 40) * (0.000542 + 0.00008) if todo else 0.0        # rough: one L40S container + CPU/mem
     json.dump({"wall_s": round(secs, 1), "estimated_cost_usd": round(cost, 3)}, open(os.path.join(out, "plates_report.json"), "w"))
     print(f"plates done in {secs:.0f}s, ~${cost:.2f}")
+
+
+# ---- The cut on Modal CPUs: one container per shot, reading plates and frames straight from the volumes ----------
+v02 = modal.Volume.from_name("avitor-film02", create_if_missing=True)
+frames_vol = modal.Volume.from_name("avitor-film01-frames", create_if_missing=True)
+cut_image = (
+    modal.Image.debian_slim(python_version="3.12")
+    .apt_install("ffmpeg")
+    .pip_install("numpy<2", "opencv-python-headless", "pillow")
+    .add_local_dir("film/tools", "/root/film/tools")
+    .add_local_dir("film/brand", "/root/film/brand")
+    .add_local_dir("print/brochure/fonts/sf", "/root/print/brochure/fonts/sf")
+)
+
+
+@app.function(image=cut_image, cpu=4.0, memory=6144, timeout=1800, max_containers=24, volumes={"/v02": v02, "/frames": frames_vol})
+def cut_shot(ctx: dict, si: int) -> bytes:
+    import sys
+    sys.path.insert(0, "/root/film/tools")
+    import film02_cut as C
+    t = time.time()
+    seg = C.render_shot(dict(ctx, plates="/v02/plates", frames="/frames", tmp="/tmp"), si)
+    print(f"shot {si}: {time.time() - t:.0f}s", flush=True)
+    return open(seg, "rb").read()
+
+
+@app.local_entrypoint()
+def cut(job: str, vo: str, out: str):
+    import sys
+    import tempfile
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import film02_cut as C
+    J = json.load(open(job))
+    vo = vo if vo and os.path.isdir(vo) else None
+    shots, total = C.timeline(J, C.load_durs(vo))
+    tmp = tempfile.mkdtemp()
+    ctx = dict(J=J, shots=shots)
+    t0 = time.time()
+    segs = []
+    for si, data in enumerate(cut_shot.map([ctx] * len(shots), range(len(shots)))):
+        segs.append(os.path.join(tmp, f"seg_{si:03d}.mp4"))
+        open(segs[-1], "wb").write(data)
+    secs = time.time() - t0
+    print(f"{len(shots)} shots cut on Modal in {secs:.0f}s")
+    C.finish_film(J, total, segs, vo, out, tmp)
+    rep = os.path.join(os.path.dirname(out), "cut_report.json")
+    json.dump({"wall_s": round(secs, 1), "shots": len(shots), "total_s": round(total, 1),
+               "estimated_cost_usd": round(len(shots) * secs * 0.6 * (4 * 0.0000131 + 6 * 0.00000222), 3)}, open(rep, "w"))

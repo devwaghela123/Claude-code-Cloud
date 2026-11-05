@@ -197,11 +197,8 @@ def render_shot(ctx, si):
     return seg
 
 
-def main():
-    job, plates, frames, vo, out = sys.argv[1:6]
-    J = json.load(open(job))
-    vo = None if vo in ("-", "") or not os.path.isdir(vo) else vo
-    durs = json.load(open(os.path.join(vo, "vo.json")))["durations"] if vo and os.path.exists(os.path.join(vo, "vo.json")) else {}
+def timeline(J, durs):
+    """Absolute timeline: shot starts and lengths (from the voice), and every line, word and sound placed on it."""
     shots, t = [], 0.0
     J.setdefault("lines", [])
     J.setdefault("type", [])
@@ -224,12 +221,18 @@ def main():
             J["sfx"].append(e)
         shots.append(s)
         t += s["dur"]
-    total = t
-    print(f"timeline {total:.1f}s: " + " | ".join(f"{s.get('plate', s.get('prefix'))} {s['dur']:.1f}" for s in shots))
-    tmp = tempfile.mkdtemp()
-    ctx = dict(J=J, plates=plates, frames=frames, shots=shots, tmp=tmp)
-    with mp.get_context("fork").Pool(min(os.cpu_count() or 2, 6)) as pool:
-        segs = pool.starmap(render_shot, [(ctx, si) for si in range(len(shots))])
+    print(f"timeline {t:.1f}s: " + " | ".join(f"{s.get('plate', s.get('prefix'))} {s['dur']:.1f}" for s in shots))
+    return shots, t
+
+
+def load_durs(vo):
+    p = os.path.join(vo, "vo.json") if vo else ""
+    return json.load(open(p))["durations"] if p and os.path.exists(p) else {}
+
+
+def finish_film(J, total, segs, vo, out, tmp):
+    """Join the shot segments, build the sound (voice placed so no line talks over another), mux, fit under 100 MB."""
+    durs = load_durs(vo)
     lst = os.path.join(tmp, "list.txt")
     open(lst, "w").write("".join(f"file '{x}'\n" for x in segs))
     pic = os.path.join(tmp, "pic.mp4")
@@ -256,6 +259,19 @@ def main():
         os.replace(fin, out)
         print(f"re-encoded {mb:.0f} MB to {os.path.getsize(out) / 1e6:.0f} MB at {kbps} kbps")
     print(f"DONE {out} {total:.1f}s voice lines {len(voice)}")
+
+
+
+def main():
+    job, plates, frames, vo, out = sys.argv[1:6]
+    J = json.load(open(job))
+    vo = None if vo in ("-", "") or not os.path.isdir(vo) else vo
+    shots, total = timeline(J, load_durs(vo))
+    tmp = tempfile.mkdtemp()
+    ctx = dict(J=J, plates=plates, frames=frames, shots=shots, tmp=tmp)
+    with mp.get_context("fork").Pool(min(os.cpu_count() or 2, 6)) as pool:
+        segs = pool.starmap(render_shot, [(ctx, si) for si in range(len(shots))])
+    finish_film(J, total, segs, vo, out, tmp)
 
 
 if __name__ == "__main__":

@@ -63,7 +63,7 @@ jobs:
         run: |
           O="render/out/$NAME"
           python -c "import json;J=json.load(open('$JOB'));h=J.get('hero');open('hero.json','w').write(json.dumps(h) if h else '')"
-          ( modal run film/tools/film02_modal.py --job "$JOB" --out "$O" > plates_log.txt 2>&1; echo "plates exit $?" >> plates_log.txt ) &
+          ( modal run film/tools/film02_modal.py::main --job "$JOB" --out "$O" > plates_log.txt 2>&1; echo "plates exit $?" >> plates_log.txt ) &
           if [ -s hero.json ]; then
             modal run film/tools/modal_film01.py --job hero.json --out "$O/hero" > hero_log.txt 2>&1 || echo "hero failed" >> hero_log.txt
           fi
@@ -97,11 +97,15 @@ jobs:
           O="render/out/$NAME"
           python film/tools/modal_vol.py put avitor-film02 "$O/plates" /plates || true
           python film/tools/modal_vol.py put avitor-film02 "$O/vo" /vo || true
-      - name: Cut
+      - name: Cut (Modal CPUs, one container per shot; the runner is the fallback)
         if: steps.pick.outputs.job != ''
         run: |
           D="render/results/film02/$NAME"; mkdir -p "$D"
-          python film/tools/film02_cut.py "$JOB" "render/out/$NAME/plates" "render/out/$NAME/frames" "render/out/$NAME/vo" "$D/$NAME.mp4" 2>&1 | tee cut_log.txt
+          modal run film/tools/film02_modal.py::cut --job "$JOB" --vo "render/out/$NAME/vo" --out "$D/$NAME.mp4" 2>&1 | tee cut_log.txt
+          if [ ! -s "$D/$NAME.mp4" ]; then
+            echo "Modal cut failed; cutting on the runner" | tee -a cut_log.txt
+            python film/tools/film02_cut.py "$JOB" "render/out/$NAME/plates" "render/out/$NAME/frames" "render/out/$NAME/vo" "$D/$NAME.mp4" 2>&1 | tee -a cut_log.txt
+          fi
       - name: Contact sheet and reports
         if: always() && steps.pick.outputs.job != ''
         run: |
