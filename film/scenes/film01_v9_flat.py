@@ -1,12 +1,15 @@
 """Film 01 v9: one Mumbai high-rise 4BHK, built fresh (no sets from earlier films).
 
-Living room with a full glass wall onto the flat's own deck, the city at night beyond. AVITOR and its tank stand in the
-deck's utility corner; four water pipes climb the deck wall, run under the soffit and through the wall into the
-living-room false ceiling (chilled pair to a 1-way linear cassette, hot pair on to the bathrooms). A cut-open patch of
+Living room with a full glass wall onto the flat's balcony, the city at night beyond. AVITOR and its tank do not sit on
+the balcony: they live in the flat's own HVAC service shaft beside it (Dev, 5 Nov), a concrete niche behind a full-height
+aluminium louvre screen on the facade, reached through a flush service door from the balcony. Proportions follow the
+Hong Kong BD guideline for AC platforms (screen >= 70 % open, <= 50 mm thick; 400 mm working space in front, 300 mm at the
+sides; docs/research/2026-11-05_hvac_service_shafts.md). Four water pipes rise inside the shaft, pass through the wall
+into the living-room false ceiling (chilled pair to a 1-way linear cassette, hot pair on to the bathrooms). A cut-open patch of
 floor shows the warm-floor loop fed by the same hot water. Sizes from the consultant drawings
 (docs/research/2026-11-04_hvac_drawings_and_render.md); copper and UPVC pipes (Dev).
 
-python film01_v9_flat.py -- <out.blend> <shot: room|deck|ceiling|floor>     env: ASSETS (fresh Poly Haven set), AVITOR_LOGO_SVG
+python film01_v9_flat.py -- <out.blend> <shot: room|shaft|ceiling|floor>     env: ASSETS (fresh Poly Haven set), AVITOR_LOGO_SVG
 Built and rendered with bpy 5.2.
 """
 import math
@@ -15,6 +18,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "lib"))
 import bpy
+import bmesh
 from mathutils import Euler, Matrix, Vector
 import avitor
 import kit
@@ -85,7 +89,8 @@ def emit(name, color, strength):
 RX0, RX1, RY0, RY1 = 0.0, 7.0, 0.0, 5.5          # living room
 DY1 = 8.6                                       # deck runs from the glass to the railing
 ZF, TF, ZT = 2.75, 0.0125, 3.0                  # false ceiling, board, structural slab
-GX1 = 5.8                                       # glass wall from x=0 to 5.8, solid wall beyond
+GX1 = 5.2                                       # glass wall from x=0 to 5.2, solid wall beyond (the shaft is behind it)
+SX0, SX1 = 5.20, 5.35                            # shaft side wall (balcony face, shaft face); the shaft runs to the right wall
 T = 0.2
 # floor with a cut-open patch for the warm-floor loop
 FH = (1.15, 3.15, 0.65, 1.75)                   # x0, x1, y0, y1 of the opening
@@ -109,7 +114,7 @@ hole.hide_render = hole.hide_viewport = True
 # walls
 kit.slab("wall_left", C, (RX0 - T, RY0, 0), (RX0, RY1, ZT), plaster, tile=2.5)
 kit.slab("wall_back", C, (RX0, RY0 - T, 0), (RX1, RY0, ZT), plaster, tile=2.5)
-kit.slab("wall_right", C, (RX1, RY0, 0), (RX1 + T, DY1, ZT), plaster, tile=2.5)
+kit.slab("wall_right", C, (RX1, RY0, 0), (RX1 + T, RY1 + 0.2, ZT), plaster, tile=2.5)
 kit.slab("wall_front_solid", C, (GX1, RY1, 0), (RX1, RY1 + 0.2, ZT), plaster, tile=2.5)
 kit.slab("ceiling_slab", C, (RX0 - T, RY0 - T, ZT), (RX1 + T, DY1 + T, ZT + T), ceiling)
 # glass wall with slim black frames
@@ -136,17 +141,77 @@ for (x, y) in ((1.2, 1.2), (3.0, 1.2), (1.2, 3.4), (3.0, 3.4), (5.4, 1.2), (5.6,
 # deck: tiles, glass balustrade with a steel top rail, side wall, soffit
 kit.slab("deck", C, (RX0, RY1 + 0.11, -0.03), (RX1, DY1, 0.0), patio, tile=1.4)
 kit.slab("deck_edge", C, (RX0 - 0.3, DY1, -0.4), (RX1 + 0.2, DY1 + 0.08, 0.0), plaster, tile=2.0)
-kit.slab("rail_glass", C, (RX0, DY1 - 0.02, 0.0), (RX1, DY1 - 0.008, 1.05), glass)
-kit.slab("rail_top", C, (RX0, DY1 - 0.035, 1.05), (RX1, DY1 + 0.005, 1.09), avitor.mat_basic("rail_steel", (0.75, 0.76, 0.78), 0.25, 1.0), bevel=0.004)
+kit.slab("rail_glass", C, (RX0, DY1 - 0.02, 0.0), (SX0, DY1 - 0.008, 1.05), glass)
+kit.slab("rail_top", C, (RX0, DY1 - 0.035, 1.05), (SX0, DY1 + 0.005, 1.09), avitor.mat_basic("rail_steel", (0.75, 0.76, 0.78), 0.25, 1.0), bevel=0.004)
 kit.slab("deck_soffit", C, (RX0, RY1 + 0.2, ZT - 0.01), (RX1, DY1, ZT), avitor.mat_basic("soffit", (0.30, 0.29, 0.28), rough=0.85))
 kit.slab("deck_wall_left", C, (RX0 - T, RY1, 0.0), (RX0, DY1, ZT), plaster, tile=2.5)
 kit.append_asset(f"{MD}/planter_box_02/planter_box_02_1k.blend", C, (1.0, DY1 - 0.55, 0.0), rot_z=0.0)
-bpy.ops.object.light_add(type="AREA", location=(5.0, 7.4, ZT - 0.05))
+bpy.ops.object.light_add(type="AREA", location=(2.6, 7.1, ZT - 0.05))
 dl = bpy.context.object
 dl.data.shape, dl.data.size, dl.data.size_y, dl.data.energy, dl.data.color = "RECTANGLE", 2.4, 1.8, 35, (1.0, 0.82, 0.62)
 
-# ---------------------------------------------------------------- AVITOR, stand and tank in the deck's utility corner
-STAND_H, SC = 0.32, 1.28
+# ---------------------------------------------------------------- the HVAC service shaft beside the balcony
+# A corner shaft: louvre screens on the two outside faces (north and east), so the unit's fan blows straight out of the
+# building and fresh air comes in round it. Service door from the balcony opens onto the working space behind the unit.
+shaft_paint = avitor.mat_basic("shaft_paint", (0.50, 0.50, 0.49), rough=0.85)
+anod = avitor.mat_basic("louvre_anodised", (0.045, 0.045, 0.05), rough=0.38, metal=0.85)
+door_mat = avitor.mat_basic("service_door", (0.11, 0.11, 0.115), rough=0.45, metal=0.5)
+SY0 = RY1 + 0.2                                  # shaft runs from the flat's outer wall to the facade
+DOOR_Y0, DOOR_Y1, DOOR_H = 6.95, 7.80, 2.10
+for mn, mx in (((SX0, RY1 + 0.11, 0.0), (SX1, DOOR_Y0, ZT)), ((SX0, DOOR_Y1, 0.0), (SX1, DY1, ZT)),
+               ((SX0, DOOR_Y0, DOOR_H), (SX1, DOOR_Y1, ZT))):
+    kit.slab("shaft_wall", C, mn, (SX0 + 0.05, mx[1], mx[2]), plaster, tile=2.5)          # balcony face: the flat's plaster
+    kit.slab("shaft_wall_in", C, (SX0 + 0.05, mn[1], mn[2]), mx, shaft_paint, tile=2.5)   # shaft face: plain service paint
+kit.slab("shaft_floor", C, (SX1, SY0, 0.0), (RX1, DY1 - 0.02, 0.006), screed, tile=2.0)
+trap = avitor.mat_basic("trap", (0.25, 0.25, 0.25), 0.4, 0.8)
+kit.slab("floor_trap", C, (SX1 + 0.08, SY0 + 0.08, 0.006), (SX1 + 0.23, SY0 + 0.23, 0.009), trap)
+# door frame and a flush charcoal leaf (closed: it opens out onto the balcony)
+for mn, mx in (((SX0 - 0.02, DOOR_Y0 - 0.04, 0.0), (SX0 + 0.01, DOOR_Y0, DOOR_H + 0.04)),
+               ((SX0 - 0.02, DOOR_Y1, 0.0), (SX0 + 0.01, DOOR_Y1 + 0.04, DOOR_H + 0.04)),
+               ((SX0 - 0.02, DOOR_Y0, DOOR_H), (SX0 + 0.01, DOOR_Y1, DOOR_H + 0.04))):
+    avitor.box("door_frame", C, mn, mx, door_mat, bevel=0.002)
+avitor.box("door_leaf", C, (SX0 - 0.01, DOOR_Y0 + 0.005, 0.005), (SX0 + 0.04, DOOR_Y1 - 0.005, DOOR_H - 0.005), door_mat, bevel=0.003)
+avitor.box("door_pull", C, (SX0 - 0.04, DOOR_Y1 - 0.12, 0.85), (SX0 - 0.01, DOOR_Y1 - 0.10, 1.25), M["steel"], bevel=0.004)
+
+def louvre_screen(name, a0, a1, along_x):
+    """Full-height horizontal aluminium blades, 12 deg tilt, 120 mm pitch: ~80 % open in elevation (HK BD: >= 70 %)."""
+    bm = bmesh.new()
+    z = 0.08
+    while z < ZT - 0.06:
+        for v in bmesh.ops.create_cube(bm, size=1.0)["verts"]:
+            if along_x:
+                co = Matrix.Rotation(math.radians(-12), 3, "X") @ Vector((v.co.x * (a1 - a0), v.co.y * 0.090, v.co.z * 0.006))
+                v.co = co + Vector(((a0 + a1) / 2, DY1 - 0.045, z))
+            else:
+                co = Matrix.Rotation(math.radians(12), 3, "Y") @ Vector((v.co.x * 0.090, v.co.y * (a1 - a0), v.co.z * 0.006))
+                v.co = co + Vector((RX1 + 0.045, (a0 + a1) / 2, z))
+        z += 0.12
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new(name, me)
+    C.objects.link(ob)
+    me.materials.append(anod)
+
+louvre_screen("louvre_north", SX1 + 0.05, RX1, True)
+louvre_screen("louvre_east", SY0, DY1 - 0.05, False)
+for x0 in (SX1, RX1 - 0.05):
+    avitor.box("louvre_post", C, (x0, DY1 - 0.10, 0.0), (x0 + 0.05, DY1, ZT), anod, bevel=0.002)
+avitor.box("louvre_post", C, (RX1, SY0, 0.0), (RX1 + 0.10, SY0 + 0.05, ZT), anod, bevel=0.002)
+avitor.box("louvre_post", C, (RX1, DY1 - 0.10, 0.0), (RX1 + 0.10, DY1, ZT), anod, bevel=0.002)
+# the stack's drain riser, a power isolator and a cool LED batten
+avitor.cyl("drain_riser", C, 0.055, ZT + 0.4, (SX1 + 0.12, DY1 - 0.25, ZT / 2), (0, 0, 0), upvc, verts=32)
+avitor.box("isolator", C, (SX1, 8.05, 1.30), (SX1 + 0.03, 8.25, 1.55), avitor.mat_basic("isolator", (0.82, 0.82, 0.80), 0.4), bevel=0.004)
+avitor.box("isolator_handle", C, (SX1 + 0.03, 8.12, 1.40), (SX1 + 0.05, 8.18, 1.47), avitor.mat_basic("isolator_red", (0.6, 0.05, 0.04), 0.4), bevel=0.003)
+kit.slab("batten", C, (SX1 + 0.28, 6.4, ZT - 0.045), (SX1 + 0.34, 8.0, ZT - 0.01), emit("batten_led", (0.92, 0.96, 1.0), 6.0))
+bpy.ops.object.light_add(type="AREA", location=(SX1 + 0.31, 7.2, ZT - 0.05))
+bt = bpy.context.object
+bt.data.shape, bt.data.size, bt.data.size_y, bt.data.energy, bt.data.color = "RECTANGLE", 0.06, 1.6, 45, (0.92, 0.96, 1.0)
+bt.visible_camera = bt.visible_glossy = False
+
+# ---------------------------------------------------------------- AVITOR, stand and tank in the shaft
+# Fan face to the east louvres (100 mm gap), working space behind it by the door, tank at the south end.
+STAND_H, SC = 0.32, 1.22
 before = set(bpy.data.objects)
 avitor.build_stand(C, 0.0, 0.0, 1.25, 0.72, height=STAND_H, block_mat=screed)
 unit = avitor.build_unit(C, logo_svg=os.environ["AVITOR_LOGO_SVG"], location=(0, 0, STAND_H))
@@ -170,32 +235,34 @@ C.objects.link(rig)
 for ob in set(bpy.data.objects) - before:
     if ob.parent is None and ob is not rig:
         ob.parent = rig
-RIG = Vector((6.25, 6.45, 0.0))
-rig.location, rig.rotation_euler, rig.scale = RIG, (0, 0, -math.pi / 2), (SC, SC, SC)
+RIG = Vector((6.44, 7.55, 0.0))
+rig.location, rig.rotation_euler, rig.scale = RIG, (0, 0, math.pi / 2), (SC, SC, SC)
 bpy.context.view_layer.update()
 W = rig.matrix_world
 cold_stubs = [W @ v for v in stubs[2:]]
 tank_house = [W @ Vector((-1.25, 0.28, z)) for z in (0.42, 0.72)]
 print("COLD STUBS", [tuple(round(c, 2) for c in v) for v in cold_stubs], "TANK HOUSE", [tuple(round(c, 2) for c in v) for v in tank_house])
 
-# ---------------------------------------------------------------- the four-pipe bundle: deck wall -> soffit -> living-room plenum
+# ---------------------------------------------------------------- the four-pipe bundle: up the shaft -> through the wall -> living-room plenum
 ZP = 2.86
-XH = (6.88, 6.76)       # hot pair nearest the wall
-XC = (6.62, 6.50)       # chilled pair inside it, so it can turn off to the cassette without crossing
+XH = (6.88, 6.76)       # hot pair nearest the right wall in the plenum
+XC = (6.12, 6.25)       # chilled pair on the cassette side, so it turns off to the cassette without crossing
 CAS = (3.42, 4.60, 3.77, 4.23)                  # 1-way linear cassette, panel 1180 x 465 (1.5 TR)
-for k, st in enumerate(cold_stubs):
-    y0 = st.y + 0.16 + 0.10 * k
-    pts = [st, Vector((st.x, y0, st.z)), Vector((XC[k], y0, st.z)), Vector((XC[k], y0, ZP)),
-           Vector((XC[k], 4.0 + 0.12 * k, ZP)), Vector((CAS[1] + 0.02, 4.0 + 0.12 * k, ZP)), Vector((CAS[1] - 0.05, 4.0 + 0.12 * k, ZF + TF + 0.11))]
+for k, st in enumerate(cold_stubs):             # out of the unit's tank side, across under the tank link, up, then into the flat
+    yk = 6.60 + 0.10 * k
+    yt = 4.12 - 0.12 * k
+    pts = [st, Vector((st.x, yk, st.z)), Vector((XC[k], yk, st.z)), Vector((XC[k], yk, ZP)),
+           Vector((XC[k], yt, ZP)), Vector((CAS[1] + 0.02, yt, ZP)), Vector((CAS[1] - 0.05, yt, ZF + TF + 0.11))]
     avitor.pipe_run(C, f"chw_{k}", pts, "cold", radius=0.030, clamp_every=1.5)
-for k, st in enumerate(tank_house):
-    pts = [st, Vector((st.x, st.y + 0.12, st.z)), Vector((XH[k], st.y + 0.12, st.z)), Vector((XH[k], st.y + 0.12, ZP)),
-           Vector((XH[k], 0.8, ZP))]
+for k, st in enumerate(tank_house):             # out of the tank's back, up the shaft wall, over the tank, into the flat
+    yk, zk = 5.95 + 0.16 * k, 2.50 + 0.12 * k
+    pts = [st, Vector((5.98, st.y, st.z)), Vector((5.98, yk, st.z)), Vector((5.98, yk, zk)),
+           Vector((XH[k], yk, zk)), Vector((XH[k], yk, ZP)), Vector((XH[k], 0.8, ZP))]
     avitor.pipe_run(C, f"hw_{k}", pts, "hot", radius=0.026, clamp_every=1.5)
-# hangers: strut channel under the bundle and threaded rods to the slab every 1.5 m (deck soffit and plenum)
-for y in (7.3, 5.9, 4.6):
-    avitor.box("strut", C, (6.42, y - 0.02, ZP - 0.058), (6.97, y + 0.02, ZP - 0.034), M["galv"], bevel=0.002)
-    for x in (6.44, 6.95):
+# hangers: strut channel under the bundle and threaded rods to the slab every 1.5 m in the plenum
+for y in (5.2, 3.65):
+    avitor.box("strut", C, (6.05, y - 0.02, ZP - 0.058), (6.95, y + 0.02, ZP - 0.034), M["galv"], bevel=0.002)
+    for x in (6.07, 6.93):
         avitor.cyl("rod", C, 0.005, ZT - (ZP - 0.058), (x, y, (ZT + ZP - 0.058) / 2), (0, 0, 0), M["galv"], verts=12)
 # wall sleeves where the bundle passes through the solid wall
 for x in XH + XC:
@@ -208,8 +275,9 @@ avitor.box("cas_slot", C, (cx0 + 0.08, cy0 + 0.07, ZF - 0.029), (cx1 - 0.08, cy0
 avitor.box("cas_louvre", C, (cx0 + 0.09, cy0 + 0.075, ZF - 0.036), (cx1 - 0.09, cy0 + 0.155, ZF - 0.029), ceiling, bevel=0.002)
 avitor.box("cas_grille", C, (cx0 + 0.08, cy0 + 0.22, ZF - 0.028), (cx1 - 0.08, cy1 - 0.03, ZF - 0.025), avitor.mat_basic("cas_grille", (0.62, 0.62, 0.60), 0.6), bevel=0.001)
 avitor.box("cas_body", C, (cx0 + 0.06, cy0 + 0.02, ZF + TF), (cx1 - 0.06, cy1 - 0.02, ZF + TF + 0.169), avitor.mat_basic("cas_body", (0.55, 0.56, 0.57), 0.45, 0.3), bevel=0.004)
-avitor.poly_tube("condensate", C, avitor.rounded_path([(cx1 - 0.04, cy1 - 0.08, ZF + TF + 0.03), (6.30, cy1 - 0.08, ZF + TF + 0.03),
-                                                       (6.30, RY1 + 0.25, ZF + TF + 0.03)], 0.06), 0.011, upvc)
+avitor.poly_tube("condensate", C, avitor.rounded_path([(cx1 - 0.04, cy1 - 0.08, ZF + TF + 0.03), (6.50, cy1 - 0.08, ZF + TF + 0.03),
+                                                       (6.50, SY0 + 0.15, ZF + TF + 0.03), (SX1 + 0.155, SY0 + 0.15, ZF + TF + 0.03),
+                                                       (SX1 + 0.155, SY0 + 0.15, 0.03)], 0.06), 0.011, upvc)   # down the shaft to its floor trap
 bpy.ops.object.light_add(type="AREA", location=(5.6, 4.4, ZT - 0.04))
 pl = bpy.context.object
 pl.data.shape, pl.data.size, pl.data.size_y, pl.data.energy, pl.data.color = "RECTANGLE", 2.4, 2.0, 30, (1.0, 0.86, 0.72)
@@ -331,11 +399,10 @@ def window_mat():
     return m
 
 wm = window_mat()
-import bmesh
 bm = bmesh.new()
 GROUND = -95.0
 for i in range(520):
-    ang = math.radians(random.uniform(20, 160))               # an arc of the city in front of the deck (+y side)
+    ang = math.radians(random.uniform(-15, 165))               # an arc of the city in front of the balcony and the shaft's east face
     dist = random.uniform(550, 1600)
     cx, cy = 3.5 + dist * math.cos(ang), DY1 + dist * math.sin(ang)
     w, d = random.uniform(18, 40), random.uniform(18, 40)
@@ -350,7 +417,7 @@ C.objects.link(city)
 mesh.materials.append(wm)
 city.visible_shadow = False
 kit.slab("city_ground", C, (-900, DY1 + 40, GROUND - 1), (900, 1200, GROUND), avitor.mat_basic("ground_dark", (0.008, 0.008, 0.01), 0.9))
-# a soft cool fill from the night sky for the deck, so the machine reads against the city
+# a soft cool fill from the night sky for the balcony and, through the louvres, the shaft
 bpy.ops.object.light_add(type="AREA", location=(4.5, DY1 + 1.5, 2.4))
 sky = bpy.context.object
 sky.rotation_euler = Euler((math.radians(70), 0, math.radians(180)))
@@ -376,7 +443,7 @@ for nm, k in (("FLOW_hot", 5.0), ("FLOW_cold", 3.0)):
 SHOTS = {
     # name: frames, cam from, cam to, target from, target to, lens, f-stop
     "room": (120, (1.2, 0.9, 1.30), (1.75, 1.65, 1.32), (5.2, 6.2, 1.25), (5.5, 6.3, 1.30), 26, 4.0),
-    "deck": (150, (3.2, 6.05, 1.15), (3.9, 6.35, 1.05), (6.3, 7.35, 0.95), (6.3, 7.15, 0.9), 28, 1.2),
+    "shaft": (120, (5.46, 6.25, 1.85), (5.50, 6.38, 1.68), (6.75, 8.15, 1.05), (6.72, 8.12, 1.02), 18, 4.0),
     "ceiling": (120, (4.75, 2.35, 1.45), (5.15, 2.80, 1.60), (6.45, 4.75, 2.80), (6.35, 4.60, 2.82), 20, 4.0),
     "floor": (120, (4.05, 0.85, 0.82), (3.65, 0.95, 0.64), (2.0, 1.35, -0.03), (2.05, 1.3, -0.04), 26, 3.2),
 }

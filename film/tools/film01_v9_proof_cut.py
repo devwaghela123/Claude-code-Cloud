@@ -1,7 +1,7 @@
 """Film 01 v9 proof: cut the four 4BHK shots, grade them lightly, set Apple-style type in the frame, write the MP4.
 
-python film01_v9_proof_cut.py <frames_room> <frames_deck> <frames_ceiling> <frames_floor> <anchors_ceiling.json> <font_dir> <out.mp4>
-Shots: room (picture only) → deck → ceiling → floor, 4 s each.
+python film01_v9_proof_cut.py <frames_room> <frames_shaft> <frames_ceiling> <frames_floor> <anchors_ceiling.json> <font_dir> <out.mp4>
+Shots: room (picture only) → shaft → ceiling → floor, 4 s each.
 Type: one headline per shot (SF Pro Display), two small labels pinned to the pipes in the ceiling shot (they follow the camera).
 """
 import json
@@ -11,7 +11,7 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-FR, FD, FC, FF, ANCH, FONTS, OUT = sys.argv[1:8]
+FR, FS, FC, FF, ANCH, FONTS, OUT = sys.argv[1:8]
 W, H, FPS = 1920, 1080, 30
 anch = json.load(open(ANCH))
 bold = ImageFont.truetype(f"{FONTS}/SF-BOLD.ttf", 66)
@@ -82,14 +82,14 @@ def headline(img, text, f, n, start):
     return fade_text(img, text, bold, (120, 960), min((f - start) / 18, out))
 
 
-SHOTS = [(FR, 120, 0, "room"), (FD, 120, 30, "deck"), (FC, 120, 0, "ceiling"), (FF, 120, 0, "floor")]   # deck: the last 4 s of its push
+SHOTS = [(FR, 120, 0, "room"), (FS, 120, 0, "shaft"), (FC, 120, 0, "ceiling"), (FF, 120, 0, "floor")]
 ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                        "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p",
                        "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
 for frames, n, off, name in SHOTS:
     for f in range(1, n + 1):
         img = grade(Image.open(f"{frames}/f{f + off:04d}.png").convert("RGB")).convert("RGBA")
-        if name == "deck":
+        if name == "shaft":
             img = headline(img, "One machine. Both at once.", f, n, 14)
         elif name == "ceiling":
             a = anch[str(f)]

@@ -61,3 +61,4 @@ One line per decision, newest first. Who decided in brackets. Details live in th
   4. Fitting onto existing VRF pipe routes: NOT claimed (team still working on it) (Dev).
   5. Several units side by side: yes, but bigger loads use the higher-TR models first (Dev).
 - 2026-11-05 · Film 01 v9 proof rendered: 2 shots, 9 s, 1080p30, Modal L40S (~$1.2–1.4 incl. container start-up). → `film/out/drafts/film01_v9_proof_1080p30.mp4`, `docs/films/01_v9_proof.md`.
+- 2026-11-05 · AVITOR never sits on a balcony or terrace in our films: in premium high-rise flats it lives in the flat's dedicated, louvred HVAC shaft, fan to the louvres, service door, pipes rising inside (Dev). Research: `docs/research/2026-11-05_hvac_service_shafts.md`.
