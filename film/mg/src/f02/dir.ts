@@ -189,7 +189,7 @@ function scene(s: Scene, lt: number): S {
       st.night = 1; st.lights = 1.0;
       st.cool = [...ON7]; st.warm = [0, 0, 0, 1, 1, 0, 0]; st.water = [0, 1, 0, 0, 0, 0, 1];
       st.cam = camLerp([14.0, 9.5, 18.0, 0, 0.8, -1.4, 30], [20.0, 15.0, 25.0, 0, 0.4, -1.6, 30], smooth(p));
-      st.dark = 0.75 * IN(lt, 3.6, 1.6);
+      st.dark = 0.92 * IN(lt, 3.4, 1.4);
       st.sky = 1;
       break;
     }

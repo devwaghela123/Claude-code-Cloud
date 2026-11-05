@@ -263,7 +263,7 @@ function buildRoom(def: typeof ROOMS[number]): Room {
     o[3] = 0.28 * Math.sin(ph * Math.PI); o[4] = 0.9 + ph * 1.6;
   }, C.ice);
   g.add(cool.points);
-  const light = new THREE.PointLight("#FFC890", 0, 9, 1.6); light.position.set(0, 2.1, 0); g.add(light);
+  const light = new THREE.PointLight("#FFC890", 0, Math.max(w, d) * 0.62 + 0.4, 2); light.position.set(0, 2.1, 0); g.add(light);
   g.add(contactShadow(w * 1.08, d * 1.08, 0.45));
   return {id, name: def.name, group: g, cx, cz, w, d, front, fade: prepFade(g), cas, light, cool, warm, warmGlow, water, steam, flows, tint};
 }
@@ -279,7 +279,7 @@ export function buildVenue(): Venue {
   base.add(slab(-9.25, -0.35, -10.2, 9.45, 0.0, 5.5, M.paint("#2A2C31", 0.85), 0.04));
   base.add(slab(-9.0, 0.0, -0.7, 9.0, 0.14, 0.7, new THREE.MeshStandardMaterial({map: rep(stone("#8F8A82"), 6, 0.5), roughness: 0.7})));
   base.add(slab(-2.4, 0.0, -10.0, 9.25, 0.05, -5.3, new THREE.MeshStandardMaterial({map: rep(stone("#4E4B47"), 5, 2), roughness: 0.85})));
-  const bw = M.render("#7E786F");
+  const bw = M.render("#5E5952");
   base.add(slab(-2.4, 0, -10.2, 9.45, 1.6, -10.0, bw), slab(9.25, 0, -10.2, 9.45, 1.6, -5.3, bw));
   base.add(slab(-2.6, 0, -10.2, -2.4, 1.6, -5.3, bw));
   plant(base, -1.6, -9.4, 1.3); plant(base, 0.0, -9.5, 1.0);

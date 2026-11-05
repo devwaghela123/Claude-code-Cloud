@@ -19,7 +19,8 @@ const Pin: React.FC<{cam: number[]; p: number[]; t: number; t0: number; t1?: num
   children: React.ReactNode}> = ({cam, p, t, t0, t1 = 1e9, dy = 0, size = 19, weight = 600, color = "#F5F5F7", pill = true, dot, children}) => {
   const k = Math.min(appear(t, t0, 0.7), leave(t, t1, 0.5));
   if (k <= 0.002) return null;
-  const [x, y] = project(cam, p[0], p[1], p[2]);
+  const [x0, y] = project(cam, p[0], p[1], p[2]);
+  const x = Math.min(1080, Math.max(200, x0));
   return (
     <div style={{position: "absolute", left: x - 300, top: y + dy - size * 0.6, width: 600, textAlign: "center", opacity: k,
       filter: `blur(${(1 - k) * 8}px)`, transform: `translateY(${(1 - k) * 10}px)`}}>

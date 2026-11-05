@@ -61,7 +61,7 @@ function buildWorld(scene: THREE.Scene) {
   faultHalo.rotation.x = -Math.PI / 2; root.add(glow(faultHalo));
   const unit = buildAvitor(); root.add(unit.group);
   const tank = buildTank(); root.add(tank.group);
-  const sweep = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 2.4), new THREE.MeshBasicMaterial({map: radial([[0, "rgba(255,255,255,0.55)"], [1, "rgba(255,255,255,0)"]]),
+  const sweep = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 1.5), new THREE.MeshBasicMaterial({map: radial([[0, "rgba(255,255,255,0.55)"], [1, "rgba(255,255,255,0)"]]),
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false}));
   sweep.rotation.z = 0.35; root.add(sweep);
   const rings = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.012, 8, 96), new THREE.MeshBasicMaterial({color: C.amber.clone().multiplyScalar(2), transparent: true, toneMapped: false, depthWrite: false}));
@@ -91,7 +91,7 @@ function buildWorld(scene: THREE.Scene) {
   bars.add(contactShadow(5, 2, 0.7));
   const barsFade = prepFade(bars);
   // ---- five hair dryers
-  const dryers = [-1.8, -0.9, 0, 0.9, 1.8].map((x) => { const d = buildDryer(); d.group.position.set(x, 0, 0); d.group.rotation.y = -0.5; root.add(d.group); return d; });
+  const dryers = [-1.8, -0.9, 0, 0.9, 1.8].map((x) => { const d = buildDryer(); d.group.position.set(x * 1.35, 0, 0); d.group.scale.setScalar(1.6); d.group.rotation.y = -0.5; root.add(d.group); return d; });
   // ---- phone
   const phone = buildPhone(); root.add(phone.group);
   // ---- where it fits, and the seven models
@@ -109,9 +109,9 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
   w.skyMat.uniforms.k.value = st.sky * (0.45 + 0.55 * dk) * (1 - 0.25 * st.night);
   (scene.fog as THREE.Fog).color.set("#2A3550").multiplyScalar(0.7 * dk);
   w.city.set((0.55 + 0.45 * st.night) * dk, t);
-  key.intensity = 1.3 * dk * xr * (1 - 0.35 * st.night); rim.intensity = 0.9 * dk;
+  key.intensity = 1.3 * dk * xr * (1 - 0.35 * st.night); const front = clamp((st.cam[2] + 4) / 6); rim.intensity = 0.9 * dk * (0.2 + 0.8 * front);
   key.color.set("#FFEBD6").lerp(new THREE.Color("#BCCBEF"), st.night);
-  scene.environmentIntensity = 0.27 * dk * xr * (1 - 0.3 * st.night);
+  scene.environmentIntensity = 0.27 * dk * xr * (1 - 0.3 * st.night) * (0.55 + 0.45 * front);
   key.target.position.set(st.cam[3], 0, st.cam[5]); key.position.set(st.cam[3] - 8, 15, st.cam[5] + 10); key.target.updateMatrixWorld();
 
   // ---- venue
@@ -126,7 +126,7 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
     r.group.position.set(r.cx, k * L.y, r.cz + k * L.z); r.group.rotation.y = st.turn[i];
     r.fade(vOn ? 1 : 0);
     const dim = isLifted[i] ? 0 : st.dimOthers;
-    r.light.intensity = 5.5 * st.lights * dk * (1 - 0.6 * st.xray) * (1 - 0.8 * dim) * (1 + 0.6 * st.night);
+    r.light.intensity = 7.5 * st.lights * dk * (1 - 0.6 * st.xray) * (1 - 0.8 * dim) * (1 + 0.6 * st.night);
     r.tint.color.copy(C.blue).multiplyScalar(0.09 * st.cool[i]).add(C.amber.clone().multiplyScalar(0.16 * st.warm[i])).multiplyScalar(dk);
     r.cool.set(st.cool[i] * dk * (1 - 0.5 * dim), t + i * 3.1);
     r.cas.forEach((c) => { c.led.color.copy(C.ice).lerp(C.amber, i === 4 ? st.fault : 0).multiplyScalar(2.2 * (st.cool[i] > 0.05 || st.fault > 0.05 ? 1 : 0.25)); });
@@ -165,7 +165,7 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
   w.tank.group.position.set(tx, ty + st.venueY, tz); w.tank.group.scale.setScalar(ts); w.tank.fade(st.tankO * dk); w.tank.setFill(st.fill, t);
   w.sweep.visible = st.sweep > -0.99 && st.sweep < 1.59 && st.unitO > 0.1;
   w.sweep.position.set(ux + lerp(-0.8, 0.8, clamp((st.sweep + 1) / 2.6)), 0.7, uz + 0.32);
-  (w.sweep.material as THREE.MeshBasicMaterial).opacity = Math.sin(clamp((st.sweep + 1) / 2.6) * Math.PI) * 0.8 * st.unitO;
+  (w.sweep.material as THREE.MeshBasicMaterial).opacity = Math.sin(clamp((st.sweep + 1) / 2.6) * Math.PI) * 0.3 * st.unitO;
   w.rings.forEach((m, i) => { const ph = (t * 0.7 + i / 3) % 1; m.visible = st.signal > 0.01;
     m.position.set(ux, 1.45 + st.venueY, uz); m.scale.setScalar(0.4 + 3.2 * ph); (m.material as THREE.MeshBasicMaterial).opacity = st.signal * (1 - ph) * 0.8 * dk; });
 
