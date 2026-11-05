@@ -109,6 +109,9 @@ def sfx(kind, dur=None):
         t = np.arange(n) / SR
         x = _lp_fft(noise(n), 380) * 0.6 + np.sin(2 * np.pi * 118 * t) * 0.12 + np.sin(2 * np.pi * 59 * t) * 0.18
         return x * _env(n, 0.6, 0.8) * 0.06
+    if kind == "room":                               # soft room tone, so silences never sound dead
+        n = int(dur * SR)
+        return _lp_fft(noise(n), 260) * _env(n, 1.0, 1.0) * 0.05
     if kind == "water":
         n = int(dur * SR)
         x = _bp_fft(noise(n), 350, 2600)
@@ -126,14 +129,17 @@ def read_wav(path):
     return a
 
 
-def build(total, events, voice, out_wav):
+def build(total, events, voice, out_wav, pad_on=True, pad=None):
     n = int(total * SR) + SR
     bed = np.zeros((n, 2))
-    p = pad(total + 1)
-    bed[:len(p)] += p[:n]
+    if pad is not None:
+        pad_on = pad
+    if pad_on:
+        p = globals()["pad"](total + 1)
+        bed[:len(p)] += p[:n]
     fx = np.zeros((n, 2))
     for e in events:
-        if e["k"] in ("hum", "water"):
+        if e["k"] in ("hum", "water", "room"):
             x = sfx(e["k"], e["t1"] - e["t"])
         else:
             x = sfx(e["k"])

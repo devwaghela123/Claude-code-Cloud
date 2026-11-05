@@ -1070,6 +1070,9 @@ def _orbit(c, r, z, angles, frames, lens):
 SHOTS = {
     "m_studio": dict(v="studio", n=150, over=1.0, sky="dusk", look="studio", dof=4.0,
                      cam=_orbit((0.85, 1.55), 4.6, 1.45, (-32, -8, 16), (1, 75, 150), 50)),
+    # Film 02 hero: the machine leads the frame (unit in front, tank behind it), slow push, calm light
+    "m_hero2": dict(v="studio", n=120, over=1.0, sky="dusk", look="studio2", dof=8.0,
+                    cam=[(1, (4.9, 3.55, 1.35), (0.95, 2.05, 0.82), 42), (120, (4.0, 3.1, 1.15), (0.95, 2.05, 0.80), 42)]),
     "m_ac": dict(v="vrf", n=120, over=1.0, sky="day", look="ledge", dof=4.0,
                  cam=[(1, (20.6, 9.45, 2.75), (17.85, 11.42, 1.55), 30), (120, (20.3, 9.85, 2.60), (17.85, 11.42, 1.55), 30)]),
     "p_geyser": dict(v="vrf", n=1, over=1.08, sky="dusk", look="interior", dof=3.5,
@@ -1120,7 +1123,7 @@ def setup_shot(name, res=(1280, 720), samples=96, nopipes=False):
         bpy.data.objects.remove(ob)
     look = sh["look"]
     hide = {"plan": ("upper", "ceilings", "slab", "tower"), "exterior": (), "ledge": ("tower",), "interior": ("tower",),
-            "plenum": ("tower",), "roof": (), "cutaway": ("tower", "ceilings"), "studio": ()}[look]
+            "plenum": ("tower",), "roof": (), "cutaway": ("tower", "ceilings"), "studio": (), "studio2": ()}[look]
     for cn, c in G.items():
         if isinstance(c, bpy.types.Collection):
             c.hide_render = cn in hide
@@ -1131,7 +1134,7 @@ def setup_shot(name, res=(1280, 720), samples=96, nopipes=False):
     else:
         for rn in mep.RUNS.values():
             rn["ob"].hide_render = False
-    strength = {"interior": 0.25, "cutaway": 0.25, "exterior": 1.1, "studio": 0.04}.get(look, 1.0)
+    strength = {"interior": 0.25, "cutaway": 0.25, "exterior": 1.1, "studio": 0.04, "studio2": 0.05}.get(look, 1.0)
     world(sh["sky"], strength=strength, rot={"plan": 40, "ledge": 160, "roof": 60}.get(look, 110))
     if look in ("plan", "ledge", "roof"):
         kit.sun(205 if look != "ledge" else 25, 48 if look == "plan" else 32, 3.2, color=(1.0, 0.86, 0.70), angle_deg=1.5)
@@ -1148,6 +1151,11 @@ def setup_shot(name, res=(1280, 720), samples=96, nopipes=False):
         area("rim_red", (c.x - 2.2, c.y - 2.8, 2.0), 1.2, 260, (0.90, 0.03, 0.05), rot=(math.radians(70), 0, math.radians(-40)))
         area("rim_blue", (c.x - 2.4, c.y + 3.0, 2.2), 1.2, 260, (0.05, 0.25, 1.0), rot=(math.radians(70), 0, math.radians(-140)))
         area("top", (c.x, c.y, 4.5), 3.0, 120, (0.85, 0.9, 1.0))
+    if look == "studio2":                        # one warm key, one soft cool rim, a gentle top: nothing arbitrary
+        c = Vector((0.9, 2.1, 0.8))
+        area("key", (c.x + 3.0, c.y + 2.2, 2.8), 3.0, 520, (1.0, 0.90, 0.78), rot=(math.radians(55), 0, math.radians(125)))
+        area("rim", (c.x - 2.6, c.y + 1.6, 2.4), 2.0, 260, (0.55, 0.68, 1.0), rot=(math.radians(60), 0, math.radians(-120)))
+        area("top", (c.x, c.y, 4.0), 3.0, 90, (0.9, 0.92, 1.0))
     if look == "ledge":                          # warm kitchen light through the utility door, so it isn't a void
         area("kitchen_glow", (16.0, 11.0, KC - 0.05), 1.0, 60, (1.0, 0.82, 0.62))
     if look == "cutaway":
@@ -1171,7 +1179,7 @@ def setup_shot(name, res=(1280, 720), samples=96, nopipes=False):
     sc.frame_start, sc.frame_end = 1, sh["n"]
     render_settings(samples, motion=sh["n"] > 1)
     sc.view_settings.exposure = {"plan": -0.25, "ledge": -0.35, "roof": -0.35, "exterior": 0.0, "plenum": 0.1,
-                                 "studio": 0.0}.get(look, 0.0)
+                                 "studio": 0.0, "studio2": 0.0}.get(look, 0.0)
     turn = sh.get("turn") or (("valve_cold_S", "valve_cold_R", "valve_hot_R", "valve_hot_S", 55, 95) if name == "m9_valves" else None)
     if turn:                                    # the handles close a quarter turn
         names, f0, f1 = turn[:-2], turn[-2], turn[-1]
