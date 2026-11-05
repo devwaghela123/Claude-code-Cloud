@@ -1,0 +1,142 @@
+{
+ "name": "f02_test_002",
+ "note": "Re-cut of test 001 at 12 s from cached plates, frames and voice (no GPU).",
+ "plates": [
+  {
+   "id": "ext",
+   "seeds": [
+    11,
+    23,
+    37
+   ],
+   "prompt": "architectural photograph of a premium wellness spa building at blue hour in Mumbai, modern two-storey facade of floor-to-ceiling glass and vertical teak fins, warm golden interior light glowing through the windows, travertine steps, frangipani trees and tropical planting, a still reflecting pool in front, deep blue evening sky, wet stone, calm, eye level, 35mm lens, shot on a medium format camera, ultra detailed, photorealistic"
+  },
+  {
+   "id": "pool",
+   "seeds": [
+    11,
+    23,
+    37
+   ],
+   "prompt": "interior photograph of a luxury spa relaxation lounge with an indoor heated plunge pool, travertine stone walls and floor, teak loungers with white linen towels, warm hidden cove lighting, calm clear turquoise water, tall windows with a deep blue evening sky outside, brushed brass details, a potted olive tree, minimal and serene, architectural digest style, 24mm lens, ultra detailed, photorealistic"
+  }
+ ],
+ "negative": "people, person, man, woman, face, hands, text, letters, words, signage, sign, watermark, logo, cgi, 3d render, illustration, cartoon, painting, anime, oversaturated, split air conditioner on wall, steam, fog, deformed, distorted, blurry, lowres, fisheye, frame, border",
+ "steps": 34,
+ "guidance": 5.0,
+ "hero": {
+  "name": "f02_test_001_hero",
+  "budget_usd": 0.4,
+  "res": [
+   1920,
+   1080
+  ],
+  "samples": 128,
+  "groups": [
+   {
+    "id": "hero",
+    "gpu": "L40S",
+    "variant": "studio",
+    "seconds": 560,
+    "tasks": [
+     [
+      "m_hero2",
+      1,
+      120,
+      false
+     ]
+    ]
+   }
+  ]
+ },
+ "shots": [
+  {
+   "kind": "plate",
+   "plate": "ext",
+   "dur": 3.8,
+   "move": {
+    "zoom": [
+     1.0,
+     1.09
+    ],
+    "pan": [
+     0,
+     0
+    ],
+    "par": 0.02
+   }
+  },
+  {
+   "kind": "plate",
+   "plate": "pool",
+   "dur": 4.4,
+   "in": "cut",
+   "move": {
+    "zoom": [
+     1.06,
+     1.06
+    ],
+    "pan": [
+     -0.018,
+     0.018
+    ],
+    "par": 0.03
+   }
+  },
+  {
+   "kind": "clip",
+   "prefix": "m_hero2_studio",
+   "dur": 3.8,
+   "in": "cut",
+   "from": 4
+  }
+ ],
+ "lines": [
+  {
+   "key": "a01",
+   "at": 0.5,
+   "text": "A great spa feels effortless."
+  },
+  {
+   "key": "a02",
+   "at": 3.9,
+   "text": "Cool air in every room. Hot water wherever it's needed."
+  },
+  {
+   "key": "a03",
+   "at": 8.6,
+   "text": "Avitor does both, in one machine."
+  }
+ ],
+ "type": [
+  {
+   "wordmark": true,
+   "t0": 9.0,
+   "w": 340,
+   "x": 130,
+   "y": 120
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.0,
+   "t1": 12.0,
+   "k": "room"
+  },
+  {
+   "t": 3.8,
+   "t1": 8.2,
+   "k": "water",
+   "pan": 0.3
+  },
+  {
+   "t": 7.4,
+   "k": "swell"
+  },
+  {
+   "t": 8.2,
+   "t1": 12.0,
+   "k": "hum"
+  }
+ ]
+}
