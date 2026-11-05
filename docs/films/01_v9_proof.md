@@ -1,17 +1,22 @@
-# Film 01 v9 proof clip (5 Nov 2026): two shots, 9 s, 1080p30
+# Film 01 v9 proof clip (5 Nov 2026, take 2): one 4BHK flat, three shots, 13 s, 1080p30
 
-Purpose: prove the new render quality and the type-in-the-frame style before the full film. Budget ≤ $1 (Dev).
+Take 1 (re-used Video 1 interior + the old terrace/tank) was rejected by Dev: old clips, cheap terrace, no flat, no floor heating.
+Take 2 is a fresh set: `film/scenes/film01_v9_flat.py` (bpy 5.2), new Poly Haven furniture and textures, nothing from earlier renders.
+
+**Set:** a high-rise Mumbai 4BHK living room at dusk: polished large-format marble, glass wall onto a private service deck,
+city below (procedural towers and lit windows, haze). AVITOR + satin stainless tank stand on the deck; the four-pipe bundle
+climbs the wall and enters the false ceiling through UPVC sleeves.
 
 | # | Frames | Camera | Picture | On screen | Facts |
 |---|---|---|---|---|---|
-| P1 | 150 (5 s) | 20 mm, slow push from the room up to the opened false ceiling | Furnished living room at dusk (Video 1 interior assets). The false ceiling is cut open: four water pipes on strut hangers every 1.5 m, insulated; chilled pair drops into a 1-way linear cassette (1.5 TR sizes from the drawing), hot pair turns off towards the bathrooms; UPVC condensate drain; soft pulses show water moving | "Water, not gas." · pinned labels "hot water", "chilled water" | drawings (four-pipe bundle, linear cassettes, drains), install pack (hangers 1.5–2.5 m, insulation), Dev (copper + UPVC) |
-| P2 | 120 (4 s) | 30 mm f/1.8, low push-in | AVITOR + tank on the dusk terrace (Video 1 rooftop set), city soft behind | "One machine. Both at once." | deck s.4 |
+| 1 deck | 150 (5 s) | 28 mm, slow push along the glass onto the machine | AVITOR + tank on the flat's deck, pipe bundle up the wall, city lights below | "One machine. Both at once." | deck s.4 |
+| 2 ceiling | 120 (4 s) | 20 mm, rising tilt into the opened false ceiling | Four insulated pipes on strut hangers; chilled pair turns to a 1-way linear cassette, hot pair runs on to the bathrooms; condensate drain; soft pulses show water moving | "Water, not gas." · pinned "chilled water", "hot water" | drawings, install pack, Dev (copper + UPVC) |
+| 3 floor | 120 (4 s) | 26 mm, low push down to the cut-open floor | Marble cut away: insulation board and a serpentine warm-floor loop fed by the hot water | "Warm floors, from the same hot water." | Dev 5 Nov (floor heating from the hot water) |
 
 ## Inspection (one line each)
-- Facts: no capacity numbers, no "instant hot water", no VRF-route claim; the drain is shown, so the ceiling isn't hiding a fear.
-- Picture implies: water pipes only above the ceiling; the gas stays in the machine (P2). OK.
-- Readability: one headline per shot, labels 25 px with leader lines, never over the pipes they name.
-- Taste: real materials and furniture, no cards on gradients, no void, no delta, AgX + light grade.
-- Make-ability: P1 from `film/scenes/film01_v9_proof.py` (bpy 4.2), P2 = Video 1 `roof_dusk30.blend` + a new camera (bpy 5.2);
-  Modal L40S ≈ 4.7 s a frame; cut with `film/tools/film01_v9_proof_cut.py`.
-- Still open for the full film: the terrace should become a high-rise utility deck; the graphics engine (meters, "No geysers") needs its own proof.
+- Facts: no numbers, no temperatures on the floor loop, no "instant hot water", no VRF-route claim.
+- Picture implies: only water inside the flat; the gas stays in the machine on the deck. OK.
+- Readability: one headline per shot, two labels with leader lines, every headline out before the cut (no ghost text).
+- Taste: real furniture and materials, no cards, no void, no delta, AgX + light grade, one dusk palette for all three shots.
+- Make-ability: Modal L40S, 8 GPUs per shot in parallel, 160 spp; cut with `film/tools/film01_v9_proof_cut.py`.
+- Open: floor loop pipe is dark grey (real PEX is often white/orange); bundle insulation is plain black.
