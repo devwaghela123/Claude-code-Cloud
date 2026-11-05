@@ -135,7 +135,7 @@ function scene(s: Scene, lt: number): S {
     case "salon": {
       lifted(st, s, lt, end, 1, 0.6);
       const c = [-0.8, 5.1, 2.98 + 4.2];
-      st.cam = camLerp([c[0] + 6.0, c[1] + 7.5, c[2] + 9.0, c[0], c[1] - 0.9, c[2], 34], [c[0] + 3.0, c[1] + 7.2, c[2] + 10.0, c[0] + 0.1, c[1] - 0.9, c[2], 34], smooth(p));
+      st.cam = camLerp([c[0] + 6.0, c[1] + 7.5, c[2] + 9.0, c[0], c[1] + 0.2, c[2], 34], [c[0] + 3.0, c[1] + 7.2, c[2] + 10.0, c[0] + 0.1, c[1] + 0.2, c[2], 34], smooth(p));
       break;
     }
     case "liters": {
@@ -143,13 +143,13 @@ function scene(s: Scene, lt: number): S {
       st.unitO = 1; st.unit = [...STUDIO_UNIT]; st.tankO = 1; st.tank = [...STUDIO_TANK]; st.loopO = 1;
       const n = A(["570", "five", "hundred"], 0.3, 0);
       st.fill = 0.08 + 0.86 * smooth(clamp((lt - n + 0.2) / 2.2));
-      st.cam = camLerp([2.3, 1.55, 4.5, 0.75, 0.72, 0, 32], [1.8, 1.4, 4.1, 0.75, 0.7, 0, 32], smooth(p));
+      st.cam = camLerp([1.7, 1.55, 5.2, 0.3, 0.75, 0, 32], [1.4, 1.45, 4.9, 0.3, 0.72, 0, 32], smooth(p));
       break;
     }
     case "treat": {
       lifted(st, s, lt, end, 4, -0.55);
       const c = [-3.9, 5.0, -2.975 + 5.2];
-      st.cam = camLerp([c[0] - 6.0, c[1] + 7.6, c[2] + 8.0, c[0], c[1] - 0.9, c[2], 34], [c[0] - 3.0, c[1] + 7.4, c[2] + 9.0, c[0], c[1] - 0.9, c[2], 34], smooth(p));
+      st.cam = camLerp([c[0] - 6.0, c[1] + 7.6, c[2] + 8.0, c[0], c[1] + 0.2, c[2], 34], [c[0] - 3.0, c[1] + 7.4, c[2] + 9.0, c[0], c[1] + 0.2, c[2], 34], smooth(p));
       break;
     }
     case "gym": {
@@ -158,7 +158,7 @@ function scene(s: Scene, lt: number): S {
       st.people = IN(lt, cl - 0.2, 0.8) * OUT(lt, cool + 0.6, 1.2);
       st.cool[2] = IN(lt, cool - 0.1, 1.0);
       const c = [5.8, 5.1, 2.98 + 4.2];
-      st.cam = camLerp([c[0] + 6.0, c[1] + 7.5, c[2] + 9.0, c[0], c[1] - 0.9, c[2], 34], [c[0] + 2.6, c[1] + 7.2, c[2] + 10.2, c[0] - 0.2, c[1] - 0.9, c[2], 34], smooth(p));
+      st.cam = camLerp([c[0] + 6.0, c[1] + 7.5, c[2] + 9.0, c[0], c[1] + 0.2, c[2], 34], [c[0] + 2.6, c[1] + 7.2, c[2] + 10.2, c[0] - 0.2, c[1] + 0.2, c[2], 34], smooth(p));
       break;
     }
     case "treadmill": {
@@ -169,7 +169,7 @@ function scene(s: Scene, lt: number): S {
     case "showers": {
       lifted(st, s, lt, end, 6, 0.45);
       const c = [5.8, 5.0, -2.975 + 5.2];
-      st.cam = camLerp([c[0] + 6.5, c[1] + 7.2, c[2] + 8.5, c[0], c[1] - 0.9, c[2], 34], [c[0] + 3.0, c[1] + 7.0, c[2] + 9.6, c[0], c[1] - 0.9, c[2], 34], smooth(p));
+      st.cam = camLerp([c[0] + 6.5, c[1] + 7.2, c[2] + 8.5, c[0], c[1] + 0.2, c[2], 34], [c[0] + 3.0, c[1] + 7.0, c[2] + 9.6, c[0], c[1] + 0.2, c[2], 34], smooth(p));
       break;
     }
     case "together": {
@@ -225,7 +225,7 @@ function scene(s: Scene, lt: number): S {
       const t7 = lineAt(s, 1);
       ["day", "salons", "gyms", "hotel"].forEach((w, i) => { st.placesO[i] = IN(lt, A(w, 0.2 * i, 0) - 0.15, 0.9) * OUT(lt, t7 - 0.5, 0.5); });
       st.units7 = st.units7.map((_, i) => IN(lt, t7 + 0.1 + 0.15 * i, 0.7));
-      st.cam = lt < t7 - 0.05 ? camLerp([0, 4.6, 17.5, 0, 1.6, 0, 32], [0, 4.2, 16.4, 0, 1.5, 0, 32], smooth(lt / t7))
+      st.cam = lt < t7 - 0.05 ? camLerp([0, 4.2, 15.6, 0, 1.6, 0, 32], [0, 3.9, 14.8, 0, 1.5, 0, 32], smooth(lt / t7))
         : camLerp([0, 2.0, 10.5, 0, 0.85, 0, 30], [0, 1.8, 9.8, 0, 0.8, 0, 30], smooth(clamp((lt - t7) / (end - t7))));
       break;
     }

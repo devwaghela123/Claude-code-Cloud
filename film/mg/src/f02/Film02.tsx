@@ -45,7 +45,7 @@ const Pin: React.FC<{cam: number[]; p: number[]; t: number; t0: number; t1?: num
     const k = Math.min(appear(t, t0, 0.5), leave(t, t1, 0.35));
     if (k <= 0.002) return null;
     const [x0, y0] = project(cam, p[0], p[1], p[2]);
-    const x = Math.min(1120, Math.max(160, x0)), y = Math.min(640, Math.max(150, y0));
+    const x = Math.min(1120, Math.max(160, x0)), y = Math.min(640, Math.max(178, y0));
     return <div style={{position: "absolute", left: x - 250, top: y - size, width: 500, textAlign: "center", opacity: k, fontFamily: FONT}}>
       <span style={{fontWeight: 600, fontSize: size, color: "#F5F5F7", ...(plain ? {textShadow: "0 1px 10px rgba(0,0,0,0.7)"} :
         {background: "rgba(20,22,28,0.78)", padding: `${size * 0.32}px ${size * 0.72}px`, borderRadius: 999})}}>
@@ -179,8 +179,8 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
           {t0: A("vrf", 0.05, 1) - 0.1, title: <>A VRF cools your rooms, and {C_(HOT, "throws the heat outside")}.</>, sub: t > A("energy", 0.75, 1) - 0.1 ? "Energy you paid for." : " "},
           {t0: sec - 0.1, title: "Then a second system makes heat all over again.", sub: "Heat pumps or geysers"},
           {t0: pay - 0.1, title: <>You {C_(HOT, "pay twice")}.</>, sub: <>{tags.map(([x, t0], i) => <span key={i} style={{opacity: appear(t, t0 - 0.1, 0.4)}}>{i ? " · " : ""}{x}</span>)}</>}]} />
-        <Pin cam={cam} p={[-1.0, 2.2, 0]} t={t} t0={A("vrf", 0.05, 1)} plain size={15}>VRF</Pin>
-        <Pin cam={cam} p={[1.5, 1.85, -0.1]} t={t} t0={sec} plain size={15}>Heat pumps / geysers</Pin>
+        <Pin cam={cam} p={[-1.0, -0.3, 0.6]} t={t} t0={A("vrf", 0.05, 1)} plain size={15}>VRF</Pin>
+        <Pin cam={cam} p={[1.5, -0.3, 0.5]} t={t} t0={sec} plain size={15}>Heat pumps / geysers</Pin>
       </>;
     }
     case "power": {
@@ -288,6 +288,7 @@ export const Film02: React.FC = () => {
     <AbsoluteFill style={{backgroundColor: "#000"}}>
       <AbsoluteFill style={{opacity: fade}}>
         <Stage02 t={t} />
+        <div style={{position: "absolute", left: 0, top: 0, width: 1280, height: 190, background: "linear-gradient(180deg, rgba(6,9,16,0.62) 0%, rgba(6,9,16,0.32) 55%, rgba(6,9,16,0) 100%)"}} />
         <Overlay s={s} lt={lt} st={st} />
         <Timer t={t} />
       </AbsoluteFill>
