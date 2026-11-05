@@ -1,0 +1,15 @@
+timeline [('mumbai', 0.0, 7.1), ('paytwice', 7.1, 13.0), ('gas', 20.1, 13.2), ('turn', 33.3, 9.1), ('nogeysers', 42.4, 10.8), ('plumbing', 53.2, 13.1), ('through', 66.4, 8.0), ('ceiling', 74.4, 16.8), ('swap', 91.2, 9.6), ('phone', 100.8, 10.4), ('power', 111.2, 9.3), ('bigger', 120.5, 7.5), ('close', 128.0, 9.8)] total 137.8
+mumbai: 7.1 s
+paytwice: 13.0 s
+gas: 13.2 s
+turn: 9.1 s
+nogeysers: 10.8 s
+plumbing: 13.1 s
+through: 8.0 s
+ceiling: 16.8 s
+swap: 9.6 s
+phone: 10.4 s
+power: 9.3 s
+bigger: 7.5 s
+close: 9.8 s
+DONE render/results/modal/film01_final_003/film01_final_003.mp4 137.8 s, voice: yes

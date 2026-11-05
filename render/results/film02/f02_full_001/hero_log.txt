@@ -1,0 +1,624 @@
+ilm/scenes
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/lib
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/tools
+├── ✓ Uploaded film/tools/fetch_assets.py
+├── ✓ Created Function cut_scene.
+├── ✓ Created Function render_l4.
+└── ✓ Created Function render_l40s.
+planned worst case $0.857 (budget $0.9)
+00:00.092  system.path      | WARNING Could not get a list of mounted file-systems
+00:00.092  system.path      | WARNING Could not get a list of mounted file-systems
+00:00.090  system.path      | WARNING Could not get a list of mounted file-systems
+MEP CHECK: 7 runs, 14 ports, 4 supports, 0 problems
+MEP CHECK: 7 runs, 14 ports, 4 supports, 0 problems
+00:01.732  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:01.803  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:03.989  render           | Saved: '/tmp/m_glide2_studio_001.exr'
+00:04.251  render           | Saved: '/tmp/m_orbit2_studio_001.exr'
+[glide] m_glide2_studio_001
+[orbit] m_orbit2_studio_001
+00:06.325  render           | Saved: '/tmp/m_glide2_studio_002.exr'
+00:06.814  render           | Saved: '/tmp/m_orbit2_studio_002.exr'
+[glide] m_glide2_studio_002
+[orbit] m_orbit2_studio_002
+00:08.538  render           | Saved: '/tmp/m_glide2_studio_003.exr'
+00:09.277  render           | Saved: '/tmp/m_orbit2_studio_003.exr'
+[glide] m_glide2_studio_003
+[orbit] m_orbit2_studio_003
+00:10.722  render           | Saved: '/tmp/m_glide2_studio_004.exr'
+[glide] m_glide2_studio_004
+00:11.701  render           | Saved: '/tmp/m_orbit2_studio_004.exr'
+[orbit] m_orbit2_studio_004
+00:12.936  render           | Saved: '/tmp/m_glide2_studio_005.exr'
+[glide] m_glide2_studio_005
+00:14.162  render           | Saved: '/tmp/m_orbit2_studio_005.exr'
+00:15.128  render           | Saved: '/tmp/m_glide2_studio_006.exr'
+[orbit] m_orbit2_studio_005
+[glide] m_glide2_studio_006
+00:16.631  render           | Saved: '/tmp/m_orbit2_studio_006.exr'
+00:17.341  render           | Saved: '/tmp/m_glide2_studio_007.exr'
+[orbit] m_orbit2_studio_006
+[glide] m_glide2_studio_007
+00:19.104  render           | Saved: '/tmp/m_orbit2_studio_007.exr'
+00:19.536  render           | Saved: '/tmp/m_glide2_studio_008.exr'
+[orbit] m_orbit2_studio_007
+[glide] m_glide2_studio_008
+00:21.561  render           | Saved: '/tmp/m_orbit2_studio_008.exr'
+00:21.751  render           | Saved: '/tmp/m_glide2_studio_009.exr'
+[orbit] m_orbit2_studio_008
+[glide] m_glide2_studio_009
+00:23.940  render           | Saved: '/tmp/m_glide2_studio_010.exr'
+00:24.047  render           | Saved: '/tmp/m_orbit2_studio_009.exr'
+[glide] m_glide2_studio_010
+[orbit] m_orbit2_studio_009
+00:26.142  render           | Saved: '/tmp/m_glide2_studio_011.exr'
+00:26.516  render           | Saved: '/tmp/m_orbit2_studio_010.exr'
+[glide] m_glide2_studio_011
+[orbit] m_orbit2_studio_010
+00:28.338  render           | Saved: '/tmp/m_glide2_studio_012.exr'
+00:28.987  render           | Saved: '/tmp/m_orbit2_studio_011.exr'
+[glide] m_glide2_studio_012
+[orbit] m_orbit2_studio_011
+00:30.540  render           | Saved: '/tmp/m_glide2_studio_013.exr'
+00:31.469  render           | Saved: '/tmp/m_orbit2_studio_012.exr'
+[glide] m_glide2_studio_013
+[orbit] m_orbit2_studio_012
+00:32.724  render           | Saved: '/tmp/m_glide2_studio_014.exr'
+[glide] m_glide2_studio_014
+00:33.953  render           | Saved: '/tmp/m_orbit2_studio_013.exr'
+00:34.931  render           | Saved: '/tmp/m_glide2_studio_015.exr'
+[orbit] m_orbit2_studio_013
+[glide] m_glide2_studio_015
+00:36.418  render           | Saved: '/tmp/m_orbit2_studio_014.exr'
+00:37.119  render           | Saved: '/tmp/m_glide2_studio_016.exr'
+[orbit] m_orbit2_studio_014
+[glide] m_glide2_studio_016
+00:38.900  render           | Saved: '/tmp/m_orbit2_studio_015.exr'
+00:39.324  render           | Saved: '/tmp/m_glide2_studio_017.exr'
+[orbit] m_orbit2_studio_015
+[glide] m_glide2_studio_017
+00:41.353  render           | Saved: '/tmp/m_orbit2_studio_016.exr'
+00:41.538  render           | Saved: '/tmp/m_glide2_studio_018.exr'
+[orbit] m_orbit2_studio_016
+[glide] m_glide2_studio_018
+00:43.759  render           | Saved: '/tmp/m_glide2_studio_019.exr'
+00:43.808  render           | Saved: '/tmp/m_orbit2_studio_017.exr'
+[glide] m_glide2_studio_019
+[orbit] m_orbit2_studio_017
+00:45.955  render           | Saved: '/tmp/m_glide2_studio_020.exr'
+00:46.254  render           | Saved: '/tmp/m_orbit2_studio_018.exr'
+[glide] m_glide2_studio_020
+[orbit] m_orbit2_studio_018
+00:48.183  render           | Saved: '/tmp/m_glide2_studio_021.exr'
+00:48.706  render           | Saved: '/tmp/m_orbit2_studio_019.exr'
+[glide] m_glide2_studio_021
+[orbit] m_orbit2_studio_019
+00:50.373  render           | Saved: '/tmp/m_glide2_studio_022.exr'
+00:51.163  render           | Saved: '/tmp/m_orbit2_studio_020.exr'
+[glide] m_glide2_studio_022
+[orbit] m_orbit2_studio_020
+00:52.589  render           | Saved: '/tmp/m_glide2_studio_023.exr'
+[glide] m_glide2_studio_023
+00:53.619  render           | Saved: '/tmp/m_orbit2_studio_021.exr'
+[orbit] m_orbit2_studio_021
+00:54.788  render           | Saved: '/tmp/m_glide2_studio_024.exr'
+[glide] m_glide2_studio_024
+00:56.114  render           | Saved: '/tmp/m_orbit2_studio_022.exr'
+00:57.020  render           | Saved: '/tmp/m_glide2_studio_025.exr'
+[orbit] m_orbit2_studio_022
+[glide] m_glide2_studio_025
+00:58.579  render           | Saved: '/tmp/m_orbit2_studio_023.exr'
+00:59.221  render           | Saved: '/tmp/m_glide2_studio_026.exr'
+[orbit] m_orbit2_studio_023
+[glide] m_glide2_studio_026
+01:01.036  render           | Saved: '/tmp/m_orbit2_studio_024.exr'
+01:01.447  render           | Saved: '/tmp/m_glide2_studio_027.exr'
+[orbit] m_orbit2_studio_024
+[glide] m_glide2_studio_027
+01:03.488  render           | Saved: '/tmp/m_orbit2_studio_025.exr'
+01:03.667  render           | Saved: '/tmp/m_glide2_studio_028.exr'
+[orbit] m_orbit2_studio_025
+[glide] m_glide2_studio_028
+01:05.896  render           | Saved: '/tmp/m_glide2_studio_029.exr'
+01:05.937  render           | Saved: '/tmp/m_orbit2_studio_026.exr'
+[glide] m_glide2_studio_029
+[orbit] m_orbit2_studio_026
+01:08.099  render           | Saved: '/tmp/m_glide2_studio_030.exr'
+01:08.387  render           | Saved: '/tmp/m_orbit2_studio_027.exr'
+[glide] m_glide2_studio_030
+[orbit] m_orbit2_studio_027
+01:10.338  render           | Saved: '/tmp/m_glide2_studio_031.exr'
+01:10.841  render           | Saved: '/tmp/m_orbit2_studio_028.exr'
+[glide] m_glide2_studio_031
+[orbit] m_orbit2_studio_028
+01:12.557  render           | Saved: '/tmp/m_glide2_studio_032.exr'
+01:13.324  render           | Saved: '/tmp/m_orbit2_studio_029.exr'
+[glide] m_glide2_studio_032
+[orbit] m_orbit2_studio_029
+01:14.806  render           | Saved: '/tmp/m_glide2_studio_033.exr'
+01:15.780  render           | Saved: '/tmp/m_orbit2_studio_030.exr'
+[glide] m_glide2_studio_033
+[orbit] m_orbit2_studio_030
+01:17.027  render           | Saved: '/tmp/m_glide2_studio_034.exr'
+[glide] m_glide2_studio_034
+01:18.216  render           | Saved: '/tmp/m_orbit2_studio_031.exr'
+[orbit] m_orbit2_studio_031
+01:19.312  render           | Saved: '/tmp/m_glide2_studio_035.exr'
+[glide] m_glide2_studio_035
+01:20.652  render           | Saved: '/tmp/m_orbit2_studio_032.exr'
+[orbit] m_orbit2_studio_032
+01:21.709  render           | Saved: '/tmp/m_glide2_studio_036.exr'
+[glide] m_glide2_studio_036
+01:23.102  render           | Saved: '/tmp/m_orbit2_studio_033.exr'
+01:23.962  render           | Saved: '/tmp/m_glide2_studio_037.exr'
+[orbit] m_orbit2_studio_033
+[glide] m_glide2_studio_037
+01:25.549  render           | Saved: '/tmp/m_orbit2_studio_034.exr'
+01:26.189  render           | Saved: '/tmp/m_glide2_studio_038.exr'
+[orbit] m_orbit2_studio_034
+[glide] m_glide2_studio_038
+01:27.990  render           | Saved: '/tmp/m_orbit2_studio_035.exr'
+01:28.440  render           | Saved: '/tmp/m_glide2_studio_039.exr'
+[orbit] m_orbit2_studio_035
+[glide] m_glide2_studio_039
+01:30.442  render           | Saved: '/tmp/m_orbit2_studio_036.exr'
+01:30.663  render           | Saved: '/tmp/m_glide2_studio_040.exr'
+[orbit] m_orbit2_studio_036
+[glide] m_glide2_studio_040
+01:32.870  render           | Saved: '/tmp/m_orbit2_studio_037.exr'
+01:32.924  render           | Saved: '/tmp/m_glide2_studio_041.exr'
+[orbit] m_orbit2_studio_037
+[glide] m_glide2_studio_041
+01:35.149  render           | Saved: '/tmp/m_glide2_studio_042.exr'
+01:35.288  render           | Saved: '/tmp/m_orbit2_studio_038.exr'
+[glide] m_glide2_studio_042
+[orbit] m_orbit2_studio_038
+01:37.404  render           | Saved: '/tmp/m_glide2_studio_043.exr'
+01:37.707  render           | Saved: '/tmp/m_orbit2_studio_039.exr'
+[glide] m_glide2_studio_043
+[orbit] m_orbit2_studio_039
+01:39.640  render           | Saved: '/tmp/m_glide2_studio_044.exr'
+01:40.135  render           | Saved: '/tmp/m_orbit2_studio_040.exr'
+[glide] m_glide2_studio_044
+[orbit] m_orbit2_studio_040
+01:41.910  render           | Saved: '/tmp/m_glide2_studio_045.exr'
+01:42.572  render           | Saved: '/tmp/m_orbit2_studio_041.exr'
+[glide] m_glide2_studio_045
+[orbit] m_orbit2_studio_041
+01:44.143  render           | Saved: '/tmp/m_glide2_studio_046.exr'
+01:45.004  render           | Saved: '/tmp/m_orbit2_studio_042.exr'
+[glide] m_glide2_studio_046
+[orbit] m_orbit2_studio_042
+01:46.417  render           | Saved: '/tmp/m_glide2_studio_047.exr'
+[glide] m_glide2_studio_047
+01:47.456  render           | Saved: '/tmp/m_orbit2_studio_043.exr'
+[orbit] m_orbit2_studio_043
+01:48.677  render           | Saved: '/tmp/m_glide2_studio_048.exr'
+[glide] m_glide2_studio_048
+01:49.895  render           | Saved: '/tmp/m_orbit2_studio_044.exr'
+01:50.968  render           | Saved: '/tmp/m_glide2_studio_049.exr'
+[orbit] m_orbit2_studio_044
+[glide] m_glide2_studio_049
+01:52.309  render           | Saved: '/tmp/m_orbit2_studio_045.exr'
+01:53.234  render           | Saved: '/tmp/m_glide2_studio_050.exr'
+[orbit] m_orbit2_studio_045
+[glide] m_glide2_studio_050
+01:54.728  render           | Saved: '/tmp/m_orbit2_studio_046.exr'
+01:55.521  render           | Saved: '/tmp/m_glide2_studio_051.exr'
+[orbit] m_orbit2_studio_046
+[glide] m_glide2_studio_051
+01:57.149  render           | Saved: '/tmp/m_orbit2_studio_047.exr'
+01:57.772  render           | Saved: '/tmp/m_glide2_studio_052.exr'
+[orbit] m_orbit2_studio_047
+[glide] m_glide2_studio_052
+01:59.561  render           | Saved: '/tmp/m_orbit2_studio_048.exr'
+02:00.053  render           | Saved: '/tmp/m_glide2_studio_053.exr'
+[orbit] m_orbit2_studio_048
+[glide] m_glide2_studio_053
+02:01.950  render           | Saved: '/tmp/m_orbit2_studio_049.exr'
+02:02.315  render           | Saved: '/tmp/m_glide2_studio_054.exr'
+[orbit] m_orbit2_studio_049
+[glide] m_glide2_studio_054
+02:04.335  render           | Saved: '/tmp/m_orbit2_studio_050.exr'
+02:04.613  render           | Saved: '/tmp/m_glide2_studio_055.exr'
+[orbit] m_orbit2_studio_050
+[glide] m_glide2_studio_055
+02:06.723  render           | Saved: '/tmp/m_orbit2_studio_051.exr'
+02:06.873  render           | Saved: '/tmp/m_glide2_studio_056.exr'
+[orbit] m_orbit2_studio_051
+[glide] m_glide2_studio_056
+02:09.109  render           | Saved: '/tmp/m_orbit2_studio_052.exr'
+02:09.176  render           | Saved: '/tmp/m_glide2_studio_057.exr'
+[orbit] m_orbit2_studio_052
+[glide] m_glide2_studio_057
+02:11.441  render           | Saved: '/tmp/m_glide2_studio_058.exr'
+02:11.488  render           | Saved: '/tmp/m_orbit2_studio_053.exr'
+[orbit] m_orbit2_studio_053
+[glide] m_glide2_studio_058
+02:13.732  render           | Saved: '/tmp/m_glide2_studio_059.exr'
+02:13.872  render           | Saved: '/tmp/m_orbit2_studio_054.exr'
+[glide] m_glide2_studio_059
+[orbit] m_orbit2_studio_054
+02:16.004  render           | Saved: '/tmp/m_glide2_studio_060.exr'
+02:16.251  render           | Saved: '/tmp/m_orbit2_studio_055.exr'
+[glide] m_glide2_studio_060
+[orbit] m_orbit2_studio_055
+02:18.324  render           | Saved: '/tmp/m_glide2_studio_061.exr'
+02:18.626  render           | Saved: '/tmp/m_orbit2_studio_056.exr'
+[glide] m_glide2_studio_061
+[orbit] m_orbit2_studio_056
+02:20.618  render           | Saved: '/tmp/m_glide2_studio_062.exr'
+02:21.005  render           | Saved: '/tmp/m_orbit2_studio_057.exr'
+[glide] m_glide2_studio_062
+[orbit] m_orbit2_studio_057
+02:22.933  render           | Saved: '/tmp/m_glide2_studio_063.exr'
+02:23.386  render           | Saved: '/tmp/m_orbit2_studio_058.exr'
+[glide] m_glide2_studio_063
+[orbit] m_orbit2_studio_058
+02:25.235  render           | Saved: '/tmp/m_glide2_studio_064.exr'
+02:25.774  render           | Saved: '/tmp/m_orbit2_studio_059.exr'
+[glide] m_glide2_studio_064
+[orbit] m_orbit2_studio_059
+02:27.557  render           | Saved: '/tmp/m_glide2_studio_065.exr'
+02:28.143  render           | Saved: '/tmp/m_orbit2_studio_060.exr'
+[glide] m_glide2_studio_065
+[orbit] m_orbit2_studio_060
+02:29.837  render           | Saved: '/tmp/m_glide2_studio_066.exr'
+02:30.514  render           | Saved: '/tmp/m_orbit2_studio_061.exr'
+[glide] m_glide2_studio_066
+[orbit] m_orbit2_studio_061
+02:32.145  render           | Saved: '/tmp/m_glide2_studio_067.exr'
+02:32.896  render           | Saved: '/tmp/m_orbit2_studio_062.exr'
+[glide] m_glide2_studio_067
+[orbit] m_orbit2_studio_062
+02:34.418  render           | Saved: '/tmp/m_glide2_studio_068.exr'
+02:35.275  render           | Saved: '/tmp/m_orbit2_studio_063.exr'
+[glide] m_glide2_studio_068
+[orbit] m_orbit2_studio_063
+02:36.713  render           | Saved: '/tmp/m_glide2_studio_069.exr'
+02:37.678  render           | Saved: '/tmp/m_orbit2_studio_064.exr'
+[glide] m_glide2_studio_069
+[orbit] m_orbit2_studio_064
+02:38.981  render           | Saved: '/tmp/m_glide2_studio_070.exr'
+02:40.074  render           | Saved: '/tmp/m_orbit2_studio_065.exr'
+[glide] m_glide2_studio_070
+[orbit] m_orbit2_studio_065
+02:41.290  render           | Saved: '/tmp/m_glide2_studio_071.exr'
+[glide] m_glide2_studio_071
+02:42.442  render           | Saved: '/tmp/m_orbit2_studio_066.exr'
+[orbit] m_orbit2_studio_066
+02:43.580  render           | Saved: '/tmp/m_glide2_studio_072.exr'
+[glide] m_glide2_studio_072
+02:44.805  render           | Saved: '/tmp/m_orbit2_studio_067.exr'
+[orbit] m_orbit2_studio_067
+02:45.892  render           | Saved: '/tmp/m_glide2_studio_073.exr'
+[glide] m_glide2_studio_073
+02:47.171  render           | Saved: '/tmp/m_orbit2_studio_068.exr'
+02:48.184  render           | Saved: '/tmp/m_glide2_studio_074.exr'
+[orbit] m_orbit2_studio_068
+[glide] m_glide2_studio_074
+02:49.537  render           | Saved: '/tmp/m_orbit2_studio_069.exr'
+02:50.522  render           | Saved: '/tmp/m_glide2_studio_075.exr'
+[orbit] m_orbit2_studio_069
+[glide] m_glide2_studio_075
+02:51.912  render           | Saved: '/tmp/m_orbit2_studio_070.exr'
+02:52.817  render           | Saved: '/tmp/m_glide2_studio_076.exr'
+[orbit] m_orbit2_studio_070
+[glide] m_glide2_studio_076
+02:54.273  render           | Saved: '/tmp/m_orbit2_studio_071.exr'
+02:55.138  render           | Saved: '/tmp/m_glide2_studio_077.exr'
+[orbit] m_orbit2_studio_071
+[glide] m_glide2_studio_077
+02:56.628  render           | Saved: '/tmp/m_orbit2_studio_072.exr'
+02:57.459  render           | Saved: '/tmp/m_glide2_studio_078.exr'
+[orbit] m_orbit2_studio_072
+[glide] m_glide2_studio_078
+02:58.981  render           | Saved: '/tmp/m_orbit2_studio_073.exr'
+02:59.862  render           | Saved: '/tmp/m_glide2_studio_079.exr'
+[orbit] m_orbit2_studio_073
+[glide] m_glide2_studio_079
+03:01.351  render           | Saved: '/tmp/m_orbit2_studio_074.exr'
+03:02.162  render           | Saved: '/tmp/m_glide2_studio_080.exr'
+[orbit] m_orbit2_studio_074
+[glide] m_glide2_studio_080
+03:03.724  render           | Saved: '/tmp/m_orbit2_studio_075.exr'
+03:04.491  render           | Saved: '/tmp/m_glide2_studio_081.exr'
+[orbit] m_orbit2_studio_075
+[glide] m_glide2_studio_081
+03:06.087  render           | Saved: '/tmp/m_orbit2_studio_076.exr'
+03:06.793  render           | Saved: '/tmp/m_glide2_studio_082.exr'
+[orbit] m_orbit2_studio_076
+[glide] m_glide2_studio_082
+03:08.446  render           | Saved: '/tmp/m_orbit2_studio_077.exr'
+03:09.133  render           | Saved: '/tmp/m_glide2_studio_083.exr'
+[orbit] m_orbit2_studio_077
+[glide] m_glide2_studio_083
+03:10.796  render           | Saved: '/tmp/m_orbit2_studio_078.exr'
+03:11.449  render           | Saved: '/tmp/m_glide2_studio_084.exr'
+[orbit] m_orbit2_studio_078
+[glide] m_glide2_studio_084
+03:13.154  render           | Saved: '/tmp/m_orbit2_studio_079.exr'
+03:13.926  render           | Saved: '/tmp/m_glide2_studio_085.exr'
+[orbit] m_orbit2_studio_079
+[glide] m_glide2_studio_085
+03:15.507  render           | Saved: '/tmp/m_orbit2_studio_080.exr'
+03:16.258  render           | Saved: '/tmp/m_glide2_studio_086.exr'
+[orbit] m_orbit2_studio_080
+[glide] m_glide2_studio_086
+03:17.865  render           | Saved: '/tmp/m_orbit2_studio_081.exr'
+03:18.590  render           | Saved: '/tmp/m_glide2_studio_087.exr'
+[orbit] m_orbit2_studio_081
+[glide] m_glide2_studio_087
+03:20.214  render           | Saved: '/tmp/m_orbit2_studio_082.exr'
+03:20.887  render           | Saved: '/tmp/m_glide2_studio_088.exr'
+[orbit] m_orbit2_studio_082
+[glide] m_glide2_studio_088
+03:22.566  render           | Saved: '/tmp/m_orbit2_studio_083.exr'
+03:23.226  render           | Saved: '/tmp/m_glide2_studio_089.exr'
+[orbit] m_orbit2_studio_083
+[glide] m_glide2_studio_089
+03:24.918  render           | Saved: '/tmp/m_orbit2_studio_084.exr'
+03:25.556  render           | Saved: '/tmp/m_glide2_studio_090.exr'
+[orbit] m_orbit2_studio_084
+[glide] m_glide2_studio_090
+03:27.296  render           | Saved: '/tmp/m_orbit2_studio_085.exr'
+03:27.900  render           | Saved: '/tmp/m_glide2_studio_091.exr'
+[orbit] m_orbit2_studio_085
+[glide] m_glide2_studio_091
+03:29.639  render           | Saved: '/tmp/m_orbit2_studio_086.exr'
+03:30.235  render           | Saved: '/tmp/m_glide2_studio_092.exr'
+[orbit] m_orbit2_studio_086
+[glide] m_glide2_studio_092
+03:31.973  render           | Saved: '/tmp/m_orbit2_studio_087.exr'
+03:32.597  render           | Saved: '/tmp/m_glide2_studio_093.exr'
+[orbit] m_orbit2_studio_087
+[glide] m_glide2_studio_093
+03:34.309  render           | Saved: '/tmp/m_orbit2_studio_088.exr'
+03:34.923  render           | Saved: '/tmp/m_glide2_studio_094.exr'
+[orbit] m_orbit2_studio_088
+[glide] m_glide2_studio_094
+03:36.644  render           | Saved: '/tmp/m_orbit2_studio_089.exr'
+03:37.283  render           | Saved: '/tmp/m_glide2_studio_095.exr'
+[orbit] m_orbit2_studio_089
+[glide] m_glide2_studio_095
+03:38.989  render           | Saved: '/tmp/m_orbit2_studio_090.exr'
+03:39.612  render           | Saved: '/tmp/m_glide2_studio_096.exr'
+[orbit] m_orbit2_studio_090
+[glide] m_glide2_studio_096
+03:41.327  render           | Saved: '/tmp/m_orbit2_studio_091.exr'
+03:41.976  render           | Saved: '/tmp/m_glide2_studio_097.exr'
+[orbit] m_orbit2_studio_091
+[glide] m_glide2_studio_097
+03:43.667  render           | Saved: '/tmp/m_orbit2_studio_092.exr'
+03:44.308  render           | Saved: '/tmp/m_glide2_studio_098.exr'
+[orbit] m_orbit2_studio_092
+[glide] m_glide2_studio_098
+03:45.993  render           | Saved: '/tmp/m_orbit2_studio_093.exr'
+03:46.686  render           | Saved: '/tmp/m_glide2_studio_099.exr'
+[orbit] m_orbit2_studio_093
+[glide] m_glide2_studio_099
+03:48.315  render           | Saved: '/tmp/m_orbit2_studio_094.exr'
+03:49.020  render           | Saved: '/tmp/m_glide2_studio_100.exr'
+[orbit] m_orbit2_studio_094
+[glide] m_glide2_studio_100
+03:50.654  render           | Saved: '/tmp/m_orbit2_studio_095.exr'
+03:51.371  render           | Saved: '/tmp/m_glide2_studio_101.exr'
+[orbit] m_orbit2_studio_095
+[glide] m_glide2_studio_101
+03:52.979  render           | Saved: '/tmp/m_orbit2_studio_096.exr'
+03:53.721  render           | Saved: '/tmp/m_glide2_studio_102.exr'
+[orbit] m_orbit2_studio_096
+[glide] m_glide2_studio_102
+03:55.313  render           | Saved: '/tmp/m_orbit2_studio_097.exr'
+03:56.086  render           | Saved: '/tmp/m_glide2_studio_103.exr'
+[orbit] m_orbit2_studio_097
+[glide] m_glide2_studio_103
+03:57.627  render           | Saved: '/tmp/m_orbit2_studio_098.exr'
+03:58.428  render           | Saved: '/tmp/m_glide2_studio_104.exr'
+[orbit] m_orbit2_studio_098
+[glide] m_glide2_studio_104
+03:59.958  render           | Saved: '/tmp/m_orbit2_studio_099.exr'
+04:00.795  render           | Saved: '/tmp/m_glide2_studio_105.exr'
+[orbit] m_orbit2_studio_099
+[glide] m_glide2_studio_105
+04:02.284  render           | Saved: '/tmp/m_orbit2_studio_100.exr'
+04:03.131  render           | Saved: '/tmp/m_glide2_studio_106.exr'
+[orbit] m_orbit2_studio_100
+[glide] m_glide2_studio_106
+04:04.614  render           | Saved: '/tmp/m_orbit2_studio_101.exr'
+04:05.502  render           | Saved: '/tmp/m_glide2_studio_107.exr'
+[orbit] m_orbit2_studio_101
+[glide] m_glide2_studio_107
+04:06.937  render           | Saved: '/tmp/m_orbit2_studio_102.exr'
+[orbit] m_orbit2_studio_102
+04:07.834  render           | Saved: '/tmp/m_glide2_studio_108.exr'
+[glide] m_glide2_studio_108
+04:09.260  render           | Saved: '/tmp/m_orbit2_studio_103.exr'
+04:10.192  render           | Saved: '/tmp/m_glide2_studio_109.exr'
+[orbit] m_orbit2_studio_103
+[glide] m_glide2_studio_109
+04:11.573  render           | Saved: '/tmp/m_orbit2_studio_104.exr'
+04:12.522  render           | Saved: '/tmp/m_glide2_studio_110.exr'
+[orbit] m_orbit2_studio_104
+[glide] m_glide2_studio_110
+04:13.882  render           | Saved: '/tmp/m_orbit2_studio_105.exr'
+04:14.888  render           | Saved: '/tmp/m_glide2_studio_111.exr'
+[orbit] m_orbit2_studio_105
+[glide] m_glide2_studio_111
+04:16.186  render           | Saved: '/tmp/m_orbit2_studio_106.exr'
+[orbit] m_orbit2_studio_106
+04:17.223  render           | Saved: '/tmp/m_glide2_studio_112.exr'
+[glide] m_glide2_studio_112
+04:18.498  render           | Saved: '/tmp/m_orbit2_studio_107.exr'
+[orbit] m_orbit2_studio_107
+04:19.585  render           | Saved: '/tmp/m_glide2_studio_113.exr'
+[glide] m_glide2_studio_113
+04:20.801  render           | Saved: '/tmp/m_orbit2_studio_108.exr'
+04:21.921  render           | Saved: '/tmp/m_glide2_studio_114.exr'
+[orbit] m_orbit2_studio_108
+[glide] m_glide2_studio_114
+04:23.120  render           | Saved: '/tmp/m_orbit2_studio_109.exr'
+[orbit] m_orbit2_studio_109
+04:24.300  render           | Saved: '/tmp/m_glide2_studio_115.exr'
+[glide] m_glide2_studio_115
+04:25.438  render           | Saved: '/tmp/m_orbit2_studio_110.exr'
+04:26.636  render           | Saved: '/tmp/m_glide2_studio_116.exr'
+[orbit] m_orbit2_studio_110
+[glide] m_glide2_studio_116
+04:27.748  render           | Saved: '/tmp/m_orbit2_studio_111.exr'
+[orbit] m_orbit2_studio_111
+04:28.996  render           | Saved: '/tmp/m_glide2_studio_117.exr'
+04:30.045  render           | Saved: '/tmp/m_orbit2_studio_112.exr'
+[glide] m_glide2_studio_117
+[orbit] m_orbit2_studio_112
+04:31.443  render           | Saved: '/tmp/m_glide2_studio_118.exr'
+04:32.375  render           | Saved: '/tmp/m_orbit2_studio_113.exr'
+[glide] m_glide2_studio_118
+[orbit] m_orbit2_studio_113
+04:34.067  render           | Saved: '/tmp/m_glide2_studio_119.exr'
+04:34.666  render           | Saved: '/tmp/m_orbit2_studio_114.exr'
+[glide] m_glide2_studio_119
+[orbit] m_orbit2_studio_114
+04:36.406  render           | Saved: '/tmp/m_glide2_studio_120.exr'
+04:36.966  render           | Saved: '/tmp/m_orbit2_studio_115.exr'
+[glide] m_glide2_studio_120
+[orbit] m_orbit2_studio_115
+04:38.796  render           | Saved: '/tmp/m_glide2_studio_121.exr'
+04:39.261  render           | Saved: '/tmp/m_orbit2_studio_116.exr'
+[glide] m_glide2_studio_121
+[orbit] m_orbit2_studio_116
+04:41.136  render           | Saved: '/tmp/m_glide2_studio_122.exr'
+04:41.582  render           | Saved: '/tmp/m_orbit2_studio_117.exr'
+[glide] m_glide2_studio_122
+[orbit] m_orbit2_studio_117
+04:43.514  render           | Saved: '/tmp/m_glide2_studio_123.exr'
+04:43.877  render           | Saved: '/tmp/m_orbit2_studio_118.exr'
+[glide] m_glide2_studio_123
+[orbit] m_orbit2_studio_118
+04:45.871  render           | Saved: '/tmp/m_glide2_studio_124.exr'
+04:46.186  render           | Saved: '/tmp/m_orbit2_studio_119.exr'
+[glide] m_glide2_studio_124
+[orbit] m_orbit2_studio_119
+04:48.259  render           | Saved: '/tmp/m_glide2_studio_125.exr'
+04:48.492  render           | Saved: '/tmp/m_orbit2_studio_120.exr'
+[glide] m_glide2_studio_125
+[orbit] m_orbit2_studio_120
+04:50.609  render           | Saved: '/tmp/m_glide2_studio_126.exr'
+04:50.814  render           | Saved: '/tmp/m_orbit2_studio_121.exr'
+[glide] m_glide2_studio_126
+[orbit] m_orbit2_studio_121
+04:52.976  render           | Saved: '/tmp/m_glide2_studio_127.exr'
+04:53.129  render           | Saved: '/tmp/m_orbit2_studio_122.exr'
+[glide] m_glide2_studio_127
+[orbit] m_orbit2_studio_122
+04:55.323  render           | Saved: '/tmp/m_glide2_studio_128.exr'
+04:55.443  render           | Saved: '/tmp/m_orbit2_studio_123.exr'
+[glide] m_glide2_studio_128
+[orbit] m_orbit2_studio_123
+04:57.697  render           | Saved: '/tmp/m_glide2_studio_129.exr'
+04:57.737  render           | Saved: '/tmp/m_orbit2_studio_124.exr'
+[glide] m_glide2_studio_129
+[orbit] m_orbit2_studio_124
+05:00.041  render           | Saved: '/tmp/m_orbit2_studio_125.exr'
+05:00.063  render           | Saved: '/tmp/m_glide2_studio_130.exr'
+[orbit] m_orbit2_studio_125
+[glide] m_glide2_studio_130
+05:02.338  render           | Saved: '/tmp/m_orbit2_studio_126.exr'
+05:02.435  render           | Saved: '/tmp/m_glide2_studio_131.exr'
+[glide] m_glide2_studio_131
+[orbit] m_orbit2_studio_126
+05:04.631  render           | Saved: '/tmp/m_orbit2_studio_127.exr'
+05:04.787  render           | Saved: '/tmp/m_glide2_studio_132.exr'
+[orbit] m_orbit2_studio_127
+[glide] m_glide2_studio_132
+05:06.917  render           | Saved: '/tmp/m_orbit2_studio_128.exr'
+05:07.160  render           | Saved: '/tmp/m_glide2_studio_133.exr'
+[orbit] m_orbit2_studio_128
+[glide] m_glide2_studio_133
+05:09.202  render           | Saved: '/tmp/m_orbit2_studio_129.exr'
+05:09.577  render           | Saved: '/tmp/m_glide2_studio_134.exr'
+[orbit] m_orbit2_studio_129
+[glide] m_glide2_studio_134
+05:11.496  render           | Saved: '/tmp/m_orbit2_studio_130.exr'
+05:12.025  render           | Saved: '/tmp/m_glide2_studio_135.exr'
+[orbit] m_orbit2_studio_130
+[glide] m_glide2_studio_135
+05:13.811  render           | Saved: '/tmp/m_orbit2_studio_131.exr'
+05:14.420  render           | Saved: '/tmp/m_glide2_studio_136.exr'
+[orbit] m_orbit2_studio_131
+[glide] m_glide2_studio_136
+05:16.116  render           | Saved: '/tmp/m_orbit2_studio_132.exr'
+05:16.824  render           | Saved: '/tmp/m_glide2_studio_137.exr'
+[orbit] m_orbit2_studio_132
+[glide] m_glide2_studio_137
+05:18.411  render           | Saved: '/tmp/m_orbit2_studio_133.exr'
+05:19.177  render           | Saved: '/tmp/m_glide2_studio_138.exr'
+[orbit] m_orbit2_studio_133
+[glide] m_glide2_studio_138
+05:20.706  render           | Saved: '/tmp/m_orbit2_studio_134.exr'
+05:21.573  render           | Saved: '/tmp/m_glide2_studio_139.exr'
+[orbit] m_orbit2_studio_134
+[glide] m_glide2_studio_139
+05:22.987  render           | Saved: '/tmp/m_orbit2_studio_135.exr'
+[orbit] m_orbit2_studio_135
+05:23.934  render           | Saved: '/tmp/m_glide2_studio_140.exr'
+[glide] m_glide2_studio_140
+05:25.281  render           | Saved: '/tmp/m_orbit2_studio_136.exr'
+05:26.332  render           | Saved: '/tmp/m_glide2_studio_141.exr'
+[orbit] m_orbit2_studio_136
+[glide] m_glide2_studio_141
+05:27.561  render           | Saved: '/tmp/m_orbit2_studio_137.exr'
+[orbit] m_orbit2_studio_137
+05:28.692  render           | Saved: '/tmp/m_glide2_studio_142.exr'
+[glide] m_glide2_studio_142
+05:29.845  render           | Saved: '/tmp/m_orbit2_studio_138.exr'
+[orbit] m_orbit2_studio_138
+05:31.067  render           | Saved: '/tmp/m_glide2_studio_143.exr'
+[glide] m_glide2_studio_143
+05:32.131  render           | Saved: '/tmp/m_orbit2_studio_139.exr'
+[orbit] m_orbit2_studio_139
+05:33.415  render           | Saved: '/tmp/m_glide2_studio_144.exr'
+[glide] m_glide2_studio_144
+05:34.428  render           | Saved: '/tmp/m_orbit2_studio_140.exr'
+[orbit] m_orbit2_studio_140
+05:35.791  render           | Saved: '/tmp/m_glide2_studio_145.exr'
+05:36.719  render           | Saved: '/tmp/m_orbit2_studio_141.exr'
+[glide] m_glide2_studio_145
+[orbit] m_orbit2_studio_141
+05:38.139  render           | Saved: '/tmp/m_glide2_studio_146.exr'
+05:39.009  render           | Saved: '/tmp/m_orbit2_studio_142.exr'
+[glide] m_glide2_studio_146
+[orbit] m_orbit2_studio_142
+05:40.514  render           | Saved: '/tmp/m_glide2_studio_147.exr'
+05:41.294  render           | Saved: '/tmp/m_orbit2_studio_143.exr'
+[glide] m_glide2_studio_147
+[orbit] m_orbit2_studio_143
+05:42.856  render           | Saved: '/tmp/m_glide2_studio_148.exr'
+05:43.572  render           | Saved: '/tmp/m_orbit2_studio_144.exr'
+[glide] m_glide2_studio_148
+[orbit] m_orbit2_studio_144
+05:45.233  render           | Saved: '/tmp/m_glide2_studio_149.exr'
+05:45.851  render           | Saved: '/tmp/m_orbit2_studio_145.exr'
+[glide] m_glide2_studio_149
+[orbit] m_orbit2_studio_145
+05:47.575  render           | Saved: '/tmp/m_glide2_studio_150.exr'
+05:48.133  render           | Saved: '/tmp/m_orbit2_studio_146.exr'
+[glide] m_glide2_studio_150
+[orbit] m_orbit2_studio_146
+05:50.408  render           | Saved: '/tmp/m_orbit2_studio_147.exr'
+[orbit] m_orbit2_studio_147
+05:52.681  render           | Saved: '/tmp/m_orbit2_studio_148.exr'
+[orbit] m_orbit2_studio_148
+05:54.965  render           | Saved: '/tmp/m_orbit2_studio_149.exr'
+[orbit] m_orbit2_studio_149
+05:57.247  render           | Saved: '/tmp/m_orbit2_studio_150.exr'
+[orbit] m_orbit2_studio_150
+{
+ "job": "f02_full_001_hero",
+ "wall_s": 361.7,
+ "estimated_cost_usd": 0.497,
+ "budget_usd": 0.9
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/devwaghela44/main/ap-rQeUSDxiZakm0yMAijYavL

@@ -1,0 +1,17 @@
+{
+ "job": "f02_test_001_hero",
+ "wall_s": 3.5,
+ "estimated_cost_usd": 0.019,
+ "budget_usd": 0.4,
+ "groups": [
+  {
+   "id": "hero",
+   "gpu": "L40S",
+   "variant": "studio",
+   "frames": [],
+   "stopped": null,
+   "reused": 120,
+   "total_s": 1.1
+  }
+ ]
+}

@@ -1,0 +1,234 @@
+{
+ "name": "film01_v8_001",
+ "note": "Film 01 v8 (docs/films/01_v8_script.md): keynote spine + rendered proof, 1080p30, L40S x14 + 14 CPU scene cuts.",
+ "cut": "v8",
+ "fresh": true,
+ "budget_usd": 4.0,
+ "res": [
+  1920,
+  1080
+ ],
+ "samples": 96,
+ "groups": [
+  {
+   "id": "tower_a",
+   "gpu": "L40S",
+   "variant": "avitor",
+   "seconds": 300,
+   "tasks": [
+    [
+     "m1_tower",
+     1,
+     75,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "tower_b",
+   "gpu": "L40S",
+   "variant": "avitor",
+   "seconds": 300,
+   "tasks": [
+    [
+     "m1_tower",
+     76,
+     150,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "ac_a",
+   "gpu": "L40S",
+   "variant": "vrf",
+   "seconds": 300,
+   "tasks": [
+    [
+     "p_geyser",
+     1,
+     1,
+     false
+    ],
+    [
+     "p4_bath",
+     1,
+     1,
+     false
+    ],
+    [
+     "m_ac",
+     1,
+     60,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "ac_b",
+   "gpu": "L40S",
+   "variant": "vrf",
+   "seconds": 280,
+   "tasks": [
+    [
+     "m_ac",
+     61,
+     120,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "studio_a",
+   "gpu": "L40S",
+   "variant": "studio",
+   "seconds": 300,
+   "tasks": [
+    [
+     "m_studio",
+     1,
+     75,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "studio_b",
+   "gpu": "L40S",
+   "variant": "studio",
+   "seconds": 300,
+   "tasks": [
+    [
+     "m_studio",
+     76,
+     150,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "ledge",
+   "gpu": "L40S",
+   "variant": "avitor",
+   "seconds": 320,
+   "tasks": [
+    [
+     "m_ledge",
+     1,
+     90,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "ports_a",
+   "gpu": "L40S",
+   "variant": "avitor",
+   "seconds": 300,
+   "tasks": [
+    [
+     "m5_ports",
+     1,
+     75,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "ports_b",
+   "gpu": "L40S",
+   "variant": "avitor",
+   "seconds": 300,
+   "tasks": [
+    [
+     "m5_ports",
+     76,
+     150,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "ceiling_a",
+   "gpu": "L40S",
+   "variant": "avitor",
+   "seconds": 300,
+   "tasks": [
+    [
+     "m6_plenum",
+     1,
+     75,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "ceiling_b",
+   "gpu": "L40S",
+   "variant": "avitor",
+   "seconds": 300,
+   "tasks": [
+    [
+     "m6_plenum",
+     76,
+     150,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "valves",
+   "gpu": "L40S",
+   "variant": "avitor",
+   "seconds": 320,
+   "tasks": [
+    [
+     "m_room_valves",
+     1,
+     90,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "stills",
+   "gpu": "L40S",
+   "variant": "avitor",
+   "seconds": 150,
+   "tasks": [
+    [
+     "p8_cassette",
+     1,
+     1,
+     false
+    ],
+    [
+     "p8_closed",
+     1,
+     1,
+     false
+    ],
+    [
+     "p4_bath",
+     1,
+     1,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "roof",
+   "gpu": "L40S",
+   "variant": "commercial",
+   "seconds": 90,
+   "tasks": [
+    [
+     "p9_roof",
+     1,
+     1,
+     false
+    ]
+   ]
+  }
+ ]
+}

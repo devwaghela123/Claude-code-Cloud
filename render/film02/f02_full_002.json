@@ -1,0 +1,697 @@
+{
+ "name": "f02_full_002",
+ "note": "Full cut v2: rooftop and shower plates redone (v1 showed water tanks and one shower), clean corridor, no line bending in the moves, ~3:00.",
+ "plates": [
+  {
+   "id": "ext",
+   "seeds": [
+    11,
+    23,
+    37
+   ],
+   "prompt": "architectural photograph of a premium wellness spa building at blue hour in Mumbai, modern two-storey facade of floor-to-ceiling glass and vertical teak fins, warm golden interior light glowing through the windows, travertine steps, frangipani trees and tropical planting, a still reflecting pool in front, deep blue evening sky, wet stone, calm, eye level, 35mm lens, shot on a medium format camera, ultra detailed, photorealistic"
+  },
+  {
+   "id": "roof",
+   "seeds": [
+    11,
+    23
+   ],
+   "prompt": "rooftop of a commercial building in Mumbai at blue hour, a long row of large air conditioner outdoor condenser units with round fans, and several white electric water heater tanks with insulated pipes, concrete roof deck, city lights far away, deep blue evening sky, documentary architectural photograph, 35mm lens, ultra detailed, photorealistic"
+  },
+  {
+   "id": "treat",
+   "seeds": [
+    11,
+    23
+   ],
+   "prompt": "luxury spa treatment room with one massage bed dressed in white linen, slatted teak wall, a stone bowl with a white orchid, in the evening at blue hour, deep blue dusk sky through the windows, interior lit only by warm hidden cove lights and lamps, travertine stone and teak wood, calm and serene, no people, architectural digest photograph, 24mm lens, ultra detailed, photorealistic"
+  },
+  {
+   "id": "lounge",
+   "seeds": [
+    11,
+    23
+   ],
+   "prompt": "luxury spa relaxation lounge with an indoor heated plunge pool, teak loungers with folded white towels, calm clear turquoise water, brushed brass details, a potted olive tree, in the evening at blue hour, deep blue dusk sky through the windows, interior lit only by warm hidden cove lights and lamps, travertine stone and teak wood, calm and serene, no people, architectural digest photograph, 24mm lens, ultra detailed, photorealistic"
+  },
+  {
+   "id": "gym",
+   "seeds": [
+    11,
+    23
+   ],
+   "prompt": "premium boutique gym training studio, oak floor, a neat row of kettlebells and two rowing machines, a mirrored wall, warm linear ceiling lights, tall windows with the deep blue evening city outside, no people, architectural photograph, 24mm lens, ultra detailed, photorealistic"
+  },
+  {
+   "id": "salon",
+   "seeds": [
+    11,
+    23
+   ],
+   "prompt": "luxury hair salon with a row of three black ceramic hair wash basins and reclining leather chairs, brass faucets, warm pendant lights, in the evening at blue hour, deep blue dusk sky through the windows, interior lit only by warm hidden cove lights and lamps, travertine stone and teak wood, calm and serene, no people, architectural digest photograph, 24mm lens, ultra detailed, photorealistic"
+  },
+  {
+   "id": "corridor",
+   "seeds": [
+    11,
+    23
+   ],
+   "prompt": "long quiet corridor in a luxury wellness club, travertine floor, slatted teak walls, frosted glass doors on one side glowing warm, a potted plant, warm cove light along the floor, one-point perspective, in the evening at blue hour, deep blue dusk sky through the windows, interior lit only by warm hidden cove lights and lamps, travertine stone and teak wood, calm and serene, no people, architectural digest photograph, 24mm lens, ultra detailed, photorealistic"
+  },
+  {
+   "id": "shower",
+   "seeds": [
+    11,
+    23
+   ],
+   "prompt": "luxury spa shower suite, a long row of rain showers in travertine stalls with teak benches, brushed brass ceiling rain shower heads, warm downlights, wet glistening stone floor, symmetrical one-point perspective, in the evening at blue hour, deep blue dusk sky through the windows, interior lit only by warm hidden cove lights and lamps, travertine stone and teak wood, calm and serene, no people, architectural digest photograph, 24mm lens, ultra detailed, photorealistic"
+  },
+  {
+   "id": "recep",
+   "seeds": [
+    11,
+    23
+   ],
+   "prompt": "luxury wellness club reception, a long travertine reception desk with a small brass lamp and a white orchid, slatted teak wall behind it, glass entrance doors showing the deep blue night, in the evening at blue hour, deep blue dusk sky through the windows, interior lit only by warm hidden cove lights and lamps, travertine stone and teak wood, calm and serene, no people, architectural digest photograph, 24mm lens, ultra detailed, photorealistic"
+  },
+  {
+   "id": "roof2",
+   "seeds": [
+    5,
+    11,
+    23,
+    41
+   ],
+   "prompt": "rooftop of a commercial building at blue hour, a long straight row of eight identical grey metal box-shaped air conditioner outdoor condensing units, each with a large black circular fan grille on top, standing on steel frames, beside them three tall white cylindrical electric water heater tanks with copper pipes, flat concrete roof deck, Mumbai city lights in the distance, deep blue evening sky, documentary architectural photograph, 28mm lens, ultra detailed, photorealistic"
+  },
+  {
+   "id": "shower2",
+   "seeds": [
+    5,
+    11,
+    23,
+    41
+   ],
+   "prompt": "long luxury spa shower room, a straight row of eight open rain shower bays side by side along one wall, separated by travertine partitions, a brushed brass ceiling rain shower head in every bay, a long teak bench opposite, warm downlights, wet glistening stone floor, symmetrical one-point perspective down the row, in the evening at blue hour, deep blue dusk sky through the windows, interior lit only by warm hidden cove lights and lamps, travertine stone and teak wood, calm and serene, no people, architectural digest photograph, 24mm lens, ultra detailed, photorealistic"
+  }
+ ],
+ "negative": "people, person, man, woman, face, hands, text, letters, words, signage, sign, watermark, logo, cgi, 3d render, illustration, cartoon, painting, anime, oversaturated, split air conditioner on wall, steam, fog, deformed, distorted, blurry, lowres, fisheye, frame, border, bathtub, bath tub, round tanks, water tower, domes",
+ "steps": 34,
+ "guidance": 5.0,
+ "hero": {
+  "name": "f02_full_002_hero",
+  "budget_usd": 0.9,
+  "res": [
+   1920,
+   1080
+  ],
+  "samples": 128,
+  "groups": [
+   {
+    "id": "hero",
+    "gpu": "L40S",
+    "variant": "studio",
+    "seconds": 90,
+    "tasks": [
+     [
+      "m_hero2",
+      1,
+      120,
+      false
+     ]
+    ]
+   },
+   {
+    "id": "glide",
+    "gpu": "L40S",
+    "variant": "studio",
+    "seconds": 600,
+    "tasks": [
+     [
+      "m_glide2",
+      1,
+      150,
+      false
+     ]
+    ]
+   },
+   {
+    "id": "orbit",
+    "gpu": "L40S",
+    "variant": "studio",
+    "seconds": 600,
+    "tasks": [
+     [
+      "m_orbit2",
+      1,
+      150,
+      false
+     ]
+    ]
+   }
+  ]
+ },
+ "shots": [
+  {
+   "kind": "plate",
+   "plate": "ext_11",
+   "move": {
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "pan": [
+     0,
+     0
+    ],
+    "par": 0.025
+   },
+   "fade": [
+    1.2,
+    0
+   ],
+   "lead": 1.4,
+   "tail": 1.0,
+   "dur": 16,
+   "say": [
+    [
+     "a01",
+     "A great spa feels effortless."
+    ],
+    [
+     "a02",
+     "Cool air in every room. Hot water wherever it's needed."
+    ],
+    [
+     "a04",
+     "All day, for every guest."
+    ]
+   ]
+  },
+  {
+   "kind": "plate",
+   "plate": "roof2",
+   "move": {
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "pan": [
+     0,
+     0
+    ],
+    "par": 0.025
+   },
+   "in": "cut",
+   "lead": 0.9,
+   "tail": 2.2,
+   "dur": 19,
+   "say": [
+    [
+     "b01",
+     "Today, that takes two systems."
+    ],
+    [
+     "b02",
+     "Air conditioners that cool your rooms while they heat the air outside."
+    ],
+    [
+     "b03",
+     "And water heaters that burn power to make heat, all over again."
+    ]
+   ],
+   "type": [
+    {
+     "text": "You pay twice.",
+     "t0": 12.0,
+     "size": 64
+    }
+   ],
+   "sfx": [
+    {
+     "k": "hum",
+     "t": 0,
+     "t1": "end"
+    }
+   ]
+  },
+  {
+   "kind": "clip",
+   "prefix": "m_hero2_studio",
+   "in": "cut",
+   "lead": 1.2,
+   "tail": 1.4,
+   "dur": 14.0,
+   "say": [
+    [
+     "a03",
+     "Avitor does both, in one machine."
+    ],
+    [
+     "c02",
+     "It cools your rooms, and instead of heating the air outside, it heats your water."
+    ]
+   ],
+   "sfx": [
+    {
+     "k": "swell",
+     "t": 0.0
+    },
+    {
+     "k": "hum",
+     "t": 0,
+     "t1": "end"
+    }
+   ]
+  },
+  {
+   "kind": "clip",
+   "prefix": "m_glide2_studio",
+   "lead": 0.8,
+   "tail": 2.6,
+   "dur": 11.0,
+   "say": [
+    [
+     "d01",
+     "Both, at the same time."
+    ]
+   ],
+   "sfx": [
+    {
+     "k": "hum",
+     "t": 0,
+     "t1": "end"
+    }
+   ]
+  },
+  {
+   "kind": "plate",
+   "plate": "treat",
+   "move": {
+    "zoom": [
+     1.02,
+     1.1
+    ],
+    "pan": [
+     0,
+     0
+    ],
+    "par": 0.025
+   },
+   "lead": 0.6,
+   "tail": 1.6,
+   "dur": 6.5,
+   "say": [
+    [
+     "e01",
+     "Cool treatment rooms."
+    ]
+   ],
+   "sfx": [
+    {
+     "k": "whoosh",
+     "t": 0.0
+    }
+   ]
+  },
+  {
+   "kind": "plate",
+   "plate": "lounge",
+   "move": {
+    "zoom": [
+     1.07,
+     1.07
+    ],
+    "pan": [
+     -0.02,
+     0.02
+    ],
+    "par": 0.03
+   },
+   "in": "cut",
+   "lead": 0.5,
+   "tail": 1.4,
+   "dur": 7.5,
+   "say": [
+    [
+     "e02",
+     "Warm floors in the lounge. A heated pool."
+    ]
+   ],
+   "sfx": [
+    {
+     "k": "water",
+     "t": 0,
+     "t1": "end"
+    }
+   ]
+  },
+  {
+   "kind": "plate",
+   "plate": "gym",
+   "move": {
+    "zoom": [
+     1.07,
+     1.07
+    ],
+    "pan": [
+     0.02,
+     -0.02
+    ],
+    "par": 0.03
+   },
+   "in": "cut",
+   "lead": 0.5,
+   "tail": 1.0,
+   "dur": 6,
+   "say": [
+    [
+     "e03",
+     "Hot showers after every class,"
+    ]
+   ]
+  },
+  {
+   "kind": "plate",
+   "plate": "salon",
+   "move": {
+    "zoom": [
+     1.03,
+     1.11
+    ],
+    "pan": [
+     0,
+     0
+    ],
+    "par": 0.025
+   },
+   "in": "cut",
+   "lead": 0.3,
+   "tail": 1.4,
+   "dur": 6.5,
+   "say": [
+    [
+     "e04",
+     "and hot water at every basin in the salon."
+    ]
+   ],
+   "sfx": [
+    {
+     "k": "water",
+     "t": 0.5,
+     "t1": 3.5,
+     "pan": -0.3
+    }
+   ]
+  },
+  {
+   "kind": "plate",
+   "plate": "corridor_23",
+   "move": {
+    "zoom": [
+     1.0,
+     1.14
+    ],
+    "pan": [
+     0,
+     0
+    ],
+    "par": 0.025
+   },
+   "in": "cut",
+   "lead": 0.5,
+   "tail": 2.0,
+   "dur": 10.0,
+   "say": [
+    [
+     "e05",
+     "All of it at once, all day, from one machine."
+    ]
+   ]
+  },
+  {
+   "kind": "plate",
+   "plate": "shower2",
+   "move": {
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "pan": [
+     0,
+     0
+    ],
+    "par": 0.025
+   },
+   "lead": 1.0,
+   "tail": 2.4,
+   "dur": 18.0,
+   "say": [
+    [
+     "f01",
+     "A five-ton Avitor heats up to five hundred and seventy liters of water an hour."
+    ],
+    [
+     "f02",
+     "About ten hot showers, every hour."
+    ]
+   ],
+   "type": [
+    {
+     "text": "570 liters an hour",
+     "t0": 1.4,
+     "size": 92,
+     "w": "BOLD"
+    },
+    {
+     "text": "from one 5-ton AVITOR",
+     "t0": 1.8,
+     "size": 34,
+     "y": 982,
+     "alpha": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "k": "water",
+     "t": 1.0,
+     "t1": "end",
+     "pan": 0.4
+    },
+    {
+     "k": "water",
+     "t": 3.0,
+     "t1": "end",
+     "pan": -0.2
+    },
+    {
+     "k": "water",
+     "t": 5.0,
+     "t1": "end",
+     "pan": 0.1
+    }
+   ]
+  },
+  {
+   "kind": "clip",
+   "prefix": "m_orbit2_studio",
+   "lead": 1.0,
+   "tail": 2.4,
+   "dur": 16.0,
+   "say": [
+    [
+     "g01",
+     "Because the heat is put to work, it uses up to forty percent less power than separate air conditioning and water heating."
+    ]
+   ],
+   "type": [
+    {
+     "text": "Up to 40% less power*",
+     "t0": 2.0,
+     "size": 84,
+     "w": "BOLD"
+    },
+    {
+     "text": "*vs separate AC and water heaters. Savings depend on how much cooling and hot water you use together.",
+     "t0": 2.4,
+     "size": 27,
+     "y": 982,
+     "alpha": 0.75
+    }
+   ],
+   "sfx": [
+    {
+     "k": "swell",
+     "t": 0.3
+    },
+    {
+     "k": "hum",
+     "t": 0,
+     "t1": "end"
+    }
+   ]
+  },
+  {
+   "kind": "plate",
+   "plate": "treat_23",
+   "move": {
+    "zoom": [
+     1.07,
+     1.07
+    ],
+    "pan": [
+     -0.02,
+     0.02
+    ],
+    "par": 0.03
+   },
+   "lead": 1.0,
+   "tail": 2.4,
+   "dur": 9,
+   "say": [
+    [
+     "h01",
+     "And there's no gas inside your spa. Only water."
+    ]
+   ]
+  },
+  {
+   "kind": "plate",
+   "plate": "recep",
+   "move": {
+    "zoom": [
+     1.0,
+     1.09
+    ],
+    "pan": [
+     0,
+     0
+    ],
+    "par": 0.025
+   },
+   "in": "cut",
+   "lead": 0.8,
+   "tail": 1.6,
+   "dur": 11,
+   "say": [
+    [
+     "i01",
+     "If anything needs attention, Avitor goes into safe mode, not breakdown, and our team is notified automatically."
+    ]
+   ]
+  },
+  {
+   "kind": "plate",
+   "plate": "ext_23",
+   "move": {
+    "zoom": [
+     1.14,
+     1.0
+    ],
+    "pan": [
+     0,
+     0
+    ],
+    "par": 0.025
+   },
+   "lead": 1.0,
+   "tail": 1.8,
+   "dur": 16.0,
+   "say": [
+    [
+     "j01",
+     "From day spas to hotel wellness floors."
+    ],
+    [
+     "j02",
+     "Seven models, three to twenty tons."
+    ],
+    [
+     "j03",
+     "A three-year comprehensive warranty on the outdoor unit."
+    ]
+   ]
+  },
+  {
+   "kind": "plate",
+   "plate": "ext_37",
+   "move": {
+    "zoom": [
+     1.04,
+     1.08
+    ],
+    "pan": [
+     0,
+     0
+    ],
+    "par": 0.025
+   },
+   "dim": 0.32,
+   "blur": 2.0,
+   "fade": [
+    0,
+    1.6
+   ],
+   "lead": 1.4,
+   "tail": 4.0,
+   "dur": 13.5,
+   "say": [
+    [
+     "k01",
+     "Weather changes. Avitor doesn't."
+    ]
+   ],
+   "type": [
+    {
+     "wordmark": true,
+     "t0": 0.6,
+     "w": 620,
+     "x": 650,
+     "y": 300
+    },
+    {
+     "text": "Weather changes. AVITOR doesn\u2019t.",
+     "t0": 1.4,
+     "size": 50,
+     "x": 960,
+     "y": 600,
+     "anchor": "ms"
+    },
+    {
+     "text": "Patent applied",
+     "t0": 2.2,
+     "size": 26,
+     "x": 960,
+     "y": 690,
+     "anchor": "ms",
+     "alpha": 0.7
+    },
+    {
+     "text": "+91 98201 12340   \u00b7   +91 91526 13999",
+     "t0": 2.2,
+     "size": 32,
+     "x": 960,
+     "y": 790,
+     "anchor": "ms"
+    },
+    {
+     "text": "A701, 7th Floor, Integrated Arcade, Ghatkopar (E), Mumbai 400 077",
+     "t0": 2.2,
+     "size": 26,
+     "x": 960,
+     "y": 840,
+     "anchor": "ms",
+     "alpha": 0.8
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "t1": 200,
+   "k": "room"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "film01_test_001",
+  "note": "First production test: small pieces of every scene of docs/films/01_production_script.md, 720p30, Cycles. Worst case $0.47.",
+  "budget_usd": 0.50,
+  "res": [1280, 720],
+  "samples": 96,
+  "groups": [
+    {"id": "vrf_stills", "gpu": "L4", "variant": "vrf", "seconds": 210,
+     "tasks": [["p2_plan", 1, 1, false], ["p2_plan", 1, 1, true], ["p3_corner", 1, 1, false], ["p4_bath", 1, 1, false]]},
+    {"id": "avitor_stills", "gpu": "L4", "variant": "avitor", "seconds": 270,
+     "tasks": [["p2_plan", 1, 1, false], ["p2_plan", 1, 1, true], ["p3_corner", 1, 1, false], ["p4_bath", 1, 1, false],
+               ["p7_bed", 1, 1, false], ["p1_tower", 1, 1, false]]},
+    {"id": "ports_clip", "gpu": "L4", "variant": "avitor", "seconds": 265, "tasks": [["m5_ports", 1, 90, false]]},
+    {"id": "ceiling_clip", "gpu": "L4", "variant": "avitor", "seconds": 265, "tasks": [["m6_plenum", 1, 90, false]]},
+    {"id": "hero_clip_l40s", "gpu": "L40S", "variant": "avitor", "seconds": 120, "tasks": [["m10_hero", 1, 60, false]]},
+    {"id": "roof", "gpu": "L4", "variant": "commercial", "seconds": 90, "tasks": [["p9_roof", 1, 1, false]]}
+  ]
+}

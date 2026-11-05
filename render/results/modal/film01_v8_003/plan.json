@@ -1,0 +1,145 @@
+{
+ "scenes": [
+  {
+   "i": 0,
+   "name": "need",
+   "start": 0.0,
+   "T": 6.951,
+   "key": "v01",
+   "at": 0.5,
+   "V": 5.901,
+   "voiced": true
+  },
+  {
+   "i": 1,
+   "name": "twice",
+   "start": 6.951,
+   "T": 12.524,
+   "key": "v02",
+   "at": 0.5,
+   "V": 11.474,
+   "voiced": true
+  },
+  {
+   "i": 2,
+   "name": "vrf",
+   "start": 19.475,
+   "T": 14.979,
+   "key": "v03",
+   "at": 0.5,
+   "V": 13.929,
+   "voiced": true
+  },
+  {
+   "i": 3,
+   "name": "one",
+   "start": 34.454,
+   "T": 10.051,
+   "key": "v04",
+   "at": 0.6,
+   "V": 8.901,
+   "voiced": true
+  },
+  {
+   "i": 4,
+   "name": "heat",
+   "start": 44.505,
+   "T": 7.65,
+   "key": "v05",
+   "at": 0.5,
+   "V": 6.289,
+   "voiced": true
+  },
+  {
+   "i": 5,
+   "name": "numbers",
+   "start": 52.155,
+   "T": 17.556,
+   "key": "v06",
+   "at": 0.6,
+   "V": 16.406,
+   "voiced": true
+  },
+  {
+   "i": 6,
+   "name": "power",
+   "start": 69.711,
+   "T": 9.417,
+   "key": "v07",
+   "at": 0.5,
+   "V": 8.367,
+   "voiced": true
+  },
+  {
+   "i": 7,
+   "name": "install",
+   "start": 79.128,
+   "T": 20.4,
+   "key": "v08",
+   "at": 0.6,
+   "V": 19.171,
+   "voiced": true
+  },
+  {
+   "i": 8,
+   "name": "existing",
+   "start": 99.528,
+   "T": 6.375,
+   "key": "v09",
+   "at": 0.4,
+   "V": 4.992,
+   "voiced": true
+  },
+  {
+   "i": 9,
+   "name": "leak",
+   "start": 105.903,
+   "T": 9.951,
+   "key": "v10",
+   "at": 0.4,
+   "V": 9.001,
+   "voiced": true
+  },
+  {
+   "i": 10,
+   "name": "oneroom",
+   "start": 115.854,
+   "T": 8.559,
+   "key": "v11",
+   "at": 0.5,
+   "V": 7.509,
+   "voiced": true
+  },
+  {
+   "i": 11,
+   "name": "app",
+   "start": 124.413,
+   "T": 9.35,
+   "key": "v12",
+   "at": 0.5,
+   "V": 8.3,
+   "voiced": true
+  },
+  {
+   "i": 12,
+   "name": "property",
+   "start": 133.763,
+   "T": 12.543,
+   "key": "v13",
+   "at": 0.5,
+   "V": 11.493,
+   "voiced": true
+  },
+  {
+   "i": 13,
+   "name": "close",
+   "start": 146.306,
+   "T": 7.65,
+   "key": "v14",
+   "at": 0.5,
+   "V": 6.32,
+   "voiced": true
+  }
+ ],
+ "total": 153.956
+}

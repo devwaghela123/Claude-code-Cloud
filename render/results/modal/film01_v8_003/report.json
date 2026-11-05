@@ -1,0 +1,13 @@
+{
+ "job": "film01_v8_003",
+ "wall_s": 0.0,
+ "estimated_cost_usd": 0,
+ "budget_usd": 0.5,
+ "groups": [
+  {
+   "id": "cut",
+   "gpu": "CPU",
+   "total_s": 5587.644249916077
+  }
+ ]
+}

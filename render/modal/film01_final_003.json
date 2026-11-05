@@ -1,0 +1,10 @@
+{
+  "name": "film01_final_003",
+  "note": "Lily voice-over (XI_KEY secret, verified 15:04 UTC) + final cut. No GPU: every frame comes from the Modal frame store (incl. the re-lit cassette cutaway from job 002).",
+  "cut": "film01",
+  "fresh": false,
+  "budget_usd": 0.0,
+  "res": [1280, 720],
+  "samples": 96,
+  "groups": []
+}

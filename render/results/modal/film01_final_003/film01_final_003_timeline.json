@@ -1,0 +1,123 @@
+{
+ "total_s": 137.78,
+ "voiced": true,
+ "scenes": [
+  {
+   "name": "mumbai",
+   "start": 0.0,
+   "T": 7.093,
+   "key": "v01",
+   "at": 0.5,
+   "V": 5.893,
+   "voiced": true
+  },
+  {
+   "name": "paytwice",
+   "start": 7.093,
+   "T": 13.0,
+   "key": "v02",
+   "at": 0.6,
+   "V": 7.356,
+   "voiced": true
+  },
+  {
+   "name": "gas",
+   "start": 20.093,
+   "T": 13.248,
+   "key": "v03",
+   "at": 0.5,
+   "V": 12.048,
+   "voiced": true
+  },
+  {
+   "name": "turn",
+   "start": 33.341,
+   "T": 9.088999999999999,
+   "key": "v04",
+   "at": 0.9,
+   "V": 7.489,
+   "voiced": true
+  },
+  {
+   "name": "nogeysers",
+   "start": 42.43,
+   "T": 10.817,
+   "key": "v05",
+   "at": 2.6,
+   "V": 7.517,
+   "voiced": true
+  },
+  {
+   "name": "plumbing",
+   "start": 53.247,
+   "T": 13.108999999999998,
+   "key": "v06",
+   "at": 0.6,
+   "V": 11.809,
+   "voiced": true
+  },
+  {
+   "name": "through",
+   "start": 66.356,
+   "T": 8.0,
+   "key": "v07",
+   "at": 0.8,
+   "V": 4.461,
+   "voiced": true
+  },
+  {
+   "name": "ceiling",
+   "start": 74.356,
+   "T": 16.839,
+   "key": "v08",
+   "at": 0.5,
+   "V": 15.639,
+   "voiced": true
+  },
+  {
+   "name": "swap",
+   "start": 91.195,
+   "T": 9.616,
+   "key": "v09",
+   "at": 0.5,
+   "V": 8.416,
+   "voiced": true
+  },
+  {
+   "name": "phone",
+   "start": 100.81099999999999,
+   "T": 10.37,
+   "key": "v10",
+   "at": 0.6,
+   "V": 9.07,
+   "voiced": true
+  },
+  {
+   "name": "power",
+   "start": 111.181,
+   "T": 9.299999999999999,
+   "key": "v11",
+   "at": 0.4,
+   "V": 8.2,
+   "voiced": true
+  },
+  {
+   "name": "bigger",
+   "start": 120.481,
+   "T": 7.5,
+   "key": "v12",
+   "at": 0.5,
+   "V": 6.277,
+   "voiced": true
+  },
+  {
+   "name": "close",
+   "start": 127.981,
+   "T": 9.802999999999999,
+   "key": "v13",
+   "at": 5.2,
+   "V": 3.903,
+   "voiced": true
+  }
+ ]
+}

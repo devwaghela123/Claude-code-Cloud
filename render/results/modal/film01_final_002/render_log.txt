@@ -1,0 +1,29 @@
+✓ Initialized. View run at 
+https://modal.com/apps/devwaghela44/main/ap-wVB9hGICjhBzocu6OLDnfB
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/tools/modal_film0
+│   1.py
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/materials/08_brand/log
+│   os_black
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/lib
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/scenes
+├── ✓ Uploaded film/tools/fetch_assets.py
+├── ✓ Created Function render_l4.
+└── ✓ Created Function render_l40s.
+planned worst case $0.056 (budget $0.1)
+00:00.092  system.path      | WARNING Could not get a list of mounted file-systems
+MEP CHECK: 24 runs, 48 ports, 66 supports, 0 problems
+00:12.029  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:15.757  render           | Saved: '/tmp/p8_cassette_avitor_001.exr'
+[cutaway] p8_cassette_avitor_001
+{
+ "job": "film01_final_002",
+ "wall_s": 21.7,
+ "estimated_cost_usd": 0.03,
+ "budget_usd": 0.1
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/devwaghela44/main/ap-wVB9hGICjhBzocu6OLDnfB

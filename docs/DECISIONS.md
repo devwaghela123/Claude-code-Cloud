@@ -2,6 +2,35 @@
 
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
+## 2026-11-05
+- Film 02 v2 (AI stills + 2.5D camera moves) rejected: "you were supposed to render things, not show images" (Dev). Never present stills as footage again.
+- **Film 02 v3** = keynote style on the Remotion/three.js engine (rendered 3D + motion graphics), all-new assets; one ~2,000 sq ft spa shown whole, then room by room (lifted out, turned, put back), plumbing x-ray, AVITOR + tank in a back service yard, VRF + water heaters comparison, safe mode, one-tap app, seven models (Dev brief, Claude's structure). → `docs/films/02_spa_v3_keynote.md`
+- Equivalences: "at least 50 hair washes an hour" (570 L), "up to 5 hair dryers in a busy hour" (40% of ~25 kW); EV/phone-charge examples not used at spa scale (they read as fake) (Claude, maths in the script doc).
+- Hot-water tank drawn at 0.9 x AVITOR's height, never much smaller (Dev).
+- First full cut rendered at 720p30 to stay inside the $2.50 GPU/compute rule; 60 fps master on Dev's call (Claude).
+
+## 2026-11-04
+- First full render `film01_final_001` (2:14, all 1,061 frames, ~$1.11 on L40S). Voice via the repo secret `XI_KEY` (added by Dev, verified 15:04 UTC: ElevenLabs **free tier**, ~3.9k of 10k characters left; one full voicing = ~1.5k). Free tier is non-commercial: upgrade before the film goes public (Dev to decide).
+- **Film 01 final script v7** (`docs/films/01_final_script.md`), from Dev's notes on test 001 + the 12 Oct deck: "you pay twice" opening, factual VRF negatives (gas in every ceiling, brazed joints, unseen leaks, repair inside the ceiling), the leak doubt answered, replacement (close the valves, swap the machine, keep the pipes), phone app with one-tap service, deck specifics (Dev + Claude).
+- **B1 closed by Dev:** "up to 40% less power" is a claim against any separate cooling + hot-water setup, any size ("5 or 500 BHK"); footnote keeps "savings depend on use" (Dev).
+- Grade: darker paint and tiles, evening interiors, AgX High Contrast, highlight roll-off, the house dimmed around the pipes; nothing should blend into white (Dev).
+- AVITOR model depth corrected to the deck's 5 TR spec, 990 × 460 × 1270 mm (Claude, from the deck).
+- Voice: Lily via a repo secret `XI_KEY` read only by the GitHub runner; never stored (Claude).
+- Test 001 on Modal: all scenes rendered for ~$0.30 of $0.50; **L40S is the GPU for production** (1.2 s, $0.00075 per 720p frame); the remaining ~$0.20 is kept for round 2 after Dev's notes (Claude).
+- **Production script v6.1 final** (`docs/films/01_production_script.md`): single 4BHK, plumbing story at the core, VRF ~17%, two headline cards, Apple pacing; 14 critique fixes logged (Claude, on Dev's brief).
+- Every render is gated by the pipe check (`film/lib/mep.py`): ports at both ends, supports ≤ 1.6 m apart, no crossings, drains fall ≥ 1:100; a failed check renders nothing (Claude).
+- Flow, draw-in, heater glow and tank fill are composited from render passes (distance along the pipe network, pipe kind, direction), not re-rendered: cheaper, and the flow always runs the right way (Claude).
+- Public type is Figtree (OFL); SF Pro stays out of public films (licence covers Apple-platform mock-ups only) (Claude).
+- Modal runs through a GitHub-hosted runner (`.github/workflows/modal-render.yml`), per-job dollar budget, containers stop themselves; first test capped at $0.50 (Dev: "50 cents worth", "without needing my permission").
+- **First production film: 720p, 30 fps, production quality (Cycles, not draft), rendered on Modal**; budget target ~$3–4 per film, ~9 more films to follow (Dev). Real cost measured by a ~$0.30 test before the full job.
+- The two HVAC layout PDFs are kept in `docs/reference/hvac_layouts/` (private repo, Dev).
+- Film 01 moves to the **first production output** (residential & commercial), not another draft; 30 fps, 45 max, 1080p (Dev).
+- The film's core is **how easy AVITOR's plumbing is** (water pipes, hot water to every bathroom from the same machine); VRF stays a small, clear part (Dev).
+- Pipes and connections must be exact: every pipe ends on a real port, no floating, no overlaps; a pipe check script gates every render (Dev, Claude). → `docs/research/2026-11-04_hvac_drawings_and_render.md`
+- Indoor units follow real layouts: 1-way linear cassettes + ducted fan-coils with slot grilles, drains on both systems, hot-water return loop (Claude, from Dev's drawings).
+- Apple approach: understood in one viewing, without dropping the knowledge (Dev).
+- Wording: never say the machine "pulls heat out of rooms"; say what an AC does with heat: "Every AC throws its heat outside. AVITOR keeps it for your hot water." (Dev's rule, Claude's line).
+
 ## 2026-11-03
 - Film 01 has **two headline claims, each a big moment, not an aside: "Up to 40% less power" and "No geysers"** (Dev). The 40% still waits on B1 (valid vs VRF + geysers?).
 - The RTX 4060 PC is a company PC: nothing installed system-wide; everything lives in one folder (`C:\AVITOR`), driven from GitHub (proposed: a GitHub Actions self-hosted runner, started by hand, with portable Blender and ffmpeg) (Dev, Claude).

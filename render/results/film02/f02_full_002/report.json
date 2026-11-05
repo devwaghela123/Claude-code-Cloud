@@ -1,0 +1,35 @@
+{
+ "job": "f02_full_002_hero",
+ "wall_s": 4.1,
+ "estimated_cost_usd": 0.058,
+ "budget_usd": 0.9,
+ "groups": [
+  {
+   "id": "glide",
+   "gpu": "L40S",
+   "variant": "studio",
+   "frames": [],
+   "stopped": null,
+   "reused": 150,
+   "total_s": 1.1
+  },
+  {
+   "id": "hero",
+   "gpu": "L40S",
+   "variant": "studio",
+   "frames": [],
+   "stopped": null,
+   "reused": 120,
+   "total_s": 1.1
+  },
+  {
+   "id": "orbit",
+   "gpu": "L40S",
+   "variant": "studio",
+   "frames": [],
+   "stopped": null,
+   "reused": 150,
+   "total_s": 1.1
+  }
+ ]
+}

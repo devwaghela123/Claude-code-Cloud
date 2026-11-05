@@ -1,0 +1,13 @@
+{
+ "name": "film01_v8_003",
+ "note": "Film 01 v8, re-cut only: every frame and the voice come from Modal; web master sized under 100 MB.",
+ "cut": "v8",
+ "fresh": false,
+ "budget_usd": 0.5,
+ "res": [
+  1920,
+  1080
+ ],
+ "samples": 96,
+ "groups": []
+}

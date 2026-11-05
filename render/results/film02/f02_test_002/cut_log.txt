@@ -1,0 +1,4 @@
+line a01 at 0.50s, ends 3.60s
+line a02 at 3.90s, ends 8.59s
+line a03 at 8.60s, ends 11.69s
+DONE render/results/film02/f02_test_002/f02_test_002.mp4 12.0s voice lines 3

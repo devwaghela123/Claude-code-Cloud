@@ -1,0 +1,56 @@
+✓ Initialized. View run at 
+https://modal.com/apps/devwaghela44/main/ap-dcQf2Jv6iOS2hmQh6ZktHS
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/tools/modal_film0
+│   1.py
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/brand
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/materials/08_brand/log
+│   os_black
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/lib
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/scenes
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/tools
+├── ✓ Uploaded film/tools/fetch_assets.py
+├── ✓ Created Function render_l4.
+├── ✓ Created Function render_l40s.
+└── ✓ Created Function cut_scene.
+planned worst case $0.000 (budget $0.5)
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+scene 4 heat: 45s, 0 frame errors
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+scene 13 close: 46s, 0 frame errors
+scene 11 app: 51s, 0 frame errors
+scene 6 power: 56s, 0 frame errors
+scene 2 vrf: 89s, 0 frame errors
+scene 0 need: 111s, 0 frame errors
+scene 10 oneroom: 108s, 0 frame errorsscene 5 numbers: 114s, 0 frame errors
+
+scene 3 one: 147s, 0 frame errors
+scene 8 existing: 155s, 0 frame errors
+scene 9 leak: 192s, 0 frame errors
+scene 12 property: 266s, 0 frame errors
+scene 1 twice: 287s, 0 frame errors
+scene 7 install: 655s, 0 frame errors
+cut 14 scenes in 665s
+{
+ "job": "film01_v8_003",
+ "wall_s": 0.0,
+ "estimated_cost_usd": 0,
+ "budget_usd": 0.5
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/devwaghela44/main/ap-dcQf2Jv6iOS2hmQh6ZktHS

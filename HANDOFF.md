@@ -54,12 +54,19 @@ Don't name the parent (Zenith Universal) or holding company (JIVO) on marketing 
 
 ## Current task: niche films (planning, discussion first)
 - Plan in `docs/NICHE_FILMS.md`. ~100 s each, 6–9 films, rendering on another device. Nothing rendered yet.
-- **Film 01: Residential and commercial spaces**, "The Twin Test": **shot script v5 + inspection log**
-  `docs/films/01_shot_script.md` (idea and rules: `01_residential_commercial.md`). Open: B1 (is "up to 40%" valid
-  against VRF + geysers?). Next: Dev's greenlight → proof shots → full render on Modal.
+- **Film 01: Residential and commercial**, production script **v6.1 final** `docs/films/01_production_script.md`
+  (one Mumbai 4BHK, plumbing story, two headline cards). Set: `film/scenes/film01_prod.py` (built to the consultant
+  layouts in `docs/reference/hvac_layouts/`), pipework engine + check `film/lib/mep.py`, compositor
+  `film/tools/prod_comp.py`, Modal runner `film/tools/modal_film01.py` via `.github/workflows/modal-render.yml`
+  (push a job to `render/modal/`). First test: `render/modal/film01_test_001.json` ($0.50 cap) → results in
+  `render/results/modal/<name>/`. Open: B1 (40% vs VRF + geysers), hot-water return claim (F18), real sticker photos.
+- **Film 01 final (v7):** script `docs/films/01_final_script.md`, cut `film/tools/film01_cut.py`, voice
+  `film/tools/film01_vo.py` (repo secret `XI_KEY`), sound `film/tools/prod_sound.py`. Renders: `render/modal/film01_final_*.json`
+  → `render/results/modal/<name>/`. Frames live in the Modal volume `avitor-film01-frames`; a job with `"groups": []`
+  re-cuts and re-voices with no GPU.
 - **Rule:** shot script → inspection (`docs/INSPECTION.md`) → greenlight → render.
-- **Modal:** unreachable from cloud sessions (gRPC through the session proxy isn't possible). Options: GitHub Actions
-  bridge (needs Dev's OK + two repo secrets) or launch from the laptop. Teaser v1 is reference only.
+- **Modal:** unreachable from cloud sessions (gRPC); runs from GitHub Actions with the repo secrets MODAL_TOKEN_ID /
+  MODAL_TOKEN_SECRET. Teaser v1 and drafts 1–2 are reference only.
 - Decisions: `docs/DECISIONS.md`. Research: `docs/research/`. Rule: everything goes to GitHub first (`CLAUDE.md`).
 
 ## Sales brochure 18 (Apple tiles, rose gold), Dev's pick, with draft 2's words

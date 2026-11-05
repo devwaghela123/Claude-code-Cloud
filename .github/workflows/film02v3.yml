@@ -1,0 +1,100 @@
+# Film 02 v3 (keynote style, Remotion + three.js). Push a job file to render/film02v3/ on this branch.
+#   {"stage": "voice", "lines": [...]}  -> Lily lines (mp3) + word timestamps, committed to render/results/film02v3/vo/
+#   {"stage": "render", "comp": "Film02", "frames": N, "ranges": ""} -> Modal CPU fan-out render, sound mix, mp4 committed
+name: Film 02 v3
+on:
+  push:
+    branches: ["claude/lucid-darwin-8iwvcd"]
+    paths: ["render/film02v3/*.json"]
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Job file, e.g. render/film02v3/f02_v3_vo.json"
+        required: true
+concurrency:
+  group: film02v3
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            film/mg
+            film/tools
+            materials/08_brand
+            print/brochure/fonts/sf
+            render/film02v3
+            render/results/film02v3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pick the job
+        id: pick
+        run: |
+          J="${{ github.event.inputs.job }}"
+          if [ -z "$J" ]; then J=$(git diff --name-only HEAD~1 HEAD -- 'render/film02v3/*.json' | head -1); fi
+          echo "job=$J" >> "$GITHUB_OUTPUT"
+          [ -n "$J" ] || exit 0
+          echo "JOB=$J" >> "$GITHUB_ENV"
+          echo "STAGE=$(python -c "import json;print(json.load(open('$J'))['stage'])")" >> "$GITHUB_ENV"
+          echo "NAME=$(python -c "import json;print(json.load(open('$J'))['name'])")" >> "$GITHUB_ENV"
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: Voice (Lily) and word timestamps
+        if: steps.pick.outputs.job != '' && env.STAGE == 'voice'
+        env:
+          XI_KEY: ${{ secrets.XI_KEY }}
+        run: |
+          D=render/results/film02v3/vo; mkdir -p $D /tmp/vo
+          cp $D/*.mp3 /tmp/vo/ 2>/dev/null || true
+          python film/tools/film02_vo.py "$JOB" /tmp/vo 2>&1 | tee vo_log.txt
+          pip install -q faster-whisper numpy
+          python film/mg/tools_words.py /tmp/vo $D/words.json
+          cp /tmp/vo/*.mp3 /tmp/vo/vo.json $D/
+          cp vo_log.txt $D/
+      - name: Render on Modal and mix
+        if: steps.pick.outputs.job != '' && env.STAGE == 'render'
+        run: |
+          pip install -q modal numpy
+          D=render/results/film02v3/$NAME; mkdir -p $D /tmp/vo
+          cd film/mg
+          npm ci --no-audit --no-fund
+          mkdir -p public/fonts && cp ../../print/brochure/fonts/sf/*.OTF public/fonts/ && cp ../../materials/08_brand/logos_white/*.svg ../../materials/08_brand/logos_black/*.svg public/
+          npx remotion bundle src/index.ts --out-dir build
+          FR=$(python -c "import json;print(json.load(open('../../$JOB'))['frames'])")
+          RG=$(python -c "import json;print(json.load(open('../../$JOB')).get('ranges',''))")
+          COMP=$(python -c "import json;print(json.load(open('../../$JOB')).get('comp','Film02'))")
+          if [ -n "$RG" ]; then
+            modal run ../tools/modal_remotion.py --comp $COMP --frames $FR --out /tmp/patches --ranges "$RG" --chunk 300 2>&1 | tail -40
+            cp /tmp/patches/*.mp4 ../../$D/ || true
+          else
+            modal run ../tools/modal_remotion.py --comp $COMP --frames $FR --out /tmp/video.mp4 --chunk 360 2>&1 | tail -60
+            cd ../..
+            for f in render/results/film02v3/vo/*.mp3; do k=$(basename $f .mp3)
+              ffmpeg -v error -y -i $f -af "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5:LRA=9" -ar 48000 -ac 1 /tmp/vo/$k.wav; done
+            python film/mg/f02_mix.py film/mg/src/f02/timeline02.json /tmp/vo /tmp/mix.wav
+            ffmpeg -v error -y -i /tmp/video.mp4 -i /tmp/mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart $D/$NAME.mp4
+            ls -la $D
+          fi
+      - name: Push results to the branch
+        if: always() && steps.pick.outputs.job != ''
+        run: |
+          git config user.name "modal-render"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse render/results/film02v3
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Film 02 v3 result: $NAME"
+          for i in 1 2 3 4; do
+            git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            git fetch -q origin "$GITHUB_REF_NAME" && git rebase -q FETCH_HEAD
+            sleep $((4 * i))
+          done
+          exit 1

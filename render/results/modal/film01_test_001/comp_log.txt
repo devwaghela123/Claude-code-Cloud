@@ -1,0 +1,14 @@
+s01_mumbai: 4.0 s
+s02_usual: 5.0 s
+s03_heat: 3.4 s
+s04_turn: 3.6 s
+s05_nogeysers: 4.6 s
+s06_ports: 3.6 s
+s07_through: 5.6 s
+s08_ceiling: 3.2 s
+s09_room: 3.4 s
+s10_shower: 3.0 s
+s11_power: 4.6 s
+s12_bigger: 3.4 s
+s13_close: 5.6 s
+DONE render/results/modal/film01_test_001/film01_test_001.mp4 53.0 s

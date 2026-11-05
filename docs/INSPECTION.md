@@ -46,3 +46,8 @@ Severity: **BLOCKER** (wrong or unproven; can't render), **FIX** (fixed in this 
 | F15 | A home geyser is typically 2 kW (4BHK sheet: 4 geysers = 8 kW) | MACHINE §5, research §3 |
 | F16 | Outdoor units stacked in a shaft heat the air for the floors above (hot plume rises, upper units run hotter, less efficient) | research 2026-11-03_vrf_shafts |
 | F17 | Mini-VRF lines are height-limited (~30–50 m outdoor-to-indoor), so per-flat VRF outdoor units sit on each floor's ledge or shaft, not all on the roof of a tall tower | research 2026-11-03_vrf_shafts |
+| F18 | Consultant layouts run hot water out **and back** (supply + return loop) to every bathroom; show it, but don't claim "instant hot water" until Jivo confirms | drawings 4 Nov |
+| F19 | Both systems need a condensate drain from every indoor unit | drawings 4 Nov |
+| F20 | The AVITOR app: alerts on your phone; service booked in one tap | deck slide 5, Dev 4 Nov |
+| F21 | Replacing the machine: close the isolation valves, swap it; the home's pipes stay (valves at the machine on every home-side pipe) | Dev 4 Nov; confirm on Jivo's install drawings |
+| F22 | 5 TR: 20.0 kW chilled water, 26.4 kW hot water, 6.4 kW in, TER 7.3 ("each kW returns over 7 kW"); 990 × 460 × 1270 mm; twin built-in pumps; anti-corrosive coil; homes 1,500 sq ft and up | deck 12 Oct, slides 5, 8, 10 |

@@ -53,6 +53,10 @@ cards, contact site, brochures). Read this before proposing anything creative. F
 ## Words: what we say and don't say
 - Don't explain the technology publicly (no "how it converts heat"); don't mention servicing schedules or maintenance.
   Niche films may show **ease of repair** (Dev, 3 Nov): one machine in one place, safe mode, phone alerts, warranty.
+  Film 01 shows replacement (valves, swap the machine) and **one-tap service from the app** (Dev, 4 Nov); still no
+  servicing schedules.
+- Grade: never let a frame go white and flat; darker surfaces, contrast, highlight roll-off, and dim everything
+  around the thing the frame is about (Dev, 4 Nov).
 - Never say it pulls indoor air outside / captures and reuses room air. Say: a normal AC cools your room while it heats
   the air outside; AVITOR keeps that heat and heats your water — effortlessly and simultaneously.
 - "3-year comprehensive warranty on the outdoor unit." "Up to 40% less power." "liters". "warm air".
