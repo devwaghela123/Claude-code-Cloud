@@ -203,7 +203,7 @@ export function buildDryer(): Dryer {
 
 /* ---------------------------------------------------------------- phone with a drawn screen (the AVITOR app) */
 export type Phone = {group: THREE.Group; fade: (o: number) => void; draw: (state: number, press: number, t: number) => void};
-export function buildPhone(): Phone {
+export function buildPhone(roomsIn?: string[], place = "The Wellness Club · 7 rooms", bad = 4): Phone {
   const g = new THREE.Group();
   g.add(box(0.78, 1.6, 0.075, M.paint("#1B1D22", 0.3), 0, 0, 0, 0.11));
   g.add(box(0.8, 1.62, 0.06, M.steel(), 0, 0, -0.005, 0.12));
@@ -222,17 +222,17 @@ export function buildPhone(): Phone {
     x.fillStyle = "#F5F5F7"; x.font = `600 34px "SF Pro Display"`; x.textAlign = "left"; x.fillText("9:41", 60, 80);
     rr(250, 34, 220, 64, 32); x.fillStyle = "#000"; x.fill();
     x.font = `700 64px "SF Pro Display"`; x.fillStyle = "#F5F5F7"; x.fillText("AVITOR", 60, 220);
-    x.font = `500 32px "SF Pro Display"`; x.fillStyle = "#8E939C"; x.fillText("The Wellness Club · 7 rooms", 60, 272);
-    const rooms = ["Reception", "Salon", "Gym", "Treatment A", "Treatment B", "Relax lounge", "Showers"];
+    x.font = `500 32px "SF Pro Display"`; x.fillStyle = "#8E939C"; x.fillText(place, 60, 272);
+    const rooms = roomsIn ?? ["Reception", "Salon", "Gym", "Treatment A", "Treatment B", "Relax lounge", "Showers"];
     const alert = state > 0.5;
     rooms.forEach((r, i) => {
       const y = 320 + i * 104;
       rr(48, y, 624, 88, 22); x.fillStyle = "rgba(255,255,255,0.06)"; x.fill();
-      const bad = alert && i === 4 && state < 1.5;
-      x.beginPath(); x.arc(92, y + 44, 12, 0, 6.29); x.fillStyle = bad ? "#FFB347" : "#3DE0A8"; x.fill();
+      const isBad = alert && i === bad && state < 1.5;
+      x.beginPath(); x.arc(92, y + 44, 12, 0, 6.29); x.fillStyle = isBad ? "#FFB347" : "#3DE0A8"; x.fill();
       x.font = `600 34px "SF Pro Display"`; x.fillStyle = "#F5F5F7"; x.fillText(r, 124, y + 56);
-      x.textAlign = "right"; x.font = `500 30px "SF Pro Display"`; x.fillStyle = bad ? "#FFB347" : "#8E939C";
-      x.fillText(bad ? "Needs attention" : state >= 1.5 && i === 4 ? "Service booked" : "Running", 646, y + 55); x.textAlign = "left";
+      x.textAlign = "right"; x.font = `500 30px "SF Pro Display"`; x.fillStyle = isBad ? "#FFB347" : "#8E939C";
+      x.fillText(isBad ? "Needs attention" : state >= 1.5 && i === bad ? "Service booked" : "Running", 646, y + 55); x.textAlign = "left";
     });
     const by = 1120;
     if (state < 1.5) {

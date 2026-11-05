@@ -252,7 +252,7 @@ function World({t, recap}: {t: number; recap?: boolean}) {
 
 /* selective bloom (layer 1 glows; walls hide what is behind them), then AO, then the mix */
 const BLACK = new THREE.MeshBasicMaterial({color: "#000000"});
-class GlowPass extends Pass {
+export class GlowPass extends Pass {
   constructor(private scene: THREE.Scene, private camera: THREE.Camera) { super(); this.needsSwap = false; }
   render(r: THREE.WebGLRenderer, _w: THREE.WebGLRenderTarget, read: THREE.WebGLRenderTarget) {
     const hidden: THREE.Object3D[] = [];
@@ -274,7 +274,7 @@ class GlowPass extends Pass {
     this.scene.background = bg; this.scene.fog = fog;
   }
 }
-function Post() {
+export function Post() {
   const gl = useThree((s) => s.gl), scene = useThree((s) => s.scene), camera = useThree((s) => s.camera);
   const comp = useMemo(() => {
     const bloom = new EffectComposer(gl); bloom.renderToScreen = false; bloom.setSize(1280, 720);
