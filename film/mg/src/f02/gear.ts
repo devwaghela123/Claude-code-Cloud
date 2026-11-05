@@ -29,6 +29,7 @@ function brand(file: string, w: number, h: number) {
 }
 const wordmark = () => brand("AVITOR-wordmark-R-black.svg", 1428, 349);
 const lockup = () => brand("AVITOR-lockup-black.svg", 1200, 600);
+wordmark(); lockup();                 // start loading now, so the render waits for them however the world is built
 export function buildAvitor(): Avitor {
   const g = new THREE.Group();
   const {W, D, H} = AV;
@@ -70,7 +71,7 @@ export function buildAvitor(): Avitor {
   // four ports, left side: chilled out/in (blue rings), hot out/in (red rings)
   const ports: THREE.Vector3[] = [];
   for (const [y, z, col] of [[0.86, 0.07, "#2F6BFF"], [0.72, 0.07, "#2F6BFF"], [0.42, 0.07, "#E0102A"], [0.28, 0.07, "#E0102A"]] as [number, number, string][]) {
-    const p = cyl(0.032, 0.09, M.paint("#ECEBE6", 0.4), -W / 2 - 0.045, y, z, 24); p.rotation.z = Math.PI / 2; g.add(p);
+    const p = cyl(0.032, 0.09, M.paint(col === "#2F6BFF" ? "#2C5BC4" : "#C2352B", 0.6), -W / 2 - 0.045, y, z, 24); p.rotation.z = Math.PI / 2; g.add(p);
     const t = cyl(0.036, 0.018, M.paint(col, 0.4), -W / 2 - 0.02, y, z, 24); t.rotation.z = Math.PI / 2; g.add(t);
     ports.push(V(-W / 2 - 0.09, y, z));
   }
