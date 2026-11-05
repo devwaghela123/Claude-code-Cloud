@@ -122,7 +122,7 @@ then several side by side (DECISIONS).
 ## 6. Keys (Dev gives you the values; they are never stored in this repo)
 | What | How to set it |
 |---|---|
-| Modal (renders) | `modal token set --token-id <id> --token-secret <secret> --profile=devwaghela44 && modal profile activate devwaghela44` |
+| Modal (renders) | `modal token set --token-id <id> --token-secret <secret> --profile=forbiddenelon && modal profile activate forbiddenelon` (secondary account, current; the first is near its limit)  |
 | ElevenLabs (Lily voice) | `export XI_KEY=<key>` |
 | BlenderKit (3D assets, free account) | `export BLENDERKIT_API_KEY=<key>` |
 | Sketchfab (3D assets, free account) | `export SKETCHFAB_TOKEN=<token>` |
