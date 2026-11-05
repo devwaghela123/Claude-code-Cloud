@@ -1,5 +1,7 @@
 # Handoff: start here
 
+> **Antigravity / any new agent on Film 03:** start with `docs/ANTIGRAVITY.md`.
+
 You are picking up long-running work for **Dev Waghela** on **AVITOR® Smart Hydronic System** (Jivo Smart Climtech
 Solutions Pvt. Ltd.). Read this file, then `CLAUDE.md` and `docs/TASTE.md`, then whichever guide below fits the task. Don't make Dev
 re-explain anything that's written here.
