@@ -4,8 +4,7 @@ Source: `render/results/modal/film01_v8_003/film01_v8_003.mp4` on `claude/lucid-
 Verdict: reads as a narrated slide deck with renders pasted in. Not Apple, not premium, breaks several of Dev's written rules.
 
 ## Breaks Dev's own rules (TASTE.md / DECISIONS.md)
-- Servicing talk at 1:56–2:03 ("Servicing one room?"): TASTE says never mention servicing.
-- Explains the technology publicly (0:44–0:52 heat → tank → spare heat out, 24×7 switching; 1:20–1:38 install steps with 10 bar · 24 h tests).
+- (Corrected 5 Nov: installation, one-room servicing and leak safety are in Dev's Film 01 brief, so they are not violations here; how they are shown is the problem.)
 - "Your AC throws the heat from your rooms outside" (0:10) and "instead of throwing that heat away, it puts it into your hot water" (0:38): the heat-from-rooms framing Dev and the marketing partner rejected.
 - Delta symbol on the end card (2:26–2:34): Dev removed the delta from every logo.
 - "litres" on screen (0:52–1:08): house style is "liters".
