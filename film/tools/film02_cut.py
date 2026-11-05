@@ -48,7 +48,11 @@ def load_plate(d, pid):
     img = cv2.cvtColor(cv2.imread(c[0]), cv2.COLOR_BGR2RGB).astype(np.float32) / 255
     dp = c[0][:-4] + "_depth.png"
     dep = cv2.imread(dp, cv2.IMREAD_UNCHANGED).astype(np.float32) / 65535 if os.path.exists(dp) else np.zeros(img.shape[:2], np.float32)
-    dep = cv2.GaussianBlur(dep, (0, 0), 3)
+    # Heavy smoothing: a noisy depth map bends straight lines (window mullions went wavy in full cut v1). Only the broad
+    # near/far layout is kept, so the move reads as a gentle dolly, never as a morph.
+    small = cv2.resize(dep, (dep.shape[1] // 8, dep.shape[0] // 8), interpolation=cv2.INTER_AREA)
+    small = cv2.GaussianBlur(small, (0, 0), 6)
+    dep = cv2.resize(small, (img.shape[1], img.shape[0]), interpolation=cv2.INTER_CUBIC)
     return img, dep
 
 
@@ -66,8 +70,8 @@ def parallax(img, dep, t, mv):
     cx, cy = w / 2, h / 2
     X, Y = xx * sx, yy * sy
     d = cv2.remap(dep, X, Y, cv2.INTER_LINEAR)
-    zz = 1 + (z - 1) * (0.55 + 0.9 * d)              # near zooms faster: depth reveal on push-ins
-    shift = pan * (0.35 + 1.3 * d) + par * w * (d - 0.5) * k * np.sign(pan if pan else 1)
+    zz = 1 + (z - 1) * (0.9 + 0.2 * d)                # near zooms a little faster: depth on push-ins, no bending
+    shift = pan * (0.75 + 0.5 * d) + 0.35 * par * w * (d - 0.5) * k * np.sign(pan if pan else 1)
     mx = cx + (X - cx) / zz - shift
     my = cy + (Y - cy) / zz
     return cv2.remap(img, mx.astype(np.float32), my.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
