@@ -214,6 +214,7 @@ def main():
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", OUT + ".video.mp4", "-i", OUT + ".wav", "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", OUT], check=True)
     os.remove(OUT + ".video.mp4")
+    os.remove(OUT + ".wav")
     print("OUT", OUT, f"{TOTAL / FPS:.1f}s")
 
 
