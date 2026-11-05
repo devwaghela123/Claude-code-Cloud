@@ -56,3 +56,17 @@ RealVisXL v4 (OpenRAIL++, commercial use allowed) + Depth-Anything-V2 depth on a
 one-axis glide, near layers move more); the AVITOR hero from our Blender model (`m_hero2`, warm key + cool rim); Lily;
 room tone, water, hum, one swell; one grade and grain over all. Shots: exterior push 3.6 s · lounge glide 3.4 s · hero
 3.4 s, hard cuts on the voice. Worst case ~$0.70. Plates, frames and voice are cached on Modal for the full cut.
+
+## Full cut v1 (5 Nov): `render/film02/f02_full_001.json`, changes from the script, and why
+- Test 002 seen: plates photoreal, no people or text; lounge came out in daylight → every interior prompt now forces
+  blue hour. The white wordmark over the hero competed with the unit's own logo → wordmark only on the end card.
+- On-screen words cut where they repeated Lily ("Both. At the same time.", "No gas inside. Only water."). Kept only
+  what the voice doesn't say or what must be read: "You pay twice.", "570 liters an hour", "Up to 40% less power*"
+  with its footnote, the end card.
+- The one long corridor glide became five room plates cut on the voice (treatment, lounge, gym, salon, corridor);
+  showers "coming on" are told by sound (three water layers), not by frozen water in a still.
+- Dropped: the phone UI (no clean way to put it on a generated phone) and several AVITORs on one roof (we only show
+  our real model, never a generated one).
+- Warranty line: "on the outdoor unit" (TASTE). 40% footnote: "*vs separate AC and water heaters. Savings depend on
+  how much cooling and hot water you use together."
+- Shot lengths follow the real voice lengths (lead + lines + tail), with quiet beats so it lands near 3:00.
