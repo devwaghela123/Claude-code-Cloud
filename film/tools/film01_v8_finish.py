@@ -36,6 +36,12 @@ if vo not in ("-", "") and os.path.isdir(vo):
              if os.path.exists(os.path.join(vo, s["key"] + ".wav"))]
 track = os.path.join(tmp, "track.wav")
 SND.build(total, ev, voice, track)
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", pic, "-i", track, "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
-                "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
+# web master: two-pass H.264 sized to stay under GitHub's 100 MB file limit (~5 Mbps at 2:30, clean at 1080p)
+kbps = int((92 * 8 * 1024) / max(total, 1) - 192)
+p1 = ["ffmpeg", "-y", "-v", "error", "-i", pic, "-c:v", "libx264", "-preset", "slow", "-b:v", f"{kbps}k", "-pix_fmt", "yuv420p"]
+subprocess.run(p1 + ["-pass", "1", "-passlogfile", os.path.join(tmp, "x264"), "-an", "-f", "mp4", os.devnull], check=True)
+subprocess.run(p1[:4] + ["-i", track] + p1[4:] + ["-pass", "2", "-passlogfile", os.path.join(tmp, "x264"), "-af",
+                "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out],
+               check=True)
+print("web master", round(os.path.getsize(out) / 1e6, 1), "MB at", kbps, "kbps")
 print(f"DONE {out} {total:.1f}s, {len(files)} scenes, voice lines: {len(voice)}")
