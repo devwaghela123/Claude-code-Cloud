@@ -1,0 +1,9 @@
+{
+ "stage": "voice",
+ "name": "f01_v13_vo_new",
+ "lines": [
+  {"key": "c01", "text": "Avitor doesn't throw that heat away. It captures it, and puts it into your water. That's how the five-ton model makes up to five hundred and seventy liters of hot water every hour, while it cools your home."},
+  {"key": "h21b", "text": "In a home like this, Avitor saves up to four hundred units of electricity every month! That's enough to drive an electric car from Mumbai to Delhi, and back. For free."},
+  {"key": "b01", "text": "And bigger buildings get bigger machines. Every one of them can be customised to fit the architecture."}
+ ]
+}

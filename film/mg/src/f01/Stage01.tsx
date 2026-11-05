@@ -1,7 +1,8 @@
 /* Film 01 v12 stage: the world is built once, then the director's state is applied every frame.
    Palette (its own, not Film 02's blue hour): late golden hour over the city. A deep teal sky, an apricot horizon,
    warm sandstone underfoot, a hazy skyline instead of stars. Pipes stay two blue, two red. */
-import React, {useMemo} from "react";
+import React, {useMemo, useState, useEffect} from "react";
+import {continueRender, delayRender} from "remotion";
 import * as THREE from "three";
 import {useThree, useFrame} from "@react-three/fiber";
 import {ThreeCanvas} from "@remotion/three";
@@ -13,21 +14,22 @@ import {ShaderPass} from "three/examples/jsm/postprocessing/ShaderPass.js";
 import {GTAOPass} from "three/examples/jsm/postprocessing/GTAOPass.js";
 import {Pass} from "three/examples/jsm/postprocessing/Pass.js";
 import {RoomEnvironment} from "three/examples/jsm/environments/RoomEnvironment.js";
-import {C, M, box, slab, radial, prepFade, clamp, smooth, lerp, contactShadow, glow, tube, plumb} from "../world/kit";
+import {C, M, box, slab, cyl, radial, prepFade, clamp, smooth, lerp, contactShadow, glow, tube, plumb} from "../world/kit";
+const lit = (c: string, k = 1) => new THREE.MeshBasicMaterial({color: new THREE.Color(c).multiplyScalar(k), toneMapped: false});
 import {particles, hash, flowPipe} from "../world/fx";
 import {buildAvitor, buildTank, buildVRF, AV} from "../f02/gear";
-import {buildGeyser, buildCar, buildPlaces, buildHomePhone} from "./gear01";
-import {buildHome, buildOffice, ROOMS, TANK_AT} from "./home";
-import {stateAt, S, LIFT, STUDIO_UNIT, STUDIO_TANK, PAUSED} from "./dir01";
+import {buildGeyser, buildTesla, buildPlaces, buildHomePhone, evCarReady} from "./gear01";
+import {buildHome, buildOffice, ROOMS, TANK_AT, UNIT_AT} from "./home";
+import {stateAt, S, LIFT, STUDIO_UNIT, STUDIO_TANK, PAUSED, PLACES_X} from "./dir01";
 
 const WATER = new THREE.Color("#5FD3FF");
 const HOT = new THREE.Color("#FF5C3A");
 const TR = [3, 5, 8, 10, 12, 16, 20];
 export const UNITS7_X = (() => { const s = TR.map((t) => 0.5 + 0.7 * (t - 3) / 17); const gap = 0.35; const tot = s.reduce((a, b) => a + b, 0) + gap * 6;
   let x = -tot / 2; return s.map((v) => { const c = x + v / 2; x += v + gap; return [c, v]; }); })();
-export const PLACES_X = [-6.4, -3.3, 0.0, 3.4, 6.6];
+export {PLACES_X};
 export const TOKP = [[-1.45, 0.95, 0.35], [0, 1.95, 0.25], [1.45, 0.95, 0.35]];
-export const ROOF_X = [-2.6, 0.0, 2.6];
+export const BIG_AT = [1.3, 2.6, 0.3];
 
 function buildWorld(scene: THREE.Scene) {
   const root = new THREE.Group(); scene.add(root);
@@ -99,9 +101,21 @@ function buildWorld(scene: THREE.Scene) {
   bars.add(contactShadow(5, 2, 0.7));
   const barsFade = prepFade(bars);
   // ---- the car and its road
-  const car = buildCar(); car.group.rotation.y = -0.5; root.add(car.group);
-  const roadPts = [new THREE.Vector3(-14, 0.01, 6.5), new THREE.Vector3(14, 0.01, -9.5)];
-  const road = flowPipe(roadPts, 0.04, SAVE, {density: 3}); root.add(road.group);
+  const car = buildTesla(); car.group.rotation.y = Math.PI; root.add(car.group);
+  // a straight road for the drive: asphalt, lane dashes and lamp posts that stream past as the camera tracks the car
+  const roadG = new THREE.Group(); root.add(roadG);
+  roadG.add(slab(-80, 0.0, -3.2, 260, 0.012, 3.2, M.stone("#22231F"), 0.0));
+  const dashM = new THREE.MeshBasicMaterial({color: "#C9C4B6"});
+  for (let x = -80; x < 260; x += 6) roadG.add(box(2.6, 0.004, 0.12, dashM, x, 0.014, 0, 0));
+  for (const z of [-3.05, 3.05]) roadG.add(box(340, 0.004, 0.08, dashM, 90, 0.014, z, 0));
+  const poleM = M.paint("#3A3B3E", 0.6), headM = lit("#FFD9A0", 1.6);
+  for (let x = -80; x < 260; x += 14) {
+    roadG.add(cyl(0.05, 4.2, poleM, x, 2.1, -4.0, 10));
+    roadG.add(box(0.9, 0.06, 0.1, poleM, x, 4.18, -3.6, 0));
+    roadG.add(glow(box(0.4, 0.04, 0.18, headM, x, 4.13, -3.2, 0)));
+  }
+  const roadFade = prepFade(roadG);
+  const road = flowPipe([new THREE.Vector3(-80, 0.03, 1.55), new THREE.Vector3(260, 0.03, 1.55)], 0.03, SAVE, {density: 0.6}); root.add(road.group);
   // ---- studio: the red heating loop between AVITOR's ports and the tank
   const loopG = new THREE.Group(); root.add(loopG);
   const RED = new THREE.MeshStandardMaterial({color: "#C2352B", roughness: 0.75});
@@ -110,24 +124,50 @@ function buildWorld(scene: THREE.Scene) {
   const loops = [0.42, 0.28].map((y, i) => { const p0 = portX(y); const pts = plumb([p0, [stk[0] + 0.32, y, p0[2] + (i ? 0.02 : -0.02)]], 0.1);
     loopG.add(tube(pts, 0.03, RED, 40)); const f = flowPipe(pts, 0.034, HOT); loopG.add(f.group); return f; });
   const loopFade = prepFade(loopG);
-  // ---- the commercial roof: three AVITORs side by side, each with its tank, on a roof slab with a parapet
+  // ---- bigger buildings: ONE bigger AVITOR and ONE bigger tank on a roof; blue pair down into the building, red pair to the tank
   const roof = new THREE.Group(); root.add(roof);
   roof.add(slab(-4.4, -0.3, -1.6, 4.4, 0.0, 1.8, M.stone("#6E685F"), 0.03));
   roof.add(slab(-4.4, 0.0, -1.6, 4.4, 0.7, -1.45, M.render("#8A8378")));
-  const roofUnits = ROOF_X.map((x) => { const u = buildAvitor(); u.group.position.set(x + 0.45, 0, 0.2); u.group.rotation.y = 0.0; roof.add(u.group);
-    const t = buildTank(); t.group.position.set(x - 0.75, 0, 0.1); roof.add(t.group); return u; });
+  const BS = 1.9, BU: [number, number, number] = [1.3, 0, 0.3], BT: [number, number, number] = [-1.1, 0, 0.3];
+  const bigU = buildAvitor(); bigU.group.position.set(...BU); bigU.group.scale.setScalar(BS); roof.add(bigU.group);
+  const bigT = buildTank(); bigT.group.position.set(...BT); bigT.group.scale.setScalar(BS); roof.add(bigT.group);
   const BLUE = new THREE.MeshStandardMaterial({color: "#2C5BC4", roughness: 0.75});
-  for (const [y, mat] of [[0.62, BLUE], [0.5, BLUE], [0.38, RED], [0.26, RED]] as [number, THREE.Material][]) {
-    roof.add(tube(plumb([[-3.9, y, -1.2 + y * 0.3], [3.9, y, -1.2 + y * 0.3]], 0.1), 0.045, mat, 60));
-  }
+  const bp = bigU.ports.map((q) => [BU[0] + q.x * BS, q.y * BS, BU[2] + q.z * BS] as [number, number, number]);
+  const pr = 0.045 * BS * 0.6, tankX = BT[0] + Math.sqrt((0.3 * BS) ** 2 - (bp[2][2] - BT[2]) ** 2);
+  // chilled out / in: leave the port, turn back, run to the roof sleeves (they continue down the riser)
+  const sleeve = M.paint("#4A4A48", 0.7);
+  [[bp[0], -1.3], [bp[1], -1.15]].forEach(([q, zEnd]) => { const [x, y, z] = q as [number, number, number];
+    roof.add(tube(plumb([[x, y, z], [x - 0.15, y, z], [x - 0.15, y, zEnd as number], [x - 0.15, 0.0, zEnd as number]], 0.08), pr, BLUE, 60));
+    roof.add(cyl(pr * 1.8, 0.12, sleeve, x - 0.15, 0.06, zEnd as number, 20)); });
+  roof.add(box(0.06, bp[0][1], 0.06, M.steel(), bp[0][0] - 0.15, bp[0][1] / 2, -0.45, 0.005));           // pipe stand halfway (≤ 1.5 m spans)
+  roof.add(box(0.06, bp[1][1], 0.06, M.steel(), bp[1][0] - 0.15, bp[1][1] / 2, -0.45 + 0.001, 0.005));
+  // hot out / in: straight to the tank
+  [bp[2], bp[3]].forEach(([x, y, z]) => roof.add(tube(plumb([[x, y, z], [tankX, y, z]], 0.05), pr, RED, 30)));
+  // the part that changes with the building: an architectural louvre screen rising along the back and the side
+  const fins = new THREE.Group(); roof.add(fins); const finM = M.render("#9A9284");
+  for (let x = -4.2; x <= 4.21; x += 0.32) fins.add(box(0.06, 1, 0.22, finM, x, 0.5, -1.38, 0.005));
+  for (let z = -1.2; z <= 1.61; z += 0.32) fins.add(box(0.22, 1, 0.06, finM, -4.2, 0.5, z, 0.005));
   roof.add(contactShadow(9.5, 4, 0.7));
   const roofFade = prepFade(roof);
+  const roofUnits = [bigU];
+  // ---- capture: the heat a normal outdoor unit would throw upward, drawn back into AVITOR instead
+  const plume = particles(220, (i, t, o) => {
+    const ph = (((hash(i) + t * (0.3 + 0.15 * hash(i, 1))) % 1) + 1) % 1;
+    const a = hash(i, 3) * 6.28, r = 0.16 * Math.sqrt(hash(i, 4)) * (1 + ph * 2.6);
+    o[0] = Math.cos(a) * r + ph * 0.25; o[1] = ph * 2.1; o[2] = Math.sin(a) * r;
+    o[3] = 0.55 * Math.sin(ph * Math.PI) * (1 - ph * 0.25); o[4] = 0.55 + ph * 0.9;
+    o[5] = 1.0; o[6] = 0.5 + 0.2 * (1 - ph); o[7] = 0.22;
+  }, C.amber);
+  root.add(plume.points);
+  // ---- power: two feeds for the old way (VRF, geysers), one lighter feed for AVITOR
+  const feeds = [[-4.2, 3.0], [-1.45, 3.0], [3.1, 1.0]].map(([x, d]) => {
+    const f = flowPipe([new THREE.Vector3(x, 0.03, -9), new THREE.Vector3(x, 0.03, -0.75)], d > 2 ? 0.035 : 0.022, SAVE, {density: d}); root.add(f.group); return {f, d}; });
   // ---- phone, places, seven models
   const phone = buildHomePhone(); root.add(phone.group);
   const places = buildPlaces(); places.forEach((p, i) => { p.group.position.set(PLACES_X[i], 0, 0); root.add(p.group); });
   const units7 = UNITS7_X.map(([x, s]) => { const u = buildAvitor(); u.group.position.set(x, 0, 0); u.group.scale.setScalar(s); u.group.rotation.y = -0.35; root.add(u.group); return u; });
   return {root, floor, pool, skyMat, sk, city, home, veil, greyBox, office, unit, tank, sweep, rings, toks, vrf, geysers, bars, segV, segH, segA, ghostBox, barsFade, H_V, H_H, H_A,
-    car, road, loopG, loops, loopFade, roof, roofUnits, roofFade, phone, places, units7};
+    car, road, roadG, roadFade, loopG, loops, loopFade, roof, roofUnits, roofFade, fins, plume, feeds, phone, places, units7};
 }
 type World = ReturnType<typeof buildWorld>;
 
@@ -194,7 +234,7 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
 
   // ---- AVITOR + tank
   const [ux, uy, uz, us, ury] = st.unit;
-  const onYard = Math.abs(ux) > 1;
+  const onYard = Math.abs(ux - UNIT_AT.x) < 0.5 && Math.abs(uz - UNIT_AT.z) < 0.5;
   w.unit.group.position.set(ux, uy + (onYard ? st.homeY : 0), uz); w.unit.group.scale.setScalar(us); w.unit.group.rotation.y = ury;
   w.unit.fade(st.unitO * dk);
   w.unit.fan.rotation.z = -t * 10 * st.spin;
@@ -215,6 +255,7 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
     k.fade(st.tokO * clamp(s * 2) * dk);
   });
   // ---- VRF + geysers
+  w.vrf.group.position.x = -1.0 + st.vrfX; w.geysers.forEach((h, i) => (h.group.position.x = 0.75 + i + st.vrfX));
   w.vrf.fade(st.vrfO * dk); w.vrf.fans.forEach((f) => (f.rotation.y = t * 9)); w.vrf.vent.set(st.vent * st.vrfO * dk, t);
   w.geysers.forEach((h, i) => { h.fade(st.geysersO * dk); h.glowMat.color.copy(C.red).multiplyScalar(0.3 + 2.6 * st.geysersHot * (0.8 + 0.2 * Math.sin(t * 8 + i))); });
   // ---- power columns
@@ -226,15 +267,22 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
   w.ghostBox.scale.set(1, gh, 1); w.ghostBox.position.set(1.3, w.H_A + gh / 2, 0);
   (w.ghostBox.material as THREE.LineBasicMaterial).opacity = st.ghost * st.barsO * dk * (0.65 + 0.35 * Math.sin(t * 4));
   w.ghostBox.visible = st.ghost * st.barsO > 0.01;
-  // ---- the car rolls slowly along its road; the road lights up as the voice says it
-  const dx = 0.35 * st.drive;
-  w.car.group.position.set(-2.7 + dx * Math.cos(0.5), 0, 0.6 - dx * Math.sin(0.5)); w.car.fade(st.carO * dk);
-  w.car.wheels.forEach((wh) => (wh.rotation.y = -st.drive * 1.1));
+  // ---- the car drives; the camera tracks it (director), so the road, dashes and lamps stream past
+  w.car.group.position.set(st.drive + st.roadX, 0, 0); w.car.fade(st.carO * dk);
+  w.roadG.position.x = st.roadX % 84; w.road.group.position.x = st.roadX % 84;
+  w.car.wheels.forEach((wh) => (wh.rotation.z = st.drive / 0.363));   // the model is turned to face +X
+  w.roadFade(st.carO * dk);
   w.road.set({o: st.carO * st.road * dk, reveal: st.road, t, speed: 1.4});
   // ---- studio loop
   w.loopFade(st.loopO * dk); w.loops.forEach((f) => f.set({o: st.loopO * dk, t, speed: 1.0, color: HOT}));
   // ---- commercial roof
-  w.roofFade(st.roofO * dk); w.roof.visible = st.roofO > 0.002; w.roofUnits.forEach((u) => (u.fan.rotation.z = -t * 9));
+  w.roofFade(st.bigO * dk); w.roof.visible = st.bigO > 0.002; w.roofUnits.forEach((u) => (u.fan.rotation.z = -t * 6));
+  w.fins.scale.y = Math.max(0.001, 2.6 * smooth(st.screen)); w.fins.visible = st.screen > 0.01;
+  // ---- capture plume, above the studio unit: rising (thrown away), then reversed (drawn back in)
+  w.plume.points.position.set(STUDIO_UNIT[0], AV.H + 0.08, STUDIO_UNIT[2]);
+  w.plume.set(st.plume * st.unitO * dk, st.plumeT);
+  // ---- power feeds
+  w.feeds.forEach(({f, d}, i) => f.set({o: st.powerO * dk * (i < 2 ? st.vrfO : st.unitO), reveal: st.powerR, t, speed: d > 2 ? 2.2 : 0.9}));
   // ---- phone
   w.phone.group.position.set(0.7, 1.15 + st.phoneY, 0); w.phone.group.rotation.set(-0.05, -0.18 + 0.05 * Math.sin(t * 0.6), 0.02);
   w.phone.fade(st.phoneO * dk); if (st.phoneO > 0.01) w.phone.draw(st.phoneS, st.press, t);
@@ -324,10 +372,16 @@ function Post() {
   return null;
 }
 
-export const Stage01: React.FC<{t: number}> = ({t}) => (
-  <ThreeCanvas width={1280} height={720} gl={{antialias: true, alpha: false, powerPreference: "high-performance"}} style={{position: "absolute", inset: 0}}>
+export const Stage01: React.FC<{t: number}> = ({t}) => {
+  // the car model loads at import; hold the frame until it is in, then draw (an async mesh would miss the frame)
+  const [ready, setReady] = useState(false);
+  const [h] = useState(() => delayRender("ev car"));
+  useEffect(() => { evCarReady.then(() => setReady(true)); }, []);
+  useEffect(() => { if (ready) continueRender(h); }, [ready, h]);
+  if (!ready) return null;
+  return <ThreeCanvas width={1280} height={720} gl={{antialias: true, alpha: false, powerPreference: "high-performance"}} style={{position: "absolute", inset: 0}}>
     <color attach="background" args={["#000000"]} />
     <World t={t} />
     <Post />
-  </ThreeCanvas>
-);
+  </ThreeCanvas>;
+};

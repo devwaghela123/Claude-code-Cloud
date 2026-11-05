@@ -6,6 +6,7 @@ import {Scene} from "../ui";
 import {clamp, smooth, ease, lerp} from "../world/kit";
 import tl from "./timeline01.json";
 import {UNIT_AT, TANK_AT, YS, ROOMS, N, IDX} from "./home";
+export const PLACES_X = [-6.4, -3.3, 0, 3.4, 6.6];
 
 export const TL1 = tl as {total: number; scenes: Scene[]};
 
@@ -47,6 +48,7 @@ export type S = {
   phoneO: number; phoneS: number; press: number; phoneY: number;
   officeO: number; officeY: number; officeOn: number;
   roofO: number; placesO: number[]; units7: number[];
+  plume: number; capture: number; vrfX: number; powerO: number; powerR: number; bigO: number; screen: number; roadX: number; plumeT: number;
 };
 const Z7 = [0, 0, 0, 0, 0, 0, 0];
 const BASE: S = {
@@ -64,6 +66,7 @@ const BASE: S = {
   phoneO: 0, phoneS: 0, press: 0, phoneY: 0,
   officeO: 0, officeY: -9, officeOn: 0,
   roofO: 0, placesO: [0, 0, 0, 0, 0], units7: [...Z7],
+  plume: 0, capture: 0, vrfX: 0, powerO: 0, powerR: 0, bigO: 0, screen: 0, roadX: 0, plumeT: 0,
 };
 export const UNIT_YARD = [UNIT_AT.x, 0, UNIT_AT.z, YS, Math.PI];
 export const STUDIO_UNIT = [-0.2, 0, 0, 1, 0.3];
@@ -176,27 +179,56 @@ function scene(s: Scene, lt: number): S {
       st.cam = camLerp([12.0, 11.5, 17.5, 0, 0.6, -1.4, 30], [15.5, 13.0, 15.0, 0, 0.6, -1.8, 30], smooth(p));
       break;
     }
-    case "vrf": {
-      const hard = A("hard", 0.9, 0), vrf = A("vrf", 0.05, 1), thr = A("throws", 0.4, 1), gz = A(["geezer", "geyser", "geysers"], 0.25, 2), pay = A("pay", 0.1, 3);
-      st.vrfO = IN(lt, Math.min(hard, vrf) - 0.5, 0.9); st.geysersO = IN(lt, hard - 0.2, 0.9);
-      st.geysersO *= lt < vrf - 0.3 || lt > gz - 0.3 ? 1 : 0.35 + 0.65 * OUT(lt, vrf - 0.3, 0.5);
-      st.vent = IN(lt, thr - 0.2, 0.9);
-      st.geysersHot = IN(lt, gz + 0.4, 0.8);
-      const ang = lerp(-0.85, 0.55, smooth(p)), r = 7.6;
-      st.cam = [0.2 + Math.sin(ang) * r, 2.2 + 0.4 * Math.sin(p * 3.1), Math.cos(ang) * r, 0.25, 0.95, 0, 32];
-      void pay;
+    case "hard": {      // the two systems arrive: a VRF and a geyser for every bathroom
+      const two = A("two", 0.2, 0);
+      st.vrfO = IN(lt, 0.2, 0.9); st.geysersO = IN(lt, two - 0.3, 0.9);
+      const ang = lerp(-0.9, -0.55, smooth(p)), r = 8.4;
+      st.cam = [0.6 + Math.sin(ang) * r, 2.4, Math.cos(ang) * r, 0.6, 1.0, 0, 32];
       break;
     }
-    case "power": {
+    case "vrfheat": {   // the VRF cools, and throws the heat outside
+      st.vrfO = 1; st.geysersO = 0.25; st.vent = IN(lt, A("throws", 0.3) - 0.2, 0.9);
+      st.cam = camLerp([-4.6, 2.6, 5.4, -1.0, 1.25, 0, 32], [-3.6, 2.9, 5.6, -1.0, 1.45, 0, 32], smooth(p));
+      break;
+    }
+    case "geysers": {   // and every geyser makes heat all over again
+      st.vrfO = 0.3; st.vent = 0.5; st.geysersO = 1; st.geysersHot = IN(lt, A("burns", 0.3) - 0.1, 0.8);
+      st.cam = camLerp([3.6, 2.0, 5.0, 1.75, 1.45, -0.2, 32], [2.6, 2.0, 5.2, 1.75, 1.5, -0.2, 32], smooth(p));
+      break;
+    }
+    case "twice": {     // both at once: the bill twice (pointers on the left, the machines on the right)
+      st.vrfO = 1; st.vent = 1; st.geysersO = 1; st.geysersHot = 1;
+      st.cam = camLerp([-2.6, 2.6, 8.6, -1.9, 1.05, 0, 32], [-2.9, 2.5, 8.2, -1.9, 1.05, 0, 32], smooth(p));
+      break;
+    }
+    case "capture": {   // AVITOR keeps that heat: the plume that would leave is drawn back in, and goes into the water
+      st.unitO = 1; st.unit = [...STUDIO_UNIT]; st.tankO = IN(lt, A("water", 0.2, 0, 0) - 0.6, 0.9); st.tank = [...STUDIO_TANK];
+      st.plume = IN(lt, 0.2, 0.9);
+      // the plume's own clock runs forward (heat leaving), slows, and runs backward (heat drawn in) from "captures"
+      const c0 = A("captures", 0.2) - 0.1, D = 1.4, u = Math.min(D, Math.max(0, lt - c0));
+      st.plumeT = lt < c0 ? lt : c0 + u - (u * u) / D - Math.max(0, lt - c0 - D);
+      st.capture = clamp((lt - c0) / D);
+      st.loopO = IN(lt, A("water", 0.3, 0, 0) - 0.3, 0.8);
+      const n = A(["570", "five"], 0.2, 0, 0);
+      st.fill = 0.1 + 0.84 * smooth(clamp((lt - n + 0.3) / 2.4));
+      st.cam = camLerp([1.2, 2.3, 6.0, 0.0, 1.05, 0, 32], [1.6, 1.7, 5.2, -0.2, 0.85, 0, 32], smooth(p));
+      break;
+    }
+    case "power": {     // the same work, side by side: two power feeds for the old way, one thinner one for AVITOR
       const both = A("both", 0.3, 0);
-      st.barsO = 1;
-      st.barL = IN(lt, 0.2, 1.2); st.barR = IN(lt, both - 0.1, 1.2); st.ghost = IN(lt, A(["40", "forty"], 0.7, 0) - 0.1, 0.8);
-      st.cam = [0, 1.7, 9.2, 0, 1.35, 0, 32];
+      st.vrfO = 1; st.geysersO = 1; st.vrfX = -3.2; st.geysersHot = 0.6;
+      st.unitO = IN(lt, both - 0.6, 0.8); st.unit = [3.1, 0, 0.2, 1, -0.35]; st.tankO = st.unitO; st.tank = [2.1, 0, 0.1, 1];
+      st.powerO = 1; st.powerR = IN(lt, 0.3, 1.6);
+      st.cam = camLerp([0.2, 3.0, 11.2, 0.0, 0.9, 0, 32], [0.2, 2.8, 10.6, 0.0, 0.9, 0, 32], smooth(p));
       break;
     }
-    case "drive": {
-      st.carO = IN(lt, 0.1, 0.9); st.drive = lt; st.road = IN(lt, A("drive", 0.5) - 0.2, 2.5);
-      st.cam = camLerp([5.8, 2.3, 9.0, 2.7, 0.9, 0, 32], [5.0, 2.1, 8.4, 2.7, 0.9, 0, 32], smooth(p));   // the car in the left half, the number on the right
+    case "drive": {     // the car is already moving; the camera tracks it, then lets it run ahead
+      const v = 8.5, free = A("free", 0.6);
+      const d = v * lt + 5.0 * Math.max(0, lt - free) ** 2;
+      // the world moves, not the camera: the road streams back at v, the car sits still in frame until it runs ahead
+      st.carO = IN(lt, 0.0, 0.4); st.drive = d; st.roadX = -v * lt; st.road = IN(lt, A("drive", 0.5) - 0.2, 2.0);
+      const k = ease(clamp(lt / 1.8));
+      st.cam = [lerp(15, 7.4, k), lerp(0.9, 1.45, k), lerp(3.6, 7.4, k), lerp(7, 3.6, k), 0.72, 0.3, 32];
       break;
     }
     case "fault": {
@@ -229,25 +261,30 @@ function scene(s: Scene, lt: number): S {
         : camLerp([12.5, 12.0, 15.5, 0.0, 0.2, -0.6, 32], [8.5, 11.0, 17.0, -0.6, 0.2, -0.8, 32], smooth(clamp((lt - v2) / (end - v2))));
       break;
     }
-    case "roof": {
-      st.roofO = IN(lt, 0.1, 0.9);
-      st.cam = camLerp([6.2, 4.2, 8.6, 0, 0.9, -0.2, 32], [4.2, 3.4, 8.2, 0, 0.9, -0.2, 32], smooth(p));
+    case "big": {       // one bigger machine and one bigger tank on the roof; a screen rises to suit the building
+      st.bigO = IN(lt, 0.1, 0.9); st.screen = IN(lt, A("customised", 0.2) - 0.2, 1.6);
+      const ang = lerp(0.75, 0.25, smooth(p)), r = 9.6;
+      st.cam = [Math.sin(ang) * r, 4.6 - 0.8 * smooth(p), Math.cos(ang) * r + 0.6, 0, 1.2, -0.2, 32];
       break;
     }
-    case "fits": {
+    case "fits": {      // a travelling shot along the street, one place at a time (not a line-up)
       const t7 = lineAt(s, 1);
-      ["flats", "row", "bungalows", "offices"].forEach((w, i) => { st.placesO[i === 0 ? 0 : i + 1] = IN(lt, A(w, 0.2 * i, 0) - 0.15, 0.9) * OUT(lt, t7 - 0.5, 0.5); });
-      st.placesO[1] = IN(lt, A("penthouses", 0.2, 0) - 0.15, 0.9) * OUT(lt, t7 - 0.5, 0.5);
-      st.units7 = st.units7.map((_, i) => IN(lt, t7 + 0.1 + 0.15 * i, 0.7));
-      st.cam = lt < t7 - 0.05 ? camLerp([0, 4.6, 17.5, 0, 1.8, 0, 32], [0, 4.3, 16.6, 0, 1.7, 0, 32], smooth(lt / t7))
+      const ws = ["flats", "penthouses", "row", "bungalows", "offices"].map((w, i) => A(w, 0.15 * i, 0));
+      st.placesO = st.placesO.map(() => IN(lt, 0.0, 0.8) * OUT(lt, t7 - 0.5, 0.5));
+      // three stops that follow the sentence: flats + penthouses, row houses + bungalows, offices
+      const SX = [(PLACES_X[0] + PLACES_X[1]) / 2, (PLACES_X[2] + PLACES_X[3]) / 2, PLACES_X[4]], SY = [3.0, 1.3, 2.3], ST = [ws[0], ws[2], ws[4]];
+      let x = SX[0], y = SY[0];
+      for (let i = 1; i < 3; i++) { const k = smooth(clamp((lt - ST[i] + 0.7) / 1.1)); x = lerp(x, SX[i], k); y = lerp(y, SY[i], k); }
+      st.cam = lt < t7 - 0.05 ? [x + 1.6 + 0.4 * smooth(p), 1.3 + y * 0.5, 8.6 + y * 0.9, x, y * 0.6, 0, 32]
         : camLerp([0, 2.0, 10.5, 0, 0.85, 0, 30], [0, 1.8, 9.8, 0, 0.8, 0, 30], smooth(clamp((lt - t7) / (end - t7))));
+      st.units7 = st.units7.map((_, i) => IN(lt, t7 + 0.1 + 0.15 * i, 0.7));
       break;
     }
     case "omt": {
-      const v2 = lineAt(s, 1);
+      const v2 = lineAt(s, 0);
       st.dark = 1 - IN(lt, v2 - 0.3, 1.2) * 0.6;
       if (lt > v2 - 0.6) { homeOn(st); st.homeY = lerp(-3, 0, ease((lt - v2 + 0.6) / 1.6)); }
-      st.xray = 1; st.yardR = 1; st.spineR = 1; st.localR = 1; st.chillO = 1; st.hotO = 1; st.onlyWater = IN(lt, A("only", 0.8, 1), 1.0);
+      st.xray = 1; st.yardR = 1; st.spineR = 1; st.localR = 1; st.chillO = 1; st.hotO = 1; st.onlyWater = IN(lt, A("only", 0.8, 0), 1.0);
       st.cam = camLerp([7.5, 16.0, 12.0, 0.4, 1.0, -1.8, 33], [5.0, 16.8, 13.0, 0.2, 1.0, -1.6, 33], smooth(p));
       break;
     }
@@ -269,7 +306,7 @@ function mix(a: any, b: any, k: number): any {
   for (const key of Object.keys(a)) o[key] = mix(a[key], b?.[key], k);
   return o;
 }
-const SEQ = ["vrfO", "geysersO", "vent", "barsO", "carO", "phoneO", "placesO", "units7", "tokO", "loopO", "roofO", "officeO"];
+const SEQ = ["vrfO", "geysersO", "vent", "barsO", "carO", "phoneO", "placesO", "units7", "tokO", "loopO", "roofO", "officeO", "plume", "powerO", "bigO"];
 const BLEND = 1.4;
 export function stateAt(t: number): {st: S; s: Scene; lt: number} {
   const sc = TL1.scenes;
@@ -295,7 +332,9 @@ export function stateAt(t: number): {st: S; s: Scene; lt: number} {
     const sb = scene(s, lt);
     for (const key of SEQ) {
       const av = (a as any)[key], bv = (sb as any)[key];
-      out[key] = Array.isArray(av) ? av.map((v: number, q: number) => v * ko + bv[q] * ki) : av * ko + bv * ki;
+      // an object present on both sides stays (it blends); one that changes leaves before the next arrives
+      const one = (x: number, y: number) => (x > 0.05 && y > 0.05 ? x + (y - x) * k : x * ko + y * ki);
+      out[key] = Array.isArray(av) ? av.map((v: number, q: number) => one(v, bv[q])) : one(av, bv);
     }
     if (moved || tmoved) {
       if (moved) { out.unit = k < 0.5 ? a.unit : sb.unit; out.unitO = k < 0.5 ? a.unitO * ko : sb.unitO * ki; }

@@ -5,9 +5,9 @@
    and every number says where it comes from. */
 import React from "react";
 import {AbsoluteFill, Img, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
-import {Stage01, UNITS7_X, PLACES_X, TOKP, ROOF_X} from "./Stage01";
+import {Stage01, UNITS7_X, PLACES_X, TOKP, BIG_AT} from "./Stage01";
 import {Scene, appear, leave, clamp, EASE} from "../ui";
-import {stateAt, project, TL1, LIFT, at, lineAt, PAUSED} from "./dir01";
+import {stateAt, project, TL1, LIFT, at, lineAt, PAUSED, STUDIO_TANK} from "./dir01";
 import {ROOMS, UNIT_AT, TANK_AT, YS, IDX} from "./home";
 import {setFont} from "../world/type3d";
 
@@ -154,25 +154,44 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
       </>;
     case "together":
       return <Track t={t} end={end} cues={[{t0: A("once", 0.3) - 0.2, title: "All of it, at once."}, {t0: A("every", 0.5) - 0.1, title: "Every room, all day, from one machine."}]} />;
-    case "vrf": {
-      const gz = A(["geezer", "geyser"], 0.25, 2), pay = A("pay", 0.1, 3);
-      const tags: [string, number][] = [["Two machines", A("machines", 0.4, 3)], ["Two bills", A("bills", 0.6, 3)], ["Separate warranties", A("warranties", 0.85, 3)]];
+    case "hard":
       return <>
-        <Track t={t} end={end} cues={[
-          {t0: 0.3, title: "Most premium homes do it the hard way.", sub: t > A("two", 0.9, 0) - 0.1 ? "Two systems." : " "},
-          {t0: A("vrf", 0.05, 1) - 0.1, title: <>A VRF cools your rooms, and {C_(HOT, "throws their heat outside")}.</>, sub: t > A("energy", 0.75, 1) - 0.1 ? "Energy you paid for." : " "},
-          {t0: gz - 0.4, title: "Then a geyser in every bathroom makes heat all over again."},
-          {t0: pay - 0.1, title: <>You {C_(HOT, "pay twice")}.</>, sub: <>{tags.map(([x, t0], i) => <span key={i} style={{opacity: appear(t, t0 - 0.1, 0.4)}}>{i ? " · " : ""}{x}</span>)}</>}]} />
-        <Pin cam={cam} p={[-1.0, -0.3, 0.6]} t={t} t0={A("vrf", 0.05, 1)} plain size={15}>VRF</Pin>
-        <Pin cam={cam} p={[1.75, -0.3, 0.2]} t={t} t0={gz} plain size={15}>Geysers</Pin>
+        <Track t={t} end={end} cues={[{t0: 0.3, title: "Most premium homes do it the hard way.", sub: t > A("two", 0.2) - 0.1 ? "With two systems." : " "}]} />
+        <Pin cam={cam} p={[-1.0, -0.3, 0.6]} t={t} t0={0.6} plain size={15}>VRF</Pin>
+        <Pin cam={cam} p={[1.75, -0.3, 0.2]} t={t} t0={A("two", 0.2)} plain size={15}>A geyser per bathroom</Pin>
+      </>;
+    case "vrfheat":
+      return <Track t={t} end={end} cues={[{t0: A("vrf", 0.05) - 0.1, title: <>A VRF cools your rooms, and {C_(HOT, "throws their heat outside")}.</>},
+        {t0: A("energy", 0.1) - 0.1, title: <>{C_(HOT, "Heat")} you already paid for.</>}]} />;
+    case "geysers":
+      return <Track t={t} end={end} cues={[{t0: A(["geezer", "geyser"], 0.2) - 0.3, title: "Then a geyser in every bathroom", sub: t > A("burns", 0.2) - 0.1 ? "burns more power, to make heat all over again." : " "}]} />;
+    case "twice": {
+      const items: [string, number][] = [["Two machines", A("machines", 0.3)], ["Two bills", A("bills", 0.5)], ["Separate warranties", A("warranties", 0.8)]];
+      const k0 = Math.min(appear(t, A("pay", 0.1) - 0.2, 0.5), leave(t, end + 0.3, 0.35));
+      return k0 > 0.002 ? <div style={{position: "absolute", left: 112, top: 214, fontFamily: FONT, opacity: k0}}>
+        <div style={{fontWeight: 700, fontSize: 62, lineHeight: 1.05, color: "#F5F5F7", letterSpacing: "-0.02em"}}>You {C_(HOT, "pay twice")}.</div>
+        <div style={{marginTop: 30}}>{items.map(([x, t0], i) => { const k = appear(t, t0 - 0.15, 0.4);
+          return <div key={i} style={{display: "flex", alignItems: "center", gap: 16, marginTop: i ? 18 : 0, opacity: k, transform: `translateX(${(1 - k) * -14}px)`}}>
+            <span style={{width: 10, height: 10, borderRadius: 99, background: HOT, flex: "none"}} />
+            <span style={{fontWeight: 600, fontSize: 30, color: "#E9ECEE"}}>{x}</span></div>; })}</div>
+      </div> : null;
+    }
+    case "capture": {
+      const cap = A("captures", 0.2), wat = A("water", 0.2, 0, 0), n = A(["570", "five"], 0.2, 0, 0);
+      return <>
+        <Track t={t} end={end} cues={[{t0: 0.3, title: <>AVITOR doesn't throw that {C_(HOT, "heat")} away.</>},
+          {t0: cap - 0.15, title: <>It {C_(HOT, "captures")} it, and puts it into your water.</>},
+          {t0: n - 0.3, title: <>Up to {C_(HOT, "570 liters")} of hot water, every hour.*</>, sub: "5 TR model, while it cools your home."}]} />
+        <Pin cam={cam} p={[STUDIO_TANK[0], 1.32, STUDIO_TANK[2]]} t={t} t0={wat} t1={n - 0.4} dot={HOT}>Hot-water tank</Pin>
+        <Foot t={t} t0={n + 0.3} t1={end}>*Hot water from the heat of cooling, while both run together. 570 L at 55 °C.</Foot>
       </>;
     }
     case "power": {
       const both = A("both", 0.3, 0), forty = A(["40", "forty"], 0.7, 0);
       return <>
         <Track t={t} end={end} cues={[{t0: 0.2, title: "AVITOR does both."}, {t0: forty - 0.1, title: <>With up to {C_(SAVE, "40% less power")}.*</>}]} />
-        <Pin cam={cam} p={[-1.3, -0.22, 0.6]} t={t} t0={0.4} plain size={15}>VRF + geysers</Pin>
-        <Pin cam={cam} p={[1.3, -0.22, 0.6]} t={t} t0={both} plain size={15}>AVITOR</Pin>
+        <Pin cam={cam} p={[-2.9, -0.25, 0.6]} t={t} t0={0.4} plain size={15}>VRF + geysers</Pin>
+        <Pin cam={cam} p={[2.8, -0.25, 0.6]} t={t} t0={both} plain size={15}>AVITOR</Pin>
         <Foot t={t} t0={forty + 0.3} t1={end}>*vs a separate AC and geysers doing the same work. Savings depend on how much cooling and hot water you use together.</Foot>
       </>;
     }
@@ -180,7 +199,7 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
       const four = A(["400", "four", "hundred"], 0.2), dr = A("drive", 0.5), free = A("free", 0.95);
       const km = Math.round(2800 * clamp((t - dr + 0.2) / 2.6) ** 0.8);
       return <>
-        <Track t={t} end={end} cues={[{t0: four - 0.3, title: <>Up to {C_(SAVE, "400 units")} saved, every month.*</>}, {t0: free - 0.1, title: <>{C_(SAVE, "For free.")}</>}]} />
+        <Track t={t} end={end} cues={[{t0: four - 0.6, title: <>In a home like this, AVITOR saves up to {C_(SAVE, "400 units")} every month!*</>}, {t0: free - 0.1, title: <>{C_(SAVE, "For free.")}</>}]} />
         <Panel t={t} t0={dr - 0.3} t1={end + 0.3} big={<>{C_(SAVE, km.toLocaleString("en-IN"))}<span style={{fontSize: 50}}> km</span></>} label="Mumbai to Delhi, and back" sub="in an electric car, on the power AVITOR saves" />
         <Foot t={t} t0={four} t1={end}>*Illustration: a home like this using about 1,000 kWh (units) a month on AC and geysers; up to 40% saved ≈ 400 kWh. An electric car covers about 7 km per kWh; Mumbai–Delhi is about 1,400 km by road.</Foot>
       </>;
@@ -223,27 +242,25 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
         <Pin cam={cam} p={[-0.3, 2.2 + st.officeY, -4.8]} t={t} t0={A("washrooms", 0.5, 1)} t1={end} dot={HOT}>Washrooms</Pin>
       </>;
     }
-    case "roof":
+    case "big":
       return <>
-        <Track t={t} end={end} cues={[{t0: A("bigger", 0.1) - 0.1, title: "Bigger buildings: bigger models."}, {t0: A("several", 0.6) - 0.1, title: "Or several, side by side, on the roof."}]} />
-        {ROOF_X.map((x, i) => <Pin key={i} cam={cam} p={[x + 0.45, 1.6, 0.2]} t={t} t0={A("several", 0.6) + 0.2 * i} plain size={14}>AVITOR</Pin>)}
+        <Track t={t} end={end} cues={[{t0: A("bigger", 0.1) - 0.1, title: "Bigger buildings, bigger machines."}, {t0: A("customised", 0.1) - 0.2, title: "Each one customised to fit the architecture."}]} />
+        <Pin cam={cam} p={[BIG_AT[0], BIG_AT[1] + 0.2, BIG_AT[2]]} t={t} t0={A("machines", 0.3)} t1={A("customised", 0.1) - 0.3}>AVITOR</Pin>
+        <Pin cam={cam} p={[-1.1, 2.45, 0.3]} t={t} t0={A("machines", 0.3) + 0.3} t1={A("customised", 0.1) - 0.3} dot={HOT}>One tank</Pin>
       </>;
     case "fits": {
       const t7 = lineAt(s, 1);
       const names = ["Flats", "Penthouses", "Row houses", "Bungalows", "Offices · clinics · shops"], ws = ["flats", "penthouses", "row", "bungalows", "offices"];
       return <>
         <Track t={t} end={end} cues={[{t0: A("flats", 0, 0) - 0.1, title: "Made for the way India lives, and works."}, {t0: t7 - 0.05, title: <>Seven models, {C_(COOL, "3 to 20 TR")}.</>, sub: "Sized to your home."}]} />
-        {names.map((n, i) => <Pin key={i} cam={cam} p={[PLACES_X[i], -0.35, 1.4]} t={t} t0={A(ws[i], 0.15 * i, 0)} t1={t7 - 0.4} plain size={15}>{n}</Pin>)}
+        {names.map((n, i) => { const t0 = A(ws[i], 0.15 * i, 0), t1 = i < 4 ? A(ws[i + 1], 0.15 * (i + 1), 0) - 0.35 : t7 - 0.4;
+          return <Pin key={i} cam={cam} p={[PLACES_X[i], -0.35, 1.4]} t={t} t0={t0 - 0.1} t1={t1} plain size={18}>{n}</Pin>; })}
         {UNITS7_X.map(([x], i) => <Pin key={i} cam={cam} p={[x, -0.16, 0.5]} t={t} t0={t7 + 0.15 * i + 0.3} plain size={13}>{[3, 5, 8, 10, 12, 16, 20][i]} TR</Pin>)}
       </>;
     }
     case "omt": {
-      const v2 = lineAt(s, 1);
-      const k = Math.min(appear(t, 0.5, 0.6), leave(t, v2 - 0.4, 0.35));
-      return <>
-        {k > 0.01 && <div style={{position: "absolute", top: 330, width: 1280, textAlign: "center", fontFamily: FONT, fontWeight: 500, fontSize: 38, color: "#F5F5F7", opacity: k}}>One more thing…</div>}
-        <Track t={t} end={end} cues={[{t0: v2 + 0.05, title: "No gas anywhere inside your home.", sub: t > A("only", 0.8, 1) - 0.1 ? C_("#8FE3FF", "Only water.") : " "}]} />
-      </>;
+      const v2 = lineAt(s, 0);
+      return <Track t={t} end={end} cues={[{t0: v2 + 0.05, title: "No gas anywhere inside your home.", sub: t > A("only", 0.8, 0) - 0.1 ? C_("#8FE3FF", "Only water.") : " "}]} />;
     }
     case "close": {
       const ch = A("changes", 0.3), dn = A(["doesnt", "doesn"], 0.75);
@@ -268,8 +285,8 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
 }
 
 const CHAPTERS: [string, string[]][] = [["INTRODUCING", ["intro", "basics"]], ["YOUR HOME", ["home", "yard", "pipes"]],
-  ["ROOM BY ROOM", ["bedroom", "liters", "bath", "kitchen", "floor", "together"]], ["THE HARD WAY", ["vrf"]], ["THE NUMBERS", ["power", "drive"]],
-  ["PEACE OF MIND", ["fault", "service"]], ["AT WORK", ["office", "roof"]], ["FITS EVERYWHERE", ["fits"]], ["ONE MORE THING", ["omt"]]];
+  ["ROOM BY ROOM", ["bedroom", "liters", "bath", "kitchen", "floor", "together"]], ["THE HARD WAY", ["hard", "vrfheat", "geysers", "twice"]], ["THE NUMBERS", ["capture", "power", "drive"]],
+  ["PEACE OF MIND", ["fault", "service"]], ["AT WORK", ["office", "big"]], ["FITS EVERYWHERE", ["fits"]], ["ONLY WATER", ["omt"]]];
 const SPANS = CHAPTERS.map(([label, n]) => ({label, a: sc[n[0]].start, b: sc[n[n.length - 1]].end}));
 const Timer: React.FC<{t: number}> = ({t}) => {
   const i = SPANS.findIndex((c) => t >= c.a && t < c.b);
