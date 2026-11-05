@@ -278,7 +278,7 @@ export function buildVenue(): Venue {
   // plinth, corridor, the yard
   base.add(slab(-9.25, -0.35, -10.2, 9.45, 0.0, 5.5, M.paint("#2A2C31", 0.85), 0.04));
   base.add(slab(-9.0, 0.0, -0.7, 9.0, 0.14, 0.7, new THREE.MeshStandardMaterial({map: rep(stone("#8F8A82"), 6, 0.5), roughness: 0.7})));
-  base.add(slab(-2.4, 0.0, -10.0, 9.25, 0.05, -5.3, new THREE.MeshStandardMaterial({map: rep(stone("#77736D"), 5, 2), roughness: 0.85})));
+  base.add(slab(-2.4, 0.0, -10.0, 9.25, 0.05, -5.3, new THREE.MeshStandardMaterial({map: rep(stone("#4E4B47"), 5, 2), roughness: 0.85})));
   const bw = M.render("#7E786F");
   base.add(slab(-2.4, 0, -10.2, 9.45, 1.6, -10.0, bw), slab(9.25, 0, -10.2, 9.45, 1.6, -5.3, bw));
   base.add(slab(-2.6, 0, -10.2, -2.4, 1.6, -5.3, bw));

@@ -100,21 +100,21 @@ function scene(s: Scene, lt: number): S {
       venueOn(st);
       const idx = s.name === "salon" ? [1] : s.name === "treat" ? [4] : [2, 6];
       const up = IN(lt, 0.2, 1.8);
-      idx.forEach((i) => { st.lift[i] = up; st.turn[i] = lerp(0, s.name === "gym" ? 0.55 : 0.7, smooth(clamp((lt - 0.6) / (end - 0.6)))) * up; });
+      idx.forEach((i) => { st.lift[i] = up; st.turn[i] = lerp(0, s.name === "gym" ? 0.55 : s.name === "treat" ? -0.55 : 0.7, smooth(clamp((lt - 0.6) / (end - 0.6)))) * up; });
       st.dimOthers = up;
       st.cool = [...ON7]; st.warm = [0, 0, 0, 1, 1, 0, 0]; st.water = [0, 1, 0, 0, 0, 0, 1];
       st.xray = 0.35; st.spineR = 1; st.localR = 1; st.yardR = 1; st.chillO = 0.8; st.hotO = 0.8;
       if (s.name === "salon") {
         const c = [-0.8, 4.0 + 1.1, 2.98 + 4.2];
-        st.cam = camLerp([c[0] + 6.5, c[1] + 4.6, c[2] + 8.5, c[0], c[1] - 0.2, c[2], 34], [c[0] + 3.2, c[1] + 4.0, c[2] + 9.8, c[0] + 0.1, c[1] - 0.3, c[2], 34], smooth(p));
+        st.cam = camLerp([c[0] + 6.0, c[1] + 7.5, c[2] + 9.0, c[0], c[1] - 0.9, c[2], 34], [c[0] + 3.0, c[1] + 7.2, c[2] + 10.0, c[0] + 0.1, c[1] - 0.9, c[2], 34], smooth(p));
         const n = W(["570", "five"], 0.0, 0);
         st.dimOthers = up * (1 - 0.0 * IN(lt, n, 1));
       } else if (s.name === "treat") {
         const c = [-3.9, 4.0 + 1.0, -2.975 + 5.2];
-        st.cam = camLerp([c[0] - 5.5, c[1] + 4.2, c[2] + 6.8, c[0], c[1] - 0.4, c[2], 34], [c[0] - 2.6, c[1] + 3.6, c[2] + 7.6, c[0], c[1] - 0.5, c[2], 34], smooth(p));
+        st.cam = camLerp([c[0] - 6.0, c[1] + 7.6, c[2] + 8.0, c[0], c[1] - 0.9, c[2], 34], [c[0] - 3.0, c[1] + 7.4, c[2] + 9.0, c[0], c[1] - 0.9, c[2], 34], smooth(p));
       } else {
         const c = [5.8, 5.0, 4.7];
-        st.cam = camLerp([c[0] + 7.5, c[1] + 6.5, c[2] + 9.5, c[0], c[1] - 0.6, c[2], 36], [c[0] + 4.0, c[1] + 5.8, c[2] + 11.0, c[0] - 0.4, c[1] - 0.6, c[2], 36], smooth(p));
+        st.cam = camLerp([c[0] + 8.0, c[1] + 9.5, c[2] + 11.0, c[0], c[1] - 1.0, c[2], 36], [c[0] + 4.5, c[1] + 9.0, c[2] + 12.5, c[0] - 0.4, c[1] - 1.0, c[2], 36], smooth(p));
       }
       break;
     }
@@ -163,7 +163,7 @@ function scene(s: Scene, lt: number): S {
       st.unitO = IN(lt, wa - 0.2, 1.0); st.unit = [0, 0, 0, 1, lerp(-0.4, 0.3, smooth(clamp((lt - wa) / (end - wa))))];
       st.sweep = lerp(-1, 1.6, clamp((lt - wa) / 2.4));
       const k = smooth(clamp((lt - wa + 0.6) / 1.2));
-      st.cam = camLerp([0, 1.2, 4.6, 0, 1.15, 0, 32], [1.1, 1.2, 4.3, 0, 0.7, 0, 30], k);
+      st.cam = camLerp([0.2, 1.2, 4.6, 0.2, 1.15, 0, 32], [1.1, 1.2, 4.3, 0, 0.7, 0, 30], k);
       break;
     }
     case "fits": {

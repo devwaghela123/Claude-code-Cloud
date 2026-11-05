@@ -1,7 +1,7 @@
 /* Film 02 v3 composition: the 3D stage + the type layer (Apple-style lines, pins on the world, numbers, end card, timers). */
 import React from "react";
 import {AbsoluteFill, Img, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
-import {Stage02, UNITS7_X, PLACES_X} from "./Stage02";
+import {Stage02, UNITS7_X, PLACES_X, TOKP} from "./Stage02";
 import {Scene, Line, Grad, G, wt, beat, appear, leave, clamp, EASE} from "../ui";
 import {stateAt, project, TL2, LIFT} from "./dir";
 import {ROOMS, UNIT_AT, TANK_AT, Y} from "./spa";
@@ -58,14 +58,13 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
       const items: [number, string, string, string, number][] = [[a, "16°", "Cool air, down to", COOL, 0], [b, "55°", "Hot water, up to", HOT, 1], [c, "30°", "Warm air, up to", "#FFD27A", 2]];
       return <>
         {items.map(([t0, n, lab, col, i]) => {
-          const ang = st.tokA + (i - 1) * 1.05;
-          const p = [Math.sin(ang) * 1.25, 1.0 + (i === 1 ? 0.55 : 0), 0.35 + Math.cos(ang) * 0.5];
+          const p = TOKP[i];
           const k = Math.min(appear(t, t0, 0.7), leave(t, off + 0.4, 0.6));
           if (k < 0.01) return null;
           const [x, y] = project(cam, p[0], p[1], p[2]);
           return <div key={i} style={{position: "absolute", left: x - 120, top: y - 24, width: 240, textAlign: "center", opacity: k, filter: `blur(${(1 - k) * 8}px)`}}>
             <div style={{fontFamily: "SF Pro Display", fontWeight: 700, fontSize: 34, color: col, letterSpacing: "-0.02em"}}>{n}</div>
-            <div style={{fontFamily: "SF Pro Display", fontWeight: 500, fontSize: 13, color: "#B8BDC6", marginTop: 34}}>{lab}</div>
+            <div style={{fontFamily: "SF Pro Display", fontWeight: 500, fontSize: 16, color: "#D5D9E0", marginTop: 78}}>{lab}</div>
           </div>;
         })}
         <Line t={t} t0={off - 0.1} t1={end + 0.3} y={70} size={46}>Outside. Running everything inside.</Line>

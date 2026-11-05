@@ -22,6 +22,7 @@ const TR = [3, 5, 8, 10, 12, 16, 20];
 export const UNITS7_X = (() => { const s = TR.map((t) => 0.5 + 0.7 * (t - 3) / 17); const gap = 0.35; const tot = s.reduce((a, b) => a + b, 0) + gap * 6;
   let x = -tot / 2; return s.map((v) => { const c = x + v / 2; x += v + gap; return [c, v]; }); })();
 export const PLACES_X = [-6.3, -2.2, 2.0, 6.0];
+export const TOKP = [[-1.45, 0.95, 0.35], [0, 1.95, 0.25], [1.45, 0.95, 0.35]];
 
 function buildWorld(scene: THREE.Scene) {
   const root = new THREE.Group(); scene.add(root);
@@ -110,7 +111,7 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
   w.city.set((0.55 + 0.45 * st.night) * dk, t);
   key.intensity = 1.3 * dk * xr * (1 - 0.35 * st.night); rim.intensity = 0.9 * dk;
   key.color.set("#FFEBD6").lerp(new THREE.Color("#BCCBEF"), st.night);
-  scene.environmentIntensity = 0.42 * dk * xr * (1 - 0.3 * st.night);
+  scene.environmentIntensity = 0.27 * dk * xr * (1 - 0.3 * st.night);
   key.target.position.set(st.cam[3], 0, st.cam[5]); key.position.set(st.cam[3] - 8, 15, st.cam[5] + 10); key.target.updateMatrixWorld();
 
   // ---- venue
@@ -170,9 +171,8 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
 
   // ---- tokens orbit the machine
   w.toks.forEach((k, i) => {
-    const a = st.tokA + (i - 1) * 1.05;
     const s = st.tokS[i];
-    k.g.position.set(Math.sin(a) * 1.25, 1.0 + (i === 1 ? 0.55 : 0) + 0.05 * Math.sin(t + i), 0.35 + Math.cos(a) * 0.5);
+    const P = TOKP[i]; k.g.position.set(P[0], P[1] + 0.05 * Math.sin(t * 0.8 + i * 2), P[2]);
     k.g.scale.setScalar(Math.max(0.001, s));
     k.g.lookAt(st.cam[0], st.cam[1], st.cam[2]);
     k.fade(st.tokO * clamp(s * 2) * dk);
@@ -193,7 +193,7 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
   w.dryers.forEach((d, i) => { const on = clamp(st.dryersK - i); d.fade(st.dryersO * (0.45 + 0.55 * on) * dk);
     d.glowMat.color.copy(C.green).multiplyScalar(0.2 + 2.2 * on); (d.halo.material as THREE.MeshBasicMaterial).opacity = on * st.dryersO * dk; });
   // ---- phone
-  w.phone.group.position.set(0, 1.15 + st.phoneY, 0); w.phone.group.rotation.set(-0.05, -0.18 + 0.05 * Math.sin(t * 0.6), 0.02);
+  w.phone.group.position.set(0.7, 1.15 + st.phoneY, 0); w.phone.group.rotation.set(-0.05, -0.18 + 0.05 * Math.sin(t * 0.6), 0.02);
   w.phone.fade(st.phoneO * dk); if (st.phoneO > 0.01) w.phone.draw(st.phoneS, st.press, t);
   // ---- places + seven models
   w.places.forEach((p, i) => { const k = st.placesO[i]; p.group.scale.set(1, Math.max(0.001, smooth(k)), 1); p.fade(clamp(k * 2) * dk); });

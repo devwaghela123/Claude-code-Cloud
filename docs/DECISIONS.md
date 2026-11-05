@@ -2,6 +2,13 @@
 
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
+## 2026-11-05
+- Film 02 v2 (AI stills + 2.5D camera moves) rejected: "you were supposed to render things, not show images" (Dev). Never present stills as footage again.
+- **Film 02 v3** = keynote style on the Remotion/three.js engine (rendered 3D + motion graphics), all-new assets; one ~2,000 sq ft spa shown whole, then room by room (lifted out, turned, put back), plumbing x-ray, AVITOR + tank in a back service yard, VRF + water heaters comparison, safe mode, one-tap app, seven models (Dev brief, Claude's structure). → `docs/films/02_spa_v3_keynote.md`
+- Equivalences: "at least 50 hair washes an hour" (570 L), "up to 5 hair dryers in a busy hour" (40% of ~25 kW); EV/phone-charge examples not used at spa scale (they read as fake) (Claude, maths in the script doc).
+- Hot-water tank drawn at 0.9 x AVITOR's height, never much smaller (Dev).
+- First full cut rendered at 720p30 to stay inside the $2.50 GPU/compute rule; 60 fps master on Dev's call (Claude).
+
 ## 2026-11-04
 - First full render `film01_final_001` (2:14, all 1,061 frames, ~$1.11 on L40S). Voice via the repo secret `XI_KEY` (added by Dev, verified 15:04 UTC: ElevenLabs **free tier**, ~3.9k of 10k characters left; one full voicing = ~1.5k). Free tier is non-commercial: upgrade before the film goes public (Dev to decide).
 - **Film 01 final script v7** (`docs/films/01_final_script.md`), from Dev's notes on test 001 + the 12 Oct deck: "you pay twice" opening, factual VRF negatives (gas in every ceiling, brazed joints, unseen leaks, repair inside the ceiling), the leak doubt answered, replacement (close the valves, swap the machine, keep the pipes), phone app with one-tap service, deck specifics (Dev + Claude).
