@@ -76,3 +76,5 @@ in shot 3; water in shots 6–7; a warm low chord under 12. Voice -16 LUFS, deli
   - Sound: generated (city, equal unit hum on both sides, the geyser ticking, water, a low chord). −16 LUFS, 48 kHz.
 - **The VRF jab, as built:** "it only cools", "gas in every ceiling" (bare brazed copper joints, no glow: gas is
   invisible), "not gas you can't" see. No shutdown claim.
+- **Delivered:** `film/out/drafts/film01_v10_1080p30.mp4` (2:03). Modal: $5.48 batch + $0.14 tests. One frame lost to a full disk (deck_crane f14) was blended from its neighbours.
+- **Open:** the brand line in v07 transcribes as "Avatar" with a small model (fine with the brand prompt), so check it by ear. The VRF and AVITOR ceilings share one camera on purpose. Steam in the shower and at the tap is faint.
