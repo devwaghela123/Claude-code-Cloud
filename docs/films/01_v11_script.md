@@ -65,3 +65,8 @@ recap); the words are ours.
 - **Make:**
   - Cycles 64 spp on Modal through one batch, about 4,000 frames, at most ~$6 (Dev's cap).
   - The motion graphics are drawn in the cut tool, with no old keynote assets.
+
+## As built (5 Nov)
+- 3:45, 1080p30, −16.3 LUFS, 48 kHz. Renders: 18 shots, 3,585 frames, 64 spp, Modal $4.29 (one batch, 15.7 min).
+- Voice: `film/tools/film01_v11_vo.py`. Two lines reworded so the brand never falls mid-sentence (it transcribed as "Avatar"): c12 "Water is different. A leak is a wet patch you can see." and c17 "The five-ton model makes…".
+- Open: the kitchen's floating cassette reads as a grey block; steam is faint; the high-rise model is a plain tower (its shaft louvres are too small to read).
