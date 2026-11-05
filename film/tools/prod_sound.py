@@ -30,7 +30,7 @@ def _bp_fft(x, f0, f1):
 
 def _env(n, a, r):
     e = np.ones(n)
-    na, nr = int(a * SR), int(r * SR)
+    na, nr = min(int(a * SR), n // 2), min(int(r * SR), n // 2)    # short events: attack and release share the length
     if na:
         e[:na] = np.sin(np.linspace(0, np.pi / 2, na)) ** 2
     if nr:
@@ -140,6 +140,8 @@ def build(total, events, voice, out_wav, pad_on=True, pad=None):
     fx = np.zeros((n, 2))
     for e in events:
         if e["k"] in ("hum", "water", "room"):
+            if e["t1"] - e["t"] < 0.05:
+                continue
             x = sfx(e["k"], e["t1"] - e["t"])
         else:
             x = sfx(e["k"])

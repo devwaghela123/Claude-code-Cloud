@@ -23,8 +23,8 @@ os.makedirs(out, exist_ok=True)
 voice = lily(key)
 durs = {}
 model = None
-for ln in J["lines"]:
-    k, text = ln["key"], ln["text"]
+LINES = [(ln["key"], ln["text"]) for ln in J.get("lines", [])] + [tuple(x) for sh in J.get("shots", []) for x in sh.get("say", [])]
+for k, text in LINES:
     mp3 = os.path.join(out, k + ".mp3")
     if not (os.path.exists(mp3) and os.path.getsize(mp3) > 2000):
         body = {"text": text, "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.12,

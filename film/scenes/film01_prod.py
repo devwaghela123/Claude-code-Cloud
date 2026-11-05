@@ -1073,6 +1073,11 @@ SHOTS = {
     # Film 02 hero: the machine leads the frame (unit in front, tank behind it), slow push, calm light
     "m_hero2": dict(v="studio", n=120, over=1.0, sky="dusk", look="studio2", dof=8.0,
                     cam=[(1, (4.9, 3.55, 1.35), (0.95, 2.05, 0.82), 42), (120, (4.0, 3.1, 1.15), (0.95, 2.05, 0.80), 42)]),
+    # Film 02: low lateral glide along the machine (one axis), and a slow orbit; same calm light as m_hero2
+    "m_glide2": dict(v="studio", n=150, over=1.0, sky="dusk", look="studio2", dof=6.0,
+                     cam=[(1, (3.95, 3.86, 0.60), (0.83, 2.38, 0.95), 50), (150, (4.45, 2.54, 0.60), (1.07, 1.72, 0.95), 50)]),
+    "m_orbit2": dict(v="studio", n=150, over=1.0, sky="dusk", look="studio2", dof=6.0,
+                     cam=_orbit((0.85, 1.55), 4.8, 1.25, (-24, -6, 12), (1, 75, 150), 45)),
     "m_ac": dict(v="vrf", n=120, over=1.0, sky="day", look="ledge", dof=4.0,
                  cam=[(1, (20.6, 9.45, 2.75), (17.85, 11.42, 1.55), 30), (120, (20.3, 9.85, 2.60), (17.85, 11.42, 1.55), 30)]),
     "p_geyser": dict(v="vrf", n=1, over=1.08, sky="dusk", look="interior", dof=3.5,

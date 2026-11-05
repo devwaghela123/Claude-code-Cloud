@@ -8,6 +8,7 @@ Job "shots": [{"kind": "plate", "plate": "ext", "dur": 4, "move": {"zoom": [1.0,
 """
 import glob
 import json
+import multiprocessing as mp
 import os
 import subprocess
 import sys
@@ -86,13 +87,29 @@ rng = np.random.default_rng(5)
 GRAIN = [cv2.GaussianBlur(rng.standard_normal((H, W)).astype(np.float32), (0, 0), 0.7)[..., None] * 0.010 for _ in range(3)]
 
 
+_yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
+VIG = (1 - 0.18 * (((_xx / W - 0.5) ** 2 + (_yy / H - 0.5) ** 2) * 2))[..., None]
+
+
 def finish(x, i):
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    v = 1 - 0.18 * (((xx / W - 0.5) ** 2 + (yy / H - 0.5) ** 2) * 2)
-    return np.clip(x * v[..., None] + GRAIN[(i // 2) % 3], 0, 1)
+    return np.clip(x * VIG + GRAIN[(i // 2) % 3], 0, 1)
+
+
+_WM = {}
+
+
+def wordmark(ww):
+    if ww not in _WM:
+        wm = Image.open(WORDMARK).convert("RGBA")
+        _WM[ww] = wm.resize((ww, int(wm.height * ww / wm.width)), Image.LANCZOS)
+    return _WM[ww].copy()
 
 
 def overlay(frame, items, t):
+    live = [it for it in items if ease((t - it["t0"]) / 0.6) * (1 - ease((t - it.get("t1", 1e9)) / 0.5)) > 0]
+    if not live:
+        return frame
+    items = live
     im = Image.fromarray((np.clip(frame, 0, 1) * 255).astype(np.uint8)).convert("RGBA")
     lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
     dr = ImageDraw.Draw(lay)
@@ -101,9 +118,8 @@ def overlay(frame, items, t):
         if a <= 0:
             continue
         if it.get("wordmark"):
-            wm = Image.open(WORDMARK).convert("RGBA")
             ww = it.get("w", 520)
-            wm = wm.resize((ww, int(wm.height * ww / wm.width)), Image.LANCZOS)
+            wm = wordmark(ww)
             wm.putalpha(Image.eval(wm.getchannel("A"), lambda q: int(q * a)))
             x = int(it.get("x", (W - ww) / 2))
             y = int(it.get("y", H - 260) + (1 - a) * 10)
@@ -114,9 +130,71 @@ def overlay(frame, items, t):
         sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
         ImageDraw.Draw(sh).text((x, y + 2), it["text"], font=f, fill=(0, 0, 0, int(110 * a)), anchor=it.get("anchor", "ls"))
         lay.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)))
-        dr.text((x, y), it["text"], font=f, fill=(255, 255, 255, int(255 * a)), anchor=it.get("anchor", "ls"))
+        dr.text((x, y), it["text"], font=f, fill=tuple(it.get("color", (255, 255, 255))) + (int(255 * a * it.get("alpha", 1.0)),),
+                anchor=it.get("anchor", "ls"))
     im.alpha_composite(lay)
     return np.asarray(im.convert("RGB")).astype(np.float32) / 255
+
+
+def shot_frame(ctx, s, tt, cache):
+    if s["kind"] == "plate":
+        if s["plate"] not in cache:
+            cache[s["plate"]] = load_plate(ctx["plates"], s["plate"])
+        img, dep = cache[s["plate"]]
+        f = parallax(img, dep, tt / s["dur"], s.get("move", {}))
+    else:
+        if s["prefix"] not in cache:
+            cache[s["prefix"]] = sorted(glob.glob(os.path.join(ctx["frames"], s["prefix"] + "_[0-9][0-9][0-9].png")))
+        fs = cache[s["prefix"]]
+        f0 = s.get("from", 0)
+        speed = min(1.0, (len(fs) - 1 - f0) / max(s["dur"] * FPS - 1, 1))   # a clip shorter than its shot plays slower
+        pos = min(f0 + tt * FPS * speed, len(fs) - 1)
+        j, w = int(pos), pos - int(pos)
+        f = cv2.cvtColor(cv2.imread(fs[j]), cv2.COLOR_BGR2RGB).astype(np.float32) / 255
+        if w > 0.02 and j + 1 < len(fs):
+            f2 = cv2.cvtColor(cv2.imread(fs[j + 1]), cv2.COLOR_BGR2RGB).astype(np.float32) / 255
+            f = f * (1 - w) + f2 * w
+        if f.shape[:2] != (H, W):
+            f = cv2.resize(f, (W, H), interpolation=cv2.INTER_AREA)
+    if s.get("dim"):                           # end card: the same world, darker and softer behind the type
+        f = cv2.GaussianBlur(f, (0, 0), s.get("blur", 0) or 0.01) * s["dim"]
+    fade = s.get("fade")                       # [in_s, out_s] from/to black (start and end of the film only)
+    if fade:
+        if fade[0]:
+            f = f * ease(tt / fade[0])
+        if fade[1]:
+            f = f * (1 - ease((tt - (s["dur"] - fade[1])) / fade[1]))
+    return grade(f)
+
+
+def render_shot(ctx, si):
+    """One shot to its own segment (shots render in parallel); a dissolve uses the previous shot's last frame."""
+    shots, J = ctx["shots"], ctx["J"]
+    s = shots[si]
+    cache = {}
+    n = int(round(s["dur"] * FPS))
+    i0 = int(round(s["start"] * FPS))
+    prev = None
+    if si > 0 and s.get("in", "dissolve") == "dissolve":
+        ps = shots[si - 1]
+        prev = shot_frame(ctx, ps, ps["dur"] - 1 / FPS, {})
+    seg = os.path.join(ctx["tmp"], f"seg_{si:03d}.mp4")
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+                          "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-g", "60", seg],
+                         stdin=subprocess.PIPE)
+    for k in range(n):
+        tt = k / FPS
+        f = shot_frame(ctx, s, tt, cache)
+        if prev is not None and k < 12:                         # 0.4 s dissolve
+            a = (k + 1) / 13
+            f = prev * (1 - a) + f * a
+        g = finish(f, i0 + k)
+        g = overlay(g, J.get("type", []), s["start"] + tt)
+        p.stdin.write((g * 255).astype(np.uint8).tobytes())
+    p.stdin.close()
+    p.wait()
+    print(f"shot {si} done ({n} frames)", flush=True)
+    return seg
 
 
 def main():
@@ -125,42 +203,37 @@ def main():
     vo = None if vo in ("-", "") or not os.path.isdir(vo) else vo
     durs = json.load(open(os.path.join(vo, "vo.json")))["durations"] if vo and os.path.exists(os.path.join(vo, "vo.json")) else {}
     shots, t = [], 0.0
-    for s in J["shots"]:
-        shots.append(dict(s, start=t))
+    J.setdefault("lines", [])
+    J.setdefault("type", [])
+    J.setdefault("sfx", [])
+    for s in J["shots"]:                         # a shot with "say" lasts as long as its lines, plus lead and tail
+        s = dict(s, start=t)
+        if "say" in s:
+            c = s.get("lead", 0.8)
+            for k, (key, text) in enumerate(s["say"]):
+                J["lines"].append({"key": key, "text": text, "at": t + c, "gap": 0})
+                c += durs.get(key, len(text.split()) / 2.4) + s.get("gap", 0.45)
+            c -= s.get("gap", 0.45)
+            s["dur"] = round(max(s.get("dur", 0), c + s.get("tail", 1.2)) * FPS) / FPS
+        for it in s.get("type", []):
+            J["type"].append(dict(it, t0=t + it["t0"], t1=t + it.get("t1", s["dur"] - 0.3)))
+        for e in s.get("sfx", []):
+            e = dict(e, t=t + e.get("t", 0))
+            if "t1" in e or e["k"] in ("hum", "water", "room"):
+                e["t1"] = t + (s["dur"] if e.get("t1", "end") == "end" else min(e["t1"], s["dur"]))
+            J["sfx"].append(e)
+        shots.append(s)
         t += s["dur"]
     total = t
+    print(f"timeline {total:.1f}s: " + " | ".join(f"{s.get('plate', s.get('prefix'))} {s['dur']:.1f}" for s in shots))
     tmp = tempfile.mkdtemp()
+    ctx = dict(J=J, plates=plates, frames=frames, shots=shots, tmp=tmp)
+    with mp.get_context("fork").Pool(min(os.cpu_count() or 2, 6)) as pool:
+        segs = pool.starmap(render_shot, [(ctx, si) for si in range(len(shots))])
+    lst = os.path.join(tmp, "list.txt")
+    open(lst, "w").write("".join(f"file '{x}'\n" for x in segs))
     pic = os.path.join(tmp, "pic.mp4")
-    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-                          "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", pic], stdin=subprocess.PIPE)
-    cache = {}
-    prev, i = None, 0
-    for si, s in enumerate(shots):
-        n = int(round(s["dur"] * FPS))
-        for k in range(n):
-            tt = k / FPS
-            if s["kind"] == "plate":
-                if s["plate"] not in cache:
-                    cache[s["plate"]] = load_plate(plates, s["plate"])
-                img, dep = cache[s["plate"]]
-                f = parallax(img, dep, tt / s["dur"], s.get("move", {}))
-            else:
-                fs = sorted(glob.glob(os.path.join(frames, s["prefix"] + "_[0-9][0-9][0-9].png")))
-                j = min(int(tt * FPS) + s.get("from", 0), len(fs) - 1)
-                f = cv2.cvtColor(cv2.imread(fs[j]), cv2.COLOR_BGR2RGB).astype(np.float32) / 255
-                if f.shape[:2] != (H, W):
-                    f = cv2.resize(f, (W, H), interpolation=cv2.INTER_AREA)
-            f = grade(f)
-            if prev is not None and k < 12 and si > 0 and s.get("in", "dissolve") == "dissolve":   # 0.4 s dissolve
-                a = (k + 1) / 13
-                f = prev * (1 - a) + f * a
-            g = finish(f, i)
-            g = overlay(g, J.get("type", []), s["start"] + tt)
-            p.stdin.write((g * 255).astype(np.uint8).tobytes())
-            i += 1
-        prev = f
-    p.stdin.close()
-    p.wait()
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", pic], check=True)
     voice, free = [], 0.0
     for ln in J.get("lines", []):              # "at" is the earliest start; a line never talks over the one before
         wav = os.path.join(vo, ln["key"] + ".wav") if vo else ""
@@ -173,6 +246,15 @@ def main():
     SND.build(total, J.get("sfx", []), voice, track, pad=False)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", pic, "-i", track, "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
                     "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
+    mb = os.path.getsize(out) / 1e6
+    if mb > 92:                                 # GitHub's 100 MB file limit: two-pass to a size that fits
+        kbps = int(88e6 * 8 / total / 1000) - 200
+        fin = out + ".tmp.mp4"
+        base = ["ffmpeg", "-y", "-v", "error", "-i", out, "-c:v", "libx264", "-preset", "slow", "-b:v", f"{kbps}k", "-pix_fmt", "yuv420p"]
+        subprocess.run(base + ["-pass", "1", "-passlogfile", os.path.join(tmp, "p"), "-an", "-f", "mp4", os.devnull], check=True)
+        subprocess.run(base + ["-pass", "2", "-passlogfile", os.path.join(tmp, "p"), "-c:a", "copy", "-movflags", "+faststart", fin], check=True)
+        os.replace(fin, out)
+        print(f"re-encoded {mb:.0f} MB to {os.path.getsize(out) / 1e6:.0f} MB at {kbps} kbps")
     print(f"DONE {out} {total:.1f}s voice lines {len(voice)}")
 
 
