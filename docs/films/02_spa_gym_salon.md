@@ -70,3 +70,13 @@ room tone, water, hum, one swell; one grade and grain over all. Shots: exterior 
 - Warranty line: "on the outdoor unit" (TASTE). 40% footnote: "*vs separate AC and water heaters. Savings depend on
   how much cooling and hot water you use together."
 - Shot lengths follow the real voice lengths (lead + lines + tail), with quiet beats so it lands near 3:00.
+
+## Inspection of full cut v1 (2:47, $0.62) → fixed in v2 (`f02_full_002.json`)
+- BLOCKER picture vs words: rooftop plate showed round white water tanks under "Air conditioners that cool your
+  rooms…" → new prompt (row of box condensers with fan grilles + water heater tanks), 4 seeds, tanks/domes negated.
+- Shower plate showed one shower, a bathtub and a vanity under "about ten hot showers" → row of eight shower bays.
+- Taste: depth moves bent straight lines (wavy window mullions, "AI morph") → depth smoothed to its broad layout,
+  near/far difference cut (worst-case bend 194 px → 7 px), exterior push 1.16 → 1.10.
+- Corridor plate had a blue carpet runner → the travertine seed.
+- Length 2:47 → quiet beats lengthened to ~3:00 (no extra words).
+- Cut moved to Modal CPUs (one container per shot); the runner took 38 min for v1.
