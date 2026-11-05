@@ -5,6 +5,7 @@ import {Timer} from "./Timer";
 import {Machine} from "./Machine";
 import timeline from "./timeline.json";
 import {Film02, F02_TOTAL} from "./f02/Film02";
+import {Recap02} from "./f02/Recap02";
 
 export const FPS = 60;
 export const Root: React.FC = () => (
@@ -12,6 +13,7 @@ export const Root: React.FC = () => (
     <Composition id="Keynote" component={Keynote} durationInFrames={Math.ceil(timeline.total * FPS)} fps={FPS} width={1280} height={720} />
     <Composition id="Timer" component={Timer} durationInFrames={Math.ceil(timeline.total * FPS)} fps={FPS} width={140} height={140} />
     <Composition id="Film02" component={Film02} durationInFrames={Math.ceil(F02_TOTAL * 30)} fps={30} width={1280} height={720} />
+    <Composition id="Recap02" component={Recap02} durationInFrames={300} fps={30} width={1280} height={720} />
     <Composition id="Machine" component={Machine} durationInFrames={900} fps={30} width={1920} height={1080} />
   </>
 );

@@ -17,7 +17,7 @@ import {buildAvitor, buildTank, buildVRF, buildHeater, buildTreadmill, buildPhon
 import {flowPipe} from "../world/fx";
 import {tube, plumb} from "../world/kit";
 import {buildVenue, ROOMS, TANK_AT} from "./spa";
-import {stateAt, S, LIFT, STUDIO_UNIT, STUDIO_TANK} from "./dir";
+import {stateAt, recapState, S, LIFT, STUDIO_UNIT, STUDIO_TANK} from "./dir";
 
 const WATER = new THREE.Color("#5FD3FF");
 const TR = [3, 5, 8, 10, 12, 16, 20];
@@ -228,7 +228,7 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
   w.units7.forEach((u, i) => { const k = st.units7[i]; u.group.position.y = -0.5 * (1 - k); u.fade(k * dk); u.fan.rotation.z = -t * 9; });
 }
 
-function World({t}: {t: number}) {
+function World({t, recap}: {t: number; recap?: boolean}) {
   const gl = useThree((s) => s.gl), scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const rig = useMemo(() => {
@@ -243,7 +243,7 @@ function World({t}: {t: number}) {
     scene.add(key, key.target, rim, new THREE.AmbientLight("#ffffff", 0.06));
     return {w: buildWorld(scene), key, rim};
   }, [gl, scene]);
-  const {st} = stateAt(t);
+  const st = recap ? recapState(t) : stateAt(t).st;
   apply(rig.w, st, t, rig.key, rig.rim, scene);
   camera.position.set(st.cam[0], st.cam[1], st.cam[2]); camera.fov = st.cam[6]; camera.near = 0.1; camera.far = 300;
   camera.lookAt(st.cam[3], st.cam[4], st.cam[5]); camera.updateProjectionMatrix();
@@ -308,10 +308,10 @@ function Post() {
   return null;
 }
 
-export const Stage02: React.FC<{t: number}> = ({t}) => (
+export const Stage02: React.FC<{t: number; recap?: boolean}> = ({t, recap}) => (
   <ThreeCanvas width={1280} height={720} gl={{antialias: true, alpha: false, powerPreference: "high-performance"}} style={{position: "absolute", inset: 0}}>
     <color attach="background" args={["#000000"]} />
-    <World t={t} />
+    <World t={t} recap={recap} />
     <Post />
   </ThreeCanvas>
 );

@@ -258,6 +258,15 @@ function mix(a: any, b: any, k: number): any {
 /* stage objects never crossfade into each other: the old one is gone before the new one arrives */
 const SEQ = ["vrfO", "heatersO", "vent", "barsO", "millO", "phoneO", "placesO", "units7", "tokO", "loopO"];
 const BLEND = 1.4;
+/* the 10 s recap: AVITOR and its tank centre stage, the camera drifting in slowly; everything else is type */
+export function recapState(t: number): S {
+  const st: S = JSON.parse(JSON.stringify(BASE));
+  const k = smooth(clamp(t / 10));
+  st.unitO = clamp(t / 0.8); st.unit = [...STUDIO_UNIT];
+  st.tankO = st.unitO; st.tank = [...STUDIO_TANK]; st.fill = 0.85; st.loopO = st.unitO;
+  st.cam = camLerp([-0.75, 1.35, 6.6, -0.75, 0.85, 0, 32], [-0.6, 1.3, 6.1, -0.75, 0.85, 0, 32], k);
+  return st;
+}
 export function stateAt(t: number): {st: S; s: Scene; lt: number} {
   const sc = TL2.scenes;
   const i = Math.max(0, sc.findIndex((x) => t >= x.start && t < x.end));
