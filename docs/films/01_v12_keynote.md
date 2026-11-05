@@ -29,3 +29,17 @@ office floor → roof bank → house types + seven models → one more thing (no
 - Safe mode: paused room greyed (dark veil inside its walls), its blue loop stops, others keep running.
 - Slop check: no glow-everything, no box city, no stock icons, no slide transitions; objects never morph (crossfade rule).
 - Weakness: the house types and seven-models beats are still the most "diagram"-like; the office floor is generic.
+
+## v13 (Dev on v12: "definitely good", but too much repeated from Film 02; car bad; comparison merged)
+- Comparison split into four scenes: hard way → VRF throws heat out → geysers make it again → "You pay twice" with
+  left-aligned pointers (two machines, two bills, separate warranties).
+- New "capture" scene: the plume a normal outdoor unit throws upward is drawn back into AVITOR, into the tank;
+  then "up to 570 liters an hour, 5 TR, while it cools your home" (footnoted).
+- Power: VRF + geysers on two heavy feeds vs AVITOR on one lighter feed (Film 02's bars dropped).
+- Drive: Dev's Tesla model, 559k → 50k triangles (gltfpack), SketchUp back-face shells removed, wheels rolling on their
+  real axles; the car is already moving, the road streams past, it runs ahead on "For free". New line:
+  "In a home like this, Avitor saves up to 400 units of electricity every month! …".
+- Roof bank of three machines removed (Dev: one big tank, not several): one bigger AVITOR, one bigger tank,
+  a louvre screen rises: "Each one customised to fit the architecture."
+- Building types: a tracking shot in three stops along the street instead of a line-up; "One more thing" dropped.
+- Render: only the changed ranges (3578–5358, 6237–7835); first half and safe mode/app reused from v12.
