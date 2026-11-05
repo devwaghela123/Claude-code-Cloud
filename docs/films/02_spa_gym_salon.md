@@ -49,3 +49,10 @@ asset libraries have no premium spa, salon or gym furniture, so a primitive-buil
 Switch: photoreal stills of the spaces (consistent art direction), moved with depth-based 2.5D camera moves (no AI
 morphing), our accurate Blender AVITOR for every product shot, type and sound composited. Needs Dev's choice of image
 source and the ElevenLabs upgrade.
+
+## Proof 2 (5 Nov): 10-second test, `render/film02/f02_test_001.json`
+Dev: images from anywhere, only through GitHub. Pipeline (`.github/workflows/film02.yml`): photoreal plates from
+RealVisXL v4 (OpenRAIL++, commercial use allowed) + Depth-Anything-V2 depth on a Modal L40S; 2.5D eased moves (zoom or
+one-axis glide, near layers move more); the AVITOR hero from our Blender model (`m_hero2`, warm key + cool rim); Lily;
+room tone, water, hum, one swell; one grade and grain over all. Shots: exterior push 3.6 s · lounge glide 3.4 s · hero
+3.4 s, hard cuts on the voice. Worst case ~$0.70. Plates, frames and voice are cached on Modal for the full cut.
