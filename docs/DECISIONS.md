@@ -53,3 +53,10 @@ One line per decision, newest first. Who decided in brackets. Details live in th
 - 2026-11-02 · Sales brochure: "Compact Hydronic System" moved off the cover to under the TR grid on the back; far-left pointer now "No gas, only water inside your home"; heated-floor photo regraded with `--warm --pipes` so the pipes read (Dev).
 - 2026-11-02 · Sales brochure: "Patent applied for the design and the control method." removed completely (Dev).
 - 2026-11-04 · Business card: Jayesh's card name is "Jayessh Dharamshi"; email and QR stay jayesh@ / contacts-page …/jayesh (Dev).
+- 2026-11-05 · Film 01 engineering answers (Dev + closest logical reading of the docs):
+  1. Factory-charged and sealed: treat as yes. The refrigerant circuit is sealed inside the outdoor unit (patent; BOM charge
+     5 kg R407C; the install pack's packaged chiller has no gas steps on site). On screen only: "The gas stays inside the machine."
+  2. Pipes: copper and UPVC (Dev). No sizes on screen.
+  3. Hot-water return loop: the consultant drawing has a hot-water supply + return, so show both lines; don't claim "instant hot water".
+  4. Fitting onto existing VRF pipe routes: NOT claimed (team still working on it) (Dev).
+  5. Several units side by side: yes, but bigger loads use the higher-TR models first (Dev).
