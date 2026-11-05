@@ -1,0 +1,41 @@
+timeline 167.0s: ext_11 16.0 | roof 19.0 | m_hero2_studio 12.5 | m_glide2_studio 9.0 | treat 6.5 | lounge 7.5 | gym 6.0 | salon 6.5 | corridor 8.5 | shower 16.0 | m_orbit2_studio 14.5 | treat_23 9.0 | recep 11.0 | ext_23 14.0 | ext_37 11.0
+shot 0 done (480 frames)
+shot 2 done (375 frames)
+shot 3 done (270 frames)
+shot 4 done (195 frames)
+shot 1 done (570 frames)
+shot 5 done (225 frames)
+shot 6 done (180 frames)
+shot 7 done (195 frames)
+shot 8 done (255 frames)
+shot 9 done (480 frames)
+shot 10 done (435 frames)
+shot 11 done (270 frames)
+shot 12 done (330 frames)
+shot 13 done (420 frames)
+shot 14 done (330 frames)
+line a01 at 1.40s, ends 4.15s
+line a02 at 4.60s, ends 8.95s
+line a04 at 9.40s, ends 11.63s
+line b01 at 16.90s, ends 19.25s
+line b02 at 19.70s, ends 23.69s
+line b03 at 24.14s, ends 28.46s
+line a03 at 36.20s, ends 38.94s
+line c02 at 39.39s, ends 44.55s
+line d01 at 48.30s, ends 50.15s
+line e01 at 57.10s, ends 58.54s
+line e02 at 63.50s, ends 66.79s
+line e03 at 71.00s, ends 73.35s
+line e04 at 76.80s, ends 79.64s
+line e05 at 83.50s, ends 87.22s
+line f01 at 92.50s, ends 97.79s
+line f02 at 98.24s, ends 100.91s
+line g01 at 108.50s, ends 115.85s
+line h01 at 123.00s, ends 126.19s
+line i01 at 131.80s, ends 139.52s
+line j01 at 143.00s, ends 145.80s
+line j02 at 146.25s, ends 149.29s
+line j03 at 149.74s, ends 153.21s
+line k01 at 157.40s, ends 160.18s
+re-encoded 108 MB to 88 MB at 4015 kbps
+DONE render/results/film02/f02_full_001/f02_full_001.mp4 167.0s voice lines 23
