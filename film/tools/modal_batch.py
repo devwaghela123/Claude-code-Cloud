@@ -56,11 +56,13 @@ def render_chunk(blend: str, frames: list, samples: int) -> list:
     sc.render.use_persistent_data = True
     if samples:
         sc.cycles.samples = samples
+    sc.render.image_settings.file_format = "JPEG"           # ~0.6 MB a 1080p frame at q95 instead of ~3 MB as PNG
+    sc.render.image_settings.quality = 95
     out = []
     for f in frames:
         t = time.time()
         sc.frame_set(f)
-        path = f"/tmp/f{f:04d}.png"
+        path = f"/tmp/f{f:04d}.jpg"
         sc.render.filepath = path
         bpy.ops.render.render(write_still=True)
         out.append((f, open(path, "rb").read(), round(time.time() - t, 1)))
@@ -87,7 +89,7 @@ def main(jobs: str, samples: int = 64, chunk: int = 30):
     per_shot = []
     for j in plan:
         os.makedirs(j["outdir"], exist_ok=True)
-        todo = [f for f in _parse(j["frames"]) if not os.path.exists(f"{j['outdir']}/f{f:04d}.png")]
+        todo = [f for f in _parse(j["frames"]) if not any(os.path.exists(f"{j['outdir']}/f{f:04d}.{x}") for x in ("jpg", "png"))]
         per_shot.append([(j["blend"], todo[i:i + chunk], j["outdir"]) for i in range(0, len(todo), chunk)])
     calls = []
     while any(per_shot):                         # interleave shots so no container waits on one long shot
@@ -99,7 +101,7 @@ def main(jobs: str, samples: int = 64, chunk: int = 30):
     outdirs = {c[0]: c[2] for c in calls}
     for result, call in zip(render_chunk.starmap([(c[0], c[1], samples) for c in calls], order_outputs=True), calls):
         for f, png, secs in result:
-            open(f"{call[2]}/f{f:04d}.png", "wb").write(png)
+            open(f"{call[2]}/f{f:04d}.jpg", "wb").write(png)
             total += secs
             done += 1
         print(f"chunk {call[0]} {call[1][0]}-{call[1][-1]} ok · {done} frames · {time.time() - t0:.0f}s", flush=True)

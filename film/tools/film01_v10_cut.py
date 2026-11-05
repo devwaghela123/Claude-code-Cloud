@@ -153,7 +153,8 @@ def end_card(bg, f):
 def frame_of(name, src):
     if name == "floor":
         return Image.open(f"{FLOOR}/f{src:04d}.png").convert("RGB")
-    return Image.open(f"{ROOT}/{name}/f{src:04d}.png").convert("RGB")
+    p = f"{ROOT}/{name}/f{src:04d}"
+    return Image.open(p + ".jpg" if os.path.exists(p + ".jpg") else p + ".png").convert("RGB")
 
 
 def main():
