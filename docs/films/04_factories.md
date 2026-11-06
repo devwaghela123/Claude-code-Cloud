@@ -27,3 +27,10 @@ steel/cement/glass are not for us (thermal: white-hot) · 19 safe mode, team not
 - Gas wording: "the gas never leaves the machine" (MACHINE §7). No "no gas work on site".
 - Type: one title at a time, kicker in safety yellow, left-aligned pointer blocks on a scrim; spot readings only in thermal.
 - Weakness: the estate sheds and heavy plants are simple; the process line is generic (not one specific industry).
+
+## v2, queued (Dev 6 Nov; apply only after Dev has seen v1)
+- All-India, not Maharashtra: "at around ₹7 a unit" (HT industrial energy charges sit ~₹5–7.5 by state: MH ₹7.11/kVAh,
+  TN ~₹7.5, Haryana ₹6.55–6.95, WB ₹6–7, Punjab ₹5.25–5.5, Gujarat ₹4.3 + demand/fuel adders), shown as "~₹7", savings "~₹85,000".
+- Machine explained for a layman first, owner second, with time to take it in: a fridge beat (cold inside, warm back
+  — in thermal), then "AVITOR does the same at factory scale, but puts the warm side into water", then the three parts
+  (cold side, compressor = a pump for heat, hot side) one per beat, slower; jargon only after the picture.
