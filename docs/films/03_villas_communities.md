@@ -71,3 +71,15 @@ to 40 °C ≈ 1,140 L ÷ ≈ 180 L per bath ≈ 6; EV: ≈ 10 kWh saved per full
 sixty"; 8 kW of geysers: `materials/09_bom_and_loads/4BHK_electrical_load.xlsx` (4 geysers, 8 kW); 600 vs 100: illustration,
 one VRF + 4 geysers + a pool heater per villa (footnoted). Township = one AVITOR per home (flats in the shaft) + the
 clubhouse; never one plant for the township. "Costs nothing extra" = only while cooling and hot water run together.
+
+## Build notes (6 Nov)
+- Dev on the concept frames: villa interior read hollow, the land was a grey void, townships looked like stacked
+  containers. Fixed: lived-in interior (stair, living with TV wall and curtains, pooja niche, kitchen, ground-floor
+  bedroom 4, three bedrooms upstairs with wardrobes and lamps), real land (lawn, beds, compound wall and gate, car porch,
+  street, neighbours), community villas rebuilt (L-plans, set-back first floors, balconies, tile roofs or roof terraces with
+  pergolas, walls, gates, porches), row houses with tile roofs, towers with an AVITOR per flat in the shaft.
+- Villa is a **4 BHK** (the common gated-villa type; research `docs/research/2026-11-06_india_villas_townships.md`); t04/t05 re-voiced.
+- **Pool beat (Dev):** the usual way, every pool or jacuzzi needs its own grey heat pump outside (drawn ≈ 2/3 of AVITOR,
+  vents, its own pipes), heating only; AVITOR connects straight to the pool, warm in winter and **cooled at the peak of
+  summer**. Flag: pool cooling is Dev's statement, not in the deck/patent; confirm with engineering before public use.
+- Render `render/film03/f03_001.json`: 4:02, 720p30.
