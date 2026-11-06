@@ -2,6 +2,12 @@
 
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
+## 2026-11-06
+- Modal check (07:11 UTC): this month $43.96 metered, $30 free credits used up, $13.45 billed; last month $25.15 metered, all
+  covered by credits. The workspace was disabled at ~06:59 UTC mid-render (spend limit or billing). Real render costs: 720p
+  Remotion film ≈ $3.3, 1080p ≈ $10+; today's failed/cancelled runs cost ≈ $10 (OOM run $1.28, cancelled 1080p $3.90,
+  1080p cut off by the disable $4.88). Estimates must use the billing report, not guesses (Claude).
+
 ## 2026-11-05
 - Film 02 v2 (AI stills + 2.5D camera moves) rejected: "you were supposed to render things, not show images" (Dev). Never present stills as footage again.
 - **Film 02 v3** = keynote style on the Remotion/three.js engine (rendered 3D + motion graphics), all-new assets; one ~2,000 sq ft spa shown whole, then room by room (lifted out, turned, put back), plumbing x-ray, AVITOR + tank in a back service yard, VRF + water heaters comparison, safe mode, one-tap app, seven models (Dev brief, Claude's structure). → `docs/films/02_spa_v3_keynote.md`
