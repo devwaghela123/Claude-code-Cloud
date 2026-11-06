@@ -18,8 +18,8 @@ import {C, M, box, cyl, radial, prepFade, clamp, lerp, glow} from "../world/kit"
 import {particles, hash} from "../world/fx";
 import {buildAvitor, buildTank} from "../f02/gear";
 import {buildTesla, evCarReady} from "../f01/gear01";
-import {buildHero, buildChiller, buildBoilerHouse, buildCycle, buildMeter, buildGenset, buildEstate, setHeat, YARD} from "./plant";
-import {stateAt, S, STUDIO, ESTATE_Z, METER_AT, GENSET_AT, CAR_AT, MODELS7} from "./dir04";
+import {buildHero, buildChiller, buildBoilerHouse, buildCycle, buildMeter, buildGenset, buildEstate, buildFridge, buildIdea, setHeat, YARD} from "./plant";
+import {stateAt, S, STUDIO, ESTATE_Z, METER_AT, GENSET_AT, CAR_AT, MODELS7, FRIDGE_AT} from "./dir04";
 
 export const THERMAL = {k: 0, t: 0};
 const lit = (c: string, k = 1) => new THREE.MeshBasicMaterial({color: new THREE.Color(c).multiplyScalar(k), toneMapped: false});
@@ -61,6 +61,9 @@ function buildWorld(scene: THREE.Scene) {
   const meter = buildMeter(); meter.group.position.set(METER_AT[0], 0, METER_AT[2]); root.add(meter.group);
   const genset = buildGenset(); genset.group.position.set(GENSET_AT[0], 0, GENSET_AT[2]); genset.group.rotation.y = -0.3; root.add(genset.group);
   const car = buildTesla({clean: true}); car.group.position.set(CAR_AT[0], 0, CAR_AT[2]); car.group.rotation.y = 0.35; root.add(car.group); setHeat(car.group, 0.4);
+  // ---- the fridge and the studio "idea"
+  const fridge = buildFridge(); fridge.group.position.set(FRIDGE_AT[0], 0, FRIDGE_AT[2]); fridge.group.rotation.y = 0.0; root.add(fridge.group);
+  const idea = buildIdea(STUDIO); root.add(idea.group);
   // ---- the estate
   const estate = buildEstate(); estate.group.position.set(0, 0, ESTATE_Z); root.add(estate.group);
   // every mesh keeps its nearest heat (for the thermal pass)
@@ -70,7 +73,7 @@ function buildWorld(scene: THREE.Scene) {
   const cutMats: {m: any; base: number}[] = [];
   [hero.shed.roof, hero.shed.front, hero.office].forEach((g) => g.traverse((o) => { const m = (o as THREE.Mesh).material as any;
     if (m && !cutMats.find((e) => e.m === m)) cutMats.push({m, base: m.opacity ?? 1}); }));
-  return {cutMats, root, floor, sky, skyMat, lights, hero, chiller, boiler, unit, tank, rings, yardLamp, officeLamp, insideLamps, cycle, models, meter, genset, car, estate};
+  return {fridge, idea, cutMats, root, floor, sky, skyMat, lights, hero, chiller, boiler, unit, tank, rings, yardLamp, officeLamp, insideLamps, cycle, models, meter, genset, car, estate};
 }
 type World = ReturnType<typeof buildWorld>;
 const heat = (o: THREE.Object3D, h: number) => o.traverse((c) => { (c as any).userData.h0 = h; });
@@ -122,6 +125,10 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, rim: THR
   // ---- meter, genset, car, estate
   w.meter.fade(st.meterO * dk); w.genset.fade(st.gensetO * dk); w.car.fade(st.carO * dk);
   w.estate.fade(st.estateO * dk); w.estate.heavyFade(st.heavyO * st.estateO * dk);
+  w.estate.units.forEach((u, i) => { u.led.color.copy(C.green).multiplyScalar(1.2 + 2.2 * st.ledsO * (0.75 + 0.25 * Math.sin(t * 2 + i))); u.fan.rotation.z = -t * 8; });
+  w.fridge.fade(st.fridgeO * dk);
+  w.idea.fade(st.ideaO * dk); w.idea.flows.forEach((f) => f.set({o: st.ideaF * st.ideaO * dk, t, speed: 1.0}));
+  heat(w.idea.vessel, st.procHeat); if (st.ideaO > 0.01) heat(w.tank.group, st.hotHeat);
 }
 
 function World({t}: {t: number}) {
@@ -162,6 +169,7 @@ const thermMat = new THREE.ShaderMaterial({
   side: THREE.DoubleSide,
 });
 const thermRT = new THREE.WebGLRenderTarget(1280, 720, {samples: 4});
+let thermSized = false;
 let hooked = false;
 function hookThermal(root: THREE.Object3D) {
   root.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return;
@@ -172,7 +180,7 @@ function hookThermal(root: THREE.Object3D) {
 function renderThermal(r: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera) {
   const hidden: THREE.Object3D[] = [];
   scene.traverse((o) => { const m = (o as THREE.Mesh).material as any;
-    if (o.visible && ((o as THREE.Points).isPoints || (o as any).isLine || (o as any).isLineSegments || (m && (m.blending === THREE.AdditiveBlending || (m.transparent && m.opacity < 0.05))))) { hidden.push(o); o.visible = false; } });
+    if (o.visible && ((o as THREE.Points).isPoints || (o as any).isLine || (o as any).isLineSegments || (m && (m.blending === THREE.AdditiveBlending || (m.transparent && (m.opacity < 0.05 || m.depthWrite === false)))))) { hidden.push(o); o.visible = false; } });
   const bg = scene.background, fog = scene.fog; scene.background = null; scene.fog = null; scene.overrideMaterial = thermMat;
   r.setRenderTarget(thermRT); r.setClearColor(0x02010a, 1); r.clear(); camera.layers.enableAll(); r.render(scene, camera); camera.layers.set(0);
   scene.overrideMaterial = null; scene.background = bg; scene.fog = fog; for (const o of hidden) o.visible = true;
@@ -240,6 +248,7 @@ function Post() {
   }, [gl, scene, camera]);
   useFrame(() => {
     if (!hooked && THERMAL_SCENE.root) { hookThermal(THERMAL_SCENE.root); hooked = true; }
+    if (!thermSized) { const v = gl.getDrawingBufferSize(new THREE.Vector2()); thermRT.setSize(v.x, v.y); thermSized = true; }
     if (THERMAL.k > 0.001) renderThermal(gl, scene, camera);
     comp.mixPass.uniforms.therm.value = THERMAL.k; comp.mixPass.uniforms.time.value = THERMAL.t;
     comp.bloom.render(); comp.fin.render();

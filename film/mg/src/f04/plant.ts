@@ -262,11 +262,11 @@ export function buildEstate() {
   g.add(slab(-52, 0.0, 6.6, 84, 0.02, 12.6, M.stone("#232527")));                                    // the road
   for (let x = -50; x < 84; x += 4) g.add(box(2, 0.005, 0.12, new THREE.MeshBasicMaterial({color: "#BDB7A8"}), x, 0.025, 9.6, 0));
   const pal = [["#B7BBBD", "#7E8387"], ["#C9C1B2", "#8A8378"], ["#9FAAB2", "#6E7A82"], ["#D2D4D2", "#868A8C"]];
-  const sheds: THREE.Group[] = [];
+  const sheds: THREE.Group[] = []; const units: ReturnType<typeof buildAvitor>[] = [];
   ESTATE_X.forEach((x, i) => {
     const [w, r] = pal[i % 4]; const s = buildShed(6.2, 8.5, 4.2 + 0.8 * hash(i, 4), 1.0, w, r, i + 5);
     s.group.position.set(x, 0, 0); g.add(s.group); sheds.push(s.group);
-    const u = buildAvitor(); u.group.scale.setScalar(0.85); u.group.position.set(x + 2.0, 0, 5.2); u.group.rotation.y = -0.4; g.add(u.group); setHeat(u.group, 0.45);
+    const u = buildAvitor(); u.group.scale.setScalar(0.85); u.group.position.set(x + 2.0, 0, 5.2); u.group.rotation.y = -0.4; g.add(u.group); setHeat(u.group, 0.45); units.push(u);
     const t = buildTank(); t.group.scale.setScalar(0.95); t.group.position.set(x + 0.7, 0, 5.4); g.add(t.group); setHeat(t.group, 0.78);
     g.add(cyl(0.05, 4.6, paint("#3A3D40"), x - 3.3, 2.3, 6.2, 8)); g.add(glow(box(0.5, 0.06, 0.2, lit("#FFC98A", 1.4), x - 3.0, 4.55, 6.4, 0)));
   });
@@ -277,5 +277,56 @@ export function buildEstate() {
   for (const dx of [-1.6, 1.6]) heavy.add(cyl(1.6, 14, dull, HEAVY_X[1] + dx, 7, 0, 32)); heavy.add(slab(HEAVY_X[1] - 3.5, 0, 1.5, HEAVY_X[1] + 3.5, 5, 4, dull));
   heavy.add(slab(HEAVY_X[2] - 4, 0, -4, HEAVY_X[2] + 4, 7, 4, dull)); heavy.add(cyl(0.7, 13, dull, HEAVY_X[2] + 2.5, 6.5, -2, 20));
   heavy.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) (m as any).userData.heat = (m.geometry as any).type === "CylinderGeometry" ? 1.0 : 0.74; });
-  return {group: g, fade: prepFade(g), heavy, heavyFade: prepFade(heavy), sheds};
+  return {group: g, fade: prepFade(g), heavy, heavyFade: prepFade(heavy), sheds, units};
+}
+
+/* ---------------------------------------------------------------- a canteen fridge, door open: cold inside, warm coil at the back */
+export function buildFridge() {
+  const g = new THREE.Group();
+  const white = new THREE.MeshPhysicalMaterial({color: "#E9EAE6", roughness: 0.35, clearcoat: 0.5});
+  const W = 0.78, Hh = 1.85, D = 0.68;
+  // the shell: back, sides, top, bottom (open at the front)
+  g.add(slab(-W / 2, 0.06, -D / 2, W / 2, Hh, -D / 2 + 0.05, white)); g.add(slab(-W / 2, 0.06, -D / 2, -W / 2 + 0.05, Hh, D / 2, white));
+  g.add(slab(W / 2 - 0.05, 0.06, -D / 2, W / 2, Hh, D / 2, white)); g.add(slab(-W / 2, Hh - 0.05, -D / 2, W / 2, Hh, D / 2, white));
+  g.add(slab(-W / 2, 0.06, -D / 2, W / 2, 0.3, D / 2, white));
+  const inside = new THREE.Group(); g.add(inside);
+  const inner = new THREE.MeshStandardMaterial({color: "#F4F7F8", roughness: 0.5});
+  inside.add(slab(-W / 2 + 0.05, 0.3, -D / 2 + 0.05, W / 2 - 0.05, Hh - 0.05, -D / 2 + 0.07, inner));
+  for (const y of [0.75, 1.15, 1.5]) inside.add(box(W - 0.12, 0.02, D - 0.14, new THREE.MeshPhysicalMaterial({color: "#DDEBF0", transparent: true, opacity: 0.5, roughness: 0.1}), 0, y, 0, 0));
+  for (const [x, y, c] of [[-0.18, 0.45, "#3C8D5A"], [0.12, 0.45, "#D9A441"], [-0.1, 0.86, "#E8E2D0"], [0.18, 1.25, "#B84A3A"], [-0.15, 1.6, "#4A78A8"]] as [number, number, string][])
+    inside.add(box(0.16, 0.2, 0.16, paint(c, 0.6), x, y, 0.02, 0.02));
+  setHeat(inside, 0.05);
+  // the door, open on its left hinge
+  const door = new THREE.Group(); door.position.set(-W / 2, 0, D / 2); door.rotation.y = -1.25; g.add(door);
+  door.add(slab(0, 0.06, -0.05, W, Hh, 0.0, white)); door.add(box(0.03, 0.5, 0.04, M.steel(), W - 0.08, 1.2, 0.03, 0.01));
+  setHeat(door, 0.3);
+  // the back: the condenser coil (a zig-zag of tube on wires) and the compressor hump
+  const coil = new THREE.Group(); g.add(coil); const blk = paint("#1C1D1F", 0.6);
+  for (let y = 0.45; y < Hh - 0.15; y += 0.09) { const tb = cyl(0.008, W - 0.14, blk, 0, y, -D / 2 - 0.06, 8); tb.rotation.z = Math.PI / 2; coil.add(tb); }
+  for (const x of [-0.25, 0, 0.25]) coil.add(box(0.01, Hh - 0.5, 0.01, blk, x, (Hh + 0.3) / 2, -D / 2 - 0.07, 0));
+  coil.add(cyl(0.11, 0.24, blk, 0.15, 0.2, -D / 2 + 0.05, 20));
+  setHeat(coil, 0.78); setHeat(g.children[0], 0.5);
+  g.add(contactShadow(1.4, 1.2, 0.7));
+  return {group: g, fade: prepFade(g), inside, coil};
+}
+
+/* ---------------------------------------------------------------- the studio "idea": a process vessel and the machine's two loops */
+export function buildIdea(S: THREE.Vector3) {
+  const g = new THREE.Group(); g.position.copy(S);
+  const ss = metal("#C9CED1", 0.3);
+  const vessel = new THREE.Group(); vessel.position.set(-3.4, 0, -1.4); g.add(vessel);
+  vessel.add(cyl(0.55, 1.4, ss, 0, 1.2, 0, 40)); vessel.add(cyl(0.55, 0.35, ss, 0, 0.35, 0, 40, 0.15)); vessel.add(cyl(0.54, 0.15, ss, 0, 1.97, 0, 40, 0.3));
+  for (const a of [0.6, 2.7, 4.8]) vessel.add(box(0.05, 0.55, 0.05, ss, Math.cos(a) * 0.45, 0.27, Math.sin(a) * 0.45, 0));
+  const BLUE = new THREE.MeshStandardMaterial({color: "#2C5BC4", roughness: 0.6}), RED = new THREE.MeshStandardMaterial({color: "#C2352B", roughness: 0.6});
+  const px = -0.59 * 1.6, pz = 0.07 * 1.6;
+  const runs: [[number, number, number][], THREE.Material, string, number][] = [
+    [[[px, 0.86 * 1.6, pz], [-1.6, 0.86 * 1.6, pz], [-1.6, 0.86 * 1.6, -1.4], [-2.85, 0.86 * 1.6, -1.4]], BLUE, "#4F8BFF", 0.1],
+    [[[-2.87, 0.72 * 1.6, -1.25], [-1.8, 0.72 * 1.6, -1.25], [-1.8, 0.72 * 1.6, pz], [px, 0.72 * 1.6, pz]], BLUE, "#9CC8FF", 0.25],
+    [[[px, 0.42 * 1.6, pz], [-1.5, 0.42 * 1.6, pz], [-1.5, 0.42 * 1.6, 1.3], [-2.21, 0.42 * 1.6, 1.3]], RED, "#FF6B4A", 0.82],
+    [[[-2.24, 0.28 * 1.6, 1.15], [-1.75, 0.28 * 1.6, 1.15], [-1.75, 0.28 * 1.6, pz], [px, 0.28 * 1.6, pz]], RED, "#FFB38A", 0.6],
+  ];
+  const flows = runs.map(([pts, mat, c, h]) => { const p = plumb(pts, 0.12); const m = tube(p, 0.04, mat, 60); setHeat(m, h); g.add(m);
+    const f = flowPipe(p, 0.045, new THREE.Color(c), {density: 1.6}); setHeat(f.group, h); g.add(f.group); return f; });
+  g.add(contactShadow(6, 4, 0.6));
+  return {group: g, fade: prepFade(g), vessel, flows};
 }

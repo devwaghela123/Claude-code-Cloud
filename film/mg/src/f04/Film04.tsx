@@ -6,7 +6,7 @@ import React from "react";
 import {AbsoluteFill, Img, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 import {Stage04} from "./Stage04";
 import {Scene, appear, leave, clamp} from "../ui";
-import {stateAt, project, TL4, at, lineAt, STUDIO, ESTATE_Z, METER_AT, GENSET_AT, CAR_AT, MODELS7} from "./dir04";
+import {stateAt, project, TL4, at, lineAt, STUDIO, ESTATE_Z, METER_AT, GENSET_AT, CAR_AT, MODELS7, FRIDGE_AT} from "./dir04";
 import {YARD, YS, HERO, SECTORS, ESTATE_X, HEAVY_X} from "./plant";
 
 const fontHandle = delayRender("fonts");
@@ -136,16 +136,32 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
       </>;
     case "twice":
       return <Track t={t} end={end} kicker="THE HIDDEN COST" cues={[{t0: A("same", 0) - 0.2, title: <>The same heat. {C_(HOT, "Paid for twice.")}</>}]} />;
-    case "meet": {
-      const v2 = lineAt(s, 1);
+    case "meet":
+      return <Track t={t} end={end} kicker="THE MACHINE" cues={[{t0: 0.2, title: "Meet AVITOR."}]} />;
+    case "fridge":
       return <>
-        <Track t={t} end={end} kicker="THE MACHINE" cues={[{t0: 0.4, title: "Meet AVITOR."}, {t0: v2 - 0.05, title: "One outdoor machine. Both jobs, at once."}]} />
-        <Points t={t} t0={A("seven", 0.1, 1) - 0.4} t1={end} top={250} items={[
-          [<>{C_(COOL, "7 °C")} chilled water · your process</>, A("seven", 0.1, 1), COOL],
-          [<>{C_(COOL, "16 °C")} cool air · your floor</>, A(["16", "sixteen"], 0.1, 1), COOL],
-          [<>{C_(HOT, "55 °C")} hot water · from the heat it takes out</>, A(["55", "fifty"], 0.1, 1), HOT]]} />
+        <Track t={t} end={end} kicker="HOW IT WORKS" cues={[{t0: 0.2, title: "Think of the fridge in your canteen."},
+          {t0: A("keeps", 0) - 0.2, title: <>It keeps the inside {C_(COOL, "cold")} by pushing the {C_(HOT, "heat")} out of the back.</>},
+          {t0: A("touch", 0) - 0.2, title: <>Touch the back of a fridge: it's {C_(HOT, "warm")}.</>}]} />
+        <Spot cam={cam} p={[FRIDGE_AT[0], 1.1, FRIDGE_AT[2]]} t={t} t0={A("cold", 0.4)} t1={A("touch", 0.3)} c="#B9A5FF">4 °C inside</Spot>
+        <Spot cam={cam} p={[FRIDGE_AT[0], 1.2, FRIDGE_AT[2] - 0.45]} t={t} t0={A("touch", 1.0) + 1.2} c="#FFD27A">45 °C at the back</Spot>
       </>;
-    }
+    case "idea":
+      return <>
+        <Track t={t} end={end} kicker="HOW IT WORKS" cues={[{t0: 0.2, title: "AVITOR works on the same idea, at factory scale."},
+          {t0: A("takes", 0) - 0.2, title: <>It takes heat from where you {C_(COOL, "don't want it")}, and puts it where you {C_(HOT, "do")}.</>}]} />
+        <Pin cam={cam} p={[STUDIO.x - 3.4, 2.5, STUDIO.z - 1.4]} t={t} t0={A("takes", 0.3)} dot={COOL}>Your process</Pin>
+        <Pin cam={cam} p={[STUDIO.x - 2.6, 1.95, STUDIO.z + 1.3]} t={t} t0={A("puts", 0.3)} dot={HOT}>Hot water</Pin>
+      </>;
+    case "four":
+      return <>
+        <Track t={t} end={end} kicker="THE MACHINE" cues={[{t0: 0.2, title: "One outdoor machine. Four things."}]} />
+        <Points t={t} t0={A("chilled", 0) - 0.4} t1={end} top={230} items={[
+          [<>{C_(COOL, "7 °C")} chilled water · your process</>, A("chilled", 0), COOL],
+          [<>{C_(COOL, "16 °C")} cool air · your people</>, A("cool", 0, 0, 0), COOL],
+          [<>{C_(HOT, "55 °C")} hot water · washing, canteen, showers</>, A("hot", 0), HOT],
+          [<>{C_("#FFC46B", "30 °C")} warm air · in winter</>, A("winter", 0), "#FFC46B"]]} />
+      </>;
     case "inside": {
       const P = (x: number, y: number, z: number) => [STUDIO.x + x, y, STUDIO.z + z];
       return <>
@@ -173,10 +189,10 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
     }
     case "plant":
       return <>
-        <Track t={t} end={end} kicker="YOUR FACTORY" cues={[{t0: 0.2, title: "Now, your factory."}, {t0: A("chilled", 0, 1) - 0.2, title: <>{C_(COOL, "Chilled water")} to your process and your air handlers.</>, sub: t > A("heat", 0, 1) - 0.1 ? "The heat it picks up comes back to the machine." : " "}]} />
+        <Track t={t} end={end} kicker="YOUR FACTORY" cues={[{t0: A("chilled", 0, 0) - 0.3, title: <>{C_(COOL, "Chilled water")} to your process and your air handlers.</>, sub: t > A("heat", 0, 0) - 0.1 ? "The heat it picks up comes back to the machine." : " "}]} />
         <Pin cam={cam} p={UY(1.6)} t={t} t0={1.2}>AVITOR</Pin>
-        <Pin cam={cam} p={[-6.8, 5.6, -4.4]} t={t} t0={A("process", 0.3, 1)} dot={COOL}>Process</Pin>
-        <Pin cam={cam} p={[0.8, 3.0, -6.9]} t={t} t0={A("handlers", 0.3, 1)} dot={COOL}>Air handler</Pin>
+        <Pin cam={cam} p={[-6.8, 5.6, -4.4]} t={t} t0={A("process", 0.3, 0)} dot={COOL}>Process</Pin>
+        <Pin cam={cam} p={[0.8, 3.0, -6.9]} t={t} t0={A("handlers", 0.3, 0)} dot={COOL}>Air handler</Pin>
       </>;
     case "tank":
       return <>
@@ -202,26 +218,25 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
         <Spot cam={cam} p={[2.4, 1.6, -6.2]} t={t} t0={A("heat", 0.4)} c="#FFC48A">22 °C air</Spot>
       </>;
     case "bill": {
-      const v2 = lineAt(s, 1), v3 = lineAt(s, 2);
+      const v2 = lineAt(s, 1);
       return <>
-        <Track t={t} end={end} kicker="THE BILL" cues={[{t0: 0.2, title: "Now, the bill."}, {t0: v2 - 0.05, title: "A factory pays for two things."}, {t0: v3 - 0.05, title: <>Up to {C_(SAVE, "40% less power")}. So both come down.*</>}]} />
-        <Points t={t} t0={A("units", 0, 1) - 0.4} t1={end} top={250} items={[
-          [<>The units you use <span style={{color: GREYT, fontWeight: 500}}>(kVAh)</span></>, A("units", 0, 1)],
-          [<>The peak you pull <span style={{color: GREYT, fontWeight: 500}}>(kVA)</span></>, A("peak", 0, 1)]]} />
+        <Track t={t} end={end} kicker="THE BILL" cues={[{t0: 0.1, title: "A factory pays for two things."}, {t0: v2 - 0.05, title: <>Up to {C_(SAVE, "40% less power")}. So both come down.*</>}]} />
+        <Points t={t} t0={A("units", 0, 0) - 0.4} t1={end} top={250} items={[
+          [<>The units you use <span style={{color: GREYT, fontWeight: 500}}>(kVAh)</span></>, A("units", 0, 0)],
+          [<>The peak you pull <span style={{color: GREYT, fontWeight: 500}}>(kVA)</span></>, A("peak", 0, 0)]]} />
         <Meter cam={cam} t={t} k={1} rate={1} />
-        <Foot t={t} t0={v3 + 0.4} t1={end}>*vs a separate chiller and electric water heating doing the same work; depends on how much cooling and hot water run together.</Foot>
+        <Foot t={t} t0={v2 + 0.4} t1={end}>*vs a separate chiller and electric water heating doing the same work; depends on how much cooling and hot water run together.</Foot>
       </>;
     }
     case "numbers": {
-      const k30 = A(["30", "thirty"], 0, 0), k12 = A(["12", "twelve"], 0, 0), kr = A(["85", "eighty"], 0, 0), v2 = lineAt(s, 1);
-      const big = t < k12 - 0.2 ? "30,000" : t < kr - 0.2 ? "12,000" : "₹85,000+";
-      const lab = t < k12 - 0.2 ? "units a month on cooling and hot water" : t < kr - 0.2 ? "units saved, every month" : "saved every month, in Maharashtra*";
+      const k30 = A(["30", "thirty"], 0, 0), k12 = A(["12", "twelve"], 0, 0), kr = A(["85", "eighty"], 0, 0);
+      const big = t < k12 - 0.2 ? "30,000" : t < kr - 0.2 ? "12,000" : "~₹85,000";
+      const lab = t < k12 - 0.2 ? "units a month on cooling and hot water" : t < kr - 0.2 ? "units saved, every month" : "saved every month*";
       return <>
-        <Track t={t} end={end} kicker="THE BILL" cues={[{t0: k30 - 0.6, title: "Take a plant like yours."}, {t0: v2 - 0.05, title: <>On diesel days, every unit saved is worth {C_(SAVE, "3×")}.*</>}]} />
-        <Panel t={t} t0={k30 - 0.3} t1={v2 - 0.3} big={big} label={lab} sub={t > kr ? "That's over ₹10 lakh a year." : undefined} />
-        <Meter cam={cam} t={t} k={1 - clamp((t - v2 + 0.6) / 0.5)} rate={t > k12 ? 0.6 : 1} />
-        <Pin cam={cam} p={[GENSET_AT[0], 2.6, GENSET_AT[2]]} t={t} t0={v2 + 0.4} plain size={15}>Diesel genset</Pin>
-        <Foot t={t} t0={k12} t1={end}>*Illustration: 30,000 units/month on cooling + hot water, up to 40% saved = 12,000 units × ₹7.11/kVAh (MSEDCL HT industry, MERC order FY 2026-27; demand, wheeling and duty not counted). Diesel ≈ ₹25–30 a unit.</Foot>
+        <Track t={t} end={end} kicker="THE BILL" cues={[{t0: k30 - 0.6, title: "Take a plant like yours."}, {t0: A("seven", 0) - 0.3, title: <>At {C_(SAVE, "~₹7 a unit")}, anywhere in India.*</>}]} />
+        <Panel t={t} t0={k30 - 0.3} t1={end + 0.3} left={92} top={250} big={big} label={lab} sub={t > kr ? "That's over ₹10 lakh a year. On diesel days, each saved unit is worth ~3×." : undefined} />
+        <Meter cam={cam} t={t} k={1} rate={t > k12 ? 0.6 : 1} />
+        <Foot t={t} t0={k12} t1={end}>*Illustration: 30,000 units/month on cooling + hot water, up to 40% saved = 12,000 units × ~₹7 (HT industrial energy charge, ~₹5–7.5 a unit across states, e.g. MSEDCL ₹7.11/kVAh FY 2026-27; demand, wheeling and duty not counted). Diesel ≈ ₹25–30 a unit.</Foot>
       </>;
     }
     case "travel": {
@@ -232,15 +247,41 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
         <Foot t={t} t0={v2 + 0.4} t1={end}>*An electric car covers about 7 km per unit; 12,000 units ≈ 84,000 km; Mumbai–Delhi–Mumbai is about 2,800 km by road.</Foot>
       </>;
     }
-    case "data":
+    case "data": {
+      const v2 = lineAt(s, 1);
       return <>
-        <Track t={t} end={end} kicker="WHO IT'S FOR" cues={[{t0: 0.3, title: "India is building factories faster than ever."}]} />
-        <Points t={t} t0={A("most", 0) - 0.3} t1={end} top={230} items={[
-          [<>{C_(SAVE, "2,42,395 → 2,60,061")} factories, 2018-19 → 2023-24</>, A("faster", 0.4)],
-          [<>Most new ones: food · textiles · garments · metal parts · machines</>, A("most", 0.3)],
-          [<>Biggest growth: cars · chemicals · food · medicines</>, A("growth", 0.3)]]} />
-        <Foot t={t} t0={A("faster", 0.4)} t1={end}>Sources: Annual Survey of Industries (MoSPI) via RBI Handbook T116; Udyam registrations by NIC, Jul 2020 – Jul 2024 (Lok Sabha); ASI 2023-24 GVA.</Foot>
+        <Track t={t} end={end} kicker="WHO IT'S FOR" cues={[{t0: 0.3, title: "India is building factories faster than ever."},
+          {t0: v2 - 0.05, title: <>Almost all of them need two things: something {C_(COOL, "cooled")}, something {C_(HOT, "washed")}.</>}]} />
+        <Points t={t} t0={A("most", 0, 0) - 0.3} t1={v2 - 0.3} top={230} items={[
+          [<>{C_(SAVE, "2,42,395 → 2,60,061")} factories, 2018-19 → 2023-24</>, A("faster", 0.4, 0)],
+          [<>Most new ones: food · textiles · garments · metal parts · machines</>, A("most", 0.3, 0)],
+          [<>Biggest growth: cars · chemicals · food · medicines</>, A("growth", 0.3, 0)]]} />
+        <Foot t={t} t0={A("faster", 0.4, 0)} t1={v2 - 0.3}>Sources: Annual Survey of Industries (MoSPI) via RBI Handbook T116; Udyam registrations by NIC, Jul 2020 – Jul 2024 (Lok Sabha); ASI 2023-24 GVA.</Foot>
       </>;
+    }
+    case "proof":
+      return <>
+        <Track t={t} end={end} kicker="THE PROOF" cues={[{t0: 0.2, title: "Here's the proof."}, {t0: A("place", 0, 0) - 0.4, title: "What each kind of factory needs, on one scale."},
+          {t0: A("every", 0, 1) - 0.3, title: <>Every one lands {C_(SAVE, "inside the range")}.</>}]} />
+        <Ruler s={s} t={t} />
+        <Foot t={t} t0={A("food", 0, 1)} t1={end}>Typical temperatures for each need; above 55 °C, AVITOR pre-heats. Your plant's own numbers decide the model and the size.</Foot>
+      </>;
+    case "people":
+      return <>
+        <Track t={t} end={end} kicker="THE PROOF" cues={[{t0: 0.2, title: "And every factory, whatever it makes, has people."}]} />
+        <Pin cam={cam} p={[-2, 2.2, 0.4]} t={t} t0={A("floor", 0.2)} dot={COOL}>Cool air on the floor · 16 °C</Pin>
+        <Pin cam={cam} p={[-11.2, 1.6, 3.4]} t={t} t0={A("canteen", 0.2)} dot={HOT}>Canteen · hot water</Pin>
+        <Pin cam={cam} p={[-11.6, 3.0, -1.9]} t={t} t0={A("showers", 0.2)} dot={HOT}>Showers · hot water</Pin>
+        <Pin cam={cam} p={[-6, 2.4, -2]} t={t} t0={A("winter", 0.2)} dot="#FFC46B">Warm air in winter · 30 °C</Pin>
+      </>;
+    case "notfit":
+      return <>
+        <Track t={t} end={end} kicker="THE PROOF" cues={[{t0: 0.2, title: "Steel, cement and glass furnaces need far more than 55 °C.", sub: t > A("rather", 0) - 0.1 ? "We'd rather tell you that up front." : " "}]} />
+        {["Steel", "Cement", "Glass"].map((n, i) => <Pin key={i} cam={cam} p={[HEAVY_X[i], -0.6, ESTATE_Z + 5]} t={t} t0={A(["steel", "cement", "glass"][i], 0.2)} plain size={15}>{n}</Pin>)}
+        <Spot cam={cam} p={[HEAVY_X[1] - 1.6, 12, ESTATE_Z]} t={t} t0={A("heat", 0.3)} c="#FFF7DE">far above 55 °C</Spot>
+      </>;
+    case "fits":
+      return <Track t={t} end={end} kicker="WHO IT'S FOR" cues={[{t0: 0.2, title: <>If your factory {C_(COOL, "cools")} something and {C_(HOT, "washes")} something,</>, sub: t > A("fits", 0) - 0.15 ? "AVITOR fits." : " "}]} />;
     case "sectors": {
       const names = ["food", "bakeries", "beverages", ["pharma", "farmer"], "electronics", "auto", "plastics", "textiles", "cosmetics", "seafood", "specialty", "leather"];
       return <>
@@ -291,6 +332,49 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
   }
   return null;
 }
+
+/* the proof: one temperature scale, AVITOR's band from 7 to 55 °C, and what each kind of factory needs, row by row */
+const NEEDS: [string, string | string[], [number, number, string], [number, number, string] | null][] = [
+  ["Food processing", "food", [7, 10, "process water"], [45, 55, "line washing"]],
+  ["Pharma", ["pharma", "farmer"], [7, 12, "clean-room coils"], [35, 45, "reheat"]],
+  ["Car parts", "car", [18, 25, "coolant"], [50, 55, "parts washing"]],
+  ["Plastics", "plastics", [10, 15, "mould cooling"], null],
+  ["Textiles & garments", "textiles", [16, 26, "floor air"], [40, 50, "wash water"]],
+  ["Beverages", "beverages", [7, 10, "process cooling"], [45, 55, "bottle rinse"]],
+  ["Bakeries", "bakeries", [7, 12, "dough water"], [40, 50, "washing"]],
+  ["Electronics", "electronics", [16, 22, "clean rooms"], [35, 45, "reheat"]],
+  ["Cosmetics", "cosmetics", [10, 15, "vessel cooling"], [45, 55, "vessel heating"]],
+  ["Chemicals", "chemicals", [10, 15, "reactor cooling"], [40, 55, "jacket heating"]],
+  ["Leather", "leather", [16, 26, "floor air"], [35, 45, "drum water"]],
+];
+const Ruler: React.FC<{s: Scene; t: number}> = ({s, t}) => {
+  const X0 = 330, X1 = 1180, Tm = (c: number) => X0 + (c / 60) * (X1 - X0), top = 190;
+  const kb = appear(t, at(s, "seven", 0.0, 0) - 0.4, 0.6);
+  return <div style={{position: "absolute", inset: 0, fontFamily: FONT}}>
+    <svg width={1280} height={720} style={{position: "absolute", opacity: kb}}>
+      <defs><linearGradient id="band" x1="0" x2="1"><stop offset="0" stopColor={COOL} stopOpacity={0.28} /><stop offset="1" stopColor={HOT} stopOpacity={0.28} /></linearGradient></defs>
+      <rect x={Tm(7)} y={top} width={Tm(55) - Tm(7)} height={NEEDS.length * 37 + 26} rx={8} fill="url(#band)" />
+      <line x1={X0} x2={X1} y1={top} y2={top} stroke="rgba(255,255,255,0.35)" />
+      {[0, 10, 20, 30, 40, 50, 60].map((c) => <g key={c}><line x1={Tm(c)} x2={Tm(c)} y1={top - 6} y2={top} stroke="rgba(255,255,255,0.5)" />
+        <text x={Tm(c)} y={top - 12} textAnchor="middle" fill="rgba(255,255,255,0.7)" fontSize={12} fontWeight={600}>{c} °C</text></g>)}
+      <text x={Tm(7)} y={top + NEEDS.length * 37 + 46} textAnchor="middle" fill={COOL} fontSize={15} fontWeight={700}>7 °C</text>
+      <text x={Tm(55)} y={top + NEEDS.length * 37 + 46} textAnchor="middle" fill={HOT} fontSize={15} fontWeight={700}>55 °C</text>
+      <text x={(Tm(7) + Tm(55)) / 2} y={top + NEEDS.length * 37 + 46} textAnchor="middle" fill="#F5F5F7" fontSize={15} fontWeight={700}>AVITOR's range</text>
+    </svg>
+    {NEEDS.map(([name, w, c, h], i) => {
+      const t0 = at(s, w as any, 0.0, 1) - 0.15, k = appear(t, t0, 0.45), y = top + 18 + i * 37;
+      if (k < 0.01) return null;
+      const seg = (r: [number, number, string], col: string) => <div style={{position: "absolute", left: Tm(r[0]), top: y + 4, width: Math.max(8, Tm(r[1]) - Tm(r[0])), height: 12, borderRadius: 6, background: col}} />;
+      return <div key={i} style={{opacity: k}}>
+        <div style={{position: "absolute", left: 92, top: y - 2, width: 220, textAlign: "right", color: "#F5F5F7", fontWeight: 600, fontSize: 17}}>{name}</div>
+        {seg(c, COOL)}{h && seg(h, HOT)}
+        {(!h || Tm(h[0]) - Tm(c[1]) > 7.2 * (c[2].length + h[2].length) + 34) && <div style={{position: "absolute", left: Tm(c[1]) + 8, top: y + 1, color: "#C9DDF0", fontSize: 12.5, fontWeight: 500, whiteSpace: "nowrap"}}>{c[2]}</div>}
+        {h && <div style={{position: "absolute", left: Tm(h[0]) - 8, top: y + 1, transform: "translateX(-100%)", color: "#F3CDB8", fontSize: 12.5, fontWeight: 500, whiteSpace: "nowrap"}}>{h[2]}</div>}
+        <div style={{position: "absolute", left: X1 + 12, top: y - 1, color: SAVE, fontWeight: 700, fontSize: 16}}>✓</div>
+      </div>;
+    })}
+  </div>;
+};
 
 /* the HT meter's display: kVAh ticking (slower once AVITOR saves) */
 const Meter: React.FC<{cam: number[]; t: number; k: number; rate: number}> = ({cam, t, k, rate}) => {

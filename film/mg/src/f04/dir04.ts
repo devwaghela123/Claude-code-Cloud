@@ -28,6 +28,7 @@ export const lineAt = (s: Scene, i: number) => s.vo[i].start - s.start;
 export const STUDIO = new THREE.Vector3(0, 0, 70);         // the machine on its own, far in front of the plant
 export const ESTATE_Z = -70;                                // the industrial estate, far behind it
 export const METER_AT = [3.6, 0, 11.0], GENSET_AT = [8.8, 0, 11.9], CAR_AT = [-9.2, 0, 18.6];
+export const FRIDGE_AT = [STUDIO.x - 10, 0, STUDIO.z];
 export const MODELS7 = [[-4.2, 0.55], [-2.95, 0.65], [-1.6, 0.75], [-0.1, 0.85], [1.45, 0.95], [3.1, 1.05], [4.9, 1.15]] as const;
 
 export type S = {
@@ -37,6 +38,7 @@ export type S = {
   pipesO: number; chillF: number; hotF: number; wash: number; showers: number; air: number;
   cycleO: number; gasF: number; waterF: number; models7: number[];
   meterO: number; gensetO: number; carO: number; estateO: number; heavyO: number; blink: number; signal: number;
+  fridgeO: number; ideaO: number; ideaF: number; procHeat: number; hotHeat: number; ledsO: number;
 };
 const BASE: S = {
   cam: [30, 9, 34, 0, 3, 0, 30], sky: 1, dark: 0, therm: 0, night: 0,
@@ -45,6 +47,7 @@ const BASE: S = {
   pipesO: 0, chillF: 0, hotF: 0, wash: 0, showers: 0, air: 0,
   cycleO: 0, gasF: 0, waterF: 0, models7: [0, 0, 0, 0, 0, 0, 0],
   meterO: 0, gensetO: 0, carO: 0, estateO: 0, heavyO: 0, blink: 0, signal: 0,
+  fridgeO: 0, ideaO: 0, ideaF: 0, procHeat: 0.55, hotHeat: 0.45, ledsO: 0,
 };
 const IN = (lt: number, a: number, d = 0.9) => ease((lt - a) / d);
 const OUT = (lt: number, a: number, d = 0.6) => 1 - smooth((lt - a) / d);
@@ -88,14 +91,28 @@ function scene(s: Scene, lt: number): S {
       break;
     }
     case "meet": {           // the machine on its own
-      st.therm = 0; st.unitO = IN(lt, 0.1, 1.2); st.unit = [STUDIO.x, 0, STUDIO.z, 1.6, lerp(-0.6, 0.35, smooth(p))];
-      st.cam = camLerp([2.2, 2.0, STUDIO.z + 8.2, -1.7, 1.15, STUDIO.z, 30], [1.4, 1.7, STUDIO.z + 7.2, -1.6, 1.15, STUDIO.z, 30], smooth(p));   // the machine right, its specs left
+      st.therm = 0; st.unitO = IN(lt, 0.0, 0.9); st.unit = [STUDIO.x, 0, STUDIO.z, 1.6, lerp(-0.5, -0.2, smooth(p))];
+      st.cam = camLerp([3.0, 2.0, STUDIO.z + 8.0, 0, 1.15, STUDIO.z, 30], [2.4, 1.8, STUDIO.z + 7.2, 0, 1.15, STUDIO.z, 30], smooth(p));
       break;
     }
-    case "inside": {         // the cycle, cut open; the thermal camera shows what the physics does
-      st.cycleO = IN(lt, 0.0, 1.0); st.gasF = IN(lt, A("cold", 0.2) - 0.3, 1.0); st.waterF = IN(lt, A("water", 0.3, 0, 0) - 0.3, 1.0);
-      st.therm = SWEEP(lt, A("compressor", 0.1) - 0.2, 1.3) * OUT(lt, end - 1.0, 0.01) + (lt > end - 1.0 ? 1 - SWEEP(lt, end - 1.0, 1.0) : 0);
-      st.cam = camLerp([0.4, 3.0, STUDIO.z + 8.8, 0, 1.1, STUDIO.z, 32], [-0.4, 2.6, STUDIO.z + 8.0, 0, 1.0, STUDIO.z, 32], smooth(p));
+    case "fridge": {         // a fridge: cold inside, its heat pushed out of the back (thermal), then we look at the back
+      const F = FRIDGE_AT, push = A("pushing", 0.1), back = A("touch", 0.0);
+      st.fridgeO = IN(lt, 0.0, 0.8); st.therm = SWEEP(lt, push - 0.3, 1.2);
+      const a = lerp(0.55, 2.55, smooth(clamp((lt - back + 0.8) / 2.0))), r = 4.6;
+      st.cam = [F[0] + Math.sin(a) * r, 1.9, F[2] + Math.cos(a) * r, F[0], 1.0, F[2], 32];
+      break;
+    }
+    case "idea": {           // the same idea, at factory scale: heat leaves the process, goes into the hot water (thermal)
+      st.unitO = 1; st.unit = [STUDIO.x, 0, STUDIO.z, 1.6, 0]; st.tankO = 1; st.tank = [STUDIO.x - 2.6, 0, STUDIO.z + 1.3, 1.3];
+      st.ideaO = IN(lt, 0.0, 0.8); st.ideaF = IN(lt, A("takes", 0.0) - 0.3, 0.8); st.therm = SWEEP(lt, A("takes", 0.0) - 0.4, 1.2);
+      const k = smooth(clamp((lt - A("takes", 0.2)) / 4.0));
+      st.procHeat = lerp(0.62, 0.16, k); st.hotHeat = lerp(0.45, 0.84, k); st.fill = lerp(0.2, 0.9, k);
+      st.cam = camLerp([1.6, 4.4, STUDIO.z + 8.6, -1.5, 0.9, STUDIO.z, 32], [0.8, 4.0, STUDIO.z + 8.0, -1.5, 0.9, STUDIO.z, 32], smooth(p));
+      break;
+    }
+    case "four": {           // four things from one machine
+      st.therm = 0; st.unitO = 1; st.unit = [STUDIO.x, 0, STUDIO.z, 1.6, lerp(0.2, 0.4, smooth(p))];
+      st.cam = camLerp([1.6, 1.8, STUDIO.z + 7.4, -1.7, 1.15, STUDIO.z, 30], [1.2, 1.7, STUDIO.z + 7.0, -1.6, 1.15, STUDIO.z, 30], smooth(p));   // machine right, the four left
       break;
     }
     case "gas": {            // only water goes in; seven models
@@ -108,7 +125,7 @@ function scene(s: Scene, lt: number): S {
     }
     case "plant": {          // your factory, opened up; AVITOR in the yard; chilled water to the process and the AHUs
       plantNew(st); st.cut = IN(lt, 0.2, 1.6); st.insideO = 1;
-      st.chillF = IN(lt, A("chilled", 0.2, 1) - 0.2, 1.0); st.air = IN(lt, A("air", 0.4, 1), 1.0);
+      st.chillF = IN(lt, A("chilled", 0.2, 0) - 0.2, 1.0); st.air = IN(lt, A("air", 0.4, 0), 1.0);
       st.cam = camLerp([-2, 31, 33, 3.5, 0, -2, 34], [1, 28, 29, 4.0, 0, -2, 34], smooth(p));
       break;
     }
@@ -135,9 +152,9 @@ function scene(s: Scene, lt: number): S {
       st.cam = camLerp([6.6, 2.0, 17.8, 1.6, 1.6, 11.0, 32], [6.0, 1.9, 16.8, 1.5, 1.6, 11.0, 32], smooth(p));   // the meter right, the two parts left
       break;
     }
-    case "numbers": {        // the savings; then the genset
-      plantNew(st); st.meterO = 1; st.night = 0.5; st.gensetO = IN(lt, lineAt(s, 1) - 0.3, 0.8);
-      st.cam = camLerp([6.0, 1.9, 16.8, 1.5, 1.6, 11.0, 32], [11.0, 2.8, 21.0, 6.4, 1.4, 11.4, 32], smooth(clamp((lt - lineAt(s, 1) + 1.0) / 2.0)));
+    case "numbers": {        // the savings, by the meter
+      plantNew(st); st.meterO = 1; st.night = 0.5;
+      st.cam = camLerp([6.0, 1.9, 16.8, 1.5, 1.6, 11.0, 32], [6.4, 2.1, 17.6, 1.3, 1.6, 11.0, 32], smooth(p));
       break;
     }
     case "travel": {         // the car, parked by the office (it doesn't move: the map shows the drive)
@@ -151,23 +168,25 @@ function scene(s: Scene, lt: number): S {
       st.cam = camLerp([-10, 46, ESTATE_Z + 52, 6, 0, ESTATE_Z, 36], [8, 42, ESTATE_Z + 46, 10, 0, ESTATE_Z, 36], smooth(p));
       break;
     }
-    case "sectors": {        // along the road, one plant per name
-      st.estateO = 1; st.heavyO = 1; st.night = 0.8;
-      const names = ["food", "bakeries", "beverages", ["pharma", "farmer"], "electronics", "auto", "plastics", "textiles", "cosmetics", "seafood", "specialty", "leather"];
-      const ts = names.map((w, i) => at(s, w as any, 0.08 * i, 1));
-      let x = ESTATE_X[0] - 6;
-      const t0 = lineAt(s, 1);
-      x = lerp(ESTATE_X[0] - 6, ESTATE_X[0], smooth(clamp((lt - t0 + 1.2) / 1.2)));
-      for (let i = 1; i < 12; i++) x = lerp(x, ESTATE_X[i], smooth(clamp((lt - ts[i] + 0.45) / 0.55)));
-      st.cam = [x + 4.0, 3.6, ESTATE_Z + 21, x + 0.6, 2.2, ESTATE_Z, 32];
+    case "proof": {          // the fit test, over the estate at night (the chart is in the type layer)
+      st.estateO = 1; st.heavyO = 1; st.night = 0.9; st.dark = 0.55; st.ledsO = 1;
+      st.cam = camLerp([8, 42, ESTATE_Z + 46, 10, 0, ESTATE_Z, 36], [20, 38, ESTATE_Z + 40, 16, 0, ESTATE_Z, 36], smooth(p));
       break;
     }
-    case "list": {           // "you belong on this list" ... and the heavy plants it isn't for (thermal: they burn white)
-      st.estateO = 1; st.heavyO = 1; st.night = 0.8;
-      const v2 = lineAt(s, 1);
-      st.therm = SWEEP(lt, A("steel", 0.0, 1) - 0.2, 1.1);
-      st.cam = lt < v2 - 0.4 ? camLerp([ESTATE_X[11] + 4, 3.6, ESTATE_Z + 21, ESTATE_X[11] + 0.6, 2.2, ESTATE_Z, 32], [ESTATE_X[11] - 10, 9, ESTATE_Z + 34, ESTATE_X[6], 2.0, ESTATE_Z, 34], smooth(lt / v2))
-        : camLerp([HEAVY_X[1] - 6, 6, ESTATE_Z + 34, HEAVY_X[1], 6, ESTATE_Z, 34], [HEAVY_X[1] - 3, 5, ESTATE_Z + 30, HEAVY_X[1], 6, ESTATE_Z, 34], smooth(clamp((lt - v2) / (end - v2))));
+    case "people": {         // every factory has people: cool floor, hot water at the canteen and showers, warm air in winter
+      plantNew(st); st.cut = 1; st.insideO = 1; st.chillF = 1; st.hotF = 1; st.air = 1; st.fill = 0.9;
+      st.wash = 0.6; st.showers = IN(lt, A("showers", 0.2) - 0.3, 0.6);
+      st.cam = camLerp([-2, 18, 18, -4, 1, -1, 34], [-5, 16, 16, -5, 1, -1, 34], smooth(p));
+      break;
+    }
+    case "notfit": {         // steel, cement, glass: far above 55 °C (thermal: white-hot)
+      st.estateO = 1; st.heavyO = 1; st.night = 0.8; st.therm = SWEEP(lt, A("steel", 0.0) - 0.3, 1.1);
+      st.cam = camLerp([HEAVY_X[1] - 6, 6, ESTATE_Z + 34, HEAVY_X[1], 6, ESTATE_Z, 34], [HEAVY_X[1] - 3, 5, ESTATE_Z + 30, HEAVY_X[1], 6, ESTATE_Z, 34], smooth(p));
+      break;
+    }
+    case "fits": {           // every other plant on the road: AVITOR fits
+      st.estateO = 1; st.heavyO = 1; st.night = 0.85; st.ledsO = 1;
+      st.cam = camLerp([ESTATE_X[2], 7, ESTATE_Z + 26, ESTATE_X[5], 2.0, ESTATE_Z, 34], [ESTATE_X[4], 6, ESTATE_Z + 24, ESTATE_X[7], 2.0, ESTATE_Z, 34], smooth(p));
       break;
     }
     case "win": {            // safe mode, flagged, one team
@@ -192,7 +211,7 @@ function mix(a: any, b: any, k: number): any {
   for (const key of Object.keys(a)) o[key] = mix(a[key], b?.[key], k);
   return o;
 }
-const SEQ = ["unitO", "tankO", "cycleO", "models7", "meterO", "gensetO", "carO", "estateO", "heavyO", "shedO", "chillerO", "boilerO", "insideO", "pipesO"];
+const SEQ = ["unitO", "tankO", "cycleO", "fridgeO", "ideaO", "models7", "meterO", "gensetO", "carO", "estateO", "heavyO", "shedO", "chillerO", "boilerO", "insideO", "pipesO"];
 const BLEND = 1.2;
 export function stateAt(t: number): {st: S; s: Scene; lt: number} {
   const sc = TL4.scenes;

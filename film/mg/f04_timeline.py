@@ -4,17 +4,20 @@ import json, os, sys
 vo, out = sys.argv[1], sys.argv[2]
 D = json.load(open(os.path.join(vo, "vo.json")))["durations"]
 W = json.load(open(os.path.join(vo, "words.json")))
-GAP = 0.36
+GAP = 0.32
 SCENES = [("open", ["a01", "a02"], 1.2, 0.5, [0.7]), ("thermal", ["a03"], 0.3, 1.2, []),
           ("heatout", ["b01"], 0.3, 0.8, []), ("boiler", ["b02"], 0.3, 0.7, []), ("twice", ["b03"], 0.3, 1.3, []),
-          ("meet", ["c01", "c02"], 0.6, 0.8, [0.5]), ("inside", ["c03"], 0.4, 0.8, []), ("gas", ["c04", "c05"], 0.3, 1.0, [0.5]),
-          ("plant", ["d01", "d02"], 0.4, 0.6, [0.5]), ("tank", ["d03"], 0.3, 0.8, []), ("uses", ["d04"], 0.3, 0.8, []),
-          ("reheat", ["d05"], 0.3, 1.0, []), ("bill", ["e01", "e02", "e03"], 0.5, 0.7, [0.5, 0.5]),
-          ("numbers", ["e04", "e05"], 0.3, 1.2, [0.6]), ("travel", ["f01", "f02"], 0.5, 1.4, [0.5]),
-          ("data", ["g01"], 0.5, 0.8, []), ("sectors", ["g02", "g03"], 0.3, 0.8, [0.5]), ("list", ["g04", "g05"], 0.3, 1.0, [0.6]),
-          ("win", ["h01"], 0.4, 1.0, []), ("close", ["h02", "h03"], 0.6, 4.6, [1.0])]
+          ("meet", ["c01"], 0.6, 0.4, []), ("fridge", ["c02n"], 0.3, 1.0, []), ("idea", ["c03n"], 0.3, 1.0, []),
+          ("four", ["c04n"], 0.3, 1.0, []), ("gas", ["c04", "c05"], 0.3, 1.0, [0.5]),
+          ("plant", ["d02"], 0.4, 0.6, []), ("tank", ["d03"], 0.3, 0.8, []), ("uses", ["d04"], 0.3, 0.9, []),
+          ("bill", ["e02", "e03"], 0.4, 0.7, [0.5]), ("numbers", ["e04n"], 0.3, 1.2, []),
+          ("travel", ["f01", "f02"], 0.5, 1.4, [0.5]),
+          ("data", ["g01", "g02n"], 0.5, 0.6, [0.5]), ("proof", ["g03n", "g04n"], 0.3, 1.0, [0.4]),
+          ("people", ["g05n"], 0.3, 0.8, []), ("notfit", ["g05"], 0.3, 0.8, []), ("fits", ["g07n"], 0.3, 1.2, []),
+          ("win", ["h01"], 0.4, 1.0, []), ("close", ["h02", "h03"], 0.6, 4.2, [1.0])]
 t, res = 0.0, []
 for name, keys, pre, post, gaps in SCENES:
+    if name not in ("open", "close"): pre, post, gaps = pre * 0.7, post * 0.7, [g * 0.8 for g in gaps]
     start, cur, v = t, t + pre, []
     for i, k in enumerate(keys):
         v.append({"key": k, "start": round(cur, 3), "dur": D[k], "words": W.get(k, [])})

@@ -29,17 +29,17 @@ app = modal.App("avitor-remotion")
 
 
 @app.function(image=image, cpu=CPU, memory=32768, timeout=2400, max_containers=16, scaledown_window=2)
-def render_slice(a: int, b: int, comp: str, conc: int) -> bytes:
+def render_slice(a: int, b: int, comp: str, conc: int, scale: float = 1.0) -> bytes:
     out = f"/tmp/s{a:05d}.mp4"
     cmd = ["npx", "remotion", "render", "/bundle", comp, out, f"--frames={a}-{b}", "--gl=swangle", f"--concurrency={conc}",
-           "--crf=14", "--muted", "--timeout=900000", "--log=info"]
+           "--crf=14", "--muted", "--timeout=900000", "--log=info", f"--scale={scale}"]
     subprocess.run(cmd, cwd="/app", check=True)
     with open(out, "rb") as f:
         return f.read()
 
 
 @app.local_entrypoint()
-def main(comp: str, frames: int, out: str, chunk: int = 600, conc: int = 12, start: int = 0, ranges: str = ""):
+def main(comp: str, frames: int, out: str, chunk: int = 600, conc: int = 12, start: int = 0, ranges: str = "", scale: float = 1.0):
     if ranges:                                   # "a-b,c-d": render only these frame ranges (b inclusive), one joined file per range
         want = [tuple(int(v) for v in r.split("-")) for r in ranges.split(",")]
         slices = [(a, min(a + chunk, b + 1) - 1) for a0, b in want for a in range(a0, b + 1, chunk)]
@@ -48,7 +48,7 @@ def main(comp: str, frames: int, out: str, chunk: int = 600, conc: int = 12, sta
     print(f"{len(slices)} slices of ~{chunk} frames")
     tmp = tempfile.mkdtemp()
     paths = {}
-    for (a, b), data in zip(slices, render_slice.map([s[0] for s in slices], [s[1] for s in slices], [comp] * len(slices), [conc] * len(slices))):
+    for (a, b), data in zip(slices, render_slice.map([s[0] for s in slices], [s[1] for s in slices], [comp] * len(slices), [conc] * len(slices), [scale] * len(slices))):
         p = os.path.join(tmp, f"s{a:05d}.mp4")
         with open(p, "wb") as f:
             f.write(data)

@@ -1,0 +1,42 @@
+{
+ "stage": "voice",
+ "name": "f04_vo_v2",
+ "lines": [
+  {
+   "key": "c02n",
+   "text": "Think of the fridge in your canteen. It keeps the inside cold by pushing the heat out of the back. Touch the back of a fridge, and it's warm."
+  },
+  {
+   "key": "c03n",
+   "text": "Avitor works on the same idea, at factory scale. It takes heat from where you don't want it, and puts it where you do."
+  },
+  {
+   "key": "c04n",
+   "text": "So one outdoor machine gives you four things. Chilled water down to seven degrees, for your process. Cool air down to sixteen, for your people. Hot water up to fifty-five degrees. And in winter, warm air up to thirty."
+  },
+  {
+   "key": "e04n",
+   "text": "Take a plant that uses thirty thousand units a month on cooling and hot water. That's up to twelve thousand units saved. At around seven rupees a unit, that's about eighty-five thousand rupees. Every month."
+  },
+  {
+   "key": "g02n",
+   "text": "And almost every one of them needs the same two things. Something cooled, and something washed."
+  },
+  {
+   "key": "g03n",
+   "text": "So here's the proof. On one side, the coldest Avitor goes: seven degrees. On the other, the hottest: fifty-five. Now, let's place what each kind of factory needs."
+  },
+  {
+   "key": "g04n",
+   "text": "Food processing: chilled process water, and hot water to wash the line. Pharma: cool, dry clean rooms. Car parts: coolant to chill, and parts to wash. Plastics: moulds to cool. Textiles and garments: a cool floor, and warm wash water. Beverages, bakeries, electronics, cosmetics, chemicals and leather. Every one of them lands inside the range."
+  },
+  {
+   "key": "g05n",
+   "text": "And every factory, whatever it makes, has people. Cool air on the floor, hot water in the canteen and the showers, and warm air in winter."
+  },
+  {
+   "key": "g07n",
+   "text": "So if your factory cools something, and washes something, Avitor fits."
+  }
+ ]
+}
