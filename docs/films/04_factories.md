@@ -34,3 +34,13 @@ steel/cement/glass are not for us (thermal: white-hot) · 19 safe mode, team not
 - Machine explained for a layman first, owner second, with time to take it in: a fridge beat (cold inside, warm back
   — in thermal), then "AVITOR does the same at factory scale, but puts the warm side into water", then the three parts
   (cold side, compressor = a pump for heat, hot side) one per beat, slower; jargon only after the picture.
+
+## v2 (Dev 6 Nov: too targeted; prove it; never "12 industries"; explain the machine simply, no internals; 30 °C warm air; 1080p)
+- Machine: "Meet AVITOR" → the canteen fridge in thermal (cold inside, warm back) → "same idea at factory scale: takes heat
+  from where you don't want it, puts it where you do" (thermal: the process vessel cools, the tank heats) → four outputs
+  (7 °C chilled water, 16 °C cool air, 55 °C hot water, 30 °C warm air in winter). The compressor cutaway is gone.
+- Proof instead of a list: one temperature scale, AVITOR's band 7–55 °C, eleven kinds of factory placed row by row with
+  their typical cooling and hot-water needs; all inside. Then "every factory has people" (floor air, canteen, showers,
+  winter warmth); steel/cement/glass off the scale (honest); "if your factory cools something and washes something, AVITOR fits."
+- Bill: "~₹7 a unit, anywhere in India", "~₹85,000 a month"; diesel 3× moved into the panel subline.
+- Fillers cut ("Now, your factory", "Now, the bill"), voice 7% faster → 4:00. Rendered 1920×1080 (--scale 1.5).
