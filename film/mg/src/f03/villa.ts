@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import {C, M, box, slab, cyl, sphere, tube, plumb, radial, contactShadow, prepFade, glow, V} from "../world/kit";
 import {particles, stream, hash, flowPipe, Flow, Particles} from "../world/fx";
-import {oak, stone, plaster} from "../world/tex";
+import {oak, stone, plaster, grass} from "../world/tex";
 import {buildAvitor, buildTank, buildCassette, Avitor, Tank} from "../f02/gear";
 
 type P3 = [number, number, number];
@@ -41,6 +41,106 @@ function pendant(g: THREE.Group, x: number, y: number, z: number) {
   g.add(glow(sphere(0.05, lit("#FFD9A0", 1.3), x, y - 0.05, z)));
 }
 
+
+/* ---------------------------------------------------------------- a lived-in interior, so the glass never shows an empty box */
+function potPlant(g: THREE.Group, x: number, y: number, z: number, s = 1) {
+  g.add(cyl(0.18 * s, 0.4 * s, M.paint("#3A3632", 0.7), x, y + 0.2 * s, z, 20, 0.22 * s));
+  const lf = new THREE.MeshStandardMaterial({color: "#3F5E3E", roughness: 0.9});
+  for (let i = 0; i < 9; i++) { const a = hash(i, x * 7 + z) * 6.28, r = 0.15 * s * hash(i, 2);
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.16 * s, 12, 8), lf); m.scale.set(0.6, 1.5, 0.35); m.position.set(x + Math.cos(a) * r, y + (0.55 + 0.5 * hash(i, 4)) * s, z + Math.sin(a) * r);
+    m.rotation.set(hash(i, 5) - 0.5, a, hash(i, 6) - 0.5); g.add(m); }
+}
+function art(g: THREE.Group, x: number, y: number, z: number, w: number, h: number, ry: number, tone: string) {
+  const p = new THREE.Group(); p.position.set(x, y, z); p.rotation.y = ry;
+  p.add(box(w + 0.06, h + 0.06, 0.03, M.paint("#1E1C1A", 0.5), 0, 0, 0), box(w, h, 0.035, M.paint(tone, 0.8), 0, 0, 0.005));
+  g.add(p);
+}
+function curtain(g: THREE.Group, x0: number, x1: number, y0: number, y1: number, z: number, c = "#D9D0C2") {
+  const m = M.fabric(c);
+  for (let x = x0; x < x1 - 0.01; x += 0.12) g.add(box(0.1, y1 - y0, 0.06, m, x + 0.06, (y0 + y1) / 2, z + 0.03 * Math.sin(x * 9), 0.03));
+}
+function downlights(g: THREE.Group, xs: number[], zs: number[], y: number) {
+  const m = lit("#FFE2B8", 1.2);
+  for (const x of xs) for (const z of zs) { const d = new THREE.Mesh(new THREE.CircleGeometry(0.06, 16), m); d.rotation.x = Math.PI / 2; d.position.set(x, y, z); g.add(glow(d)); }
+}
+function furnish(sh: THREE.Group) {
+  const walnut = M.oak("#5C4430"), dark = M.anthracite();
+  // a false ceiling under the first-floor slab, with downlights and a warm cove
+  sh.add(slab(-7.3, 3.55, -4.9, 4.3, 3.6, 2.9, M.paint("#EDEAE4", 0.9)));
+  downlights(sh, [-6.2, -4.6, -3.0, -1.2, 0.6, 2.4, 3.8], [-3.8, -1.6, 0.6, 2.2], 3.548);
+  sh.add(glow(slab(-7.25, 3.5, 2.75, 4.25, 3.54, 2.8, lit("#FFC98A", 0.6))));
+  // living: an L sofa facing a TV wall on the stone side, armchairs, rug, lamp, shelves, art, plants, curtains
+  sh.add(box(0.95, 0.42, 2.6, M.fabric("#8C8478"), -3.25, 0.71, 0.9, 0.08), box(0.2, 0.5, 2.6, M.fabric("#8C8478"), -2.85, 1.0, 0.9, 0.07));
+  for (const z of [-1.4, 2.6]) sh.add(box(0.85, 0.75, 0.85, M.fabric("#5D5146"), -5.8, 0.88, z, 0.12));
+  sh.add(box(0.12, 1.2, 2.6, dark, -7.24, 1.9, 0.6, 0.02), box(0.03, 0.85, 1.5, M.paint("#0B0C0E", 0.2), -7.17, 1.95, 0.6));
+  sh.add(box(0.5, 0.45, 3.2, walnut, -7.0, 0.73, 0.6, 0.03));
+  sh.add(cyl(0.02, 1.6, M.dark(), -3.1, 1.3, 2.7, 8), cyl(0.2, 0.3, M.fabric("#EDE3D1"), -3.1, 2.15, 2.7, 24, 0.14));
+  sh.add(glow(sphere(0.07, lit("#FFD9A0", 1.2), -3.1, 2.1, 2.7)));
+  for (let i = 0; i < 4; i++) sh.add(slab(-7.25, 0.5 + i * 0.6, -4.85, -6.0, 0.53 + i * 0.6, -4.55, walnut));
+  art(sh, -4.0, 2.2, -4.86, 1.6, 1.0, 0, "#9C6B4A"); art(sh, -1.6, 2.2, -4.86, 0.9, 1.2, 0, "#3F5B66");
+  potPlant(sh, -6.9, 0.5, 2.5, 1.3); potPlant(sh, -0.5, 0.5, 2.5, 1.0); potPlant(sh, 4.0, 0.5, 2.4, 1.1);
+  curtain(sh, -7.3, -6.2, 0.55, 3.5, 2.82); curtain(sh, 3.2, 4.3, 0.55, 3.5, 2.82);
+  // a pooja niche: a lit alcove with a brass lamp in the back wall
+  sh.add(slab(-5.9, 0.5, -4.9, -4.9, 2.3, -4.6, M.oak("#7A5236")), glow(slab(-5.75, 1.0, -4.62, -5.05, 1.9, -4.6, lit("#FFB869", 0.9))));
+  sh.add(glow(sphere(0.04, lit("#FFC46B", 2.4), -5.4, 1.05, -4.5)));
+  // the stair to the first floor, along the back wall, with a glass rail
+  for (let i = 0; i < 16; i++) sh.add(box(1.1, 0.06, 0.32, walnut, -2.0 + i * 0.0, 0.53 + i * 0.225, -4.6 + 0.0, 0.01).translateX(0)), sh.children[sh.children.length - 1].position.set(-2.1 + i * 0.27, 0.53 + i * 0.225, -4.35);
+  const rail = M.glass(); rail.opacity = 0.15; sh.add(slab(-2.1, 0.6, -3.79, 2.3, 4.4, -3.77, rail));
+  // dining sideboard, kitchen uppers, a tall fridge, a hob and a hood
+  sh.add(box(2.0, 0.8, 0.45, walnut, -1.2, 0.9, -2.2, 0.03));
+  sh.add(slab(0.4, 2.0, -4.9, 4.3, 2.75, -4.55, M.paint("#2E2F33", 0.5)), slab(4.0, 0.5, -4.5, 4.3, 2.75, -3.3, M.steel()));
+  sh.add(box(0.8, 0.04, 0.5, M.paint("#111214", 0.2), 2.6, 1.5, -1.4), box(0.9, 0.5, 0.5, M.steel(), 2.6, 2.6, -1.4, 0.03));
+  for (const x of [1.4, 2.0, 3.0]) sh.add(cyl(0.18, 0.75, M.fabric("#2B2D33"), x, 0.88, -0.75, 20));
+  // first floor: wardrobes, side tables and lamps, rugs, an armchair, curtains, a feature wall per room
+  for (const [cx, x0, x1] of [[-2.9, -5.0, -0.8], [1.3, -0.8, 3.4], [5.45, 3.4, 7.3]]) {
+    sh.add(slab(x0 + 0.1, 4.1, -3.45, x1 - 0.1, 6.6, -3.3, M.paint(cx < 0 ? "#6C5A4A" : cx < 4 ? "#4F5D63" : "#7A6A57", 0.8)));
+    for (const s of [-1, 1]) { sh.add(box(0.5, 0.5, 0.45, walnut, cx + s * 1.25, 4.35, -2.95, 0.03)); sh.add(cyl(0.13, 0.25, M.fabric("#EDE3D1"), cx + s * 1.25, 4.85, -2.95, 20, 0.09)); sh.add(glow(sphere(0.05, lit("#FFD9A0", 1.2), cx + s * 1.25, 4.82, -2.95))); }
+    sh.add(slab(cx - 1.4, 4.1, -2.9, cx + 1.4, 4.12, -0.2, M.fabric("#8A7A66")));
+    sh.add(box(0.8, 0.72, 0.8, M.fabric("#5D5146"), x1 - 0.7, 4.46, 1.3, 0.12));
+    potPlant(sh, x0 + 0.4, 4.1, 1.6, 0.9);
+    curtain(sh, x0 + 0.1, x0 + 0.9, 4.15, 7.0, 1.95);
+    downlights(sh, [cx - 1, cx + 1], [-1.6, 0.8], 7.15);
+  }
+}
+
+/* ---------------------------------------------------------------- the land: lawn, beds, paths, compound wall, gate, car porch,
+   the street and the neighbours, so the villa never sits in a void */
+function landscape(g: THREE.Group) {
+  const lawnTex = rep(grass(), 10, 10);
+  const lawnM = new THREE.MeshStandardMaterial({map: lawnTex, color: "#7E9A68", roughness: 1});
+  const wide = new THREE.Mesh(new THREE.CircleGeometry(160, 64), new THREE.MeshStandardMaterial({map: rep(grass(), 60, 60), color: "#6E8A5C", roughness: 1}));
+  wide.rotation.x = -Math.PI / 2; wide.position.y = -0.03; wide.receiveShadow = true; g.add(wide);
+  const wallM = new THREE.MeshStandardMaterial({map: rep(plaster("#CFC6B8"), 12, 1), roughness: 0.92}), cap = M.paint("#ECEAE5", 0.8);
+  // compound wall with a gate on the street side (z = 11.6)
+  g.add(slab(-11.6, 0, 11.4, 4.5, 1.7, 11.7, wallM), slab(8.6, 0, 11.4, 11.6, 1.7, 11.7, wallM));
+  g.add(slab(-11.6, 1.7, 11.35, 4.5, 1.78, 11.75, cap), slab(8.6, 1.7, 11.35, 11.6, 1.78, 11.75, cap));
+  for (let i = 0; i < 18; i++) g.add(slab(4.6 + i * 0.22, 0.05, 11.5, 4.64 + i * 0.22, 1.6, 11.56, M.anthracite()));
+  g.add(slab(-11.6, 0, -11.8, -11.3, 1.7, 11.7, wallM), slab(11.3, 0, -11.8, 11.6, 1.7, 11.7, wallM), slab(-11.6, 0, -11.8, 11.6, 1.7, -11.5, wallM));
+  g.add(glow(sphere(0.08, lit("#FFD9A6", 1.6), 4.4, 1.95, 11.55)), glow(sphere(0.08, lit("#FFD9A6", 1.6), 8.8, 1.95, 11.55)));
+  // car porch: a slim canopy on two steel posts over the drive
+  g.add(slab(6.3, 2.9, 4.0, 10.6, 3.05, 9.0, M.paint("#ECEAE5", 0.8)));
+  for (const x of [10.4]) for (const z of [4.3, 8.7]) g.add(cyl(0.06, 2.9, M.anthracite(), x, 1.45, z, 12));
+  // a stepping-stone path from the gate to the door, flower beds along the walls, low shrubs
+  for (let i = 0; i < 6; i++) g.add(slab(4.3 - i * 0.0, 0.0, 10.6 - i * 1.0, 5.2, 0.05, 10.0 - i * 1.0, M.stone("#9A948A")));
+  const bed = M.paint("#3B2E25", 1);
+  g.add(slab(-11.2, 0, 10.4, -8.5, 0.12, 11.3, bed), slab(-11.2, 0, -11.3, -10.3, 0.12, 9.0, bed));
+  const fl = ["#C9536B", "#E7C15A", "#F2EEE6", "#B9578E"];
+  for (let i = 0; i < 70; i++) { const x = -11.0 + (i % 10) * 0.28 + 0.1 * hash(i, 1), z = i < 40 ? 10.5 + 0.7 * hash(i, 2) : -11 + 20 * hash(i, 3);
+    const xx = i < 40 ? x : -11.0 + 0.6 * hash(i, 4);
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.09 + 0.06 * hash(i, 5), 10, 8), new THREE.MeshStandardMaterial({color: i % 3 ? "#3F6B3C" : fl[i % 4], roughness: 0.9})); m.position.set(xx, 0.2, z); g.add(m); }
+  for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.45, 16, 12), new THREE.MeshStandardMaterial({color: "#3A5A3A", roughness: 0.95})); m.scale.y = 0.75;
+    m.position.set(-10.6 + i * 1.05, 0.32, -11.0); g.add(m); }
+  // the street outside the gate, kerbs, streetlights, avenue trees, and the neighbours on both sides and across
+  g.add(slab(-90, 0, 12.0, 90, 0.03, 19.0, M.paint("#3A3B3E", 0.95)), slab(-90, 0, 11.8, 90, 0.12, 12.1, M.paint("#8C877E", 0.9)), slab(-90, 0, 18.9, 90, 0.12, 19.2, M.paint("#8C877E", 0.9)));
+  g.add(slab(-90, 0, 12.1, 90, 0.04, 13.2, M.stone("#8A8378")));
+  for (let x = -60; x <= 60; x += 12) { g.add(cyl(0.06, 4.6, M.dark(), x, 2.3, 12.6, 8)); g.add(glow(sphere(0.15, lit("#FFD9A6", 1.4), x, 4.6, 12.6))); tree(g, x + 6, 12.7, 0.9); }
+  for (const [x, z, ry, k] of [[-26, 0, 0, 1], [26, 0, 0, 2], [-26, 34, Math.PI, 3], [0, 34, Math.PI, 4], [26, 34, Math.PI, 5], [-52, 0, 0, 6], [52, 0, 0, 7]] as [number, number, number, number][]) {
+    const v = buildMiniVilla(k); v.group.position.set(x, 0, z); v.group.rotation.y = ry; v.group.scale.setScalar(1.15); g.add(v.group);
+    g.add(slab(x - 11.5, 0, z + (ry ? -11.7 : 11.4), x + 11.5, 1.6, z + (ry ? -11.4 : 11.7), wallM));
+  }
+  return lawnM;
+}
+
 /* ---------------------------------------------------------------- the villa */
 export type Zone = {name: string; light: THREE.PointLight; cas: THREE.Vector3[]; tint: THREE.MeshBasicMaterial; c: THREE.Vector3};
 export type Villa = {
@@ -50,8 +150,8 @@ export type Villa = {
 };
 export function buildVilla(): Villa {
   const g = new THREE.Group(), shell = new THREE.Group(); g.add(shell);
-  const lawn = new THREE.MeshStandardMaterial({color: "#33452E", roughness: 1, transparent: true});
-  const lp = new THREE.Mesh(new THREE.PlaneGeometry(24, 22), lawn); lp.rotation.x = -Math.PI / 2; lp.position.set(0, 0, 1); lp.receiveShadow = true; g.add(lp);
+  const lawn = landscape(g); lawn.transparent = true;
+  const lp = new THREE.Mesh(new THREE.PlaneGeometry(22.6, 23.0), lawn); lp.rotation.x = -Math.PI / 2; lp.position.set(0, 0.005, -0.05); lp.receiveShadow = true; g.add(lp);
   const render = new THREE.MeshStandardMaterial({map: rep(plaster("#E4DDD2"), 3, 1), roughness: 0.9});
   const stoneM = new THREE.MeshStandardMaterial({map: rep(stone("#8A8378"), 3, 2), roughness: 0.85});
   const dark = M.anthracite(), timber = M.timber("#7A5236");
@@ -102,6 +202,7 @@ export function buildVilla(): Villa {
   const tap = stream(26, V(2.3, 5.28, -5.02), 0.22, 0.02, C.gold, 1.6); shell.add(tap.points);
   // first-floor bedrooms
   for (const x of [-2.9, 1.3, 5.45]) bed(shell, x, -2.2);
+  furnish(shell);
   // ghosts: a frosted panel for each bath (glows warm when the shower runs)
   const ghost: THREE.Mesh[] = [];
   const bathGlow = (x0: number, y0: number, z: number, x1: number, y1: number) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, y1 - y0), lit("#FFB46A", 0.0)); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, z); shell.add(m); ghost.push(m); };
@@ -118,9 +219,15 @@ export function buildVilla(): Villa {
   // garden: trees, hedges, the boundary
   tree(shell, -9.5, 6.5, 1.1); tree(shell, 8.8, 8.5, 0.9, "#3A5536"); tree(shell, -9.8, -3.5, 1.2, "#41603F"); tree(shell, 0.5, 10.4, 0.8);
   hedge(shell, -11, 10.6, 5.8, 11.2); hedge(shell, -11.2, -7, -10.6, 11.2);
-  const ctx = new THREE.MeshStandardMaterial({color: "#26331F", roughness: 1}); const cp = new THREE.Mesh(new THREE.CircleGeometry(90, 48), ctx); cp.rotation.x = -Math.PI / 2; cp.position.y = -0.02; g.add(cp);
-  for (let i = 0; i < 26; i++) { const a = hash(i, 11) * 6.28, r = 17 + 22 * hash(i, 12); tree(g, Math.cos(a) * r, Math.sin(a) * r - 4, 0.9 + 0.6 * hash(i, 13), i % 3 ? "#3E5A3C" : "#36503A"); }
-  g.add(slab(-26, 0, -12, 26, 2.2, -11.6, new THREE.MeshStandardMaterial({map: rep(plaster("#9A9288"), 8, 1), roughness: 0.95})));
+  for (const [x, z, k] of [[-9.6, 3.0, 1.2], [9.6, -8.5, 1.0], [-6.0, -9.6, 1.1], [0.5, -9.8, 0.9]] as P3[]) tree(shell, x, z, k, "#41603F");
+  const sideWin = lit("#FFC98A", 0.5), frameM = M.anthracite();
+  for (const [x0, y0, x1, y1] of [[-6.6, 1.0, -5.2, 3.0], [-3.8, 1.0, -2.6, 3.0], [-4.4, 4.8, -3.0, 6.6], [4.6, 4.8, 6.4, 6.6]]) {
+    shell.add(slab(x0 - 0.05, y0 - 0.05, y0 > 4 ? -5.66 : -5.26, x1 + 0.05, y1 + 0.05, y0 > 4 ? -5.62 : -5.22, frameM));
+    const w = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, y1 - y0), sideWin); w.rotation.y = Math.PI; w.position.set((x0 + x1) / 2, (y0 + y1) / 2, y0 > 4 ? -5.67 : -5.27); shell.add(w); }
+  for (const [z0, z1] of [[-3.6, -1.6], [0.0, 2.0]]) { shell.add(slab(4.6, 1.0, z0, 4.65, 3.0, z1, frameM)); const w = new THREE.Mesh(new THREE.PlaneGeometry(z1 - z0, 2.0), sideWin); w.rotation.y = Math.PI / 2; w.position.set(4.66, 2.0, (z0 + z1) / 2); shell.add(w); }
+  // the staff room and utility: a small single-storey annex at the back, by the service yard
+  shell.add(slab(4.8, 0, -9.4, 9.0, 2.9, -6.4, render), slab(4.6, 2.9, -9.6, 9.2, 3.05, -6.2, M.paint("#ECEAE5", 0.8)));
+  shell.add(slab(5.4, 0.9, -6.39, 6.6, 2.2, -6.35, sideWin), slab(7.2, 0.05, -6.39, 8.2, 2.2, -6.35, M.oak("#6E4F37")));
   // the side service yard: open to the sky, a timber screen to the street, AVITOR and its tank
   shell.add(slab(8.0, 0, -6.0, 11.2, 0.06, 0.4, M.stone("#5E5A55")));
   for (let i = 0; i < 16; i++) shell.add(slab(8.0 + i * 0.2, 0, 0.4, 8.06 + i * 0.2, 1.9, 0.5, timber));
