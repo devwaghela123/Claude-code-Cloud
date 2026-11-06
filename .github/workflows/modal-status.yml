@@ -1,0 +1,43 @@
+# Modal workspace status and billing (read-only): summary for this and last month, daily report, settings.
+# Run from the Actions tab or by pushing render/modal-status/*.txt; the report lands in render/results/modal_status.txt.
+name: Modal status
+on:
+  push:
+    branches: ["claude/lucid-darwin-8iwvcd"]
+    paths: ["render/modal-status/*.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            render/modal-status
+            render/results
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Query Modal
+        run: |
+          pip install -q modal
+          O=render/results/modal_status.txt; mkdir -p render/results
+          {
+            echo "== checked $(date -u +%FT%TZ)"
+            for c in "workspace members list" "billing summary" "billing summary --for 'last month'" "billing report --for 'this month' --show-resources --resolution d" "workspace settings list" "app list"; do
+              echo; echo "== modal $c"; eval "modal $c" 2>&1 | tail -60 || true
+            done
+          } > $O 2>&1
+          cat $O
+      - name: Commit the report
+        run: |
+          git config user.name "modal-render"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse render/results/modal_status.txt; git diff --cached --quiet && exit 0
+          git commit -q -m "Modal status report"
+          for i in 1 2 3; do git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git fetch -q origin "$GITHUB_REF_NAME" && git rebase -q FETCH_HEAD; sleep 4; done
