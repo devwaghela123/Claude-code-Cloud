@@ -19,7 +19,7 @@ permissions:
 jobs:
   film:
     runs-on: ubuntu-latest
-    timeout-minutes: 80
+    timeout-minutes: 150
     env:
       MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
       MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
@@ -74,12 +74,14 @@ jobs:
           COMP=$(python -c "import json;print(json.load(open('../../$JOB')).get('comp','Film03'))")
           CONC=$(python -c "import json;print(json.load(open('../../$JOB')).get('conc',12))")
           SCALE=$(python -c "import json;print(json.load(open('../../$JOB')).get('scale',1.0))")
+          CHUNK=$(python -c "import json;print(json.load(open('../../$JOB')).get('chunk',460))")
+          export REMOTION_MAXC=$(python -c "import json;print(json.load(open('../../$JOB')).get('maxc',16))")
           export REMOTION_MEM=$(python -c "import json;print(json.load(open('../../$JOB')).get('mem',16384))")
           if [ -n "$RG" ]; then
             modal run ../tools/modal_remotion.py --comp $COMP --frames $FR --out /tmp/patches --ranges "$RG" --chunk 300 2>&1 | tail -40
             cp /tmp/patches/*.mp4 ../../$D/ || true
           else
-            modal run ../tools/modal_remotion.py --comp $COMP --frames $FR --out /tmp/video.mp4 --chunk 460 --conc $CONC --scale $SCALE 2>&1 | grep -v '^\s*$' | tail -120
+            modal run ../tools/modal_remotion.py --comp $COMP --frames $FR --out /tmp/video.mp4 --chunk $CHUNK --conc $CONC --scale $SCALE 2>&1 | grep -v '^\s*$' | tail -120
             cd ../..
             for f in render/results/film03/vo/*.mp3; do k=$(basename $f .mp3)
               ffmpeg -v error -y -i $f -af "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5:LRA=9" -ar 48000 -ac 1 /tmp/vo/$k.wav; done
