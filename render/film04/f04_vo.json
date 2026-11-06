@@ -1,0 +1,130 @@
+{
+ "stage": "voice",
+ "name": "f04_vo",
+ "lines": [
+  {
+   "key": "a01",
+   "text": "You built this. Every machine on this floor, you chose. And every rupee it costs, you know."
+  },
+  {
+   "key": "a02",
+   "text": "So here's one cost you've never seen."
+  },
+  {
+   "key": "a03",
+   "text": "Look at your factory through a thermal camera."
+  },
+  {
+   "key": "b01",
+   "text": "Your chiller pulls the heat out of your process, and throws it into the sky. All day."
+  },
+  {
+   "key": "b02",
+   "text": "Then your boiler, or your heater, burns fuel and power to make heat again. For washing, for cleaning, for your people."
+  },
+  {
+   "key": "b03",
+   "text": "The same heat. Paid for twice."
+  },
+  {
+   "key": "c01",
+   "text": "Meet Avitor."
+  },
+  {
+   "key": "c02",
+   "text": "One outdoor machine that does both jobs at once. Chilled water at seven degrees for your process. Cool air at sixteen for your floor. And hot water up to fifty-five degrees, made from the heat it takes out."
+  },
+  {
+   "key": "c03",
+   "text": "Inside, it's simple physics. The cold side pulls heat out of your water. A compressor lifts that heat, the way a pump lifts water to a tank. And the hot side puts it into your hot water."
+  },
+  {
+   "key": "c04",
+   "text": "The gas never leaves the machine. Only water goes into your plant."
+  },
+  {
+   "key": "c05",
+   "text": "Seven models, from three to twenty tons. Patent applied. And a three-year comprehensive warranty on the outdoor unit."
+  },
+  {
+   "key": "d01",
+   "text": "Now, your factory."
+  },
+  {
+   "key": "d02",
+   "text": "Chilled water runs to your process, and to the air handlers on your floor. The heat it picks up comes back to the machine."
+  },
+  {
+   "key": "d03",
+   "text": "And instead of going into the sky, it goes into the tank. For every five tons of cooling, up to five hundred and seventy liters of hot water, every hour."
+  },
+  {
+   "key": "d04",
+   "text": "That's your wash bay, your clean-in-place rinse, your canteen and your showers. Hot, from heat you've already paid for."
+  },
+  {
+   "key": "d05",
+   "text": "Clean rooms get a bonus. To dry the air, you over-cool it, then heat it back up. That reheat now comes from the same hot water."
+  },
+  {
+   "key": "e01",
+   "text": "Now, the bill."
+  },
+  {
+   "key": "e02",
+   "text": "A factory pays for two things. The units you use, and the peak you pull."
+  },
+  {
+   "key": "e03",
+   "text": "Avitor uses up to forty percent less power than a chiller and a heater doing the same work. So both come down."
+  },
+  {
+   "key": "e04",
+   "text": "Take a plant that uses thirty thousand units a month on cooling and hot water. That's up to twelve thousand units saved. In Maharashtra, over eighty-five thousand rupees. Every month."
+  },
+  {
+   "key": "e05",
+   "text": "And on days you run a diesel generator, every unit saved is worth three times as much."
+  },
+  {
+   "key": "f01",
+   "text": "You travel more than anyone in your company."
+  },
+  {
+   "key": "f02",
+   "text": "Twelve thousand units would drive an electric car from Mumbai to Delhi and back, thirty times. Every month."
+  },
+  {
+   "key": "g01",
+   "text": "India is building factories faster than ever. Most of the new ones make food, textiles, garments, metal parts and machines. And the biggest growth is in cars, chemicals, food and medicines."
+  },
+  {
+   "key": "g02",
+   "text": "We studied them. In twelve industries, Avitor is the best fit for the heating and cooling they need."
+  },
+  {
+   "key": "g03",
+   "text": "Food processing. Bakeries. Beverages. Pharma. Electronics. Auto components. Plastics. Textiles and garments. Cosmetics. Seafood and meat. Specialty chemicals. And leather."
+  },
+  {
+   "key": "g04",
+   "text": "If your plant cools something and washes something, you belong on this list."
+  },
+  {
+   "key": "g05",
+   "text": "Steel, cement and glass furnaces need far more heat than fifty-five degrees. We'd rather tell you that up front."
+  },
+  {
+   "key": "h01",
+   "text": "And if a unit ever needs attention, it goes into safe mode, and our team is notified automatically. One team, one app, for all of it."
+  },
+  {
+   "key": "h02",
+   "text": "The best factories don't waste anything. Not even heat."
+  },
+  {
+   "key": "h03",
+   "text": "Weather changes. Avitor doesn't."
+  }
+ ]
+}

@@ -56,7 +56,7 @@ let loadedCar: THREE.Group | null = null;
 export const evCarReady: Promise<THREE.Group | null> = fetch(staticFile("ev_car.glb")).then((r) => r.arrayBuffer())
   .then((buf) => new Promise<THREE.Group | null>((res) => new GLTFLoader().parse(buf, "", (gl) => res(gl.scene), () => res(null)))).catch(() => null)
   .then((scn) => { loadedCar = scn; return scn; });
-export function buildTesla(): Tesla {
+export function buildTesla(opt: {clean?: boolean} = {}): Tesla {
   const g = new THREE.Group();
   const wheels: THREE.Object3D[] = [];
   let radius = 0.34;
@@ -76,10 +76,14 @@ export function buildTesla(): Tesla {
       const m = o as THREE.Mesh; if (!m.isMesh) return;
       m.castShadow = true; m.receiveShadow = true;
       const mats = (Array.isArray(m.material) ? m.material : [m.material]) as THREE.MeshStandardMaterial[];
+      // clean: no interior (seats, carpet, screens, belts, steering wheel), the side mirrors blacked out, the glass tinted
+      if (opt.clean && (/^movsteer|^steer/i.test(m.name) || mats.some((mt) => /seat|carpet|lcd|button|belt|mirror_inside|interior/i.test(mt.name)))) { m.visible = false; return; }
       mats.forEach((mt, i) => {
         const nm = mt.name.toLowerCase(), cl = mt.clone();
         if (/front light|front_light/.test(nm)) { cl.emissive = new THREE.Color("#F4F7FF"); cl.emissiveIntensity = 2.2; }
         if (/rear light|breaklight|rear_light/.test(nm)) { cl.emissive = new THREE.Color("#FF2A1C"); cl.emissiveIntensity = 1.6; }
+        if (opt.clean && /^pantulans/.test(nm)) { cl.color = new THREE.Color("#050607"); cl.metalness = 0.2; cl.roughness = 0.25; (cl as any).map = null; }
+        if (opt.clean && /^glass/.test(nm)) { cl.color = new THREE.Color("#0A0D10"); cl.opacity = Math.max(cl.opacity ?? 1, 0.94); cl.roughness = 0.05; }
         if (Array.isArray(m.material)) (m.material as THREE.Material[])[i] = cl; else m.material = cl;
       });
     });
