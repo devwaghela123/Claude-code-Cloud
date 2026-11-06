@@ -5,7 +5,8 @@ import * as THREE from "three";
 import {useThree} from "@react-three/fiber";
 import {ThreeCanvas} from "@remotion/three";
 import {RoomEnvironment} from "three/examples/jsm/environments/RoomEnvironment.js";
-import {C, clamp, lerp, prepFade, contactShadow} from "../world/kit";
+import {C, clamp, lerp, prepFade, contactShadow, radial} from "../world/kit";
+import {particles, hash} from "../world/fx";
 import {Post} from "../f02/Stage02";
 import {buildAvitor, buildTank} from "../f02/gear";
 import {buildVilla, buildCommunity} from "./villa";
@@ -25,11 +26,12 @@ function build(scene: THREE.Scene) {
     fragmentShader: `uniform vec3 top, hor, band; varying vec3 vP; void main(){ float h = clamp(vP.y * 1.4, 0.0, 1.0); vec3 c = mix(hor, top, pow(h, 0.55)); c += band * exp(-abs(vP.y - 0.01) * 10.0); gl_FragColor = vec4(c, 1.0); }`,
     side: THREE.BackSide, depthWrite: false, fog: false});
   root.add(new THREE.Mesh(new THREE.SphereGeometry(600, 48, 24), skyMat));
-  // the drafting sheet: deep navy, a fine grid and a coarser one
-  const sheetM = new THREE.MeshBasicMaterial({color: "#0D2546", transparent: true});
-  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), sheetM); sheet.rotation.x = -Math.PI / 2; sheet.position.y = -0.08; root.add(sheet);
-  const g1 = new THREE.GridHelper(600, 600, "#1E4677", "#163A66"), g2 = new THREE.GridHelper(600, 60, "#2D5F96", "#2D5F96");
-  for (const g of [g1, g2]) { (g.material as THREE.Material).transparent = true; g.position.y = -0.06; root.add(g); }
+  // the studio: a dark graphite floor that reflects a little, a soft pool of light under the subject
+  const sheetM = new THREE.MeshStandardMaterial({color: "#1A1D23", roughness: 0.6, metalness: 0.1, transparent: true});
+  const sheet = new THREE.Mesh(new THREE.CircleGeometry(400, 64), sheetM); (sheetM as any).userData.noBP = true; sheet.rotation.x = -Math.PI / 2; sheet.position.y = -0.08; sheet.receiveShadow = true; root.add(sheet);
+  const poolM = new THREE.MeshBasicMaterial({map: radial([[0, "rgba(255,226,196,0.10)"], [0.5, "rgba(255,226,196,0.035)"], [1, "rgba(0,0,0,0)"]]), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false});
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), poolM); pool.rotation.x = -Math.PI / 2; pool.position.y = -0.07; root.add(pool);
+  const g1 = new THREE.Group(), g2 = new THREE.Group();
   // the villa, its kit, the yard machines, all drawable
   const villa = buildVilla(); root.add(villa.group);
   const vShell = drawable(villa.shell), vUnit = drawable(villa.unit.group), vTank = drawable(villa.tank.group);
@@ -44,14 +46,19 @@ function build(scene: THREE.Scene) {
   const studio = new THREE.Group(); root.add(studio);
   const hero = buildAvitor(); studio.add(hero.group); const heroD = drawable(hero.group);
   const tank = buildTank(); studio.add(tank.group); const tankD = drawable(tank.group);
-  const wall = WALLG_X.map((x) => { const w = buildWallGeyser(); w.group.position.set(x, 1.0, 0); w.group.scale.setScalar(1.3); studio.add(w.group); return {w, d: drawable(w.group)}; });
+  const wall = WALLG_X.map((x) => { const w = buildWallGeyser(); w.group.position.set(x, 1.0, 0); w.group.scale.setScalar(1.6); studio.add(w.group); return {w, d: drawable(w.group)}; });
+  // the heat a VRF throws into the sky: a warm plume over the roof unit
+  const plume = particles(220, (i, t, o) => { const ph = (hash(i) + t * (0.22 + 0.15 * hash(i, 1))) % 1, a = hash(i, 2) * 6.28, r = (0.2 + 0.9 * ph) * Math.sqrt(hash(i, 3));
+    o[0] = 5.6 + Math.cos(a) * r + ph * 0.8; o[1] = 9.3 + ph * 4.5; o[2] = -3.6 + Math.sin(a) * r; o[3] = 0.55 * Math.sin(ph * Math.PI) * (1 - 0.4 * ph); o[4] = 2.0 + 3.5 * ph;
+    o[5] = 1.0; o[6] = 0.45 + 0.25 * (1 - ph); o[7] = 0.18; }, C.amber);
+  villa.group.add(plume.points);
   const s7 = S7_X.map(([x, s]) => { const u = buildAvitor(); u.group.position.set(x, 0, 0); u.group.scale.setScalar(s); u.group.rotation.y = -0.35; studio.add(u.group); return {u, d: drawable(u.group)}; });
   studio.add(contactShadow(10, 6, 0.5));
-  return {root, skyMat, sheetM, g1, g2, villa, vShell, vUnit, vTank, landFade, usual, uFade, poolLinks, comm, cDraw, studio, hero, heroD, tank, tankD, wall, s7};
+  return {root, skyMat, sheetM, sheet, poolM, pool, plume, g1, g2, villa, vShell, vUnit, vTank, landFade, usual, uFade, poolLinks, comm, cDraw, studio, hero, heroD, tank, tankD, wall, s7};
 }
 type W = ReturnType<typeof build>;
 
-const BP = {top: new THREE.Color("#0A1E3A"), hor: new THREE.Color("#12305A"), band: new THREE.Color("#000000")};
+const BP = {top: new THREE.Color("#0B0D11"), hor: new THREE.Color("#1D2027"), band: new THREE.Color("#2A2422")};
 const DUSK = {top: new THREE.Color("#141E3C"), hor: new THREE.Color("#6E5A6A"), band: new THREE.Color("#6E3E26")};
 const NIGHT = {top: new THREE.Color("#04070F"), hor: new THREE.Color("#121A2C"), band: new THREE.Color("#000000")};
 
@@ -59,8 +66,8 @@ function apply(w: W, st: S3, t: number, key: THREE.DirectionalLight, rim: THREE.
   const dk = 1 - st.dark;
   const real = (k: "top" | "hor" | "band") => DUSK[k].clone().lerp(NIGHT[k], st.night);
   for (const k of ["top", "hor", "band"] as const) w.skyMat.uniforms[k].value.copy(BP[k]).lerp(real(k), st.real).multiplyScalar(dk);
-  w.sheetM.opacity = st.sheet; w.sheetM.color.set("#0D2546").multiplyScalar(dk);
-  for (const g of [w.g1, w.g2]) { (g.material as THREE.Material).opacity = st.sheet * (g === w.g1 ? 0.35 : 0.5); g.visible = st.sheet > 0.01; }
+  w.sheetM.opacity = st.sheet; w.sheetM.color.set("#1A1D23").multiplyScalar(dk); (w.sheet as any)?.visible; w.poolM.opacity = st.sheet * dk;
+  w.pool.position.set(st.cam[3], -0.07, st.cam[5]);
   key.intensity = lerp(1.1, 0.95 - 0.6 * st.night, st.real) * dk; key.color.set("#FFF1E0").lerp(new THREE.Color("#BCCBEF"), st.night * st.real);
   key.position.set(st.cam[3] - 14, 18, st.cam[5] + 12); key.target.position.set(st.cam[3], 0, st.cam[5]); key.target.updateMatrixWorld();
   rim.intensity = 0.6 * dk; amb.intensity = 0.05 * dk; scene.environmentIntensity = lerp(0.35, 0.22 - 0.1 * st.night, st.real) * dk;
@@ -91,7 +98,8 @@ function apply(w: W, st: S3, t: number, key: THREE.DirectionalLight, rim: THREE.
   // the usual way
   const U = w.usual; w.uFade(st.usualO * st.vOn * dk);
   U.vrf.group.visible = st.vrf > 0.01; U.vrf.group.scale.setScalar(Math.max(0.001, st.vrf)); U.vrf.fans.forEach((f) => (f.rotation.y = t * 9)); U.vrf.vent.set(st.vent * dk, t);
-  U.geysers.forEach((g, i) => { const k = clamp(st.geys * 4 - i); g.group.visible = k > 0.01; g.group.scale.setScalar(Math.max(0.001, k)); g.glowMat.color.copy(C.red).multiplyScalar(0.4 + 2.4 * st.hot); });
+  w.plume.set(st.vent * st.vOn * dk, t);
+  U.geysers.forEach((g, i) => { const k = clamp(st.geys * 4 - i); g.group.visible = k > 0.01; g.group.scale.setScalar(Math.max(0.001, k) * 1.5); g.glowMat.color.copy(C.red).multiplyScalar(0.4 + 2.4 * st.hot); });
   U.heatPump.visible = st.hp > 0.01; U.heatPump.scale.setScalar(Math.max(0.001, st.hp));
   U.copperG.visible = st.copper > 0.01; U.copper.forEach((f) => f.set({o: st.copper * dk, reveal: st.copper, t, speed: 1.4}));
   // township
@@ -103,7 +111,12 @@ function apply(w: W, st: S3, t: number, key: THREE.DirectionalLight, rim: THREE.
   const [hx, hy, hz, hs, hry] = st.hero; w.hero.group.position.set(hx, hy, hz); w.hero.group.scale.setScalar(hs); w.hero.group.rotation.y = hry;
   w.heroD.set(st.heroSolid * dk, st.heroLines * dk); w.hero.fan.rotation.z = -t * 9 * st.heroSolid;
   const [tx, ty, tz, ts] = st.tank; w.tank.group.position.set(tx, ty, tz); w.tank.group.scale.setScalar(ts); w.tankD.set(st.tankSolid * dk, st.tankLines * dk); w.tank.setFill(st.tankSolid > 0.02 ? st.fill : 0, t);
-  w.wall.forEach(({w: g, d}) => { d.set(0, st.wallG * (1 - st.wallGOut) * dk); g.group.position.y = 1.0 + 0.6 * st.wallGOut; });
+  w.wall.forEach(({w: g, d}, i) => {
+    const single = st.wallMode > 0.5, on = single ? (i === 0 ? 1 : 0) : 1;
+    d.set(st.wallG * on * (1 - st.wallGOut) * dk, 0);
+    if (single) { g.group.position.set(-1.7, 1.3, 0); g.group.scale.setScalar(2.6); } else { g.group.position.set(WALLG_X[i] * 1.25 + 0.6, 1.0 - 0.8 * st.wallGOut, 0); g.group.scale.setScalar(1.6); }
+    g.glowMat.color.copy(C.red).multiplyScalar(0.4 + 2.4 * st.hot);
+  });
   w.s7.forEach(({u, d}, i) => { d.set(st.s7Solid[i] * dk, st.s7Lines * dk); u.fan.rotation.z = -t * 8; });
 }
 

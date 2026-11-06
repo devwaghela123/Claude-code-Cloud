@@ -183,6 +183,7 @@ export function buildVilla(): Villa {
   shell.add(slab(-5.5, 7.2, -6.0, 8.0, 7.5, 2.6, M.paint("#ECEAE5", 0.8)));               // roof, a deep overhang
   shell.add(slab(-7.7, 4.05, 2.2, -5.0, 4.15, 3.3, M.paint("#ECEAE5", 0.8)));
   const bal = slab(-5.0, 4.1, 2.95, 4.6, 5.1, 3.0, glassM(0.14)); bal.castShadow = false; shell.add(bal);
+  const i0 = shell.children.length;                // everything from here to furnish() is the interior: it stays solid in the x-ray
   // interior: living, dining and kitchen open plan; a bath at the back right; three bedrooms upstairs
   sofa(shell, -5.0, 0.4, 0); shell.add(box(1.1, 0.35, 0.7, M.oak("#5C4430"), -5.0, 0.68, 1.6, 0.03));
   shell.add(slab(-6.6, 0.5, -0.6, -3.4, 0.52, 2.4, M.fabric("#6E6152")));
@@ -207,6 +208,7 @@ export function buildVilla(): Villa {
   // first-floor bedrooms
   for (const x of [-2.9, 1.3, 5.45]) bed(shell, x, -2.2);
   furnish(shell);
+  for (let i = i0; i < shell.children.length; i++) shell.children[i].traverse((o) => (o.userData.interior = true));
   // ghosts: a frosted panel for each bath (glows warm when the shower runs)
   const ghost: THREE.Mesh[] = [];
   const bathGlow = (x0: number, y0: number, z: number, x1: number, y1: number) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, y1 - y0), lit("#FFB46A", 0.0)); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, z); shell.add(m); ghost.push(m); };

@@ -73,17 +73,18 @@ jobs:
           RG=$(python -c "import json;print(json.load(open('../../$JOB')).get('ranges',''))")
           COMP=$(python -c "import json;print(json.load(open('../../$JOB')).get('comp','Film03'))")
           CONC=$(python -c "import json;print(json.load(open('../../$JOB')).get('conc',12))")
+          SCALE=$(python -c "import json;print(json.load(open('../../$JOB')).get('scale',1.0))")
           export REMOTION_MEM=$(python -c "import json;print(json.load(open('../../$JOB')).get('mem',16384))")
           if [ -n "$RG" ]; then
             modal run ../tools/modal_remotion.py --comp $COMP --frames $FR --out /tmp/patches --ranges "$RG" --chunk 300 2>&1 | tail -40
             cp /tmp/patches/*.mp4 ../../$D/ || true
           else
-            modal run ../tools/modal_remotion.py --comp $COMP --frames $FR --out /tmp/video.mp4 --chunk 360 --conc $CONC 2>&1 | grep -v '^\s*$' | tail -120
+            modal run ../tools/modal_remotion.py --comp $COMP --frames $FR --out /tmp/video.mp4 --chunk 460 --conc $CONC --scale $SCALE 2>&1 | grep -v '^\s*$' | tail -120
             cd ../..
             for f in render/results/film03/vo/*.mp3; do k=$(basename $f .mp3)
               ffmpeg -v error -y -i $f -af "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5:LRA=9" -ar 48000 -ac 1 /tmp/vo/$k.wav; done
             python film/mg/f03_mix.py film/mg/src/f03/timeline03.json /tmp/vo /tmp/mix.wav
-            ffmpeg -v error -y -i /tmp/video.mp4 -i /tmp/mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart $D/$NAME.mp4
+            ffmpeg -v error -y -i /tmp/video.mp4 -i /tmp/mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 22 -maxrate 2900k -bufsize 5800k -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart $D/$NAME.mp4
             ls -la $D
           fi
       - name: Push results to the branch

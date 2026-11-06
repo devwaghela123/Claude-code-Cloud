@@ -80,12 +80,10 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
       const v2 = lineAt(s, 1);
       const rooms: [number[], string, string | string[], number][] = [[[-2.9, 4.1, -0.9], "BEDROOM 1", "four", 0], [[1.3, 4.1, -0.9], "BEDROOM 2", "four", 0.2], [[5.45, 4.1, -0.9], "BEDROOM 3", "four", 0.4],
         [[-6.3, 0.5, -3.3], "BEDROOM 4", "four", 0.6], [[-4.4, 0.5, 1.6], "LIVING", "living", 0], [[2.6, 0.5, 1.2], "KITCHEN · DINING", "kitchen", 0], [[3.5, 0.5, -4.2], "BATH", "bathrooms", 0], [[-4.2, 0.5, -4.9], "POOJA", "bathrooms", 0.3],
-        [[-1.5, 0.5, 7.2], "POOL", "pool", 0], [[9.6, 0.1, -2.6], "SERVICE YARD", "pool", 0.5], [[6.9, 0.1, -7.9], "STAFF ROOM · UTILITY", "pool", 0.8], [[8.4, 0.1, 6.5], "CAR PORCH", "pool", 1.0]];
+        [[-1.5, 0.5, 7.2], "POOL", "pool", 0], [[9.6, 1.6, -2.6], "AVITOR + TANK", "pool", 0.5], [[6.9, 3.2, -7.9], "STAFF ROOM · UTILITY", "pool", 0.8], [[8.4, 3.2, 6.5], "CAR PORCH", "pool", 1.0]];
       return <>
-        <Track t={t} end={end} cues={[{t0: A("villa", 0.4, 0) - 0.4, title: "A four-bedroom villa, on paper."}, {t0: A("each", 0.6, 1) - 0.1, title: "Every room wants something different. All at once."}]} />
-        {rooms.map(([p, n, w, d], i) => <Draft key={i} cam={cam} p={p} t={t} t0={A(w, 0.2, 1) + d} t1={end + 0.3}>{n}</Draft>)}
-        <div style={{position: "absolute", right: 40, bottom: 34, opacity: kOf(t, 0.6), fontFamily: FONT, fontSize: 11, letterSpacing: "0.18em", color: "#8FB6DD", textAlign: "right", lineHeight: 1.6}}>
-          GROUND + FIRST FLOOR<br />SCALE 1:100</div>
+        <Track t={t} end={end} cues={[{t0: A(["picture", "villa"], 0.2, 0) - 0.2, title: "Picture a four-bedroom villa."}, {t0: A("each", 0.6, 1) - 0.1, title: "Every room wants something different. All at once."}]} />
+        {rooms.map(([p, n, w, d], i) => <Pin key={i} cam={cam} p={[p[0], p[1] + (p[1] > 3 ? 3.2 : 0.4), p[2]]} t={t} t0={A(w, 0.2, 1) + d} t1={end + 0.3} size={13}>{n.charAt(0) + n.slice(1).toLowerCase()}</Pin>)}
         {void v2}
       </>;
     }
@@ -109,9 +107,9 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
         <Panel t={t} t0={n - 0.1} t1={v2 - 0.1} big={C_(HOT, count)} label="liters of hot water, every hour" sub="from one 5-ton AVITOR" />
         {kOf(t, v2, end + 0.3) > 0.01 && <div style={{position: "absolute", left: 690, top: 200, width: 540, fontFamily: FONT, opacity: kOf(t, v2, end + 0.3)}}>
           <div style={{fontWeight: 700, fontSize: 30, color: "#F5F5F7"}}>≈ 10 hot showers</div>
-          <div style={{display: "flex", gap: 8, marginTop: 10}}>{Array.from({length: 10}, (_, i) => <Shower key={i} on={t > showers + 0.12 * i ? 1 : 0} />)}</div>
+          <div style={{display: "flex", gap: 10, marginTop: 12, transform: "scale(1.35)", transformOrigin: "0 0", height: 64}}>{Array.from({length: 10}, (_, i) => <Shower key={i} on={t > showers + 0.12 * i ? 1 : 0} />)}</div>
           <div style={{fontWeight: 600, fontSize: 18, color: "#C9D6E6", margin: "18px 0 8px"}}>or ≈ 6 full bathtubs, every hour</div>
-          <div style={{display: "flex", gap: 10}}>{Array.from({length: 6}, (_, i) => <Tub key={i} on={t > tubs + 0.15 * i ? 1 : 0} />)}</div>
+          <div style={{display: "flex", gap: 12, transform: "scale(1.35)", transformOrigin: "0 0", height: 50}}>{Array.from({length: 6}, (_, i) => <Tub key={i} on={t > tubs + 0.15 * i ? 1 : 0} />)}</div>
         </div>}
         <Foot t={t} t0={v2 + 0.5} t1={end}>570 L at 55 °C mixed to 40 °C ≈ 1,140 L of warm water; a shower ≈ 100 L, a bath ≈ 180 L. "No extra cost" while cooling and hot water run together.</Foot>
       </>;
@@ -131,7 +129,12 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
     case "twice": {
       const v2 = lineAt(s, 1), pay = A("pay", 0.8, 0);
       const tags: [string, string | string[]][] = [["6 machines to service", "service"], ["6 warranties", "warranties"], ["3 people to call", "call"]];
+      const G2 = [[3.4, 3.4, -4.72], [-3.8, 6.9, -5.12], [0.8, 6.9, -5.12], [5.0, 6.9, -5.12]];
+      const burn = A(["geezers", "geysers", "then"], 0.35, 0);
       return <>
+        <Pin cam={cam} p={[6.4, 12.4, -3.6]} t={t} t0={A("sky", 0.25, 0) - 0.3} t1={burn - 0.2} dot={HOT} size={15}>Heat, thrown away</Pin>
+        {G2.map((p, i) => <Pin key={i} cam={cam} p={p} t={t} t0={burn + 0.1 * i} t1={v2 - 0.3} dot={HOT} size={13}>Geyser</Pin>)}
+        <Pin cam={cam} p={[5.7, 1.6, 7.2]} t={t} t0={burn + 0.5} t1={v2 - 0.3} dot={HOT} size={13}>Pool heater</Pin>
         <Track t={t} end={end} cues={[{t0: 0.2, title: <>The VRF {C_(HOT, "throws its heat into the sky.")}</>}, {t0: A(["geezers", "geysers", "then"], 0.35, 0) - 0.1, title: "Then three more heaters burn power to make it again."},
           {t0: pay - 0.1, title: <>You pay for the same heat {C_(HOT, "twice.")}</>}, {t0: v2 - 0.05, title: <>Copper {C_("#E39A55", "gas lines")} through every ceiling.</>,
             sub: <>{tags.map(([x, w], i) => <span key={i} style={{opacity: appear(t, A(w, 0.5 + 0.2 * i, 1) - 0.1, 0.4)}}>{i ? "  ·  " : ""}{x}</span>)}</>}]} />
@@ -145,13 +148,15 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
         <div style={{position: "absolute", top: 18, width: 340, textAlign: "center", fontSize: 11, letterSpacing: "0.2em", color: "#8FB6DD"}}>{label}</div>{inner}</div>;
       return <>
         <Track t={t} end={end} cues={[{t0: 0.3, title: "Every morning: switch the geyser on, then wait."}, {t0: v2 - 0.05, title: <>With AVITOR, the hot water is {C_(GREEN, "already waiting.")}</>}]} />
-        {bubble(380, "DETAIL A · THE USUAL WAY", kOf(t, 0.4, end + 0.3), <div style={{position: "absolute", top: 70, width: 340, textAlign: "center"}}>
-          <svg width={200} height={150} viewBox="0 0 200 150"><rect x={30} y={20} width={110} height={56} rx={28} stroke={INK} strokeWidth={1.6} fill="none" /><line x1={60} y1={76} x2={60} y2={110} stroke={INK} strokeWidth={1.4} /><line x1={110} y1={76} x2={110} y2={110} stroke={INK} strokeWidth={1.4} />
-            <rect x={155} y={40} width={26} height={40} rx={3} stroke={INK} strokeWidth={1.4} fill="none" /><rect x={162} y={t > 0.9 ? 47 : 59} width={12} height={14} rx={2} fill={t > 0.9 ? HOT : INK} /></svg>
-          <div style={{fontWeight: 700, fontSize: 34, color: HOT, fontVariantNumeric: "tabular-nums"}}>{`${String(Math.floor(15 * (1 - wait))).padStart(2, "0")}:${String(Math.floor((15 * (1 - wait) * 60) % 60)).padStart(2, "0")}`}</div>
-          <div style={{fontWeight: 500, fontSize: 14, color: "#C9D6E6"}}>until it's hot</div></div>)}
-        {bubble(900, "DETAIL B · AVITOR", kOf(t, v2 - 0.1, end + 0.3), <div style={{position: "absolute", top: 248, width: 340, textAlign: "center"}}>
-          <div style={{fontWeight: 700, fontSize: 30, color: GREEN}}>Ready</div><div style={{fontWeight: 500, fontSize: 14, color: "#C9D6E6"}}>a tank of hot water, all day</div></div>)}
+        {kOf(t, 0.4, end + 0.3) > 0.01 && <div style={{position: "absolute", left: 160, top: 470, width: 400, textAlign: "center", fontFamily: FONT, opacity: kOf(t, 0.4, end + 0.3)}}>
+          <div style={{fontSize: 14, fontWeight: 600, letterSpacing: "0.12em", color: "#9AA6B6"}}>A GEYSER</div>
+          <div style={{fontWeight: 700, fontSize: 64, color: HOT, fontVariantNumeric: "tabular-nums", lineHeight: 1.1}}>{`${String(Math.floor(15 * (1 - wait))).padStart(2, "0")}:${String(Math.floor((15 * (1 - wait) * 60) % 60)).padStart(2, "0")}`}</div>
+          <div style={{fontWeight: 500, fontSize: 18, color: "#C9D6E6"}}>switched on, still not hot</div></div>}
+        {kOf(t, v2 - 0.1, end + 0.3) > 0.01 && <div style={{position: "absolute", left: 760, top: 470, width: 400, textAlign: "center", fontFamily: FONT, opacity: kOf(t, v2 - 0.1, end + 0.3)}}>
+          <div style={{fontSize: 14, fontWeight: 600, letterSpacing: "0.12em", color: "#9AA6B6"}}>AVITOR'S TANK</div>
+          <div style={{fontWeight: 700, fontSize: 64, color: GREEN, lineHeight: 1.1}}>Ready</div>
+          <div style={{fontWeight: 500, fontSize: 18, color: "#C9D6E6"}}>hot water, all day</div></div>}
+        {void bubble}
       </>;
     }
     case "pool": {
@@ -166,16 +171,15 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
     }
     case "power": {
       const v2 = lineAt(s, 1), v3 = lineAt(s, 2), forty = A(["40", "forty"], 0.7, 0), eight = A(["eight", "8"], 0.6, 2);
-      const km = Math.round(60 * clamp((t - A(["60", "sixty"], 0.8, 1) + 0.5) / 1.6) ** 0.8);
+      const km = Math.round(60 * clamp((t - v2 - 0.4) / 3.2) ** 0.8);
       const bars = kOf(t, 0.3, v2 - 0.2), grow = clamp((t - 0.4) / 1.2), ghost = clamp((t - forty + 0.2) / 0.6);
       return <>
         <Track t={t} end={end} cues={[{t0: forty - 0.2, title: <>One machine, on up to {C_(GREEN, "40% less power.")}*</>, t1: v2 - 0.2}, {t0: v2 - 0.05, title: "For every full hour it runs…"},
           {t0: v3 - 0.05, title: <>…and the geysers come {C_(GREEN, "off the walls.")}</>}]} />
         {bars > 0.01 && <svg width={1280} height={720} style={{position: "absolute", left: 0, top: 0, opacity: bars}}>
-          <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke={INK} strokeWidth="1.2" /></pattern></defs>
-          <rect x={680} y={560 - 300 * grow} width={120} height={300 * grow} fill="url(#hatch)" stroke={INK} strokeWidth={1.4} />
-          <rect x={900} y={560 - 180 * grow} width={120} height={180 * grow} fill="rgba(79,214,160,0.25)" stroke={GREEN} strokeWidth={1.6} />
-          <rect x={900} y={260} width={120} height={120} fill="none" stroke={GREEN} strokeWidth={1.2} strokeDasharray="6 5" opacity={ghost} />
+          <rect x={680} y={560 - 300 * grow} width={120} height={300 * grow} rx={8} fill="#E07A4A" />
+          <rect x={900} y={560 - 180 * grow} width={120} height={180 * grow} rx={8} fill={GREEN} />
+          <rect x={900} y={260} width={120} height={120} rx={8} fill="rgba(79,214,160,0.10)" stroke={GREEN} strokeWidth={1.4} strokeDasharray="6 5" opacity={ghost} />
           <text x={960} y={330} textAnchor="middle" fill={GREEN} fontFamily={FONT} fontWeight={700} fontSize={22} opacity={ghost}>−40%</text>
           <text x={740} y={592} textAnchor="middle" fill="#C9D6E6" fontFamily={FONT} fontSize={14}>VRF + geysers + pool heater</text>
           <text x={960} y={592} textAnchor="middle" fill="#C9D6E6" fontFamily={FONT} fontSize={14}>AVITOR</text></svg>}
@@ -183,8 +187,8 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
           <Car /><div style={{fontWeight: 700, fontSize: 96, color: GREEN, lineHeight: 1, marginTop: 10}}>{km}<span style={{fontSize: 40}}> km</span></div>
           <div style={{fontWeight: 600, fontSize: 24, color: "#F5F5F7", marginTop: 10}}>in an electric car, from the energy it saves</div></div>}
         {kOf(t, v3, end + 0.3) > 0.01 && <div style={{position: "absolute", left: 0, top: 470, width: 1280, textAlign: "center", fontFamily: FONT, opacity: kOf(t, v3, end + 0.3)}}>
-          <div style={{display: "flex", justifyContent: "center", gap: 70, fontSize: 15, color: "#C9D6E6"}}>{WALLG_X.map((_, i) => <span key={i} style={{opacity: 1 - clamp((t - eight) / 0.8)}}>2 kW</span>)}</div>
-          <div style={{fontWeight: 700, fontSize: 40, color: GREEN, marginTop: 30, opacity: clamp((t - eight + 0.1) / 0.6)}}>8 kW of heaters, gone</div></div>}
+          <div style={{fontWeight: 700, fontSize: 44, color: GREEN, marginTop: 70, opacity: clamp((t - eight + 0.1) / 0.6)}}>8 kW of heaters, gone</div></div>}
+        {WALLG_X.map((x, i) => <Pin key={i} cam={cam} p={[x * 1.25 + 0.6, 0.45, 0]} t={t} t0={v3 + 0.3 + 0.1 * i} t1={eight + 0.4} plain size={16}>2 kW</Pin>)}
         <Foot t={t} t0={forty + 0.2} t1={end}>*vs a VRF and separate water heaters doing the same work; savings depend on use. EV: ≈ 10 kWh saved per full-load hour (5 TR) ÷ ≈ 0.15 kWh/km. 8 kW: four geysers in a typical 4BHK load sheet.</Foot>
       </>;
     }
@@ -204,18 +208,18 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
     case "town": {
       const v2 = lineAt(s, 1), v3 = lineAt(s, 2), v4 = lineAt(s, 3), v5 = lineAt(s, 4);
       const lab: [number[], string, string][] = [[[-28, 0.5, 2], "VILLAS", "villas"], [[-4, 0.5, -64], "ROW HOUSES", "row"], [[72, 0.5, 44], "APARTMENT TOWERS", "towers"], [[0, 0.5, -11], "CLUBHOUSE", "clubhouse"]];
-      const n600 = Math.round(600 * clamp((t - v4 - 0.6) / 1.6)), n100 = Math.round(100 * clamp((t - A("hundred", 0.85, 3, 1) + 0.2) / 0.8));
+      const n600 = Math.round(600 * clamp((t - v4 - 0.6) / 1.6)), n100 = Math.round(100 * clamp((t - A(["avitor", "with"], 0.75, 3) - 0.1) / 0.8));
       return <>
         <Track t={t} end={end} cues={[{t0: 0.2, title: "Now, scale it up."}, {t0: v2 - 0.05, title: "A whole township."}, {t0: v3 - 0.05, title: "Every home gets its own AVITOR. So does the clubhouse."},
-          {t0: v5 - 0.05, title: <>No refrigerant in a single home. {C_(GREEN, "No geyser on a single wall.")}</>}]} />
-        {lab.map(([p, n, w], i) => <Draft key={i} cam={cam} p={p} t={t} t0={A(w, 0.3 + 0.15 * i, 1) - 0.1} t1={v3 + 0.6}>{n}</Draft>)}
-        {kOf(t, v4 - 0.05, v5 - 0.2) > 0.01 && <div style={{position: "absolute", left: 0, top: 210, width: 1280, display: "flex", justifyContent: "center", gap: 60, fontFamily: FONT, opacity: kOf(t, v4 - 0.05, v5 - 0.2)}}>
+          {t0: v5 + 1.7, title: <>No refrigerant in a single home. {C_(GREEN, "No geyser on a single wall.")}</>}]} />
+        {lab.map(([p, n, w], i) => <Pin key={i} cam={cam} p={[p[0], 9, p[2]]} t={t} t0={A(w, 0.3 + 0.15 * i, 1) - 0.1} t1={v3 + 0.6} size={15}>{n.charAt(0) + n.slice(1).toLowerCase()}</Pin>)}
+        {kOf(t, v4 - 0.05, v5 + 1.6) > 0.01 && <div style={{position: "absolute", left: 0, top: 210, width: 1280, display: "flex", justifyContent: "center", gap: 60, fontFamily: FONT, opacity: kOf(t, v4 - 0.05, v5 + 1.6)}}>
           {[["The usual way", n600, HOT, "machines for 100 villas"], ["With AVITOR", n100, GREEN, "machines for 100 villas"]].map(([h, n, c, l], i) =>
             <div key={i} style={{width: 340, padding: "24px 28px", boxSizing: "border-box", borderRadius: 22, background: "rgba(10,16,28,0.84)", textAlign: "center"}}>
               <div style={{fontSize: 15, fontWeight: 600, letterSpacing: "0.12em", color: "#9AB3CF"}}>{String(h).toUpperCase()}</div>
               <div style={{fontSize: 92, fontWeight: 700, color: String(c), lineHeight: 1.05}}>{i === 0 ? "≈ " : ""}{n as number}</div>
               <div style={{fontSize: 16, color: "#C9D6E6"}}>{l}</div></div>)}</div>}
-        <Foot t={t} t0={v4} t1={v5 - 0.2}>Illustration: one VRF, four geysers and a pool heater per villa, vs one AVITOR per villa. Towers: one AVITOR per flat, in the shaft.</Foot>
+        <Foot t={t} t0={v4} t1={v5 + 1.6}>Illustration: one VRF, four geysers and a pool heater per villa, vs one AVITOR per villa. Towers: one AVITOR per flat, in the shaft.</Foot>
       </>;
     }
     case "range":
@@ -230,21 +234,20 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
         ["Pool", "Warmed in winter, cooled in summer", COOL], ["Only water", "No gas inside, no geysers", "#8FE3FF"], ["Safe mode", "One tap, one team", "#F5F5F7"],
         ["3 years", "Comprehensive warranty, outdoor unit", "#F5F5F7"], ["1 per home", "Villas, row houses, towers, clubhouse", "#F5F5F7"], ["7 models", "3 to 20 TR", "#F5F5F7"]];
       const k = kOf(t, 0.2, end + 0.3);
-      return <div style={{position: "absolute", left: 90, top: 112, width: 1100, opacity: k, fontFamily: FONT}}>
-        <div style={{display: "flex", justifyContent: "space-between", borderBottom: `1px solid ${INK}`, paddingBottom: 8, fontSize: 12, letterSpacing: "0.2em", color: "#8FB6DD"}}>
-          <span>AVITOR · VILLAS AND TOWNSHIPS</span><span>EVERYTHING, ON ONE PAGE</span><span>PATENT APPLIED · SHEET 1 OF 1</span></div>
-        <div style={{display: "grid", gridTemplateColumns: "repeat(3, 1fr)", borderLeft: `1px solid rgba(207,230,255,0.35)`}}>
-          {cells.map(([b, l, c], i) => <div key={i} style={{padding: "12px 16px", borderRight: "1px solid rgba(207,230,255,0.35)", borderBottom: "1px solid rgba(207,230,255,0.35)", opacity: appear(t, 0.5 + 0.25 * i, 0.4)}}>
-            <div style={{fontSize: 24, fontWeight: 700, color: c, letterSpacing: "-0.01em"}}>{b}</div><div style={{fontSize: 13.5, fontWeight: 500, color: "#C9D6E6", marginTop: 3}}>{l}</div></div>)}</div>
-        <div style={{marginTop: 12, fontSize: 11, color: "#7E9AB8"}}>Figures for a 5 TR AVITOR. Savings depend on how much cooling and hot water you use together.</div>
+      return <div style={{position: "absolute", left: 70, top: 96, width: 1140, opacity: k, fontFamily: FONT}}>
+        <div style={{textAlign: "center", fontWeight: 600, fontSize: 34, color: "#F5F5F7", marginBottom: 6}}>Everything, on one page.</div>
+        <div style={{textAlign: "center", fontWeight: 500, fontSize: 16, color: "#B9BEC7", marginBottom: 18}}>AVITOR for villas and townships · Patent applied</div>
+        <div style={{display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 10}}>
+          {cells.map(([bb, l, c], i) => <div key={i} style={{padding: "12px 14px", borderRadius: 14, background: "rgba(22,25,32,0.86)", height: 84, boxSizing: "border-box", opacity: appear(t, 0.5 + 0.22 * i, 0.4)}}>
+            <div style={{fontSize: 23, fontWeight: 700, color: c, letterSpacing: "-0.01em"}}>{bb}</div><div style={{fontSize: 13.5, fontWeight: 500, color: "#C3C8D0", marginTop: 4, lineHeight: 1.25}}>{l}</div></div>)}</div>
+        <div style={{marginTop: 14, textAlign: "center", fontSize: 12, color: "#8E939C"}}>Figures for a 5 TR AVITOR. Savings depend on how much cooling and hot water you use together.</div>
       </div>;
     }
     case "close": {
       const ch = A("changes", 0.3), dn = A(["doesnt", "doesn"], 0.75);
       const k1 = kOf(t, ch - 0.5, 3.4), k2 = kOf(t, dn - 0.4, 3.4), ek = appear(t, 3.8, 1.0), line = (d: number) => clamp((t - 4.1 - d) / 0.7);
       return <AbsoluteFill style={{alignItems: "center", fontFamily: FONT}}>
-        {k1 > 0.01 && <div style={{position: "absolute", top: 290, fontWeight: 600, fontSize: 50, color: "#F5F5F7", opacity: k1}}>Weather changes.</div>}
-        {k2 > 0.01 && <div style={{position: "absolute", top: 356, fontWeight: 600, fontSize: 50, color: "#F5F5F7", opacity: k2}}>AVITOR doesn’t.</div>}
+        {k1 > 0.01 && <div style={{position: "absolute", top: 46, width: 1280, textAlign: "center", fontWeight: 600, fontSize: 44, color: "#F5F5F7", opacity: k1}}>Weather changes. <span style={{opacity: k2}}>AVITOR doesn’t.</span></div>}
         {ek > 0.01 && <>
           <Img src={staticFile("AVITOR-wordmark-R-white.svg")} style={{position: "absolute", top: 220, width: 340, opacity: ek}} />
           <div style={{position: "absolute", top: 330, opacity: line(0), fontSize: 13, letterSpacing: "0.32em", color: "#C9CDD4", border: "1px solid rgba(201,205,212,0.5)", borderRadius: 99, padding: "6px 18px"}}>PATENT APPLIED</div>

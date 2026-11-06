@@ -18,15 +18,15 @@ export function drawable(root: THREE.Object3D, color = "#A9D8FF"): Drawable {
   root.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && !m.userData.noBP && m.geometry && (m.material as any)?.blending !== THREE.AdditiveBlending && !(m.material as any)?.userData?.noBP) meshes.push(m); });
   const lines: THREE.LineSegments[] = [];
   for (const m of meshes) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 30), lineMat); e.userData.bpLine = true; e.renderOrder = 3; m.add(e); lines.push(e); }
-  const mats: {m: any; base: number; tr: boolean}[] = [];
+  const mats: {m: any; base: number; tr: boolean; inner: boolean}[] = [];
   root.traverse((o) => { const m = (o as any).material; if (!m || o.userData.bpLine || (o as any).isPoints) return;
-    for (const x of Array.isArray(m) ? m : [m]) if (!mats.find((e) => e.m === x)) mats.push({m: x, base: x.opacity ?? 1, tr: x.transparent}); });
+    for (const x of Array.isArray(m) ? m : [m]) { const e = mats.find((q) => q.m === x); if (!e) mats.push({m: x, base: x.opacity ?? 1, tr: x.transparent, inner: !!o.userData.interior}); else if (!o.userData.interior) e.inner = false; } });
   let last = "";
   return {lineMat, set: (solid, ln, ghost = 0) => {
     const key = `${solid.toFixed(3)}|${ln.toFixed(3)}|${ghost.toFixed(3)}`; if (key === last) return; last = key;
-    const k = solid * (1 - 0.8 * ghost);
+    const k = solid * (1 - 0.84 * ghost), ki = solid;
     lineMat.opacity = ln; lines.forEach((l) => (l.visible = ln > 0.003));
-    for (const e of mats) { const o = e.base * k; e.m.opacity = o; const tr = e.tr || o < 0.999; if (tr !== e.m.transparent) { e.m.transparent = tr; e.m.needsUpdate = true; } if (!e.tr) e.m.depthWrite = !tr; e.m.visible = o > 0.003; }
+    for (const e of mats) { const o = e.base * (e.inner ? ki : k); e.m.opacity = o; const tr = e.tr || o < 0.999; if (tr !== e.m.transparent) { e.m.transparent = tr; e.m.needsUpdate = true; } if (!e.tr) e.m.depthWrite = !tr; e.m.visible = o > 0.003; }
   }};
 }
 
@@ -76,7 +76,7 @@ export function buildUsual(): Usual {
     [[6.9, 7.12, -2.2], [6.9, 3.66, -2.2], [4.2, 3.66, -2.2], [1.4, 3.66, -2.2], [1.4, 3.66, -1.0]],
     [[4.2, 3.66, -2.2], [-4.6, 3.66, -2.2], [-4.6, 3.66, 0.6]],
   ];
-  const copper = runs.map((pts) => { const v = plumb(pts, 0.15); copperG.add(tube(v, 0.025, cu, 80)); const f = flowPipe(v, 0.03, COP, {density: 3.0, base: 0.2}); copperG.add(f.group); return f; });
+  const copper = runs.map((pts) => { const v = plumb(pts, 0.15); copperG.add(tube(v, 0.04, cu, 80)); const f = flowPipe(v, 0.05, COP, {density: 2.4, base: 0.55, halo: 3.6}); copperG.add(f.group); return f; });
   return {group, vrf, geysers, heatPump, copper, copperG, pos: {vrf: [5.6, 9.4, -3.6], geysers: gp, heatPump: [5.7, 1.2, 7.2]}};
 }
 

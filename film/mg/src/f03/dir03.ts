@@ -14,7 +14,7 @@ export type S3 = {
   cool: number[]; warm: number[]; baths: number; pool: number; loop: number; paused: number;
   yard: number; usualO: number; vrf: number; geys: number; hp: number; copper: number; vent: number; hot: number;
   hero: number[]; heroSolid: number; heroLines: number; tank: number[]; tankSolid: number; tankLines: number; fill: number;
-  wallG: number; wallGOut: number; s7Solid: number[]; s7Lines: number;
+  wallG: number; wallGOut: number; wallMode: number; s7Solid: number[]; s7Lines: number;
   cOn: number; cSolid: number; cLines: number; rings: number; poolT: number; pHot: number; pCool: number;
 };
 const Z5 = [0, 0, 0, 0, 0], ON5 = [1, 1, 1, 1, 1], Z7 = [0, 0, 0, 0, 0, 0, 0];
@@ -24,7 +24,7 @@ const BASE: S3 = {
   cool: [...Z5], warm: [...Z5], baths: 0, pool: 0, loop: 0, paused: 0,
   yard: 0, usualO: 0, vrf: 0, geys: 0, hp: 0, copper: 0, vent: 0, hot: 0,
   hero: [0, 0, 0, 1, 0.3], heroSolid: 0, heroLines: 0, tank: [-1.3, 0, 0.05, 1], tankSolid: 0, tankLines: 0, fill: 0.85,
-  wallG: 0, wallGOut: 0, s7Solid: [...Z7], s7Lines: 0,
+  wallG: 0, wallGOut: 0, wallMode: 0, s7Solid: [...Z7], s7Lines: 0,
   cOn: 0, cSolid: 0, cLines: 0, rings: 0, poolT: 0, pHot: 0, pCool: 0,
 };
 const IN = (lt: number, a: number, d = 0.9) => ease((lt - a) / d);
@@ -41,28 +41,26 @@ function scene(s: Scene, lt: number): S3 {
   const A = (w: string | string[], frac = 0, li = -1, n = 0) => at(s, w, frac, li, n);
   switch (s.name) {
     case "intro": {
-      st.heroLines = IN(lt, 0.3, 1.6) * OUT(lt, lineAt(s, 1) + 1.6, 1.2) * 0.9 + 0.1 * IN(lt, 0.3, 1.6);
-      st.heroSolid = IN(lt, lineAt(s, 1) - 0.2, 1.6);
+      st.heroLines = 0; st.heroSolid = IN(lt, 0.2, 1.4);
       st.hero = [0, 0, 0, 1, lerp(-0.55, 0.35, smooth(p))];
       st.cam = camLerp([2.8, 1.5, 5.0, 0, 0.66, 0, 30], [1.6, 1.25, 4.6, 0, 0.7, 0, 32], smooth(p));
       if (lt > lineAt(s, 2) - 0.5) st.cam = camLerp(st.cam, [0.0, 1.5, 6.4, 0, 0.85, 0, 32], smooth(clamp((lt - lineAt(s, 2) + 0.5) / 1.6)));
       break;
     }
     case "plan": {
-      st.vOn = 1; st.vLines = IN(lt, 0.1, 1.6); st.sheet = 1;
-      st.cam = camLerp(TOP, [0.0, 42, 0.01, 0.0, 0, -0.5, 34], smooth(p));
+      villaReal(st); st.vGhost = 1; st.night = 0.4; st.cool = ON5.map(() => 0.5); st.warm = [0.5, 0.5, 0, 0, 0];
+      st.cam = camLerp(TOP, [1.5, 27, 13, 0.6, 0.5, -1.2, 36], smooth(p));
       break;
     }
     case "rise": {
       const k = smooth(clamp((lt - 0.2) / 3.4));
-      st.cam = camLerp(TOP, PERSP, k);
-      st.vOn = 1; st.vLines = 1 - 0.85 * smooth(clamp((lt - 1.4) / 2.2)); st.vSolid = smooth(clamp((lt - 1.2) / 2.4));
-      st.land = st.vSolid; st.real = st.vSolid; st.sheet = 1 - st.vSolid; st.yard = st.vSolid;
-      st.cool = ON5.map(() => st.vSolid * 0.6); st.warm = [0.6, 0.6, 0, 0, 0];
+      st.cam = camLerp([1.5, 27, 13, 0.6, 0.5, -1.2, 36], PERSP, k);
+      villaReal(st); st.night = 0.4; st.vGhost = 1 - smooth(clamp((lt - 0.6) / 2.6));
+      st.cool = ON5.map(() => 0.6); st.warm = [0.6, 0.6, 0, 0, 0];
       break;
     }
     case "pipes": {
-      villaReal(st); st.vGhost = IN(lt, 0.2, 1.2); st.vLines = 0.25 * st.vGhost; st.night = 0.5;
+      villaReal(st); st.vGhost = IN(lt, 0.2, 1.2); st.night = 0.5;
       st.cam = camLerp(PERSP, XRAY, smooth(clamp(lt / 3)));
       const blue = A("blue", 0.05, 1), red = A("red", 0.55, 1);
       st.pipes = 1; st.reveal = IN(lt, blue - 0.4, 3.0);
@@ -71,7 +69,7 @@ function scene(s: Scene, lt: number): S3 {
       break;
     }
     case "liters": {
-      st.sheet = 1; st.heroSolid = 1; st.heroLines = 0.12; st.hero = [-0.2, 0, 0, 1, 0.3]; st.tankSolid = 1; st.tankLines = 0.12;
+      st.sheet = 1; st.heroSolid = 1; st.hero = [-0.2, 0, 0, 1, 0.3]; st.tankSolid = 1;
       const n = A(["570", "five", "hundred"], 0.3, 0);
       st.fill = 0.08 + 0.86 * smooth(clamp((lt - n + 0.2) / 2.2));
       st.cam = camLerp([1.7, 1.5, 5.1, 0.35, 0.75, 0, 32], [1.4, 1.45, 4.8, 0.35, 0.72, 0, 32], smooth(p));
@@ -88,12 +86,15 @@ function scene(s: Scene, lt: number): S3 {
       villaReal(st); st.yard = 0; st.usualO = 1; st.vrf = 1; st.geys = 1; st.hp = 1; st.vGhost = 0.55; st.night = 0.35; st.cool = [...ON5];
       st.vent = IN(lt, A("sky", 0.25, 0) - 0.6, 0.8); st.hot = IN(lt, A(["geezers", "geysers", "burn"], 0.5, 0) - 0.1, 0.8);
       st.copper = IN(lt, lineAt(s, 1) - 0.1, 1.0);
-      st.cam = camLerp([15, 14.5, 21, 0.4, 2.6, -0.6, 34], [12, 11, 18, 1.0, 3.2, -1.2, 36], smooth(p));
+      const v2t = lineAt(s, 1);
+      st.cam = lt < v2t - 0.2 ? camLerp([14, 13.5, 17, 3.0, 6.0, -2.4, 34], [11.5, 12.5, 15, 2.6, 5.4, -2.6, 36], smooth(clamp(lt / v2t)))
+        : camLerp([10.5, 10.5, 12.5, 1.2, 4.6, -1.8, 38], [9.5, 9.6, 11.5, 0.8, 4.4, -1.6, 40], smooth(clamp((lt - v2t) / (end - v2t))));
       break;
     }
     case "morning": {
-      st.sheet = 1; st.wallG = 0; st.tankSolid = IN(lt, lineAt(s, 1) - 0.2, 0.8); st.tankLines = 0.15 * st.tankSolid; st.tank = [1.6, 0, 0, 1]; st.fill = 0.9;
-      st.cam = [0.15, 1.05, 6.2, 0.15, 0.85, 0, 30];
+      st.sheet = 1; st.wallG = 1; st.wallMode = 1; st.tankSolid = IN(lt, lineAt(s, 1) - 0.2, 0.8); st.tank = [1.7, 0, 0, 1.15]; st.fill = 0.9;
+      st.hot = clamp((lt - 0.6) / 3.0);
+      st.cam = [0.0, 1.25, 6.4, 0.0, 1.0, 0, 32];
       break;
     }
     case "pool": {
@@ -109,7 +110,7 @@ function scene(s: Scene, lt: number): S3 {
       break;
     }
     case "power": {
-      st.sheet = 1; st.heroSolid = 1; st.heroLines = 0.1; st.hero = [-2.2, 0, -0.2, 0.9, 0.35];
+      st.sheet = 1; st.heroSolid = 1; st.hero = [-2.6, 0, -0.2, 0.9, 0.35];
       st.wallG = IN(lt, lineAt(s, 2) - 0.3, 0.6); st.wallGOut = IN(lt, A(["eight", "8"], 0.6, 2) - 0.2, 1.0);
       st.cam = [0.0, 1.35, 7.4, 0.0, 1.0, 0, 32];
       break;
@@ -124,16 +125,16 @@ function scene(s: Scene, lt: number): S3 {
       const v2 = lineAt(s, 1), v3 = lineAt(s, 2), v4 = lineAt(s, 3);
       st.cOn = 1; st.sheet = 1;
       const realK = smooth(clamp((lt - v3 + 0.3) / 2.2));
-      st.cLines = IN(lt, 0.2, 1.4) * (1 - 0.8 * realK); st.cSolid = realK; st.real = realK; st.sheet = 1 - realK; st.night = 0.55;
+      st.cLines = 0; st.cSolid = 1; st.real = 1; st.sheet = 0; st.night = 0.55; void realK;
       st.rings = IN(lt, A("own", 0.4, 2) - 0.1, 0.8);
-      st.cam = lt < v3 ? camLerp([0, 210, 0.01, 6, 0, -3, 34], [0, 196, 0.01, 6, 0, -3, 34], smooth(clamp(lt / (v3 + 0.01))))
-        : camLerp([0, 196, 0.01, 6, 0, -3, 34], [78, 74, 96, 4, 0, -4, 32], smooth(clamp((lt - v3) / 3.4)));
+      st.cam = lt < v3 ? camLerp([10, 150, 70, 6, 0, -6, 34], [6, 140, 66, 6, 0, -6, 34], smooth(clamp(lt / (v3 + 0.01))))
+        : camLerp([6, 140, 66, 6, 0, -6, 34], [78, 74, 96, 4, 0, -4, 32], smooth(clamp((lt - v3) / 3.4)));
       void v2; void v4;
       break;
     }
     case "range": {
       const t0 = 0.2;
-      st.sheet = 1; st.s7Lines = IN(lt, t0, 0.8) * (1 - 0.85 * IN(lt, t0 + 1.4, 1.5)); st.s7Solid = st.s7Solid.map((_, i) => IN(lt, t0 + 1.0 + 0.18 * i, 0.8));
+      st.sheet = 1; st.s7Lines = 0; st.s7Solid = st.s7Solid.map((_, i) => IN(lt, t0 + 0.2 + 0.15 * i, 0.7));
       st.cam = camLerp([0, 2.0, 10.5, 0, 0.85, 0, 30], [0, 1.8, 9.8, 0, 0.8, 0, 30], smooth(p));
       break;
     }
@@ -158,7 +159,7 @@ function mix(a: any, b: any, k: number): any {
   const o: any = {}; for (const key of Object.keys(a)) o[key] = mix(a[key], b?.[key], k); return o;
 }
 /* these go out, then the next come in: nothing morphs into anything else */
-const SEQ = ["heroSolid", "heroLines", "tankSolid", "tankLines", "wallG", "s7Solid", "s7Lines", "cOn", "cSolid", "cLines", "vOn", "usualO", "vrf", "geys", "hp"];
+const SEQ = ["heroSolid", "heroLines", "tankSolid", "tankLines", "wallG", "sheet", "s7Solid", "s7Lines", "cOn", "cSolid", "cLines", "vOn", "usualO", "vrf", "geys", "hp"];
 const BLEND = 1.2;
 export function stateAt(t: number): {st: S3; s: Scene; lt: number} {
   const sc = TL3.scenes;
