@@ -48,7 +48,7 @@ jobs:
           echo "JOB=$J" >> "$GITHUB_ENV"
           echo "STAGE=$(python -c "import json;print(json.load(open('$J'))['stage'])")" >> "$GITHUB_ENV"
           echo "NAME=$(python -c "import json;print(json.load(open('$J'))['name'])")" >> "$GITHUB_ENV"
-          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          which ffmpeg || (sudo apt-get install -y -q --no-install-recommends ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg))
       - name: Voice (Lily) and word timestamps
         if: steps.pick.outputs.job != '' && env.STAGE == 'voice'
         env:
