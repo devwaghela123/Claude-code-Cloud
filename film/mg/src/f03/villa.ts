@@ -12,12 +12,12 @@ const rep = (t: THREE.Texture, rx: number, ry: number) => { const c = t.clone();
 export const lit = (c: string, k = 1) => new THREE.MeshBasicMaterial({color: new THREE.Color(c).multiplyScalar(k), toneMapped: false});
 const glassM = (o = 0.12) => { const m = M.glass(); m.opacity = o; return m; };
 
-export function tree(g: THREE.Group, x: number, z: number, s = 1, tone = "#3E5A3C") {
+export function tree(g: THREE.Group, x: number, z: number, s = 1, tone = "#3E5A3C", lod = 3) {
   const trunk = cyl(0.09 * s, 2.2 * s, M.paint("#4A3A2C", 0.9), x, 1.1 * s, z, 10, 0.06 * s); g.add(trunk);
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < (lod < 3 ? 9 : 16); i++) {
     const a = hash(i, x + z) * 6.28, r = (0.3 + 0.6 * hash(i, 3)) * s, y = (1.9 + 1.1 * hash(i, 5)) * s;
     const lf = new THREE.MeshStandardMaterial({color: new THREE.Color(tone).offsetHSL(0.01 * (hash(i, 9) - 0.5), 0.05 * (hash(i, 8) - 0.5), 0.06 * (hash(i, 4) - 0.5)), roughness: 0.9});
-    const m = new THREE.Mesh(new THREE.IcosahedronGeometry((0.45 + 0.32 * hash(i, 7)) * s, 3), lf); m.scale.y = 0.8;
+    const m = new THREE.Mesh(new THREE.IcosahedronGeometry((0.45 + 0.32 * hash(i, 7)) * s * (lod < 3 ? 1.25 : 1), lod), lf); m.scale.y = 0.8;
     m.position.set(x + Math.cos(a) * r, y, z + Math.sin(a) * r); m.castShadow = true; m.userData.noBP = true; g.add(m);
   }
 }
@@ -289,7 +289,21 @@ export function buildVilla(): Villa {
 /* ---------------------------------------------------------------- a community villa (seen from the air): real architecture, not boxes.
    L-shaped ground floor, a set-back first floor with a balcony, a roof terrace with a pergola, sloped tile roofs on half
    of them, framed windows on every side, a compound wall with a gate, a car porch, a lawn, trees, AVITOR + tank in the side yard. */
-export type MiniVilla = {group: THREE.Group; win: THREE.MeshBasicMaterial; pool: THREE.MeshStandardMaterial; unit: Avitor; ring: THREE.Mesh};
+export type MiniVilla = {group: THREE.Group; win: THREE.MeshBasicMaterial; pool: THREE.MeshStandardMaterial; unit: THREE.Group; ring: THREE.Mesh};
+/* stand-ins for AVITOR and its tank when they are tens of metres away: same size and look, a fraction of the parts */
+const PROXY = {panel: new THREE.MeshStandardMaterial({color: "#E6E4DF", roughness: 0.4}), dark: new THREE.MeshStandardMaterial({color: "#111216", roughness: 0.5}),
+  red: new THREE.MeshStandardMaterial({color: "#C8142B", roughness: 0.5})};
+export function proxyAvitor() {
+  const g = new THREE.Group();
+  g.add(box(1.0, 1.24, 0.46, PROXY.panel, 0, 0.68, 0, 0.02));
+  const d = new THREE.Mesh(new THREE.CircleGeometry(0.27, 24), PROXY.dark); d.position.set(0, 0.96, 0.232); g.add(d);
+  return g;
+}
+export function proxyTank() {
+  const g = new THREE.Group();
+  g.add(cyl(0.3, 1.05, PROXY.panel, 0, 0.6, 0, 20), cyl(0.305, 0.07, PROXY.red, 0, 0.95, 0, 20));
+  return g;
+}
 function winGrid(g: THREE.Group, face: "x" | "z", at: number, a0: number, a1: number, y0: number, y1: number, n: number, mat: THREE.Material, frame: THREE.Material, out = 1) {
   const step = (a1 - a0) / n;
   for (let i = 0; i < n; i++) {
@@ -345,9 +359,9 @@ export function buildMiniVilla(seed: number): MiniVilla {
   // pool (on most), trees, AVITOR + tank in the side yard
   const pool = new THREE.MeshStandardMaterial({color: "#0F4F5C", emissive: new THREE.Color("#167C93"), emissiveIntensity: 0.6, roughness: 0.1});
   if (hash(seed, 11) > 0.25) { g.add(slab(-5.8, 0, 4.0, -0.6, 0.22, 5.7, M.stone("#9A948A")), slab(-5.5, 0, 4.25, -0.9, 0.24, 5.45, pool)); }
-  tree(g, 5.6, -4.8, 0.8, "#3E5A3C"); tree(g, -6.0, 5.4, 0.7, "#36503A"); tree(g, 5.4, 4.8, 0.6);
-  const unit = buildAvitor(); unit.group.position.set(4.9, 0, -2.6); unit.group.rotation.y = -Math.PI / 2; g.add(unit.group);
-  const tk = buildTank(); tk.group.position.set(4.9, 0, -0.9); g.add(tk.group);
+  tree(g, 5.6, -4.8, 0.8, "#3E5A3C", 2); tree(g, -6.0, 5.4, 0.7, "#36503A", 2); tree(g, 5.4, 4.8, 0.6, "#3E5A3C", 2);
+  const unit = proxyAvitor(); unit.position.set(4.9, 0, -2.6); unit.rotation.y = -Math.PI / 2; g.add(unit);
+  const tk = proxyTank(); tk.position.set(4.9, 0, -0.9); g.add(tk);
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.0, 48), new THREE.MeshBasicMaterial({color: "#3DE0A8", transparent: true, opacity: 0, toneMapped: false, depthWrite: false}));
   ring.rotation.x = -Math.PI / 2; ring.position.set(4.9, 0.05, -2.6); g.add(ring);
   return {group: g, win, pool, unit, ring};

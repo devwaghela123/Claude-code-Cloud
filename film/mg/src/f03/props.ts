@@ -6,7 +6,7 @@ import {C, M, box, slab, cyl, sphere, tube, plumb, contactShadow, prepFade, glow
 import {flowPipe, Flow} from "../world/fx";
 import {plaster} from "../world/tex";
 import {buildVRF, buildAvitor, VRF} from "../f02/gear";
-import {tree, lit, extra} from "./villa";
+import {tree, lit, extra, proxyAvitor} from "./villa";
 
 type P3 = [number, number, number];
 
@@ -99,8 +99,8 @@ export function buildRowHouses(n = 5) {
     for (const s of [-1, 1]) { const p = box(w + 0.1, 0.12, slope + 0.35, tile, x, 6.2 + rise / 2, -0.5 + s * d / 4); p.rotation.x = s * ang; g.add(p); }
     g.add(slab(x - w / 2 + 0.2, 0, 3.0, x + w / 2 - 0.2, 0.02, 8.0, new THREE.MeshStandardMaterial({color: "#5E7E52", roughness: 1})));
     g.add(slab(x - w / 2 + 0.05, 0, 7.8, x + w / 2 - 0.05, 0.9, 8.0, white), slab(x + w / 2 - 0.12, 0, 3.0, x + w / 2 - 0.02, 0.9, 8.0, white));
-    const u = buildAvitor(); u.group.position.set(x + 2.0, 0, -5.2); u.group.scale.setScalar(0.9); g.add(u.group);
-    tree(g, x - 2.0, 6.8, 0.6);
+    const u = proxyAvitor(); u.position.set(x + 2.0, 0, -5.2); u.scale.setScalar(0.9); g.add(u);
+    tree(g, x - 2.0, 6.8, 0.6, "#3E5A3C", 2);
   }
   return g;
 }

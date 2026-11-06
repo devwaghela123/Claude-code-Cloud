@@ -140,7 +140,7 @@ function apply(w: W, s: Shot, key: THREE.DirectionalLight, rim: THREE.Directiona
   // community
   const onC = s.set === "community";
   w.comm.group.visible = onC && bp < 0.99; w.cbp.lines.visible = onC && bp > 0.01; w.cbp.mat.opacity = 0.7;
-  w.comm.villas.forEach((v, i) => {
+  w.comm.villas.forEach((v: any, i: number) => {
     v.win.color.set("#FFC98A").multiplyScalar(0.35 + 0.5 * night);
     const bad = (s.alert ?? 0) > 0 && i === 9;
     (v.ring.material as THREE.MeshBasicMaterial).opacity = (s.rings ?? 0) * 0.9; (v.ring.material as THREE.MeshBasicMaterial).color.set(bad ? "#FFB347" : "#3DE0A8");
