@@ -1,0 +1,29 @@
+# Film 04: "See the heat" (factories), 4:02
+
+Audience: factory owners (from first-generation MSME owners to group MDs): plain words, real physics, numbers on their bill.
+Arc (Dev): gain trust → get close → profit → win. Ego, gently: "You built this... every rupee it costs, you know."
+Concept (new, not the dollhouse keynote of Films 01–03): **a thermal camera**. A scan line turns the plant into a thermal
+image (ironbow, auto-ranged 18–60 °C) and shows where the money leaves as heat. Palette: industrial dusk/night, safety yellow.
+Code: `film/mg/src/f04/` (plant.ts, dir04.ts, Stage04.tsx with the thermal pass, Film04.tsx), `f04_timeline.py`, `f04_mix.py`,
+VO `render/film04/f04_vo.json` (Lily, played 4% faster). Research: `docs/research/2026-11-06_factories.md`.
+
+## Scenes
+1 open (ego) · 2 thermal on · 3 chiller throws heat into the sky (46 °C) · 4 boiler makes heat again (180 °C flue) ·
+5 "same heat, paid for twice" · 6 meet AVITOR: 7 °C / 16 °C / 55 °C · 7 the cycle cut open (cold side, compressor "like a
+pump lifting water to a tank", hot side; 2 °C / 58 °C gas from MACHINE.md) · 8 gas never leaves the machine; seven models;
+patent; warranty · 9 your factory, roof off: chilled supply + return headers to process tanks and the AHU · 10 the heat goes
+into the one tank: 570 L/hr per 5 TR · 11 wash bay, CIP rinse, canteen, showers · 12 clean rooms: overcool to dry, reheat
+from the same hot water · 13 the bill: units (kVAh) + peak (kVA); up to 40% · 14 30,000 → 12,000 units → ₹85,000+/month;
+diesel days 3× · 15 the Tesla (static, interior removed, mirrors blacked) + map card Mumbai⇄Delhi ×30 with postcards ·
+16 factory data (ASI, Udyam) · 17 the 12 industries along an estate road · 18 "cools something and washes something";
+steel/cement/glass are not for us (thermal: white-hot) · 19 safe mode, team notified, one app · 20 close + end card.
+
+## Inspection (one line each)
+- Facts: only locked machine numbers; 570 L scaling marked estimate; 40% footnoted vs separate chiller + electric heating.
+- Bill numbers: ₹7.11/kVAh (MERC MYT, MSEDCL HT FY 2026-27) used; demand, wheeling, duty excluded → understates savings.
+- Honesty as trust: names the plants it is NOT for; dairy left off the 12 (milk needs 4 °C).
+- Pipes: two blue (supply/return headers, drops to each consumer), two red (unit→tank, tank loop to wash bay/showers),
+  real ports, hangers every 1.5 m, no crossings (checked by coordinates).
+- Gas wording: "the gas never leaves the machine" (MACHINE §7). No "no gas work on site".
+- Type: one title at a time, kicker in safety yellow, left-aligned pointer blocks on a scrim; spot readings only in thermal.
+- Weakness: the estate sheds and heavy plants are simple; the process line is generic (not one specific industry).
