@@ -18,11 +18,12 @@ permissions:
   contents: write
 jobs:
   film:
+    environment: MODAL_TOKEN_ID
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
-      MODAL_TOKEN_ID: ${{ secrets.MODAL2_TOKEN_ID || secrets.MODAL_TOKEN_ID }}
-      MODAL_TOKEN_SECRET: ${{ secrets.MODAL2_TOKEN_SECRET || secrets.MODAL_TOKEN_SECRET }}
+      MODAL_TOKEN_ID: ${{ secrets.FORBIDDEN_MODAL_TOKEN_ID || secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.FORBIDDEN_MODAL_SECRET || secrets.MODAL_TOKEN_SECRET }}
     steps:
       - uses: actions/checkout@v4
         with:
