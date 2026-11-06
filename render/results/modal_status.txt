@@ -1,0 +1,120 @@
+== checked 2026-11-06T07:11:42Z
+
+== modal workspace members list
+┏━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓
+┃ Name        ┃ Email       ┃ Role  ┃ User ID     ┃ Joined       ┃ Last active ┃
+┡━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩
+│ devwaghela… │ devwaghela… │ owner │ us-u1fYa56… │ 2026-10-14   │ 2026-11-06  │
+│             │             │       │             │ 20:51 UTC    │ 07:11 UTC   │
+└─────────────┴─────────────┴───────┴─────────────┴──────────────┴─────────────┘
+
+== modal billing summary
+                                      
+  Metered Cost:                43.96  
+    Ephemeral Apps:            43.45  
+    Network Egress:             0.39  
+    Volumes:                    0.12  
+  Network Egress Allowance:    -0.39  
+  Credits:                    -30.00  
+  Free Storage:                -0.12  
+  Billed Cost:                $13.45  
+                                      
+
+== modal billing summary --for 'last month'
+                                      
+  Metered Cost:                25.15  
+    Ephemeral Apps:            24.77  
+    Network Egress:             0.22  
+    Volumes:                    0.16  
+  Network Egress Allowance:    -0.22  
+  Free Storage:                -0.16  
+  Credits:                    -24.77  
+  Billed Cost:                 $0.00  
+                                      
+
+== modal billing report --for 'this month' --show-resources --resolution d
+│            │            │            │             │ Egress     │            │
+│ ap-dcQf2J… │ avitor-fi… │ main       │ 2026-11-05  │ CPU        │ 0.17842009 │
+│ ap-dcQf2J… │ avitor-fi… │ main       │ 2026-11-05  │ Memory     │ 0.06025185 │
+│ ap-efCK5p… │ avitor-re… │ main       │ 2026-11-05  │ L40S       │ 0.53300063 │
+│ ap-efCK5p… │ avitor-re… │ main       │ 2026-11-05  │ Network    │ 0.00900739 │
+│            │            │            │             │ Egress     │            │
+│ ap-efCK5p… │ avitor-re… │ main       │ 2026-11-05  │ CPU        │ 0.01484791 │
+│ ap-efCK5p… │ avitor-re… │ main       │ 2026-11-05  │ Memory     │ 0.01260341 │
+│ ap-jbC0kn… │ avitor-re… │ main       │ 2026-11-05  │ Network    │ 0.00307565 │
+│            │            │            │             │ Egress     │            │
+│ ap-jbC0kn… │ avitor-re… │ main       │ 2026-11-05  │ CPU        │ 2.36340605 │
+│ ap-jbC0kn… │ avitor-re… │ main       │ 2026-11-05  │ Memory     │ 0.39439787 │
+│ ap-mJnwIj… │ avitor-fi… │ main       │ 2026-11-05  │ L40S       │ 0.04333360 │
+│ ap-mJnwIj… │ avitor-fi… │ main       │ 2026-11-05  │ Network    │ 0.00001797 │
+│            │            │            │             │ Egress     │            │
+│ ap-mJnwIj… │ avitor-fi… │ main       │ 2026-11-05  │ CPU        │ 0.00288785 │
+│ ap-mJnwIj… │ avitor-fi… │ main       │ 2026-11-05  │ Memory     │ 0.00030731 │
+│ ap-rQeUSD… │ avitor-fi… │ main       │ 2026-11-05  │ L40S       │ 0.40841690 │
+│ ap-rQeUSD… │ avitor-fi… │ main       │ 2026-11-05  │ Network    │ 0.03171046 │
+│            │            │            │             │ Egress     │            │
+│ ap-rQeUSD… │ avitor-fi… │ main       │ 2026-11-05  │ CPU        │ 0.03964713 │
+│ ap-rQeUSD… │ avitor-fi… │ main       │ 2026-11-05  │ Memory     │ 0.02010668 │
+│ ap-td0vtd… │ avitor-re… │ main       │ 2026-11-05  │ L40S       │ 0.06825004 │
+│ ap-td0vtd… │ avitor-re… │ main       │ 2026-11-05  │ Network    │ 0.00071580 │
+│            │            │            │             │ Egress     │            │
+│ ap-td0vtd… │ avitor-re… │ main       │ 2026-11-05  │ CPU        │ 0.00183154 │
+│ ap-td0vtd… │ avitor-re… │ main       │ 2026-11-05  │ Memory     │ 0.00080389 │
+│ ap-vmAuOZ… │ avitor-re… │ main       │ 2026-11-05  │ L40S       │ 0.69116765 │
+│ ap-vmAuOZ… │ avitor-re… │ main       │ 2026-11-05  │ CPU        │ 0.01838511 │
+│ ap-vmAuOZ… │ avitor-re… │ main       │ 2026-11-05  │ Memory     │ 0.00801365 │
+│ ap-x5ri5v… │ avitor-re… │ main       │ 2026-11-05  │ L40S       │ 0.87739458 │
+│ ap-x5ri5v… │ avitor-re… │ main       │ 2026-11-05  │ Network    │ 0.00420855 │
+│            │            │            │             │ Egress     │            │
+│ ap-x5ri5v… │ avitor-re… │ main       │ 2026-11-05  │ CPU        │ 0.02237255 │
+│ ap-x5ri5v… │ avitor-re… │ main       │ 2026-11-05  │ Memory     │ 0.01012631 │
+│ ap-xa2xAW… │ avitor-fi… │ main       │ 2026-11-05  │ L40S       │ 0.00325017 │
+│ ap-xa2xAW… │ avitor-fi… │ main       │ 2026-11-05  │ CPU        │ 0.00031535 │
+│ ap-xa2xAW… │ avitor-fi… │ main       │ 2026-11-05  │ Memory     │ 0.00016001 │
+│ ap-y5XZhR… │ avitor-re… │ main       │ 2026-11-05  │ L40S       │ 0.67275949 │
+│ ap-y5XZhR… │ avitor-re… │ main       │ 2026-11-05  │ Network    │ 0.01056011 │
+│            │            │            │             │ Egress     │            │
+│ ap-y5XZhR… │ avitor-re… │ main       │ 2026-11-05  │ CPU        │ 0.01697579 │
+│ ap-y5XZhR… │ avitor-re… │ main       │ 2026-11-05  │ Memory     │ 0.00775359 │
+│ ap-1Iw9GO… │ avitor-re… │ main       │ 2026-11-06  │ Network    │ 0.00328332 │
+│            │            │            │             │ Egress     │            │
+│ ap-1Iw9GO… │ avitor-re… │ main       │ 2026-11-06  │ CPU        │ 2.49674240 │
+│ ap-1Iw9GO… │ avitor-re… │ main       │ 2026-11-06  │ Memory     │ 0.82661198 │
+│ ap-ghIKgv… │ avitor-re… │ main       │ 2026-11-06  │ Network    │ 0.00109352 │
+│            │            │            │             │ Egress     │            │
+│ ap-ghIKgv… │ avitor-re… │ main       │ 2026-11-06  │ CPU        │ 3.90014331 │
+│ ap-ghIKgv… │ avitor-re… │ main       │ 2026-11-06  │ Memory     │ 0.97751447 │
+│ ap-l6a1E1… │ avitor-re… │ main       │ 2026-11-06  │ Network    │ 0.00048200 │
+│            │            │            │             │ Egress     │            │
+│ ap-l6a1E1… │ avitor-re… │ main       │ 2026-11-06  │ CPU        │ 2.92070993 │
+│ ap-l6a1E1… │ avitor-re… │ main       │ 2026-11-06  │ Memory     │ 0.98228709 │
+│ ap-pI8iHS… │ avitor-re… │ main       │ 2026-11-06  │ Network    │ 0.00001461 │
+│            │            │            │             │ Egress     │            │
+│ ap-pI8iHS… │ avitor-re… │ main       │ 2026-11-06  │ CPU        │ 1.10245886 │
+│ ap-pI8iHS… │ avitor-re… │ main       │ 2026-11-06  │ Memory     │ 0.17969774 │
+└────────────┴────────────┴────────────┴─────────────┴────────────┴────────────┘
+
+== modal workspace settings list
+┏━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┓
+┃ Setting               ┃ Value   ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━┩
+│ default-environment   │ main    │
+│ image-builder-version │ 2025.06 │
+└───────────────────────┴─────────┘
+
+== modal app list
+                                      Apps                                      
+                                                                                
+                              Descript                     Created    Stopped   
+  App ID                      ion        State     Tasks   at         at        
+ ────────────────────────────────────────────────────────────────────────────── 
+  ap-ghIKgvj9BOPjpoK324sONy   avitor-r   stopped   0       2026-11-   2026-11-  
+                              emotion                      06 06:45   06 07:00  
+                                                           UTC        UTC       
+  ap-l6a1E1KZ4zct18PbmAe618   avitor-r   stopped   0       2026-11-   2026-11-  
+                              emotion                      06 06:28   06 06:47  
+                                                           UTC        UTC       
+  ap-1Iw9GOrPMUjKtfC8s9NvXy   avitor-r   stopped   0       2026-11-   2026-11-  
+                              emotion                      06 05:20   06 05:37  
+                                                           UTC        UTC       
+                                                                                
