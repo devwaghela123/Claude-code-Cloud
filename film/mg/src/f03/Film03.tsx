@@ -72,17 +72,17 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
       return <>
         <Track t={t} end={end} cues={[{t0: A(["meet"], 0, 0) - 0.05, title: "Meet AVITOR."}, {t0: v2 - 0.05, title: <>One machine. {C_(COOL, "Cool rooms")} and {C_(HOT, "hot water")}, together.</>, t1: v3 - 0.3}]} />
         <Callout cam={cam} p={[-0.3, 0.86, 0.25]} to={[300, 330]} side="l" t={t} t0={A("cool", 0.05, 2)} big="16°C" label="Cool air" color={COOL} />
-        <Callout cam={cam} p={[0.3, 0.4, 0.25]} to={[960, 300]} side="r" t={t} t0={A("hot", 0.3, 2)} big="55°C" label="Hot water" color={HOT} />
-        <Callout cam={cam} p={[0.3, 1.1, 0.25]} to={[960, 470]} side="r" t={t} t0={A("winter", 0.65, 2)} big="30°C" label="Warm air, in winter" color="#FFC46B" />
+        <Callout cam={cam} p={[0.3, 0.4, 0.25]} to={[960, 470]} side="r" t={t} t0={A("hot", 0.3, 2)} big="55°C" label="Hot water" color={HOT} />
+        <Callout cam={cam} p={[0.3, 1.1, 0.25]} to={[960, 290]} side="r" t={t} t0={A("winter", 0.65, 2)} big="30°C" label="Warm air, in winter" color="#FFC46B" />
       </>;
     }
     case "plan": {
       const v2 = lineAt(s, 1);
-      const rooms: [number[], string, string | string[], number][] = [[[-2.9, 4.1, -1.4], "BEDROOM 1", "five", 0], [[1.3, 4.1, -1.4], "BEDROOM 2", "five", 0.2], [[5.45, 4.1, -1.4], "BEDROOM 3", "five", 0.4],
-        [[-4.6, 0.5, 1.2], "LIVING", "living", 0], [[1.8, 0.5, -0.6], "KITCHEN", "kitchen", 0], [[3.5, 0.5, -3.9], "BATH", "bathrooms", 0], [[-5.4, 0.5, -4.2], "POOJA", "bathrooms", 0.3],
+      const rooms: [number[], string, string | string[], number][] = [[[-2.9, 4.1, -0.9], "BEDROOM 1", "four", 0], [[1.3, 4.1, -0.9], "BEDROOM 2", "four", 0.2], [[5.45, 4.1, -0.9], "BEDROOM 3", "four", 0.4],
+        [[-6.3, 0.5, -3.3], "BEDROOM 4", "four", 0.6], [[-4.4, 0.5, 1.6], "LIVING", "living", 0], [[2.6, 0.5, 1.2], "KITCHEN · DINING", "kitchen", 0], [[3.5, 0.5, -4.2], "BATH", "bathrooms", 0], [[-4.2, 0.5, -4.9], "POOJA", "bathrooms", 0.3],
         [[-1.5, 0.5, 7.2], "POOL", "pool", 0], [[9.6, 0.1, -2.6], "SERVICE YARD", "pool", 0.5], [[6.9, 0.1, -7.9], "STAFF ROOM · UTILITY", "pool", 0.8], [[8.4, 0.1, 6.5], "CAR PORCH", "pool", 1.0]];
       return <>
-        <Track t={t} end={end} cues={[{t0: A("villa", 0.4, 0) - 0.4, title: "A five-bedroom villa, on paper."}, {t0: A("each", 0.6, 1) - 0.1, title: "Every room wants something different. All at once."}]} />
+        <Track t={t} end={end} cues={[{t0: A("villa", 0.4, 0) - 0.4, title: "A four-bedroom villa, on paper."}, {t0: A("each", 0.6, 1) - 0.1, title: "Every room wants something different. All at once."}]} />
         {rooms.map(([p, n, w, d], i) => <Draft key={i} cam={cam} p={p} t={t} t0={A(w, 0.2, 1) + d} t1={end + 0.3}>{n}</Draft>)}
         <div style={{position: "absolute", right: 40, bottom: 34, opacity: kOf(t, 0.6), fontFamily: FONT, fontSize: 11, letterSpacing: "0.18em", color: "#8FB6DD", textAlign: "right", lineHeight: 1.6}}>
           GROUND + FIRST FLOOR<br />SCALE 1:100</div>
@@ -122,7 +122,7 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
       const gt = A(["geyser", "geezer"], 0.4, 1);
       return <>
         <Track t={t} end={end} cues={[{t0: 0.4, title: "Now, the way most villas are built today."}, {t0: six - 0.05, title: <>Six machines, {C_(HOT, "for one home.")}</>}]} />
-        <Balloon cam={cam} p={[5.6, 9.6, -3.6]} t={t} t0={A("vrf", 0.1, 1)} n={1} label="VRF" />
+        <Balloon cam={cam} p={[6.9, 10.4, -3.6]} t={t} t0={A("vrf", 0.1, 1)} n={1} label="VRF on the roof" />
         {G.map((p, i) => <Balloon key={i} cam={cam} p={p} t={t} t0={gt + 0.15 * i} n={2 + i} label={i === 0 ? "Geysers" : undefined} />)}
         <Balloon cam={cam} p={[5.7, 1.5, 7.2]} t={t} t0={A("heater", 0.85, 1)} n={6} label="Pool heater" />
         {void v2}

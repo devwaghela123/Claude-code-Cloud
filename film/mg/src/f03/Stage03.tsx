@@ -102,7 +102,7 @@ function apply(w: W, st: S3, t: number, key: THREE.DirectionalLight, rim: THREE.
   w.studio.visible = st.heroSolid + st.heroLines + st.tankSolid + st.tankLines + st.wallG + st.s7Lines + st.s7Solid.reduce((a, b) => a + b, 0) > 0.003;
   const [hx, hy, hz, hs, hry] = st.hero; w.hero.group.position.set(hx, hy, hz); w.hero.group.scale.setScalar(hs); w.hero.group.rotation.y = hry;
   w.heroD.set(st.heroSolid * dk, st.heroLines * dk); w.hero.fan.rotation.z = -t * 9 * st.heroSolid;
-  const [tx, ty, tz, ts] = st.tank; w.tank.group.position.set(tx, ty, tz); w.tank.group.scale.setScalar(ts); w.tankD.set(st.tankSolid * dk, st.tankLines * dk); w.tank.setFill(st.fill, t);
+  const [tx, ty, tz, ts] = st.tank; w.tank.group.position.set(tx, ty, tz); w.tank.group.scale.setScalar(ts); w.tankD.set(st.tankSolid * dk, st.tankLines * dk); w.tank.setFill(st.tankSolid > 0.02 ? st.fill : 0, t);
   w.wall.forEach(({w: g, d}) => { d.set(0, st.wallG * (1 - st.wallGOut) * dk); g.group.position.y = 1.0 + 0.6 * st.wallGOut; });
   w.s7.forEach(({u, d}, i) => { d.set(st.s7Solid[i] * dk, st.s7Lines * dk); u.fan.rotation.z = -t * 8; });
 }

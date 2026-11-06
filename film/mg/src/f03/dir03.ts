@@ -92,7 +92,7 @@ function scene(s: Scene, lt: number): S3 {
       break;
     }
     case "morning": {
-      st.sheet = 1; st.wallG = 1; st.tankSolid = IN(lt, lineAt(s, 1) - 0.2, 0.8); st.tankLines = 0.15; st.tank = [1.6, 0, 0, 1]; st.fill = 0.9;
+      st.sheet = 1; st.wallG = 0; st.tankSolid = IN(lt, lineAt(s, 1) - 0.2, 0.8); st.tankLines = 0.15 * st.tankSolid; st.tank = [1.6, 0, 0, 1]; st.fill = 0.9;
       st.cam = [0.15, 1.05, 6.2, 0.15, 0.85, 0, 30];
       break;
     }

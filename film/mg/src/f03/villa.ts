@@ -76,13 +76,16 @@ function furnish(sh: THREE.Group) {
   sh.add(box(0.5, 0.45, 3.2, walnut, -7.0, 0.73, 0.6, 0.03));
   sh.add(cyl(0.02, 1.6, M.dark(), -3.1, 1.3, 2.7, 8), cyl(0.2, 0.3, M.fabric("#EDE3D1"), -3.1, 2.15, 2.7, 24, 0.14));
   sh.add(glow(sphere(0.07, lit("#FFD9A0", 1.2), -3.1, 2.1, 2.7)));
-  for (let i = 0; i < 4; i++) sh.add(slab(-7.25, 0.5 + i * 0.6, -4.85, -6.0, 0.53 + i * 0.6, -4.55, walnut));
-  art(sh, -4.0, 2.2, -4.86, 1.6, 1.0, 0, "#9C6B4A"); art(sh, -1.6, 2.2, -4.86, 0.9, 1.2, 0, "#3F5B66");
+  // bedroom 4, on the ground floor: walls, a door gap, a bed, a side table
+  const pw = new THREE.MeshStandardMaterial({map: rep(plaster("#DCD4C8"), 2, 1), roughness: 0.92});
+  sh.add(slab(-5.0, 0.5, -4.9, -4.88, 3.55, -2.4, pw), slab(-7.3, 0.5, -2.52, -6.0, 3.55, -2.4, pw), slab(-5.3, 0.5, -2.52, -4.88, 3.55, -2.4, pw));
+  bed(sh, -6.1, -3.75, Math.PI / 2); sh.add(box(0.45, 0.5, 0.4, walnut, -6.1, 0.75, -4.6, 0.03));
+  art(sh, -1.6, 2.2, -4.86, 0.9, 1.2, 0, "#3F5B66");
   potPlant(sh, -6.9, 0.5, 2.5, 1.3); potPlant(sh, -0.5, 0.5, 2.5, 1.0); potPlant(sh, 4.0, 0.5, 2.4, 1.1);
   curtain(sh, -7.3, -6.2, 0.55, 3.5, 2.82); curtain(sh, 3.2, 4.3, 0.55, 3.5, 2.82);
   // a pooja niche: a lit alcove with a brass lamp in the back wall
-  sh.add(slab(-5.9, 0.5, -4.9, -4.9, 2.3, -4.6, M.oak("#7A5236")), glow(slab(-5.75, 1.0, -4.62, -5.05, 1.9, -4.6, lit("#FFB869", 0.9))));
-  sh.add(glow(sphere(0.04, lit("#FFC46B", 2.4), -5.4, 1.05, -4.5)));
+  sh.add(slab(-4.7, 0.5, -4.9, -3.7, 2.3, -4.6, M.oak("#7A5236")), glow(slab(-4.55, 1.0, -4.62, -3.85, 1.9, -4.6, lit("#FFB869", 0.9))));
+  sh.add(glow(sphere(0.04, lit("#FFC46B", 2.4), -4.2, 1.05, -4.5)));
   // the stair to the first floor, along the back wall, with a glass rail
   for (let i = 0; i < 16; i++) sh.add(box(1.1, 0.06, 0.32, walnut, -2.0 + i * 0.0, 0.53 + i * 0.225, -4.6 + 0.0, 0.01).translateX(0)), sh.children[sh.children.length - 1].position.set(-2.1 + i * 0.27, 0.53 + i * 0.225, -4.35);
   const rail = M.glass(); rail.opacity = 0.15; sh.add(slab(-2.1, 0.6, -3.79, 2.3, 4.4, -3.77, rail));
@@ -266,6 +269,9 @@ export function buildVilla(): Villa {
   const pu = (y: number) => [9.97, y, -3.6 + 0.59] as P3;            // ports, after the unit's turn
   run("sup", [pu(0.86), [9.97, 0.86, -2.6], [9.97, -0.35, -2.6], [4.2, -0.35, -2.6], [4.2, 3.64, -2.6], [-4.6, 3.64, -2.6], [-4.6, 3.64, 0.6], [-4.6, 3.58, 0.6]]);
   run("ret", [pu(0.72), [10.1, 0.72, -3.01], [10.1, 0.72, -2.4], [10.1, -0.5, -2.4], [4.05, -0.5, -2.4], [4.05, 3.64, -2.4], [1.4, 3.64, -2.4], [1.4, 3.64, -1.0], [1.4, 3.58, -1.0]]);
+  run("sup", [[-4.6, 3.64, -2.6], [-6.1, 3.64, -2.6], [-6.1, 3.64, -3.7], [-6.1, 3.58, -3.7]]);          // bedroom 4
+  run("ret", [[1.4, 3.64, -2.4], [-6.25, 3.64, -2.4], [-6.25, 3.64, -3.7], [-6.25, 3.58, -3.7]]);
+  { const c4 = buildCassette(); c4.group.position.set(-6.17, 3.55, -3.7); shell.add(c4.group); }
   run("sup", [[4.2, 3.64, -2.6], [4.2, 7.1, -2.6], [-2.9, 7.1, -2.6], [-2.9, 7.1, -0.8], [-2.9, 7.03, -0.8]]);
   run("ret", [[4.05, 3.64, -2.4], [4.05, 7.1, -2.4], [5.45, 7.1, -2.4], [5.45, 7.1, -0.8], [5.45, 7.03, -0.8]]);
   run("ret", [[4.05, 7.1, -2.4], [1.3, 7.1, -2.4], [1.3, 7.1, -0.8], [1.3, 7.03, -0.8]]);
@@ -280,29 +286,70 @@ export function buildVilla(): Villa {
   return {group: g, unit, tank, zones, pool, poolSteam, showers: [...showers, tap], steam, flows, pipes, floorLoop, lawn, ghost, windows, shell, land};
 }
 
-/* ---------------------------------------------------------------- a lighter villa for the community (seen from the air) */
+/* ---------------------------------------------------------------- a community villa (seen from the air): real architecture, not boxes.
+   L-shaped ground floor, a set-back first floor with a balcony, a roof terrace with a pergola, sloped tile roofs on half
+   of them, framed windows on every side, a compound wall with a gate, a car porch, a lawn, trees, AVITOR + tank in the side yard. */
 export type MiniVilla = {group: THREE.Group; win: THREE.MeshBasicMaterial; pool: THREE.MeshStandardMaterial; unit: Avitor; ring: THREE.Mesh};
+function winGrid(g: THREE.Group, face: "x" | "z", at: number, a0: number, a1: number, y0: number, y1: number, n: number, mat: THREE.Material, frame: THREE.Material, out = 1) {
+  const step = (a1 - a0) / n;
+  for (let i = 0; i < n; i++) {
+    const c0 = a0 + i * step + step * 0.18, c1 = a0 + (i + 1) * step - step * 0.18;
+    if (face === "z") { g.add(slab(c0 - 0.06, y0 - 0.06, at, c1 + 0.06, y1 + 0.06, at + 0.05 * out, frame)); g.add(slab(c0, y0, at + 0.05 * out, c1, y1, at + 0.06 * out, mat)); }
+    else { g.add(slab(at, y0 - 0.06, c0 - 0.06, at + 0.05 * out, y1 + 0.06, c1 + 0.06, frame)); g.add(slab(at + 0.05 * out, y0, c0, at + 0.06 * out, y1, c1, mat)); }
+  }
+}
+function tileRoof(g: THREE.Group, x0: number, x1: number, z0: number, z1: number, y: number, rise: number, mat: THREE.Material) {
+  const w = x1 - x0, d = z1 - z0, slope = Math.hypot(d / 2, rise), ang = Math.atan2(rise, d / 2);
+  for (const s of [-1, 1]) { const p = box(w + 0.5, 0.12, slope + 0.35, mat, (x0 + x1) / 2, y + rise / 2, (z0 + z1) / 2 + s * d / 4); p.rotation.x = s * ang; g.add(p); }
+  const gable = new THREE.Shape(); gable.moveTo(-d / 2, 0); gable.lineTo(d / 2, 0); gable.lineTo(0, rise); gable.lineTo(-d / 2, 0);
+  for (const x of [x0, x1]) { const m = new THREE.Mesh(new THREE.ExtrudeGeometry(gable, {depth: 0.12, bevelEnabled: false}), M.paint("#E8E2D8", 0.9)); m.rotation.y = -Math.PI / 2; m.position.set(x + (x === x0 ? 0.12 : 0), y, (z0 + z1) / 2); m.castShadow = true; g.add(m); }
+}
 export function buildMiniVilla(seed: number): MiniVilla {
   const g = new THREE.Group();
-  const v = hash(seed, 3), tone = v < 0.5 ? "#E4DDD2" : "#D6CCBE";
-  const render = new THREE.MeshStandardMaterial({map: rep(plaster(tone), 2, 1), roughness: 0.9});
-  g.add(slab(-6.5, 0, -6, 6.5, 0.02, 6, new THREE.MeshStandardMaterial({color: "#33452E", roughness: 1})));
-  g.add(slab(-4, 0, -3.2, 3, 3.3, 2.0, render), slab(-2.5 + v, 3.3, -3.6, 4.0 + v, 6.4, 1.4, render));
-  g.add(slab(-4.2, 3.3, -3.4, 3.2, 3.45, 2.2, M.paint("#ECEAE5", 0.8)), slab(-2.7 + v, 6.4, -3.8, 4.2 + v, 6.6, 1.6, M.paint("#ECEAE5", 0.8)));
+  const v = hash(seed, 3), pitched = hash(seed, 9) > 0.45;
+  const tones = ["#EDE7DD", "#E2D7C7", "#D8D1C7", "#EFEAE2"];
+  const render = new THREE.MeshStandardMaterial({map: rep(plaster(tones[seed % 4]), 2, 1), roughness: 0.9});
+  const accent = hash(seed, 5) > 0.5 ? M.timber("#7A5236") : M.stone("#8A8378");
+  const frame = M.anthracite(), white = M.paint("#F1EEE8", 0.8);
+  const tile = M.paint(hash(seed, 6) > 0.5 ? "#8C4A36" : "#5E4A44", 0.75);
   const win = lit("#FFC98A", 0.7);
-  g.add(slab(-3.8, 0.3, 2.0, 2.8, 3.0, 2.04, win), slab(-2.3 + v, 3.6, 1.4, 3.8 + v, 6.1, 1.44, win));
-  g.add(slab(-2.5 + v, 4.0, 1.44, 3.9 + v, 6.0, 1.5, M.timber("#7A5236")));
+  // plot: lawn, a compound wall with a gate, the drive and a car porch
+  g.add(slab(-6.6, 0, -6.2, 6.6, 0.02, 6.2, new THREE.MeshStandardMaterial({map: rep(grass(), 3, 3), color: "#7E9A68", roughness: 1})));
+  const wallM = new THREE.MeshStandardMaterial({map: rep(plaster("#CFC6B8"), 4, 1), roughness: 0.92});
+  g.add(slab(-6.6, 0, 5.95, 1.6, 1.2, 6.2, wallM), slab(4.6, 0, 5.95, 6.6, 1.2, 6.2, wallM), slab(-6.6, 0, -6.2, -6.35, 1.2, 6.2, wallM), slab(6.35, 0, -6.2, 6.6, 1.2, 6.2, wallM), slab(-6.6, 0, -6.2, 6.6, 1.2, -5.95, wallM));
+  for (let i = 0; i < 12; i++) g.add(slab(1.7 + i * 0.24, 0.05, 6.0, 1.74 + i * 0.24, 1.1, 6.05, frame));
+  g.add(slab(1.7, 0.02, 1.8, 4.5, 0.05, 6.0, M.paint("#6E6A64", 0.9)));
+  g.add(slab(1.6, 2.6, 1.9, 4.6, 2.72, 4.9, white)); for (const z of [2.1, 4.7]) g.add(cyl(0.05, 2.6, frame, 4.4, 1.3, z, 10));
+  // ground floor: main block + a wing (an L), stone or timber feature, framed glass on every side
+  g.add(slab(-5.4, 0, -4.4, 1.4, 3.2, 1.8, render), slab(-5.4, 0, 1.8, -2.4, 3.2, 3.6, render));
+  g.add(slab(-5.45, 0, 1.8, -5.3, 3.2, 3.62, accent));
+  winGrid(g, "z", 1.8, -2.2, 1.3, 0.5, 2.7, 3, win, frame); winGrid(g, "z", 3.6, -5.1, -2.6, 0.6, 2.6, 2, win, frame);
+  winGrid(g, "x", 1.4, -4.0, 1.4, 0.8, 2.5, 3, win, frame); winGrid(g, "x", -5.4, -4.0, 1.4, 0.9, 2.4, 3, win, frame, -1); winGrid(g, "z", -4.4, -5.0, 1.0, 1.0, 2.4, 3, win, frame, -1);
+  g.add(slab(-5.6, 3.2, -4.6, 1.6, 3.4, 3.8, white));
+  // first floor, set back: a balcony with a glass rail, framed windows all round
+  const fx0 = -4.8 + v * 0.6, fx1 = 0.8 + v * 0.6;
+  g.add(slab(fx0, 3.4, -4.0, fx1, 6.3, 0.9, render));
+  winGrid(g, "z", 0.9, fx0 + 0.3, fx1 - 0.3, 3.9, 5.9, 3, win, frame); winGrid(g, "x", fx1, -3.6, 0.6, 4.1, 5.7, 2, win, frame); winGrid(g, "x", fx0, -3.6, 0.6, 4.1, 5.7, 2, win, frame, -1);
+  winGrid(g, "z", -4.0, fx0 + 0.3, fx1 - 0.3, 4.2, 5.6, 3, win, frame, -1);
+  g.add(slab(fx0 - 0.2, 3.4, 0.9, fx1 + 0.2, 3.55, 2.2, white));
+  const rail = M.glass(); rail.opacity = 0.2; g.add(slab(fx0 - 0.2, 3.55, 2.15, fx1 + 0.2, 4.5, 2.2, rail));
+  for (let i = 0; i < 6; i++) g.add(slab(fx1 - 0.15 - i * 0.18, 3.6, 0.92, fx1 - 0.11 - i * 0.18, 6.2, 1.02, accent));
+  if (pitched) tileRoof(g, fx0 - 0.3, fx1 + 0.3, -4.4, 1.3, 6.3, 1.7, tile);
+  else {
+    g.add(slab(fx0 - 0.35, 6.3, -4.35, fx1 + 0.35, 6.5, 1.25, white), slab(fx0 - 0.35, 6.5, -4.35, fx1 + 0.35, 6.85, -4.2, white), slab(fx0 - 0.35, 6.5, 1.1, fx1 + 0.35, 6.85, 1.25, white));
+    for (let i = 0; i < 7; i++) g.add(slab(fx0 + 0.3 + i * 0.6, 6.5, -1.0, fx0 + 0.36 + i * 0.6, 6.58, 0.9, M.timber("#7A5236")));     // a pergola over the roof terrace
+  }
+  // the terrace on the ground-floor roof: a parapet, two loungers, planters
+  g.add(slab(fx1 + 0.1, 3.4, -4.4, 1.6, 3.9, -4.25, white), slab(1.45, 3.4, -4.4, 1.6, 3.9, 3.8, white));
+  for (const z of [-2.5, -1.2]) g.add(box(0.55, 0.25, 1.4, M.fabric("#B7AA98"), 1.0, 3.55, z, 0.05));
+  // pool (on most), trees, AVITOR + tank in the side yard
   const pool = new THREE.MeshStandardMaterial({color: "#0F4F5C", emissive: new THREE.Color("#167C93"), emissiveIntensity: 0.6, roughness: 0.1});
-  g.add(slab(-4.3, 0, 3.0, 1.6, 0.25, 5.2, M.stone("#8A8378")), slab(-4.0, 0, 3.3, 1.3, 0.27, 4.9, pool));
-  g.add(slab(-4.4, 0, 2.0, 3.2, 0.2, 3.0, M.timber("#6B4A31")));
-  const rail = M.glass(); rail.opacity = 0.18; g.add(slab(-4.2, 3.45, 2.15, 3.2, 4.3, 2.2, rail));
-  for (let i = 0; i < 10; i++) g.add(slab(-3.9 + i * 0.7, 0.3, 2.04, -3.84 + i * 0.7, 3.0, 2.1, M.anthracite()));
-  g.add(slab(-6.4, 0, 5.6, 6.4, 0.8, 6.0, new THREE.MeshStandardMaterial({color: "#334A33", roughness: 1}), 0.12));
-  g.add(slab(3.6, 0, -3.4, 6.2, 0.04, -0.6, M.stone("#5E5A55")));
-  tree(g, 4.8, 4.0, 0.7); tree(g, -5.5, -4.5, 0.8, "#3A5536");
-  const unit = buildAvitor(); unit.group.position.set(4.6, 0, -2.0); unit.group.rotation.y = -Math.PI / 2; g.add(unit.group);
+  if (hash(seed, 11) > 0.25) { g.add(slab(-5.8, 0, 4.0, -0.6, 0.22, 5.7, M.stone("#9A948A")), slab(-5.5, 0, 4.25, -0.9, 0.24, 5.45, pool)); }
+  tree(g, 5.6, -4.8, 0.8, "#3E5A3C"); tree(g, -6.0, 5.4, 0.7, "#36503A"); tree(g, 5.4, 4.8, 0.6);
+  const unit = buildAvitor(); unit.group.position.set(4.9, 0, -2.6); unit.group.rotation.y = -Math.PI / 2; g.add(unit.group);
+  const tk = buildTank(); tk.group.position.set(4.9, 0, -0.9); g.add(tk.group);
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.0, 48), new THREE.MeshBasicMaterial({color: "#3DE0A8", transparent: true, opacity: 0, toneMapped: false, depthWrite: false}));
-  ring.rotation.x = -Math.PI / 2; ring.position.set(4.6, 0.05, -2.0); g.add(ring);
+  ring.rotation.x = -Math.PI / 2; ring.position.set(4.9, 0.05, -2.6); g.add(ring);
   return {group: g, win, pool, unit, ring};
 }
 

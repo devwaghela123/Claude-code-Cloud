@@ -5,7 +5,7 @@ vo, out = sys.argv[1], sys.argv[2]
 D = json.load(open(os.path.join(vo, "vo.json")))["durations"]
 W = json.load(open(os.path.join(vo, "words.json")))
 GAP = 0.55
-SCENES = [("intro", ["t01", "t02", "t03"], 1.2, 1.0, [0.7, 0.6]), ("plan", ["t04", "t05"], 0.5, 0.8, []),
+SCENES = [("intro", ["t01", "t02", "t03"], 1.2, 1.0, [0.7, 0.6]), ("plan", ["t04b", "t05b"], 0.5, 0.8, []),
           ("rise", ["t06"], 0.4, 1.2, []), ("pipes", ["t07", "t08", "t09"], 0.4, 1.2, [0.4, 0.5]),
           ("liters", ["t10", "t11"], 0.5, 1.0, [0.5]), ("usual", ["t12", "t13", "t14"], 0.6, 0.9, [0.4, 0.5]),
           ("twice", ["t15", "t16"], 0.3, 1.1, [0.6]), ("morning", ["t17", "t18"], 0.4, 1.2, [0.6]), ("pool", ["p01", "p02"], 0.4, 1.3, [0.6]),

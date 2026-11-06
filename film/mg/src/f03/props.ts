@@ -84,16 +84,23 @@ export function buildUsual(): Usual {
 export function buildRowHouses(n = 5) {
   const g = new THREE.Group();
   const w = 6.2;
+  const frame = M.anthracite(), white = M.paint("#F1EEE8", 0.8), winM = lit("#FFC98A", 0.6);
   for (let i = 0; i < n; i++) {
     const x = (i - (n - 1) / 2) * w;
-    const r = new THREE.MeshStandardMaterial({map: plaster(i % 2 ? "#E2DACD" : "#D6CCBE"), roughness: 0.9});
+    const r = new THREE.MeshStandardMaterial({map: plaster(["#E7DFD2", "#D9CEBE", "#ECE6DC"][i % 3]), roughness: 0.9});
     g.add(slab(x - w / 2 + 0.05, 0, -4, x + w / 2 - 0.05, 6.2, 3, r));
-    g.add(slab(x - w / 2 + 0.05, 6.2, -4.2, x + w / 2 - 0.05, 6.4, 3.2, M.paint("#ECEAE5", 0.8)));
-    g.add(slab(x - 2.2, 0.3, 3.0, x + 2.2, 2.8, 3.04, lit("#FFC98A", 0.6)), slab(x - 2.2, 3.4, 3.0, x + 2.2, 5.8, 3.04, lit("#FFC98A", 0.45)));
-    g.add(slab(x - 2.4, 3.1, 3.0, x + 2.4, 3.25, 3.9, M.paint("#ECEAE5", 0.8)));
-    g.add(slab(x - w / 2 + 0.2, 0, 3.0, x + w / 2 - 0.2, 0.02, 8.0, new THREE.MeshStandardMaterial({color: "#4E6B44", roughness: 1})));
+    for (const [y0, y1] of [[0.5, 2.6], [3.6, 5.6]]) for (const c of [-1.6, 0.0, 1.6]) {
+      g.add(slab(x + c - 0.62, y0 - 0.06, 3.0, x + c + 0.62, y1 + 0.06, 3.05, frame), slab(x + c - 0.56, y0, 3.05, x + c + 0.56, y1, 3.06, winM));
+      g.add(slab(x + c - 0.62, y0 - 0.06, -4.05, x + c + 0.62, y1 + 0.06, -4.0, frame), slab(x + c - 0.56, y0, -4.06, x + c + 0.56, y1, -4.05, winM));
+    }
+    g.add(slab(x - 2.5, 3.1, 3.0, x + 2.5, 3.25, 4.0, white));
+    const rail = M.glass(); rail.opacity = 0.2; g.add(slab(x - 2.5, 3.25, 3.95, x + 2.5, 4.2, 4.0, rail));
+    const tile = M.paint(i % 2 ? "#8C4A36" : "#7A4031", 0.75), rise = 1.6, d = 7, slope = Math.hypot(d / 2, rise), ang = Math.atan2(rise, d / 2);
+    for (const s of [-1, 1]) { const p = box(w + 0.1, 0.12, slope + 0.35, tile, x, 6.2 + rise / 2, -0.5 + s * d / 4); p.rotation.x = s * ang; g.add(p); }
+    g.add(slab(x - w / 2 + 0.2, 0, 3.0, x + w / 2 - 0.2, 0.02, 8.0, new THREE.MeshStandardMaterial({color: "#5E7E52", roughness: 1})));
+    g.add(slab(x - w / 2 + 0.05, 0, 7.8, x + w / 2 - 0.05, 0.9, 8.0, white), slab(x + w / 2 - 0.12, 0, 3.0, x + w / 2 - 0.02, 0.9, 8.0, white));
     const u = buildAvitor(); u.group.position.set(x + 2.0, 0, -5.2); u.group.scale.setScalar(0.9); g.add(u.group);
-    tree(g, x - 2.0, 7.0, 0.6);
+    tree(g, x - 2.0, 6.8, 0.6);
   }
   return g;
 }
@@ -104,12 +111,15 @@ export function buildTower(floors = 14) {
   g.add(slab(-9, 0, -7, 9, H, 7, r));
   for (let f = 0; f < floors; f++) {
     const y = 0.6 + f * 3.1;
-    for (const s of [-1, 1]) g.add(slab(s > 0 ? 1.2 : -8.4, y, 7.0, s > 0 ? 8.4 : -1.2, y + 2.0, 7.05, lit(f % 3 ? "#FFC98A" : "#8FA6C6", f % 3 ? 0.55 : 0.2)));
-    g.add(slab(-9.2, y - 0.6, 7.0, 9.2, y - 0.45, 7.8, M.paint("#ECEAE5", 0.8)));
+    const wl = lit(f % 3 ? "#FFC98A" : "#8FA6C6", f % 3 ? 0.55 : 0.2), wd = lit("#8FA6C6", 0.18);
+    for (const s of [-1, 1]) { g.add(slab(s > 0 ? 1.2 : -8.4, y, 7.0, s > 0 ? 8.4 : -1.2, y + 2.0, 7.05, wl)); g.add(slab(s > 0 ? 1.2 : -8.4, y, -7.05, s > 0 ? 8.4 : -1.2, y + 2.0, -7.0, (f + (s > 0 ? 1 : 0)) % 3 ? wd : wl)); }
+    for (const z of [-5.5, -2.5, 0.5, 3.5]) g.add(slab(-9.05, y, z - 1.0, -9.0, y + 2.0, z + 1.0, (f + z) % 2 ? wl : wd));
+    g.add(slab(-9.2, y - 0.6, 7.0, 9.2, y - 0.45, 7.8, M.paint("#ECEAE5", 0.8)), slab(-9.2, y - 0.6, -7.8, 9.2, y - 0.45, -7.0, M.paint("#ECEAE5", 0.8)));
+    const rl = M.glass(); rl.opacity = 0.16; g.add(slab(-9.2, y - 0.45, 7.75, 9.2, y + 0.5, 7.8, rl));
     // the shaft: a louvred slot on the side face; one small AVITOR per flat, per floor
     for (const z of [-4.5, 3.0]) { g.add(box(0.26, 0.7, 0.55, M.paint("#E6E4DF", 0.4), 9.25, y - 0.05, z, 0.02)); const d = new THREE.Mesh(new THREE.CircleGeometry(0.15, 20), M.black()); d.rotation.y = Math.PI / 2; d.position.set(9.39, y + 0.1, z); g.add(d); }
   }
-  g.add(slab(-9.3, H, -7.3, 9.3, H + 0.4, 7.3, M.paint("#ECEAE5", 0.8)));
+  g.add(slab(-9.3, H, -7.3, 9.3, H + 0.4, 7.3, M.paint("#ECEAE5", 0.8)), slab(-4, H + 0.4, -3, 4, H + 3.2, 3, M.paint("#DCD4C8", 0.85)), slab(-9.3, H + 0.4, -7.3, 9.3, H + 1.3, -7.1, M.paint("#ECEAE5", 0.8)));
   g.add(slab(9.0, 0, -6.0, 9.6, H, 4.5, new THREE.MeshStandardMaterial({color: "#2C3036", transparent: true, opacity: 0.35, roughness: 0.6})));
   g.add(contactShadow(24, 20, 0.6));
   return {group: g, H};
