@@ -15,7 +15,7 @@ export type S3 = {
   yard: number; usualO: number; vrf: number; geys: number; hp: number; copper: number; vent: number; hot: number;
   hero: number[]; heroSolid: number; heroLines: number; tank: number[]; tankSolid: number; tankLines: number; fill: number;
   wallG: number; wallGOut: number; s7Solid: number[]; s7Lines: number;
-  cOn: number; cSolid: number; cLines: number; rings: number;
+  cOn: number; cSolid: number; cLines: number; rings: number; poolT: number; pHot: number; pCool: number;
 };
 const Z5 = [0, 0, 0, 0, 0], ON5 = [1, 1, 1, 1, 1], Z7 = [0, 0, 0, 0, 0, 0, 0];
 const BASE: S3 = {
@@ -25,7 +25,7 @@ const BASE: S3 = {
   yard: 0, usualO: 0, vrf: 0, geys: 0, hp: 0, copper: 0, vent: 0, hot: 0,
   hero: [0, 0, 0, 1, 0.3], heroSolid: 0, heroLines: 0, tank: [-1.3, 0, 0.05, 1], tankSolid: 0, tankLines: 0, fill: 0.85,
   wallG: 0, wallGOut: 0, s7Solid: [...Z7], s7Lines: 0,
-  cOn: 0, cSolid: 0, cLines: 0, rings: 0,
+  cOn: 0, cSolid: 0, cLines: 0, rings: 0, poolT: 0, pHot: 0, pCool: 0,
 };
 const IN = (lt: number, a: number, d = 0.9) => ease((lt - a) / d);
 const OUT = (lt: number, a: number, d = 0.6) => 1 - smooth((lt - a) / d);
@@ -94,6 +94,18 @@ function scene(s: Scene, lt: number): S3 {
     case "morning": {
       st.sheet = 1; st.wallG = 1; st.tankSolid = IN(lt, lineAt(s, 1) - 0.2, 0.8); st.tankLines = 0.15; st.tank = [1.6, 0, 0, 1]; st.fill = 0.9;
       st.cam = [0.15, 1.05, 6.2, 0.15, 0.85, 0, 30];
+      break;
+    }
+    case "pool": {
+      villaReal(st); st.night = 0.3; st.cool = [...ON5]; st.vGhost = 0.0;
+      const v2 = lineAt(s, 1), warm = A("warm", 0.5, 1), cools = A(["cools", "cool"], 0.85, 1);
+      st.usualO = OUT(lt, v2 - 0.4, 0.6); st.hp = st.usualO; st.yard = IN(lt, v2 - 0.2, 0.6);
+      st.vGhost = 0.5 * IN(lt, v2 - 0.4, 0.8);
+      st.pHot = IN(lt, warm - 0.3, 0.8); st.pCool = IN(lt, cools - 0.3, 0.8);
+      st.poolT = lt < v2 ? 0.6 : st.pHot * (1 - st.pCool) - st.pCool;
+      st.pool = 1;
+      st.cam = lt < v2 - 0.1 ? camLerp([10.5, 3.4, 13.5, 3.6, 0.6, 6.6, 34], [9.6, 3.0, 12.2, 3.8, 0.6, 6.8, 34], smooth(clamp(lt / v2)))
+        : camLerp([15, 10, 17, 3.2, 0.4, 2.4, 36], [13, 11, 18, 3.4, 0.4, 2.2, 36], smooth(clamp((lt - v2) / (end - v2))));
       break;
     }
     case "power": {

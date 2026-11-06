@@ -42,12 +42,17 @@ export function buildWallGeyser(): Wall {
   g.add(cyl(0.012, 0.3, M.steel(), -0.12, -0.32, 0, 8), cyl(0.012, 0.3, M.steel(), 0.12, -0.32, 0, 8));
   return {group: g, glowMat};
 }
+/* the pool heat pump of the usual way: a grey box about two-thirds of AVITOR, vents down its sides, piped to the pool, heating only */
 export function buildHeatPump() {
   const g = new THREE.Group();
-  g.add(box(1.0, 0.75, 0.42, M.paint("#C9CBCE", 0.5), 0, 0.42, 0, 0.02), slab(-0.45, 0, -0.18, 0.45, 0.05, 0.18, M.dark()));
-  const r = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.015, 8, 48), M.paint("#5A5E64", 0.5)); r.position.set(-0.16, 0.44, 0.215); g.add(r);
-  const h = new THREE.Mesh(new THREE.CircleGeometry(0.23, 32), M.black()); h.position.set(-0.16, 0.44, 0.212); g.add(h);
-  g.add(contactShadow(1.4, 0.8, 0.7));
+  const grey = M.paint("#8E9398", 0.55), W = 0.72, H = 0.88, D = 0.42;
+  g.add(box(W, H - 0.06, D, grey, 0, 0.06 + (H - 0.06) / 2, 0, 0.02), slab(-W / 2 + 0.05, 0, -D / 2 + 0.04, W / 2 - 0.05, 0.06, D / 2 - 0.04, M.dark()));
+  for (let i = 0; i < 9; i++) for (const s of [-1, 1]) g.add(slab(s * W / 2 - 0.004, 0.16 + i * 0.075, -D / 2 + 0.05, s * W / 2 + 0.004, 0.19 + i * 0.075, D / 2 - 0.05, M.paint("#5F6469", 0.5)));
+  const r = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.012, 8, 48), M.paint("#4A4E54", 0.5)); r.position.set(0, 0.55, D / 2 + 0.002); g.add(r);
+  const h = new THREE.Mesh(new THREE.CircleGeometry(0.21, 32), M.black()); h.position.set(0, 0.55, D / 2 + 0.001); g.add(h);
+  for (const a of [Math.PI / 4, -Math.PI / 4]) { const b = box(0.008, 0.44, 0.006, M.steel(), 0, 0.55, D / 2 + 0.006); b.rotation.z = a; g.add(b); }
+  g.add(box(0.16, 0.06, 0.01, M.paint("#2A2D33", 0.4), 0.2, 0.2, D / 2 + 0.003));
+  g.add(contactShadow(1.1, 0.8, 0.7));
   return g;
 }
 export type Usual = {group: THREE.Group; vrf: VRF; geysers: Wall[]; heatPump: THREE.Group; copper: Flow[]; copperG: THREE.Group;
@@ -57,7 +62,9 @@ export function buildUsual(): Usual {
   const vrf = buildVRF(); vrf.group.position.set(5.6, 7.5, -3.6); vrf.group.rotation.y = Math.PI; group.add(vrf.group);
   const gp: P3[] = [[3.4, 2.85, -4.72], [-3.8, 6.35, -5.12], [0.8, 6.35, -5.12], [5.0, 6.35, -5.12]];
   const geysers = gp.map((p) => { const w = buildWallGeyser(); w.group.position.set(...p); group.add(w.group); return w; });
-  const heatPump = buildHeatPump(); heatPump.position.set(5.6, 0, 7.4); heatPump.rotation.y = -Math.PI / 2; group.add(heatPump);
+  const heatPump = buildHeatPump(); heatPump.position.set(5.7, 0, 7.2); heatPump.rotation.y = -Math.PI / 2; group.add(heatPump);
+  const pvc = M.paint("#B9BCC0", 0.5);                         // its own two pipes into the pool
+  for (const [dz, y] of [[-0.12, 0.3], [0.12, 0.42]] as [number, number][]) group.add(tube(plumb([[5.48, y, 7.2 + dz], [4.8, y, 7.2 + dz], [4.8, 0.15, 7.2 + dz], [4.1, 0.15, 7.2 + dz]], 0.1), 0.035, pvc, 40));
   // copper gas lines: down from the roof unit, through the ceiling voids, to every indoor unit (dashed copper glow)
   const copperG = new THREE.Group(); group.add(copperG);
   const cu = new THREE.MeshStandardMaterial({color: "#B87333", metalness: 0.8, roughness: 0.35});
@@ -70,7 +77,7 @@ export function buildUsual(): Usual {
     [[4.2, 3.66, -2.2], [-4.6, 3.66, -2.2], [-4.6, 3.66, 0.6]],
   ];
   const copper = runs.map((pts) => { const v = plumb(pts, 0.15); copperG.add(tube(v, 0.025, cu, 80)); const f = flowPipe(v, 0.03, COP, {density: 3.0, base: 0.2}); copperG.add(f.group); return f; });
-  return {group, vrf, geysers, heatPump, copper, copperG, pos: {vrf: [5.6, 9.4, -3.6], geysers: gp, heatPump: [5.6, 1.1, 7.4]}};
+  return {group, vrf, geysers, heatPump, copper, copperG, pos: {vrf: [5.6, 9.4, -3.6], geysers: gp, heatPump: [5.7, 1.2, 7.2]}};
 }
 
 /* ---------------------------------------------------------------- township pieces */
@@ -110,3 +117,14 @@ export function buildTower(floors = 14) {
 void prepFade;
 
 extra.rows = buildRowHouses; extra.tower = buildTower;
+
+export function buildPoolLinks() {
+  const g = new THREE.Group();
+  const RED = new THREE.MeshStandardMaterial({color: "#C2352B", roughness: 0.7}), BLUE = new THREE.MeshStandardMaterial({color: "#2C5BC4", roughness: 0.7});
+  const hotPts = plumb([[8.8, 1.16, -1.4], [8.8, 1.4, -1.4], [8.8, 1.4, -0.9], [8.8, -0.65, -0.9], [7.2, -0.65, -0.9], [7.2, -0.65, 4.6], [3.0, -0.65, 4.6], [3.0, 0.1, 5.6]], 0.2);
+  const coolPts = plumb([[9.97, 0.86, -3.01], [9.97, 0.86, -2.6], [9.97, -0.35, -2.6], [6.6, -0.35, -2.6], [6.6, -0.35, 4.85], [3.5, -0.35, 4.85], [3.5, 0.1, 5.6]], 0.2);
+  g.add(tube(hotPts, 0.05, RED, 120), tube(coolPts, 0.05, BLUE, 120));
+  const hot = flowPipe(hotPts, 0.058, new THREE.Color("#FF5C3A")), cool = flowPipe(coolPts, 0.058, C.blue);
+  g.add(hot.group, cool.group);
+  return {group: g, hot, cool};
+}

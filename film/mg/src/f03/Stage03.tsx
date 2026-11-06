@@ -9,7 +9,7 @@ import {C, clamp, lerp, prepFade, contactShadow} from "../world/kit";
 import {Post} from "../f02/Stage02";
 import {buildAvitor, buildTank} from "../f02/gear";
 import {buildVilla, buildCommunity} from "./villa";
-import {buildUsual, buildWallGeyser, drawable} from "./props";
+import {buildUsual, buildWallGeyser, drawable, buildPoolLinks} from "./props";
 import {stateAt, S3} from "./dir03";
 
 const TR = [3, 5, 8, 10, 12, 16, 20];
@@ -36,6 +36,7 @@ function build(scene: THREE.Scene) {
   const landFade = prepFade(villa.land);
   const usual = buildUsual(); villa.group.add(usual.group);
   const uFade = prepFade(usual.group);
+  const poolLinks = buildPoolLinks(); villa.group.add(poolLinks.group);
   // the township
   const comm = buildCommunity(); root.add(comm.group);
   const cDraw = drawable(comm.group);
@@ -46,7 +47,7 @@ function build(scene: THREE.Scene) {
   const wall = WALLG_X.map((x) => { const w = buildWallGeyser(); w.group.position.set(x, 1.0, 0); w.group.scale.setScalar(1.3); studio.add(w.group); return {w, d: drawable(w.group)}; });
   const s7 = S7_X.map(([x, s]) => { const u = buildAvitor(); u.group.position.set(x, 0, 0); u.group.scale.setScalar(s); u.group.rotation.y = -0.35; studio.add(u.group); return {u, d: drawable(u.group)}; });
   studio.add(contactShadow(10, 6, 0.5));
-  return {root, skyMat, sheetM, g1, g2, villa, vShell, vUnit, vTank, landFade, usual, uFade, comm, cDraw, studio, hero, heroD, tank, tankD, wall, s7};
+  return {root, skyMat, sheetM, g1, g2, villa, vShell, vUnit, vTank, landFade, usual, uFade, poolLinks, comm, cDraw, studio, hero, heroD, tank, tankD, wall, s7};
 }
 type W = ReturnType<typeof build>;
 
@@ -81,8 +82,11 @@ function apply(w: W, st: S3, t: number, key: THREE.DirectionalLight, rim: THREE.
   });
   V.ghost.forEach((m) => (m.material as THREE.MeshBasicMaterial).color.set("#FFB46A").multiplyScalar(0.55 * st.baths * st.vSolid * dk));
   V.showers.forEach((p) => p.set(st.baths * st.vGhost * st.vOn * dk, t)); V.steam.forEach((p) => p.set(st.baths * 0.5 * st.vOn * dk, t));
-  V.pool.emissive.set(st.pool > 0.5 ? "#2BA8A0" : "#167C93"); V.pool.emissiveIntensity = (0.45 + 0.3 * st.pool + 0.2 * st.night) * st.vSolid;
-  V.poolSteam.set(st.pool * 0.8 * st.vOn * dk, t);
+  const pw = new THREE.Color("#167C93").lerp(new THREE.Color("#2BA8A0"), clamp(st.pool)).lerp(new THREE.Color("#2FB59A"), clamp(st.poolT)).lerp(new THREE.Color("#1F62B8"), clamp(-st.poolT));
+  V.pool.emissive.copy(pw); V.pool.emissiveIntensity = (0.45 + 0.3 * st.pool + 0.2 * st.night) * st.vSolid;
+  V.poolSteam.set(st.pool * 0.8 * clamp(0.4 + st.poolT) * st.vOn * dk, t);
+  w.poolLinks.group.visible = vOn && st.pHot + st.pCool > 0.01;
+  w.poolLinks.hot.set({o: st.pHot * dk, reveal: st.pHot, t, speed: 1.1, color: HOT}); w.poolLinks.cool.set({o: st.pCool * dk, reveal: st.pCool, t, speed: 1.1, color: C.blue});
   V.unit.fan.rotation.z = -t * 9; V.tank.setFill(0.8, t);
   // the usual way
   const U = w.usual; w.uFade(st.usualO * st.vOn * dk);
