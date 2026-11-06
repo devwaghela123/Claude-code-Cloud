@@ -172,8 +172,10 @@ export function stateAt(t: number): {st: S3; s: Scene; lt: number} {
     const k = smooth(lt / BLEND);
     const out = mix(a, b, k);
     const ko = clamp(1 - 2 * k), ki = clamp(2 * k - 1);
-    for (const key of SEQ) { const av = (a as any)[key], bv = (b as any)[key];
-      out[key] = Array.isArray(av) ? av.map((v: number, q: number) => v * ko + bv[q] * ki) : av * ko + bv * ki; }
+    // only when something actually leaves or arrives; an object on screen in both scenes just stays
+    const seq = (x: number, y: number, m: number) => (Math.abs(x - y) < 0.02 ? m : x * ko + y * ki);
+    for (const key of SEQ) { const av = (a as any)[key], bv = (b as any)[key], mv = (out as any)[key];
+      out[key] = Array.isArray(av) ? av.map((v: number, q: number) => seq(v, bv[q], mv[q])) : seq(av, bv, mv); }
     // positions jump while hidden, never slide
     out.hero = k < 0.5 ? a.hero : b.hero; out.tank = k < 0.5 ? a.tank : b.tank;
     if ((a.vOn > 0.5) !== (b.vOn > 0.5) || (a.cOn > 0.5) !== (b.cOn > 0.5)) out.cam = k < 0.5 ? a.cam : b.cam;
