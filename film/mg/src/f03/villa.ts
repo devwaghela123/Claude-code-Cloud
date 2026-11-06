@@ -18,7 +18,7 @@ export function tree(g: THREE.Group, x: number, z: number, s = 1, tone = "#3E5A3
     const a = hash(i, x + z) * 6.28, r = (0.3 + 0.6 * hash(i, 3)) * s, y = (1.9 + 1.1 * hash(i, 5)) * s;
     const lf = new THREE.MeshStandardMaterial({color: new THREE.Color(tone).offsetHSL(0.01 * (hash(i, 9) - 0.5), 0.05 * (hash(i, 8) - 0.5), 0.06 * (hash(i, 4) - 0.5)), roughness: 0.9});
     const m = new THREE.Mesh(new THREE.IcosahedronGeometry((0.45 + 0.32 * hash(i, 7)) * s, 3), lf); m.scale.y = 0.8;
-    m.position.set(x + Math.cos(a) * r, y, z + Math.sin(a) * r); m.castShadow = true; g.add(m);
+    m.position.set(x + Math.cos(a) * r, y, z + Math.sin(a) * r); m.castShadow = true; m.userData.noBP = true; g.add(m);
   }
 }
 function hedge(g: THREE.Group, x0: number, z0: number, x1: number, z1: number, h = 0.9) {
@@ -146,11 +146,12 @@ export type Zone = {name: string; light: THREE.PointLight; cas: THREE.Vector3[];
 export type Villa = {
   group: THREE.Group; unit: Avitor; tank: Tank; zones: Zone[]; pool: THREE.MeshStandardMaterial; poolSteam: Particles; showers: Particles[]; steam: Particles[];
   flows: {k: "sup" | "ret" | "hot"; f: Flow}[]; pipes: THREE.Group; floorLoop: Flow; lawn: THREE.MeshStandardMaterial; ghost: THREE.Mesh[]; windows: THREE.MeshBasicMaterial;
-  shell: THREE.Group;
+  shell: THREE.Group; land: THREE.Group;
 };
 export function buildVilla(): Villa {
   const g = new THREE.Group(), shell = new THREE.Group(); g.add(shell);
-  const lawn = landscape(g); lawn.transparent = true;
+  const land = new THREE.Group(); g.add(land);
+  const lawn = landscape(land); lawn.transparent = true;
   const lp = new THREE.Mesh(new THREE.PlaneGeometry(22.6, 23.0), lawn); lp.rotation.x = -Math.PI / 2; lp.position.set(0, 0.005, -0.05); lp.receiveShadow = true; g.add(lp);
   const render = new THREE.MeshStandardMaterial({map: rep(plaster("#E4DDD2"), 3, 1), roughness: 0.9});
   const stoneM = new THREE.MeshStandardMaterial({map: rep(stone("#8A8378"), 3, 2), roughness: 0.85});
@@ -276,7 +277,7 @@ export function buildVilla(): Villa {
   const floorLoop = flowPipe(plumb(lp2, 0.2), 0.035, new THREE.Color("#FF5C3A"), {density: 2.0}); pipes.add(floorLoop.group);
   const windows = lit("#FFC98A", 0.0);
   g.add(contactShadow(20, 18, 0.5));
-  return {group: g, unit, tank, zones, pool, poolSteam, showers: [...showers, tap], steam, flows, pipes, floorLoop, lawn, ghost, windows, shell};
+  return {group: g, unit, tank, zones, pool, poolSteam, showers: [...showers, tap], steam, flows, pipes, floorLoop, lawn, ghost, windows, shell, land};
 }
 
 /* ---------------------------------------------------------------- a lighter villa for the community (seen from the air) */
@@ -324,6 +325,8 @@ export function buildClubhouse() {
 }
 
 /* ---------------------------------------------------------------- the community: streets, villas, the clubhouse */
+/* township pieces are injected by props.ts (avoids a circular import) */
+export const extra: {rows: (n: number) => THREE.Group; tower: (f: number) => {group: THREE.Group; H: number}} = {rows: () => new THREE.Group(), tower: () => ({group: new THREE.Group(), H: 0})};
 export function buildCommunity() {
   const g = new THREE.Group();
   g.add(slab(-80, -0.05, -80, 80, 0, 80, new THREE.MeshStandardMaterial({color: "#2B3A28", roughness: 1})));
@@ -341,7 +344,13 @@ export function buildCommunity() {
     g.add(cyl(0.05, 4, M.dark(), x, 2, z - 2.8, 8)); g.add(glow(sphere(0.14, lit("#FFD9A6", 1.5), x, 4.0, z - 2.8)));
   }
   const club = buildClubhouse(); club.group.scale.setScalar(0.85); g.add(club.group);
-  return {group: g, villas, club};
+  // the township beyond the villas: a road, terraces of row houses, and apartment towers (one AVITOR per flat, in the shaft)
+  g.add(slab(-70, 0, -47.2, 90, 0.03, -42.8, road), slab(55.8, 0, -60, 60.2, 0.03, 50, road));
+  const terraces: THREE.Group[] = [];
+  for (const x of [-36, -4, 28]) { const r = extra.rows(5); r.position.set(x, 0, -55); g.add(r); terraces.push(r); }
+  const towers: THREE.Group[] = [];
+  for (const z of [-28, 0, 28]) { const t = extra.tower(14); t.group.position.set(72, 0, z); t.group.rotation.y = -Math.PI / 2; g.add(t.group); towers.push(t.group); }
+  return {group: g, villas, club, rows: terraces, towers};
 }
 
 /* ---------------------------------------------------------------- blueprint look: every edge drawn as a line */

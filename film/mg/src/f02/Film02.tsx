@@ -24,8 +24,8 @@ const textLen = (n: React.ReactNode): number => typeof n === "string" ? n.length
   : React.isValidElement(n) ? textLen((n.props as any).children) : 0;
 
 /* a cue track: each cue shows from its t0 until just before the next one starts (or its own t1); never two at once */
-type Cue = {t0: number; t1?: number; title?: React.ReactNode; sub?: React.ReactNode};
-function Track({t, cues, end, y = 46, size = 40, x = 640, width = 1120, align = "center" as "center" | "left"}: {t: number; cues: Cue[]; end: number; y?: number; size?: number; x?: number; width?: number; align?: "center" | "left"}) {
+export type Cue = {t0: number; t1?: number; title?: React.ReactNode; sub?: React.ReactNode};
+export function Track({t, cues, end, y = 46, size = 40, x = 640, width = 1120, align = "center" as "center" | "left"}: {t: number; cues: Cue[]; end: number; y?: number; size?: number; x?: number; width?: number; align?: "center" | "left"}) {
   const cs = [...cues].sort((a, b) => a.t0 - b.t0);
   return <>{cs.map((c, i) => {
     const t1 = Math.min(c.t1 ?? 1e9, i + 1 < cs.length ? cs[i + 1].t0 - 0.05 : end + 0.35);
@@ -40,7 +40,7 @@ function Track({t, cues, end, y = 46, size = 40, x = 640, width = 1120, align = 
   })}</>;
 }
 /* a small label on a point of the world: kept on screen and below the title zone */
-const Pin: React.FC<{cam: number[]; p: number[]; t: number; t0: number; t1?: number; dot?: string; size?: number; plain?: boolean; children: React.ReactNode}> =
+export const Pin: React.FC<{cam: number[]; p: number[]; t: number; t0: number; t1?: number; dot?: string; size?: number; plain?: boolean; children: React.ReactNode}> =
   ({cam, p, t, t0, t1 = 1e9, dot, size = 16, plain, children}) => {
     const k = Math.min(appear(t, t0, 0.5), leave(t, t1, 0.35));
     if (k <= 0.002) return null;
@@ -53,12 +53,12 @@ const Pin: React.FC<{cam: number[]; p: number[]; t: number; t0: number; t1?: num
         {children}</span>
     </div>;
   };
-const Foot: React.FC<{t: number; t0: number; t1: number; children: React.ReactNode}> = ({t, t0, t1, children}) => {
+export const Foot: React.FC<{t: number; t0: number; t1: number; children: React.ReactNode}> = ({t, t0, t1, children}) => {
   const k = Math.min(appear(t, t0, 0.5), leave(t, t1, 0.35));
   return k > 0.002 ? <div style={{position: "absolute", left: 140, width: 1000, top: 676, textAlign: "center", fontFamily: FONT, fontSize: 12, color: "#8E939C", opacity: k}}>{children}</div> : null;
 };
 /* the right-hand panel for numbers (the 3D lives in the left half while it shows) */
-const Panel: React.FC<{t: number; t0: number; t1: number; big: React.ReactNode; label: React.ReactNode; sub?: React.ReactNode; color?: string; extra?: React.ReactNode}> =
+export const Panel: React.FC<{t: number; t0: number; t1: number; big: React.ReactNode; label: React.ReactNode; sub?: React.ReactNode; color?: string; extra?: React.ReactNode}> =
   ({t, t0, t1, big, label, sub, color = "#F5F5F7", extra}) => {
     const k = Math.min(appear(t, t0, 0.5), leave(t, t1, 0.35));
     if (k <= 0.002) return null;
