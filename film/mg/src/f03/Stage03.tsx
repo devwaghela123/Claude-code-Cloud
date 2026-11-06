@@ -114,7 +114,7 @@ function apply(w: W, st: S3, t: number, key: THREE.DirectionalLight, rim: THREE.
   w.wall.forEach(({w: g, d}, i) => {
     const single = st.wallMode > 0.5, on = single ? (i === 0 ? 1 : 0) : 1;
     d.set(st.wallG * on * (1 - st.wallGOut) * dk, 0);
-    if (single) { g.group.position.set(-1.7, 1.3, 0); g.group.scale.setScalar(2.6); } else { g.group.position.set(WALLG_X[i] * 1.25 + 0.6, 1.0 - 0.8 * st.wallGOut, 0); g.group.scale.setScalar(1.6); }
+    if (single) { g.group.position.set(-1.7, 1.55, 0); g.group.scale.setScalar(2.3); } else { g.group.position.set(WALLG_X[i] * 1.15 + 1.1, 1.0 - 0.8 * st.wallGOut, 0); g.group.scale.setScalar(1.3); }
     g.glowMat.color.copy(C.red).multiplyScalar(0.4 + 2.4 * st.hot);
   });
   w.s7.forEach(({u, d}, i) => { d.set(st.s7Solid[i] * dk, st.s7Lines * dk); u.fan.rotation.z = -t * 8; });

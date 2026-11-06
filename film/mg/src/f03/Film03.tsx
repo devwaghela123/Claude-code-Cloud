@@ -79,7 +79,7 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
     case "plan": {
       const v2 = lineAt(s, 1);
       const rooms: [number[], string, string | string[], number][] = [[[-2.9, 4.1, -0.9], "BEDROOM 1", "four", 0], [[1.3, 4.1, -0.9], "BEDROOM 2", "four", 0.2], [[5.45, 4.1, -0.9], "BEDROOM 3", "four", 0.4],
-        [[-6.3, 0.5, -3.3], "BEDROOM 4", "four", 0.6], [[-4.4, 0.5, 1.6], "LIVING", "living", 0], [[2.6, 0.5, 1.2], "KITCHEN · DINING", "kitchen", 0], [[3.5, 0.5, -4.2], "BATH", "bathrooms", 0], [[-4.2, 0.5, -4.9], "POOJA", "bathrooms", 0.3],
+        [[-6.3, 0.5, -3.3], "BEDROOM 4 · POOJA", "four", 0.6], [[-4.4, 0.5, 1.6], "LIVING", "living", 0], [[2.6, 0.5, 1.2], "KITCHEN · DINING", "kitchen", 0], [[3.5, 0.5, -4.2], "BATH", "bathrooms", 0],
         [[-1.5, 0.5, 7.2], "POOL", "pool", 0], [[9.6, 1.6, -2.6], "AVITOR + TANK", "pool", 0.5], [[6.9, 3.2, -7.9], "STAFF ROOM · UTILITY", "pool", 0.8], [[8.4, 3.2, 6.5], "CAR PORCH", "pool", 1.0]];
       return <>
         <Track t={t} end={end} cues={[{t0: A(["picture", "villa"], 0.2, 0) - 0.2, title: "Picture a four-bedroom villa."}, {t0: A("each", 0.6, 1) - 0.1, title: "Every room wants something different. All at once."}]} />
@@ -148,13 +148,13 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
         <div style={{position: "absolute", top: 18, width: 340, textAlign: "center", fontSize: 11, letterSpacing: "0.2em", color: "#8FB6DD"}}>{label}</div>{inner}</div>;
       return <>
         <Track t={t} end={end} cues={[{t0: 0.3, title: "Every morning: switch the geyser on, then wait."}, {t0: v2 - 0.05, title: <>With AVITOR, the hot water is {C_(GREEN, "already waiting.")}</>}]} />
-        {kOf(t, 0.4, end + 0.3) > 0.01 && <div style={{position: "absolute", left: 160, top: 470, width: 400, textAlign: "center", fontFamily: FONT, opacity: kOf(t, 0.4, end + 0.3)}}>
+        {kOf(t, 0.4, end + 0.3) > 0.01 && <div style={{position: "absolute", left: 140, top: 560, width: 400, textAlign: "center", fontFamily: FONT, opacity: kOf(t, 0.4, end + 0.3)}}>
           <div style={{fontSize: 14, fontWeight: 600, letterSpacing: "0.12em", color: "#9AA6B6"}}>A GEYSER</div>
-          <div style={{fontWeight: 700, fontSize: 64, color: HOT, fontVariantNumeric: "tabular-nums", lineHeight: 1.1}}>{`${String(Math.floor(15 * (1 - wait))).padStart(2, "0")}:${String(Math.floor((15 * (1 - wait) * 60) % 60)).padStart(2, "0")}`}</div>
+          <div style={{fontWeight: 700, fontSize: 52, color: HOT, fontVariantNumeric: "tabular-nums", lineHeight: 1.1}}>{`${String(Math.floor(15 * (1 - wait))).padStart(2, "0")}:${String(Math.floor((15 * (1 - wait) * 60) % 60)).padStart(2, "0")}`}</div>
           <div style={{fontWeight: 500, fontSize: 18, color: "#C9D6E6"}}>switched on, still not hot</div></div>}
-        {kOf(t, v2 - 0.1, end + 0.3) > 0.01 && <div style={{position: "absolute", left: 760, top: 470, width: 400, textAlign: "center", fontFamily: FONT, opacity: kOf(t, v2 - 0.1, end + 0.3)}}>
+        {kOf(t, v2 - 0.1, end + 0.3) > 0.01 && <div style={{position: "absolute", left: 740, top: 560, width: 400, textAlign: "center", fontFamily: FONT, opacity: kOf(t, v2 - 0.1, end + 0.3)}}>
           <div style={{fontSize: 14, fontWeight: 600, letterSpacing: "0.12em", color: "#9AA6B6"}}>AVITOR'S TANK</div>
-          <div style={{fontWeight: 700, fontSize: 64, color: GREEN, lineHeight: 1.1}}>Ready</div>
+          <div style={{fontWeight: 700, fontSize: 52, color: GREEN, lineHeight: 1.1}}>Ready</div>
           <div style={{fontWeight: 500, fontSize: 18, color: "#C9D6E6"}}>hot water, all day</div></div>}
         {void bubble}
       </>;
@@ -188,7 +188,7 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: any}) {
           <div style={{fontWeight: 600, fontSize: 24, color: "#F5F5F7", marginTop: 10}}>in an electric car, from the energy it saves</div></div>}
         {kOf(t, v3, end + 0.3) > 0.01 && <div style={{position: "absolute", left: 0, top: 470, width: 1280, textAlign: "center", fontFamily: FONT, opacity: kOf(t, v3, end + 0.3)}}>
           <div style={{fontWeight: 700, fontSize: 44, color: GREEN, marginTop: 70, opacity: clamp((t - eight + 0.1) / 0.6)}}>8 kW of heaters, gone</div></div>}
-        {WALLG_X.map((x, i) => <Pin key={i} cam={cam} p={[x * 1.25 + 0.6, 0.45, 0]} t={t} t0={v3 + 0.3 + 0.1 * i} t1={eight + 0.4} plain size={16}>2 kW</Pin>)}
+        {WALLG_X.map((x, i) => <Pin key={i} cam={cam} p={[x * 1.15 + 1.1, 0.5, 0]} t={t} t0={v3 + 0.3 + 0.1 * i} t1={eight + 0.4} plain size={16}>2 kW</Pin>)}
         <Foot t={t} t0={forty + 0.2} t1={end}>*vs a VRF and separate water heaters doing the same work; savings depend on use. EV: ≈ 10 kWh saved per full-load hour (5 TR) ÷ ≈ 0.15 kWh/km. 8 kW: four geysers in a typical 4BHK load sheet.</Foot>
       </>;
     }
