@@ -45,3 +45,29 @@ joined by red and blue pipes; the tank and 570; five machines vs one; the app an
 
 **Recommendation:** A as the spine (it sells the home), with B's aerial for the community beats and C's x-ray drawing
 for the plumbing beat. One coherent look: real villa, real time of day, data and drawing only where they explain.
+
+## Decision (Dev, 6 Nov): Concept C, Blueprint, for villas **and townships**
+New wording throughout (same facts), and new comparisons a villa or township owner feels. Script: 32 lines, ~3:45 with
+the recap. Voice job `render/film03/f03_vo.json`.
+
+| # | Beat | Picture (blueprint: navy drafting sheet, white linework that turns solid where it matters) |
+|---|---|---|
+| 1 | Meet AVITOR | The machine drawn in lines, then solid; spec callouts 16° / 55° / 30° with leader lines |
+| 2 | The villa on paper | Top-down plan; rooms labelled as the voice lists them (5 bed, living, kitchen, 4 baths, pool) |
+| 3 | It rises | Camera tilts up; the drawing gains its walls; AVITOR + tank lit in the side yard |
+| 4 | Two kinds of pipe | X-ray drawing: blue out-and-back to every ceiling unit, red to baths, kitchen, floors, pool; "only water" |
+| 5 | 570 L/hr | Machine + tank drawn, the tank fills; ≈ 10 showers or ≈ 6 bathtubs an hour, at no extra cost while cooling |
+| 6 | The usual way | Same villa with a VRF on the roof, 4 geysers, a pool heater: numbered balloons 1–6; heat out to the sky; copper gas lines in every ceiling; 6 warranties, 3 people to call |
+| 7 | The morning switch | Detail bubble: a geyser switch and a 15-minute wait vs AVITOR's tank already hot |
+| 8 | Power | Hatched bars, up to 40% less; ≈ 60 km EV per full hour saved; 8 kW of geysers off the walls (4BHK load sheet) |
+| 9 | Peace of mind | One room hatched grey (paused), the rest flowing; app card; one team; 3-year warranty |
+| 10 | Township | Master plan: villas, row houses, towers, clubhouse; a dot per home; 600 machines vs 100 for 100 villas |
+| 11 | Range | Seven models in line, then solid, 3–20 TR |
+| 12 | Recap | The whole story as a drawing's title block: a spec table |
+| 13 | Close | "Weather changes. AVITOR doesn't." (brand line, kept) and the end card |
+
+Maths and sources: 570 L/hr from 5 TR (locked); ≈ 10 showers (keynote); bathtubs: 570 L at 55 °C mixed with 25 °C mains
+to 40 °C ≈ 1,140 L ÷ ≈ 180 L per bath ≈ 6; EV: ≈ 10 kWh saved per full-load hour ÷ ≈ 0.15 kWh/km ≈ 65 km, said "about
+sixty"; 8 kW of geysers: `materials/09_bom_and_loads/4BHK_electrical_load.xlsx` (4 geysers, 8 kW); 600 vs 100: illustration,
+one VRF + 4 geysers + a pool heater per villa (footnoted). Township = one AVITOR per home (flats in the shaft) + the
+clubhouse; never one plant for the township. "Costs nothing extra" = only while cooling and hot water run together.
