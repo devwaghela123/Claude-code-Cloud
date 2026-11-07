@@ -1,14 +1,20 @@
-# AVITOR desk miniature (v2), machine + hot-water tank + pipes on an engraved plinth
+# AVITOR desk miniature (v5), machine + hot-water tank + pipes on an engraved plinth
 
-A small, quiet gift piece. The machine follows the original CAD renders (`materials/02_product_renders`, patent fig. 1):
-wide cabinet (W : D : H = 1 : 0.49 : 1.30), rounded corner posts, flat lid, panels split at 53%, the fan guard with its X struts,
-the square coil grid on the upper back, vent slots, hose fittings low on the left. Two red pipes run from the hot fittings
-into the tank; two blue pipes run from the chilled fittings down into the plinth (on to the building). Plinth engraved
-"Weather changes. AVITOR doesn't." (front), "AVITOR® · SMART HYDRONIC SYSTEM" (top edge), "PATENT APPLIED" (back).
-The **glow** version is the "heart": a ₹20 LED tealight hides in the plinth and the translucent tank glows
-warm, like it is full of hot water.
+**How the machine was made accurate:** the camera of each original CAD render (`materials/02_product_renders`,
+front-closed and coil-side) was solved from the cabinet's corners (fit error 1.2 px and 1.5 px; `tools/fitcam*.py`),
+which gives the cabinet's true proportions and where every feature sits:
+body W : D : H = 0.70 : 0.31 : 1; panel seam at 0.46 H; fan dia 0.40 H, centre 0.72 H, 0.05 H left of centre; coil grid on
+the back from 0.47 H to the lid; hose fittings on the left at 0.37 H and 0.22 H, mid-depth. The model was then built to
+those numbers and checked by rendering it from the solved cameras over the CAD renders (`tools/overlay.py`,
+`preview/overlay_check.png`: the red outline is the miniature).
 
-Size: 150 × 72 × 100 mm. Machine 64 × 31.5 × 83 mm, tank Ø37.5 × 73 mm, pipes Ø3 mm. Source: `avitor_miniature.py` (CadQuery; edit and re-run).
+Two red pipes run from the hot fittings into the tank; two blue pipes step out and drop into the plinth (on to the building).
+Plinth engraved "Weather changes. AVITOR doesn't." (front), "AVITOR® · SMART HYDRONIC SYSTEM" (top edge), "PATENT APPLIED" (back).
+The **glow** version is the "heart": a ₹20 LED tealight hides in the plinth and the translucent tank glows warm.
+
+Size: 150 × 72 × 100 mm. Machine 57 × 25 × 83 mm, tank Ø37.5 × 73 mm, pipes Ø2.5 mm. Source: `avitor_miniature.py` (CadQuery).
+
+![compare](preview/compare_front.jpg)
 
 ## Files (`files/`)
 | File | What |
@@ -29,7 +35,7 @@ All STLs are checked watertight.
 - **Machine + tank**: matte white or ivory PLA. **Plinth**: matte black or charcoal PLA.
 - **The red band** is a whole layer range: change to red filament at **53.1 mm** and back to white at **57.5 mm** (tank height).
 - **Engraving + wordmark**: fill the plinth text with a gold/champagne paint pen or Rub 'n Buff and wipe the face;
-  touch the raised wordmark with a fine paint pen; paint the pipes red and blue (or print `pipes` in two colours).
+  touch the raised wordmark with a fine paint pen; paint the pipes red and blue (or print `pipes` in two colours). The real unit carries no logo, so the machine has none.
 - **Glow**: print `AVITOR_mini_tank_glow.stl` in translucent/natural PETG (or translucent orange), use
   `AVITOR_mini_plinth_glow.stl`, and drop a 38 mm warm-white LED tealight (non-flicker) into the pocket from below.
 - Parts press into the plinth pockets (0.25 mm clearance); a drop of glue makes it permanent.
