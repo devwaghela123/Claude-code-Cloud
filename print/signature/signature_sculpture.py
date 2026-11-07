@@ -17,6 +17,10 @@ LEN = float(sys.argv[3]) if len(sys.argv) > 3 else 220.0
 DEP = float(sys.argv[4]) if len(sys.argv) > 4 else 71.5
 GAP = int(sys.argv[5]) if len(sys.argv) > 5 else 36
 MX = 8.0                                   # base margin at each end
+# printer-friendly (7 Nov): strokes thickened so the thinnest tail is ~1.2 mm, sturdy flared pins, no crumbs
+FRONT_GROW, SIDE_GROW = 0.35, 0.15         # mm added to every edge of the front logo / the side symbol
+PIN_R, PIN_R_TALL, FLARE_R = 1.2, 1.4, 2.2 # pin radius (tall pins > 25 mm get the thicker one), flared foot radius
+MIN_PIECE = 4.0                            # mm^3: smaller fragments are dropped
 os.makedirs(OUT, exist_ok=True)
 
 a = np.asarray(Image.open(src).convert("RGBA")).astype(int)
@@ -61,24 +65,36 @@ def section(mask, sx, sy, x0, y0, up=3):
         loops.append(np.c_[u, v][:-1])
     return mf.CrossSection(loops, mf.FillRule.EvenOdd)
 
-fs = section(front, k, k, -W / 2, 0).offset(0.03, mf.JoinType.Round)  # (x, z); +0.03 mm so slices that touch overlap
-ss = section(side, ks, ks, -Dp / 2, 0).offset(0.03, mf.JoinType.Round) # (y, z): image left = viewer's left from the right side
+fs = section(front, k, k, -W / 2, 0).offset(FRONT_GROW, mf.JoinType.Round)   # (x, z)
+ss = section(side, ks, ks, -Dp / 2, 0).offset(SIDE_GROW, mf.JoinType.Round)   # (y, z): image left = viewer's left from the right side
 F = fs.extrude(Dp + 2).rotate((90, 0, 0)).translate((0, Dp / 2 + 1, 0))          # front prism, through the depth
 Sd = ss.extrude(W + 2).rotate((90, 0, 0)).rotate((0, 0, 90)).translate((-W / 2 - 1, 0, 0))   # side prism, across the width
 body = F ^ Sd
-parts = body.decompose()
+parts = [p for p in body.decompose() if p.volume() > MIN_PIECE]
+body = parts[0]
+for p in parts[1:]: body = body + p
 print("pieces", len(parts))
-# base: a white slab under it; clear pins under any piece that does not reach the base
+# base: a chamfered slab under it; flared pins under any piece that does not reach the base (two under long ones)
 BT = 8.0
 MY = max(4.0, (DEP - Dp) / 2)
-base = mf.Manifold.cube((W + 2 * MX, Dp + 2 * MY, BT)).translate((-(W + 2 * MX) / 2, -(Dp + 2 * MY) / 2, -BT + 0.4))
+BL, BD = W + 2 * MX, Dp + 2 * MY
+bs = mf.CrossSection.square((BL, BD), center=True)
+base = (mf.Manifold.extrude(bs.offset(-0.8, mf.JoinType.Miter), 0.8, scale_top=((BL) / (BL - 1.6), (BD) / (BD - 1.6)))     # bottom chamfer
+        + mf.Manifold.extrude(bs, BT - 1.6).translate((0, 0, 0.8))
+        + mf.Manifold.extrude(bs, 0.8, scale_top=((BL - 1.6) / BL, (BD - 1.6) / BD)).translate((0, 0, BT - 0.8))).translate((0, 0, -BT + 0.4))
 pins = []
+def pin_at(x, y, z):
+    r = PIN_R_TALL if z > 25 else PIN_R
+    shaft = mf.Manifold.cylinder(z + BT * 0.5 + 1.0, r, r, 32).translate((x, y, -BT * 0.5))
+    foot = mf.Manifold.cylinder(3.0, FLARE_R, r, 32).translate((x, y, 0.4))                    # a cone where it meets the base
+    return shaft + foot
 for p in parts:
     v = p.to_mesh().vert_properties[:, :3]
-    if v[:, 2].min() > 0.6:
-        i = np.argmin(v[:, 2]); x, y, z = v[i]
-        # step a little inside the piece so the pin is buried in it, not touching its surface
-        pins.append(mf.Manifold.cylinder(z + BT * 0.5 + 0.8, 0.7, 0.7, 24).translate((x, y, -BT * 0.5)))
+    if v[:, 2].min() <= 0.6: continue
+    i = np.argmin(v[:, 2]); pins.append(pin_at(*v[i]))
+    if np.ptp(v[:, 0]) > 30:                                    # a long slab: a second pin at its other end
+        far = v[np.abs(v[:, 0] - v[i, 0]) > 0.6 * np.ptp(v[:, 0])]
+        if len(far): j = np.argmin(far[:, 2]); pins.append(pin_at(*far[j]))
 pin = pins[0] if pins else None
 for q in pins[1:]: pin = pin + q
 print("pins", len(pins))
