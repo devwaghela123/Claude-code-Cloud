@@ -101,7 +101,22 @@ print("pins", len(pins))
 def tm(man):
     m = man.to_mesh(); return trimesh.Trimesh(m.vert_properties[:, :3], m.tri_verts)
 solid = body + base + (pin if pin else mf.Manifold())
-t = tm(solid); t.merge_vertices(digits_vertex=4); t.export(os.path.join(OUT, "signature_sculpture.stl"))
+# knife contacts (two slices touching along a line) confuse slicers: put a 0.7-1.0 mm bead on each until none are left
+np.random.seed(7)
+for it in range(10):
+    t = tm(solid); t.merge_vertices(digits_vertex=4)
+    u, c = np.unique(t.edges_sorted, axis=0, return_counts=True)
+    bad = u[c != 2]
+    print("knife edges", len(bad))
+    if not len(bad): break
+    r = 0.35 if it < 3 else 0.5                                  # later rounds: a bigger bead, also on the edge ends
+    mids = t.vertices[bad].mean(1) if it < 3 else np.r_[t.vertices[bad].mean(1), t.vertices[np.unique(bad)]]
+    beads = None
+    for q in mids:
+        b = mf.Manifold.sphere(r, 12).translate(tuple(q + np.random.uniform(-0.01, 0.01, 3)))
+        beads = b if beads is None else beads + b
+    solid = solid + beads
+t.export(os.path.join(OUT, "signature_sculpture.stl"))
 print("stl watertight", t.is_watertight, "bodies", t.body_count, "size", t.extents.round(1))
 # coloured GLB (metres): white sculpture, soft white base, clear acrylic pins
 sc = trimesh.Scene()
