@@ -133,6 +133,9 @@ def tank(hollow=False):
     return t.translate((TX, YC, 0))
 
 
+BLANK = os.environ.get("BLANK") == "1"   # no engraving at all (for printing at a shop before launch)
+
+
 def plinth(glow=False):
     p = cq.Workplane("XY").box(PL, PW, PT, centered=(True, True, False)).translate((0, 0, -PT))
     p = p.edges(">Z").chamfer(2.0).edges("<Z").chamfer(0.8)
@@ -142,10 +145,10 @@ def plinth(glow=False):
     xd = UX - W / 2 + 0.3 - 1.0 - 2.5
     for yo in BLUE_OUT:                                                                  # sockets where the blue pipes go down
         p = p.cut(cq.Workplane("XY").circle(PR + 0.2).extrude(3.0).translate((xd, YC + yo, -3.0)))
-    p = p.cut(cq.Workplane("XZ", origin=(0, -PW / 2, 0)).center(0, -PT / 2 - 0.4).text("Weather changes. AVITOR doesn't.", 6.0, -0.7, fontPath=FONT_M, halign="center", valign="center"))
-    p = p.cut(cq.Workplane("XY").center(0, -PW / 2 + 9.0).text("AVITOR®   ·   SMART HYDRONIC SYSTEM", 3.4, -0.6, fontPath=FONT_M, halign="center", valign="center"))
+    if not BLANK: p = p.cut(cq.Workplane("XZ", origin=(0, -PW / 2, 0)).center(0, -PT / 2 - 0.4).text("Weather changes. AVITOR doesn't.", 6.0, -0.7, fontPath=FONT_M, halign="center", valign="center"))
+    if not BLANK: p = p.cut(cq.Workplane("XY").center(0, -PW / 2 + 9.0).text("AVITOR®   ·   SMART HYDRONIC SYSTEM", 3.4, -0.6, fontPath=FONT_M, halign="center", valign="center"))
     back = cq.Plane(origin=(0, PW / 2, 0), xDir=(-1, 0, 0), normal=(0, 1, 0))
-    p = p.cut(cq.Workplane(back).center(0, -PT / 2).text("PATENT APPLIED", 3.2, -0.6, fontPath=FONT_M, halign="center", valign="center"))
+    if not BLANK: p = p.cut(cq.Workplane(back).center(0, -PT / 2).text("PATENT APPLIED", 3.2, -0.6, fontPath=FONT_M, halign="center", valign="center"))
     if glow:
         p = p.cut(cq.Workplane("XY").circle(19.8).extrude(14.5).translate((TX, YC, -PT - 0.01)))
         p = p.cut(cq.Workplane("XY").circle(TR - 1.2 - 1.6 - 1.2).extrude(PT).translate((TX, YC, -PT)))
