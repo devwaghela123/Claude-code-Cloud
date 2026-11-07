@@ -2,8 +2,8 @@
 its hot-water tank, and the four pipes: two red from the machine's hot ports into the tank, two blue from its chilled
 ports down into the plinth (on to the building). On an engraved plinth.
    python avitor_miniature.py <out_dir>
-Units: mm, Z up, front = -Y. The machine follows the renders' proportions, W : D : H = 1 : 0.70 : 1.85 (measured from
-the front, coil-side and patent views): a tall cabinet with rounded corner posts, a flat lid with rounded corners,
+Units: mm, Z up, front = -Y. The machine follows the renders' proportions, W : D : H = 1 : 0.49 : 1.30 (wide, as Dev's approved film model;
+the details from the front, coil-side and patent views): a tall cabinet with rounded corner posts, a flat lid with rounded corners,
 upper and lower panels split at 53% of the height, the fan (guard of rings + an X of struts) centred in the upper front,
 the finned coil behind a square wire grid on the upper back, the hose fittings low on the left side, vent slots on the
 right side's lower panel, two foot rails.
@@ -18,10 +18,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FONT_B = os.path.join(HERE, "..", "brochure", "fonts", "sf", "SFPRODISPLAYBOLD.OTF")
 FONT_M = os.path.join(HERE, "..", "brochure", "fonts", "sf", "SFPRODISPLAYMEDIUM.OTF")
 
-W, D, H = 45.0, 31.5, 83.0          # machine (1 : 0.70 : 1.85)
+W, D, H = 64.0, 31.5, 83.0          # machine: wide (W : D : H = 1 : 0.49 : 1.30, as the film model Dev approved)
 TR, TH = 18.75, 73.0                # tank
 PL, PW, PT = 150.0, 72.0, 18.0      # plinth
-TX, UX, YC = -30.0, 25.25, 3.0      # tank and machine centres (x), both at y = YC; 14 mm between them for the pipes
+TX, UX, YC = -39.0, 25.75, 3.0      # tank and machine centres (x), both at y = YC; 14 mm between them for the pipes
 CLR = 0.25
 PR = 1.5                            # pipe radius (3 mm pipes), fittings 4.4 mm
 FOOT = 2.2                          # foot rail height
@@ -49,7 +49,7 @@ def machine():
     for (bw, bd, x, y) in [(W - 2 * post, 1.0, 0, F + 0.2), (W - 2 * post, 1.0, 0, D / 2 - 0.2), (1.0, D - 2 * post, -W / 2 + 0.2, 0), (1.0, D - 2 * post, W / 2 - 0.2, 0)]:
         m = m.cut(cq.Workplane("XY").box(bw, bd, 0.5).translate((x, y, SEAM)))
     # the fan, centred in the upper front panel: recess, hub, guard rings (raised to the face), an X of struts proud of it
-    R, fz = 0.325 * W, 0.735 * H
+    R = min(0.3 * W, (H - 2.0 - SEAM) / 2 - 2.0); fz = (SEAM + H - 2.0) / 2        # the fan fills the upper panel
     m = m.cut(cq.Workplane("XZ", origin=(0, F + 0.4 - 0.01, 0)).center(0, fz).circle(R).extrude(-2.2))
     guard = cq.Workplane("XZ", origin=(0, F + 0.4 - 0.01, 0)).center(0, fz).circle(3.0).extrude(-2.25)       # hub
     for k in range(4):                                                                                          # four blades, deep in the recess
@@ -70,7 +70,7 @@ def machine():
     m = m.cut(cq.Workplane("XY").box(gw, 1.6, gh, centered=(True, True, False)).translate(((gx0 + gx1) / 2, B, gz0)))
     for i in range(int(gw / 0.9)):                                                                              # fins, fine vertical ribs on the recess floor
         m = m.union(cq.Workplane("XY").box(0.35, 0.5, gh, centered=(True, True, False)).translate((gx0 + 0.45 + i * 0.9, B - 0.55, gz0)))
-    nc, nr = 12, 11
+    nc, nr = 17, 11
     for i in range(nc + 1):
         m = m.union(cq.Workplane("XY").box(0.7, 1.7, gh, centered=(True, True, False)).translate((gx0 + i * gw / nc, B + 0.05, gz0)))
     for j in range(nr + 1):
@@ -167,7 +167,7 @@ skirt_r, base_h = TR - 1.2, 5.0
 body_h = TH - base_h - TR * 0.28; bz = base_h + body_h * 0.8
 band = cq.Workplane("XY").circle(TR + 0.5).circle(TR + 0.05).extrude(4.4).translate((TX, YC, bz - 2.2 + dz))
 logo = cq.Workplane("XZ", origin=(0, F + 0.4 - 0.05, 0)).center(0, 0.30 * H).text("AVITOR", 4.6, 0.4, fontPath=FONT_B, halign="center", valign="center", kind="bold").translate((UX, YC, dz))
-fan_disk = cq.Workplane("XZ", origin=(0, F + 0.4 + 2.15, 0)).center(0, 0.735 * H).circle(0.325 * W - 0.05).extrude(0.1).translate((UX, YC, dz))
+fan_disk = cq.Workplane("XZ", origin=(0, F + 0.4 + 2.15, 0)).center(0, (SEAM + H - 2.0) / 2).circle(min(0.3 * W, (H - 2.0 - SEAM) / 2 - 2.0) - 0.05).extrude(0.1).translate((UX, YC, dz))
 fill_f = cq.Workplane("XZ", origin=(0, -PW / 2 + 0.65, 0)).center(0, -PT / 2 - 0.4).text("Weather changes. AVITOR doesn't.", 6.0, 0.05, fontPath=FONT_M, halign="center", valign="center")
 fill_t = cq.Workplane("XY", origin=(0, 0, -0.55)).center(0, -PW / 2 + 9.0).text("AVITOR®   ·   SMART HYDRONIC SYSTEM", 3.4, 0.05, fontPath=FONT_M, halign="center", valign="center")
 WHITE, CHAR, GOLD = cq.Color(0.91, 0.90, 0.87), cq.Color(0.09, 0.10, 0.11), cq.Color(0.80, 0.70, 0.52)

@@ -1,14 +1,14 @@
 # AVITOR desk miniature (v2), machine + hot-water tank + pipes on an engraved plinth
 
 A small, quiet gift piece. The machine follows the original CAD renders (`materials/02_product_renders`, patent fig. 1):
-tall cabinet (W : D : H = 1 : 0.70 : 1.85), rounded corner posts, flat lid, panels split at 53%, the fan guard with its X struts,
+wide cabinet (W : D : H = 1 : 0.49 : 1.30), rounded corner posts, flat lid, panels split at 53%, the fan guard with its X struts,
 the square coil grid on the upper back, vent slots, hose fittings low on the left. Two red pipes run from the hot fittings
 into the tank; two blue pipes run from the chilled fittings down into the plinth (on to the building). Plinth engraved
 "Weather changes. AVITOR doesn't." (front), "AVITOR® · SMART HYDRONIC SYSTEM" (top edge), "PATENT APPLIED" (back).
 The **glow** version is the "heart": a ₹20 LED tealight hides in the plinth and the translucent tank glows
 warm, like it is full of hot water.
 
-Size: 150 × 72 × 100 mm. Machine 45 × 31.5 × 83 mm, tank Ø37.5 × 73 mm, pipes Ø3 mm. Source: `avitor_miniature.py` (CadQuery; edit and re-run).
+Size: 150 × 72 × 100 mm. Machine 64 × 31.5 × 83 mm, tank Ø37.5 × 73 mm, pipes Ø3 mm. Source: `avitor_miniature.py` (CadQuery; edit and re-run).
 
 ## Files (`files/`)
 | File | What |
