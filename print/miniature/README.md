@@ -24,13 +24,17 @@ Size: 150 × 72 × 100 mm. Machine 57 × 25 × 83 mm, tank Ø37.5 × 73 mm, pipe
 | `AVITOR_mini_tank.stl` | the tank (domed top, base ring, raised band) |
 | `AVITOR_mini_plinth.stl` | the plinth, with locating pockets for the machine's feet, the tank, and sockets for the blue pipes |
 | `AVITOR_mini_tank_glow.stl` + `AVITOR_mini_plinth_glow.stl` | the glow version: hollow tank (1.6 mm walls), plinth with a tealight pocket underneath |
-| `AVITOR_mini_assembled.stl` | everything as one piece (one-colour print, or resin) |
+| `AVITOR_mini_ONE_PIECE.stl` | **everything fused into one solid** (plinth + machine + pipes + tank): one print, one quote |
+| `AVITOR_mini_ONE_PIECE_glow.stl` | the same, glow version (hollow tank over the tealight pocket) |
+| `AVITOR_mini_assembled.stl` | the parts placed together but not fused (older) |
 | `AVITOR_miniature.step` | CAD assembly (editable in Fusion/SolidWorks/FreeCAD), coloured |
 | `AVITOR_miniature.glb`, `AVITOR_miniature_glow.glb` | coloured 3D models, real size (metres), for viewers/AR/web |
 
 All STLs are checked watertight.
 
 ## Printing (FDM, 0.4 mm nozzle)
+- **One piece** (`ONE_PIECE`): print flat on the plinth, tree supports only under the pipes; paint the red band, the
+  pipes and the engraving afterwards (a colour change would also colour the machine at that height).
 - **Layer** 0.12–0.16 mm, 3 walls, 15% gyroid infill, no supports needed. Print each part upright as it stands.
 - **Machine + tank**: matte white or ivory PLA. **Plinth**: matte black or charcoal PLA.
 - **The red band** is a whole layer range: change to red filament at **53.1 mm** and back to white at **57.5 mm** (tank height).
