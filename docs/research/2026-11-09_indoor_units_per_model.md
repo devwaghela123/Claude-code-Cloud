@@ -37,3 +37,11 @@ Report: `deliver/reports/AVITOR_indoor_units_report.xlsx` (generator `build_indo
 - AVITOR actual TR (kW ÷ 3.517): 3.5 / 5.7 / 8.5 / 10.0* / 14.2 / 15.6 / 20.0* (*industry nominal).
   Fan-coils carried, 3.0 TR: 1/1/2/3/4/5/6 · 1.25 TR: 2/4/6/8/11/12/16 · 0.63 TR: 5/9/13/15/22/24/31.
 - VRF table removed from the workbook.
+
+## v5 (same day): one answer per model, no comparison (Dev)
+- Goal: for each AVITOR outdoor unit, how many indoor units it needs. Industry knowledge only feeds the method.
+- Units = AVITOR cooling TR (tech sheet kW ÷ 3.517) × 1.25 ÷ average indoor unit TR.
+  1.25 = industry chiller diversity (chiller ≈ 80% of summed fan-coil peaks; ACHR News, eng-tips); our duplex layout averaged 1.34.
+  Average unit: 1.7 TR typical home (our 4BHK load sheet, 5 units / 8.5 TR); 2.69 TR large rooms (our duplex); 1.0 TR smallest.
+- Needed (typical home): 3 TR 3 · 5 TR 4 · 8 TR 6 · 10 TR 7 · 12 TR 10 · 16 TR 11 · 20 TR 15.
+  Range (large rooms – small rooms max): 2–4 · 3–7 · 4–10 · 5–12 · 7–17 · 7–19 · 9–25.

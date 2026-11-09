@@ -52,7 +52,7 @@ wb = Workbook()
 
 # =============================================================== Page 3: Workings (built first; the others read from it)
 w = wb.active; w.title = "Workings"
-title(w, "Workings and sources", "A: our only AVITOR indoor-unit layout.  B-C: Daikin published data, checked against Daikin's own documents on 9 Nov 2026 (yellow).", 11)
+title(w, "Workings and sources", "A, D: our documents.  B, C: Daikin published data, checked against Daikin's own documents on 9 Nov 2026 (yellow).", 11)
 section(w, "A5", "A.  Our reference layout: Mumbai duplex, HVAC layout dated 22 Jul 2026")
 head(w, 6, ["Level", "Outdoor unit (TR)", "Room", "Indoor unit", "Unit (TR)"])
 layout = [("Lower", 8, "Master bedroom", "1-way cassette", 2.5), ("Lower", 8, "Bedroom 2", "1-way cassette", 1.5),
@@ -83,7 +83,17 @@ for i, row in enumerate(fcu):
         cell(w, f"{'HIJK'[j]}{R}", v, 9, False, BLUE if j in (1, 2) else INK, YEL, "left" if j == 0 else "center", fmt="0.00" if j == 1 else None)
 cell(w, "H14", "Daikin India rating: 27 °C DB / 19.5 °C WB room air, chilled water inlet/outlet 14/7 °C (as printed).", 8, False, MUTED, h="left", box=False, italic=True)
 w.merge_cells("H14:K14")
-FCU_SMALL, FCU_MID, FCU_BIG = "Workings!$I$7", "Workings!$I$9", "Workings!$I$13"
+section(w, "H17", "D.  Our 4BHK load sheet: rooms and AC sizes")
+head(w, 18, ["Room", "Units", "Size (TR)", "Total (TR)"], start=8, height=22)
+bhk = [("Master bedroom", 1, 2.0), ("Other bedrooms", 3, 1.5), ("Living room", 1, 2.0)]
+for i, (rm, n, sz) in enumerate(bhk):
+    R = 19 + i
+    for j, v in enumerate([rm, n, sz, f"=I{R}*J{R}"]):
+        cell(w, f"{'HIJK'[j]}{R}", v, 9, False, BLUE if j in (1, 2) else INK, WHITE, "left" if j == 0 else "center", fmt="0.0" if j in (2, 3) else None)
+for j, v in enumerate(["Total", "=SUM(I19:I21)", "", "=SUM(K19:K21)"]):
+    cell(w, f"{'HIJK'[j]}22", v, 9, True, INK, BAND, "left" if j == 0 else "center", fmt="0.0" if j == 3 else None)
+cell(w, "H23", "Average indoor unit, typical home (TR)", 9, True, INK, BAND, "left"); w.merge_cells("H23:J23")
+cell(w, "K23", "=K22/I22", 9, True, INK, BAND, fmt="0.00")
 # C. Daikin modular chillers
 section(w, "A21", "C.  Daikin UAL modular air-cooled chillers (Daikin India range: 17-37 TR)")
 head(w, 22, ["Model", "Cooling (kW)", "Power in (kW)", "Cooling COP", "Water flow (m³/h)", "Flow per kW (m³/h)"], height=26)
@@ -99,7 +109,8 @@ COP_REF = "Workings!$D$25"
 section(w, "A30", "Sources")
 srcs = ["Our documents: HVAC layout, chiller option, 22 Jul 2026 (docs/reference/hvac_layouts); AVITOR tech sheet and 9 Oct technical slides (materials/01_decks); pitch deck 12 Oct (570 L/hr).",
         "Daikin India MCW-C fan-coil specification sheet (daikinindia.com, fcu-specification.pdf). Daikin India chiller range page (air-cooled scroll): UAL Modular 17-37 TR.",
-        "Daikin UAL R410A engineering data ED-UAL-D-201401A, specifications table (daikinapplied.co.id)."]
+        "Daikin UAL R410A engineering data ED-UAL-D-201401A, specifications table (daikinapplied.co.id).",
+        "Chiller diversity: chiller sized on the building's block load, typically 80-85% of the sum of fan-coil peaks (ACHR News, 'Chilled Water Cooling Load Diversity'; eng-tips.com chilled-water diversity threads). Our 4BHK load sheet: materials/09_bom_and_loads."]
 for i, t in enumerate(srcs): note(w, 31 + i, f"{i + 1}.  {t}", "K", 22)
 for col, wd in zip("ABCDEFGHIJK", [20, 12, 18, 21, 11, 14, 3, 18, 12, 14, 18]): w.column_dimensions[col].width = wd
 
@@ -139,49 +150,55 @@ for col, wd in zip("ABCDEFGHIJK", [10, 11, 11, 11, 10, 10, 13, 13, 13, 19, 11]):
 
 # =============================================================== Page 1: Report
 r = wb.create_sheet("Report", 0)
-title(r, "AVITOR: indoor units per outdoor unit", "Models 3 to 20 TR.  Plain: worked from our own documents.  Yellow: chiller method using Daikin India's chilled-water fan-coil sizes.  9 Nov 2026.", 10)
-for rng, t, bg in (("A5:C5", "AVITOR CHILLER", NAVY), ("D5:F5", "OUR DESIGN (real AVITOR layout)", TEAL), ("G5:J5", "CHILLER METHOD: capacity ÷ Daikin fan-coil size", "A16207")):
-    a_, b_ = rng.split(":"); cell(r, a_, t, 8, True, WHITE, bg); r.merge_cells(rng)
-    for col in range(ord(a_[0]) - 64, ord(b_[0]) - 63): r.cell(5, col).fill = fill(bg)
-head(r, 6, ["Model", "Cooling (kW)", "Cooling (TR, actual)", "Typical units", "Range", "Maximum",
-            "All 3.0 TR fan-coils (big rooms)", "All 1.25 TR fan-coils (bedrooms)", "All 0.63 TR fan-coils (smallest)", "Basis"], height=40)
-WK = "Workings!"
-LO, HI, AVG, RAT = f"{WK}$F$18", f"{WK}$F$17", f"{WK}$F$19", f"{WK}$E$17"
-rows = [(3, "Scaled from our 8 TR layout"), (5, "Scaled from our 8 TR layout"), (8, "Observed: 3 and 5 units on our two 8 TR machines"),
-        (10, "Scaled; capacity from Daikin data"), (12, "Scaled from our 8 TR layout"), (16, "Scaled from our 8 TR layout"), (20, "Scaled; capacity from Daikin data")]
-for i, (tr, basis) in enumerate(rows):
-    R, MD = 7 + i, 6 + i
-    no_spec = tr in (10, 20)
-    vals = [tr, f"='Model Data'!B{MD}", f"=B{R}/3.517", f"=MAX(1,ROUND(A{R}*{AVG},0))", f'=MAX(1,ROUND(A{R}*{LO},0))&" – "&ROUND(A{R}*{HI},0)',
-            f"=ROUNDDOWN(A{R}*{RAT},0)", f"=MAX(1,ROUNDDOWN(C{R}/{FCU_BIG},0))", f"=ROUNDDOWN(C{R}/{FCU_MID},0)", f"=ROUNDDOWN(C{R}/{FCU_SMALL},0)", basis]
+title(r, "AVITOR: indoor units needed per outdoor unit", "Models 3 to 20 TR.  Yellow = figure taken from industry sources; everything else from our own documents.  9 Nov 2026.", 9)
+section(r, "A5", "Inputs")
+head(r, 6, ["Input", "", "", "Value", "Where it comes from", "", "", "", ""], height=20)
+r.merge_cells("A6:C6"); r.merge_cells("E6:I6")
+inp = [("Indoor TR to connect per AVITOR TR", 1.25, "Industry chiller practice: chiller sized at about 80% of the total fan-coil load, since rooms don't peak together (1 ÷ 0.8). Our own duplex layout averaged 1.34.", True),
+       ("Average indoor unit, typical home (TR)", "=Workings!K23", "Our 4BHK load sheet: 5 units, 8.5 TR (2 TR master, 3 × 1.5 TR bedrooms, 2 TR living).", False),
+       ("Average indoor unit, large rooms (TR)", "=Workings!D19/Workings!C19", "Our duplex layout: 8 units, 21.5 TR (ducted fan-coils in living areas).", False),
+       ("Smallest indoor unit used (TR)", 1.0, "Our duplex layout legend: 1.0 TR one-way cassette.", False)]
+for i, (lab, val, src_, ind_) in enumerate(inp):
+    R = 7 + i
+    cell(r, f"A{R}", lab, 9, True, INK, WHITE, "left"); r.merge_cells(f"A{R}:C{R}")
+    cell(r, f"D{R}", val, 10, True, BLUE if not str(val).startswith("=") else INK, YEL if ind_ else WHITE, fmt="0.00")
+    cell(r, f"E{R}", src_, 8, False, INK, YEL if ind_ else WHITE, "left", wrap=True); r.merge_cells(f"E{R}:I{R}")
+    r.row_dimensions[R].height = 24
+K_CONN, K_TYP, K_BIG, K_SMALL = "$D$7", "$D$8", "$D$9", "$D$10"
+section(r, "A12", "Indoor units needed")
+head(r, 13, ["Model", "Cooling (kW)", "Cooling (TR)", "Indoor capacity to connect (TR)", "Indoor units needed", "Fewer, larger rooms",
+             "Many small rooms (max)", "Range", "Basis for cooling"], height=36)
+basis = {3: "Tech sheet", 5: "Tech sheet", 8: "Tech sheet", 10: "No AVITOR rating: 10 × 3.517 kW", 12: "Tech sheet (rated above its name)",
+         16: "Tech sheet", 20: "No AVITOR rating: 20 × 3.517 kW"}
+for i, tr in enumerate([3, 5, 8, 10, 12, 16, 20]):
+    R, MD = 14 + i, 6 + i
+    vals = [tr, f"='Model Data'!B{MD}", f"=B{R}/3.517", f"=C{R}*{K_CONN}", f"=MAX(1,ROUND(D{R}/{K_TYP},0))", f"=MAX(1,ROUND(D{R}/{K_BIG},0))",
+            f"=ROUNDDOWN(D{R}/{K_SMALL},0)", f'=F{R}&" – "&G{R}', basis[tr]]
     for j, v in enumerate(vals):
-        yel = j in (6, 7, 8) or (j in (1, 2) and no_spec)
-        cell(r, f"{'ABCDEFGHIJ'[j]}{R}", v, 12 if j in (3, 7) else (10 if j == 0 else 9), j in (0, 3, 7), BLUE if j == 0 else INK,
-             YEL if yel else (BAND if i % 2 else WHITE), "left" if j == 9 else "center", wrap=j == 9,
-             fmt={0: '0" TR"', 1: "0.0", 2: "0.0"}.get(j))
+        yel = j in (1, 2) and tr in (10, 20)
+        cell(r, f"{'ABCDEFGHI'[j]}{R}", v, 13 if j == 4 else (10 if j == 0 else 9), j in (0, 4), BLUE if j == 0 else INK,
+             YEL if yel else ("E0F2FE" if j == 4 else (BAND if i % 2 else WHITE)), "left" if j == 8 else "center", wrap=j == 8,
+             fmt={0: '0" TR"', 1: "0.0", 2: "0.0", 3: "0.0"}.get(j))
     r.row_dimensions[R].height = 22
-section(r, "A15", "How the numbers are worked out")
 rnotes = [
-    "1.  AVITOR is a chiller: it sends chilled water to fan-coils, so the number of indoor units is set by its cooling capacity and the size of the fan-coils chosen. There is no fixed port count.",
-    "2.  Our design: our only AVITOR layout has two 8 TR machines. The lower one feeds 5 fan-coils/cassettes (13.5 TR), the upper one 3 (8.0 TR): 0.375 to 0.625 units per TR, 0.5 on average. "
-    "Maximum = every room on a 1.0 TR unit at the 1.69× load the lower level already carries.",
-    "3.  Chiller method (yellow): the machine's actual cooling (tech sheet kW ÷ 3.517) divided by one Daikin India MCW-C fan-coil size, rounded down so the fan-coils never need more than the machine makes (no diversity). "
-    "Real homes mix sizes, so the answer sits between the big-room and smallest columns.",
-    "4.  Only the 8 TR row is observed on a drawing. Final selection is room by room, per site.",
+    "Indoor units needed = AVITOR cooling (TR) × indoor capacity to connect ÷ average indoor unit size, rounded to whole units. "
+    "'Fewer, larger rooms' uses our duplex average; 'many small rooms' fills every room with a 1.0 TR unit and is the most the machine should carry.",
+    "Check against our real job: the two 8 TR AVITORs in our duplex layout feed 3 and 5 indoor units (4 on average), the same as the 8 TR 'fewer, larger rooms' figure. "
+    "Indian fan-coils span 0.63-3.0 TR (Daikin India MCW-C range), so every size used here is available.",
 ]
-for i, t in enumerate(rnotes): note(r, 16 + i, t, "J", 30 if i in (1, 2) else 20)
+for i, t in enumerate(rnotes): note(r, 22 + i, f"{i + 1}.  {t}", "I", 30)
 ch = BarChart(); ch.type = "col"; ch.grouping = "clustered"; ch.overlap = -5; ch.gapWidth = 60
 ch.title = "Indoor units per outdoor unit"; ch.y_axis.title = "Indoor units"
-for col, colr in ((4, TEAL), (8, "CA8A04"), (9, "EAB308")):
-    ch.add_data(Reference(r, min_col=col, min_row=6, max_row=13), titles_from_data=True)
+for col, colr in ((6, "94A3B8"), (5, TEAL), (7, NAVY)):
+    ch.add_data(Reference(r, min_col=col, min_row=13, max_row=20), titles_from_data=True)
     ch.series[-1].graphicalProperties.solidFill = colr; ch.series[-1].graphicalProperties.line.solidFill = colr
-ch.set_categories(Reference(r, min_col=1, min_row=7, max_row=13))
+ch.set_categories(Reference(r, min_col=1, min_row=14, max_row=20))
 dl = DataLabelList(); dl.showVal = True; dl.showSerName = False; dl.showCatName = False; dl.showLegendKey = False; dl.showPercent = False
-ch.series[0].dLbls = dl
+ch.series[1].dLbls = dl
 ch.y_axis.scaling.min = 0; ch.y_axis.majorUnit = 5; ch.y_axis.majorGridlines = None; ch.y_axis.delete = False; ch.x_axis.delete = False
-ch.legend.position = "b"; ch.height, ch.width = 7.2, 22
-r.add_chart(ch, "A21")
-for col, wd in zip("ABCDEFGHIJ", [9, 10, 10, 10, 10, 10, 14, 14, 14, 30]): r.column_dimensions[col].width = wd
+ch.legend.position = "b"; ch.height, ch.width = 6.8, 20
+r.add_chart(ch, "A25")
+for col, wd in zip("ABCDEFGHI", [10, 11, 11, 14, 13, 13, 13, 11, 30]): r.column_dimensions[col].width = wd
 
 # one landscape A4 page per sheet
 wb._sheets = [wb["Report"], wb["Model Data"], wb["Workings"]]
