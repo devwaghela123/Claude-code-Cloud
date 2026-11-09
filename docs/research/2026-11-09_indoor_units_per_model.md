@@ -20,3 +20,13 @@ Report: `deliver/reports/AVITOR_indoor_units_report.xlsx` (generator `build_indo
   Mitsubishi PUHY-P service handbook; general-hvac.com/in; daikinindia.com (VRV-X, VRV Home, MCW C FCUs, air-cooled scroll);
   daikinapplied.co.id UAL-D data; carrier.com/in 30RB; haier.com/in; thenewsminute.com (Voltas); hareda.gov.in (ECBC).
 - Network note: this session can search but not open brand PDFs directly; figures are from search-result extracts of those pages.
+
+## v3 (same day): verified on daikinindia.com, cut to 3 pages
+- Daikin India VRV-X catalogue (combination table): max indoor units 6 HP 9 · 8 HP 13 · 10 HP 16 · 12 HP 19 · 14 HP 22 · 16 HP 26 ·
+  18 HP 29 · 20 HP 32 · 24 HP 39 · 26 HP 42; cooling 16.0/22.4/28.0/33.5/40.0/45.0/50.0/56.0/67.0/73.5 kW; indoor capacity 50-130%.
+  Corrections vs v2: 12 HP is 19 (LG said 20), 14 HP is 22 (not 23). VRV Home (4-6 HP, 11.2-16 kW): up to 8 indoor units.
+- Daikin India MCW-C chilled-water FCUs: 0.63/0.91/1.25/1.75/2.22/2.51/3.0 TR; 229/312/447/612/835/953/1200 CFM.
+- Daikin UAL engineering data (ED-UAL-D-201401A): UAL210D5 60 kW/18.8 kW, UAL230D5 65/19.2, UAL230DR5 68/21.0 (COP 3.24),
+  rated at 0.172 m³/h per kW. v2's "66 kW / 20 kW, COP 3.30" was wrong (mixed heating figures); 10/20 TR now use 3.24.
+- Dropped as unverified/weak: Voltas/Haier room charts (blogs), LG and Mitsubishi counts (not Indian docs), ECBC row.
+- Report now 3 pages: Report, Model Data, Workings (our layout + Daikin tables + sources).
