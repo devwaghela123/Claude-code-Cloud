@@ -30,3 +30,10 @@ Report: `deliver/reports/AVITOR_indoor_units_report.xlsx` (generator `build_indo
   rated at 0.172 m³/h per kW. v2's "66 kW / 20 kW, COP 3.30" was wrong (mixed heating figures); 10/20 TR now use 3.24.
 - Dropped as unverified/weak: Voltas/Haier room charts (blogs), LG and Mitsubishi counts (not Indian docs), ECBC row.
 - Report now 3 pages: Report, Model Data, Workings (our layout + Daikin tables + sources).
+
+## v4 (same day): compare as a chiller, not VRF (Dev)
+- AVITOR is a chiller feeding fan-coils; VRF "max indoor units" tables don't apply. No brand publishes a max FCU count per chiller:
+  the count = chiller cooling ÷ fan-coil size. Report now uses Daikin India MCW-C sizes (3.0 / 1.25 / 0.63 TR), rounded down, no diversity.
+- AVITOR actual TR (kW ÷ 3.517): 3.5 / 5.7 / 8.5 / 10.0* / 14.2 / 15.6 / 20.0* (*industry nominal).
+  Fan-coils carried, 3.0 TR: 1/1/2/3/4/5/6 · 1.25 TR: 2/4/6/8/11/12/16 · 0.63 TR: 5/9/13/15/22/24/31.
+- VRF table removed from the workbook.
