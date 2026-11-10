@@ -1,5 +1,6 @@
 # Read-only: who each Modal token belongs to, this month's billing summary (credits) and spend by resource.
-# Never prints a secret, starts nothing on Modal, costs $0. Re-run by editing the run number below. (run 1)
+# Never prints a secret, starts nothing on Modal, costs $0. Re-run by editing the run number below. (run 2)
+# devwaghela44 = repo secrets MODAL_TOKEN_*; forbiddenelon = FORBIDDEN_MODAL_* in the GitHub environment "MODAL_TOKEN_ID".
 name: Modal billing
 on:
   push:
@@ -7,29 +8,26 @@ on:
     paths: [".github/workflows/modal-billing.yml"]
   workflow_dispatch:
 jobs:
-  billing:
+  devwaghela44:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        account: [first, forbiddenelon]
-    steps:
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+    steps: &check
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -q modal
-      - name: Billing (${{ matrix.account }})
-        env:
-          A_ID: ${{ secrets.MODAL_TOKEN_ID }}
-          A_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
-          B_ID: ${{ secrets.FORBIDDEN_MODAL_TOKEN_ID }}
-          B_SECRET: ${{ secrets.FORBIDDEN_MODAL_SECRET }}
+      - name: Billing
         run: |
-          if [ "${{ matrix.account }}" = "first" ]; then export MODAL_TOKEN_ID="$A_ID" MODAL_TOKEN_SECRET="$A_SECRET";
-          else export MODAL_TOKEN_ID="$B_ID" MODAL_TOKEN_SECRET="$B_SECRET"; fi
           [ -n "$MODAL_TOKEN_ID" ] && echo "token: present" || { echo "token: MISSING"; exit 1; }
           echo "=== token info"; modal token info 2>&1 | grep -viE "secret|ak-|as-" || true
           echo "=== billing summary, this month"; modal billing summary 2>&1 || true
-          echo "=== billing summary, this month (json)"; modal billing summary --json 2>&1 || true
-          echo "=== spend by resource, this month"; modal billing report --for "this month" --show-resources 2>&1 || true
           echo "=== spend by day, this month"; modal billing report --for "this month" -r d 2>&1 || true
+  forbiddenelon:
+    runs-on: ubuntu-latest
+    environment: MODAL_TOKEN_ID
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.FORBIDDEN_MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.FORBIDDEN_MODAL_SECRET }}
+    steps: *check
