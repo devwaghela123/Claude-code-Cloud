@@ -115,6 +115,14 @@ blue_hour,V02,VENT,9.5,1.3,8.67,yes
 blue_hour,V03,ISOLATION,8.4,1.1,7.33,yes
 blue_hour,V03,VALVE,8.4,1.1,7.33,yes
 blue_hour,E01,EARTH,4.5,0.675,4.5,yes
+blue_hour,C01,CHILLED WATER,3.4,0.51,3.4,yes
+blue_hour,C01,OUT,6.0,0.9,6.0,yes
+blue_hour,C02,CHILLED WATER,3.4,0.51,3.4,yes
+blue_hour,C02,IN,6.0,0.9,6.0,yes
+blue_hour,C03,HOT WATER,3.4,0.51,3.4,yes
+blue_hour,C03,OUT,6.0,0.9,6.0,yes
+blue_hour,C04,HOT WATER,3.4,0.51,3.4,yes
+blue_hour,C04,IN,6.0,0.9,6.0,yes
 porcelain,B01,SMART HYDRONIC SYSTEM,6.5,0.9,6.0,yes
 porcelain,B02,Cooling +,14.0,2.0,13.33,yes
 porcelain,B02,hot water.,14.0,2.0,13.33,yes
@@ -228,6 +236,14 @@ porcelain,V02,VENT,9.5,1.3,8.67,yes
 porcelain,V03,ISOLATION,9.5,1.1,7.33,yes
 porcelain,V03,VALVE,9.5,1.1,7.33,yes
 porcelain,E01,EARTH,4.5,0.675,4.5,yes
+porcelain,C01,CHILLED WATER,3.4,0.51,3.4,yes
+porcelain,C01,OUT,6.0,0.9,6.0,yes
+porcelain,C02,CHILLED WATER,3.4,0.51,3.4,yes
+porcelain,C02,IN,6.0,0.9,6.0,yes
+porcelain,C03,HOT WATER,3.4,0.51,3.4,yes
+porcelain,C03,OUT,6.0,0.9,6.0,yes
+porcelain,C04,HOT WATER,3.4,0.51,3.4,yes
+porcelain,C04,IN,6.0,0.9,6.0,yes
 machined_plate,B01,SMART HYDRONIC SYSTEM,6.5,0.9,6.0,yes
 machined_plate,B02,COOLING +,14.0,2.0,13.33,yes
 machined_plate,B02,HOT WATER.,14.0,2.0,13.33,yes
@@ -344,6 +360,14 @@ machined_plate,V02,VENT,9.5,1.3,8.67,yes
 machined_plate,V03,ISOLATION,8.4,1.1,7.33,yes
 machined_plate,V03,VALVE,8.4,1.1,7.33,yes
 machined_plate,E01,EARTH,4.5,0.675,4.5,yes
+machined_plate,C01,CHILLED WATER,3.4,0.51,3.4,yes
+machined_plate,C01,OUT,6.0,0.9,6.0,yes
+machined_plate,C02,CHILLED WATER,3.4,0.51,3.4,yes
+machined_plate,C02,IN,6.0,0.9,6.0,yes
+machined_plate,C03,HOT WATER,3.4,0.51,3.4,yes
+machined_plate,C03,OUT,6.0,0.9,6.0,yes
+machined_plate,C04,HOT WATER,3.4,0.51,3.4,yes
+machined_plate,C04,IN,6.0,0.9,6.0,yes
 thermal,B01,SMART HYDRONIC SYSTEM,6.5,0.9,6.0,yes
 thermal,B02,Cooling +,14.0,2.0,13.33,yes
 thermal,B02,hot water.,14.0,2.0,13.33,yes
@@ -460,6 +484,14 @@ thermal,V02,VENT,9.5,1.3,8.67,yes
 thermal,V03,ISOLATION,9.5,1.1,7.33,yes
 thermal,V03,VALVE,9.5,1.1,7.33,yes
 thermal,E01,EARTH,4.5,0.675,4.5,yes
+thermal,C01,CHILLED WATER,3.4,0.51,3.4,yes
+thermal,C01,OUT,6.0,0.9,6.0,yes
+thermal,C02,CHILLED WATER,3.4,0.51,3.4,yes
+thermal,C02,IN,6.0,0.9,6.0,yes
+thermal,C03,HOT WATER,3.4,0.51,3.4,yes
+thermal,C03,OUT,6.0,0.9,6.0,yes
+thermal,C04,HOT WATER,3.4,0.51,3.4,yes
+thermal,C04,IN,6.0,0.9,6.0,yes
 signal,B01,SMART HYDRONIC SYSTEM,6.5,0.9,6.0,yes
 signal,B02,COOLING +,14.0,2.0,13.33,yes
 signal,B02,HOT WATER.,14.0,2.0,13.33,yes
@@ -576,6 +608,14 @@ signal,V02,VENT,9.5,1.3,8.67,yes
 signal,V03,ISOLATION,9.5,1.1,7.33,yes
 signal,V03,VALVE,9.5,1.1,7.33,yes
 signal,E01,EARTH,4.5,0.675,4.5,yes
+signal,C01,CHILLED WATER,3.4,0.51,3.4,yes
+signal,C01,OUT,6.0,0.9,6.0,yes
+signal,C02,CHILLED WATER,3.4,0.51,3.4,yes
+signal,C02,IN,6.0,0.9,6.0,yes
+signal,C03,HOT WATER,3.4,0.51,3.4,yes
+signal,C03,OUT,6.0,0.9,6.0,yes
+signal,C04,HOT WATER,3.4,0.51,3.4,yes
+signal,C04,IN,6.0,0.9,6.0,yes
 terracotta,B01,SMART HYDRONIC SYSTEM,6.5,0.9,6.0,yes
 terracotta,B02,Cooling +,14.0,2.0,13.33,yes
 terracotta,B02,hot water.,14.0,2.0,13.33,yes
@@ -692,6 +732,14 @@ terracotta,V02,VENT,9.5,1.3,8.67,yes
 terracotta,V03,ISOLATION,9.5,1.1,7.33,yes
 terracotta,V03,VALVE,9.5,1.1,7.33,yes
 terracotta,E01,EARTH,4.5,0.675,4.5,yes
+terracotta,C01,CHILLED WATER,3.4,0.51,3.4,yes
+terracotta,C01,OUT,6.0,0.9,6.0,yes
+terracotta,C02,CHILLED WATER,3.4,0.51,3.4,yes
+terracotta,C02,IN,6.0,0.9,6.0,yes
+terracotta,C03,HOT WATER,3.4,0.51,3.4,yes
+terracotta,C03,OUT,6.0,0.9,6.0,yes
+terracotta,C04,HOT WATER,3.4,0.51,3.4,yes
+terracotta,C04,IN,6.0,0.9,6.0,yes
 instrument,B01,SMART HYDRONIC SYSTEM,6.5,0.9,6.0,yes
 instrument,B02,COOLING +,14.0,2.0,13.33,yes
 instrument,B02,HOT WATER.,14.0,2.0,13.33,yes
@@ -808,6 +856,14 @@ instrument,V02,VENT,9.5,1.3,8.67,yes
 instrument,V03,ISOLATION,9.5,1.1,7.33,yes
 instrument,V03,VALVE,9.5,1.1,7.33,yes
 instrument,E01,EARTH,4.5,0.675,4.5,yes
+instrument,C01,CHILLED WATER,3.4,0.51,3.4,yes
+instrument,C01,OUT,6.0,0.9,6.0,yes
+instrument,C02,CHILLED WATER,3.4,0.51,3.4,yes
+instrument,C02,IN,6.0,0.9,6.0,yes
+instrument,C03,HOT WATER,3.4,0.51,3.4,yes
+instrument,C03,OUT,6.0,0.9,6.0,yes
+instrument,C04,HOT WATER,3.4,0.51,3.4,yes
+instrument,C04,IN,6.0,0.9,6.0,yes
 editorial_brutalism,B01,SMART HYDRONIC SYSTEM,6.5,0.9,6.0,yes
 editorial_brutalism,B01,No. 01,6.5,0.9,6.0,yes
 editorial_brutalism,B02,No. 02,4.0,0.6,4.0,yes
@@ -923,3 +979,11 @@ editorial_brutalism,V02,VENT,9.5,1.3,8.67,yes
 editorial_brutalism,V03,ISOLATION,9.5,1.1,7.33,yes
 editorial_brutalism,V03,VALVE,9.5,1.1,7.33,yes
 editorial_brutalism,E01,EARTH,4.5,0.675,4.5,yes
+editorial_brutalism,C01,CHILLED WATER,3.4,0.51,3.4,yes
+editorial_brutalism,C01,OUT,6.0,0.9,6.0,yes
+editorial_brutalism,C02,CHILLED WATER,3.4,0.51,3.4,yes
+editorial_brutalism,C02,IN,6.0,0.9,6.0,yes
+editorial_brutalism,C03,HOT WATER,3.4,0.51,3.4,yes
+editorial_brutalism,C03,OUT,6.0,0.9,6.0,yes
+editorial_brutalism,C04,HOT WATER,3.4,0.51,3.4,yes
+editorial_brutalism,C04,IN,6.0,0.9,6.0,yes

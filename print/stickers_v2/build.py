@@ -15,13 +15,14 @@ A4L, A3L = (297, 210), (420, 297)
 NAMES = {"brand": "Wordmark plate", "promise": "The promise", "numbers": "Four numbers", "water": "Only water inside", "power": "Up to 40% less power",
          "patent": "Patent applied seal", "warranty": "3-year comprehensive warranty", "indoor": "Indoor unit badge", "service": "Service & support",
          "rating": "Rating plate (fill-in)", "danger": "Electrical danger", "fan": "Moving fan", "hot": "Hot water", "refrig": "Refrigerant under pressure",
-         "clear": "Keep clear", "pipe": "Pipe marker", "tag": "Valve / point tag", "earth": "Earth terminal"}
+         "clear": "Keep clear", "pipe": "Pipe marker", "tag": "Valve / point tag", "earth": "Earth terminal", "port": "Connection label"}
 
 def label(st):
     n = NAMES[st[1]]
     if st[1] == "pipe":
         e = st[7]; n = f"Pipe marker: {'chilled' if e['fluid'] == 'chw' else 'hot'} water {e['sr'].lower()}, flow {'left' if e['left'] else 'right'}"
     if st[1] == "tag": n = "Tag: " + " ".join(st[7]["lines"]).title()
+    if st[1] == "port": n = f"Connection: {'chilled' if st[7]['fluid'] == 'chw' else 'hot'} water {st[7]['way'].lower()}"
     return n
 
 def T(c, s, f, cap, x, y, col, align="l", tr=0.0):          # page furniture (not sticker artwork): no legibility gate
@@ -77,7 +78,7 @@ def family_overview(c, S, idx):
         return y - rowh - 6 >= 20
     k = 0.36
     while not fits(k): k -= 0.005
-    T(c, f"All 27 stickers shown at {k * 100:.0f} %. Every one follows at 100 % on its own page with bleed, crop marks and die line.", "Inter-500", 3.0, 15, 12, MUT)
+    T(c, f"All 31 stickers shown at {k * 100:.0f} %. Every one follows at 100 % on its own page with bleed, crop marks and die line.", "Inter-500", 3.0, 15, 12, MUT)
     x, y, rowh = 15, H - 58, 0
     kit.CTX.update(family=S["key"], check=False)
     for st in ST.STICKERS:
@@ -98,7 +99,7 @@ def cover(c):
     hgrad(c, 0, 0, W, 6, [(0, cmyk(70, 12, 0, 0)), (0.5, cmyk(60, 45, 30, 20)), (1, cmyk(0, 52, 92, 0))], steps=100)
     wordmark(c, 22, H - 60, 110, WHITE)
     T(c, "Sticker system v2", "Archivo-800-w125", 11, 22, H - 92, WHITE)
-    T(c, "8 families  ·  27 stickers each  ·  brand, marketing and functional  ·  print-ready at 100 %", "Inter-500", 4.2, 22, H - 106, cmyk(20, 10, 5, 0))
+    T(c, "8 families  ·  31 stickers each  ·  brand, marketing and functional  ·  print-ready at 100 %", "Inter-500", 4.2, 22, H - 106, cmyk(20, 10, 5, 0))
     lines = ["Sized to be read without glasses: every line is set by its cap height for the distance it is read from,",
              "and the build refuses anything smaller (distance ÷ 150, never under 3 mm).",
              "Functional labels follow the installation pack and IS 2379 (pipeline colour code). Fonts for the brand at the end."]

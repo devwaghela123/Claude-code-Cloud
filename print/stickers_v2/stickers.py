@@ -37,6 +37,10 @@ STICKERS = [
  ("V02", "tag", 100, 50, "rrect", "Air-vent points (highest pipe points)", 1.3, dict(lines=["AIR", "VENT"])),
  ("V03", "tag", 100, 50, "rrect", "Isolation valves on every circuit", 1.1, dict(lines=["ISOLATION", "VALVE"])),
  ("E01", "earth", 45, 45, "circle", "Earthing terminal of the machine and the panel", 0.675),
+ ("C01", "port", 74, 30, "rrect", "Beside the chilled-water outlet on the machine", 0.8, dict(fluid="chw", way="OUT")),
+ ("C02", "port", 74, 30, "rrect", "Beside the chilled-water inlet on the machine", 0.8, dict(fluid="chw", way="IN")),
+ ("C03", "port", 74, 30, "rrect", "Beside the hot-water outlet on the machine", 0.8, dict(fluid="hw", way="OUT")),
+ ("C04", "port", 74, 30, "rrect", "Beside the hot-water inlet on the machine", 0.8, dict(fluid="hw", way="IN")),
 ]
 
 def U(S, s): return s.upper() if S["upper"] else s
@@ -386,10 +390,26 @@ def k_earth(c, S, x, y, w, h, d):
     icon(c, "earth", cx - 9, cy - 2, 18, S["fg"])
     T(c, S, "EARTH", "Inter-800", 4.5, cx, y + 8.0, S["fg"], "c", 0.06, 0.675)
 
-KINDS = dict(brand=k_brand, promise=k_promise, numbers=k_numbers, water=k_water, power=k_power, patent=k_patent, warranty=k_warranty,
+def k_port(c, S, x, y, w, h, d, fluid="chw", way="OUT"):
+    """connection label: IS 2379 colour code as a strip (sea green + its bands), name and direction"""
+    rect(c, x - 3, y - 3, 13, h + 6, SEA_GREEN)
+    if fluid == "chw": rect(c, x + 3.5, y - 3, 4.0, h + 6, BLACK); rect(c, x + 7.5, y - 3, 1.0, h + 6, CANARY)
+    else: rect(c, x + 3.5, y - 3, 4.0, h + 6, LIGHT_GREY)
+    name = "CHILLED WATER" if fluid == "chw" else "HOT WATER"
+    tx = x + 15; maxw = w - 15 - 4
+    f1 = "Inter-700" if S["key"] in ("terracotta", "porcelain", "editorial_brutalism") else S["bodyb"]
+    T(c, S, name, f1, fit(name, f1, 3.4, maxw, 0.04), tx, y + h - 10.5, BLACK, "l", 0.04, 0.51)
+    arrow = "  →" if way == "OUT" else "  ←"
+    hf = S["head"] if S["key"] not in ("terracotta",) else "Inter-900"
+    T(c, S, way, hf, 6.0, tx, y + 6.5, BLACK, "l", 0.04, 0.9)
+    wx = tx + width(way, hf, 6.0, 0.04) + 3
+    is_w = 125 * 5.5 / 65
+    is_arrow(c, wx, y + 6.5, 5.5, BLACK, left=(way == "IN"))
+
+KINDS = dict(port=k_port, brand=k_brand, promise=k_promise, numbers=k_numbers, water=k_water, power=k_power, patent=k_patent, warranty=k_warranty,
              indoor=k_indoor, service=k_service, rating=k_rating, danger=k_danger, fan=k_fan, hot=k_hot, refrig=k_refrig, clear=k_clear,
              pipe=k_pipe, tag=k_tag, earth=k_earth)
-SAFETY = {"danger", "fan", "hot", "refrig", "clear", "pipe"}
+SAFETY = {"danger", "fan", "hot", "refrig", "clear", "pipe", "port"}
 
 def render(c, S, st, x, y, bleed=kit.BLEED):
     code, kind, w, h, shape, where, dist = st[:7]; extra = st[7] if len(st) > 7 else {}

@@ -37,3 +37,12 @@ running third-party code, which this session blocked, and its "CDR" export actua
 PDF/EPS/SVG open directly in CorelDRAW; the printer can save them as .cdr in one step.
 
 **Rebuild:** `python build.py` (needs reportlab, uharfbuzz, fonttools, pymupdf, poppler `pdftops`). Fonts are in `fonts/` (all SIL OFL).
+
+## On the machine (`mockup/`)
+`mockup/out/AVITOR_stickers_on_machine_8_families.pdf` (+ one JPG per family): the stickers on the original closed CAD
+renders, real size, projected through the camera solved from each render and lit by the render's shading.
+Only what a production unit carries: wordmark plate, 3-year warranty ★, fan warning, connection labels (new C01–C04:
+IS 2379 strip + IN/OUT), hot-water caution; keep clear, electrical danger, service numbers, rating plate, refrigerant caution.
+Marketing stickers (promise, numbers, 40 %, only water, patent seal) belong on packaging, showroom and brochures, and pipe
+markers on the site pipework; on the machine they made it look like a toy (Dev, 10 Nov). Rebuild: `python mockup/mockup.py mockup/out`.
+`glb/build_machine.py` is the first 3D attempt (rejected as unrealistic); `glb/tex/` holds the sticker textures used by the mock-ups.
