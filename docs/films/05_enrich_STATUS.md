@@ -6,3 +6,10 @@
   Next: (1) AVITOR + tank model in Blender (bpy) from CAD renders + miniature measurements → film/mg/public/models05/;
   (2) salon assets (Sketchfab/BlenderKit/Poly Haven) → public/models05/; (3) code film/mg/src/f05/ (world, dir, stage, type);
   (4) VO via GitHub workflow (XI_KEY); (5) proofs locally; (6) full render (local free if fast enough, else Modal forbiddenelon ≤ $8).
+- 22:00 UTC: assets downloaded to film/assets/f05/raw (gitignored; re-fetch list + licences in film/models05/CREDITS_f05.txt;
+  picks from film/assets/f05/candidates.jpg: wash_basin, styling_chair, hair_dryer, pedicure_chair, manicure_table, facial_bed,
+  ac_outdoor, monstera, pothos, pendant (Sketchfab CC-BY glb); iphone, reception_desk, towels (BlenderKit .blend → convert
+  with bpy). Water heater + styling station + ceiling unit + salon shell: model ourselves in Blender.
+  AVITOR + tank: film/models05/build_avitor.py (bpy 5.2.2 venv at /home/user/bpyenv, install was running), wordmark.png made.
+  Next: run build_avitor.py → film/mg/public/models05/{avitor,tank}.glb, check a still; build salon shell (build_salon.py);
+  convert .blend assets; optimise all glbs (gltf-transform, Draco off, textures ≤1k webp); then code film/mg/src/f05/.
