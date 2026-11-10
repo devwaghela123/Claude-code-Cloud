@@ -59,3 +59,9 @@ Goal = first 3–5 paid, metered pilot sites with heavy cooling + hot-water dema
 2. Lead every pitch with numbers already in the deck (TER 7+, 570 L/hr, 40%*), all labelled as design figures until metered.
 3. Dealer: the first installs are done *with* Jivo; terms filled in; a real guarantee.
 4. Investor: the money buys proof (test lab + 5 metered pilots). Milestones + competition + patent + unit economics.
+
+## Update: it's a verbal pitch (Smeet's prep notes, not a handout)
+- Dropped: "three audiences in one file" and "internal note left in" (nobody sees the file).
+- Brackets = numbers Smeet must know cold; a blank in the room reads as unprepared. Spoken claims are on the record.
+- Added: say AVITOR, plain words instead of "hybrid inverter thermal system", a 60-second investor spine, and a 13-question Q&A sheet
+  (answers from repo facts only + what to find out before the meeting). Full version: the Claude doc "AVITOR Pitch Pack Review".
