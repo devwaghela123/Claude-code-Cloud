@@ -1,0 +1,925 @@
+family,sticker,text,cap_mm,read_at_m,required_mm,pass
+blue_hour,B01,SMART HYDRONIC SYSTEM,6.5,0.9,6.0,yes
+blue_hour,B02,Cooling +,14.0,2.0,13.33,yes
+blue_hour,B02,hot water.,14.0,2.0,13.33,yes
+blue_hour,B02,"At the same time, from one machine.",5.0,0.75,5.0,yes
+blue_hour,B03,Cool air,4.5,0.675,4.5,yes
+blue_hour,B03,down to,3.6,0.54,3.6,yes
+blue_hour,B03,16°C,14.0,1.8,12.0,yes
+blue_hour,B03,Warm air,4.5,0.675,4.5,yes
+blue_hour,B03,up to,3.6,0.54,3.6,yes
+blue_hour,B03,30°C,14.0,1.8,12.0,yes
+blue_hour,B03,Chilled water,4.5,0.675,4.5,yes
+blue_hour,B03,down to,3.6,0.54,3.6,yes
+blue_hour,B03,7°C,14.0,1.8,12.0,yes
+blue_hour,B03,Hot water,4.5,0.675,4.5,yes
+blue_hour,B03,up to,3.6,0.54,3.6,yes
+blue_hour,B03,55°C,14.0,1.8,12.0,yes
+blue_hour,B04,Only water,9.0,1.2,8.0,yes
+blue_hour,B04,inside your home.,9.0,1.2,8.0,yes
+blue_hour,B04,The gas never leaves the machine.,4.5,0.675,4.5,yes
+blue_hour,B05,Up to,5.0,0.75,5.0,yes
+blue_hour,B05,40%,34,5.0,33.33,yes
+blue_hour,B05,less power*,8.0,1.2,8.0,yes
+blue_hour,B05,*Than a separate AC and geyser. Savings depend on how much cooling and,3.2,0.48,3.2,yes
+blue_hour,B05,hot water you use together.,3.2,0.48,3.2,yes
+blue_hour,B06,PATENT,9.0,1.35,9.0,yes
+blue_hour,B06,APPLIED,9.0,1.35,9.0,yes
+blue_hour,W01,3-YEAR,16.88,2.4,16.0,yes
+blue_hour,W01,Comprehensive warranty*,6.5,0.97,6.47,yes
+blue_hour,W01,on the outdoor unit,5.0,0.75,5.0,yes
+blue_hour,W01,*Terms and conditions apply.,3.4,0.5,3.33,yes
+blue_hour,W01,+91 98201 12340,3.4,0.5,3.33,yes
+blue_hour,B07,Only water,4.6,0.69,4.6,yes
+blue_hour,B07,inside,4.6,0.69,4.6,yes
+blue_hour,B08,Service & support,5.5,0.8,5.33,yes
+blue_hour,B08,+91 98201 12340,7.0,1.05,7.0,yes
+blue_hour,B08,+91 91526 13999,7.0,1.05,7.0,yes
+blue_hour,B08,jivoscs.com,5.5,0.8,5.33,yes
+blue_hour,T01,RATING PLATE,4.5,0.675,4.5,yes
+blue_hour,T01,Model,3.4,0.5,3.33,yes
+blue_hour,T01,TR,3.4,0.5,3.33,yes
+blue_hour,T01,Serial number,3.4,0.5,3.33,yes
+blue_hour,T01,Cooling capacity,3.4,0.5,3.33,yes
+blue_hour,T01,kW,3.4,0.5,3.33,yes
+blue_hour,T01,Hot-water capacity,3.4,0.5,3.33,yes
+blue_hour,T01,kW,3.4,0.5,3.33,yes
+blue_hour,T01,Power input,3.4,0.5,3.33,yes
+blue_hour,T01,kW,3.4,0.5,3.33,yes
+blue_hour,T01,Electrical supply,3.4,0.5,3.33,yes
+blue_hour,T01,V,3.4,0.5,3.33,yes
+blue_hour,T01,ph,3.4,0.5,3.33,yes
+blue_hour,T01,Hz,3.4,0.5,3.33,yes
+blue_hour,T01,Refrigerant  /  charge,3.4,0.5,3.33,yes
+blue_hour,T01,kg,3.4,0.5,3.33,yes
+blue_hour,T01,Max. hot-water temp.,3.4,0.5,3.33,yes
+blue_hour,T01,55 °C,4.5,0.675,4.5,yes
+blue_hour,T01,Month / year of manufacture,3.4,0.5,3.33,yes
+blue_hour,T01,Manufactured by,3.4,0.5,3.33,yes
+blue_hour,T02,DANGER,11.5,1.7,11.33,yes
+blue_hour,T02,खतरा,8.5,1.25,8.33,yes
+blue_hour,T02,Electric shock,7.0,0.8,5.33,yes
+blue_hour,T02,Switch off and lock the main,5.2,0.63,4.2,yes
+blue_hour,T02,supply before opening this,5.2,0.63,4.2,yes
+blue_hour,T02,panel.,5.2,0.63,4.2,yes
+blue_hour,T02,बिजली का झटका लग सकता,5.2,0.63,4.2,yes
+blue_hour,T02,है। खोलने से पहले मेन सप्लाई,5.2,0.63,4.2,yes
+blue_hour,T02,बंद करें।,5.2,0.63,4.2,yes
+blue_hour,T03,WARNING,11.5,1.7,11.33,yes
+blue_hour,T03,चेतावनी,8.5,1.25,8.33,yes
+blue_hour,T03,Moving fan,7.0,0.8,5.33,yes
+blue_hour,T03,It can start without warning.,5.2,0.63,4.2,yes
+blue_hour,T03,Switch off the supply before,5.2,0.63,4.2,yes
+blue_hour,T03,opening.,5.2,0.63,4.2,yes
+blue_hour,T03,घूमता पंखा। खोलने से पहले,5.2,0.63,4.2,yes
+blue_hour,T03,बिजली बंद करें।,5.2,0.63,4.2,yes
+blue_hour,T04,CAUTION,11.5,1.7,11.33,yes
+blue_hour,T04,सावधान,8.5,1.25,8.33,yes
+blue_hour,T04,Hot water,7.0,0.8,5.33,yes
+blue_hour,T04,Up to 55 °C. It can scald.,5.2,0.63,4.2,yes
+blue_hour,T04,"गर्म पानी, 55 °C तक। जल सकते",5.2,0.63,4.2,yes
+blue_hour,T04,हैं।,5.2,0.63,4.2,yes
+blue_hour,T05,CAUTION,11.5,1.7,11.33,yes
+blue_hour,T05,सावधान,8.5,1.25,8.33,yes
+blue_hour,T05,Refrigerant under pressure,5.96,0.8,5.33,yes
+blue_hour,T05,Sealed inside this machine. Only,4.8,0.63,4.2,yes
+blue_hour,T05,trained technicians may open the,4.8,0.63,4.2,yes
+blue_hour,T05,circuit.,4.8,0.63,4.2,yes
+blue_hour,T05,केवल प्रशिक्षित तकनीशियन ही,4.8,0.63,4.2,yes
+blue_hour,T05,खोलें।,4.8,0.63,4.2,yes
+blue_hour,T06,NOTICE,11.5,1.7,11.33,yes
+blue_hour,T06,सूचना,8.5,1.25,8.33,yes
+blue_hour,T06,Keep clear,11.0,1.5,10.0,yes
+blue_hour,T06,Don't block the air flow. Don't stack things on or against the,4.5,0.63,4.2,yes
+blue_hour,T06,machine.,4.5,0.63,4.2,yes
+blue_hour,T06,हवा का रास्ता खुला रखें। मशीन पर या उससे सटाकर सामान न रखें।,4.5,0.63,4.2,yes
+blue_hour,P01,CHILLED WATER,13.66,2.0,13.33,yes
+blue_hour,P01,SUPPLY  ·  7 °C,9.0,1.35,9.0,yes
+blue_hour,P02,CHILLED WATER,13.66,2.0,13.33,yes
+blue_hour,P02,SUPPLY  ·  7 °C,9.0,1.35,9.0,yes
+blue_hour,P03,CHILLED WATER,13.66,2.0,13.33,yes
+blue_hour,P03,RETURN  ·  12 °C,9.0,1.35,9.0,yes
+blue_hour,P04,CHILLED WATER,13.66,2.0,13.33,yes
+blue_hour,P04,RETURN  ·  12 °C,9.0,1.35,9.0,yes
+blue_hour,P05,HOT WATER,14.0,2.0,13.33,yes
+blue_hour,P05,SUPPLY  ·  UP TO 55 °C,9.0,1.35,9.0,yes
+blue_hour,P06,HOT WATER,14.0,2.0,13.33,yes
+blue_hour,P06,SUPPLY  ·  UP TO 55 °C,9.0,1.35,9.0,yes
+blue_hour,P07,HOT WATER,14.0,2.0,13.33,yes
+blue_hour,P07,RETURN,9.0,1.35,9.0,yes
+blue_hour,P08,HOT WATER,14.0,2.0,13.33,yes
+blue_hour,P08,RETURN,9.0,1.35,9.0,yes
+blue_hour,V01,DRAIN,13.0,1.8,12.0,yes
+blue_hour,V02,AIR,9.5,1.3,8.67,yes
+blue_hour,V02,VENT,9.5,1.3,8.67,yes
+blue_hour,V03,ISOLATION,8.4,1.1,7.33,yes
+blue_hour,V03,VALVE,8.4,1.1,7.33,yes
+blue_hour,E01,EARTH,4.5,0.675,4.5,yes
+porcelain,B01,SMART HYDRONIC SYSTEM,6.5,0.9,6.0,yes
+porcelain,B02,Cooling +,14.0,2.0,13.33,yes
+porcelain,B02,hot water.,14.0,2.0,13.33,yes
+porcelain,B02,"At the same time, from one machine.",5.0,0.75,5.0,yes
+porcelain,B03,Cool air,4.5,0.675,4.5,yes
+porcelain,B03,down to,3.6,0.54,3.6,yes
+porcelain,B03,16°C,14.0,1.8,12.0,yes
+porcelain,B03,Warm air,4.5,0.675,4.5,yes
+porcelain,B03,up to,3.6,0.54,3.6,yes
+porcelain,B03,30°C,14.0,1.8,12.0,yes
+porcelain,B03,Chilled water,4.5,0.675,4.5,yes
+porcelain,B03,down to,3.6,0.54,3.6,yes
+porcelain,B03,7°C,14.0,1.8,12.0,yes
+porcelain,B03,Hot water,4.5,0.675,4.5,yes
+porcelain,B03,up to,3.6,0.54,3.6,yes
+porcelain,B03,55°C,14.0,1.8,12.0,yes
+porcelain,B04,Only water inside your home.,8.2,1.2,8.0,yes
+porcelain,B04,The gas never leaves the machine.,4.5,0.675,4.5,yes
+porcelain,B05,Up to,5.0,0.75,5.0,yes
+porcelain,B05,40%,34,5.0,33.33,yes
+porcelain,B05,less power*,8.0,1.2,8.0,yes
+porcelain,B05,*Than a separate AC and geyser. Savings depend on how much cooling and,3.2,0.48,3.2,yes
+porcelain,B05,hot water you use together.,3.2,0.48,3.2,yes
+porcelain,B06,PATENT,9.0,1.35,9.0,yes
+porcelain,B06,APPLIED,9.0,1.35,9.0,yes
+porcelain,W01,3-YEAR,16.5,2.4,16.0,yes
+porcelain,W01,Comprehensive warranty*,6.5,0.97,6.47,yes
+porcelain,W01,on the outdoor unit,5.0,0.75,5.0,yes
+porcelain,W01,*Terms and conditions apply.  +91 98201 12340,3.4,0.5,3.33,yes
+porcelain,B07,Only water,4.6,0.69,4.6,yes
+porcelain,B07,inside,4.6,0.69,4.6,yes
+porcelain,B08,Service & support,5.5,0.8,5.33,yes
+porcelain,B08,+91 98201 12340,7.0,1.05,7.0,yes
+porcelain,B08,+91 91526 13999,7.0,1.05,7.0,yes
+porcelain,B08,jivoscs.com,5.5,0.8,5.33,yes
+porcelain,T01,RATING PLATE,4.5,0.675,4.5,yes
+porcelain,T01,Model,3.4,0.5,3.33,yes
+porcelain,T01,TR,3.4,0.5,3.33,yes
+porcelain,T01,Serial number,3.4,0.5,3.33,yes
+porcelain,T01,Cooling capacity,3.4,0.5,3.33,yes
+porcelain,T01,kW,3.4,0.5,3.33,yes
+porcelain,T01,Hot-water capacity,3.4,0.5,3.33,yes
+porcelain,T01,kW,3.4,0.5,3.33,yes
+porcelain,T01,Power input,3.4,0.5,3.33,yes
+porcelain,T01,kW,3.4,0.5,3.33,yes
+porcelain,T01,Electrical supply,3.4,0.5,3.33,yes
+porcelain,T01,V,3.4,0.5,3.33,yes
+porcelain,T01,ph,3.4,0.5,3.33,yes
+porcelain,T01,Hz,3.4,0.5,3.33,yes
+porcelain,T01,Refrigerant  /  charge,3.4,0.5,3.33,yes
+porcelain,T01,kg,3.4,0.5,3.33,yes
+porcelain,T01,Max. hot-water temp.,3.4,0.5,3.33,yes
+porcelain,T01,55 °C,4.5,0.675,4.5,yes
+porcelain,T01,Month / year of manufacture,3.4,0.5,3.33,yes
+porcelain,T01,Manufactured by,3.4,0.5,3.33,yes
+porcelain,T02,DANGER,11.5,1.7,11.33,yes
+porcelain,T02,खतरा,8.5,1.25,8.33,yes
+porcelain,T02,Electric shock,7.0,0.8,5.33,yes
+porcelain,T02,Switch off and lock the main,5.2,0.63,4.2,yes
+porcelain,T02,supply before opening this,5.2,0.63,4.2,yes
+porcelain,T02,panel.,5.2,0.63,4.2,yes
+porcelain,T02,बिजली का झटका लग सकता,5.2,0.63,4.2,yes
+porcelain,T02,है। खोलने से पहले मेन सप्लाई,5.2,0.63,4.2,yes
+porcelain,T02,बंद करें।,5.2,0.63,4.2,yes
+porcelain,T03,WARNING,11.5,1.7,11.33,yes
+porcelain,T03,चेतावनी,8.5,1.25,8.33,yes
+porcelain,T03,Moving fan,7.0,0.8,5.33,yes
+porcelain,T03,It can start without warning.,5.2,0.63,4.2,yes
+porcelain,T03,Switch off the supply before,5.2,0.63,4.2,yes
+porcelain,T03,opening.,5.2,0.63,4.2,yes
+porcelain,T03,घूमता पंखा। खोलने से पहले,5.2,0.63,4.2,yes
+porcelain,T03,बिजली बंद करें।,5.2,0.63,4.2,yes
+porcelain,T04,CAUTION,11.5,1.7,11.33,yes
+porcelain,T04,सावधान,8.5,1.25,8.33,yes
+porcelain,T04,Hot water,7.0,0.8,5.33,yes
+porcelain,T04,Up to 55 °C. It can scald.,5.2,0.63,4.2,yes
+porcelain,T04,"गर्म पानी, 55 °C तक। जल सकते",5.2,0.63,4.2,yes
+porcelain,T04,हैं।,5.2,0.63,4.2,yes
+porcelain,T05,CAUTION,11.5,1.7,11.33,yes
+porcelain,T05,सावधान,8.5,1.25,8.33,yes
+porcelain,T05,Refrigerant under pressure,5.96,0.8,5.33,yes
+porcelain,T05,Sealed inside this machine. Only,4.8,0.63,4.2,yes
+porcelain,T05,trained technicians may open the,4.8,0.63,4.2,yes
+porcelain,T05,circuit.,4.8,0.63,4.2,yes
+porcelain,T05,केवल प्रशिक्षित तकनीशियन ही खोलें।,4.8,0.63,4.2,yes
+porcelain,T06,NOTICE,11.5,1.7,11.33,yes
+porcelain,T06,सूचना,8.5,1.25,8.33,yes
+porcelain,T06,Keep clear,11.0,1.5,10.0,yes
+porcelain,T06,Don't block the air flow. Don't stack things on or against the,4.8,0.63,4.2,yes
+porcelain,T06,machine.,4.8,0.63,4.2,yes
+porcelain,T06,हवा का रास्ता खुला रखें। मशीन पर या उससे सटाकर सामान न रखें।,4.8,0.63,4.2,yes
+porcelain,P01,CHILLED WATER,14.0,2.0,13.33,yes
+porcelain,P01,SUPPLY  ·  7 °C,9.0,1.35,9.0,yes
+porcelain,P02,CHILLED WATER,14.0,2.0,13.33,yes
+porcelain,P02,SUPPLY  ·  7 °C,9.0,1.35,9.0,yes
+porcelain,P03,CHILLED WATER,14.0,2.0,13.33,yes
+porcelain,P03,RETURN  ·  12 °C,9.0,1.35,9.0,yes
+porcelain,P04,CHILLED WATER,14.0,2.0,13.33,yes
+porcelain,P04,RETURN  ·  12 °C,9.0,1.35,9.0,yes
+porcelain,P05,HOT WATER,14.0,2.0,13.33,yes
+porcelain,P05,SUPPLY  ·  UP TO 55 °C,9.0,1.35,9.0,yes
+porcelain,P06,HOT WATER,14.0,2.0,13.33,yes
+porcelain,P06,SUPPLY  ·  UP TO 55 °C,9.0,1.35,9.0,yes
+porcelain,P07,HOT WATER,14.0,2.0,13.33,yes
+porcelain,P07,RETURN,9.0,1.35,9.0,yes
+porcelain,P08,HOT WATER,14.0,2.0,13.33,yes
+porcelain,P08,RETURN,9.0,1.35,9.0,yes
+porcelain,V01,DRAIN,13.0,1.8,12.0,yes
+porcelain,V02,AIR,9.5,1.3,8.67,yes
+porcelain,V02,VENT,9.5,1.3,8.67,yes
+porcelain,V03,ISOLATION,9.5,1.1,7.33,yes
+porcelain,V03,VALVE,9.5,1.1,7.33,yes
+porcelain,E01,EARTH,4.5,0.675,4.5,yes
+machined_plate,B01,SMART HYDRONIC SYSTEM,6.5,0.9,6.0,yes
+machined_plate,B02,COOLING +,14.0,2.0,13.33,yes
+machined_plate,B02,HOT WATER.,14.0,2.0,13.33,yes
+machined_plate,B02,"At the same time, from one machine.",5.0,0.75,5.0,yes
+machined_plate,B03,Cool air,4.5,0.675,4.5,yes
+machined_plate,B03,down to,3.6,0.54,3.6,yes
+machined_plate,B03,16°C,14.0,1.8,12.0,yes
+machined_plate,B03,Warm air,4.5,0.675,4.5,yes
+machined_plate,B03,up to,3.6,0.54,3.6,yes
+machined_plate,B03,30°C,14.0,1.8,12.0,yes
+machined_plate,B03,Chilled water,4.5,0.675,4.5,yes
+machined_plate,B03,down to,3.6,0.54,3.6,yes
+machined_plate,B03,7°C,14.0,1.8,12.0,yes
+machined_plate,B03,Hot water,4.5,0.675,4.5,yes
+machined_plate,B03,up to,3.6,0.54,3.6,yes
+machined_plate,B03,55°C,14.0,1.8,12.0,yes
+machined_plate,B04,ONLY WATER,8.56,1.2,8.0,yes
+machined_plate,B04,INSIDE YOUR HOME.,8.56,1.2,8.0,yes
+machined_plate,B04,The gas never leaves the machine.,4.5,0.675,4.5,yes
+machined_plate,B05,UP TO,5.0,0.75,5.0,yes
+machined_plate,B05,40%,34,5.0,33.33,yes
+machined_plate,B05,LESS POWER*,8.0,1.2,8.0,yes
+machined_plate,B05,*Than a separate AC and geyser. Savings depend on how much cooling and,3.2,0.48,3.2,yes
+machined_plate,B05,hot water you use together.,3.2,0.48,3.2,yes
+machined_plate,B06,PATENT,9.0,1.35,9.0,yes
+machined_plate,B06,APPLIED,9.0,1.35,9.0,yes
+machined_plate,W01,3-YEAR,18,2.4,16.0,yes
+machined_plate,W01,COMPREHENSIVE WARRANTY*,6.5,0.97,6.47,yes
+machined_plate,W01,ON THE OUTDOOR UNIT,5.0,0.75,5.0,yes
+machined_plate,W01,*Terms and conditions apply.,3.4,0.5,3.33,yes
+machined_plate,W01,+91 98201 12340,3.4,0.5,3.33,yes
+machined_plate,B07,Only water,4.6,0.69,4.6,yes
+machined_plate,B07,inside,4.6,0.69,4.6,yes
+machined_plate,B08,SERVICE & SUPPORT,5.5,0.8,5.33,yes
+machined_plate,B08,+91 98201 12340,7.0,1.05,7.0,yes
+machined_plate,B08,+91 91526 13999,7.0,1.05,7.0,yes
+machined_plate,B08,jivoscs.com,5.5,0.8,5.33,yes
+machined_plate,T01,RATING PLATE,4.5,0.675,4.5,yes
+machined_plate,T01,Model,3.4,0.5,3.33,yes
+machined_plate,T01,TR,3.4,0.5,3.33,yes
+machined_plate,T01,Serial number,3.4,0.5,3.33,yes
+machined_plate,T01,Cooling capacity,3.4,0.5,3.33,yes
+machined_plate,T01,kW,3.4,0.5,3.33,yes
+machined_plate,T01,Hot-water capacity,3.4,0.5,3.33,yes
+machined_plate,T01,kW,3.4,0.5,3.33,yes
+machined_plate,T01,Power input,3.4,0.5,3.33,yes
+machined_plate,T01,kW,3.4,0.5,3.33,yes
+machined_plate,T01,Electrical supply,3.4,0.5,3.33,yes
+machined_plate,T01,V,3.4,0.5,3.33,yes
+machined_plate,T01,ph,3.4,0.5,3.33,yes
+machined_plate,T01,Hz,3.4,0.5,3.33,yes
+machined_plate,T01,Refrigerant  /  charge,3.4,0.5,3.33,yes
+machined_plate,T01,kg,3.4,0.5,3.33,yes
+machined_plate,T01,Max. hot-water temp.,3.4,0.5,3.33,yes
+machined_plate,T01,55 °C,4.5,0.675,4.5,yes
+machined_plate,T01,Month / year of manufacture,3.4,0.5,3.33,yes
+machined_plate,T01,Manufactured by,3.4,0.5,3.33,yes
+machined_plate,T02,DANGER,11.5,1.7,11.33,yes
+machined_plate,T02,खतरा,8.5,1.25,8.33,yes
+machined_plate,T02,Electric shock,7.0,0.8,5.33,yes
+machined_plate,T02,Switch off and lock the main,5.2,0.63,4.2,yes
+machined_plate,T02,supply before opening this,5.2,0.63,4.2,yes
+machined_plate,T02,panel.,5.2,0.63,4.2,yes
+machined_plate,T02,बिजली का झटका लग सकता,5.2,0.63,4.2,yes
+machined_plate,T02,है। खोलने से पहले मेन सप्लाई,5.2,0.63,4.2,yes
+machined_plate,T02,बंद करें।,5.2,0.63,4.2,yes
+machined_plate,T03,WARNING,11.5,1.7,11.33,yes
+machined_plate,T03,चेतावनी,8.5,1.25,8.33,yes
+machined_plate,T03,Moving fan,7.0,0.8,5.33,yes
+machined_plate,T03,It can start without warning.,5.2,0.63,4.2,yes
+machined_plate,T03,Switch off the supply before,5.2,0.63,4.2,yes
+machined_plate,T03,opening.,5.2,0.63,4.2,yes
+machined_plate,T03,घूमता पंखा। खोलने से पहले,5.2,0.63,4.2,yes
+machined_plate,T03,बिजली बंद करें।,5.2,0.63,4.2,yes
+machined_plate,T04,CAUTION,11.5,1.7,11.33,yes
+machined_plate,T04,सावधान,8.5,1.25,8.33,yes
+machined_plate,T04,Hot water,7.0,0.8,5.33,yes
+machined_plate,T04,Up to 55 °C. It can scald.,5.2,0.63,4.2,yes
+machined_plate,T04,"गर्म पानी, 55 °C तक। जल सकते",5.2,0.63,4.2,yes
+machined_plate,T04,हैं।,5.2,0.63,4.2,yes
+machined_plate,T05,CAUTION,11.5,1.7,11.33,yes
+machined_plate,T05,सावधान,8.5,1.25,8.33,yes
+machined_plate,T05,Refrigerant under pressure,5.94,0.8,5.33,yes
+machined_plate,T05,Sealed inside this machine. Only,4.8,0.63,4.2,yes
+machined_plate,T05,trained technicians may open the,4.8,0.63,4.2,yes
+machined_plate,T05,circuit.,4.8,0.63,4.2,yes
+machined_plate,T05,केवल प्रशिक्षित तकनीशियन ही,4.8,0.63,4.2,yes
+machined_plate,T05,खोलें।,4.8,0.63,4.2,yes
+machined_plate,T06,NOTICE,11.5,1.7,11.33,yes
+machined_plate,T06,सूचना,8.5,1.25,8.33,yes
+machined_plate,T06,Keep clear,11.0,1.5,10.0,yes
+machined_plate,T06,Don't block the air flow. Don't stack things on or against the,4.5,0.63,4.2,yes
+machined_plate,T06,machine.,4.5,0.63,4.2,yes
+machined_plate,T06,हवा का रास्ता खुला रखें। मशीन पर या उससे सटाकर सामान न रखें।,4.5,0.63,4.2,yes
+machined_plate,P01,CHILLED WATER,13.66,2.0,13.33,yes
+machined_plate,P01,SUPPLY  ·  7 °C,9.0,1.35,9.0,yes
+machined_plate,P02,CHILLED WATER,13.66,2.0,13.33,yes
+machined_plate,P02,SUPPLY  ·  7 °C,9.0,1.35,9.0,yes
+machined_plate,P03,CHILLED WATER,13.66,2.0,13.33,yes
+machined_plate,P03,RETURN  ·  12 °C,9.0,1.35,9.0,yes
+machined_plate,P04,CHILLED WATER,13.66,2.0,13.33,yes
+machined_plate,P04,RETURN  ·  12 °C,9.0,1.35,9.0,yes
+machined_plate,P05,HOT WATER,14.0,2.0,13.33,yes
+machined_plate,P05,SUPPLY  ·  UP TO 55 °C,9.0,1.35,9.0,yes
+machined_plate,P06,HOT WATER,14.0,2.0,13.33,yes
+machined_plate,P06,SUPPLY  ·  UP TO 55 °C,9.0,1.35,9.0,yes
+machined_plate,P07,HOT WATER,14.0,2.0,13.33,yes
+machined_plate,P07,RETURN,9.0,1.35,9.0,yes
+machined_plate,P08,HOT WATER,14.0,2.0,13.33,yes
+machined_plate,P08,RETURN,9.0,1.35,9.0,yes
+machined_plate,V01,DRAIN,13.0,1.8,12.0,yes
+machined_plate,V02,AIR,9.5,1.3,8.67,yes
+machined_plate,V02,VENT,9.5,1.3,8.67,yes
+machined_plate,V03,ISOLATION,8.4,1.1,7.33,yes
+machined_plate,V03,VALVE,8.4,1.1,7.33,yes
+machined_plate,E01,EARTH,4.5,0.675,4.5,yes
+thermal,B01,SMART HYDRONIC SYSTEM,6.5,0.9,6.0,yes
+thermal,B02,Cooling +,14.0,2.0,13.33,yes
+thermal,B02,hot water.,14.0,2.0,13.33,yes
+thermal,B02,"At the same time, from one machine.",5.0,0.75,5.0,yes
+thermal,B03,Cool air,4.5,0.675,4.5,yes
+thermal,B03,down to,3.6,0.54,3.6,yes
+thermal,B03,16°C,14.0,1.8,12.0,yes
+thermal,B03,Warm air,4.5,0.675,4.5,yes
+thermal,B03,up to,3.6,0.54,3.6,yes
+thermal,B03,30°C,14.0,1.8,12.0,yes
+thermal,B03,Chilled water,4.5,0.675,4.5,yes
+thermal,B03,down to,3.6,0.54,3.6,yes
+thermal,B03,7°C,14.0,1.8,12.0,yes
+thermal,B03,Hot water,4.5,0.675,4.5,yes
+thermal,B03,up to,3.6,0.54,3.6,yes
+thermal,B03,55°C,14.0,1.8,12.0,yes
+thermal,B04,Only water,9.0,1.2,8.0,yes
+thermal,B04,inside your home.,9.0,1.2,8.0,yes
+thermal,B04,The gas never leaves the machine.,4.5,0.675,4.5,yes
+thermal,B05,Up to,5.0,0.75,5.0,yes
+thermal,B05,40%,34,5.0,33.33,yes
+thermal,B05,less power*,8.0,1.2,8.0,yes
+thermal,B05,*Than a separate AC and geyser. Savings depend on how much cooling,3.2,0.48,3.2,yes
+thermal,B05,and hot water you use together.,3.2,0.48,3.2,yes
+thermal,B06,PATENT,9.0,1.35,9.0,yes
+thermal,B06,APPLIED,9.0,1.35,9.0,yes
+thermal,W01,3-YEAR,18,2.4,16.0,yes
+thermal,W01,Comprehensive warranty*,6.5,0.97,6.47,yes
+thermal,W01,on the outdoor unit,5.0,0.75,5.0,yes
+thermal,W01,*Terms and conditions apply.,3.4,0.5,3.33,yes
+thermal,W01,+91 98201 12340,3.4,0.5,3.33,yes
+thermal,B07,Only water,4.6,0.69,4.6,yes
+thermal,B07,inside,4.6,0.69,4.6,yes
+thermal,B08,Service & support,5.5,0.8,5.33,yes
+thermal,B08,+91 98201 12340,7.0,1.05,7.0,yes
+thermal,B08,+91 91526 13999,7.0,1.05,7.0,yes
+thermal,B08,jivoscs.com,5.5,0.8,5.33,yes
+thermal,T01,RATING PLATE,4.5,0.675,4.5,yes
+thermal,T01,Model,3.4,0.5,3.33,yes
+thermal,T01,TR,3.4,0.5,3.33,yes
+thermal,T01,Serial number,3.4,0.5,3.33,yes
+thermal,T01,Cooling capacity,3.4,0.5,3.33,yes
+thermal,T01,kW,3.4,0.5,3.33,yes
+thermal,T01,Hot-water capacity,3.4,0.5,3.33,yes
+thermal,T01,kW,3.4,0.5,3.33,yes
+thermal,T01,Power input,3.4,0.5,3.33,yes
+thermal,T01,kW,3.4,0.5,3.33,yes
+thermal,T01,Electrical supply,3.4,0.5,3.33,yes
+thermal,T01,V,3.4,0.5,3.33,yes
+thermal,T01,ph,3.4,0.5,3.33,yes
+thermal,T01,Hz,3.4,0.5,3.33,yes
+thermal,T01,Refrigerant  /  charge,3.4,0.5,3.33,yes
+thermal,T01,kg,3.4,0.5,3.33,yes
+thermal,T01,Max. hot-water temp.,3.4,0.5,3.33,yes
+thermal,T01,55 °C,4.5,0.675,4.5,yes
+thermal,T01,Month / year of manufacture,3.4,0.5,3.33,yes
+thermal,T01,Manufactured by,3.4,0.5,3.33,yes
+thermal,T02,DANGER,11.5,1.7,11.33,yes
+thermal,T02,खतरा,8.5,1.25,8.33,yes
+thermal,T02,Electric shock,7.0,0.8,5.33,yes
+thermal,T02,Switch off and lock the main,5.2,0.63,4.2,yes
+thermal,T02,supply before opening this,5.2,0.63,4.2,yes
+thermal,T02,panel.,5.2,0.63,4.2,yes
+thermal,T02,बिजली का झटका लग सकता,5.2,0.63,4.2,yes
+thermal,T02,है। खोलने से पहले मेन सप्लाई,5.2,0.63,4.2,yes
+thermal,T02,बंद करें।,5.2,0.63,4.2,yes
+thermal,T03,WARNING,11.5,1.7,11.33,yes
+thermal,T03,चेतावनी,8.5,1.25,8.33,yes
+thermal,T03,Moving fan,7.0,0.8,5.33,yes
+thermal,T03,It can start without warning.,5.2,0.63,4.2,yes
+thermal,T03,Switch off the supply before,5.2,0.63,4.2,yes
+thermal,T03,opening.,5.2,0.63,4.2,yes
+thermal,T03,घूमता पंखा। खोलने से पहले,5.2,0.63,4.2,yes
+thermal,T03,बिजली बंद करें।,5.2,0.63,4.2,yes
+thermal,T04,CAUTION,11.5,1.7,11.33,yes
+thermal,T04,सावधान,8.5,1.25,8.33,yes
+thermal,T04,Hot water,7.0,0.8,5.33,yes
+thermal,T04,Up to 55 °C. It can scald.,5.2,0.63,4.2,yes
+thermal,T04,"गर्म पानी, 55 °C तक। जल सकते",5.2,0.63,4.2,yes
+thermal,T04,हैं।,5.2,0.63,4.2,yes
+thermal,T05,CAUTION,11.5,1.7,11.33,yes
+thermal,T05,सावधान,8.5,1.25,8.33,yes
+thermal,T05,Refrigerant under pressure,5.96,0.8,5.33,yes
+thermal,T05,Sealed inside this machine. Only,4.8,0.63,4.2,yes
+thermal,T05,trained technicians may open the,4.8,0.63,4.2,yes
+thermal,T05,circuit.,4.8,0.63,4.2,yes
+thermal,T05,केवल प्रशिक्षित तकनीशियन ही,4.8,0.63,4.2,yes
+thermal,T05,खोलें।,4.8,0.63,4.2,yes
+thermal,T06,NOTICE,11.5,1.7,11.33,yes
+thermal,T06,सूचना,8.5,1.25,8.33,yes
+thermal,T06,Keep clear,11.0,1.5,10.0,yes
+thermal,T06,Don't block the air flow. Don't stack things on or against the,4.5,0.63,4.2,yes
+thermal,T06,machine.,4.5,0.63,4.2,yes
+thermal,T06,हवा का रास्ता खुला रखें। मशीन पर या उससे सटाकर सामान न रखें।,4.5,0.63,4.2,yes
+thermal,P01,CHILLED WATER,14.0,2.0,13.33,yes
+thermal,P01,SUPPLY  ·  7 °C,9.0,1.35,9.0,yes
+thermal,P02,CHILLED WATER,14.0,2.0,13.33,yes
+thermal,P02,SUPPLY  ·  7 °C,9.0,1.35,9.0,yes
+thermal,P03,CHILLED WATER,14.0,2.0,13.33,yes
+thermal,P03,RETURN  ·  12 °C,9.0,1.35,9.0,yes
+thermal,P04,CHILLED WATER,14.0,2.0,13.33,yes
+thermal,P04,RETURN  ·  12 °C,9.0,1.35,9.0,yes
+thermal,P05,HOT WATER,14.0,2.0,13.33,yes
+thermal,P05,SUPPLY  ·  UP TO 55 °C,9.0,1.35,9.0,yes
+thermal,P06,HOT WATER,14.0,2.0,13.33,yes
+thermal,P06,SUPPLY  ·  UP TO 55 °C,9.0,1.35,9.0,yes
+thermal,P07,HOT WATER,14.0,2.0,13.33,yes
+thermal,P07,RETURN,9.0,1.35,9.0,yes
+thermal,P08,HOT WATER,14.0,2.0,13.33,yes
+thermal,P08,RETURN,9.0,1.35,9.0,yes
+thermal,V01,DRAIN,13.0,1.8,12.0,yes
+thermal,V02,AIR,9.5,1.3,8.67,yes
+thermal,V02,VENT,9.5,1.3,8.67,yes
+thermal,V03,ISOLATION,9.5,1.1,7.33,yes
+thermal,V03,VALVE,9.5,1.1,7.33,yes
+thermal,E01,EARTH,4.5,0.675,4.5,yes
+signal,B01,SMART HYDRONIC SYSTEM,6.5,0.9,6.0,yes
+signal,B02,COOLING +,14.0,2.0,13.33,yes
+signal,B02,HOT WATER.,14.0,2.0,13.33,yes
+signal,B02,"At the same time, from one machine.",5.0,0.75,5.0,yes
+signal,B03,Cool air,4.5,0.675,4.5,yes
+signal,B03,down to,3.6,0.54,3.6,yes
+signal,B03,16°C,14.0,1.8,12.0,yes
+signal,B03,Warm air,4.5,0.675,4.5,yes
+signal,B03,up to,3.6,0.54,3.6,yes
+signal,B03,30°C,14.0,1.8,12.0,yes
+signal,B03,Chilled water,4.5,0.675,4.5,yes
+signal,B03,down to,3.6,0.54,3.6,yes
+signal,B03,7°C,14.0,1.8,12.0,yes
+signal,B03,Hot water,4.5,0.675,4.5,yes
+signal,B03,up to,3.6,0.54,3.6,yes
+signal,B03,55°C,14.0,1.8,12.0,yes
+signal,B04,ONLY WATER,9.0,1.2,8.0,yes
+signal,B04,INSIDE YOUR HOME.,9.0,1.2,8.0,yes
+signal,B04,The gas never leaves the machine.,4.5,0.675,4.5,yes
+signal,B05,UP TO,5.0,0.75,5.0,yes
+signal,B05,40%,34,5.0,33.33,yes
+signal,B05,LESS POWER*,8.0,1.2,8.0,yes
+signal,B05,*Than a separate AC and geyser. Savings depend on how much cooling,3.2,0.48,3.2,yes
+signal,B05,and hot water you use together.,3.2,0.48,3.2,yes
+signal,B06,PATENT,9.0,1.35,9.0,yes
+signal,B06,APPLIED,9.0,1.35,9.0,yes
+signal,W01,3-YEAR,18,2.4,16.0,yes
+signal,W01,COMPREHENSIVE WARRANTY*,6.5,0.97,6.47,yes
+signal,W01,ON THE OUTDOOR UNIT,5.0,0.75,5.0,yes
+signal,W01,*Terms and conditions apply.,3.4,0.5,3.33,yes
+signal,W01,+91 98201 12340,3.4,0.5,3.33,yes
+signal,B07,Only water,4.6,0.69,4.6,yes
+signal,B07,inside,4.6,0.69,4.6,yes
+signal,B08,SERVICE & SUPPORT,5.5,0.8,5.33,yes
+signal,B08,+91 98201 12340,7.0,1.05,7.0,yes
+signal,B08,+91 91526 13999,7.0,1.05,7.0,yes
+signal,B08,jivoscs.com,5.5,0.8,5.33,yes
+signal,T01,RATING PLATE,4.5,0.675,4.5,yes
+signal,T01,Model,3.4,0.5,3.33,yes
+signal,T01,TR,3.4,0.5,3.33,yes
+signal,T01,Serial number,3.4,0.5,3.33,yes
+signal,T01,Cooling capacity,3.4,0.5,3.33,yes
+signal,T01,kW,3.4,0.5,3.33,yes
+signal,T01,Hot-water capacity,3.4,0.5,3.33,yes
+signal,T01,kW,3.4,0.5,3.33,yes
+signal,T01,Power input,3.4,0.5,3.33,yes
+signal,T01,kW,3.4,0.5,3.33,yes
+signal,T01,Electrical supply,3.4,0.5,3.33,yes
+signal,T01,V,3.4,0.5,3.33,yes
+signal,T01,ph,3.4,0.5,3.33,yes
+signal,T01,Hz,3.4,0.5,3.33,yes
+signal,T01,Refrigerant  /  charge,3.4,0.5,3.33,yes
+signal,T01,kg,3.4,0.5,3.33,yes
+signal,T01,Max. hot-water temp.,3.4,0.5,3.33,yes
+signal,T01,55 °C,4.5,0.675,4.5,yes
+signal,T01,Month / year of manufacture,3.4,0.5,3.33,yes
+signal,T01,Manufactured by,3.4,0.5,3.33,yes
+signal,T02,DANGER,11.5,1.7,11.33,yes
+signal,T02,खतरा,8.5,1.25,8.33,yes
+signal,T02,Electric shock,7.0,0.8,5.33,yes
+signal,T02,Switch off and lock the main,5.2,0.63,4.2,yes
+signal,T02,supply before opening this,5.2,0.63,4.2,yes
+signal,T02,panel.,5.2,0.63,4.2,yes
+signal,T02,बिजली का झटका लग सकता,5.2,0.63,4.2,yes
+signal,T02,है। खोलने से पहले मेन सप्लाई,5.2,0.63,4.2,yes
+signal,T02,बंद करें।,5.2,0.63,4.2,yes
+signal,T03,WARNING,11.5,1.7,11.33,yes
+signal,T03,चेतावनी,8.5,1.25,8.33,yes
+signal,T03,Moving fan,7.0,0.8,5.33,yes
+signal,T03,It can start without warning.,5.2,0.63,4.2,yes
+signal,T03,Switch off the supply before,5.2,0.63,4.2,yes
+signal,T03,opening.,5.2,0.63,4.2,yes
+signal,T03,घूमता पंखा। खोलने से पहले,5.2,0.63,4.2,yes
+signal,T03,बिजली बंद करें।,5.2,0.63,4.2,yes
+signal,T04,CAUTION,11.5,1.7,11.33,yes
+signal,T04,सावधान,8.5,1.25,8.33,yes
+signal,T04,Hot water,7.0,0.8,5.33,yes
+signal,T04,Up to 55 °C. It can scald.,5.2,0.63,4.2,yes
+signal,T04,"गर्म पानी, 55 °C तक। जल",5.2,0.63,4.2,yes
+signal,T04,सकते हैं।,5.2,0.63,4.2,yes
+signal,T05,CAUTION,11.5,1.7,11.33,yes
+signal,T05,सावधान,8.5,1.25,8.33,yes
+signal,T05,Refrigerant under pressure,5.87,0.8,5.33,yes
+signal,T05,Sealed inside this machine. Only,4.8,0.63,4.2,yes
+signal,T05,trained technicians may open the,4.8,0.63,4.2,yes
+signal,T05,circuit.,4.8,0.63,4.2,yes
+signal,T05,केवल प्रशिक्षित तकनीशियन ही,4.8,0.63,4.2,yes
+signal,T05,खोलें।,4.8,0.63,4.2,yes
+signal,T06,NOTICE,11.5,1.7,11.33,yes
+signal,T06,सूचना,8.5,1.25,8.33,yes
+signal,T06,Keep clear,11.0,1.5,10.0,yes
+signal,T06,Don't block the air flow. Don't stack things on or against the,4.5,0.63,4.2,yes
+signal,T06,machine.,4.5,0.63,4.2,yes
+signal,T06,हवा का रास्ता खुला रखें। मशीन पर या उससे सटाकर सामान न रखें।,4.5,0.63,4.2,yes
+signal,P01,CHILLED WATER,14.0,2.0,13.33,yes
+signal,P01,SUPPLY  ·  7 °C,9.0,1.35,9.0,yes
+signal,P02,CHILLED WATER,14.0,2.0,13.33,yes
+signal,P02,SUPPLY  ·  7 °C,9.0,1.35,9.0,yes
+signal,P03,CHILLED WATER,14.0,2.0,13.33,yes
+signal,P03,RETURN  ·  12 °C,9.0,1.35,9.0,yes
+signal,P04,CHILLED WATER,14.0,2.0,13.33,yes
+signal,P04,RETURN  ·  12 °C,9.0,1.35,9.0,yes
+signal,P05,HOT WATER,14.0,2.0,13.33,yes
+signal,P05,SUPPLY  ·  UP TO 55 °C,9.0,1.35,9.0,yes
+signal,P06,HOT WATER,14.0,2.0,13.33,yes
+signal,P06,SUPPLY  ·  UP TO 55 °C,9.0,1.35,9.0,yes
+signal,P07,HOT WATER,14.0,2.0,13.33,yes
+signal,P07,RETURN,9.0,1.35,9.0,yes
+signal,P08,HOT WATER,14.0,2.0,13.33,yes
+signal,P08,RETURN,9.0,1.35,9.0,yes
+signal,V01,DRAIN,13.0,1.8,12.0,yes
+signal,V02,AIR,9.5,1.3,8.67,yes
+signal,V02,VENT,9.5,1.3,8.67,yes
+signal,V03,ISOLATION,9.5,1.1,7.33,yes
+signal,V03,VALVE,9.5,1.1,7.33,yes
+signal,E01,EARTH,4.5,0.675,4.5,yes
+terracotta,B01,SMART HYDRONIC SYSTEM,6.5,0.9,6.0,yes
+terracotta,B02,Cooling +,14.0,2.0,13.33,yes
+terracotta,B02,hot water.,14.0,2.0,13.33,yes
+terracotta,B02,"At the same time, from one machine.",5.0,0.75,5.0,yes
+terracotta,B02,"ठंडक और गर्म पानी, एक ही मशीन से।",5.0,0.75,5.0,yes
+terracotta,B03,Cool air,4.5,0.675,4.5,yes
+terracotta,B03,down to,3.6,0.54,3.6,yes
+terracotta,B03,16°C,14.0,1.8,12.0,yes
+terracotta,B03,Warm air,4.5,0.675,4.5,yes
+terracotta,B03,up to,3.6,0.54,3.6,yes
+terracotta,B03,30°C,14.0,1.8,12.0,yes
+terracotta,B03,Chilled water,4.5,0.675,4.5,yes
+terracotta,B03,down to,3.6,0.54,3.6,yes
+terracotta,B03,7°C,14.0,1.8,12.0,yes
+terracotta,B03,Hot water,4.5,0.675,4.5,yes
+terracotta,B03,up to,3.6,0.54,3.6,yes
+terracotta,B03,55°C,14.0,1.8,12.0,yes
+terracotta,B04,Only water inside your home.,8.06,1.2,8.0,yes
+terracotta,B04,The gas never leaves the machine.,4.5,0.675,4.5,yes
+terracotta,B04,घर के अंदर सिर्फ़ पानी।,4.5,0.675,4.5,yes
+terracotta,B05,Up to,5.0,0.75,5.0,yes
+terracotta,B05,40%,34,5.0,33.33,yes
+terracotta,B05,less power*,8.0,1.2,8.0,yes
+terracotta,B05,*Than a separate AC and geyser. Savings depend on how much cooling,3.2,0.48,3.2,yes
+terracotta,B05,and hot water you use together.,3.2,0.48,3.2,yes
+terracotta,B06,PATENT,9.0,1.35,9.0,yes
+terracotta,B06,APPLIED,9.0,1.35,9.0,yes
+terracotta,W01,3-YEAR,16.5,2.4,16.0,yes
+terracotta,W01,Comprehensive warranty*,6.5,0.97,6.47,yes
+terracotta,W01,on the outdoor unit,5.0,0.75,5.0,yes
+terracotta,W01,3 साल की कॉम्प्रिहेंसिव वारंटी,4.5,0.675,4.5,yes
+terracotta,W01,*Terms and conditions apply.  +91 98201 12340,3.4,0.5,3.33,yes
+terracotta,B07,Only water,4.6,0.69,4.6,yes
+terracotta,B07,inside,4.6,0.69,4.6,yes
+terracotta,B08,Service & support,5.5,0.8,5.33,yes
+terracotta,B08,+91 98201 12340,7.0,1.05,7.0,yes
+terracotta,B08,+91 91526 13999,7.0,1.05,7.0,yes
+terracotta,B08,jivoscs.com,5.5,0.8,5.33,yes
+terracotta,T01,RATING PLATE,4.5,0.675,4.5,yes
+terracotta,T01,Model,3.4,0.5,3.33,yes
+terracotta,T01,TR,3.4,0.5,3.33,yes
+terracotta,T01,Serial number,3.4,0.5,3.33,yes
+terracotta,T01,Cooling capacity,3.4,0.5,3.33,yes
+terracotta,T01,kW,3.4,0.5,3.33,yes
+terracotta,T01,Hot-water capacity,3.4,0.5,3.33,yes
+terracotta,T01,kW,3.4,0.5,3.33,yes
+terracotta,T01,Power input,3.4,0.5,3.33,yes
+terracotta,T01,kW,3.4,0.5,3.33,yes
+terracotta,T01,Electrical supply,3.4,0.5,3.33,yes
+terracotta,T01,V,3.4,0.5,3.33,yes
+terracotta,T01,ph,3.4,0.5,3.33,yes
+terracotta,T01,Hz,3.4,0.5,3.33,yes
+terracotta,T01,Refrigerant  /  charge,3.4,0.5,3.33,yes
+terracotta,T01,kg,3.4,0.5,3.33,yes
+terracotta,T01,Max. hot-water temp.,3.4,0.5,3.33,yes
+terracotta,T01,55 °C,4.5,0.675,4.5,yes
+terracotta,T01,Month / year of manufacture,3.4,0.5,3.33,yes
+terracotta,T01,Manufactured by,3.4,0.5,3.33,yes
+terracotta,T02,DANGER,11.5,1.7,11.33,yes
+terracotta,T02,खतरा,8.5,1.25,8.33,yes
+terracotta,T02,Electric shock,7.0,0.8,5.33,yes
+terracotta,T02,Switch off and lock the main,5.2,0.63,4.2,yes
+terracotta,T02,supply before opening this,5.2,0.63,4.2,yes
+terracotta,T02,panel.,5.2,0.63,4.2,yes
+terracotta,T02,बिजली का झटका लग सकता,5.2,0.63,4.2,yes
+terracotta,T02,है। खोलने से पहले मेन सप्लाई,5.2,0.63,4.2,yes
+terracotta,T02,बंद करें।,5.2,0.63,4.2,yes
+terracotta,T03,WARNING,11.5,1.7,11.33,yes
+terracotta,T03,चेतावनी,8.5,1.25,8.33,yes
+terracotta,T03,Moving fan,7.0,0.8,5.33,yes
+terracotta,T03,It can start without warning.,5.2,0.63,4.2,yes
+terracotta,T03,Switch off the supply before,5.2,0.63,4.2,yes
+terracotta,T03,opening.,5.2,0.63,4.2,yes
+terracotta,T03,घूमता पंखा। खोलने से पहले,5.2,0.63,4.2,yes
+terracotta,T03,बिजली बंद करें।,5.2,0.63,4.2,yes
+terracotta,T04,CAUTION,11.5,1.7,11.33,yes
+terracotta,T04,सावधान,8.5,1.25,8.33,yes
+terracotta,T04,Hot water,7.0,0.8,5.33,yes
+terracotta,T04,Up to 55 °C. It can scald.,5.2,0.63,4.2,yes
+terracotta,T04,"गर्म पानी, 55 °C तक। जल सकते",5.2,0.63,4.2,yes
+terracotta,T04,हैं।,5.2,0.63,4.2,yes
+terracotta,T05,CAUTION,11.5,1.7,11.33,yes
+terracotta,T05,सावधान,8.5,1.25,8.33,yes
+terracotta,T05,Refrigerant under pressure,5.68,0.8,5.33,yes
+terracotta,T05,Sealed inside this machine. Only,4.8,0.63,4.2,yes
+terracotta,T05,trained technicians may open the,4.8,0.63,4.2,yes
+terracotta,T05,circuit.,4.8,0.63,4.2,yes
+terracotta,T05,केवल प्रशिक्षित तकनीशियन ही खोलें।,4.8,0.63,4.2,yes
+terracotta,T06,NOTICE,11.5,1.7,11.33,yes
+terracotta,T06,सूचना,8.5,1.25,8.33,yes
+terracotta,T06,Keep clear,11.0,1.5,10.0,yes
+terracotta,T06,Don't block the air flow. Don't stack things on or against the,4.8,0.63,4.2,yes
+terracotta,T06,machine.,4.8,0.63,4.2,yes
+terracotta,T06,हवा का रास्ता खुला रखें। मशीन पर या उससे सटाकर सामान न रखें।,4.8,0.63,4.2,yes
+terracotta,P01,CHILLED WATER,14.0,2.0,13.33,yes
+terracotta,P01,SUPPLY  ·  7 °C,9.0,1.35,9.0,yes
+terracotta,P02,CHILLED WATER,14.0,2.0,13.33,yes
+terracotta,P02,SUPPLY  ·  7 °C,9.0,1.35,9.0,yes
+terracotta,P03,CHILLED WATER,14.0,2.0,13.33,yes
+terracotta,P03,RETURN  ·  12 °C,9.0,1.35,9.0,yes
+terracotta,P04,CHILLED WATER,14.0,2.0,13.33,yes
+terracotta,P04,RETURN  ·  12 °C,9.0,1.35,9.0,yes
+terracotta,P05,HOT WATER,14.0,2.0,13.33,yes
+terracotta,P05,SUPPLY  ·  UP TO 55 °C,9.0,1.35,9.0,yes
+terracotta,P06,HOT WATER,14.0,2.0,13.33,yes
+terracotta,P06,SUPPLY  ·  UP TO 55 °C,9.0,1.35,9.0,yes
+terracotta,P07,HOT WATER,14.0,2.0,13.33,yes
+terracotta,P07,RETURN,9.0,1.35,9.0,yes
+terracotta,P08,HOT WATER,14.0,2.0,13.33,yes
+terracotta,P08,RETURN,9.0,1.35,9.0,yes
+terracotta,V01,DRAIN,13.0,1.8,12.0,yes
+terracotta,V02,AIR,9.5,1.3,8.67,yes
+terracotta,V02,VENT,9.5,1.3,8.67,yes
+terracotta,V03,ISOLATION,9.5,1.1,7.33,yes
+terracotta,V03,VALVE,9.5,1.1,7.33,yes
+terracotta,E01,EARTH,4.5,0.675,4.5,yes
+instrument,B01,SMART HYDRONIC SYSTEM,6.5,0.9,6.0,yes
+instrument,B02,COOLING +,14.0,2.0,13.33,yes
+instrument,B02,HOT WATER.,14.0,2.0,13.33,yes
+instrument,B02,"At the same time, from one machine.",5.0,0.75,5.0,yes
+instrument,B03,Cool air,4.5,0.675,4.5,yes
+instrument,B03,down to,3.6,0.54,3.6,yes
+instrument,B03,16°C,14.0,1.8,12.0,yes
+instrument,B03,Warm air,4.5,0.675,4.5,yes
+instrument,B03,up to,3.6,0.54,3.6,yes
+instrument,B03,30°C,14.0,1.8,12.0,yes
+instrument,B03,Chilled water,4.5,0.675,4.5,yes
+instrument,B03,down to,3.6,0.54,3.6,yes
+instrument,B03,7°C,14.0,1.8,12.0,yes
+instrument,B03,Hot water,4.5,0.675,4.5,yes
+instrument,B03,up to,3.6,0.54,3.6,yes
+instrument,B03,55°C,14.0,1.8,12.0,yes
+instrument,B04,ONLY WATER,9.0,1.2,8.0,yes
+instrument,B04,INSIDE YOUR HOME.,9.0,1.2,8.0,yes
+instrument,B04,The gas never leaves the machine.,4.5,0.675,4.5,yes
+instrument,B05,UP TO,5.0,0.75,5.0,yes
+instrument,B05,40%,34,5.0,33.33,yes
+instrument,B05,LESS POWER*,8.0,1.2,8.0,yes
+instrument,B05,*Than a separate AC and geyser. Savings depend on how much cooling and,3.2,0.48,3.2,yes
+instrument,B05,hot water you use together.,3.2,0.48,3.2,yes
+instrument,B06,PATENT,9.0,1.35,9.0,yes
+instrument,B06,APPLIED,9.0,1.35,9.0,yes
+instrument,W01,3-YEAR,18,2.4,16.0,yes
+instrument,W01,COMPREHENSIVE WARRANTY*,6.5,0.97,6.47,yes
+instrument,W01,ON THE OUTDOOR UNIT,5.0,0.75,5.0,yes
+instrument,W01,*Terms and conditions apply.,3.4,0.5,3.33,yes
+instrument,W01,+91 98201 12340,3.4,0.5,3.33,yes
+instrument,B07,Only water,4.6,0.69,4.6,yes
+instrument,B07,inside,4.6,0.69,4.6,yes
+instrument,B08,SERVICE & SUPPORT,5.5,0.8,5.33,yes
+instrument,B08,+91 98201 12340,7.0,1.05,7.0,yes
+instrument,B08,+91 91526 13999,7.0,1.05,7.0,yes
+instrument,B08,jivoscs.com,5.5,0.8,5.33,yes
+instrument,T01,RATING PLATE,4.5,0.675,4.5,yes
+instrument,T01,Model,3.4,0.5,3.33,yes
+instrument,T01,TR,3.4,0.5,3.33,yes
+instrument,T01,Serial number,3.4,0.5,3.33,yes
+instrument,T01,Cooling capacity,3.4,0.5,3.33,yes
+instrument,T01,kW,3.4,0.5,3.33,yes
+instrument,T01,Hot-water capacity,3.4,0.5,3.33,yes
+instrument,T01,kW,3.4,0.5,3.33,yes
+instrument,T01,Power input,3.4,0.5,3.33,yes
+instrument,T01,kW,3.4,0.5,3.33,yes
+instrument,T01,Electrical supply,3.4,0.5,3.33,yes
+instrument,T01,V,3.4,0.5,3.33,yes
+instrument,T01,ph,3.4,0.5,3.33,yes
+instrument,T01,Hz,3.4,0.5,3.33,yes
+instrument,T01,Refrigerant  /  charge,3.4,0.5,3.33,yes
+instrument,T01,kg,3.4,0.5,3.33,yes
+instrument,T01,Max. hot-water temp.,3.4,0.5,3.33,yes
+instrument,T01,55 °C,4.5,0.675,4.5,yes
+instrument,T01,Month / year of manufacture,3.4,0.5,3.33,yes
+instrument,T01,Manufactured by,3.4,0.5,3.33,yes
+instrument,T02,DANGER,11.5,1.7,11.33,yes
+instrument,T02,खतरा,8.5,1.25,8.33,yes
+instrument,T02,Electric shock,7.0,0.8,5.33,yes
+instrument,T02,Switch off and lock the main,5.2,0.63,4.2,yes
+instrument,T02,supply before opening this,5.2,0.63,4.2,yes
+instrument,T02,panel.,5.2,0.63,4.2,yes
+instrument,T02,बिजली का झटका लग सकता,5.2,0.63,4.2,yes
+instrument,T02,है। खोलने से पहले मेन सप्लाई,5.2,0.63,4.2,yes
+instrument,T02,बंद करें।,5.2,0.63,4.2,yes
+instrument,T03,WARNING,11.5,1.7,11.33,yes
+instrument,T03,चेतावनी,8.5,1.25,8.33,yes
+instrument,T03,Moving fan,7.0,0.8,5.33,yes
+instrument,T03,It can start without warning.,5.2,0.63,4.2,yes
+instrument,T03,Switch off the supply before,5.2,0.63,4.2,yes
+instrument,T03,opening.,5.2,0.63,4.2,yes
+instrument,T03,घूमता पंखा। खोलने से पहले,5.2,0.63,4.2,yes
+instrument,T03,बिजली बंद करें।,5.2,0.63,4.2,yes
+instrument,T04,CAUTION,11.5,1.7,11.33,yes
+instrument,T04,सावधान,8.5,1.25,8.33,yes
+instrument,T04,Hot water,7.0,0.8,5.33,yes
+instrument,T04,Up to 55 °C. It can scald.,5.2,0.63,4.2,yes
+instrument,T04,"गर्म पानी, 55 °C तक। जल सकते",5.2,0.63,4.2,yes
+instrument,T04,हैं।,5.2,0.63,4.2,yes
+instrument,T05,CAUTION,11.5,1.7,11.33,yes
+instrument,T05,सावधान,8.5,1.25,8.33,yes
+instrument,T05,Refrigerant under pressure,5.94,0.8,5.33,yes
+instrument,T05,Sealed inside this machine. Only,4.8,0.63,4.2,yes
+instrument,T05,trained technicians may open the,4.8,0.63,4.2,yes
+instrument,T05,circuit.,4.8,0.63,4.2,yes
+instrument,T05,केवल प्रशिक्षित तकनीशियन ही,4.8,0.63,4.2,yes
+instrument,T05,खोलें।,4.8,0.63,4.2,yes
+instrument,T06,NOTICE,11.5,1.7,11.33,yes
+instrument,T06,सूचना,8.5,1.25,8.33,yes
+instrument,T06,Keep clear,11.0,1.5,10.0,yes
+instrument,T06,Don't block the air flow. Don't stack things on or against the,4.5,0.63,4.2,yes
+instrument,T06,machine.,4.5,0.63,4.2,yes
+instrument,T06,हवा का रास्ता खुला रखें। मशीन पर या उससे सटाकर सामान न रखें।,4.5,0.63,4.2,yes
+instrument,P01,CHILLED WATER,14.0,2.0,13.33,yes
+instrument,P01,SUPPLY  ·  7 °C,9.0,1.35,9.0,yes
+instrument,P02,CHILLED WATER,14.0,2.0,13.33,yes
+instrument,P02,SUPPLY  ·  7 °C,9.0,1.35,9.0,yes
+instrument,P03,CHILLED WATER,14.0,2.0,13.33,yes
+instrument,P03,RETURN  ·  12 °C,9.0,1.35,9.0,yes
+instrument,P04,CHILLED WATER,14.0,2.0,13.33,yes
+instrument,P04,RETURN  ·  12 °C,9.0,1.35,9.0,yes
+instrument,P05,HOT WATER,14.0,2.0,13.33,yes
+instrument,P05,SUPPLY  ·  UP TO 55 °C,9.0,1.35,9.0,yes
+instrument,P06,HOT WATER,14.0,2.0,13.33,yes
+instrument,P06,SUPPLY  ·  UP TO 55 °C,9.0,1.35,9.0,yes
+instrument,P07,HOT WATER,14.0,2.0,13.33,yes
+instrument,P07,RETURN,9.0,1.35,9.0,yes
+instrument,P08,HOT WATER,14.0,2.0,13.33,yes
+instrument,P08,RETURN,9.0,1.35,9.0,yes
+instrument,V01,DRAIN,13.0,1.8,12.0,yes
+instrument,V02,AIR,9.5,1.3,8.67,yes
+instrument,V02,VENT,9.5,1.3,8.67,yes
+instrument,V03,ISOLATION,9.5,1.1,7.33,yes
+instrument,V03,VALVE,9.5,1.1,7.33,yes
+instrument,E01,EARTH,4.5,0.675,4.5,yes
+editorial_brutalism,B01,SMART HYDRONIC SYSTEM,6.5,0.9,6.0,yes
+editorial_brutalism,B01,No. 01,6.5,0.9,6.0,yes
+editorial_brutalism,B02,No. 02,4.0,0.6,4.0,yes
+editorial_brutalism,B02,COOLING +,17,2.0,13.33,yes
+editorial_brutalism,B02,HOT WATER.,17,2.0,13.33,yes
+editorial_brutalism,B02,"At the same time, from one machine.",5.0,0.75,5.0,yes
+editorial_brutalism,B03,COOL AIR · DOWN TO,3.6,0.54,3.6,yes
+editorial_brutalism,B03,16°C,24,3.0,20.0,yes
+editorial_brutalism,B03,WARM AIR · UP TO,3.6,0.54,3.6,yes
+editorial_brutalism,B03,30°C,24,3.0,20.0,yes
+editorial_brutalism,B03,CHILLED WATER · DOWN TO,3.6,0.54,3.6,yes
+editorial_brutalism,B03,7°C,24,3.0,20.0,yes
+editorial_brutalism,B03,HOT WATER · UP TO,3.6,0.54,3.6,yes
+editorial_brutalism,B03,55°C,24,3.0,20.0,yes
+editorial_brutalism,B04,ONLY WATER,9.0,1.2,8.0,yes
+editorial_brutalism,B04,INSIDE YOUR HOME.,9.0,1.2,8.0,yes
+editorial_brutalism,B04,The gas never leaves the machine.,4.5,0.675,4.5,yes
+editorial_brutalism,B05,UP TO,5.0,0.75,5.0,yes
+editorial_brutalism,B05,40%,38.6,5.0,33.33,yes
+editorial_brutalism,B05,LESS POWER*,8.0,1.2,8.0,yes
+editorial_brutalism,B05,*Than a separate AC and geyser. Savings depend on how much cooling,3.2,0.48,3.2,yes
+editorial_brutalism,B05,and hot water you use together.,3.2,0.48,3.2,yes
+editorial_brutalism,B06,PATENT,9.0,1.35,9.0,yes
+editorial_brutalism,B06,APPLIED,9.0,1.35,9.0,yes
+editorial_brutalism,W01,3-YEAR,20,2.4,16.0,yes
+editorial_brutalism,W01,COMPREHENSIVE,6.5,0.97,6.47,yes
+editorial_brutalism,W01,WARRANTY*,6.5,0.97,6.47,yes
+editorial_brutalism,W01,ON THE OUTDOOR UNIT,5.0,0.75,5.0,yes
+editorial_brutalism,W01,*Terms and conditions apply.,3.4,0.5,3.33,yes
+editorial_brutalism,W01,+91 98201 12340,3.4,0.5,3.33,yes
+editorial_brutalism,B07,Only water,4.6,0.69,4.6,yes
+editorial_brutalism,B07,inside,4.6,0.69,4.6,yes
+editorial_brutalism,B08,SERVICE & SUPPORT,5.5,0.8,5.33,yes
+editorial_brutalism,B08,+91 98201 12340,7.0,1.05,7.0,yes
+editorial_brutalism,B08,+91 91526 13999,7.0,1.05,7.0,yes
+editorial_brutalism,B08,jivoscs.com,5.5,0.8,5.33,yes
+editorial_brutalism,T01,RATING PLATE,4.5,0.675,4.5,yes
+editorial_brutalism,T01,Model,3.4,0.5,3.33,yes
+editorial_brutalism,T01,TR,3.4,0.5,3.33,yes
+editorial_brutalism,T01,Serial number,3.4,0.5,3.33,yes
+editorial_brutalism,T01,Cooling capacity,3.4,0.5,3.33,yes
+editorial_brutalism,T01,kW,3.4,0.5,3.33,yes
+editorial_brutalism,T01,Hot-water capacity,3.4,0.5,3.33,yes
+editorial_brutalism,T01,kW,3.4,0.5,3.33,yes
+editorial_brutalism,T01,Power input,3.4,0.5,3.33,yes
+editorial_brutalism,T01,kW,3.4,0.5,3.33,yes
+editorial_brutalism,T01,Electrical supply,3.4,0.5,3.33,yes
+editorial_brutalism,T01,V,3.4,0.5,3.33,yes
+editorial_brutalism,T01,ph,3.4,0.5,3.33,yes
+editorial_brutalism,T01,Hz,3.4,0.5,3.33,yes
+editorial_brutalism,T01,Refrigerant  /  charge,3.4,0.5,3.33,yes
+editorial_brutalism,T01,kg,3.4,0.5,3.33,yes
+editorial_brutalism,T01,Max. hot-water temp.,3.4,0.5,3.33,yes
+editorial_brutalism,T01,55 °C,4.5,0.675,4.5,yes
+editorial_brutalism,T01,Month / year of manufacture,3.4,0.5,3.33,yes
+editorial_brutalism,T01,Manufactured by,3.4,0.5,3.33,yes
+editorial_brutalism,T02,DANGER,11.5,1.7,11.33,yes
+editorial_brutalism,T02,खतरा,8.5,1.25,8.33,yes
+editorial_brutalism,T02,Electric shock,7.0,0.8,5.33,yes
+editorial_brutalism,T02,Switch off and lock the main,5.2,0.63,4.2,yes
+editorial_brutalism,T02,supply before opening this,5.2,0.63,4.2,yes
+editorial_brutalism,T02,panel.,5.2,0.63,4.2,yes
+editorial_brutalism,T02,बिजली का झटका लग सकता,5.2,0.63,4.2,yes
+editorial_brutalism,T02,है। खोलने से पहले मेन सप्लाई,5.2,0.63,4.2,yes
+editorial_brutalism,T02,बंद करें।,5.2,0.63,4.2,yes
+editorial_brutalism,T03,WARNING,11.5,1.7,11.33,yes
+editorial_brutalism,T03,चेतावनी,8.5,1.25,8.33,yes
+editorial_brutalism,T03,Moving fan,7.0,0.8,5.33,yes
+editorial_brutalism,T03,It can start without warning.,5.2,0.63,4.2,yes
+editorial_brutalism,T03,Switch off the supply before,5.2,0.63,4.2,yes
+editorial_brutalism,T03,opening.,5.2,0.63,4.2,yes
+editorial_brutalism,T03,घूमता पंखा। खोलने से पहले,5.2,0.63,4.2,yes
+editorial_brutalism,T03,बिजली बंद करें।,5.2,0.63,4.2,yes
+editorial_brutalism,T04,CAUTION,11.5,1.7,11.33,yes
+editorial_brutalism,T04,सावधान,8.5,1.25,8.33,yes
+editorial_brutalism,T04,Hot water,7.0,0.8,5.33,yes
+editorial_brutalism,T04,Up to 55 °C. It can scald.,5.2,0.63,4.2,yes
+editorial_brutalism,T04,"गर्म पानी, 55 °C तक। जल",5.2,0.63,4.2,yes
+editorial_brutalism,T04,सकते हैं।,5.2,0.63,4.2,yes
+editorial_brutalism,T05,CAUTION,11.5,1.7,11.33,yes
+editorial_brutalism,T05,सावधान,8.5,1.25,8.33,yes
+editorial_brutalism,T05,Refrigerant under pressure,5.87,0.8,5.33,yes
+editorial_brutalism,T05,Sealed inside this machine. Only,4.8,0.63,4.2,yes
+editorial_brutalism,T05,trained technicians may open the,4.8,0.63,4.2,yes
+editorial_brutalism,T05,circuit.,4.8,0.63,4.2,yes
+editorial_brutalism,T05,केवल प्रशिक्षित तकनीशियन ही,4.8,0.63,4.2,yes
+editorial_brutalism,T05,खोलें।,4.8,0.63,4.2,yes
+editorial_brutalism,T06,NOTICE,11.5,1.7,11.33,yes
+editorial_brutalism,T06,सूचना,8.5,1.25,8.33,yes
+editorial_brutalism,T06,Keep clear,11.0,1.5,10.0,yes
+editorial_brutalism,T06,Don't block the air flow. Don't stack things on or against the,4.5,0.63,4.2,yes
+editorial_brutalism,T06,machine.,4.5,0.63,4.2,yes
+editorial_brutalism,T06,हवा का रास्ता खुला रखें। मशीन पर या उससे सटाकर सामान न रखें।,4.5,0.63,4.2,yes
+editorial_brutalism,P01,CHILLED WATER,14.0,2.0,13.33,yes
+editorial_brutalism,P01,SUPPLY  ·  7 °C,9.0,1.35,9.0,yes
+editorial_brutalism,P02,CHILLED WATER,14.0,2.0,13.33,yes
+editorial_brutalism,P02,SUPPLY  ·  7 °C,9.0,1.35,9.0,yes
+editorial_brutalism,P03,CHILLED WATER,14.0,2.0,13.33,yes
+editorial_brutalism,P03,RETURN  ·  12 °C,9.0,1.35,9.0,yes
+editorial_brutalism,P04,CHILLED WATER,14.0,2.0,13.33,yes
+editorial_brutalism,P04,RETURN  ·  12 °C,9.0,1.35,9.0,yes
+editorial_brutalism,P05,HOT WATER,14.0,2.0,13.33,yes
+editorial_brutalism,P05,SUPPLY  ·  UP TO 55 °C,9.0,1.35,9.0,yes
+editorial_brutalism,P06,HOT WATER,14.0,2.0,13.33,yes
+editorial_brutalism,P06,SUPPLY  ·  UP TO 55 °C,9.0,1.35,9.0,yes
+editorial_brutalism,P07,HOT WATER,14.0,2.0,13.33,yes
+editorial_brutalism,P07,RETURN,9.0,1.35,9.0,yes
+editorial_brutalism,P08,HOT WATER,14.0,2.0,13.33,yes
+editorial_brutalism,P08,RETURN,9.0,1.35,9.0,yes
+editorial_brutalism,V01,DRAIN,13.0,1.8,12.0,yes
+editorial_brutalism,V02,AIR,9.5,1.3,8.67,yes
+editorial_brutalism,V02,VENT,9.5,1.3,8.67,yes
+editorial_brutalism,V03,ISOLATION,9.5,1.1,7.33,yes
+editorial_brutalism,V03,VALVE,9.5,1.1,7.33,yes
+editorial_brutalism,E01,EARTH,4.5,0.675,4.5,yes
