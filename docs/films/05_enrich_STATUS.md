@@ -13,3 +13,4 @@
   AVITOR + tank: film/models05/build_avitor.py (bpy 5.2.2 venv at /home/user/bpyenv, install was running), wordmark.png made.
   Next: run build_avitor.py → film/mg/public/models05/{avitor,tank}.glb, check a still; build salon shell (build_salon.py);
   convert .blend assets; optimise all glbs (gltf-transform, Draco off, textures ≤1k webp); then code film/mg/src/f05/.
+- 22:40 UTC: AVITOR + tank modelled (film/models05/out/*.glb, check still docs/films/img/05_avitor_model_v1.png). Next: build_salon.py (shell + stations + cassettes + water heater + shopfront), convert BK .blend → glb, compress all glbs (gltf-transform), then code f05.
