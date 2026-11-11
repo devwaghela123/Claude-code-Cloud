@@ -207,7 +207,7 @@ box("slab", S, -XW / 2 - 0.2, -0.4, 3.6, XW / 2 + 0.2, YD + 0.2, 3.85, CONC(), 0
 for sx in (-1, 1):
     x = sx * XW / 2
     box(f"skirt{sx}", S, x - sx * 0.015, 0, 0, x, YD, 0.09, flat("skirt", (0.85, 0.84, 0.82), 0.4), 0.002)
-    box(f"cove{sx}", S, x - sx * 0.35, 0.3, ZC - 0.12, x - sx * 0.33, YD - 0.3, ZC - 0.02, emission("cove", (1.0, 0.86, 0.68), 9.0), 0)
+    box(f"cove{sx}", S, x - sx * 0.35, 0.3, ZC - 0.12, x - sx * 0.33, YD - 0.3, ZC - 0.02, emission("cove", (1.0, 0.86, 0.68), 5.0), 0)
     box(f"cove_lip{sx}", S, x - sx * 0.4, 0.3, ZC - 0.16, x - sx * 0.33, YD - 0.3, ZC - 0.12, flat("ceiling_white", (0.92, 0.92, 0.91), 0.6), 0.003)
 # the left wall: walnut slats behind 6 stations; the right wall: a green garden wall (wash side) and plaster
 y = 3.0
@@ -217,7 +217,7 @@ while y < 10.0:
 STATIONS = []
 for i in range(5):
     yy = 3.7 + i * 1.3; x0 = -XW / 2 + 0.04
-    cyl(f"mirror_halo{i}", S, 0.47, 0.01, (x0 + 0.012, yy, 1.62), emission("halo", (1.0, 0.9, 0.76), 6.0), "X", 96)
+    cyl(f"mirror_halo{i}", S, 0.47, 0.01, (x0 + 0.012, yy, 1.62), emission("halo", (1.0, 0.9, 0.76), 3.5), "X", 96)
     cyl(f"mirror{i}", S, 0.44, 0.012, (x0 + 0.028, yy, 1.62), MIRROR(), "X", 96)
     box(f"console{i}", S, x0, yy - 0.5, 0.74, x0 + 0.42, yy + 0.5, 0.86, WALNUT(), 0.006)
     box(f"console_edge{i}", S, x0 + 0.42, yy - 0.5, 0.74, x0 + 0.43, yy + 0.5, 0.86, BRASS(), 0.002)
@@ -242,7 +242,7 @@ box("desk_top", S, -3.05, 1.55, 1.05, -1.15, 2.3, 1.09, WALNUT(), 0.004)
 lib("lamp_brass", S, (-2.7, 1.9, 1.09), 0, fit_h=0.42)
 box("logo_wall", S, -3.6, 3.0, 0, -0.6, 3.12, ZC, STONE(), 0.004)
 ENRICH = os.path.join(REPO, "film/brand/enrich/enrich-ink.svg")
-svg_logo(ENRICH, S, 0.62, (-2.1, 2.98, 1.85), emission("logo_glow", (1.0, 0.97, 0.94), 3.5), None)
+svg_logo(ENRICH, S, 0.62, (-2.1, 2.98, 1.85), emission("logo_glow", (1.0, 0.96, 0.92), 1.4), None)
 # waiting: leather sofa, side table, pendants
 lib("leather_sofa", S, (2.6, 1.2, 0), 0, fit_w=2.1)
 lib("side_table", S, (1.2, 1.2, 0), 0, fit_h=0.5)
@@ -275,7 +275,7 @@ for x in (-4.7, -2.7, -0.75, 0.75, 2.7, 4.7): box(f"mull{x}", FR, x - 0.035, -0.
 for sx in (-1, 1): box(f"door{sx}", FR, sx * 0.02, -0.03, 0, sx * 0.72, -0.01, 2.95, GLASS(), 0)
 for sx in (-1, 1): box(f"handle{sx}", FR, sx * 0.06, -0.12, 0.8, sx * 0.095, -0.08, 1.9, BRASS(), 0.006)
 box("fascia", FR, -4.9, -0.45, 3.0, 4.9, 0.0, 3.85, STONE(), 0.01)
-svg_logo(ENRICH, FR, 0.62, (0.0, -0.47, 3.43), emission("sign_glow", (1.0, 0.97, 0.93), 6.0), None)
+svg_logo(ENRICH, FR, 0.62, (0.0, -0.47, 3.43), emission("sign_glow", (1.0, 0.96, 0.92), 2.2), None)
 area("sign_wash", FR, (0, -1.2, 3.9), (0, -0.45, 3.4), 3.0, 60, (1, 0.95, 0.9))
 SH = col("shutter"); z = 0.0
 while z < 2.95:
@@ -368,15 +368,15 @@ def sweep(c, ctr, w=14, d=10, h=6, r=2.5):
     o.location = ctr; return link(o, c)
 sweep(STU, STUDIO)
 SAV = col("studio_avitor")
-glb(AV, SAV, STUDIO + Vector((0.55, 0.3, 0)), math.radians(200))
-glb(TK, SAV, STUDIO + Vector((-0.75, 0.55, 0)), math.radians(200))
+glb(AV, SAV, STUDIO + Vector((0.55, 0.3, 0)), math.radians(20))
+glb(TK, SAV, STUDIO + Vector((-0.75, 0.55, 0)), math.radians(20))
 area("key", STU, STUDIO + Vector((-3.0, -3.5, 3.5)), STUDIO + Vector((0, 0, 0.7)), 3.0, 900, (1, 0.97, 0.93))
 area("fill", STU, STUDIO + Vector((3.5, -2.5, 2.0)), STUDIO + Vector((0, 0, 0.7)), 2.5, 250, (0.92, 0.95, 1.0))
 area("rim", STU, STUDIO + Vector((0.5, 3.5, 3.0)), STUDIO + Vector((0, 0, 1.0)), 2.0, 700, (1, 0.9, 0.8))
 area("top", STU, STUDIO + Vector((0, 0, 5.0)), STUDIO, 4.0, 300, (1, 1, 1))
 anchor("studio_unit", tuple(STUDIO + Vector((0.55, 0.3, 1.45))))
 OLD = col("studio_old")
-lib("ac_outdoor", OLD, STUDIO + Vector((0.8, 0.4, 0)), math.radians(200), fit_w=1.3)
+lib("ac_outdoor", OLD, STUDIO + Vector((0.8, 0.4, 0)), math.radians(20), fit_w=1.3)
 box("heater_board", OLD, STUDIO.x - 1.6, STUDIO.y + 0.8, 0, STUDIO.x - 0.6, STUDIO.y + 0.9, 2.2, PLASTER(), 0.005)
 for k, zz in enumerate((1.0, 1.65)): lib("water_heater", OLD, STUDIO + Vector((-1.1, 0.78, zz)), math.pi, fit_h=0.5)
 PH = col("phone")
@@ -400,7 +400,7 @@ def model(ctr, kind):
             pipe(f"gas_{x}{y}", [tuple(ctr + Vector((1.0, d / 2 + 0.3, 0.4))), tuple(ctr + Vector((1.0, d / 2 - 0.1, 0.4))), tuple(ctr + Vector((1.0, d / 2 - 0.1, 0.99))),
                  tuple(ctr + Vector((x, d / 2 - 0.1, 0.99))), tuple(ctr + Vector((x, y, 0.99)))], "red", 0.012)
     else:
-        glb(AV, PL, ctr + Vector((0.9, d / 2 + 0.6, 0)), math.pi, 0.55); glb(TK, PL, ctr + Vector((0.25, d / 2 + 0.6, 0)), math.pi, 0.55)
+        glb(AV, PL, ctr + Vector((0.9, d / 2 + 0.6, 0)), 0, 0.55); glb(TK, PL, ctr + Vector((0.25, d / 2 + 0.6, 0)), 0, 0.55)
         for (x, y) in ((-0.8, -0.6), (0.8, -0.6), (-0.8, 0.7), (0.8, 0.7)):
             pipe(f"w_{x}{y}", [tuple(ctr + Vector((0.9, d / 2 + 0.35, 0.4))), tuple(ctr + Vector((0.9, d / 2 - 0.1, 0.4))), tuple(ctr + Vector((0.9, d / 2 - 0.1, 1.0))),
                  tuple(ctr + Vector((x, d / 2 - 0.1, 1.0))), tuple(ctr + Vector((x, y, 1.0)))], "blue", 0.014)
@@ -414,7 +414,7 @@ area("pl_key", PL, PLATES + Vector((-4, -6, 7)), PLATES, 5, 1600, (1, 0.97, 0.93
 LINE = Vector((80, 40, 0)); LI = col("lineup")
 sweep(LI, LINE, 20, 10, 6, 3)
 for k, (x, s) in enumerate(((-4.6, 0.55), (-3.2, 0.65), (-1.75, 0.75), (-0.15, 0.85), (1.55, 0.95), (3.35, 1.05), (5.3, 1.15))):
-    glb(AV, LI, LINE + Vector((x, 0, 0)), math.radians(200), s); anchor(f"tr{k}", tuple(LINE + Vector((x, -0.6, 0.0))))
+    glb(AV, LI, LINE + Vector((x, 0, 0)), math.radians(15), s); anchor(f"tr{k}", tuple(LINE + Vector((x, -0.6, 0.0))))
 area("li_key", LI, LINE + Vector((-4, -6, 6)), LINE, 5, 1800, (1, 0.97, 0.93)); area("li_rim", LI, LINE + Vector((2, 4, 4)), LINE + Vector((0, 0, 1)), 4, 900)
 
 # ================================================================== world light: morning sky -> night, keyframed per scene
@@ -437,7 +437,7 @@ def shot(name, t0, t1, cam0, tgt0, cam1, tgt1, lens, sets, state):
 SAL = ["salon", "front", "upper", "street", "yard", "avitor_yard"]
 def sc(n): return SC[n]["start"], SC[n]["end"]
 s0, s1 = sc("open"); shot("open", s0, s1, (5.5, -11.5, 1.55), (0.0, 0.0, 2.6), (2.2, -6.0, 1.5), (0.0, 0.0, 2.4), 32, SAL + ["shutter"], {"shutter_up": at("open", "open") - 0.3, "sky": 1.0, "inside": 1.0})
-s0, s1 = sc("day"); shot("day", s0, s1, (-0.4, 0.4, 1.55), (-1.8, 6.5, 1.2), (0.6, 2.4, 1.5), (-1.6, 8.5, 1.15), 22, SAL, {"sky": 1.0, "inside": 1.0, "cool": 0.7})
+s0, s1 = sc("day"); shot("day", s0, s1, (0.9, -1.2, 1.55), (-2.1, 3.0, 1.55), (1.4, 2.0, 1.5), (-3.2, 8.0, 1.15), 24, SAL, {"sky": 1.0, "inside": 1.0, "cool": 0.7})
 s0, s1 = sc("oldway"); b = at("oldway", "water", 0.2, 2)
 shot("oldway_a", s0, b - 0.15, (6.5, YD + 6.5, 1.6), (1.6, YD + 2.0, 0.9), (5.0, YD + 5.0, 1.5), (2.0, YD + 2.0, 0.9), 30, SAL + ["old_odu"], {"sky": 1.0, "haze": 1.0})
 shot("oldway_b", b - 0.15, s1, (1.6, 6.6, 1.55), (3.0, 10.1, 1.8), (2.0, 7.4, 1.5), (3.0, 10.1, 1.9), 28, SAL + ["old_heaters", "old_odu"], {"sky": 1.0, "inside": 1.0})
@@ -497,9 +497,12 @@ keyframe_cut()
 
 # state keys: shutter, heaters' glow, sky/night, interior intensity, the ghosted ceiling for the x-ray, safe veil
 shut = [o for o in COLS["shutter"].all_objects]
+SH_Z = {o.name: o.matrix_world.translation.z for o in shut}
 def shutter_at(frame, up):
     for o in shut:
-        o.location.z = 2.95 * up if True else 0; o.keyframe_insert("location", index=2, frame=frame)
+        z0 = min(o.bound_box[i][2] for i in range(8))
+        o.location.z = up * (2.97 - z0); o.scale.z = 1.0 - 0.97 * up
+        o.keyframe_insert("location", index=2, frame=frame); o.keyframe_insert("scale", index=2, frame=frame)
 sh_open = next(s for s in SHOTS if s["name"] == "open"); f_up = F(sh_open["state"]["shutter_up"])
 shutter_at(1, 0.0); shutter_at(f_up, 0.0); shutter_at(f_up + 140, 1.0)
 sh_close = next(s for s in SHOTS if s["name"] == "close"); f_dn = F(sh_close["state"]["shutter_down"])
@@ -536,6 +539,8 @@ r.use_motion_blur = True; r.motion_blur_shutter = 0.35
 scene.view_settings.view_transform = "AgX"; scene.view_settings.look = "AgX - Medium High Contrast"; scene.view_settings.exposure = 0.0
 r.image_settings.file_format = "JPEG"; r.image_settings.quality = 94
 if os.environ.get("PACK") == "1": bpy.ops.file.pack_all()
+for o in bpy.data.objects:
+    if o.type == "LIGHT": o.visible_camera = False
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
 
 # ------------------------------------------------------------------ pins: 2D screen position (0..1280, 0..720) of every anchor, every 2nd frame
