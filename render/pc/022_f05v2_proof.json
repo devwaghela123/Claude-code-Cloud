@@ -1,5 +1,5 @@
 {
- "name": "021_f05v2_proof",
+ "name": "022_f05v2_proof",
  "steps": [
   "{BLENDER} -b --factory-startup --python '{REPO}\\film\\models05v2\\f05v2_build.py' -- '{REPO}' '{ROOT}\\cache05' '{OUT}\\f05v2.blend' preview",
   "{BLENDER} -b '{OUT}\\f05v2.blend' --python '{REPO}\\film\\models05v2\\render_frames.py' -- '{OUT}\\frames' '432,1164,1823,2300,2732,3288,4021,4638,4967,5331,5842,6327,6675,7249,7957,9096,10298,11024,11685,12375,13073' preview",
