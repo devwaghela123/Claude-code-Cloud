@@ -36,7 +36,7 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, hemi: TH
   key.intensity = (st.studio > 0.5 ? 1.5 : 1.9 * (1 - 0.85 * st.night)) * (1 - 0.3 * st.winter);
   key.color.set(st.winter > 0.5 ? "#CFE0FF" : "#FFF0DC");
   hemi.intensity = st.studio > 0.5 ? 0.25 : 0.4 * (1 - 0.6 * st.night);
-  inside.forEach((l) => (l.intensity = (st.studio > 0.5 ? 0 : 2.2 + 4 * st.night) * (st.winter > 0.5 ? 0.85 : 1)));
+  inside.forEach((l) => (l.intensity = (st.studio > 0.5 ? 0 : 3.6 + 6 * st.night) * (st.winter > 0.5 ? 0.85 : 1)));
   scene.environmentIntensity = st.studio > 0.5 ? 0.45 : 0.25;
   const c = st.studio > 0.5 ? new THREE.Vector3(st.cam[3], 0, st.cam[5]) : new THREE.Vector3(0, 0, -8);
   key.target.position.copy(c); key.position.set(c.x + 9, 18, c.z + 7); key.target.updateMatrixWorld();
@@ -76,15 +76,15 @@ function WorldR({t}: {t: number}) {
     scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.background = new THREE.Color("#000"); scene.fog = new THREE.Fog(0x000000, 60, 170);
     gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 0.82;
-    gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
+    gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap;
     const key = new THREE.DirectionalLight("#FFF0DC", 2.6); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
     const sc = key.shadow.camera as THREE.OrthographicCamera; sc.left = -14; sc.right = 14; sc.top = 14; sc.bottom = -14; sc.near = 1; sc.far = 60;
     key.shadow.bias = -0.0004; key.shadow.normalBias = 0.03; key.shadow.radius = 3;
     const hemi = new THREE.HemisphereLight("#DCE8F5", "#5A4A3C", 0.55);
     scene.add(key, key.target, hemi);
     const w = buildWorld(scene);
-    const inside = [[-2.6, 2.6, -2], [2.6, 2.6, -2], [-2.6, 2.6, -6], [2.6, 2.6, -6], [0, 2.6, -10], [-2.8, 2.6, -13], [3.6, 2.6, -13]].map(([x, y, z]) => {
-      const l = new THREE.PointLight("#FFE2BF", 8, 9, 1.6); l.position.set(x, y, z); scene.add(l); return l; });
+    const inside = [[0, 2.6, -2.5], [0, 2.6, -7.5], [0, 2.6, -12.5]].map(([x, y, z]) => {
+      const l = new THREE.PointLight("#FFE2BF", 8, 12, 1.4); l.position.set(x, y, z); scene.add(l); return l; });
     const fans = [w.unit, w.sUnit, ...w.line7.map((u) => u.g)].map((g) => fanRig(g));
     const beacon = glow(new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.035, 12, 64), new THREE.MeshBasicMaterial({color: "#FFA640", transparent: true, toneMapped: false})));
     beacon.rotation.x = Math.PI / 2; beacon.position.set(w.casXZ[3].x, 2.7, w.casXZ[3].z); scene.add(beacon);

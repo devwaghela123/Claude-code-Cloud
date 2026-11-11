@@ -157,17 +157,17 @@ box("bench", 0.9, 0.35, 0.0, 2.4, 0.8, 0.45, walnut, 0.02, parent=shell); box("b
 for i in range(8):
     side = -1 if i < 4 else 1; yy = 3.6 + (i % 4) * 1.45
     st = group(f"station{i}", shell)
-    xw = side * (XW / 2 - 0.035 if side < 0 else XW / 2)
-    xi = xw - side * 0.0
-    box(f"st_mirror{i}", xw - side * 0.02 if side > 0 else xw + 0.0, yy - 0.42, 1.0, xw - side * 0.035 if side > 0 else xw + 0.015, yy + 0.42, 2.35, mirror, parent=st)
-    if side < 0: st.children[-1].location.x = 0
-    box(f"st_halo{i}", (xw + 0.035) if side < 0 else (xw - 0.05), yy - 0.45, 0.97, (xw + 0.045) if side < 0 else (xw - 0.04), yy + 0.45, 2.38, ledw, parent=st)
-    cx0, cx1 = (xw + 0.04, xw + 0.5) if side < 0 else (xw - 0.5, xw - 0.04)
-    box(f"st_console{i}", cx0, yy - 0.5, 0.35, cx1, yy + 0.5, 0.82, walnut, 0.01, tile=0.6, parent=st)
-    box(f"st_top{i}", cx0 - 0.01, yy - 0.52, 0.82, cx1 + 0.01, yy + 0.52, 0.85, quartz, 0.004, tile=0.8, parent=st)
-    for dz in (0.45, 0.62): box(f"st_pull{i}{dz}", (cx1 + 0.002) if side < 0 else (cx0 - 0.012), yy - 0.15, dz, (cx1 + 0.012) if side < 0 else (cx0 - 0.002), yy + 0.15, dz + 0.012, brass, 0.003, parent=st)
+    w0 = -XW / 2 + 0.035 if side < 0 else XW / 2           # the wall face (left wall's slats end at -XW/2 + 0.035)
+    d = lambda a, b: (min(w0 - side * a, w0 - side * b), max(w0 - side * a, w0 - side * b))   # a..b metres into the room
+    hx0, hx1 = d(0.005, 0.02); box(f"st_halo{i}", hx0, yy - 0.47, 0.96, hx1, yy + 0.47, 2.4, ledw, parent=st)
+    mx0, mx1 = d(0.02, 0.035); box(f"st_mirror{i}", mx0, yy - 0.42, 1.0, mx1, yy + 0.42, 2.35, mirror, parent=st)
+    fx0, fx1 = d(0.02, 0.04); box(f"st_frame{i}", fx0, yy - 0.44, 0.98, fx1, yy - 0.42, 2.37, blackal, parent=st); box(f"st_frame2{i}", fx0, yy + 0.42, 0.98, fx1, yy + 0.44, 2.37, blackal, parent=st)
+    cx0, cx1 = d(0.0, 0.48); box(f"st_console{i}", cx0, yy - 0.5, 0.35, cx1, yy + 0.5, 0.82, walnut, 0.01, tile=0.6, parent=st)
+    tx0, tx1 = d(0.0, 0.5); box(f"st_top{i}", tx0, yy - 0.52, 0.82, tx1, yy + 0.52, 0.85, quartz, 0.004, tile=0.8, parent=st)
+    for dz in (0.45, 0.62):
+        px0, px1 = d(0.48, 0.495); box(f"st_pull{i}{dz}", px0, yy - 0.15, dz, px1, yy + 0.15, dz + 0.012, brass, 0.003, parent=st)
     anchor(f"chair_{i}", side * (XW / 2 - 1.25), yy, 0.0, (math.pi / 2 if side < 0 else -math.pi / 2), root)
-    anchor(f"dryer_{i}", (cx0 + cx1) / 2, yy + 0.3, 0.86, 0.0, root)
+    anchor(f"dryer_{i}", w0 - side * 0.3, yy + 0.3, 0.86, 0.0, root)
 # ---- wash: 4 basins backed to the wash wall, facing the front
 for i in range(4):
     anchor(f"basin_{i}", -1.5 + i * 1.0, 10.45, 0.0, 0.0, root)
