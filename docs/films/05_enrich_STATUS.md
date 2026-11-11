@@ -14,3 +14,8 @@
   Next: run build_avitor.py → film/mg/public/models05/{avitor,tank}.glb, check a still; build salon shell (build_salon.py);
   convert .blend assets; optimise all glbs (gltf-transform, Draco off, textures ≤1k webp); then code film/mg/src/f05/.
 - 22:40 UTC: AVITOR + tank modelled (film/models05/out/*.glb, check still docs/films/img/05_avitor_model_v1.png). Next: build_salon.py (shell + stations + cassettes + water heater + shopfront), convert BK .blend → glb, compress all glbs (gltf-transform), then code f05.
+- 2026-11-10 23:00 UTC: salon modelled (film/models05/build_salon.py → out/salon.glb, layout still docs/films/img/05_salon_layout_v1.png),
+  13 bought-in models converted/compressed into film/models05/out/ (workflow copies out/*.glb → public/models05/).
+  Voice job pushed (render/film05/f05_vo.json → .github/workflows/film05.yml, forbiddenelon env). Code started:
+  film/mg/src/f05/world05.ts (loads models, anchors, pipes, effects, studio, plates). Next: dir05.ts, Stage05.tsx, Film05.tsx,
+  f05_timeline.py (from words.json), f05_mix.py, register Film05 (60 fps) in Root.tsx; proof stills locally; full render.
