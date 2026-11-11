@@ -1,0 +1,131 @@
+﻿job 040_f05v2_pc_00001 on DESKTOP-DNCJ49A 2026-11-11T14:44:12
+
+>>> New-Item -ItemType Directory -Force 'C:\Users\Jash\Downloads\avitor rendering\f05v2_v3' , 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\render\results\f05v2' | Out-Null
+
+>>> if (-not (Test-Path 'C:\Users\Jash\Downloads\avitor rendering\f05v2_v3\f05v2.blend')) { & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b --factory-startup --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\models05v2\f05v2_build.py' -- 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud' 'C:\Users\Jash\Downloads\avitor rendering\cache05' 'C:\Users\Jash\Downloads\avitor rendering\f05v2_v3\f05v2.blend' }
+                            |   OB220 volt safety plug type CEE 7/7.004/TRANSFORM_FINAL() via 'Hook Modifier'
+                            |   OB220 volt safety plug type CEE 7/7.004/TRANSFORM_SIMULATION_INIT() via 'Simulation -> Final Transform'
+                            |   OB220 volt safety plug type CEE 7/7.004/TRANSFORM_EVAL() via 'Transform Eval -> Simulation Init'
+                            |   OB220 volt safety plug type CEE 7/7.004/TRANSFORM_PARENT() via 'Eval'
+                            |   OB220 volt safety plug type CEE 7/7.004/TRANSFORM_LOCAL() via 'ObLocal -> ObParent'
+                            |   OB220 volt safety plug type CEE 7/7.004/TRANSFORM_INIT() via 'Transform Init'
+                            |   OB220v cable.004/GEOMETRY_EVAL() via 'Curve Follow Parent'
+                            |   OB220v cable.004/MODIFIER(Hook) via 'modifier stack order'
+                            | 
+00:22.828  depsgraph        | WARNING Dependency cycle detected:
+                            |   OB220v cable.003/MODIFIER(Hook) depends on
+                            |   OB220 volt safety plug type CEE 7/7.003/TRANSFORM_FINAL() via 'Hook Modifier'
+                            |   OB220 volt safety plug type CEE 7/7.003/TRANSFORM_SIMULATION_INIT() via 'Simulation -> Final Transform'
+                            |   OB220 volt safety plug type CEE 7/7.003/TRANSFORM_EVAL() via 'Transform Eval -> Simulation Init'
+                            |   OB220 volt safety plug type CEE 7/7.003/TRANSFORM_PARENT() via 'Eval'
+                            |   OB220 volt safety plug type CEE 7/7.003/TRANSFORM_LOCAL() via 'ObLocal -> ObParent'
+                            |   OB220 volt safety plug type CEE 7/7.003/TRANSFORM_INIT() via 'Transform Init'
+                            |   OB220v cable.003/GEOMETRY_EVAL() via 'Curve Follow Parent'
+                            |   OB220v cable.003/MODIFIER(Hook) via 'modifier stack order'
+                            | 
+00:22.828  depsgraph        | WARNING Dependency cycle detected:
+                            |   OB220v cable.002/MODIFIER(Hook) depends on
+                            |   OB220 volt safety plug type CEE 7/7.002/TRANSFORM_FINAL() via 'Hook Modifier'
+                            |   OB220 volt safety plug type CEE 7/7.002/TRANSFORM_SIMULATION_INIT() via 'Simulation -> Final Transform'
+                            |   OB220 volt safety plug type CEE 7/7.002/TRANSFORM_EVAL() via 'Transform Eval -> Simulation Init'
+                            |   OB220 volt safety plug type CEE 7/7.002/TRANSFORM_PARENT() via 'Eval'
+                            |   OB220 volt safety plug type CEE 7/7.002/TRANSFORM_LOCAL() via 'ObLocal -> ObParent'
+                            |   OB220 volt safety plug type CEE 7/7.002/TRANSFORM_INIT() via 'Transform Init'
+                            |   OB220v cable.002/GEOMETRY_EVAL() via 'Curve Follow Parent'
+                            |   OB220v cable.002/MODIFIER(Hook) via 'modifier stack order'
+                            | 
+00:22.828  depsgraph        | WARNING Dependency cycle detected:
+                            |   OB220v cable.001/MODIFIER(Hook) depends on
+                            |   OB220 volt safety plug type CEE 7/7.001/TRANSFORM_FINAL() via 'Hook Modifier'
+                            |   OB220 volt safety plug type CEE 7/7.001/TRANSFORM_SIMULATION_INIT() via 'Simulation -> Final Transform'
+                            |   OB220 volt safety plug type CEE 7/7.001/TRANSFORM_EVAL() via 'Transform Eval -> Simulation Init'
+                            |   OB220 volt safety plug type CEE 7/7.001/TRANSFORM_PARENT() via 'Eval'
+                            |   OB220 volt safety plug type CEE 7/7.001/TRANSFORM_LOCAL() via 'ObLocal -> ObParent'
+                            |   OB220 volt safety plug type CEE 7/7.001/TRANSFORM_INIT() via 'Transform Init'
+                            |   OB220v cable.001/GEOMETRY_EVAL() via 'Curve Follow Parent'
+                            |   OB220v cable.001/MODIFIER(Hook) via 'modifier stack order'
+                            | 
+00:22.828  depsgraph        | WARNING Dependency cycle detected:
+                            |   OB220v cable/MODIFIER(Hook) depends on
+                            |   OB220 volt safety plug type CEE 7/7/TRANSFORM_FINAL() via 'Hook Modifier'
+                            |   OB220 volt safety plug type CEE 7/7/TRANSFORM_SIMULATION_INIT() via 'Simulation -> Final Transform'
+                            |   OB220 volt safety plug type CEE 7/7/TRANSFORM_EVAL() via 'Transform Eval -> Simulation Init'
+                            |   OB220 volt safety plug type CEE 7/7/TRANSFORM_PARENT() via 'Eval'
+                            |   OB220 volt safety plug type CEE 7/7/TRANSFORM_LOCAL() via 'ObLocal -> ObParent'
+                            |   OB220 volt safety plug type CEE 7/7/TRANSFORM_INIT() via 'Transform Init'
+                            |   OB220v cable/GEOMETRY_EVAL() via 'Curve Follow Parent'
+                            |   OB220v cable/MODIFIER(Hook) via 'modifier stack order'
+                            | 
+00:22.828  depsgraph        | WARNING Detected 5 dependency cycles
+14:44:35 | INFO: glTF import finished in 1.52s
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\models05v2\f05v2_build.py:468: 
+DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("world"); scene.world = w; w.use_nodes = True; nt = w.node_tree
+C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\models05v2\f05v2_build.py:562: 
+DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  gm = bpy.data.materials.new("ghost"); gm.use_nodes = True; gnt = gm.node_tree; gb = gnt.nodes["Principled BSDF"]
+00:41.422  depsgraph        | WARNING Dependency cycle detected:
+                            |   OB220v cable.004/MODIFIER(Hook) depends on
+                            |   OB220 volt safety plug type CEE 7/7.004/TRANSFORM_FINAL() via 'Hook Modifier'
+                            |   OB220 volt safety plug type CEE 7/7.004/TRANSFORM_SIMULATION_INIT() via 'Simulation -> Final Transform'
+                            |   OB220 volt safety plug type CEE 7/7.004/TRANSFORM_EVAL() via 'Transform Eval -> Simulation Init'
+                            |   OB220 volt safety plug type CEE 7/7.004/TRANSFORM_PARENT() via 'Eval'
+                            |   OB220 volt safety plug type CEE 7/7.004/TRANSFORM_LOCAL() via 'ObLocal -> ObParent'
+                            |   OB220 volt safety plug type CEE 7/7.004/TRANSFORM_INIT() via 'Transform Init'
+                            |   OB220v cable.004/GEOMETRY_EVAL() via 'Curve Follow Parent'
+                            |   OB220v cable.004/MODIFIER(Hook) via 'modifier stack order'
+                            | 
+00:41.422  depsgraph        | WARNING Dependency cycle detected:
+                            |   OB220v cable.003/MODIFIER(Hook) depends on
+                            |   OB220 volt safety plug type CEE 7/7.003/TRANSFORM_FINAL() via 'Hook Modifier'
+                            |   OB220 volt safety plug type CEE 7/7.003/TRANSFORM_SIMULATION_INIT() via 'Simulation -> Final Transform'
+                            |   OB220 volt safety plug type CEE 7/7.003/TRANSFORM_EVAL() via 'Transform Eval -> Simulation Init'
+                            |   OB220 volt safety plug type CEE 7/7.003/TRANSFORM_PARENT() via 'Eval'
+                            |   OB220 volt safety plug type CEE 7/7.003/TRANSFORM_LOCAL() via 'ObLocal -> ObParent'
+                            |   OB220 volt safety plug type CEE 7/7.003/TRANSFORM_INIT() via 'Transform Init'
+                            |   OB220v cable.003/GEOMETRY_EVAL() via 'Curve Follow Parent'
+                            |   OB220v cable.003/MODIFIER(Hook) via 'modifier stack order'
+                            | 
+00:41.422  depsgraph        | WARNING Dependency cycle detected:
+                            |   OB220v cable.002/MODIFIER(Hook) depends on
+                            |   OB220 volt safety plug type CEE 7/7.002/TRANSFORM_FINAL() via 'Hook Modifier'
+                            |   OB220 volt safety plug type CEE 7/7.002/TRANSFORM_SIMULATION_INIT() via 'Simulation -> Final Transform'
+                            |   OB220 volt safety plug type CEE 7/7.002/TRANSFORM_EVAL() via 'Transform Eval -> Simulation Init'
+                            |   OB220 volt safety plug type CEE 7/7.002/TRANSFORM_PARENT() via 'Eval'
+                            |   OB220 volt safety plug type CEE 7/7.002/TRANSFORM_LOCAL() via 'ObLocal -> ObParent'
+                            |   OB220 volt safety plug type CEE 7/7.002/TRANSFORM_INIT() via 'Transform Init'
+                            |   OB220v cable.002/GEOMETRY_EVAL() via 'Curve Follow Parent'
+                            |   OB220v cable.002/MODIFIER(Hook) via 'modifier stack order'
+                            | 
+00:41.422  depsgraph        | WARNING Dependency cycle detected:
+                            |   OB220v cable.001/MODIFIER(Hook) depends on
+                            |   OB220 volt safety plug type CEE 7/7.001/TRANSFORM_FINAL() via 'Hook Modifier'
+                            |   OB220 volt safety plug type CEE 7/7.001/TRANSFORM_SIMULATION_INIT() via 'Simulation -> Final Transform'
+                            |   OB220 volt safety plug type CEE 7/7.001/TRANSFORM_EVAL() via 'Transform Eval -> Simulation Init'
+                            |   OB220 volt safety plug type CEE 7/7.001/TRANSFORM_PARENT() via 'Eval'
+                            |   OB220 volt safety plug type CEE 7/7.001/TRANSFORM_LOCAL() via 'ObLocal -> ObParent'
+                            |   OB220 volt safety plug type CEE 7/7.001/TRANSFORM_INIT() via 'Transform Init'
+                            |   OB220v cable.001/GEOMETRY_EVAL() via 'Curve Follow Parent'
+                            |   OB220v cable.001/MODIFIER(Hook) via 'modifier stack order'
+                            | 
+00:41.422  depsgraph        | WARNING Dependency cycle detected:
+                            |   OB220v cable/MODIFIER(Hook) depends on
+                            |   OB220 volt safety plug type CEE 7/7/TRANSFORM_FINAL() via 'Hook Modifier'
+                            |   OB220 volt safety plug type CEE 7/7/TRANSFORM_SIMULATION_INIT() via 'Simulation -> Final Transform'
+                            |   OB220 volt safety plug type CEE 7/7/TRANSFORM_EVAL() via 'Transform Eval -> Simulation Init'
+                            |   OB220 volt safety plug type CEE 7/7/TRANSFORM_PARENT() via 'Eval'
+                            |   OB220 volt safety plug type CEE 7/7/TRANSFORM_LOCAL() via 'ObLocal -> ObParent'
+                            |   OB220 volt safety plug type CEE 7/7/TRANSFORM_INIT() via 'Transform Init'
+                            |   OB220v cable/GEOMETRY_EVAL() via 'Curve Follow Parent'
+                            |   OB220v cable/MODIFIER(Hook) via 'modifier stack order'
+                            | 
+00:41.422  depsgraph        | WARNING Detected 5 dependency cycles
+Info: Saved as "f05v2.blend"
+BUILT C:\Users\Jash\Downloads\avitor rendering\f05v2_v3\f05v2.blend frames 13390 objects 4334
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+>>> & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b 'C:\Users\Jash\Downloads\avitor rendering\f05v2_v3\f05v2.blend' --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\models05v2\render_frames.py' -- 'C:\Users\Jash\Downloads\avitor rendering\f05v2_v3\frames' '1-1000'
