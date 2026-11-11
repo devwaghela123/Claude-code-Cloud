@@ -50,6 +50,10 @@ jobs:
             print/brochure/fonts/sf
             materials/08_brand
             film/out/drafts
+            film/models05v2
+            film/models05/out
+            film/mg/src/f05
+            film/brand
       - name: Run the job
         env:
           JOB: ${{ github.event.inputs.job }}
