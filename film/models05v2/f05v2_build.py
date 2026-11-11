@@ -354,11 +354,10 @@ for i, (x, yy) in enumerate(CAS[:5]):
 # the paused station (safe mode): an amber ring under its ceiling unit + a grey veil over the station area
 SAFE = col("safe")
 cyl("safe_ring", SAFE, 0.62, 0.02, (0.6, 7.6, ZC - 0.25), emission("amber", (1.0, 0.55, 0.12), 8.0), "Z", 64)
-box("safe_veil", SAFE, -1.4, 6.5, 0.0, 2.4, 8.7, ZC - 0.3, flat("veil", (0.1, 0.11, 0.13), 0.9, alpha=0.55), 0)
 
 # ================================================================== SET 2: the studio sweep (AVITOR + tank, the old pair, the phone)
 STUDIO = Vector((80, 0, 0)); STU = col("studio")
-def sweep(c, ctr, w=14, d=10, h=6, r=2.5):
+def sweep(c, ctr, w=34, d=12, h=7, r=2.5):
     bm = bmesh.new(); segs = 16; rows = []
     prof = [(0, -d / 2, 0)] + [(0, (d / 2 - r) + r * math.sin(t * math.pi / 2 / segs), r - r * math.cos(t * math.pi / 2 / segs)) for t in range(segs + 1)] + [(0, d / 2, h)]
     for x in (-w / 2, w / 2): rows.append([bm.verts.new((x, y, z)) for _, y, z in prof])
@@ -398,13 +397,13 @@ def model(ctr, kind):
         for k, x in enumerate((-1.0, -0.4)): lib("water_heater", PL, ctr + Vector((x, d / 2 - 0.06, 0.55)), math.pi, fit_h=0.28)
         for (x, y) in ((-0.8, -0.6), (0.8, -0.6), (-0.8, 0.7), (0.8, 0.7)):
             pipe(f"gas_{x}{y}", [tuple(ctr + Vector((1.0, d / 2 + 0.3, 0.4))), tuple(ctr + Vector((1.0, d / 2 - 0.1, 0.4))), tuple(ctr + Vector((1.0, d / 2 - 0.1, 0.99))),
-                 tuple(ctr + Vector((x, d / 2 - 0.1, 0.99))), tuple(ctr + Vector((x, y, 0.99)))], "red", 0.012)
+                 tuple(ctr + Vector((x, d / 2 - 0.1, 0.99))), tuple(ctr + Vector((x, y, 0.99)))], "red", 0.022)
     else:
         glb(AV, PL, ctr + Vector((0.9, d / 2 + 0.6, 0)), 0, 0.55); glb(TK, PL, ctr + Vector((0.25, d / 2 + 0.6, 0)), 0, 0.55)
         for (x, y) in ((-0.8, -0.6), (0.8, -0.6), (-0.8, 0.7), (0.8, 0.7)):
             pipe(f"w_{x}{y}", [tuple(ctr + Vector((0.9, d / 2 + 0.35, 0.4))), tuple(ctr + Vector((0.9, d / 2 - 0.1, 0.4))), tuple(ctr + Vector((0.9, d / 2 - 0.1, 1.0))),
-                 tuple(ctr + Vector((x, d / 2 - 0.1, 1.0))), tuple(ctr + Vector((x, y, 1.0)))], "blue", 0.014)
-        pipe("w_hot", [tuple(ctr + Vector((0.25, d / 2 + 0.35, 0.35))), tuple(ctr + Vector((0.25, d / 2 - 0.15, 0.35))), tuple(ctr + Vector((-1.0, d / 2 - 0.15, 0.35))), tuple(ctr + Vector((-1.0, 0.6, 0.35)))], "red", 0.014)
+                 tuple(ctr + Vector((x, d / 2 - 0.1, 1.0))), tuple(ctr + Vector((x, y, 1.0)))], "blue", 0.024)
+        pipe("w_hot", [tuple(ctr + Vector((0.25, d / 2 + 0.35, 0.35))), tuple(ctr + Vector((0.25, d / 2 - 0.15, 0.35))), tuple(ctr + Vector((-1.0, d / 2 - 0.15, 0.35))), tuple(ctr + Vector((-1.0, 0.6, 0.35)))], "red", 0.024)
         lib("wash_basin", PL, ctr + Vector((-1.0, 0.3, 0.06)), 0, fit_h=0.5)
     anchor(f"plate_{kind}", tuple(ctr + Vector((0, 0, 1.6))))
 model(PLATES + Vector((-2.2, 0, 0)), "old"); model(PLATES + Vector((2.2, 0, 0)), "new")
@@ -439,14 +438,14 @@ def sc(n): return SC[n]["start"], SC[n]["end"]
 s0, s1 = sc("open"); shot("open", s0, s1, (5.5, -11.5, 1.55), (0.0, 0.0, 2.6), (2.2, -6.0, 1.5), (0.0, 0.0, 2.4), 32, SAL + ["shutter"], {"shutter_up": at("open", "open") - 0.3, "sky": 1.0, "inside": 1.0})
 s0, s1 = sc("day"); shot("day", s0, s1, (0.9, -1.2, 1.55), (-2.1, 3.0, 1.55), (1.4, 2.0, 1.5), (-3.2, 8.0, 1.15), 24, SAL, {"sky": 1.0, "inside": 1.0, "cool": 0.7})
 s0, s1 = sc("oldway"); b = at("oldway", "water", 0.2, 2)
-shot("oldway_a", s0, b - 0.15, (6.5, YD + 6.5, 1.6), (1.6, YD + 2.0, 0.9), (5.0, YD + 5.0, 1.5), (2.0, YD + 2.0, 0.9), 30, SAL + ["old_odu"], {"sky": 1.0, "haze": 1.0})
-shot("oldway_b", b - 0.15, s1, (1.6, 6.6, 1.55), (3.0, 10.1, 1.8), (2.0, 7.4, 1.5), (3.0, 10.1, 1.9), 28, SAL + ["old_heaters", "old_odu"], {"sky": 1.0, "inside": 1.0})
+shot("oldway_a", s0, b - 0.15, (4.4, YD + 3.75, 1.65), (2.2, YD + 1.8, 0.85), (4.0, YD + 3.6, 1.55), (2.3, YD + 1.9, 0.85), 22, SAL + ["old_odu"], {"sky": 1.0, "haze": 1.0})
+shot("oldway_b", b - 0.15, s1, (0.4, 5.2, 1.6), (3.0, 10.0, 1.7), (0.8, 6.0, 1.55), (3.0, 10.0, 1.75), 26, SAL + ["old_heaters", "old_odu"], {"sky": 1.0, "inside": 1.0})
 s0, s1 = sc("twice"); shot("twice", s0, s1, STUDIO + Vector((-3.6, -5.2, 1.5)), STUDIO + Vector((-0.2, 0.5, 0.95)), STUDIO + Vector((-2.8, -4.4, 1.4)), STUDIO + Vector((-0.2, 0.5, 0.95)), 40, ["studio", "studio_old"], {"studio": 1})
 s0, s1 = sc("meet"); shot("meet", s0, s1, STUDIO + Vector((-1.6, -5.4, 1.1)), STUDIO + Vector((0.0, 0.4, 0.75)), STUDIO + Vector((-2.6, -4.2, 1.35)), STUDIO + Vector((0.0, 0.4, 0.75)), 45, ["studio", "studio_avitor"], {"studio": 1, "reveal": at("meet", "meet") - 0.3})
 s0, s1 = sc("numbers"); shot("numbers", s0, s1, STUDIO + Vector((-2.6, -4.2, 1.35)), STUDIO + Vector((0.6, 0.4, 0.8)), STUDIO + Vector((-1.6, -4.6, 1.2)), STUDIO + Vector((0.7, 0.4, 0.8)), 45, ["studio", "studio_avitor"], {"studio": 1})
-s0, s1 = sc("gas"); shot("gas", s0, s1, STUDIO + Vector((-1.4, -0.9, 0.75)), STUDIO + Vector((0.0, 0.2, 0.55)), STUDIO + Vector((-1.2, -0.6, 0.62)), STUDIO + Vector((0.05, 0.25, 0.5)), 55, ["studio", "studio_avitor"], {"studio": 1})
+s0, s1 = sc("gas"); shot("gas", s0, s1, STUDIO + Vector((-1.9, -1.6, 0.85)), STUDIO + Vector((0.1, 0.35, 0.5)), STUDIO + Vector((-1.6, -1.2, 0.75)), STUDIO + Vector((0.12, 0.35, 0.5)), 40, ["studio", "studio_avitor"], {"studio": 1})
 s0, s1 = sc("fit"); t1 = lstart("fit", 1) - 0.3; t2 = lstart("fit", 2) - 0.3
-shot("fit_yard", s0, t1, (-6.5, YD + 6.8, 1.6), (-2.0, YD + 2.0, 0.8), (-5.2, YD + 5.6, 1.55), (-2.1, YD + 2.0, 0.8), 30, SAL, {"sky": 1.0})
+shot("fit_yard", s0, t1, (-4.4, YD + 3.75, 1.65), (-2.2, YD + 1.9, 0.8), (-3.9, YD + 3.6, 1.55), (-2.2, YD + 1.9, 0.8), 22, SAL, {"sky": 1.0})
 shot("fit_blue", t1, t2, (7.5, -1.5, 6.5), (0.0, 7.0, 2.2), (6.5, 1.0, 5.6), (0.0, 7.5, 2.3), 26, SAL + ["pipes", "air_cool"], {"sky": 1.0, "inside": 0.7, "xray": 1, "blue": 1})
 shot("fit_red", t2, s1, (6.5, 1.0, 5.6), (0.0, 7.5, 2.3), (5.5, 4.0, 4.6), (1.5, 10.0, 1.8), 26, SAL + ["pipes", "air_cool"], {"sky": 1.0, "inside": 0.7, "xray": 1, "blue": 1, "red": 1})
 s0, s1 = sc("rush"); t2 = at("rush", "harder", 0, 1) - 0.4; t3 = at("rush", "five", 0.1, 2) - 0.3
@@ -454,10 +453,10 @@ shot("rush_a", s0, t2, (1.3, 2.2, 1.45), (-3.2, 5.6, 1.1), (1.1, 4.6, 1.45), (-3
 shot("rush_b", t2, t3, (7.2, 0.5, 5.4), (0.0, 8.0, 2.2), (6.4, 2.5, 5.0), (0.5, 8.5, 2.2), 26, SAL + ["pipes", "air_cool"], {"sky": 1.0, "inside": 0.7, "xray": 1, "blue": 1, "red": 1})
 shot("rush_c", t3, s1, (0.5, 7.2, 1.5), (3.0, 9.6, 1.0), (0.9, 7.8, 1.45), (3.0, 9.7, 1.0), 26, SAL + ["air_cool"], {"sky": 1.0, "inside": 1.0, "cool": 1})
 s0, s1 = sc("winter"); shot("winter", s0, s1, (0.8, 2.2, 1.5), (-3.0, 7.0, 1.4), (0.6, 4.0, 1.5), (-3.0, 8.6, 1.4), 24, SAL + ["air_warm"], {"sky": 0.5, "inside": 1.0, "warm": 1, "winter": 1})
-s0, s1 = sc("per1000"); shot("per1000", s0, s1, PLATES + Vector((0, -9.5, 6.0)), PLATES + Vector((0, 0, 0.5)), PLATES + Vector((0.5, -8.2, 5.2)), PLATES + Vector((0, 0.2, 0.5)), 35, ["plates"], {"studio": 1})
-s0, s1 = sc("power"); shot("power", s0, s1, PLATES + Vector((0.5, -8.2, 5.2)), PLATES + Vector((0, 0.2, 0.5)), PLATES + Vector((0, -10.0, 6.6)), PLATES + Vector((0, 0.4, 0.6)), 35, ["plates"], {"studio": 1})
-s0, s1 = sc("safe"); shot("safe", s0, s1, (-1.2, 2.8, 1.6), (0.6, 7.6, 1.6), (-1.0, 4.0, 1.6), (0.6, 7.6, 1.7), 26, SAL + ["air_cool", "safe"], {"sky": 0.35, "inside": 1.0, "cool": 1, "safe": at("safe", "attention", 0.4) - 0.6})
-s0, s1 = sc("app"); shot("app", s0, s1, STUDIO + Vector((-1.5, -3.2, 0.75)), STUDIO + Vector((-0.9, -1.2, 0.55)), STUDIO + Vector((-1.3, -2.8, 0.72)), STUDIO + Vector((-0.9, -1.2, 0.55)), 50, ["studio", "studio_avitor", "phone"], {"studio": 1})
+s0, s1 = sc("per1000"); shot("per1000", s0, s1, PLATES + Vector((0, -6.6, 4.2)), PLATES + Vector((0, 0.3, 0.4)), PLATES + Vector((0.3, -5.8, 3.8)), PLATES + Vector((0, 0.4, 0.4)), 32, ["plates"], {"studio": 1})
+s0, s1 = sc("power"); shot("power", s0, s1, PLATES + Vector((0.3, -5.8, 3.8)), PLATES + Vector((0, 0.4, 0.4)), PLATES + Vector((0, -7.2, 4.8)), PLATES + Vector((0, 0.5, 0.5)), 32, ["plates"], {"studio": 1})
+s0, s1 = sc("safe"); shot("safe", s0, s1, (2.6, 3.0, 1.6), (0.2, 7.6, 1.9), (2.4, 4.0, 1.6), (0.2, 7.6, 2.0), 26, SAL + ["air_cool", "safe"], {"sky": 0.35, "inside": 1.0, "cool": 1, "safe": at("safe", "attention", 0.4) - 0.6})
+s0, s1 = sc("app"); shot("app", s0, s1, STUDIO + Vector((-3.4, -3.6, 1.2)), STUDIO + Vector((-0.3, 0.4, 0.7)), STUDIO + Vector((-3.0, -3.2, 1.15)), STUDIO + Vector((-0.3, 0.4, 0.7)), 45, ["studio", "studio_avitor"], {"studio": 1})
 s0, s1 = sc("sizes"); shot("sizes", s0, s1, LINE + Vector((-1.0, -9.0, 2.4)), LINE + Vector((0.3, 0, 0.75)), LINE + Vector((-0.4, -8.0, 2.0)), LINE + Vector((0.3, 0, 0.75)), 40, ["lineup"], {"studio": 1})
 s0, s1 = sc("close"); shot("close", s0, s1 + 0.2, (2.2, -6.0, 1.5), (0.0, 0.0, 2.4), (6.0, -13.0, 1.7), (0.0, 0.0, 3.0), 32, SAL + ["shutter"], {"night": 1, "inside": 0.6, "shutter_down": s0 + 0.6})
 
@@ -516,9 +515,10 @@ for o in (bpy.data.objects["ceiling"], bpy.data.objects["slab"]): o.data.materia
 fac = mx_.inputs["Fac"]
 for sh in SHOTS:
     fac.default_value = 0.88 if sh["state"].get("xray") else 0.0; fac.keyframe_insert("default_value", frame=sh["f0"])
-up_m = bpy.data.objects["upper"]
-for sh in SHOTS:   # the building above disappears for the x-ray (camera above the roof)
-    up_m.hide_render = bool(sh["state"].get("xray")) or "upper" not in sh["sets"]; up_m.keyframe_insert("hide_render", frame=sh["f0"])
+XR = [bpy.data.objects["slab"]] + [o for o in COLS["upper"].all_objects]
+for sh in SHOTS:   # the slab and the building above disappear for the x-ray (camera above the roof)
+    for o in XR:
+        o.hide_render = bool(sh["state"].get("xray")) or ("upper" not in sh["sets"] and o.name != "slab"); o.keyframe_insert("hide_render", frame=sh["f0"])
 # light per shot: sky strength, sun, interior multipliers via the world and the emission materials
 for sh in SHOTS:
     st = sh["state"]; night = st.get("night", 0); studio = st.get("studio", 0)
