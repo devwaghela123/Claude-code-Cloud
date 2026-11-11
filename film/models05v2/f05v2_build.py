@@ -31,6 +31,15 @@ def at(name, word, frac=0.0, li=-1, n=0):
     v = s["vo"][max(0, li)]; return v["start"] + v["dur"] * frac
 def lstart(name, i): return SC[name]["vo"][i]["start"]
 
+def fcurves_of(action):
+    """Blender 5 stores curves in layered actions (layers > strips > channelbags); older files use action.fcurves"""
+    layers = getattr(action, "layers", None)
+    if layers:
+        for layer in layers:
+            for strip in layer.strips:
+                for cb in getattr(strip, "channelbags", []): yield from cb.fcurves
+    else: yield from getattr(action, "fcurves", [])
+
 # ------------------------------------------------------------------ textures (Poly Haven, CC0), cached
 def ph(tex, res="2k"):
     d = os.path.join(CACHE, tex); os.makedirs(d, exist_ok=True)
@@ -524,8 +533,8 @@ STATE_FRAMES = SHOTS
 for o in (cam, tgt, cam.data):
     ad = o.animation_data
     if ad and ad.action:
-        for fc in getattr(ad.action, "fcurves", []):
-            for kp in fc.keyframe_points: kp.interpolation = "BEZIER"; kp.easing = "AUTO"
+        for fc in fcurves_of(ad.action):
+            for kp in fc.keyframe_points: kp.interpolation = "BEZIER"; kp.handle_left_type = "AUTO_CLAMPED"; kp.handle_right_type = "AUTO_CLAMPED"
 for o in list(bpy.data.objects):
     ad = getattr(o, "animation_data", None)
     if ad and ad.action:
@@ -534,8 +543,8 @@ for o in list(bpy.data.objects):
                 for kp in fc.keyframe_points: kp.interpolation = "CONSTANT"
 # cuts: between shots the camera must jump, not glide: hold the end key one frame before the next shot's first key
 def keyframe_cut():
-    for o in (cam, tgt):
-        fcs = [fc for fc in o.animation_data.action.fcurves if fc.data_path == "location"] if o.animation_data and hasattr(o.animation_data.action, "fcurves") else []
+    for o in (cam, tgt, cam.data):
+        fcs = [fc for fc in fcurves_of(o.animation_data.action) if fc.data_path in ("location", "lens")] if o.animation_data and o.animation_data.action else []
         for fc in fcs:
             kps = sorted(fc.keyframe_points, key=lambda k: k.co.x)
             for a, b in zip(kps[1::2], kps[2::2]):
@@ -581,6 +590,19 @@ for sh in SHOTS:
 for fc in (scene.world.node_tree.animation_data.action.fcurves if scene.world.node_tree.animation_data and hasattr(scene.world.node_tree.animation_data.action, "fcurves") else []):
     for kp in fc.keyframe_points: kp.interpolation = "CONSTANT"
 
+# every per-shot value switches at the cut, never drifts within a shot: CONSTANT on all state keys
+def _const(idb):
+    ad = getattr(idb, "animation_data", None)
+    if not ad or not ad.action: return
+    for fc in fcurves_of(ad.action):
+        if idb == cam or idb == tgt or idb == cam.data: continue
+        if fc.data_path.startswith("location") and idb.name.startswith("sh"): continue     # the shutter glides
+        for kp in fc.keyframe_points: kp.interpolation = "CONSTANT"
+for o in bpy.data.objects: _const(o)
+for l in bpy.data.lights: _const(l)
+for m in bpy.data.materials:
+    if m.node_tree: _const(m.node_tree)
+if scene.world.node_tree: _const(scene.world.node_tree)
 # ------------------------------------------------------------------ render settings (Cycles, 720p60, denoised)
 r = scene.render; scene.render.engine = "CYCLES"; r.resolution_x, r.resolution_y = (640, 360) if PREVIEW else (1280, 720); r.resolution_percentage = 100
 r.fps = FPS; scene.frame_start = 1; scene.frame_end = F(TL["total"]) - 1
