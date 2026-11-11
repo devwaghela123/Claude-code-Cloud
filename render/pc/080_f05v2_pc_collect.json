@@ -1,0 +1,7 @@
+{
+ "name": "080_f05v2_pc_collect",
+ "steps": [
+  "$n = (Get-ChildItem '{ROOT}\\f05v2_v4\\frames\\f*.jpg' | Measure-Object).Count - 1; Set-Content -Path '{REPO}\\render\\results\\f05v2\\pc_collect_count.txt' -Value $n; Write-Host \"frames kept: $n\"; {FFMPEG} -y -v error -framerate 60 -start_number 1 -i '{ROOT}\\f05v2_v4\\frames\\f%05d.jpg' -frames:v $n -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p '{REPO}\\render\\results\\f05v2\\pc_collect.mp4'"
+ ],
+ "outputs": []
+}

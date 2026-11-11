@@ -1,5 +1,5 @@
 # Read-only: who each Modal token belongs to, this month's billing summary (credits) and spend by resource.
-# Never prints a secret, starts nothing on Modal, costs $0. Re-run by editing the run number below. (run 6)
+# Never prints a secret, starts nothing on Modal, costs $0. Re-run by editing the run number below. (run 7)
 # devwaghela44 = repo secrets MODAL_TOKEN_*; forbiddenelon = FORBIDDEN_MODAL_* in the GitHub environment "MODAL_TOKEN_ID".
 name: Modal billing
 on:
@@ -31,4 +31,11 @@ jobs:
     env:
       MODAL_TOKEN_ID: ${{ secrets.FORBIDDEN_MODAL_TOKEN_ID }}
       MODAL_TOKEN_SECRET: ${{ secrets.FORBIDDEN_MODAL_SECRET }}
+    steps: *check
+  third:
+    runs-on: ubuntu-latest
+    environment: MODAL_TOKEN_ID
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.THIRD_MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.THIRD_MODAL_TOKEN_SECRET }}
     steps: *check
