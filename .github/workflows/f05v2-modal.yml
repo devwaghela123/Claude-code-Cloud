@@ -64,9 +64,20 @@ jobs:
         run: |
           python -c "import json,os;json.dump([{'blend':'f05v2.blend','frames':os.environ['FRAMES'],'outdir':'/tmp/frames'}],open('/tmp/jobs.json','w'))"
           modal run film/tools/modal_batch.py --jobs /tmp/jobs.json --samples $SPP --chunk 100 2>&1 | grep -vE "^\s*$" | tail -40
-          A=${FRAMES%-*}; B=${FRAMES#*-}; N=$((B - A + 1)); D=render/results/f05v2; mkdir -p $D
-          ffmpeg -v error -y -framerate 60 -start_number $A -i /tmp/frames/f%04d.jpg -frames:v $N -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p -movflags +faststart $D/$NAME.mp4
-          ls -la $D
+          # segments of <= 2,000 frames (~40 MB): GitHub refuses files over 100 MB
+          A=${FRAMES%-*}; B=${FRAMES#*-}; D=render/results/f05v2; mkdir -p $D /tmp/seg; s=$A
+          while [ $s -le $B ]; do e=$((s + 1999)); [ $e -gt $B ] && e=$B
+            ffmpeg -v error -y -framerate 60 -start_number $s -i /tmp/frames/f%04d.jpg -frames:v $((e - s + 1)) -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p -movflags +faststart /tmp/seg/${NAME}_$(printf %05d $s).mp4
+            s=$((e + 1)); done
+          cp /tmp/seg/*.mp4 $D/; ls -la $D
+      - name: Keep the segments as a run artifact (survives a failed push)
+        if: always() && steps.pick.outputs.job != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.NAME }}
+          path: /tmp/seg/*.mp4
+          retention-days: 5
+          if-no-files-found: ignore
       - name: Push the segment
         if: always() && steps.pick.outputs.job != ''
         run: |
