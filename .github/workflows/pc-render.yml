@@ -19,7 +19,7 @@ permissions:
 jobs:
   run:
     runs-on: [self-hosted, Windows, rtx4060]
-    timeout-minutes: 300
+    timeout-minutes: 1200
     defaults:
       run:
         shell: powershell

@@ -179,6 +179,18 @@ def spot(name, c, loc, energy, angle=0.8, color=(1, 0.88, 0.74), target=None):
     return link(l, c)
 def anchor(name, loc):
     e = bpy.data.objects.new("PIN_" + name, None); e.location = loc; link(e, col("pins")); return e
+LOGO_PNG = os.path.join(REPO, "film/models05v2/enrich_white.png")
+def logo_plate(c, height, loc, strength, name="logo"):
+    """the real Enrich logo (white letters, pink heart) as a lit plate facing -y; exact, never garbled"""
+    img = bpy.data.images.load(LOGO_PNG); w = height * img.size[0] / img.size[1]
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
+    for n in list(nt.nodes): nt.nodes.remove(n)
+    t = nt.nodes.new("ShaderNodeTexImage"); t.image = img; t.interpolation = "Cubic"
+    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = strength; nt.links.new(t.outputs["Color"], em.inputs["Color"])
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent"); mx = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(t.outputs["Alpha"], mx.inputs["Fac"])
+    nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2])
+    o_ = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(mx.outputs[0], o_.inputs[0])
+    return plane(name, c, w, height, loc, (math.pi / 2, 0, 0), m)
 def svg_logo(path, c, height, loc, face_mat, side_mat, depth=0.03, rx=math.pi / 2, color_to=None):
     addon_utils.enable("io_curve_svg")
     before = set(bpy.data.objects); bpy.ops.import_curve.svg(filepath=path); new = [o for o in bpy.data.objects if o not in before and o.type == "CURVE"]
@@ -195,6 +207,15 @@ def svg_logo(path, c, height, loc, face_mat, side_mat, depth=0.03, rx=math.pi / 
     s = height / (mx.y - mn.y); piv.scale = (s, s, s); piv.location = loc; piv.rotation_euler = (rx, 0, 0)
     return piv
 
+def geyser(c, loc, rz=0.0, s=1.0, name="geyser"):
+    piv = bpy.data.objects.new("PIV_" + name, None); link(piv, c); piv.location = loc; piv.rotation_euler = (0, 0, rz); piv.scale = (s, s, s)
+    parts = [cyl(name + "_body", c, 0.2, 0.62, (0, 0, 0), flat("geyser_white", (0.9, 0.9, 0.88), 0.3, coat=0.4), "X", 48, bevel=0.01)]
+    for sx in (-1, 1): parts.append(cyl(name + f"_cap{sx}", c, 0.203, 0.04, (sx * 0.31, 0, 0), flat("geyser_grey", (0.55, 0.56, 0.58), 0.35, 0.6), "X", 48, bevel=0.006))
+    parts.append(cyl(name + "_dial", c, 0.045, 0.02, (0.16, -0.2, 0.0), flat("dial", (0.08, 0.08, 0.08), 0.4), "Y", 32))
+    parts.append(cyl(name + "_led", c, 0.012, 0.01, (-0.16, -0.205, -0.08), emission("geyser_led", (1.0, 0.25, 0.05), 6.0), "Y", 16))
+    for dx in (-0.1, 0.1): parts.append(cyl(name + f"_pipe{dx}", c, 0.012, 0.5, (dx, 0.0, -0.42), flat("chrome", (0.8, 0.8, 0.82), 0.15, 1.0), "Z", 16))
+    for p_ in parts: p_.parent = piv
+    return piv
 # ================================================================== SET 1: the salon, its storefront, street and yard
 S = col("salon"); XW, YD, ZC = 9.4, 15.0, 3.0
 # floor, walls, ceiling (the ceiling stays: it gets ghosted for the x-ray, never removed)
@@ -231,7 +252,7 @@ BASINS = []
 for i in range(3):
     lib("wash_basin", S, (2.0 + i * 0.95, 9.65, 0), math.pi, fit_h=1.0); BASINS.append((2.0 + i * 0.95, 9.65))
 HEAT = col("old_heaters")
-for i, x in enumerate((2.3, 3.8)): lib("water_heater", HEAT, (x, 10.12, 1.75), math.pi, fit_h=0.55)
+for i, x in enumerate((2.3, 3.8)): geyser(HEAT, (x, 9.98, 2.15), 0.0, 1.0, f"geyser{i}")
 # garden wall (right wall, front half) with planters, and plants about
 lib("vertical_garden", S, (XW / 2 - 0.35, 5.5, 0), math.pi / 2, fit_h=2.4)
 for k, (x, yy, n, h) in enumerate(((-3.9, 1.0, "monstera_big", 1.5), (3.9, 2.9, "monstera_small", 0.9), (1.0, 10.9, "plant_kit", 1.1), (-0.6, 2.8, "monstera_small", 0.8))):
@@ -242,7 +263,7 @@ box("desk_top", S, -3.05, 1.55, 1.05, -1.15, 2.3, 1.09, WALNUT(), 0.004)
 lib("lamp_brass", S, (-2.7, 1.9, 1.09), 0, fit_h=0.42)
 box("logo_wall", S, -3.6, 3.0, 0, -0.6, 3.12, ZC, STONE(), 0.004)
 ENRICH = os.path.join(REPO, "film/brand/enrich/enrich-ink.svg")
-svg_logo(ENRICH, S, 0.62, (-2.1, 2.98, 1.85), emission("logo_glow", (1.0, 0.96, 0.92), 1.4), None)
+logo_plate(S, 0.62, (-2.1, 2.985, 1.85), 1.6, "logo_inside")
 # waiting: leather sofa, side table, pendants
 lib("leather_sofa", S, (2.6, 1.2, 0), 0, fit_w=2.1)
 lib("side_table", S, (1.2, 1.2, 0), 0, fit_h=0.5)
@@ -275,11 +296,11 @@ for x in (-4.7, -2.7, -0.75, 0.75, 2.7, 4.7): box(f"mull{x}", FR, x - 0.035, -0.
 for sx in (-1, 1): box(f"door{sx}", FR, sx * 0.02, -0.03, 0, sx * 0.72, -0.01, 2.95, GLASS(), 0)
 for sx in (-1, 1): box(f"handle{sx}", FR, sx * 0.06, -0.12, 0.8, sx * 0.095, -0.08, 1.9, BRASS(), 0.006)
 box("fascia", FR, -4.9, -0.45, 3.0, 4.9, 0.0, 3.85, STONE(), 0.01)
-svg_logo(ENRICH, FR, 0.62, (0.0, -0.47, 3.43), emission("sign_glow", (1.0, 0.96, 0.92), 2.2), None)
+logo_plate(FR, 0.66, (0.0, -0.455, 3.43), 2.4, "logo_sign")
 area("sign_wash", FR, (0, -1.2, 3.9), (0, -0.45, 3.4), 3.0, 60, (1, 0.95, 0.9))
 SH = col("shutter"); z = 0.0
 while z < 2.95:
-    box(f"sh{z:.2f}", SH, -4.75, -0.52, z, 4.75, -0.49, z + 0.075, flat("shutter", (0.6, 0.61, 0.62), 0.35, 1.0), 0.003); z += 0.08
+    box(f"sh{z:.2f}", SH, -4.75, -0.43, z, 4.75, -0.40, z + 0.075, flat("shutter", (0.6, 0.61, 0.62), 0.35, 1.0), 0.003); z += 0.08
 # the building above and the street
 UP = col("upper")
 box("upper", UP, -XW / 2 - 0.2, -0.3, 3.85, XW / 2 + 0.2, YD + 0.2, 16.0, PLASTER(), 0)
@@ -313,22 +334,22 @@ anchor("styling", (-3.3, 5.6, 2.2)); anchor("wash", (3.0, 9.6, 1.6)); anchor("na
 anchor("paused", (0.6, 7.6, 2.5))
 # x-ray pipework (blue pair to every ceiling unit, red pair to basins / pedicure / washroom) in the ceiling void
 PI = col("pipes")
-def pipe(name, pts, color, r=0.028):
+def pipe(name, pts, color, r=0.05):
     cu = bpy.data.curves.new(name, "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = r; cu.bevel_resolution = 4; cu.use_fill_caps = True
     sp = cu.splines.new("POLY"); sp.points.add(len(pts) - 1)
     for p, q in zip(sp.points, pts): p.co = (*q, 1)
     o = bpy.data.objects.new(name, cu); cu.materials.append(flat("pipe_" + color, {"blue": (0.1, 0.3, 0.95), "red": (0.95, 0.15, 0.08)}[color], 0.25,
-        emit={"blue": (0.25, 0.5, 1.0), "red": (1.0, 0.3, 0.12)}[color], ek=2.5)); return link(o, PI)
+        emit={"blue": (0.25, 0.5, 1.0), "red": (1.0, 0.3, 0.12)}[color], ek=5.0)); return link(o, PI)
 zb, zr = ZC + 0.22, ZC + 0.36
 pipe("b_main", [(-1.5, YD + 1.7, 0.7), (-1.5, YD + 1.0, 0.7), (-1.5, YD + 1.0, zb), (-1.5, YD - 0.1, zb), (-0.9, YD - 0.1, zb), (-0.9, 1.2, zb)], "blue")
 pipe("b_ret", [(-0.7, 1.2, zb + 0.08), (-0.7, YD - 0.25, zb + 0.08), (-1.3, YD - 0.25, zb + 0.08), (-1.3, YD + 0.9, zb + 0.08), (-1.3, YD + 0.9, 0.55), (-1.3, YD + 1.7, 0.55)], "blue")
 for i, (x, yy) in enumerate(CAS):
-    pipe(f"b_{i}", [(-0.9, yy - 0.1, zb), (x - 0.1, yy - 0.1, zb), (x - 0.1, yy - 0.1, ZC + 0.05)], "blue", 0.02)
-    pipe(f"br_{i}", [(x + 0.1, yy + 0.1, ZC + 0.05), (x + 0.1, yy + 0.1, zb + 0.08), (-0.7, yy + 0.1, zb + 0.08)], "blue", 0.02)
+    pipe(f"b_{i}", [(-0.9, yy - 0.1, zb), (x - 0.1, yy - 0.1, zb), (x - 0.1, yy - 0.1, ZC + 0.05)], "blue", 0.035)
+    pipe(f"br_{i}", [(x + 0.1, yy + 0.1, ZC + 0.05), (x + 0.1, yy + 0.1, zb + 0.08), (-0.7, yy + 0.1, zb + 0.08)], "blue", 0.035)
 pipe("r_tank", [(-3.0, YD + 1.7, 1.0), (-3.0, YD + 0.9, 1.0), (-3.0, YD + 0.9, zr), (-3.0, YD - 0.15, zr), (0.9, YD - 0.15, zr), (0.9, 3.2, zr)], "red")
-for k, (x, yy) in enumerate(BASINS): pipe(f"r_b{k}", [(0.9, yy + 0.35, zr), (x, yy + 0.35, zr), (x, yy + 0.35, 1.0)], "red", 0.018)
-pipe("r_pedi", [(0.9, 4.0, zr), (3.9, 4.0, zr), (3.9, 4.0, 0.5)], "red", 0.018)
-pipe("r_wc", [(0.9, 13.6, zr), (-2.6, 13.6, zr), (-2.6, 13.6, 1.0)], "red", 0.018)
+for k, (x, yy) in enumerate(BASINS): pipe(f"r_b{k}", [(0.9, yy + 0.35, zr), (x, yy + 0.35, zr), (x, yy + 0.35, 1.0)], "red", 0.035)
+pipe("r_pedi", [(0.9, 4.0, zr), (3.9, 4.0, zr), (3.9, 4.0, 0.5)], "red", 0.035)
+pipe("r_wc", [(0.9, 13.6, zr), (-2.6, 13.6, zr), (-2.6, 13.6, 1.0)], "red", 0.035)
 pipe("r_ret", [(1.1, 3.2, zr + 0.07), (1.1, YD - 0.3, zr + 0.07), (-3.2, YD - 0.3, zr + 0.07), (-3.2, YD + 0.85, zr + 0.07), (-3.2, YD + 0.85, 0.5), (-3.2, YD + 1.7, 0.5)], "red")
 # air under the ceiling units: soft light curtains (blue = cool, amber = warm); never dots
 AIR = col("air_cool"); WARM = col("air_warm")
@@ -377,37 +398,37 @@ anchor("studio_unit", tuple(STUDIO + Vector((0.55, 0.3, 1.45))))
 OLD = col("studio_old")
 lib("ac_outdoor", OLD, STUDIO + Vector((0.8, 0.4, 0)), math.radians(20), fit_w=1.3)
 box("heater_board", OLD, STUDIO.x - 1.6, STUDIO.y + 0.8, 0, STUDIO.x - 0.6, STUDIO.y + 0.9, 2.2, PLASTER(), 0.005)
-for k, zz in enumerate((1.0, 1.65)): lib("water_heater", OLD, STUDIO + Vector((-1.1, 0.78, zz)), math.pi, fit_h=0.5)
+for k, zz in enumerate((1.15, 1.75)): geyser(OLD, STUDIO + Vector((-1.1, 0.62, zz)), 0.0, 1.0, f"sgeyser{k}")
 PH = col("phone")
 ph_piv = lib("iphone17", PH, STUDIO + Vector((-0.9, -1.4, 0.0)), math.radians(15), fit_h=0.163)
 ph_piv.scale = tuple(v * 5.0 for v in ph_piv.scale); ph_piv.rotation_euler = (math.radians(78), 0, math.radians(15)); ph_piv.location = STUDIO + Vector((-0.9, -1.2, 0.42))
 
 # ================================================================== SET 3: per 1,000 sq ft, two white architectural models
 PLATES = Vector((80, -40, 0)); PL = col("plates")
-sweep(PL, PLATES, 18, 12, 6, 3)
+sweep(PL, PLATES, 30, 12, 6, 3)
 def model(ctr, kind):
     w, d = 3.2, 3.0
-    box(f"pl_floor_{kind}", PL, ctr.x - w / 2, ctr.y - d / 2, 0, ctr.x + w / 2, ctr.y + d / 2, 0.06, flat("clay", (0.86, 0.85, 0.83), 0.7), 0.01)
+    box(f"pl_floor_{kind}", PL, ctr.x - w / 2, ctr.y - d / 2, 0, ctr.x + w / 2, ctr.y + d / 2, 0.06, flat("clay_floor", (0.55, 0.49, 0.43), 0.6), 0.01)
     for (x0, y0, x1, y1) in ((-w / 2, d / 2 - 0.04, w / 2, d / 2), (-w / 2, -d / 2, -w / 2 + 0.04, d / 2)):
-        box(f"pl_wall_{kind}{x0}{y0}", PL, ctr.x + x0, ctr.y + y0, 0.06, ctr.x + x1, ctr.y + y1, 0.95, flat("clay", (0.86, 0.85, 0.83), 0.7), 0.003)
+        box(f"pl_wall_{kind}{x0}{y0}", PL, ctr.x + x0, ctr.y + y0, 0.06, ctr.x + x1, ctr.y + y1, 0.5, flat("clay", (0.86, 0.85, 0.83), 0.7), 0.003)
     for (x, y) in ((-0.8, -0.6), (0.8, -0.6), (-0.8, 0.7), (0.8, 0.7)):
-        box(f"pl_cas_{kind}{x}{y}", PL, ctr.x + x - 0.22, ctr.y + y - 0.08, 0.9, ctr.x + x + 0.22, ctr.y + y + 0.08, 0.95, flat("clay2", (0.95, 0.95, 0.94), 0.5), 0.003)
+        box(f"pl_cas_{kind}{x}{y}", PL, ctr.x + x - 0.22, ctr.y + y - 0.08, 0.6, ctr.x + x + 0.22, ctr.y + y + 0.08, 0.64, flat("clay2", (0.95, 0.95, 0.94), 0.5), 0.003)
     if kind == "old":
         lib("ac_outdoor", PL, ctr + Vector((1.0, d / 2 + 0.6, 0)), math.pi, fit_w=0.75)
-        for k, x in enumerate((-1.0, -0.4)): lib("water_heater", PL, ctr + Vector((x, d / 2 - 0.06, 0.55)), math.pi, fit_h=0.28)
+        for k, x in enumerate((-1.0, -0.4)): geyser(PL, ctr + Vector((x, d / 2 - 0.2, 0.36)), 0.0, 0.55, f"pgeyser{k}")
         for (x, y) in ((-0.8, -0.6), (0.8, -0.6), (-0.8, 0.7), (0.8, 0.7)):
-            pipe(f"gas_{x}{y}", [tuple(ctr + Vector((1.0, d / 2 + 0.3, 0.4))), tuple(ctr + Vector((1.0, d / 2 - 0.1, 0.4))), tuple(ctr + Vector((1.0, d / 2 - 0.1, 0.99))),
-                 tuple(ctr + Vector((x, d / 2 - 0.1, 0.99))), tuple(ctr + Vector((x, y, 0.99)))], "red", 0.022)
+            pipe(f"gas_{x}{y}", [tuple(ctr + Vector((1.0, d / 2 + 0.3, 0.4))), tuple(ctr + Vector((1.0, d / 2 - 0.1, 0.4))), tuple(ctr + Vector((1.0, d / 2 - 0.1, 0.66))),
+                 tuple(ctr + Vector((x, d / 2 - 0.1, 0.66))), tuple(ctr + Vector((x, y, 0.66)))], "red", 0.022)
     else:
         glb(AV, PL, ctr + Vector((0.9, d / 2 + 0.6, 0)), 0, 0.55); glb(TK, PL, ctr + Vector((0.25, d / 2 + 0.6, 0)), 0, 0.55)
         for (x, y) in ((-0.8, -0.6), (0.8, -0.6), (-0.8, 0.7), (0.8, 0.7)):
-            pipe(f"w_{x}{y}", [tuple(ctr + Vector((0.9, d / 2 + 0.35, 0.4))), tuple(ctr + Vector((0.9, d / 2 - 0.1, 0.4))), tuple(ctr + Vector((0.9, d / 2 - 0.1, 1.0))),
-                 tuple(ctr + Vector((x, d / 2 - 0.1, 1.0))), tuple(ctr + Vector((x, y, 1.0)))], "blue", 0.024)
+            pipe(f"w_{x}{y}", [tuple(ctr + Vector((0.9, d / 2 + 0.35, 0.4))), tuple(ctr + Vector((0.9, d / 2 - 0.1, 0.4))), tuple(ctr + Vector((0.9, d / 2 - 0.1, 0.68))),
+                 tuple(ctr + Vector((x, d / 2 - 0.1, 0.68))), tuple(ctr + Vector((x, y, 0.68)))], "blue", 0.024)
         pipe("w_hot", [tuple(ctr + Vector((0.25, d / 2 + 0.35, 0.35))), tuple(ctr + Vector((0.25, d / 2 - 0.15, 0.35))), tuple(ctr + Vector((-1.0, d / 2 - 0.15, 0.35))), tuple(ctr + Vector((-1.0, 0.6, 0.35)))], "red", 0.024)
         lib("wash_basin", PL, ctr + Vector((-1.0, 0.3, 0.06)), 0, fit_h=0.5)
     anchor(f"plate_{kind}", tuple(ctr + Vector((0, 0, 1.6))))
 model(PLATES + Vector((-2.2, 0, 0)), "old"); model(PLATES + Vector((2.2, 0, 0)), "new")
-area("pl_key", PL, PLATES + Vector((-4, -6, 7)), PLATES, 5, 1600, (1, 0.97, 0.93)); area("pl_fill", PL, PLATES + Vector((6, -3, 4)), PLATES, 4, 500, (0.9, 0.95, 1))
+area("pl_key", PL, PLATES + Vector((-4, -6, 7)), PLATES, 5, 700, (1, 0.97, 0.93)); area("pl_fill", PL, PLATES + Vector((6, -3, 4)), PLATES, 4, 220, (0.9, 0.95, 1))
 
 # ================================================================== SET 4: seven models, 3 to 20 TR
 LINE = Vector((80, 40, 0)); LI = col("lineup")
@@ -446,18 +467,18 @@ s0, s1 = sc("numbers"); shot("numbers", s0, s1, STUDIO + Vector((-2.6, -4.2, 1.3
 s0, s1 = sc("gas"); shot("gas", s0, s1, STUDIO + Vector((-1.9, -1.6, 0.85)), STUDIO + Vector((0.1, 0.35, 0.5)), STUDIO + Vector((-1.6, -1.2, 0.75)), STUDIO + Vector((0.12, 0.35, 0.5)), 40, ["studio", "studio_avitor"], {"studio": 1})
 s0, s1 = sc("fit"); t1 = lstart("fit", 1) - 0.3; t2 = lstart("fit", 2) - 0.3
 shot("fit_yard", s0, t1, (-4.4, YD + 3.75, 1.65), (-2.2, YD + 1.9, 0.8), (-3.9, YD + 3.6, 1.55), (-2.2, YD + 1.9, 0.8), 22, SAL, {"sky": 1.0})
-shot("fit_blue", t1, t2, (7.5, -1.5, 6.5), (0.0, 7.0, 2.2), (6.5, 1.0, 5.6), (0.0, 7.5, 2.3), 26, SAL + ["pipes", "air_cool"], {"sky": 1.0, "inside": 0.7, "xray": 1, "blue": 1})
-shot("fit_red", t2, s1, (6.5, 1.0, 5.6), (0.0, 7.5, 2.3), (5.5, 4.0, 4.6), (1.5, 10.0, 1.8), 26, SAL + ["pipes", "air_cool"], {"sky": 1.0, "inside": 0.7, "xray": 1, "blue": 1, "red": 1})
+shot("fit_blue", t1, t2, (5.6, 1.6, 5.0), (-0.4, 7.2, 1.6), (5.0, 3.4, 4.5), (-0.6, 7.8, 1.6), 24, SAL + ["pipes", "air_cool"], {"sky": 1.0, "inside": 0.7, "xray": 1, "blue": 1})
+shot("fit_red", t2, s1, (5.0, 3.4, 4.5), (1.0, 9.0, 1.4), (4.2, 6.0, 4.0), (2.0, 10.0, 1.2), 24, SAL + ["pipes", "air_cool"], {"sky": 1.0, "inside": 0.7, "xray": 1, "blue": 1, "red": 1})
 s0, s1 = sc("rush"); t2 = at("rush", "harder", 0, 1) - 0.4; t3 = at("rush", "five", 0.1, 2) - 0.3
 shot("rush_a", s0, t2, (1.3, 2.2, 1.45), (-3.2, 5.6, 1.1), (1.1, 4.6, 1.45), (-3.3, 7.4, 1.1), 26, SAL + ["air_cool"], {"sky": 1.0, "inside": 1.0, "cool": 1, "dryers": 1})
-shot("rush_b", t2, t3, (7.2, 0.5, 5.4), (0.0, 8.0, 2.2), (6.4, 2.5, 5.0), (0.5, 8.5, 2.2), 26, SAL + ["pipes", "air_cool"], {"sky": 1.0, "inside": 0.7, "xray": 1, "blue": 1, "red": 1})
+shot("rush_b", t2, t3, (5.6, 1.6, 5.0), (-0.2, 7.6, 1.6), (4.6, 4.6, 4.4), (1.2, 9.4, 1.4), 24, SAL + ["pipes", "air_cool"], {"sky": 1.0, "inside": 0.7, "xray": 1, "blue": 1, "red": 1})
 shot("rush_c", t3, s1, (0.5, 7.2, 1.5), (3.0, 9.6, 1.0), (0.9, 7.8, 1.45), (3.0, 9.7, 1.0), 26, SAL + ["air_cool"], {"sky": 1.0, "inside": 1.0, "cool": 1})
 s0, s1 = sc("winter"); shot("winter", s0, s1, (0.8, 2.2, 1.5), (-3.0, 7.0, 1.4), (0.6, 4.0, 1.5), (-3.0, 8.6, 1.4), 24, SAL + ["air_warm"], {"sky": 0.5, "inside": 1.0, "warm": 1, "winter": 1})
-s0, s1 = sc("per1000"); shot("per1000", s0, s1, PLATES + Vector((0, -6.6, 4.2)), PLATES + Vector((0, 0.3, 0.4)), PLATES + Vector((0.3, -5.8, 3.8)), PLATES + Vector((0, 0.4, 0.4)), 32, ["plates"], {"studio": 1})
-s0, s1 = sc("power"); shot("power", s0, s1, PLATES + Vector((0.3, -5.8, 3.8)), PLATES + Vector((0, 0.4, 0.4)), PLATES + Vector((0, -7.2, 4.8)), PLATES + Vector((0, 0.5, 0.5)), 32, ["plates"], {"studio": 1})
+s0, s1 = sc("per1000"); shot("per1000", s0, s1, PLATES + Vector((0, -5.0, 3.3)), PLATES + Vector((0, 0.5, 0.35)), PLATES + Vector((0.2, -4.6, 3.0)), PLATES + Vector((0, 0.5, 0.35)), 26, ["plates"], {"studio": 1})
+s0, s1 = sc("power"); shot("power", s0, s1, PLATES + Vector((0.2, -4.6, 3.0)), PLATES + Vector((0, 0.5, 0.35)), PLATES + Vector((0, -5.6, 3.7)), PLATES + Vector((0, 0.6, 0.35)), 26, ["plates"], {"studio": 1})
 s0, s1 = sc("safe"); shot("safe", s0, s1, (2.6, 3.0, 1.6), (0.2, 7.6, 1.9), (2.4, 4.0, 1.6), (0.2, 7.6, 2.0), 26, SAL + ["air_cool", "safe"], {"sky": 0.35, "inside": 1.0, "cool": 1, "safe": at("safe", "attention", 0.4) - 0.6})
 s0, s1 = sc("app"); shot("app", s0, s1, STUDIO + Vector((-3.4, -3.6, 1.2)), STUDIO + Vector((-0.3, 0.4, 0.7)), STUDIO + Vector((-3.0, -3.2, 1.15)), STUDIO + Vector((-0.3, 0.4, 0.7)), 45, ["studio", "studio_avitor"], {"studio": 1})
-s0, s1 = sc("sizes"); shot("sizes", s0, s1, LINE + Vector((-1.0, -9.0, 2.4)), LINE + Vector((0.3, 0, 0.75)), LINE + Vector((-0.4, -8.0, 2.0)), LINE + Vector((0.3, 0, 0.75)), 40, ["lineup"], {"studio": 1})
+s0, s1 = sc("sizes"); shot("sizes", s0, s1, LINE + Vector((-0.6, -9.6, 2.4)), LINE + Vector((0.4, 0, 0.75)), LINE + Vector((-0.2, -8.8, 2.1)), LINE + Vector((0.4, 0, 0.75)), 34, ["lineup"], {"studio": 1})
 s0, s1 = sc("close"); shot("close", s0, s1 + 0.2, (2.2, -6.0, 1.5), (0.0, 0.0, 2.4), (6.0, -13.0, 1.7), (0.0, 0.0, 3.0), 32, SAL + ["shutter"], {"night": 1, "inside": 0.6, "shutter_down": s0 + 0.6})
 
 def key_vis(c, frame, on):
@@ -499,13 +520,17 @@ shut = [o for o in COLS["shutter"].all_objects]
 SH_Z = {o.name: o.matrix_world.translation.z for o in shut}
 def shutter_at(frame, up):
     for o in shut:
-        z0 = min(o.bound_box[i][2] for i in range(8))
-        o.location.z = up * (2.97 - z0); o.scale.z = 1.0 - 0.97 * up
-        o.keyframe_insert("location", index=2, frame=frame); o.keyframe_insert("scale", index=2, frame=frame)
+        o.location.z = up * 3.05                     # slides up behind the stone fascia
+        o.keyframe_insert("location", index=2, frame=frame)
 sh_open = next(s for s in SHOTS if s["name"] == "open"); f_up = F(sh_open["state"]["shutter_up"])
 shutter_at(1, 0.0); shutter_at(f_up, 0.0); shutter_at(f_up + 140, 1.0)
+for o in shut:
+    for fr_, hid in ((f_up + 141, True), (sh_close_f0 if False else 1, False)): pass
 sh_close = next(s for s in SHOTS if s["name"] == "close"); f_dn = F(sh_close["state"]["shutter_down"])
 shutter_at(sh_close["f0"], 1.0); shutter_at(f_dn, 1.0); shutter_at(f_dn + 200, 0.0)
+for o in shut:
+    for fr_, hid in ((1, False), (f_up + 141, True), (sh_close["f0"], False)):
+        o.hide_render = hid; o.keyframe_insert("hide_render", frame=fr_)
 # ghost ceiling + slab for the x-ray shots (the room stays readable, the pipes glow through)
 gm = bpy.data.materials.new("ghost"); gm.use_nodes = True; gnt = gm.node_tree; gb = gnt.nodes["Principled BSDF"]
 gb.inputs["Base Color"].default_value = (0.92, 0.92, 0.91, 1); gb.inputs["Roughness"].default_value = 0.6
@@ -514,7 +539,7 @@ gnt.links.new(gb.outputs[0], mx_.inputs[1]); gnt.links.new(tr_.outputs[0], mx_.i
 for o in (bpy.data.objects["ceiling"], bpy.data.objects["slab"]): o.data.materials.clear(); o.data.materials.append(gm)
 fac = mx_.inputs["Fac"]
 for sh in SHOTS:
-    fac.default_value = 0.88 if sh["state"].get("xray") else 0.0; fac.keyframe_insert("default_value", frame=sh["f0"])
+    fac.default_value = 1.0 if sh["state"].get("xray") else 0.0; fac.keyframe_insert("default_value", frame=sh["f0"])
 XR = [bpy.data.objects["slab"]] + [o for o in COLS["upper"].all_objects]
 for sh in SHOTS:   # the slab and the building above disappear for the x-ray (camera above the roof)
     for o in XR:

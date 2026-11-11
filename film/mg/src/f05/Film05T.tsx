@@ -86,7 +86,7 @@ const Ring: React.FC<{t: number; t0: number; x: number; y: number; c: string; v:
 };
 const Phone: React.FC<{cam: number[]; t: number; t0: number; t1: number; booked: number}> = ({cam, t, t0, t1, booked}) => {
   const k = Math.min(appear(t, t0, 0.6), leave(t, t1, 0.4)); if (k <= 0.002) return null;
-  void cam; const hpx = 500, w = 232, x = 760 - w / 2, yt = 168 + (1 - k) * 30;
+  void cam; const hpx = 500, w = 232, x = 330 - w / 2, yt = 168 + (1 - k) * 30;
   const rows: [string, string][] = [["Reception", "Cool · 22°"], ["Styling floor", "Cool · 21°"], ["Wash", "Hot water · 52°"], ["Nail & pedicure", "Cool · 22°"], ["Skin room 1", "Cool · 23°"]];
   return <div style={{position: "absolute", left: x - 9, top: yt - 9, width: w + 18, height: hpx + 18, borderRadius: 46, opacity: k,
     background: "linear-gradient(135deg,#C9CACC,#7E8084 40%,#D8D9DB 60%,#8A8C90)", boxShadow: "0 30px 60px rgba(0,0,0,0.6)"}}>
