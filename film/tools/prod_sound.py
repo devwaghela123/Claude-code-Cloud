@@ -2,7 +2,7 @@
 voice on top and the bed ducked under it.
 
   build(total_s, events, voice, out_wav)
-    events: [{"t": s, "k": "whoosh"|"swell"|"clunk"|"tap"|"chime"|"hit"}, {"t": s, "t1": s, "k": "hum"|"water"}]
+    events: [{"t": s, "k": "whoosh"|"swell"|"clunk"|"tap"|"chime"|"hit"}, {"t": s, "t1": s, "k": "hum"|"water"|"bleep"}]
     voice:  [(start_s, wav_path), ...]   48 kHz mono WAVs
 """
 import wave
@@ -94,6 +94,10 @@ def sfx(kind, dur=None):
         n = int(0.06 * SR)
         t = np.arange(n) / SR
         return _bp_fft(noise(n), 2000, 9000) * np.exp(-t * 120) * 0.18
+    if kind == "bleep":                              # censor bleep over a removed word (needs t1)
+        n = int(dur * SR)
+        t = np.arange(n) / SR
+        return np.sin(2 * np.pi * 1000 * t) * _env(n, 0.006, 0.006) * 0.22
     if kind == "chime":
         n = int(1.4 * SR)
         t = np.arange(n) / SR
@@ -139,7 +143,7 @@ def build(total, events, voice, out_wav, pad_on=True, pad=None):
         bed[:len(p)] += p[:n]
     fx = np.zeros((n, 2))
     for e in events:
-        if e["k"] in ("hum", "water", "room"):
+        if e["k"] in ("hum", "water", "room", "bleep"):
             if e["t1"] - e["t"] < 0.05:
                 continue
             x = sfx(e["k"], e["t1"] - e["t"])

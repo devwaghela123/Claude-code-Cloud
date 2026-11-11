@@ -35,5 +35,17 @@ ev += [{"t": 1.0, "k": "swell"},
        {"t": sc["close"]["start"], "t1": sc["close"]["end"], "k": "hum"},
        {"t": word("close", {"weather"}, 0.0), "k": "hit"}]
 voice = [(v["start"], os.path.join(vo_dir, v["key"] + ".wav")) for s in T["scenes"] for v in s["vo"]]
+# Dev, 11 Nov: the word "comprehensive" (e28, "a three-year comprehensive warranty") is removed: voice muted, bleep over it.
+# Window from the voice envelope: the k-closure starts at 3.36 s into e28, "warranty" starts at 3.98 s.
+import tempfile, wave as _w, numpy as _np
+MUTE = {"e28": (3.36, 3.98)}
+for i, (t0, path) in enumerate(voice):
+    k = os.path.basename(path)[:-4]
+    if k in MUTE:
+        a, b = MUTE[k]; r = _w.open(path); prm = r.getparams(); x = _np.frombuffer(r.readframes(r.getnframes()), _np.int16).astype(float); r.close()
+        sr = prm.framerate; i0, i1, f = int(a * sr), int(b * sr), int(0.005 * sr)
+        g = _np.ones(len(x)); g[i0:i1] = 0; g[i0 - f:i0] = _np.linspace(1, 0, f); g[i1:i1 + f] = _np.linspace(0, 1, f)
+        tmp = os.path.join(tempfile.gettempdir(), f"{k}_muted.wav"); o = _w.open(tmp, "wb"); o.setparams(prm); o.writeframes((x * g).astype(_np.int16).tobytes()); o.close()
+        voice[i] = (t0, tmp); ev.append({"t": t0 + a, "t1": t0 + b, "k": "bleep"})
 SND.build(T["total"], ev, voice, out, pad=False)
 print("mixed", out, T["total"])
