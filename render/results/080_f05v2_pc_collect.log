@@ -1,0 +1,14 @@
+﻿job 080_f05v2_pc_collect on DESKTOP-DNCJ49A 2026-11-11T16:17:43
+
+>>> $n = (Get-ChildItem 'C:\Users\Jash\Downloads\avitor rendering\f05v2_v4\frames\f*.jpg' | Measure-Object).Count - 1; Set-Content -Path 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\render\results\f05v2\pc_collect_count.txt' -Value $n; Write-Host "frames kept: $n"; & 'C:\Users\Jash\Downloads\avitor rendering\tools\ffmpeg\ffmpeg-master-latest-win64-gpl\bin\ffmpeg.exe' -y -v error -framerate 60 -start_number 1 -i 'C:\Users\Jash\Downloads\avitor rendering\f05v2_v4\frames\f%05d.jpg' -frames:v $n -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\render\results\f05v2\pc_collect.mp4'
+frames kept: 783
+powershell.exe : [in#0/image2 @ 000002063b7a1d00] Could not open file : C:\Users\Jash\Downloads\avitor 
+rendering\f05v2_v4\frames\f00784.jpg
+At C:\Users\Jash\Downloads\avitor 
+rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\pc\job.ps1:63 char:14
++     $lines = & powershell -NoProfile -Command $cmd 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([in#0/image2 @ ...ames\f00784.jpg:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[in#0/image2 @ 000002063b7a42c0] Error during demuxing: No such file or directory

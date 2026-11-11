@@ -1,0 +1,10 @@
+﻿{
+    "name":  "080_f05v2_pc_collect",
+    "gpu":  "NVIDIA GeForce RTX 4060",
+    "finished":  "2026-11-11T16:17:51",
+    "step_seconds":  [
+                         7.5
+                     ],
+    "status":  "ok",
+    "seconds":  7.6
+}
