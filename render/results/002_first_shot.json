@@ -1,13 +1,13 @@
 ﻿{
     "name":  "002_first_shot",
     "gpu":  "NVIDIA GeForce RTX 4060",
-    "finished":  "2026-11-03T20:18:50",
+    "finished":  "2026-11-03T20:29:24",
     "step_seconds":  [
-                         4.7,
-                         474.4,
-                         594.9,
-                         2.3
+                         0.5,
+                         299.2,
+                         306,
+                         1.5
                      ],
     "status":  "ok",
-    "seconds":  1076.4
+    "seconds":  607.3
 }
