@@ -1,0 +1,9 @@
+{
+ "name": "010_hello_gpu",
+ "steps": [
+  "{BLENDER} -b --factory-startup --python '{REPO}\\film\\tools\\pc\\gpu_test.py' -- '{OUT}\\gpu_test.json'",
+  "Get-Content '{OUT}\\gpu_test.json'"
+ ],
+ "outputs": [],
+ "note": "Film 05 v2: proves the PC runner is online on this branch and Cycles sees the RTX 4060 (OptiX)"
+}
