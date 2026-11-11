@@ -38,6 +38,7 @@ const node = (root: THREE.Object3D, name: string) => { let r: THREE.Object3D | u
 const wpos = (o: THREE.Object3D) => o.getWorldPosition(new THREE.Vector3());
 const wry = (o: THREE.Object3D) => new THREE.Euler().setFromQuaternion(o.getWorldQuaternion(new THREE.Quaternion()), "YXZ").y;
 
+const ownMats = <T extends THREE.Object3D>(o: T): T => { o.traverse((c) => { const m = c as THREE.Mesh; if (m.isMesh) m.material = Array.isArray(m.material) ? m.material.map((q) => q.clone()) : (m.material as THREE.Material).clone(); }); return o; };
 export const STUDIO = V(90, 0, 0), PLATES = V(90, 0, -60), LINEUP = V(90, 0, 60);
 export const MODELS7 = [[-4.2, 0.55], [-2.95, 0.65], [-1.6, 0.75], [-0.1, 0.85], [1.45, 0.95], [3.1, 1.05], [4.9, 1.15]] as const;
 const BLUE = () => new THREE.MeshStandardMaterial({color: "#2C5BC4", roughness: 0.55}), RED = () => new THREE.MeshStandardMaterial({color: "#C2352B", roughness: 0.55});
@@ -46,7 +47,7 @@ const cB = new THREE.Color("#4F8BFF"), cI = new THREE.Color("#9CC8FF"), cH = new
 
 export function buildWorld(scene: THREE.Scene) {
   const root = new THREE.Group(); scene.add(root);
-  const salon = LIB.salon!.clone(true); root.add(salon); salon.updateMatrixWorld(true);
+  const salon = ownMats(LIB.salon!.clone(true)); root.add(salon); salon.updateMatrixWorld(true);
   salon.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true;
     const mt = m.material as THREE.MeshStandardMaterial; if (mt && mt.name === "glass") { mt.transparent = true; mt.opacity = 0.16; mt.depthWrite = false; mt.userData.noOcclude = true; }
     if (mt && /led|sign_glow|heater_led/.test(mt.name)) glow(m); } });
@@ -152,13 +153,13 @@ export function buildWorld(scene: THREE.Scene) {
   const plateMat = new THREE.MeshStandardMaterial({color: "#2A2D31", roughness: 0.6});
   const mkPlate = (x: number) => { const p = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.08, 4.8), plateMat.clone()); p.position.set(x, 0.04, 0); p.receiveShadow = true; plates.add(p); return p; };
   mkPlate(-3.0); mkPlate(3.0);
-  const cas4 = (x0: number) => [[-1.2, -1.2], [1.2, -1.2], [-1.2, 1.2], [1.2, 1.2]].map(([a, b]) => { const c = parts.cassettes[0].clone(true); c.position.set(0, 0, 0);
+  const cas4 = (x0: number) => [[-1.2, -1.2], [1.2, -1.2], [-1.2, 1.2], [1.2, 1.2]].map(([a, b]) => { const c = ownMats(parts.cassettes[0].clone(true)); c.position.set(0, 0, 0);
     const g = new THREE.Group(); g.add(c); const p0 = wpos(parts.cassettes[0]); c.position.set(-p0.x, -3.0 + 1.6, -p0.z); g.position.set(x0 + a, 0, b); g.scale.setScalar(0.9); plates.add(g); return g; });
   cas4(-3.0); cas4(3.0);
   const pOdu = inst("ac_outdoor", {w: 1.0}); pOdu.position.set(-3.0, 0.08, -2.0); plates.add(pOdu);
   const pUnit = inst("avitor", {h: 0.85}); pUnit.position.set(3.6, 0.08, -2.0); plates.add(pUnit);
   const pTank = inst("tank", {h: 0.77}); pTank.position.set(2.6, 0.08, -2.0); plates.add(pTank);
-  const pHeat = [0, 1].map((i) => { const h = parts.heaters[i].clone(true); const p0 = wpos(parts.heaters[i]); h.children.forEach((c) => c.position.sub(V(0, 0, 0)));
+  const pHeat = [0, 1].map((i) => { const h = ownMats(parts.heaters[i].clone(true)); const p0 = wpos(parts.heaters[i]); h.children.forEach((c) => c.position.sub(V(0, 0, 0)));
     const g = new THREE.Group(); g.add(h); h.position.set(-p0.x, -p0.y, -p0.z); g.position.set(-4.6 + i * 1.1, 1.15, 1.9); g.scale.setScalar(0.8); plates.add(g); return g; });
   const plateFlowsL: Flow[] = [], plateFlowsR: Flow[] = [];
   const prun = (pts: [number, number, number][], mat: THREE.Material, col: THREE.Color, list: Flow[], r = 0.03) => {
