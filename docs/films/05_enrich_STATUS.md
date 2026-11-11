@@ -29,3 +29,8 @@
   per-frame cost cut 57% (local benchmark, 30 frames: 207 s → 89 s): no GTAO; shadow map redrawn only when the lit world
   changes; reflection lighting only in studio shots; 3D layer rendered at 1024×576 and scaled to 720p (type stays 720p);
   container memory 24 GB. Projection ≈ $5.2. Full render pushed: render/film05/f05_v1.json → render/results/film05/f05_v1/.
+- 2026-11-11 02:18 UTC: **v1 done.** render/results/film05/f05_v1/f05_v1.mp4 (3:43, 1280×720, 60 fps, Lily mixed).
+  Modal (forbiddenelon, billing check): full render $2.63 + cost test $0.63 = **$3.26** of the $8 ceiling; billed $0.00;
+  forbiddenelon credits used $19.86 of $30 → $10.14 left this month. devwaghela44 untouched.
+  Known small things (not re-rendered, per Dev's "don't loop"): the per-1,000 sq ft plates show ceiling units floating
+  over the plates; the 3–20 TR labels fade late in the lineup; the app phone overlaps the studio unit.
