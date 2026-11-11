@@ -34,7 +34,14 @@ for m in sorted(os.listdir(VO)):
                         "-ar", "48000", "-ac", "1", os.path.join(wav, m[:-4] + ".wav")], check=True)
 mix = os.path.join(tmp, "mix.wav")
 subprocess.run([sys.executable, "film/mg/f05_mix.py", "film/mg/src/f05/timeline05.json", wav, mix], check=True)
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", plate, "-i", TYPE, "-i", mix, "-filter_complex",
+if os.path.isdir(TYPE):                          # PNG sequence from `remotion render Film05T --sequence` (index 0 = film frame 1)
+    import glob
+    first = sorted(glob.glob(os.path.join(TYPE, "element-*.png")))[0]
+    digits = len(os.path.basename(first)[8:-4])
+    type_in = ["-framerate", "60", "-start_number", "0", "-i", os.path.join(TYPE, f"element-%0{digits}d.png")]
+else:
+    type_in = ["-i", TYPE]
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", plate, *type_in, "-i", mix, "-filter_complex",
                 "[0:v][1:v]overlay=0:0:format=auto,fade=t=in:st=0:d=0.8,format=yuv420p[v]", "-map", "[v]", "-map", "2:a",
                 "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-r", "60", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
                 "-shortest", OUT], check=True)
