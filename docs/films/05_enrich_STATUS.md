@@ -34,3 +34,13 @@
   forbiddenelon credits used $19.86 of $30 → $10.14 left this month. devwaghela44 untouched.
   Known small things (not re-rendered, per Dev's "don't loop"): the per-1,000 sq ft plates show ceiling units floating
   over the plates; the 3–20 TR labels fade late in the lineup; the app phone overlaps the studio unit.
+
+## v2 (11 Nov, Dev: "redo it like the examples", 720p60, split PC RTX 4060 + Modal forbiddenelon, all remaining credit)
+- Approach: the whole film is one Blender Cycles scene (film/models05v2/f05v2_build.py) built the same way on the PC
+  (portable Blender 5.2.2) and on the GitHub runner for Modal (bpy 5.2.2): R7-level salon (marble, walnut slats, green
+  tile, round backlit mirrors, coves, flush one-way cassettes, 3D lit Enrich logo inside + on the fascia), studio sweep with
+  softboxes, white-model "per 1,000 sq ft" plates, lineup. Eye-level cameras, 23 shots on the voice timeline05.
+- Assets: film/models05v2/lib (22 free models, slimmed; credits CREDITS_f05v2.txt). Type layer: film/mg/src/f05/Film05T.tsx
+  (transparent; pins from Blender, pins05v2.json). Render: PC jobs render/pc/*.json; Modal: render/f05v2/modal_*.json →
+  .github/workflows/f05v2-modal.yml. Segments land in render/results/f05v2/.
+- PC runner: `C:\Users\Jash\Downloads\avitor rendering\actions-runner\run.cmd` (Dev starts it); push step made robust.
