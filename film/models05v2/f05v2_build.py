@@ -535,6 +535,7 @@ cy.sample_clamp_indirect = 8.0; cy.seed = 0; cy.use_animated_seed = False; cy.ca
 r.use_motion_blur = True; r.motion_blur_shutter = 0.35
 scene.view_settings.view_transform = "AgX"; scene.view_settings.look = "AgX - Medium High Contrast"; scene.view_settings.exposure = 0.0
 r.image_settings.file_format = "JPEG"; r.image_settings.quality = 94
+if os.environ.get("PACK") == "1": bpy.ops.file.pack_all()
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
 
 # ------------------------------------------------------------------ pins: 2D screen position (0..1280, 0..720) of every anchor, every 2nd frame

@@ -1,0 +1,70 @@
+# Film 05 v2: Modal's half of the Cycles render (forbiddenelon only). Push render/f05v2/modal_*.json:
+#   {"name": "modal_a", "frames": "6001-9000", "samples": 64}
+# The runner builds the scene from the repo (same script as the PC), packs it, uploads it to the Modal volume, renders the
+# range on L40S GPUs (modal_batch.py: <= 8 GPUs, skips frames already done), encodes an mp4 segment, commits it.
+name: Film 05 v2 Modal
+on:
+  push:
+    branches: ["claude/gallant-mccarthy-u715j8"]
+    paths: ["render/f05v2/modal_*.json"]
+concurrency:
+  group: f05v2-modal
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    environment: MODAL_TOKEN_ID          # forbiddenelon only (Dev): never the devwaghela44 repo secrets
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.FORBIDDEN_MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.FORBIDDEN_MODAL_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            film/models05v2
+            film/models05/out
+            film/mg/src/f05
+            film/brand
+            film/tools
+            render/f05v2
+            render/results/f05v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Job
+        id: pick
+        run: |
+          J=$(git diff --name-only HEAD~1 HEAD -- 'render/f05v2/modal_*.json' | head -1)
+          echo "job=$J" >> "$GITHUB_OUTPUT"; [ -n "$J" ] || exit 0
+          echo "JOB=$J" >> "$GITHUB_ENV"
+          echo "NAME=$(python -c "import json;print(json.load(open('$J'))['name'])")" >> "$GITHUB_ENV"
+          echo "FRAMES=$(python -c "import json;print(json.load(open('$J'))['frames'])")" >> "$GITHUB_ENV"
+          echo "SPP=$(python -c "import json;print(json.load(open('$J')).get('samples',64))")" >> "$GITHUB_ENV"
+      - name: Build the scene (same script as the PC) and upload it
+        if: steps.pick.outputs.job != ''
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
+          pip install -q bpy==5.2.2 modal
+          PACK=1 python film/models05v2/f05v2_build.py -- "$GITHUB_WORKSPACE" /tmp/cache /tmp/f05v2.blend 2>&1 | grep -E "BUILT|Error|Traceback" || true
+          ls -la /tmp/f05v2.blend
+          modal volume create avitor-scenes 2>/dev/null || true
+          modal volume put --force avitor-scenes /tmp/f05v2.blend /f05v2.blend
+      - name: Render on Modal (L40S) and encode
+        if: steps.pick.outputs.job != ''
+        run: |
+          python -c "import json,os;json.dump([{'blend':'f05v2.blend','frames':os.environ['FRAMES'],'outdir':'/tmp/frames'}],open('/tmp/jobs.json','w'))"
+          modal run film/tools/modal_batch.py --jobs /tmp/jobs.json --samples $SPP --chunk 30 2>&1 | grep -vE "^\s*$" | tail -40
+          A=${FRAMES%-*}; B=${FRAMES#*-}; N=$((B - A + 1)); D=render/results/f05v2; mkdir -p $D
+          ffmpeg -v error -y -framerate 60 -start_number $A -i /tmp/frames/f%04d.jpg -frames:v $N -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p -movflags +faststart $D/$NAME.mp4
+          ls -la $D
+      - name: Push the segment
+        if: always() && steps.pick.outputs.job != ''
+        run: |
+          git config user.name "modal-render"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse render/results/f05v2; git diff --cached --quiet && exit 0
+          git commit -q -m "Film 05 v2 Modal segment: $NAME"
+          for i in 1 2 3 4; do git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git fetch -q origin "$GITHUB_REF_NAME" && git rebase -q FETCH_HEAD; sleep $((4 * i)); done; exit 1
