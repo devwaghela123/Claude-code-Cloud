@@ -44,3 +44,7 @@
   (transparent; pins from Blender, pins05v2.json). Render: PC jobs render/pc/*.json; Modal: render/f05v2/modal_*.json →
   .github/workflows/f05v2-modal.yml. Segments land in render/results/f05v2/.
 - PC runner: `C:\Users\Jash\Downloads\avitor rendering\actions-runner\run.cmd` (Dev starts it); push step made robust.
+- 11 Nov (Dev: "stop the PC, use its frames, finish on the third account"): PC stopped after 783 frames
+  (pc_collect.mp4, 1-783). Rest on Modal account 3 "projetx" (GitHub secrets THIRD_MODAL_*; $0 used at start):
+  third_00784 (784-6000) and third_10001 (10001-13390). forbiddenelon segments kept: 6001-10000. assemble.py updated.
+- The Modal workflow queue is now per branch (another branch's Film 05 run had cancelled and blocked these jobs).
