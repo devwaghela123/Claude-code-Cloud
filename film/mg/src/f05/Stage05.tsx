@@ -33,11 +33,11 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, hemi: TH
   const bg = st.studio > 0.5 ? studio : st.cut > 0.5 ? doll : day;
   (scene.background as THREE.Color).copy(bg); (scene.fog as THREE.Fog).color.copy(bg);
   (scene.fog as THREE.Fog).near = st.studio > 0.5 ? 14 : 60; (scene.fog as THREE.Fog).far = st.studio > 0.5 ? 38 : 170;
-  key.intensity = (st.studio > 0.5 ? 2.2 : 2.6 * (1 - 0.85 * st.night)) * (1 - 0.3 * st.winter);
+  key.intensity = (st.studio > 0.5 ? 1.5 : 1.9 * (1 - 0.85 * st.night)) * (1 - 0.3 * st.winter);
   key.color.set(st.winter > 0.5 ? "#CFE0FF" : "#FFF0DC");
-  hemi.intensity = st.studio > 0.5 ? 0.35 : 0.55 * (1 - 0.6 * st.night);
-  inside.forEach((l) => (l.intensity = (st.studio > 0.5 ? 0 : 7 + 9 * st.night) * (st.winter > 0.5 ? 0.85 : 1)));
-  scene.environmentIntensity = st.studio > 0.5 ? 0.6 : 0.35;
+  hemi.intensity = st.studio > 0.5 ? 0.25 : 0.4 * (1 - 0.6 * st.night);
+  inside.forEach((l) => (l.intensity = (st.studio > 0.5 ? 0 : 2.2 + 4 * st.night) * (st.winter > 0.5 ? 0.85 : 1)));
+  scene.environmentIntensity = st.studio > 0.5 ? 0.45 : 0.25;
   const c = st.studio > 0.5 ? new THREE.Vector3(st.cam[3], 0, st.cam[5]) : new THREE.Vector3(0, 0, -8);
   key.target.position.copy(c); key.position.set(c.x + 9, 18, c.z + 7); key.target.updateMatrixWorld();
   // ---- the salon
@@ -59,7 +59,7 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, hemi: TH
   w.studioFade[0](so ? st.sUnit : 0); w.studioFade[1](so ? st.sTank : 0);
   w.stage.visible = so && (st.sUnit > 0.01 || st.phoneO > 0.01); w.lineStage.visible = so && st.line7.some((v) => v > 0.01);
   w.line7.forEach((u, i) => { u.fade(so ? st.line7[i] : 0); u.g.position.y = -0.3 * (1 - st.line7[i]); });
-  w.phoneFade(so ? st.phoneO : 0);
+  w.phoneFade(0); w.phone.visible = false;
   w.platesFade(so ? st.platesO : 0);
   w.plateFlowsL.forEach((f) => f.set({o: st.plateL * st.platesO * (so ? 1 : 0), t, speed: 1.1}));
   w.plateFlowsR.forEach((f) => f.set({o: st.plateR * st.platesO * (so ? 1 : 0), t, speed: 1.1}));
@@ -75,7 +75,7 @@ function WorldR({t}: {t: number}) {
     const pm = new THREE.PMREMGenerator(gl);
     scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.background = new THREE.Color("#000"); scene.fog = new THREE.Fog(0x000000, 60, 170);
-    gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.0;
+    gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 0.82;
     gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
     const key = new THREE.DirectionalLight("#FFF0DC", 2.6); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
     const sc = key.shadow.camera as THREE.OrthographicCamera; sc.left = -14; sc.right = 14; sc.top = 14; sc.bottom = -14; sc.near = 1; sc.far = 60;
@@ -106,7 +106,7 @@ function Post() {
     ao.updateGtaoMaterial({radius: 0.5, distanceExponent: 1.4, thickness: 1.0, scale: 1.0, samples: 8});
     ao.updatePdMaterial({lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 5, rings: 2, samples: 8});
     ao.blendIntensity = 0.85; fin.addPass(ao);
-    fin.addPass(new UnrealBloomPass(new THREE.Vector2(1280, 720), 0.32, 0.5, 0.9));
+    fin.addPass(new UnrealBloomPass(new THREE.Vector2(1280, 720), 0.22, 0.4, 2.4));
     fin.addPass(new OutputPass());
     const grade = new ShaderPass(new THREE.ShaderMaterial({
       uniforms: {tDiffuse: {value: null}, winter: {value: 0}, dark: {value: 0}},

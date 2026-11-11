@@ -71,6 +71,7 @@ function scene(s: Scene, lt: number): S {
       const k = s.name === "meet" ? 0 : s.name === "numbers" ? 1 : 2;
       const cams = [[sx - 3.9, 1.35, 4.6, sx + 0.1, 0.72, 0, 32], [sx - 3.0, 1.15, 3.6, sx + 0.1, 0.7, 0, 32], [sx - 2.4, 0.75, 2.6, sx + 0.25, 0.6, 0, 34], [sx - 1.9, 0.9, 2.3, sx + 0.45, 0.65, 0, 34]];
       st.cam = glide(cams[k], cams[k + 1], lt, end);
+      if (s.name === "numbers") { st.cam[3] -= 0.55; st.cam[5] -= 0.45; st.cam[0] -= 0.5; st.cam[2] += 0.6; }
       if (s.name === "meet") { st.sUnit = IN(lt, A("meet", 0) - 0.4, 1.2); st.sTank = IN(lt, A("water", 0.3) - 0.4, 1.0); }
       break;
     }
@@ -109,8 +110,8 @@ function scene(s: Scene, lt: number): S {
     }
     case "app": {
       st.studio = 1; st.unitO = 0; st.tankO = 0; st.phoneO = 1; st.sUnit = 1; st.sTank = 1;
-      st.cam = glide([sx - 2.2, 1.0, 6.6, sx + 0.2, 0.55, 3.6, 30], [sx - 1.6, 0.85, 6.1, sx + 0.2, 0.55, 3.6, 30], lt, lineAt(s, 1));
-      if (lt > lineAt(s, 1)) st.cam = camLerp([sx - 1.6, 0.85, 6.1, sx + 0.2, 0.55, 3.6, 30], [sx - 3.6, 1.3, 4.6, sx + 0.1, 0.7, 0.6, 32], smooth((lt - lineAt(s, 1)) / 2.5));
+      st.cam = glide([sx - 4.6, 1.5, 5.2, sx - 0.6, 0.7, 0.2, 32], [sx - 4.0, 1.3, 4.6, sx - 0.5, 0.7, 0.2, 32], lt, lineAt(s, 1));
+      if (lt > lineAt(s, 1)) st.cam = camLerp([sx - 4.0, 1.3, 4.6, sx - 0.5, 0.7, 0.2, 32], [sx - 3.6, 1.3, 4.6, sx + 0.1, 0.7, 0.6, 32], smooth((lt - lineAt(s, 1)) / 2.5));
       break;
     }
     case "sizes": {

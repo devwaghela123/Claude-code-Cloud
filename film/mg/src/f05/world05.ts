@@ -50,7 +50,11 @@ export function buildWorld(scene: THREE.Scene) {
   const salon = ownMats(LIB.salon!.clone(true)); root.add(salon); salon.updateMatrixWorld(true);
   salon.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true;
     const mt = m.material as THREE.MeshStandardMaterial; if (mt && mt.name === "glass") { mt.transparent = true; mt.opacity = 0.16; mt.depthWrite = false; mt.userData.noOcclude = true; }
-    if (mt && /led|sign_glow|heater_led/.test(mt.name)) glow(m); } });
+    if (mt && /led|sign_glow|heater_led/.test(mt.name)) glow(m);
+    if (mt && mt.name === "mirror") { mt.color.set("#5E6670"); mt.roughness = 0.08; mt.envMapIntensity = 0.5; }
+    if (mt && /led_warm|sign_glow/.test(mt.name)) { (mt as any).emissiveIntensity = 0.45; }
+    if (mt && mt.name === "cas_white") { mt.color.set("#D9DADB"); mt.roughness = 0.5; }
+    if (mt && mt.name === "enrich_sign") { mt.transparent = true; mt.alphaTest = 0.4; mt.color.set("#E8E6E1"); } } });
   const A = (n: string) => node(salon, "A_" + n)!;
   const parts = {ceiling: node(salon, "ceiling")!, slab: node(salon, "slab_top")!, upper: node(salon, "upper")!, shutter: node(salon, "shutter")!,
     front: node(salon, "front")!, street: node(salon, "street")!, yard: node(salon, "yard")!,

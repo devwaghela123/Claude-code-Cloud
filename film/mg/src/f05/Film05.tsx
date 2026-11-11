@@ -82,19 +82,21 @@ const Ring: React.FC<{t: number; t0: number; x: number; y: number; c: string; v:
 };
 const Phone: React.FC<{cam: number[]; t: number; t0: number; t1: number; booked: number}> = ({cam, t, t0, t1, booked}) => {
   const k = Math.min(appear(t, t0, 0.6), leave(t, t1, 0.4)); if (k <= 0.002) return null;
-  const P = STUDIO.clone().add({x: 0.2, y: 0, z: 3.6} as any);
-  const [xt, yt] = project(cam, P.x, 1.0, P.z), [xb, yb] = project(cam, P.x, 0.06, P.z);
-  const hpx = Math.abs(yb - yt), w = hpx * 0.46, x = (xt + xb) / 2 - w / 2;
+  void cam; const hpx = 500, w = 232, x = 760 - w / 2, yt = 168 + (1 - k) * 30;
   const rows: [string, string][] = [["Reception", "Cool · 22°"], ["Styling floor", "Cool · 21°"], ["Wash", "Hot water · 52°"], ["Nail & pedicure", "Cool · 22°"], ["Skin room 1", "Cool · 23°"]];
-  return <div style={{position: "absolute", left: x, top: yt + hpx * 0.02, width: w, height: hpx * 0.96, borderRadius: w * 0.14, overflow: "hidden", opacity: k,
+  return <div style={{position: "absolute", left: x - 9, top: yt - 9, width: w + 18, height: hpx + 18, borderRadius: 46, opacity: k,
+    background: "linear-gradient(135deg,#C9CACC,#7E8084 40%,#D8D9DB 60%,#8A8C90)", boxShadow: "0 30px 60px rgba(0,0,0,0.6)"}}>
+  <div style={{position: "absolute", left: 9, top: 9, width: w, height: hpx, borderRadius: 38, overflow: "hidden",
     background: "linear-gradient(180deg,#14171C,#0B0D10)", fontFamily: FONT, color: "#F5F5F7", padding: w * 0.07, boxSizing: "border-box"}}>
+    <div style={{position: "absolute", left: w / 2 - 42, top: 11, width: 84, height: 24, borderRadius: 14, background: "#000"}} />
+    <div style={{display: "flex", justifyContent: "space-between", fontSize: 12, fontWeight: 600, marginTop: 2}}><span>8:12</span><span>●●● ▮</span></div>
     <div style={{fontSize: w * 0.05, color: GREYT, marginTop: w * 0.12}}>AVITOR</div>
     <div style={{fontSize: w * 0.085, fontWeight: 700, marginTop: w * 0.01}}>Enrich · Andheri W</div>
     <div style={{fontSize: w * 0.05, color: "#2BE89C", marginTop: w * 0.02}}>● All running · 16° / 55°</div>
     {rows.map(([a, b], i) => <div key={i} style={{display: "flex", justifyContent: "space-between", fontSize: w * 0.052, padding: `${w * 0.035}px 0`, borderBottom: "1px solid rgba(255,255,255,0.08)"}}><span>{a}</span><span style={{color: i === 2 ? HOT : COOL}}>{b}</span></div>)}
     <div style={{marginTop: w * 0.07, background: booked > 0.5 ? "rgba(43,232,156,0.16)" : "#F5F5F7", color: booked > 0.5 ? "#2BE89C" : "#0B0D10", borderRadius: w * 0.06, textAlign: "center", padding: `${w * 0.05}px 0`, fontSize: w * 0.058, fontWeight: 700}}>
       {booked > 0.5 ? "✓ Technician booked · today, 8:15 PM" : "Book service"}</div>
-  </div>;
+  </div></div>;
 };
 const CITIES = ["Mumbai", "Pune", "Ahmedabad", "Bengaluru", "Vadodara", "Surat", "Indore"];
 
@@ -102,8 +104,6 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: ReturnType<typeof state
   const t = lt, end = s.end - s.start, A = (w: string | string[], f = 0, li = -1, n = 0) => at(s, w, f, li, n), cam = st.cam;
   switch (s.name) {
     case "open": return <>
-      <div style={{position: "absolute", left: 0, top: 236, width: 1280, textAlign: "center", opacity: Math.min(appear(t, 0.6, 1.0), leave(t, A("twelve", 0, 1) - 0.2, 0.5))}}>
-        <Img src={staticFile("enrich-ink.svg")} style={{width: 210, filter: "invert(1) drop-shadow(0 2px 14px rgba(0,0,0,0.5))"}} /></div>
       <Track t={t} end={end} cues={[{t0: A("seven", 0) - 0.1, title: "Over 100 salons. 7 cities.", sub: CITIES.join(" · ")}, {t0: A("twelve", 0, 1) - 0.1, title: "Twelve hours a day."}]} /></>;
     case "day": return <>
       <Track t={t} end={end} kicker="EVERY DAY" cues={[{t0: A("chair", 0) - 0.1, title: <>Every chair needs {C_(COOL, "cool air")}.</>}, {t0: A("basin", 0) - 0.1, title: <>Every basin needs {C_(HOT, "warm water")}.</>}, {t0: A("same", 0) - 0.1, title: "At the same time. All day."}]} />
@@ -156,7 +156,7 @@ function Overlay({s, lt, st}: {s: Scene; lt: number; st: ReturnType<typeof state
       <Track t={t} end={end} kicker="7:30 PM" cues={[{t0: lineAt(s, 0) - 0.1, title: "Safe mode, not a breakdown."}, {t0: A("everything", 0) - 0.1, title: "Only that station pauses.", sub: "Everything else keeps running."}]} />
       <Pin cam={cam} p={[3.2, 2.4, -7.2]} t={t} t0={A("attention", 0.3)} t1={end} dot="#FFA640">Paused</Pin></>;
     case "app": return <>
-      <Phone cam={cam} t={t} t0={0.3} t1={lineAt(s, 1) + 0.6} booked={appear(t, A("books", 0.2), 0.3)} />
+      <Phone cam={cam} t={t} t0={0.3} t1={end} booked={appear(t, A("books", 0.2), 0.3)} />
       <Track t={t} end={end} cues={[{t0: lineAt(s, 0) - 0.1, title: "One tap books our team."}, {t0: lineAt(s, 1) - 0.1, title: "One machine. One team. One warranty.", sub: "3-year comprehensive warranty on the outdoor unit."}]} /></>;
     case "sizes": { const tr = [3, 5, 8, 10, 12, 16, 20];
       return <>
