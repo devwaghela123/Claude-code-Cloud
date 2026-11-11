@@ -41,14 +41,6 @@ for m in sorted(os.listdir(VO)):
                         "-ar", "48000", "-ac", "1", os.path.join(wav, m[:-4] + ".wav")], check=True)
 mix = os.path.join(tmp, "mix.wav")
 subprocess.run([sys.executable, "film/mg/f05_mix.py", "film/mg/src/f05/timeline05.json", wav, mix], check=True)
-# Dev, 11 Nov: the whole "per 1,000 sq ft" section (scenes per1000 + power, 137.28-178.47 s = film frames 8238-10708) is cut;
-# its facts move to a numbers card at the end (numbers_card.py), held 12 s.
-CUT0, CUT1 = 8238, 10708                         # 1-based, inclusive (shot boundaries: F(137.282) .. F(178.464) - 1)
-N0, N1 = CUT0 - 1, CUT1 - 1                      # 0-based frame indices
-T0, T1 = N0 / 60, (N1 + 1) / 60                 # audio cut, seconds
-CARD_S = 12.0
-card = os.path.join(tmp, "numbers_card.png")
-subprocess.run([sys.executable, "film/models05v2/numbers_card.py", card], check=True)
 if os.path.isdir(TYPE):                          # PNG sequence from `remotion render Film05T --sequence` (index 0 = film frame 1)
     import glob
     first = sorted(glob.glob(os.path.join(TYPE, "element-*.png")))[0]
@@ -56,18 +48,8 @@ if os.path.isdir(TYPE):                          # PNG sequence from `remotion r
     type_in = ["-framerate", "60", "-start_number", "0", "-i", os.path.join(TYPE, f"element-%0{digits}d.png")]
 else:
     type_in = ["-i", TYPE]
-keep = f"not(between(n\\,{N0}\\,{N1}))"
-fc = (f"[0:v]select='{keep}',setpts=N/60/TB[pv];[1:v]select='{keep}',setpts=N/60/TB[tv];"
-      f"[pv][tv]overlay=0:0:format=auto:shortest=1,fade=t=in:st=0:d=0.8,format=yuv420p[mv];"
-      f"[3:v]loop=loop=-1:size=1:start=0,trim=duration={CARD_S},setpts=N/60/TB,fps=60,format=yuv420p,fade=t=in:st=0:d=0.6,fade=t=out:st={CARD_S - 0.8}:d=0.8[cv];"
-      f"[2:a]atrim=0:{T0:.4f},asetpts=N/SR/TB[a0];[2:a]atrim=start={T1:.4f},asetpts=N/SR/TB[a1];"
-      f"[a0][a1]acrossfade=d=0.04[ma];anullsrc=r=48000:cl=mono,atrim=duration={CARD_S}[ca];"
-      f"[mv][ma][cv][ca]concat=n=2:v=1:a=1[v][a]")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", plate, *type_in, "-i", mix, "-loop", "1", "-framerate", "60", "-i", card,
-                "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
-                "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-r", "60", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", OUT], check=True)
-n = int(subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", OUT],
-                       capture_output=True, text=True).stdout.strip())
-want = TOTAL - (CUT1 - CUT0 + 1) + int(CARD_S * 60)
-assert n == want, f"final has {n} frames, want {want}"
-print("FINAL", OUT, n, "frames")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", plate, *type_in, "-i", mix, "-filter_complex",
+                "[0:v][1:v]overlay=0:0:format=auto,fade=t=in:st=0:d=0.8,format=yuv420p[v]", "-map", "[v]", "-map", "2:a",
+                "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-r", "60", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+                "-shortest", OUT], check=True)
+print("FINAL", OUT)
