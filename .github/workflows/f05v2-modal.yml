@@ -68,19 +68,31 @@ jobs:
           python -c "import json,os;json.dump([{'blend':'f05v2.blend','frames':os.environ['FRAMES'],'outdir':'/tmp/frames'}],open('/tmp/jobs.json','w'))"
           MAX_GPUS=$GPUS modal run film/tools/modal_batch.py --jobs /tmp/jobs.json --samples $SPP --chunk $CHUNK 2>&1 | grep -vE "^\s*$" | tail -60
           D=render/results/f05v2; mkdir -p $D
-          # one segment per range ("784-6000,10001-13390" -> <name>_00784.mp4, <name>_10001.mp4); frames are f%04d or f%05d
+          # segments of at most 1,500 frames (GitHub refuses files over 100 MB): <name>_<first frame>.mp4; frames are f%04d
           for R in ${FRAMES//,/ }; do
-            A=${R%-*}; B=${R#*-}; N=$((B - A + 1)); OUTF=$D/$NAME.mp4; [ "$R" != "$FRAMES" ] && OUTF=$D/${NAME}_$(printf %05d $A).mp4
-            mkdir -p /tmp/seq_$A; HAVE=0
-            for f in $(seq $A $B); do src=/tmp/frames/f$(printf %04d $f).jpg; [ -f $src ] && HAVE=$((HAVE + 1)); ln -sf $src /tmp/seq_$A/s$(printf %05d $((f - A))).jpg; done
-            echo "range $R: $HAVE of $N frames on disk"
-            ffmpeg -v error -y -framerate 60 -start_number 0 -i /tmp/seq_$A/s%05d.jpg -frames:v $N -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p -movflags +faststart $OUTF
+            A=${R%-*}; B=${R#*-}
+            for S0 in $(seq $A 1500 $B); do
+              S1=$((S0 + 1499)); [ $S1 -gt $B ] && S1=$B; N=$((S1 - S0 + 1)); OUTF=$D/${NAME}_$(printf %05d $S0).mp4
+              mkdir -p /tmp/seq_$S0; HAVE=0
+              for f in $(seq $S0 $S1); do src=/tmp/frames/f$(printf %04d $f).jpg; [ -f $src ] && HAVE=$((HAVE + 1)); ln -sf $src /tmp/seq_$S0/s$(printf %05d $((f - S0))).jpg; done
+              echo "segment $S0-$S1: $HAVE of $N frames on disk"
+              [ $HAVE -eq $N ] || { echo "  incomplete: not encoded"; continue; }
+              ffmpeg -v error -y -framerate 60 -start_number 0 -i /tmp/seq_$S0/s%05d.jpg -frames:v $N -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p -movflags +faststart $OUTF
+            done
           done
           ls -la $D
+      - name: Keep the segments as an artifact too (backup if the push fails)
+        if: always() && steps.pick.outputs.job != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.NAME }}-segments
+          path: render/results/f05v2/${{ env.NAME }}_*.mp4
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Push the segment
         if: always() && steps.pick.outputs.job != ''
         run: |
           git config user.name "modal-render"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --sparse render/results/f05v2; git diff --cached --quiet && exit 0
+          find render/results/f05v2 -size +95M -print -delete; git add --sparse render/results/f05v2; git diff --cached --quiet && exit 0
           git commit -q -m "Film 05 v2 Modal segment: $NAME"
           for i in 1 2 3 4; do git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git fetch -q origin "$GITHUB_REF_NAME" && git rebase -q FETCH_HEAD; sleep $((4 * i)); done; exit 1
