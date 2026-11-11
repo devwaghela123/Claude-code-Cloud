@@ -1,0 +1,11 @@
+﻿{
+    "name":  "010_hello_gpu",
+    "gpu":  "NVIDIA GeForce RTX 4060",
+    "finished":  "2026-11-11T13:30:39",
+    "step_seconds":  [
+                         16.7,
+                         0.2
+                     ],
+    "status":  "ok",
+    "seconds":  17.2
+}

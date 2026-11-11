@@ -1,0 +1,25 @@
+﻿job 010_hello_gpu on DESKTOP-DNCJ49A 2026-11-11T13:30:22
+
+>>> & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b --factory-startup --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\tools\pc\gpu_test.py' -- 'C:\Users\Jash\Downloads\avitor rendering\work\010_hello_gpu\gpu_test.json'
+00:03.094  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:07.797  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\010_hello_gpu\gpu_test_cycles.png'
+00:15.704  render           | Saved: 'C:\Users\Jash\Downloads\avitor rendering\work\010_hello_gpu\gpu_test_eevee.png'
+GPUTEST {"devices": {"OPTIX": ["NVIDIA GeForce RTX 4060"], "CUDA": ["NVIDIA GeForce RTX 4060"]}, "using": "OPTIX", "cycles_720p_128spp_s": 4.69, "eevee_720p_s": 7.9}
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+>>> Get-Content 'C:\Users\Jash\Downloads\avitor rendering\work\010_hello_gpu\gpu_test.json'
+{
+ "devices": {
+  "OPTIX": [
+   "NVIDIA GeForce RTX 4060"
+  ],
+  "CUDA": [
+   "NVIDIA GeForce RTX 4060"
+  ]
+ },
+ "using": "OPTIX",
+ "cycles_720p_128spp_s": 4.69,
+ "eevee_720p_s": 7.9
+}

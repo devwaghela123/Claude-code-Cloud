@@ -1,0 +1,7 @@
+﻿job 050_f05v2_pc_00001 on DESKTOP-DNCJ49A 2026-11-11T15:02:03
+
+>>> New-Item -ItemType Directory -Force 'C:\Users\Jash\Downloads\avitor rendering\f05v2_v3' , 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\render\results\f05v2' | Out-Null
+
+>>> if (-not (Test-Path 'C:\Users\Jash\Downloads\avitor rendering\f05v2_v3\f05v2.blend')) { & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b --factory-startup --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\models05v2\f05v2_build.py' -- 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud' 'C:\Users\Jash\Downloads\avitor rendering\cache05' 'C:\Users\Jash\Downloads\avitor rendering\f05v2_v3\f05v2.blend' }
+
+>>> & 'C:\Users\Jash\Downloads\avitor rendering\tools\blender\blender-5.2.2-windows-x64\blender.exe' -b 'C:\Users\Jash\Downloads\avitor rendering\f05v2_v3\f05v2.blend' --python 'C:\Users\Jash\Downloads\avitor rendering\actions-runner\_work\Claude-code-Cloud\Claude-code-Cloud\film\models05v2\render_frames.py' -- 'C:\Users\Jash\Downloads\avitor rendering\f05v2_v3\frames' '1-1000'

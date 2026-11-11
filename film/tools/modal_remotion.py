@@ -28,7 +28,7 @@ image = (
 app = modal.App("avitor-remotion")
 
 
-@app.function(image=image, cpu=CPU, memory=32768, timeout=2400, max_containers=16, scaledown_window=2)
+@app.function(image=image, cpu=CPU, memory=int(os.environ.get("REMOTION_MEM", "32768")), timeout=2400, max_containers=16, scaledown_window=2)
 def render_slice(a: int, b: int, comp: str, conc: int, scale: float = 1.0) -> bytes:
     out = f"/tmp/s{a:05d}.mp4"
     cmd = ["npx", "remotion", "render", "/bundle", comp, out, f"--frames={a}-{b}", "--gl=swangle", f"--concurrency={conc}",

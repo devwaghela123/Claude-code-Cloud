@@ -1,0 +1,149 @@
+{
+ "sf": {
+  "4": {
+   "name": "White Modern Living Room",
+   "user": "dylanheyes",
+   "likes": 1888,
+   "faces": 80228,
+   "url": "https://sketchfab.com/3d-models/none-afb8cb0cbee1488caf61471ef14041e9",
+   "lic": "CC Attribution"
+  },
+  "5": {
+   "name": "Minimalistic Modern Bedroom",
+   "user": "dylanheyes",
+   "likes": 1760,
+   "faces": 84355,
+   "url": "https://sketchfab.com/3d-models/none-4f3db3cb57bd4bce886f7b9a13273a2f",
+   "lic": "CC Attribution"
+  },
+  "6": {
+   "name": "Modern Bedroom",
+   "user": "dylanheyes",
+   "likes": 1302,
+   "faces": 59202,
+   "url": "https://sketchfab.com/3d-models/none-ab1e4522dcae4af1bbd39299ab382f37",
+   "lic": "CC Attribution"
+  },
+  "7": {
+   "name": "Modern Apartment",
+   "user": "visthetique",
+   "likes": 1360,
+   "faces": 2992258,
+   "url": "https://sketchfab.com/3d-models/none-1fbb649cd6624f2bb7b7d6e30c6533a5",
+   "lic": "CC Attribution"
+  },
+  "15": {
+   "name": "Victorian Room",
+   "user": "mtcollings",
+   "likes": 2189,
+   "faces": 98893,
+   "url": "https://sketchfab.com/3d-models/none-d6b81ab3924443f99ae4542c6be4e1a6",
+   "lic": "Standard"
+  },
+  "3": {
+   "name": "Japanese Spa Hotel Suite",
+   "user": "Zeps3D",
+   "likes": 139,
+   "faces": 86980,
+   "url": "https://sketchfab.com/3d-models/none-5faeca8c763d4c948295b05ad4ea8a32",
+   "lic": null
+  },
+  "12": {
+   "name": "Salon Chair",
+   "user": "edwrow",
+   "likes": 81,
+   "faces": 213926,
+   "url": "https://sketchfab.com/3d-models/none-07720b5beb65445e9ca64c1eb01b5ca1",
+   "lic": "Standard"
+  },
+  "11": {
+   "name": "Hairdresser Sink Washing Station with Chair",
+   "user": "AivisAstics",
+   "likes": 28,
+   "faces": 72218,
+   "url": "https://sketchfab.com/3d-models/none-7c3032a2ba0e47268e8b3688c0f2e82e",
+   "lic": "Standard"
+  },
+  "10": {
+   "name": "Heat Pump / Air conditioning - Inverter",
+   "user": "cyberreno",
+   "likes": 30,
+   "faces": 112126,
+   "url": "https://sketchfab.com/3d-models/none-96362540775f4425841ce9bc3fa715ea",
+   "lic": "CC Attribution"
+  },
+  "9": {
+   "name": "HVAC Models Collection",
+   "user": "rescue3d",
+   "likes": 141,
+   "faces": 36502,
+   "url": "https://sketchfab.com/3d-models/none-8ed64a6e13a044fe90d373e1202846d8",
+   "lic": "Standard"
+  }
+ },
+ "bk": {
+  "0": {
+   "name": "Beauty Center",
+   "author": "Felipe de Melo",
+   "free": false,
+   "lic": "royalty_free",
+   "id": "edf2b495-41c2-4938-8cde-2e99bdfb6cdc"
+  },
+  "12": {
+   "name": "Tropical spa bathroom",
+   "author": "shaghayegh hadavi",
+   "free": false,
+   "lic": "royalty_free",
+   "id": "738e1716-9b54-45c2-8c0a-bd560658bbe6"
+  },
+  "13": {
+   "name": "Cozy Bathroom",
+   "author": "Priyesh Kaithvas",
+   "free": false,
+   "lic": "royalty_free",
+   "id": "38583bce-f019-4092-8216-caa1eadea22c"
+  },
+  "14": {
+   "name": "Spa Scene",
+   "author": "Ang Bury",
+   "free": false,
+   "lic": "royalty_free",
+   "id": "810c0895-a162-4609-9d96-e33c22556276"
+  },
+  "17": {
+   "name": "Modern Interior Livingroom and Dining",
+   "author": "Sam Kasrawi",
+   "free": false,
+   "lic": "royalty_free",
+   "id": "9303c185-1147-4ce2-a839-cd9770cffb8a"
+  },
+  "18": {
+   "name": "Modern Living Room",
+   "author": "Priyesh Kaithvas",
+   "free": false,
+   "lic": "royalty_free",
+   "id": "2484c23c-c01b-4e52-9893-31e621fe11fe"
+  },
+  "28": {
+   "name": "Modern bathroom interior",
+   "author": "Joyble ",
+   "free": false,
+   "lic": "royalty_free",
+   "id": "26be6c5d-9c43-4072-a163-b04112764b9a"
+  },
+  "6": {
+   "name": "Convenience Store",
+   "author": "Felipe de Melo",
+   "free": false,
+   "lic": "royalty_free",
+   "id": "41c69768-325d-4972-a7a0-b984c3c681ce"
+  },
+  "29": {
+   "name": "Shower Water Heater",
+   "author": "Rex Hans",
+   "free": true,
+   "lic": "royalty_free",
+   "id": "c31ce5fb-3783-4cfa-9710-358a6c6119ba"
+  }
+ }
+}

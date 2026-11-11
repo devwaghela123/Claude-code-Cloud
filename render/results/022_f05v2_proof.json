@@ -1,0 +1,12 @@
+﻿{
+    "name":  "022_f05v2_proof",
+    "gpu":  "NVIDIA GeForce RTX 4060",
+    "finished":  "2026-11-11T14:00:06",
+    "step_seconds":  [
+                         173.2,
+                         49.7,
+                         0.2
+                     ],
+    "status":  "ok",
+    "seconds":  223.1
+}

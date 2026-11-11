@@ -1,0 +1,13 @@
+wash_basin: "Station Hair Wash Basin" by Omty (Sketchfab, CC-BY 4.0) https://sketchfab.com/3d-models/ce815ea5c82f4c00aef27b1119434556
+styling_chair: "Barber Chair" by Omty (Sketchfab, CC-BY 4.0) https://sketchfab.com/3d-models/6458816e73534df0a26ddc6567395d2c
+hair_dryer: "Hair Dryer" by akerdogay (Sketchfab, CC-BY 4.0) https://sketchfab.com/3d-models/a7df0a65670940ee805608e049ab5b2e
+pedicure_chair: "Pedicure spa chair for salon" by ddzyn67 (Sketchfab, CC-BY 4.0) https://sketchfab.com/3d-models/bbf95379ee744aada39d270395c0551d
+manicure_table: "Manicure table" by postelesomnus (Sketchfab, CC-BY 4.0) https://sketchfab.com/3d-models/e7fe8369b68d4a4f9cdf65ddc2556204
+facial_bed: "Facial Bed" by derpintan (Sketchfab, CC-BY 4.0) https://sketchfab.com/3d-models/1e0b931f08994772b68a12709cf99fd5
+ac_outdoor: "Industrial Air Conditioning Unit - 2048px²" by mark-peters (Sketchfab, CC-BY 4.0) https://sketchfab.com/3d-models/b287991d98b84af1999a0d5ce1f9c5b2
+monstera: "Monstera Deliciosa Potted Mid-Century plant" by ChubbyPanda (Sketchfab, CC-BY 4.0) https://sketchfab.com/3d-models/1ab9bf841df04c07b1819be596327629
+pothos: "[FREE] Pothos Potted Plant - Money Plant" by AllQuad (Sketchfab, CC-BY 4.0) https://sketchfab.com/3d-models/e9832f38484f4f85b3f9081b51fa3799
+pendant: "Bar Ceiling Light - 2048px²" by mark-peters (Sketchfab, CC-BY 4.0) https://sketchfab.com/3d-models/2ba27702aabe4d37822956a2b7bf43d8
+iphone: "Iphone 15 Pro(White Titanium)" by sherhn  (BlenderKit, royalty_free)
+reception_desk: "Reception desk" by Salyh Babaev (BlenderKit, royalty_free)
+towels: "Stack of folded towels (fixed bottom)" by Paweł Wałasiewicz (BlenderKit, royalty_free)
