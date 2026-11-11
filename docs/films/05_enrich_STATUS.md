@@ -19,3 +19,9 @@
   Voice job pushed (render/film05/f05_vo.json → .github/workflows/film05.yml, forbiddenelon env). Code started:
   film/mg/src/f05/world05.ts (loads models, anchors, pipes, effects, studio, plates). Next: dir05.ts, Stage05.tsx, Film05.tsx,
   f05_timeline.py (from words.json), f05_mix.py, register Film05 (60 fps) in Root.tsx; proof stills locally; full render.
+- 2026-11-11 00:55 UTC: Film05 composition complete (src/f05: world05, dir05, Stage05, Film05; f05_timeline.py → 3:43,
+  13,390 frames at 60 fps; f05_mix.py). Proof stills checked and fixed once (exposure/bloom, duplicate logo, mirrors,
+  numbers framing, phone = on-screen iPhone-style device; the bought iPhone model carried a backdrop plane). Local render
+  is ~5 s/frame (too slow: ~19 h), so the render goes to Modal (forbiddenelon). Cost test pushed: render/film05/f05_test.json
+  (600 frames). Next: read test time → estimate; if full ≤ ~$7, push render/film05/f05_full.json {"stage":"render",
+  "name":"f05_v1","comp":"Film05","frames":13390}; result lands in render/results/film05/f05_v1/f05_v1.mp4 (mixed).
