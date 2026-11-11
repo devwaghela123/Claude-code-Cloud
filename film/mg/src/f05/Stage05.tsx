@@ -10,13 +10,15 @@ import {RenderPass} from "three/examples/jsm/postprocessing/RenderPass.js";
 import {UnrealBloomPass} from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import {OutputPass} from "three/examples/jsm/postprocessing/OutputPass.js";
 import {ShaderPass} from "three/examples/jsm/postprocessing/ShaderPass.js";
-import {GTAOPass} from "three/examples/jsm/postprocessing/GTAOPass.js";
 import {RoomEnvironment} from "three/examples/jsm/environments/RoomEnvironment.js";
 import {glow} from "../world/kit";
 import {buildWorld, assetsReady, World} from "./world05";
 import {stateAt, S} from "./dir05";
 
 export const GRADE = {winter: 0, dark: 0};
+const ENV: {tex: THREE.Texture | null} = {tex: null};
+const W3 = 1024, H3 = 576;                  // the 3D layer's render size (cost); shown at 1280 x 720
+let shadowSig = "";
 /* the fans turn: blades + hub re-hung on a pivot at the fan centre, spinning about the unit's front axis */
 function fanRig(g: THREE.Object3D) {
   const parts: THREE.Object3D[] = []; g.traverse((o) => { if (/^(blade\d|hub)/.test(o.name)) parts.push(o); });
@@ -37,7 +39,7 @@ function apply(w: World, st: S, t: number, key: THREE.DirectionalLight, hemi: TH
   key.color.set(st.winter > 0.5 ? "#CFE0FF" : "#FFF0DC");
   hemi.intensity = st.studio > 0.5 ? 0.25 : 0.4 * (1 - 0.6 * st.night);
   inside.forEach((l) => (l.intensity = (st.studio > 0.5 ? 0 : 3.6 + 6 * st.night) * (st.winter > 0.5 ? 0.85 : 1)));
-  scene.environmentIntensity = st.studio > 0.5 ? 0.45 : 0.25;
+  scene.environmentIntensity = 0.45; const want = st.studio > 0.5 ? ENV.tex : null; if (scene.environment !== want) scene.environment = want;
   const c = st.studio > 0.5 ? new THREE.Vector3(st.cam[3], 0, st.cam[5]) : new THREE.Vector3(0, 0, -8);
   key.target.position.copy(c); key.position.set(c.x + 9, 18, c.z + 7); key.target.updateMatrixWorld();
   // ---- the salon
@@ -73,10 +75,10 @@ function WorldR({t}: {t: number}) {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const rig = useMemo(() => {
     const pm = new THREE.PMREMGenerator(gl);
-    scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+    ENV.tex = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environment = null;
     scene.background = new THREE.Color("#000"); scene.fog = new THREE.Fog(0x000000, 60, 170);
     gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 0.82;
-    gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap;
+    gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap; gl.shadowMap.autoUpdate = false;
     const key = new THREE.DirectionalLight("#FFF0DC", 2.6); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
     const sc = key.shadow.camera as THREE.OrthographicCamera; sc.left = -14; sc.right = 14; sc.top = 14; sc.bottom = -14; sc.near = 1; sc.far = 60;
     key.shadow.bias = -0.0004; key.shadow.normalBias = 0.03; key.shadow.radius = 3;
@@ -90,8 +92,12 @@ function WorldR({t}: {t: number}) {
     beacon.rotation.x = Math.PI / 2; beacon.position.set(w.casXZ[3].x, 2.7, w.casXZ[3].z); scene.add(beacon);
     return {w, key, hemi, inside, fans, beacon};
   }, [gl, scene]);
-  const {st} = stateAt(t);
+  const {st, s} = stateAt(t);
   apply(rig.w, st, t, rig.key, rig.hemi, rig.inside, scene, rig.fans, rig.beacon);
+  const q = (v: number) => Math.round(v * 25);
+  const sig = [s.name, q(st.studio), q(st.cut), q(st.shutter), q(st.heaters), q(st.odu), q(st.unitO), q(st.tankO), q(st.pipesO), q(st.sUnit), q(st.sTank),
+    q(st.platesO), q(st.phoneO), q(st.grey), ...st.line7.map(q), rig.key.position.toArray().map((v) => v.toFixed(2)).join(",")].join("|");
+  if (sig !== shadowSig) { gl.shadowMap.needsUpdate = true; shadowSig = sig; }
   camera.position.set(st.cam[0], st.cam[1], st.cam[2]); camera.fov = st.cam[6]; camera.near = 0.05; camera.far = 400;
   camera.lookAt(st.cam[3], st.cam[4], st.cam[5]); camera.updateProjectionMatrix();
   return null;
@@ -100,13 +106,9 @@ function WorldR({t}: {t: number}) {
 function Post() {
   const gl = useThree((s) => s.gl), scene = useThree((s) => s.scene), camera = useThree((s) => s.camera);
   const comp = useMemo(() => {
-    const fin = new EffectComposer(gl); fin.setSize(1280, 720);
+    const fin = new EffectComposer(gl); fin.setSize(W3, H3);
     fin.addPass(new RenderPass(scene, camera));
-    const ao = new GTAOPass(scene, camera, 1280, 720);
-    ao.updateGtaoMaterial({radius: 0.5, distanceExponent: 1.4, thickness: 1.0, scale: 1.0, samples: 8});
-    ao.updatePdMaterial({lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 5, rings: 2, samples: 8});
-    ao.blendIntensity = 0.85; fin.addPass(ao);
-    fin.addPass(new UnrealBloomPass(new THREE.Vector2(1280, 720), 0.22, 0.4, 2.4));
+    fin.addPass(new UnrealBloomPass(new THREE.Vector2(W3, H3), 0.22, 0.4, 2.4));
     fin.addPass(new OutputPass());
     const grade = new ShaderPass(new THREE.ShaderMaterial({
       uniforms: {tDiffuse: {value: null}, winter: {value: 0}, dark: {value: 0}},
@@ -128,8 +130,9 @@ export const Stage05: React.FC<{t: number}> = ({t}) => {
   useEffect(() => { assetsReady.then(() => setReady(true)); }, []);
   useEffect(() => { if (ready) continueRender(h); }, [ready, h]);
   if (!ready) return null;
-  return <ThreeCanvas width={1280} height={720} gl={{antialias: true, alpha: false, powerPreference: "high-performance"}} style={{position: "absolute", inset: 0}}>
-    <WorldR t={t} />
-    <Post />
-  </ThreeCanvas>;
+  return <div style={{position: "absolute", left: 0, top: 0, width: W3, height: H3, transform: `scale(${1280 / W3})`, transformOrigin: "0 0"}}>
+    <ThreeCanvas width={W3} height={H3} gl={{antialias: true, alpha: false, powerPreference: "high-performance"}} style={{position: "absolute", inset: 0}}>
+      <WorldR t={t} />
+      <Post />
+    </ThreeCanvas></div>;
 };

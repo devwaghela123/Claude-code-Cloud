@@ -25,3 +25,7 @@
   is ~5 s/frame (too slow: ~19 h), so the render goes to Modal (forbiddenelon). Cost test pushed: render/film05/f05_test.json
   (600 frames). Next: read test time → estimate; if full ≤ ~$7, push render/film05/f05_full.json {"stage":"render",
   "name":"f05_v1","comp":"Film05","frames":13390}; result lands in render/results/film05/f05_v1/f05_v1.mp4 (mixed).
+- 01:50 UTC: Modal cost test (600 frames, old build) = $0.63 (forbiddenelon, billing check). Full film at that rate ≈ $14, so
+  per-frame cost cut 57% (local benchmark, 30 frames: 207 s → 89 s): no GTAO; shadow map redrawn only when the lit world
+  changes; reflection lighting only in studio shots; 3D layer rendered at 1024×576 and scaled to 720p (type stays 720p);
+  container memory 24 GB. Projection ≈ $5.2. Full render pushed: render/film05/f05_v1.json → render/results/film05/f05_v1/.

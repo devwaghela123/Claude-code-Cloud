@@ -24,6 +24,7 @@ jobs:
     env:
       MODAL_TOKEN_ID: ${{ secrets.FORBIDDEN_MODAL_TOKEN_ID }}
       MODAL_TOKEN_SECRET: ${{ secrets.FORBIDDEN_MODAL_SECRET }}
+      REMOTION_MEM: "24576"
     steps:
       - uses: actions/checkout@v4
         with:
