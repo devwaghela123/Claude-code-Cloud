@@ -4,10 +4,17 @@ python assemble.py <type.mov> <vo_mp3_dir> <out.mp4>"""
 import json, os, subprocess, sys
 TYPE, VO, OUT = sys.argv[1:4]
 R = "render/results/f05v2"
-SEG = [("pc_collect.mp4", 1, 1, 783),                                   # PC (RTX 4060), final build f05v2_v4
-       ("modal_rest_00784.mp4", 784, 784, 6000),                          # Modal projetx, 11 Nov
-       ("modal_06001_redo.mp4", 6001, 6001, 6801), ("modal_06001.mp4", 6001, 6802, 8000), ("modal_08001.mp4", 8001, 8001, 10000),
-       ("modal_rest_10001.mp4", 10001, 10001, 13390)]
+SEG = [('pc_collect.mp4', 1, 1, 783),
+       ('modal_rest_00784.mp4', 784, 784, 2283),
+       ('modal_rest_02284.mp4', 2284, 2284, 3783),
+       ('modal_rest_03784.mp4', 3784, 3784, 5283),
+       ('modal_rest_05284.mp4', 5284, 5284, 6000),
+       ('modal_06001_redo.mp4', 6001, 6001, 6801),
+       ('modal_06001.mp4', 6001, 6802, 8000),
+       ('modal_08001.mp4', 8001, 8001, 10000),
+       ('modal_rest_10001.mp4', 10001, 10001, 11500),
+       ('modal_rest_11501.mp4', 11501, 11501, 13000),
+       ('modal_rest_13001.mp4', 13001, 13001, 13390)]
 TOTAL = 13390
 tmp = "/tmp/f05v2/asm"; os.makedirs(tmp, exist_ok=True)
 parts, expect = [], 1
