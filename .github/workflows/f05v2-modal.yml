@@ -1,4 +1,4 @@
-# Film 05 v2: Modal's half of the Cycles render (forbiddenelon only). Push render/f05v2/modal_*.json:
+# Film 05 v2: Modal's share of the Cycles render (forbiddenelon by default; "account": "third" uses THIRD_MODAL_*). Push render/f05v2/modal_*.json:
 #   {"name": "modal_a", "frames": "6001-9000", "samples": 64}
 # The runner builds the scene from the repo (same script as the PC), packs it, uploads it to the Modal volume, renders the
 # range on L40S GPUs (modal_batch.py: <= 8 GPUs, skips frames already done), encodes an mp4 segment, commits it.
@@ -44,6 +44,12 @@ jobs:
           echo "NAME=$(python -c "import json;print(json.load(open('$J'))['name'])")" >> "$GITHUB_ENV"
           echo "FRAMES=$(python -c "import json;print(json.load(open('$J'))['frames'])")" >> "$GITHUB_ENV"
           echo "SPP=$(python -c "import json;print(json.load(open('$J')).get('samples',64))")" >> "$GITHUB_ENV"
+          echo "ACCOUNT=$(python -c "import json;print(json.load(open('$J')).get('account','forbiddenelon'))")" >> "$GITHUB_ENV"
+      - name: Account (third Modal account when the job asks for it)
+        if: steps.pick.outputs.job != '' && env.ACCOUNT == 'third'
+        run: |
+          echo "MODAL_TOKEN_ID=${{ secrets.THIRD_MODAL_TOKEN_ID }}" >> "$GITHUB_ENV"
+          echo "MODAL_TOKEN_SECRET=${{ secrets.THIRD_MODAL_TOKEN_SECRET }}" >> "$GITHUB_ENV"
       - name: Build the scene (same script as the PC) and upload it
         if: steps.pick.outputs.job != ''
         run: |
