@@ -1,0 +1,12 @@
+﻿{
+    "name":  "034_f05v2_pc_04001",
+    "gpu":  "NVIDIA GeForce RTX 4060",
+    "finished":  "2026-11-11T14:21:22",
+    "step_seconds":  [
+                         0.1,
+                         2.7,
+                         0.7
+                     ],
+    "status":  "failed (exit 1)",
+    "seconds":  3.6
+}
