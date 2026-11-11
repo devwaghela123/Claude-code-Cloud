@@ -8,7 +8,7 @@ on:
     branches: ["claude/gallant-mccarthy-u715j8"]
     paths: ["render/f05v2/modal_*.json"]
 concurrency:
-  group: f05v2-modal
+  group: f05v2-modal-${{ github.ref_name }}   # per branch: another branch's Film 05 runs must not cancel or block these
   cancel-in-progress: false
 permissions:
   contents: write
