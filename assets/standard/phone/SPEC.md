@@ -48,3 +48,4 @@ Bounds: 0.1716 x 0.0116 x 0.1476 m (across dual variant layout). Single unit: 0.
 ## Sources
 - Apple Accessory Design Guidelines for Apple Devices (iPhone 15 Pro / 16 Pro dimensions and port placements) — https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf
 - IEC 62680-1-3: Universal Serial Bus Interfaces for data and power - Type-C Cable and Connector Specification.
+

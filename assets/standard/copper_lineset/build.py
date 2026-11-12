@@ -36,7 +36,7 @@ COPPER_HEAT = P("reg_copper_heat", S("#7A4632"), rough=0.45, metal=1.0, noise=0.
 BRAZE = P("reg_braze_fillet", S("#D9C9A0"), rough=0.33, metal=1.0, noise=0.08)
 FLUX = P("reg_flux_residue", S("#E8E2CF"), rough=0.7, noise=0.1)
 INS = M("insulation_black")
-TAPE = P("reg_pvc_tape", S("#ECECE7"), rough=0.28, coat=0.15, noise=0.05)
+TAPE = P("reg_pvc_tape", S("#1C1D1F"), rough=0.32, coat=0.25, noise=0.03)  # plain black vinyl tape (no white zebra stripes)
 BRASS = M("brass")
 SLEEVE = M("upvc_grey")
 PUTTY = P("reg_sealing_putty", S("#8C8F8A"), rough=0.75, noise=0.1, bump=0.3)
@@ -149,8 +149,8 @@ def empty(name, loc, out_dir, parent):
     return e
 
 
-def insulated_pair(tag, x0, x1, parent, f=IDENT, step=0.04, tape=True, phase=0.0, copper_ext=(0.0, 0.0)):
-    """Both lines: copper inside black insulation (annular end faces), plus the spiral tape."""
+def insulated_pair(tag, x0, x1, parent, f=IDENT, step=0.04, tape=False, phase=0.0, copper_ext=(0.0, 0.0)):
+    """Both lines: copper inside black insulation (annular end faces). Pure plain black nitrile foam."""
     for kind, y, r, ri in (("gas", Y_GAS, R_GAS, RI_GAS), ("liquid", Y_LIQ, R_LIQ, RI_LIQ)):
         tube(f"{tag}_insulation_{kind}", x0, x1, y, 0, ri, INS, parent, f, r_in=r, nseg=28, step=step)
         tube(f"{tag}_copper_{kind}", x0 - copper_ext[0], x1 + copper_ext[1], y, 0, r, COPPER, parent, f, nseg=16, step=step,
@@ -254,8 +254,10 @@ if "--noproof" not in sys.argv:
         std.proof(p, [rt], views=((-35, 20), (0, 8), (145, 22)), res=520, samples=40)
         rows.append(p)
         for o in hide: o.hide_render = False
+    import shutil
+    ffmpeg_bin = shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
     ins = sum([["-i", t] for t in rows], [])
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", f"vstack=inputs={len(rows)}", "-q:v", "3",
+    subprocess.run([ffmpeg_bin, "-v", "error", "-y", *ins, "-filter_complex", f"vstack=inputs={len(rows)}", "-q:v", "3",
                     os.path.join(HERE, "proof.jpg")])
     for t in rows: os.remove(t)
 print("DONE", res, stats)

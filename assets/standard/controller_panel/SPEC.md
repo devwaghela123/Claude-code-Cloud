@@ -36,3 +36,4 @@ Bounds per variant: 0.085 x 0.0279 x 0.085 m.
 ## Sources
 - Daikin Madoka BRC1H Technical Data: 85 x 85 x 25 mm, circular display — https://www.daikin.co.uk/en_GB/products/BRC1H.html
 - Schneider Electric SpaceLogic 86-type wall thermostat dimensions: 86 x 86 x 14 mm exposed depth — https://www.se.com
+

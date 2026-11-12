@@ -52,3 +52,4 @@ Bounds:
 - Daikin Altherma domestic hot water cylinder (EKHWS-D series technical data: 300 L Ø600 x 1600 mm, 500 L Ø790 x 1750 mm) — https://www.daikin.eu
 - Viessmann Vitocell 100-V domestic hot water storage technical specification (300 L / 500 L dimensions) — https://www.viessmann.co.uk
 - Racold Commercial Heat Pump Storage Cylinders catalog (300 L / 500 L PUF insulated tanks) — https://www.racold.com
+

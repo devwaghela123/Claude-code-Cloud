@@ -54,3 +54,4 @@ Shared library: `assets/standard/pipe_kit/style.py`
 - BS 5970: Code of practice for thermal insulation of pipework, ductwork and equipment in the temperature range -100 °C to +870 °C.
 - MSS SP-58: Pipe Hangers and Supports - Materials, Design, Manufacture, Selection, Application, and Installation.
 - IS 14164: Industrial Application and Finishing of Thermal Insulation Materials at Temperatures above -80 °C and up to 750 °C.
+

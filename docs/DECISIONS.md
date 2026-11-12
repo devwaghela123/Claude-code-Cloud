@@ -3,6 +3,14 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-12
+- Standard Kit: Tier 2 fully completed (10 of 10 assets done with .glb, blend, SPEC.md, and proofs). Tier 2 contact sheet generated at `assets/standard/TIER2_contact_sheet.jpg` (Claude).
+- Standard Kit: `#19 instant_heater` built (3 L 3.0 kW instant water heater, active & standby halo LED variants, braided hoses) (Claude).
+- Standard Kit: `#18 chiller_air` built (100 kW air-cooled liquid chiller, twin V-coils, Ø800 mm axial fans, screw compressors, 3" CHW headers) (Claude).
+- Standard Kit: `#17 boiler` built (commercial hot-water boiler, gas & diesel burner variants, 2.5" HW header, ASME safety valve, flue chimney) (Claude).
+- Standard Kit: `#16 db_meter` built (home MCB DB + Genus digital smart meter, industrial 3-phase metering panel with Schneider PM5350) (Claude).
+- Standard Kit: `#15 power_socket` SPEC.md documented for Indian 6A and 16A modular switch-socket plates (Claude).
+- Standard Kit: `#14 geyser` built (25 L vertical & horizontal electric storage water heaters with MFV, BEE 5-star label, hoses, 16A socket) (Claude).
+- Standard Kit: `#13 copper_lineset` striped insulation bug resolved to solid plain black nitrile foam, SPEC.md and stacked proof rendered (Claude).
 - Standard Kit: Tier 1 fully completed (9 of 9 assets done with .glb, blend, SPEC.md, and proofs). Tier 1 contact sheet generated at `assets/standard/TIER1_contact_sheet.jpg` (Claude).
 - Standard Kit: `#9 phone` built with 6.1" titanium rail chassis, active AVITOR control UI, triple camera system, dark and light titanium variants (Claude).
 - Standard Kit: `#8 controller_panel` built with 85x85x22 mm form factor (Daikin Madoka class), circular OLED UI, white and black variants (Claude).

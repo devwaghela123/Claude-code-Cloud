@@ -31,13 +31,13 @@ props) comes from curated CC0/CC-BY libraries (Poly Haven, BlenderKit free, Sket
 | 10 | `vrf_outdoor` | VRF outdoor unit, top discharge | single / twin fan | ✅ |
 | 11 | `split_outdoor` | split AC outdoor unit + wall bracket | 1.5 TR | ✅ |
 | 12 | `wall_split_indoor` | wall split AC indoor unit | — | ✅ |
-| 13 | `copper_lineset` | refrigerant copper pair in insulation | modules | 🟡 insulation renders striped (must be plain black); no SPEC |
-| 14 | `geyser` | electric storage water heater | vertical / horizontal 25 L | ⬜ |
-| 15 | `power_socket` | Indian modular switch + socket | 6 / 16 A | 🟡 no SPEC |
-| 16 | `db_meter` | distribution board + energy meter (bill beats) | home / HT industrial | ⬜ |
-| 17 | `boiler` | industrial / hotel boiler with flue | gas / diesel | ⬜ |
-| 18 | `chiller_air` | air-cooled chiller (factories, big buildings) | — | ⬜ |
-| 19 | `instant_heater` | small instant water heater (3 L, under-basin) | — | ⬜ |
+| 13 | `copper_lineset` | refrigerant copper pair in insulation | modules | ✅ (plain black insulation, SPEC.md, proof.jpg) |
+| 14 | `geyser` | electric storage water heater | vertical / horizontal 25 L | ✅ (SPEC.md, proof.jpg) |
+| 15 | `power_socket` | Indian modular switch + socket | 6 / 16 A | ✅ (SPEC.md, proof.jpg) |
+| 16 | `db_meter` | distribution board + energy meter (bill beats) | home / HT industrial | ✅ (SPEC.md, proof.jpg) |
+| 17 | `boiler` | industrial / hotel boiler with flue | gas / diesel | ✅ (SPEC.md, proof.jpg) |
+| 18 | `chiller_air` | air-cooled chiller (factories, big buildings) | — | ✅ (SPEC.md, proof.jpg) |
+| 19 | `instant_heater` | small instant water heater (3 L, under-basin) | active / standby | ✅ (SPEC.md, proof.jpg) |
 
 ## Tier 3: installation and building fabric (shared across films; variants per building)
 | # | id | what | variants | status |
@@ -143,7 +143,7 @@ props) comes from curated CC0/CC-BY libraries (Poly Haven, BlenderKit free, Sket
 | 93 | `tree_pack` (curated) | ⬜ |
 | 94 | `signage_kit` (sign boxes with a brand slot) | ⬜ |
 
-**Total: 94 of 100.** Done ✅ 12 · needs fixes or a SPEC 🟡 2 · pending ⬜ 80. Spare: 6.
+**Total: 94 of 100.** Done ✅ 19 · needs fixes or a SPEC 🟡 0 · pending ⬜ 75. Spare: 6.
 No humans (`docs/TASTE.md`), so no people assets.
 
 ## Order of work
