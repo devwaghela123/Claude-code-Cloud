@@ -1,152 +1,155 @@
-# Brief: Tier 6, the general library ("so our films don't feel empty"), up to 100 assets
+# Brief: Tier 6, the premium general library (100 assets)
 
-Dev, 12 Nov 2026. Tiers 1–5 are targeted (the AVITOR system, the regular way, building fabric, setting packs, ready
-sets). Tier 6 is the **broad library** that makes any film feel alive and different: plants, life, street India,
-everyday objects, information-design objects. **Cap: 100 for this tier** (Dev). Nothing tiny (no screws, dust or
-particles). Same conventions and QA as `assets/standard/README.md`. Every asset gets at least 3 variants.
+Dev, 12 Nov 2026: "Think only about us. Think premium. Think *Succession*." Tier 6 is the broad library that gives
+every film a quiet, expensive, considered world: corporate towers, boardrooms, private homes, five-star hospitality,
+sculptural plants, architectural light, and premium information-design objects.
 
-## How to work (same rule as before)
-1. Build **one sample** first (`plant_monstera`), show the .glb link + proof + SPEC, and **stop for Dev's "go"**.
-2. After "go", work group by group in the order below. Show one contact sheet per group.
-3. **Free sources first for organic things:** Poly Haven (CC0 plants, trees, rocks), BlenderKit free, Sketchfab
-   CC0/CC-BY.
-   - Plants, trees and animals are better scanned or sourced than modelled from primitives.
-   - Slim them with `film/models05v2/slim_asset.py` (≤ 150k triangles, textures ≤ 1k–2k).
-   - Record licence and author in `SPEC.md` and in `film/CREDITS.md`.
-   - Model it ourselves only when no good free source exists.
-4. Unbranded everything. No real makers' logos.
+**Not in this tier (Dev):**
+- no people;
+- no animals;
+- no street clutter (no rickshaws, shutters or stalls);
+- nothing gritty or cheap.
 
-## About people ("supporting characters")
-`docs/TASTE.md` says **no humans** (only convincing hands), because earlier blocky people looked cheap. If Dev wants
-life on screen, the safe ways are, in order:
-- **traces of people** (a half-drunk cup, a towel on a chair, a scooter parked outside, shoes at a door);
-- **animals and vehicles**;
-- **distant, out-of-focus background people** from free scanned packs (only if they look photoreal at that
-  distance).
+**Cap:** 100. Nothing tiny (no screws, dust or particles). Same conventions and QA as `assets/standard/README.md`.
+Every asset has at least 3 variants (finish palettes: stone / walnut / brass / black steel / travertine…).
 
-Group F holds the people assets. They are **optional and need Dev's explicit OK** before any is used in a film.
+## Look
+- **Restraint and materials:** stone, marble, travertine, walnut, oak, brushed brass, bronze, black steel, smoked
+  glass, bouclé, leather.
+- **Generous scale and negative space,** but never empty: every surface finished, every edge considered.
+- **Light as architecture:** coves, wall-washers, warm practicals.
+- **Unbranded everything.** Generic designs in the spirit of high-end design, never copies of real products or
+  logos.
+
+## How to work
+1. Build **one sample first** (`boardroom_table` with its chairs), show the .glb link + proof + SPEC, and **stop for
+   Dev's "go"**.
+2. After "go", go group by group in the order below. Show one contact sheet per group.
+3. Sculptural plants: free scans (Poly Haven, BlenderKit free, Sketchfab CC0/CC-BY), slimmed with
+   `film/models05v2/slim_asset.py`. Licence and author go in `SPEC.md` and `film/CREDITS.md`. Everything else is
+   modelled to real dimensions with sources.
 
 ## The list (#145–#244)
-**A. Plants and landscape (16)**
-1. plant_monstera
-2. plant_snake
-3. plant_areca_palm
-4. plant_fiddle_leaf
-5. plant_pothos_hanging
-6. plant_zz
-7. plant_peace_lily
-8. planter_set (ceramic / concrete / brass)
-9. green_wall
-10. tree_neem
-11. tree_ashoka
-12. tree_coconut_palm
-13. shrub_bougainvillea
-14. hedge_and_lawn
-15. terrace_garden
-16. rock_and_pebble_set
+**A. Executive and boardroom (14)**
+1. boardroom_table (stone / walnut)
+2. executive_chairs
+3. private_office_desk
+4. credenza
+5. lounge_chairs_pair
+6. executive_sofa
+7. bar_cart_decanters
+8. media_wall_display
+9. glass_meeting_room
+10. library_wall
+11. abstract_sculpture
+12. large_canvas_art
+13. premium_rug
+14. desk_objects_premium
 
-**B. Everyday interior (20)**
-17. ceiling_fan (an Indian staple)
-18. pendant_lights
-19. downlights_and_linear
-20. wall_sconces
-21. curtains_and_blinds
-22. rug_set
-23. wall_art_frames
-24. bookshelf_with_books
-25. fridge
-26. microwave_and_small_appliances
-27. tv_wall
-28. laptop_and_desk_setup
-29. office_chair_set
-30. wall_clock
-31. mirror_set
-32. shoe_rack_and_doormat
-33. water_dispenser
-34. coffee_machine
-35. sofa_cushions_throws
-36. dining_crockery_set
+**B. Architecture and building (16)**
+15. glass_tower_module
+16. lobby_atrium
+17. villa_facade_double_height
+18. penthouse_terrace
+19. infinity_pool_edge
+20. glass_balustrade
+21. stone_cladding_panels
+22. timber_slat_ceiling
+23. floating_staircase
+24. elevator_lobby
+25. marble_feature_wall
+26. glass_sliding_doors_large
+27. skylight
+28. louvred_pergola
+29. landscaped_driveway
+30. porte_cochere
 
-**C. Commercial everyday (10)**
-37. pos_counter
-38. display_fridge
-39. waiting_sofa
-40. queue_barrier
-41. menu_and_price_boards
-42. glass_partition
-43. reception_kiosk
-44. trolley_set
-45. trash_and_recycle_bins
-46. fire_extinguisher_and_signs
+**C. Luxury home (14)**
+31. designer_sofa_set
+32. marble_dining_set
+33. stone_kitchen_island
+34. luxury_bed_and_bench
+35. walk_in_wardrobe_island
+36. freestanding_bathtub
+37. stone_vanity_brass_fixtures
+38. frameless_glass_shower
+39. wine_wall
+40. home_cinema
+41. media_console
+42. outdoor_lounge_set
+43. pool_deck_loungers
+44. dressing_table
 
-**D. Street India (20)**
-47. auto_rickshaw
-48. scooter
-49. motorbike
-50. delivery_bike
-51. car_suv
-52. car_hatch_city
-53. water_tanker
-54. electric_pole_with_wires
-55. dth_dishes_and_antennas
-56. street_vendor_cart
-57. chai_stall
-58. boundary_wall_and_gate
-59. watchman_cabin
-60. shop_shutters_row
-61. hoardings_and_signboards
-62. footpath_and_kerb
-63. manhole_and_drain
-64. bus_stop
-65. street_tree_guard
-66. parked_cycles
+**D. Five-star hospitality and retail (12)**
+45. lobby_lounge_set
+46. concierge_desk
+47. suite_bed_headboard_wall
+48. spa_relaxation_loungers
+49. fine_dining_table_setting
+50. backlit_bar
+51. glass_vitrines
+52. fine_glassware_set
+53. floral_arrangements
+54. room_service_trolley
+55. brass_luggage_trolley
+56. lobby_water_feature
 
-**E. Animals (6)**
-67. dog_indie
-68. cat
-69. pigeons_flock
-70. crows
-71. sparrows
-72. cow (street)
+**E. Sculptural plants and landscape (12)**
+57. olive_tree_planter
+58. fiddle_leaf
+59. bird_of_paradise
+60. sculptural_euphorbia
+61. bonsai
+62. orchid_arrangement
+63. moss_wall
+64. bamboo_screen
+65. manicured_hedge
+66. zen_gravel_garden
+67. date_palm_courtyard
+68. reflecting_pool
 
-**F. People, optional (Dev's OK needed) (8)**
-73. background_people_walking
-74. background_people_seated
-75. staff_salon
-76. staff_hotel
-77. staff_factory
-78. family_home
-79. technician_installer
-80. hands_set (app tap, tap/shower, switch)
+**F. Arrival (6)**
+69. luxury_sedan (generic)
+70. luxury_suv (generic)
+71. ev_wallbox_charger
+72. valet_podium
+73. glass_showroom_garage
+74. stone_driveway_gate
 
-**G. Information-design objects, the "thinking layer" in 3D (20)**
-81. numerals_3d (SF-style extruded numbers and units)
-82. arrows_3d
-83. callout_pins
-84. thermometer_gauge
-85. pressure_gauge
-86. energy_meter_display
-87. rupee_coin_stack
-88. currency_notes
-89. bill_paper
+**G. Architectural lighting (8)**
+75. designer_pendants
+76. linear_architectural_lights
+77. cove_profiles
+78. floor_lamps
+79. table_lamps
+80. wall_washers
+81. chandelier_modern
+82. landscape_uplights_bollards
+
+**H. Premium information design: the thinking layer in 3D (18)**
+83. numerals_3d (SF-style extruded figures and units)
+84. arrows_3d
+85. callout_pins
+86. thermometer_gauge
+87. pressure_gauge
+88. energy_meter_display
+89. typographic_currency (₹ figures in 3D type, no coins)
 90. clock_and_timer
-91. water_drop_and_flow_icons
-92. air_flow_ribbons (static meshes)
-93. sun_and_weather_icons
-94. calendar_page
-95. map_tiles_india
-96. bar_and_ring_charts_3d
-97. checkmark_and_cross
-98. shield_warranty_badge (text: "3-year warranty on the outdoor unit")
-99. app_screens_pack (UI textures)
-100. quote_and_caption_frames
+91. calendar_page
+92. map_india_relief
+93. charts_3d (bar / ring / line)
+94. check_and_cross
+95. warranty_badge ("3-year warranty on the outdoor unit")
+96. app_screens_pack (UI textures)
+97. glass_ui_cards (floating frosted panels for type)
+98. flow_ribbons (cool / warm / water, static meshes)
+99. product_plinths (stone / glass / light-box pedestals for the AVITOR)
+100. logo_plaque (brand slot)
 
 **Total: 100.** Kit total with Tiers 1–5: 244.
 
 ## Speed and money
-- The agent's thinking and writing time is the bottleneck, not rendering. A proof render takes about 37 s per asset
-  on the M1 (measured).
-- Modal helps only for **batch proof renders** (all of a group's proofs in one run) and **AI image-to-3D** for an
-  organic gap with no free scan. It never models assets itself.
-- Use account `projetx` from Dev's Mac (`modal run film/tools/modal_batch.py ...`); never devwaghela44. Check
-  credit first with `.github/workflows/modal-billing.yml`.
+- The agent's thinking and writing is the bottleneck, not rendering. A proof takes about 37 s per asset on the M1
+  (measured).
+- Modal (account `projetx` only, never devwaghela44) is worth it only for **batch proof renders**, about $0.02–0.05
+  per asset (estimate). Check credit first with `.github/workflows/modal-billing.yml`.
