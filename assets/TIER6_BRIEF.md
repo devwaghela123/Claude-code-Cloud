@@ -1,128 +1,135 @@
-# Brief: Tier 6, the general library: normal + premium (100 assets)
+# Brief: Tier 6, the general library (100 assets): full insides, real buildings, a premium layer
 
-Dev, 12 Nov 2026. Premium where the story needs it, *Succession*-calm, but **not only premium**. Most films also need
-ordinary, well-made buildings and rooms: how a real building's windows, balconies, corridors and lobbies look. Tier 6
-is the **supporting cast of objects** that keeps films full and believable.
+Dev, 12 Nov 2026:
+- premium where the story needs it, but not only premium;
+- normal, real buildings too;
+- **above all: the insides must never look empty.**
 
-**Not in this tier:**
-- no people;
-- no animals;
-- no gritty street clutter (rickshaws, shutters, stalls).
+The weight of this tier is on **filling interiors**, so every room reads as used, owned and alive (the "human thing"
+in `docs/QUALITY_STANDARD.md`) without people.
 
-"Normal" means clean, real and mid-market, not shabby.
+**Not in this tier:** no people, no animals, no gritty street clutter. "Normal" means clean, real and mid-market.
 
-**Cap:** 100. Nothing tiny (no screws, dust or particles). Same conventions and QA as `assets/standard/README.md`.
-At least 3 variants each.
-
-**No duplicates:** Tier 3 already has `window_unit` / `door_set` / `service_door` / `roof_parapet`, and Tier 4 has
-`apartment_block` / `shopfront` / `villa`. Tier 6 builds the **modular kit** those are assembled from, and reuses the
-Tier 3–4 assets instead of remaking them.
+**Cap:** 100.
+- No tiny loose items as separate assets. Small things (books, cups, bottles, towels, files) come **grouped into
+  dressing packs and vignettes**: one pack = one asset, many pieces inside.
+- Same conventions and QA as `assets/standard/README.md`.
+- At least 3 variants each.
+- No duplicates of Tier 3–4: reuse `window_unit`, `door_set`, `apartment_block`, the salon and hotel pieces and so
+  on.
 
 ## How to work
-1. Build **one sample first: `facade_window_kit`** (part 1), show the .glb link + proof + SPEC, and **stop for Dev's
+1. Build **one sample first: `vignette_living_coffee_table`** (part 3: a styled coffee-table + side-table + shelf
+   corner that instantly makes a room feel lived-in). Show the .glb link + proof + SPEC, and **stop for Dev's
    "go"**.
-2. After "go", work part by part in this order: 1 → 2 → 4 → 3. Show one contact sheet per part.
-3. Plants come from free scans (Poly Haven, BlenderKit free, Sketchfab CC0/CC-BY), slimmed with
+2. After "go", work in this order: part 3 → 2 → 1 → 5 → 4. Show one contact sheet per part.
+3. **Packs are scatter-ready.** Each piece is its own object under the pack root, with sensible pivots, so a set
+   dresser (or a script) can place them fast.
+4. **Variants per pack:** at least 3 styles (normal / warm Indian / premium) and 3 densities (light, lived-in,
+   busy).
+5. Plants come from free scans (Poly Haven, BlenderKit free, Sketchfab CC0/CC-BY), slimmed with
    `film/models05v2/slim_asset.py`. Licences go in `SPEC.md` and `film/CREDITS.md`. Everything else is modelled to
-   real dimensions with sources. Unbranded.
+   real dimensions with sources. Unbranded (product labels generic).
 
-## Part 1. Building kit: normal, modular (30)
-Real Indian and modern buildings, the way they actually look.
-
+## Part 1. Building essentials (15)
 | # | id | what (variants) |
 |---|---|---|
-| 1 | `facade_window_kit` | apartment and office windows: aluminium sliding, uPVC casement, ribbon, corner, French; with and without safety grilles; clear / tinted / reflective glass |
-| 2 | `window_grille_set` | modern MS safety grilles and invisible grilles |
-| 3 | `balcony_kit` | slab balconies with MS / glass / masonry railings |
-| 4 | `sunshade_chajja` | concrete chajjas, fins, aluminium louvres over windows |
-| 5 | `ac_ledge_facade` | clean AC ledges and louvred screens on facades |
-| 6 | `facade_cladding_kit` | plaster + paint, ACP panels, stone, tile, brick |
-| 7 | `curtain_wall_kit` | stick-system glazing, spandrels, mullions |
-| 8 | `building_core_kit` | stair core, lift shaft, lift doors |
-| 9 | `entrance_canopy` | building entrance canopy + steps + ramp |
-| 10 | `lobby_normal` | apartment / office lobby (letterboxes, notice board, seating) |
-| 11 | `corridor_module` | apartment / office corridor with doors and lights |
-| 12 | `staircase_module` | RCC stair with MS / SS railing |
-| 13 | `compound_wall_gate` | clean compound wall + sliding gate + security booth |
-| 14 | `parking_bay_kit` | stilt parking: columns, bays, markings, ramps |
-| 15 | `basement_ceiling_services` | basement soffit with ducts, trays, sprinklers |
-| 16 | `podium_landscape` | podium deck with planters, paving, benches |
-| 17 | `rooftop_misc` | lift machine room, stair headroom, solar panels |
-| 18 | `solar_panel_array` | rooftop solar rows on frames |
-| 19 | `rainwater_downpipes` | clean external downpipes and gutters |
-| 20 | `floor_finish_kit` | vitrified tile, Kota, granite, wood laminate, epoxy |
-| 21 | `wall_finish_kit` | paint, texture, wallpaper, tile dado |
-| 22 | `ceiling_finish_kit` | POP cove, plain gypsum, wood strip |
-| 23 | `skirting_and_trims` | skirting, door architraves, cornices |
-| 24 | `switch_and_light_points` | modular switch rows, light points (reuses `power_socket`) |
-| 25 | `standard_lights` | battens, panels, downlights, bulkheads |
-| 26 | `streetlight_and_bollard` | clean campus street lights |
-| 27 | `road_and_kerb` | asphalt, kerb, footpath tiles, markings (clean) |
-| 28 | `generic_cars_normal` | hatch, sedan, SUV (mid-market, unbranded) |
-| 29 | `signage_building` | building name signs, floor numbers, wayfinding |
-| 30 | `skyline_backdrop` | low-poly-safe distant city blocks for backgrounds (real silhouettes, lit windows at night) |
+| 1 | `facade_window_kit` | sliding / casement / ribbon / corner / French windows, with or without grilles, clear / tinted / reflective |
+| 2 | `balcony_kit` | slab balconies with MS / glass / masonry railings |
+| 3 | `sunshade_and_fins` | chajjas, fins, louvres |
+| 4 | `ac_ledge_facade` | clean AC ledges and screens |
+| 5 | `facade_cladding_kit` | plaster + paint, ACP, stone, tile, brick |
+| 6 | `curtain_wall_kit` | stick glazing, spandrels |
+| 7 | `building_core_kit` | stair core, lift doors, lift lobby |
+| 8 | `corridor_module` | apartment / office corridor with doors, lights, signage |
+| 9 | `entrance_and_lobby_normal` | canopy, steps, letterboxes, seating |
+| 10 | `parking_and_basement` | stilt / basement bays, ramps, ceiling services |
+| 11 | `rooftop_misc` | lift room, solar rows, stair headroom |
+| 12 | `compound_and_landscape` | wall, gate, planters, paving |
+| 13 | `finish_kit` | floor (vitrified, Kota, granite, laminate, epoxy), wall (paint, texture, dado), ceiling (POP cove, gypsum, wood strip), skirting and trims |
+| 14 | `standard_lights` | battens, panels, downlights, bulkheads, street lights |
+| 15 | `cars_and_road` | mid-market hatch / sedan / SUV (unbranded), clean road and kerb |
 
-## Part 2. Everyday interiors: normal, mid-market (20)
+## Part 2. Interior furniture, normal (15)
 | # | id |
 |---|---|
-| 31 | `sofa_normal` |
-| 32 | `bed_normal` |
-| 33 | `dining_normal` |
-| 34 | `wardrobe_normal` |
-| 35 | `study_desk` |
-| 36 | `tv_unit_normal` |
-| 37 | `modular_kitchen_normal` (fridge, hob, chimney) |
-| 38 | `bathroom_normal` (WC, basin, shower, mirror) |
-| 39 | `ceiling_fan` |
-| 40 | `curtains_and_blinds` |
-| 41 | `rugs_and_cushions` |
-| 42 | `office_workstations` |
-| 43 | `office_chairs` |
-| 44 | `meeting_room_normal` |
-| 45 | `pantry_normal` |
-| 46 | `reception_normal` |
-| 47 | `shelving_and_storage` |
-| 48 | `appliances_set` (washing machine, microwave, water purifier) |
-| 49 | `wall_decor_normal` (frames, clock, mirror) |
-| 50 | `indoor_plants_normal` (money plant, snake plant, areca in simple pots) |
+| 16 | `sofa_normal` |
+| 17 | `bed_normal` |
+| 18 | `dining_normal` |
+| 19 | `wardrobe_normal` (with doors-open variant showing clothes) |
+| 20 | `study_desk` |
+| 21 | `tv_unit_normal` |
+| 22 | `modular_kitchen_normal` (fridge, hob, chimney) |
+| 23 | `bathroom_normal` (WC, basin, shower, mirror) |
+| 24 | `ceiling_fan` |
+| 25 | `curtains_and_blinds` |
+| 26 | `office_workstations` |
+| 27 | `office_chairs` |
+| 28 | `meeting_room_normal` |
+| 29 | `reception_normal` |
+| 30 | `shelving_and_storage` |
 
-## Part 3. Premium (32)
+## Part 3. Fill: dressing packs and vignettes, so insides never look empty (25)
+| # | id | what's inside |
+|---|---|---|
+| 31 | `vignette_living_coffee_table` | coffee-table books, tray, candle, bowl, remote, plant, throw |
+| 32 | `vignette_console_entry` | console, mirror, keys bowl, lamp, vase, shoe bench |
+| 33 | `vignette_bookshelf` | books in mixed sizes, boxes, frames, objects, small plants |
+| 34 | `vignette_bedside` | lamp, books, glass, phone charger, alarm clock |
+| 35 | `vignette_dining_set_table` | plates, glasses, runner, centrepiece, napkins |
+| 36 | `pack_kitchen_counter` | kettle, toaster, jars, spice rack, fruit bowl, chopping board, utensils, dish rack |
+| 37 | `pack_fridge_and_pantry` | open-fridge contents, pantry shelves, containers |
+| 38 | `pack_bathroom` | towels, toiletries, soap dispenser, plants, bath mat, robe |
+| 39 | `pack_wardrobe_contents` | hanging clothes, folded stacks, bags, shoes |
+| 40 | `pack_soft_furnishings` | cushions, throws, rugs, bedspreads in palettes |
+| 41 | `pack_wall_decor` | frames, art, mirrors, clocks, shelves, gallery walls |
+| 42 | `pack_lamps` | floor, table and desk lamps (normal + premium) |
+| 43 | `pack_indoor_plants` | money plant, snake plant, areca, ZZ, peace lily, in pots and planters |
+| 44 | `pack_office_desk` | monitors, laptops, keyboards, files, mugs, notebooks, desk plants |
+| 45 | `pack_meeting_room` | screen, conference phone, water bottles, notepads, whiteboard |
+| 46 | `pack_reception_front` | brochures, visitor book, flowers, bell, tablet |
+| 47 | `pack_pantry_cafe` | coffee machine, cups, water dispenser, snacks shelf, microwave |
+| 48 | `pack_retail_shelf` | generic product boxes, bottles, displays (unbranded) |
+| 49 | `pack_salon_station` | products, brushes, dryer, towels, trolley (reuses Tier 4 stations) |
+| 50 | `pack_spa_room` | towels, oils, stones, candles, robes |
+| 51 | `pack_hotel_room` | luggage, robe, slippers, tray, kettle, magazines |
+| 52 | `pack_restaurant_table` | table settings, menus, condiments, glassware |
+| 53 | `pack_kids_and_study` | study books, school bag, globe, desk lamp (no toys mess) |
+| 54 | `pack_balcony_terrace` | planters, chairs, drying rack, lanterns |
+| 55 | `pack_utility_laundry` | washing machine, baskets, iron board, detergent shelf |
+
+## Part 4. Premium (27)
 | # | id |
 |---|---|
-| 51 | `boardroom_table` + `executive_chairs` |
-| 52 | `private_office` |
-| 53 | `credenza_and_library_wall` |
-| 54 | `lounge_chairs_pair` |
-| 55 | `media_wall_display` |
-| 56 | `glass_meeting_room` |
-| 57 | `art_and_sculpture` |
-| 58 | `lobby_atrium` |
-| 59 | `marble_feature_wall` |
-| 60 | `floating_staircase` |
-| 61 | `glass_balustrade` |
-| 62 | `penthouse_terrace` |
-| 63 | `infinity_pool_edge` |
-| 64 | `louvred_pergola` |
-| 65 | `designer_sofa_set` |
-| 66 | `marble_dining_set` |
-| 67 | `stone_kitchen_island` |
-| 68 | `luxury_bed_wall` |
-| 69 | `freestanding_bathtub` |
-| 70 | `stone_vanity_brass` |
-| 71 | `wine_wall` |
-| 72 | `home_cinema` |
-| 73 | `lobby_lounge_set` |
-| 74 | `concierge_desk` |
-| 75 | `backlit_bar` |
-| 76 | `fine_dining_setting` |
-| 77 | `sculptural_plants` (olive, bird of paradise, bonsai, orchids) |
-| 78 | `moss_wall_and_zen_garden` |
-| 79 | `reflecting_pool` |
-| 80 | `designer_lighting` (pendants, coves, wall-washers, chandelier) |
-| 81 | `luxury_cars` (generic sedan + SUV) |
-| 82 | `ev_wallbox_and_showroom_garage` |
+| 56 | `boardroom_table_chairs` |
+| 57 | `private_office` |
+| 58 | `credenza_library_wall` |
+| 59 | `lounge_chairs_pair` |
+| 60 | `media_wall_display` |
+| 61 | `glass_meeting_room` |
+| 62 | `art_and_sculpture` |
+| 63 | `lobby_atrium` |
+| 64 | `marble_feature_wall` |
+| 65 | `floating_staircase` |
+| 66 | `glass_balustrade` |
+| 67 | `penthouse_terrace` |
+| 68 | `infinity_pool_edge` |
+| 69 | `designer_sofa_set` |
+| 70 | `marble_dining_set` |
+| 71 | `stone_kitchen_island` |
+| 72 | `luxury_bed_wall` |
+| 73 | `freestanding_bathtub` |
+| 74 | `stone_vanity_brass` |
+| 75 | `wine_wall` |
+| 76 | `home_cinema` |
+| 77 | `lobby_lounge_concierge` |
+| 78 | `backlit_bar` |
+| 79 | `sculptural_plants` |
+| 80 | `designer_lighting` |
+| 81 | `luxury_cars` |
+| 82 | `reflecting_pool_zen_garden` |
 
-## Part 4. Information design: the thinking layer in 3D (18)
+## Part 5. Information design: the thinking layer in 3D (18)
 | # | id |
 |---|---|
 | 83 | `numerals_3d` |
@@ -131,7 +138,7 @@ Real Indian and modern buildings, the way they actually look.
 | 86 | `thermometer_gauge` |
 | 87 | `pressure_gauge` |
 | 88 | `energy_meter_display` |
-| 89 | `typographic_currency` (₹ figures in 3D type) |
+| 89 | `typographic_currency` |
 | 90 | `clock_and_timer` |
 | 91 | `calendar_page` |
 | 92 | `map_india_relief` |
@@ -140,11 +147,12 @@ Real Indian and modern buildings, the way they actually look.
 | 95 | `warranty_badge` ("3-year warranty on the outdoor unit") |
 | 96 | `app_screens_pack` |
 | 97 | `glass_ui_cards` |
-| 98 | `flow_ribbons` (cool / warm / water) |
+| 98 | `flow_ribbons` |
 | 99 | `product_plinths` |
 | 100 | `logo_plaque` |
 
-**Total: 100** (normal 50 · premium 32 · information design 18). Kit total with Tiers 1–5: 244.
+**Total: 100** (building 15 · furniture 15 · **fill 25** · premium 27 · information design 18). Kit total with Tiers
+1–5: 244.
 
 ## Speed and money
 - The agent's thinking is the bottleneck. A proof takes about 37 s per asset on the M1 (measured).
