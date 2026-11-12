@@ -27,7 +27,23 @@ CAB = P("reg_cabinet_cool", S("#DCDFE1"), rough=0.40, noise=0.06, bump=0.08)    
 BASE = P("reg_base_grey", S("#4E5357"), rough=0.48, noise=0.06, bump=0.06)
 WIRE = P("reg_wire_dark", S("#34383C"), rough=0.38, metal=0.35, noise=0.05)
 CORE = P("reg_coil_core", S("#1E2022"), rough=0.7, noise=0.04)
-FIN = P("reg_fin_alu", S("#BFC4C8"), rough=0.32, metal=1.0, noise=0.12)
+FIN = P("reg_fin_alu", S("#C4C9CD"), rough=0.42, metal=0.55, noise=0.12)
+def _fin_corrugation(mat, period=0.0045, strength=0.2):
+    """Herringbone-style corrugation on the fins: fine horizontal sheen bands, so the coil reads as coil at any angle."""
+    nt = mat.node_tree; N = nt.nodes; L = nt.links; b = N["Principled BSDF"]
+    tc = N.new("ShaderNodeTexCoord"); sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sep.inputs[0])
+    wv = N.new("ShaderNodeTexWave"); wv.wave_type = "BANDS"; wv.bands_direction = "Z"
+    wv.inputs["Scale"].default_value = 1.0 / period; wv.inputs["Distortion"].default_value = 0.0
+    L.new(tc.outputs["Object"], wv.inputs["Vector"])
+    bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = strength; bp.inputs["Distance"].default_value = 0.0004
+    L.new(wv.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs["Normal"], b.inputs["Normal"])
+    b.inputs["Anisotropic"].default_value = 0.6
+    return mat
+
+
+_fin_corrugation(FIN)
+COILBK = P("reg_coil_back", S("#6E7377"), rough=0.5, metal=0.3, noise=0.08)
+TUBE = P("reg_coil_tube", S("#B0704A"), rough=0.4, metal=1.0, noise=0.1)
 LABEL = P("reg_label_silver", S("#C9CCCF"), rough=0.32, metal=0.7, noise=0.03)
 INK = P("reg_label_ink", S("#2A2C2F"), rough=0.5, noise=0.0)
 WARN = P("reg_warn_yellow", S("#F2C230"), rough=0.4, noise=0.02)
@@ -137,7 +153,7 @@ def build(variant, W, fans, fan_R):
     for sx in (-1, 1):
         std.rbox("fork_slot", (slot_w, 0.012, 0.038), (sx * hw * 0.52, -hd + 0.004, 0.050), CORE, root, bev=0.002)
         std.rbox("fork_slot", (0.012, 0.16, 0.038), (sx * (hw - 0.004), 0, 0.050), CORE, root, bev=0.002)
-    std.rbox("base_lip", (W + 0.004, D + 0.004, 0.010), (0, 0, BASE_T - 0.004), CAB, root, bev=0.002)
+    std.rbox("base_lip", (W, D, 0.010), (0, 0, BASE_T - 0.004), CAB, root, bev=0.002)
 
     # dark core so nothing is see-through (coil backing, chamber walls)
     std.rbox("core", (W - 0.095, D - 0.095, TOP - BASE_T - 0.06), (0, 0, (TOP + BASE_T - 0.06) / 2), CORE, root, bev=0)
@@ -170,7 +186,13 @@ def build(variant, W, fans, fan_R):
         fin = mesh_from(f"{nm}_coil_fins", vs, [(0, 1, 2, 3)], FIN, root)
         ar = fin.modifiers.new("fins", "ARRAY"); ar.count = nf; ar.use_relative_offset = False
         ar.use_constant_offset = True; ar.constant_offset_displace = tuple(u * pitch)
-        # copper tube rows peeking at the coil ends (hairpins) - small copper dots along the end plate
+        # coil depth: copper tube rows running through the fins, a mid-grey second fin row behind
+        tz0 = C0 + 0.014; ntub = int((BAND - C0 - 0.02) / 0.021)
+        for dd in (-0.019, -0.031):
+            tb = wire(f"{nm}_coil_tubes", at(-L + 0.003, tz0 + (0.0105 if dd < -0.025 else 0), dd),
+                      at(L - 0.003, tz0 + (0.0105 if dd < -0.025 else 0), dd), 0.0048, TUBE, root)
+            std.array_grid(tb, nz=ntub, dz=0.021)
+        std.rbox(f"{nm}_coil_back", size(2 * L, BAND - C0, 0.002), at(0, (BAND + C0) / 2, -0.043), COILBK, root, bev=0)
         for end in (-1, 1):
             ep = std.rbox(f"{nm}_coil_endplate", size(0.006, BAND - C0, 0.03), at(end * (L - 0.003), (BAND + C0) / 2, -0.026),
                           M("galvanized"), root, bev=0.001)
@@ -205,7 +227,12 @@ def build(variant, W, fans, fan_R):
     ox0, ox1, oz0, oz1 = hw - 0.34, hw - 0.075, BASE_T + 0.030, BASE_T + 0.200    # pipe outlet opening
     cutter = std.rbox("_c", (ox1 - ox0, 0.1, oz1 - oz0), ((ox0 + ox1) / 2, y_f, (oz0 + oz1) / 2), None, root, bev=0)
     cut(lower, [cutter]); std.bevel(lower, 0.003, 3)
-    std.rbox("front_upper_panel", (2 * FX - 0.004, 0.016, TOP - SPLIT - 0.004), (0, y_f, (TOP + SPLIT) / 2), CAB, root, bev=0.003)
+    ndoor = 1 if W < 1.0 else 2; dw = 2 * FX / ndoor
+    for k in range(ndoor):
+        xc = -FX + dw * (k + 0.5)
+        std.rbox("front_upper_panel", (dw - 0.004, 0.016, TOP - SPLIT - 0.004), (xc, y_f, (TOP + SPLIT) / 2), CAB, root, bev=0.003)
+        for zz in (TOP - 0.11, TOP - 0.125):   # pressed swage lines (stiffening), a quiet design accent
+            std.rbox("front_swage", (dw - 0.09, 0.003, 0.004), (xc, -hd - 0.001, zz), CAB, root, bev=0.0014)
     # pressed lip and finger pulls at the top of the service panel
     for sx in (-1, 1):
         std.rbox("finger_pull", (0.11, 0.006, 0.018), (sx * FX * 0.55, -hd - 0.0005, SPLIT - 0.045), CORE, root, bev=0.002)
@@ -221,6 +248,9 @@ def build(variant, W, fans, fan_R):
             fscrew(x, z)
     for x in (-FX * 0.33, FX * 0.33):
         fscrew(x, TOP - 0.03); fscrew(x, BASE_T + 0.03)
+    if W >= 1.0:
+        for x in (-0.025, 0.025):
+            fscrew(x, TOP - 0.03); fscrew(x, SPLIT + 0.03)
     # rating plate (generic, unreadable fine print as ink bars), hazard sticker, display window
     rp_x, rp_z = -FX + 0.12, SPLIT - 0.16
     std.rbox("rating_plate", (0.12, 0.0012, 0.078), (rp_x, -hd - 0.0006, rp_z), LABEL, root, bev=0.0004, seg=1)
@@ -233,9 +263,9 @@ def build(variant, W, fans, fan_R):
     tri = [(tx + ts * math.cos(math.radians(90 + 120 * i)), -hd - 0.0008, tz + ts * math.sin(math.radians(90 + 120 * i)) * 1.0)
            for i in range(3)]
     mesh_from("hazard_sticker", tri, [(0, 1, 2)], WARN, root)
-    tri2 = [(tx + ts * 0.72 * math.cos(math.radians(90 + 120 * i)), -hd - 0.0010, tz + ts * 0.72 * math.sin(math.radians(90 + 120 * i)))
+    tri2 = [(tx + ts * 0.80 * math.cos(math.radians(90 + 120 * i)), -hd - 0.0010, tz + ts * 0.80 * math.sin(math.radians(90 + 120 * i)))
             for i in range(3)]
-    tri3 = [(tx + ts * 0.58 * math.cos(math.radians(90 + 120 * i)), -hd - 0.0012, tz + ts * 0.58 * math.sin(math.radians(90 + 120 * i)))
+    tri3 = [(tx + ts * 0.62 * math.cos(math.radians(90 + 120 * i)), -hd - 0.0012, tz + ts * 0.62 * math.sin(math.radians(90 + 120 * i)))
             for i in range(3)]
     mesh_from("hazard_sticker_border", tri2, [(0, 1, 2)], INK, root)
     mesh_from("hazard_sticker_field", tri3, [(0, 1, 2)], WARN, root)
@@ -281,7 +311,7 @@ def build(variant, W, fans, fan_R):
     # ---- top: plate with fan openings, bellmouth, fan, motor bracket, domed concentric-ring guard
     cx_list = [0.0] if fans == 1 else [-W / 4 + 0.003, W / 4 - 0.003]
     hole = fan_R + 0.022
-    top = std.rbox("top_plate", (W + 0.006, D + 0.006, 0.018), (0, 0, TOP - 0.009), CAB, root, bev=0)
+    top = std.rbox("top_plate", (W, D, 0.018), (0, 0, TOP - 0.009), CAB, root, bev=0)
     cut(top, [std.cyl("_c", hole, 0.1, (cx, 0, TOP), None, root, verts=96, bev=0) for cx in cx_list])
     std.bevel(top, 0.004, 3)
     for cx in cx_list:
@@ -296,7 +326,7 @@ def build(variant, W, fans, fan_R):
         for sy in (-1, 1):  # motor bracket bars spanning the chamber
             std.rbox("motor_bracket", (0.04, D - 0.10, 0.006), (cx + sy * 0.06, 0, zf - 0.18), M("galvanized"), root, bev=0.0015)
         # guard: concentric rings on a shallow dome, radial spokes beneath, outer flange ring
-        zg = TOP + 0.003; dome = H - zg - 0.004
+        zg = TOP + 0.003; dome = H - zg - 0.0022
         rr = 0.055
         while rr < hole + 0.006:
             zr = zg + dome * (1 - (rr / (hole + 0.01)) ** 2)
