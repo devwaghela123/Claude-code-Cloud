@@ -4,12 +4,12 @@
 - **Category:** Tier 5 Production Accelerators — B1 Ready Sets (Film 02 Keynote Production)
 - **Floor Area:** ~1,650 sq ft / 154 m² (14.0 m x 11.0 m clear interior, 3.4 m slab-to-soffit height)
 - **Output Files:**
-  - `set_salon.blend` (1773.1 KB, compressed, limit < 25 MB)
-  - `set_salon.glb` (4707.7 KB, limit < 20 MB)
+  - `set_salon.blend` (1768.5 KB, compressed, limit < 25 MB)
+  - `set_salon.glb` (5113.4 KB, limit < 20 MB)
   - `proof.jpg` (2160x720 3:1 aspect ratio contact sheet)
   - `SPEC.md`
-- **Render Performance:** 170.82 s total Cycles AgX render on Apple M-series CPU (~56.9 s/view, target <= 3 s on L40S)
-- **Triangle Density:** ~172,000 tris (heavily instanced via Blender Collection Instances with zero data bloat)
+- **Render Performance:** 185.68 s total Cycles AgX render on Apple M-series CPU (~61.9 s/view, target <= 3 s on L40S)
+- **Triangle Density:** ~173,932 tris (heavily instanced via Blender Collection Instances with zero data bloat)
 
 ---
 
@@ -78,3 +78,25 @@ The space reflects real full-service salon ergonomics based on modern hospitalit
 - Strictly NO human figures.
 - Standard kit linked via Blender Collection Instances (zero geometry duplication).
 - File sizes strictly within limits (.blend < 25 MB, .glb < 20 MB).
+
+## Fixes (12 Nov, lead review)
+- **Empty set fixed:** library collections were `hide_render`, which also hides every instance. They're now excluded
+  from the view layer, with `instance_offset` at the asset root. 29 instances render.
+- **Exposure:** panels 12 → 3, point lights ×0.3, walls warm greige instead of chalk white. No white-out.
+- **AVITOR outdoors:** it's an air-source unit, so it now sits in an open service yard behind the north wall (pad,
+  ground, boundary wall), fan facing away from the building. `Cam_Plant_MEP` is in the yard.
+- **Pipes:**
+  - start on the AVITOR's real `PORT_` empties;
+  - two blue (chilled supply + return, insulated OD ~80 mm) through a wall sleeve to every cassette;
+  - two red (hot flow + return) to the tank;
+  - every corner filleted (real bends);
+  - saturated blue / red;
+  - basin drops concealed in the walls.
+- **Cameras:** styling floor shot down the aisle (not through a mirror); wash zone widened; `Cam_Cutaway_Xray` at eye
+  level with the false ceiling cut away (`xray_mode()`).
+- **Open:**
+  - **sizing:** 1,650 sq ft at 8.75 TR / 1,000 sq ft (`docs/CALCULATIONS.md`) needs about 14.4 TR, so a 16 TR
+    AVITOR (or 2 × 8 TR). The kit only has 3 / 5 / 8 TR, and the set still shows one 5 TR. Needs a 16 TR model or a
+    2 × 8 TR swap;
+  - the room still needs the fill packs (products, towels, plants, decor) to stop it reading empty;
+  - styling-station mirrors read as flat white panels (they reflect a bright, plain room).
