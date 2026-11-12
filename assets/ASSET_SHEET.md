@@ -81,20 +81,20 @@ props) comes from curated CC0/CC-BY libraries (Poly Haven, BlenderKit free, Sket
 | 47 | `hotel_bed` | luxury_hospitality / scandinavian_nordic / urban_industrial | ✅ (SPEC.md, proof.jpg) |
 | 48 | `hotel_desk_tv` | executive_walnut / nordic_minimal / modern_monolith | ✅ (SPEC.md, proof.jpg) |
 | 49 | `rain_shower_enclosure` | luxury_frameless_gold / industrial_black_grid / curved_walkin_minimal | ✅ (SPEC.md, proof.jpg) |
-| 50 | `kitchen_line` (range + hood) | ⬜ |
-| 51 | `commercial_dishwasher` (pre-heat only, never sanitising rinse) | ⬜ |
-| 52 | `sink_station` | ⬜ |
-| 53 | `laundry_washer` | ⬜ |
-| 54 | `pool_module` | ⬜ |
-| 55 | `restaurant_dining_set` | ⬜ |
-| 56 | `bar_counter` | ⬜ |
+| 50 | `kitchen_line` (range + hood) | french_suite_luxury / commercial_stainless_line / asian_wok_induction_suite | ✅ (SPEC.md, proof.jpg) |
+| 51 | `commercial_dishwasher` (pre-heat only, never sanitising rinse) | pass_through_hood / flight_type_conveyor / undercounter_bar | ✅ (SPEC.md, proof.jpg) |
+| 52 | `sink_station` | triple_pot_wash / prep_wash_station / mobile_soak_tank | ✅ (SPEC.md, proof.jpg) |
+| 53 | `laundry_washer` | freestanding_rigid_mount / high_spin_soft_mount / stacked_commercial_pair | ✅ (SPEC.md, proof.jpg) |
+| 54 | `pool_module` | resort_lap_pool / spa_hydrotherapy_plant / commercial_hotel_indoor | ✅ (SPEC.md, proof.jpg) |
+| 55 | `restaurant_dining_set` | bistro_marble_brass / scandinavian_oak / industrial_leather_steel | ✅ (SPEC.md, proof.jpg) |
+| 56 | `bar_counter` | luxury_speakeasy / modern_monolithic / industrial_zinc | ✅ (SPEC.md, proof.jpg) |
 
 ### Factory (Film 04)
 | # | id | status |
 |---|---|---|
-| 57 | `process_vessel` (SS jacketed) | ⬜ |
-| 58 | `cip_skid` | ⬜ |
-| 59 | `pallet_rack` | ⬜ |
+| 57 | `process_vessel` (SS jacketed) | jacketed_mix_tank / fermentation_cone / horizontal_holding_tank | ✅ (SPEC.md, proof.jpg) |
+| 58 | `cip_skid` | automated_3tank / compact_dual_tank / central_pharma_skid | ✅ (SPEC.md, proof.jpg) |
+| 59 | `pallet_rack` | standard_heavy_duty / drive_in_rack / cantilever_rack | ✅ (SPEC.md, proof.jpg) |
 | 60 | `forklift` | ⬜ |
 | 61 | `conveyor` | ⬜ |
 | 62 | `wash_bay` (hose station) | ⬜ |
