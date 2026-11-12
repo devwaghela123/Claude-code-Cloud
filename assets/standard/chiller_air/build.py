@@ -52,7 +52,7 @@ def mats():
         rotary_red=m_rotary_red, rotary_yellow=m_rotary_yellow,
         run_green=m_run_green, alarm_amber=m_alarm_amber,
         brass=std.M("brass"), chrome=std.M("chrome"), stainless=std.M("stainless"),
-        galvanized=std.M("galvanized"), rubber=std.M("rubber")
+        galvanized=std.M("galvanized"), rubber=std.M("rubber"), copper=std.M("copper")
     )
 
 def cyl_axis(name, r, h, loc, mat, parent, axis="Y", verts=32, bev=0.001):
@@ -145,23 +145,73 @@ def build_chiller():
     text_curve("txt_chw_out", "CHW SUPPLY • 7°C", 0.0055, (pipe_x - 0.020, 0.350, evap_z + 0.020), M["pipe_blue"], root, rot=(0, -math.pi/2, 0))
     text_curve("txt_chw_in", "CHW RETURN • 12°C", 0.0055, (pipe_x - 0.020, -0.150, evap_z + 0.020), M["pipe_blue"], root, rot=(0, -math.pi/2, 0))
 
-    # 5. V-Bank Microchannel Condenser Coils on Top (Z = 0.820 to Z = 1.480)
+    # 5. Twin V-Bank Microchannel Condenser Coils on Top (Z = 0.820 to Z = 1.480)
     coil_z0 = skid_h + comp_h
     coil_h = 0.660
     coil_len = L - 0.350
-    # Two V-banks (Left and Right slabs angled at ~25° from vertical)
-    ang_v = math.radians(22)
-    for s_bank in (-1, 1):
-        bank_y = 0.100
-        # Angled coil slab
-        c_th = 0.045
-        c_w = 0.460
+    bank_len = 0.720
+    # V-bank inclination angle (~28° / 0.489 rad per dispatch guidance; or math.radians(22))
+    ang_v = math.radians(28)
+    c_th = 0.045
+    c_w = 0.460
+    apex_gap = 0.016  # clean 16 mm apex clearance across X=0 (spec: 10-20 mm)
+
+    # Exact formula for zero overlap across X=0 and clean apex gap:
+    # Under Euler rotation (0, ang_v, 0), the furthest inner corner has local offset (+c_w/2, +c_th/2).
+    # Its projected world X half-extent from object center is:
+    dx_half = (c_w / 2.0) * math.cos(ang_v) + (c_th / 2.0) * math.sin(ang_v)
+    # Placing inner edges at X = ±apex_gap / 2 yields exact coil slab centers:
+    coil_x_L = -(dx_half + apex_gap / 2.0)
+    coil_x_R = +(dx_half + apex_gap / 2.0)
+
+    # Middle and end structural division bulkheads
+    std.rbox("coil_bulkhead_mid", (W - 0.040, 0.035, coil_h), (0, 0.100, coil_z0 + coil_h / 2), mat=M["chiller_grey"], parent=root, bev=0.002)
+    std.rbox("coil_bulkhead_front", (W - 0.040, 0.025, coil_h), (0, -0.655, coil_z0 + coil_h / 2), mat=M["chiller_grey"], parent=root, bev=0.002)
+    std.rbox("coil_bulkhead_rear", (W - 0.040, 0.025, coil_h), (0, 0.855, coil_z0 + coil_h / 2), mat=M["chiller_grey"], parent=root, bev=0.002)
+
+    # Copper headers:
+    # Bottom liquid headers at X = ±0.103 m (guarantees 17 mm clearance to vertical discharge riser at X=0.160)
+    # Top gas headers at X = ±0.270 m (perfectly aligned with horizontal discharge pipe at X=0.270)
+    hdr_bot_x = 0.103
+    hdr_top_x = 0.270
+
+    # Distinct twin V-banks along Y centered under each fan (-0.280 and 0.480)
+    for b_idx, bank_y in enumerate((-0.280, 0.480)):
         # Left slab of V
-        c1 = std.rbox(f"coil_slab_{s_bank}_L", (c_w, coil_len, c_th), (-c_w * 0.42, bank_y, coil_z0 + coil_h / 2), mat=M["coil_fin"], parent=root, bev=0.002)
+        c1 = std.rbox(f"coil_slab_{b_idx}_L", (c_w, bank_len, c_th), (coil_x_L, bank_y, coil_z0 + coil_h / 2), mat=M["coil_fin"], parent=root, bev=0.002)
         c1.rotation_euler = (0, ang_v, 0)
         # Right slab of V
-        c2 = std.rbox(f"coil_slab_{s_bank}_R", (c_w, coil_len, c_th), (c_w * 0.42, bank_y, coil_z0 + coil_h / 2), mat=M["coil_fin"], parent=root, bev=0.002)
+        c2 = std.rbox(f"coil_slab_{b_idx}_R", (c_w, bank_len, c_th), (coil_x_R, bank_y, coil_z0 + coil_h / 2), mat=M["coil_fin"], parent=root, bev=0.002)
         c2.rotation_euler = (0, -ang_v, 0)
+
+        # Condenser copper liquid headers (bottom)
+        cyl_axis(f"cond_hdr_{b_idx}_L", 0.018, bank_len, (-hdr_bot_x, bank_y, coil_z0 + 0.035), M["copper"], root, axis="Y", verts=16)
+        cyl_axis(f"cond_hdr_{b_idx}_R", 0.018, bank_len, (hdr_bot_x, bank_y, coil_z0 + 0.035), M["copper"], root, axis="Y", verts=16)
+        # Condenser copper gas headers (top)
+        cyl_axis(f"cond_top_hdr_{b_idx}_L", 0.022, bank_len, (-hdr_top_x, bank_y, coil_z0 + coil_h - 0.035), M["copper"], root, axis="Y", verts=16)
+        cyl_axis(f"cond_top_hdr_{b_idx}_R", 0.022, bank_len, (hdr_top_x, bank_y, coil_z0 + coil_h - 0.035), M["copper"], root, axis="Y", verts=16)
+
+    # Copper refrigerant distributor piping loops, filter driers, and expansion valves
+    for i, cy in enumerate((-0.250, 0.450)):
+        # Hot gas discharge line from compressor rising to condenser
+        cyl_axis(f"refrig_disch_{i}_v", 0.022, 0.480, (0.160, cy, comp_z + 0.240), M["copper"], root, axis="Z", verts=16)
+        cyl_axis(f"refrig_disch_{i}_h", 0.022, 0.220, (0.270, cy, comp_z + 0.480), M["copper"], root, axis="X", verts=16)
+        # Liquid line filter drier
+        cyl_axis(f"filter_drier_{i}", 0.032, 0.170, (0.340, cy - 0.060, comp_z - 0.040), M["frame_dark"], root, axis="Y", verts=24, bev=0.003)
+        cyl_axis(f"sight_glass_{i}", 0.016, 0.014, (0.370, cy - 0.060, comp_z - 0.040), M["brass"], root, axis="X", verts=16)
+        cyl_axis(f"liq_line_{i}_in", 0.014, 0.140, (0.340, cy - 0.180, comp_z - 0.040), M["copper"], root, axis="Y", verts=16)
+        cyl_axis(f"liq_line_{i}_out", 0.014, 0.100, (0.340, cy + 0.050, comp_z - 0.040), M["copper"], root, axis="Y", verts=16)
+        # Electronic expansion valve (EEV) block
+        std.rbox(f"eev_body_{i}", (0.048, 0.048, 0.065), (0.340, cy + 0.140, comp_z - 0.040), mat=M["brass"], parent=root, bev=0.002)
+        cyl_axis(f"eev_actuator_{i}", 0.022, 0.045, (0.340, cy + 0.140, comp_z + 0.015), M["frame_dark"], root, axis="Z", verts=20, bev=0.002)
+        # Distributor cone and capillary loops
+        cyl_axis(f"distributor_{i}", 0.018, 0.040, (0.340, cy + 0.190, comp_z - 0.040), M["brass"], root, axis="Y", verts=16)
+        for k in range(4):
+            a_loop = k * math.pi / 2
+            lx = 0.340 + 0.026 * math.cos(a_loop)
+            lz = comp_z - 0.040 + 0.026 * math.sin(a_loop)
+            cyl_axis(f"dist_tube_{i}_{k}", 0.004, 0.090, (lx, cy + 0.240, lz), M["copper"], root, axis="Y", verts=12)
+            std.torus(f"dist_loop_{i}_{k}", 0.020, 0.0035, (lx, cy + 0.285, lz), M["copper"], root, rot=(0, math.pi/2, 0), major=16, minor=6)
 
     # Protective louvered hail guards along the outer sides of the V-bank coils
     for sx in (-W / 2 + 0.008, W / 2 - 0.008):
@@ -246,7 +296,7 @@ def main():
         print(f"  {r.name}: {d.x*1000:.1f} x {d.y*1000:.1f} x {d.z*1000:.1f} mm, tris {std.tri_count([r])}")
 
     st = std.finish("chiller_air", roots, here=HERE,
-                    proof_views=((-35, 18), (0, 6), (35, 24)),
+                    proof_views=((-35, 18), (0, 6), (145, 18)),
                     res=720, samples=48, extra_dist=0.85)
     print("FINISHED chiller_air:", st)
 

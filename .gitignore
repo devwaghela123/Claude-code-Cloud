@@ -16,3 +16,6 @@ deliver/*.jpg
 deliver/*.png
 deliver/*.mp3
 deliver/*.pdf
+
+# agent orchestration scratch
+.agents/

@@ -37,7 +37,8 @@ Bounds:
 - Appliance cord: `cable_white` (`#ECECE6`, rough 0.35)
 
 ## Stats
-- Triangles: ~6,200 (6A) and ~7,800 (16A). Budget: 20k.
+- Triangles: 5,458 (6A) and 8,053 (16A), combined 13,511. Budget: 20k.
+- Render time: ~11s per 720p 48-sample Cycles frame.
 
 ## Sources
 - Bureau of Indian Standards IS 1293: Plugs and Socket-Outlets for Household and Similar Purposes of Rated Voltage up to and Including 250 V and Rated Current up to and Including 16 A.

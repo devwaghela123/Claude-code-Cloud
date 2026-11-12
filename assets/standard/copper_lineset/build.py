@@ -245,19 +245,53 @@ for rt in roots:
     lo, hi = std.bbox([rt]); d = hi - lo; stats[rt.name] = (round(d.x, 4), round(d.y, 4), round(d.z, 4), std.tri_count([rt]))
     print("MODULE", rt.name, stats[rt.name])
 res = std.finish("copper_lineset", roots, HERE, do_proof=False)
-if "--noproof" not in sys.argv:
-    rows = []
-    for rt in roots:
-        hide = [o for o in bpy.context.scene.objects if o not in std._descendants(rt)]
+def render_3module_proof(out_jpg, modules_with_angles, res=720, samples=48):
+    """Render a clean 3:1 aspect ratio proof (2160x720) with one tile per module."""
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = samples
+    sc.cycles.use_denoising = True; sc.render.resolution_x = res; sc.render.resolution_y = res
+    try: sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"
+    except Exception: pass
+
+    tiles = []
+    base = os.path.splitext(out_jpg)[0]
+    for i, (rt, (az, el), extra_dist) in enumerate(modules_with_angles):
+        hide = [o for o in sc.objects if o not in std._descendants(rt)]
         for o in hide: o.hide_render = True
-        p = os.path.join(HERE, f"_proof_{rt.name}.jpg")
-        std.proof(p, [rt], views=((-35, 20), (0, 8), (145, 22)), res=520, samples=40)
-        rows.append(p)
+        lo, hi = std.bbox([rt])
+        temp = std._studio(lo, hi)
+        cam = bpy.data.objects.new("_cam", bpy.data.cameras.new("_cam"))
+        sc.collection.objects.link(cam); sc.camera = cam
+        cam.data.lens = 70
+        temp += [cam] + [o for o in sc.objects if o.name.startswith(("_key", "_fill", "_rim"))]
+
+        ctr = (lo + hi) / 2; rad = (hi - lo).length / 2
+        dist = rad / math.tan(math.atan(18 / 70)) * 1.15 * extra_dist
+        a, e = math.radians(az), math.radians(el)
+        cam.location = ctr + Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))) * dist
+        cam.rotation_euler = (ctr - cam.location).to_track_quat("-Z", "Y").to_euler()
+
+        tile_p = f"{base}_t{i}.png"
+        sc.render.filepath = tile_p
+        bpy.ops.render.render(write_still=True)
+        tiles.append(tile_p)
+
+        for o in temp:
+            if o and o.name in bpy.data.objects: bpy.data.objects.remove(o, do_unlink=True)
         for o in hide: o.hide_render = False
-    import shutil
+
+    import shutil, subprocess
     ffmpeg_bin = shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
-    ins = sum([["-i", t] for t in rows], [])
-    subprocess.run([ffmpeg_bin, "-v", "error", "-y", *ins, "-filter_complex", f"vstack=inputs={len(rows)}", "-q:v", "3",
-                    os.path.join(HERE, "proof.jpg")])
-    for t in rows: os.remove(t)
+    ins = sum([["-i", t] for t in tiles], [])
+    subprocess.run([ffmpeg_bin, "-v", "error", "-y", *ins, "-filter_complex", f"hstack=inputs={len(tiles)}", "-q:v", "3", out_jpg])
+    for t in tiles:
+        if os.path.exists(t): os.remove(t)
+
+if "--noproof" not in sys.argv:
+    key_modules = [
+        (roots[0], (-35, 18), 0.95),  # straight 1m
+        (roots[1], (-35, 26), 0.95),  # bend90
+        (roots[4], (-20, 14), 0.95),  # brazed_joint
+    ]
+    render_3module_proof(os.path.join(HERE, "proof.jpg"), key_modules, res=720, samples=48)
 print("DONE", res, stats)

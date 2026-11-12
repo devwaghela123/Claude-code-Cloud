@@ -3,8 +3,8 @@
 ## Variants (roots, both at the origin, bottom centre, front −Y)
 | root | W × D × H (mm) | fans | tris |
 |---|---|---|---|
-| `STD_vrf_outdoor__single` | 930 × 765 × 1,690 | 1 × Ø630 mm, 4 blades | TRIS_SINGLE |
-| `STD_vrf_outdoor__twin` | 1,240 × 765 × 1,690 | 2 × Ø524 mm, 4 blades | TRIS_TWIN |
+| `STD_vrf_outdoor__single` | 930 × 765 × 1,690 | 1 × Ø630 mm, 4 blades | 58,212 |
+| `STD_vrf_outdoor__twin` | 1,240 × 765 × 1,690 | 2 × Ø524 mm, 4 blades | 79,024 |
 
 Measured bounds: cabinet 930 / 1,240 wide (screw heads add ≤ 2.5 mm a side); depth 765 + 88 mm of copper stubs and
 the cable gland ahead of the front; height 1,689 mm to the top of the fan-guard dome.

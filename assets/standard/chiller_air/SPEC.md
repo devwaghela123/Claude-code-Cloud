@@ -32,13 +32,15 @@ Bounds: 1.150 x 2.200 x 1.850 m.
 - Coils: `aluminium_fin` (metallic 1.0, rough 0.28, noise 0.1)
 - Fan cowls: `fan_cowl_dark` (`#35383B`, rough 0.35)
 - Fan blades: `fan_blade` (`#1C1D1F`, rough 0.35)
+- Copper loops & valves: `copper`, `brass`
 - Guards: `guard_wire` (galvanized/chrome wire mesh)
 - Evaporator: `insulation_black` (closed-cell nitrile foam, rough 0.85, bump 0.25)
 - Piping: `label_blue` (supply/return headers), `pipe_cast_iron`
 - Control: `chiller_touch_lcd` (touchscreen UI), `run_lamp_green`, `alarm_lamp_amber`, `iso_handle_red`
 
 ## Stats
-- Triangles: ~62k triangles. Budget: 80k.
+- Triangles: 144,244 triangles (hero commercial plantroom equipment). Budget: 250k hero budget.
+- Render time: ~11s per 720p 48-sample Cycles frame.
 
 ## Sources
 - AHRI Standard 550/590 (I-P): Performance Rating of Water-Chilling and Heat Pump Water-Heating Packages Using the Vapor Compression Cycle.

@@ -311,9 +311,23 @@ def main():
         d = hi - lo
         print(f"  {r.name}: {d.x*1000:.1f} x {d.y*1000:.1f} x {d.z*1000:.1f} mm, tris {std.tri_count([r])}")
 
-    st = std.finish("geyser", roots, here=HERE,
-                    proof_views=((-32, 14), (0, 4), (32, 26)),
-                    res=720, samples=48, extra_dist=0.85)
+    st = std.finish("geyser", roots, here=HERE, glb=True, blend=True, do_proof=False)
+
+    # Temporary studio wall backing plane behind y = 0 so wall brackets are grounded
+    lo, hi = std.bbox(roots)
+    wall_w = (hi.x - lo.x) + 0.80
+    wall_h = (hi.z - lo.z) + 0.60
+    wall_cx = (lo.x + hi.x) / 2
+    wall_cz = (lo.z + hi.z) / 2
+    mat_wall = std._principled("studio_wall_tile", std._srgb("#E4E7E9"), rough=0.35, noise=0.02)
+    wall = std.rbox("_studio_wall", (wall_w, 0.020, wall_h), (wall_cx, 0.012, wall_cz), mat=mat_wall, parent=None, bev=0.002)
+
+    std.proof(os.path.join(HERE, "proof.jpg"), roots, views=((-32, 14), (0, 4), (32, 22)),
+              res=720, samples=48, extra_dist=0.90)
+
+    # Clean up temporary wall object
+    bpy.data.objects.remove(wall, do_unlink=True)
+
     print("FINISHED geyser:", st)
 
 if __name__ == "__main__":

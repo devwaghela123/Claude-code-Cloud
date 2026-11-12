@@ -381,8 +381,8 @@ def fan_assembly(root, M, yf, FX, FZ, RG):
 def coil_and_grille(root, M, xo, yo, zs, zt):
     xin = xo - POST - 0.012; z0 = zs + 0.032; z1 = zt - 0.012; y0, y1 = yo - 0.072, yo - 0.022
     rbox("coil_drain_pan", (2 * xin + 0.02, y1 - y0 + 0.02, 0.026), (0, (y0 + y1) / 2, zs + 0.016), M["galv"], root, bev=0.002)
-    fin = rbox("coil_fins", (0.00025, y1 - y0, z1 - z0), (-xin, (y0 + y1) / 2, (z0 + z1) / 2), M["fin"], root, bev=0)
-    pitch = 0.0022; std.array_grid(fin, nx=int((2 * xin) / pitch) + 1, dx=pitch)
+    # Solid aluminum fin pack block: eliminates 400-fin geometry moiré aliasing while maintaining authentic coil volume
+    rbox("coil_fin_pack", (2 * xin, y1 - y0, z1 - z0), (0, (y0 + y1) / 2, (z0 + z1) / 2), M["fin"], root, bev=0.001)
     for sx in (-1, 1):
         rbox(f"coil_end_plate_{'L' if sx < 0 else 'R'}", (0.0015, y1 - y0 + 0.012, z1 - z0 + 0.01),
              (sx * (xin + 0.002), (y0 + y1) / 2, (z0 + z1) / 2), M["galv"], root, bev=0.0006, seg=1)
@@ -403,7 +403,7 @@ def coil_and_grille(root, M, xo, yo, zs, zt):
                 o.parent = root; o.location = (xin + 0.004, yr, zc); o.rotation_euler = (PI / 2, 0, 0)
     for yi, yr in enumerate(rows):
         cyl(f"coil_header_{yi}", 0.011, z1 - z0 - 0.02, (-xin - 0.016, yr, (z0 + z1) / 2), M["cu"], root, verts=16, bev=0.002)
-    # square wire grille on the back face (welded mesh, 4 mm wire, 50 mm pitch) inside a flat-bar frame
+    # square wire grille on the back face (welded mesh, 4 mm wire, strict 50 mm unified square pitch) inside a flat-bar frame
     yb = yo - REC; gx0, gx1 = -xo + POST + 0.004, xo - POST - 0.004; gz0, gz1 = zs + GAP + 0.004, zt - 0.006
     fw = 0.022
     for nm, sz, lc in (("top", (gx1 - gx0, 0.006, fw), (0, yb - 0.003, gz1 - fw / 2)),
@@ -412,13 +412,19 @@ def coil_and_grille(root, M, xo, yo, zs, zt):
                        ("right", (fw, 0.006, gz1 - gz0), (gx1 - fw / 2, yb - 0.003, (gz0 + gz1) / 2))):
         rbox(f"coil_grille_frame_{nm}", sz, lc, M["coat"], root, bev=0.0015, seg=2)
     ix0, ix1, iz0, iz1 = gx0 + fw, gx1 - fw, gz0 + fw, gz1 - fw
-    nx = max(2, round((ix1 - ix0) / 0.05)); nz = max(2, round((iz1 - iz0) / 0.05))
-    wv = cyl("coil_grille_wire_v", 0.002, gz1 - gz0 - 0.01, (ix0 + (ix1 - ix0) / nx * 0.5, yb - 0.0015, (gz0 + gz1) / 2),
+    w_inner = ix1 - ix0; h_inner = iz1 - iz0
+    P = 0.050   # unified 50 mm square pitch (dx == dz == 0.050 m)
+    nx = max(2, int(w_inner / P))
+    nz = max(2, int(h_inner / P))
+    x_start = - ((nx - 1) * P) / 2
+    z_start = (iz0 + iz1) / 2 - ((nz - 1) * P) / 2
+    wv = cyl("coil_grille_wire_v", 0.002, gz1 - gz0 - 0.01, (x_start, yb - 0.0015, (gz0 + gz1) / 2),
              M["coat"], root, verts=8, bev=0)
-    std.array_grid(wv, nx=nx, dx=(ix1 - ix0) / nx)
-    wh = cyl("coil_grille_wire_h", 0.002, gx1 - gx0 - 0.01, (0, yb - 0.0055, iz0 + (iz1 - iz0) / nz * 0.5), M["coat"], root,
-             axis="X", verts=8, bev=0)
-    std.array_grid(wh, nz=nz, dz=(iz1 - iz0) / nz)
+    std.array_grid(wv, nx=nx, dx=P)
+    wh = cyl("coil_grille_wire_h", 0.002, gx1 - gx0 - 0.01, (0, yb - 0.0055, z_start), M["coat"], root,
+             verts=8, bev=0)
+    wh.data.transform(Matrix.Rotation(PI / 2, 4, "Y"))
+    std.array_grid(wh, nz=nz, dz=P)
     for (x, z) in ((gx0 + 0.011, gz0 + 0.011), (gx1 - 0.011, gz0 + 0.011), (gx0 + 0.011, gz1 - 0.011), (gx1 - 0.011, gz1 - 0.011),
                    (0, gz1 - 0.011), (0, gz0 + 0.011)):
         screw("screw_grille", (x, yb, z), (0, 1, 0), M, root)

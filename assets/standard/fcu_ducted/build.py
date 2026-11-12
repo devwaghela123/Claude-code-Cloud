@@ -28,7 +28,7 @@ from mathutils import Vector, Matrix, Quaternion
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "_lib"))
-import std  # noqa: E402
+import std, std_indoor as ind  # noqa: E402
 
 PI = math.pi
 
@@ -333,10 +333,20 @@ def main():
         tris = std.tri_count([r])
         print(f"  {r.name}: {d.x * 1000:.1f} x {d.y * 1000:.1f} x {d.z * 1000:.1f} mm, tris {tris}")
 
-    # Export glb, blend, and proof contact sheet
-    st = std.finish("fcu_ducted", roots, here=HERE,
-                    proof_views=((-35, 16), (0, 4), (145, 20)),
-                    res=720, samples=48)
+    res = int(os.environ.get("PROOF_RES", 720))
+    samples = 48 if res >= 720 else 24
+
+    # Export glb and blend without rendering standard proof
+    st = std.finish("fcu_ducted", roots, here=HERE, glb=True, blend=True, do_proof=False)
+
+    # Render proof using ceiling_proof (hides floor sweep and adds under-lights for negative elevation angles)
+    ind.ceiling_proof(
+        os.path.join(HERE, "proof.jpg"),
+        roots,
+        views=((-35, -8), (0, -4), (145, 10)),
+        res=res,
+        samples=samples,
+    )
     print("FINISHED:", st)
 
 if __name__ == "__main__":

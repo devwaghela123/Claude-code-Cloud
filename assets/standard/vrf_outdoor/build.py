@@ -111,16 +111,50 @@ def fan_blades(name, R, r_hub, n, mat, parent, loc, pitch_deg=(38, 20), chord=(0
 
 
 def proof_variants(roots, views, out):
-    """One contact-sheet row per variant (others hidden), stacked into proof.jpg."""
-    rows = []
-    for r in roots:
-        hide = [o for o in bpy.context.scene.objects if o not in std._descendants(r)]
+    """Clean 3:1 hero layout (2160x720): single fan 3/4 front, twin front, twin 3/4 rear."""
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = 48
+    sc.cycles.use_denoising = True; sc.render.resolution_x = 720; sc.render.resolution_y = 720
+    try: sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"
+    except Exception: pass
+
+    r_single, r_twin = roots[0], roots[1]
+    shots = [
+        (r_single, (-35, 18), "single_34front"),
+        (r_twin, (0, 6), "twin_front"),
+        (r_twin, (145, 22), "twin_34rear"),
+    ]
+    tiles = []
+    base = os.path.splitext(out)[0]
+    for i, (r, (az, el), label) in enumerate(shots):
+        hide = [o for o in sc.objects if o not in std._descendants(r)]
         for o in hide: o.hide_render = True
-        p = os.path.join(HERE, f"_proof_{r.name}.jpg"); std.proof(p, [r], views=views); rows.append(p)
+        lo, hi = std.bbox([r])
+        temp = std._studio(lo, hi)
+        cam = bpy.data.objects.new("_cam", bpy.data.cameras.new("_cam"))
+        sc.collection.objects.link(cam); sc.camera = cam
+        cam.data.lens = 70
+        temp += [cam] + [o for o in sc.objects if o.name.startswith(("_key", "_fill", "_rim"))]
+
+        ctr = (lo + hi) / 2; rad = (hi - lo).length / 2
+        dist = rad / math.tan(math.atan(18 / 70)) * 1.15 * 0.92
+        a, e = math.radians(az), math.radians(el)
+        cam.location = ctr + Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))) * dist
+        cam.rotation_euler = (ctr - cam.location).to_track_quat("-Z", "Y").to_euler()
+
+        tile_p = f"{base}_t{i}_{label}.png"
+        sc.render.filepath = tile_p
+        bpy.ops.render.render(write_still=True)
+        tiles.append(tile_p)
+
+        for o in temp:
+            if o and o.name in bpy.data.objects: bpy.data.objects.remove(o, do_unlink=True)
         for o in hide: o.hide_render = False
-    ins = sum([["-i", t] for t in rows], [])
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", f"vstack=inputs={len(rows)}", "-q:v", "3", out])
-    for t in rows: os.remove(t)
+
+    ins = sum([["-i", t] for t in tiles], [])
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", f"hstack=inputs={len(tiles)}", "-q:v", "3", out])
+    for t in tiles:
+        if os.path.exists(t): os.remove(t)
 
 
 def port(name, loc, out_dir, parent):

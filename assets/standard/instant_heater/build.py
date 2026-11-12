@@ -193,9 +193,23 @@ def main():
         d = hi - lo
         print(f"  {r.name}: {d.x*1000:.1f} x {d.y*1000:.1f} x {d.z*1000:.1f} mm, tris {std.tri_count([r])}")
 
-    st = std.finish("instant_heater", roots, here=HERE,
-                    proof_views=((-30, 14), (0, 2), (32, 28)),
-                    res=720, samples=48, extra_dist=0.85)
+    st = std.finish("instant_heater", roots, here=HERE, glb=True, blend=True, do_proof=False)
+
+    # Temporary studio wall backing plane behind y = 0 so stopcocks and wall brackets are grounded
+    lo, hi = std.bbox(roots)
+    wall_w = (hi.x - lo.x) + 0.60
+    wall_h = (hi.z - lo.z) + 0.50
+    wall_cx = (lo.x + hi.x) / 2
+    wall_cz = (lo.z + hi.z) / 2
+    mat_wall = std._principled("studio_wall_plaster", std._srgb("#E2E5E8"), rough=0.45, noise=0.02)
+    wall = std.rbox("_studio_wall", (wall_w, 0.020, wall_h), (wall_cx, 0.012, wall_cz), mat=mat_wall, parent=None, bev=0.002)
+
+    std.proof(os.path.join(HERE, "proof.jpg"), roots, views=((-30, 14), (0, 2), (32, 24)),
+              res=720, samples=48, extra_dist=0.90)
+
+    # Clean up temporary wall object
+    bpy.data.objects.remove(wall, do_unlink=True)
+
     print("FINISHED instant_heater:", st)
 
 if __name__ == "__main__":

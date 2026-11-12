@@ -100,8 +100,11 @@ def switch_module(M, parent, cx, amps, window=False):
     std.bevel(face, 0.0005, 2)
     # recess the rocker sits in
     rk = rr_prism(f"switch{amps}_rocker", 0.0172, 0.037, 0.0042, 0.0022, M["module"], parent, (cx, 0, 0), 0.0)
+    # switch rocker tactile notch / finger groove (0.8 mm concave indent across switch face)
+    grv = std.cyl(f"switch{amps}_rocker_groove", 0.0035, 0.024, (cx, -0.0034 - 0.0035, -0.002), mat=M["module"], parent=parent, rot=(0, math.pi / 2, 0), verts=32, bev=0)
+    _cut(rk, [grv])
     rk.location = (cx, FACE_Y + 0.0002, 0); rk.rotation_euler = (math.radians(4.0), 0, 0)   # ON: bottom pressed in (Indian convention)
-    std.bevel(rk, 0.0011, 3)
+    std.bevel(rk, 0.0008, 3)
     # a fine dark shadow gap around the rocker
     gap = rr_prism(f"switch{amps}_gap", 0.0182, 0.0382, 0.0006, 0.0026, M["gap"], parent, (cx, 0, 0), FACE_Y - 0.00002, seg=6)
     gap.data.vertices.foreach_set("co", [c for v in gap.data.vertices for c in (v.co.x, max(v.co.y, FACE_Y - 0.0001), v.co.z)])
@@ -154,11 +157,20 @@ def plate(M, parent, variant):
     W, H = PLATE[n]
     cover = rr_prism("cover_plate", W, H, PLATE_D, 0.007, M["plate"], parent, (0, 0, 0), 0.0)
     ap = rr_prism("_cutter", n * MOD_W + 0.0012, MOD_H + 0.0012, 0.03, 0.0012, None, None, (0, 0, 0), 0.01)
-    _cut(cover, [ap])
+    # 4.0 x 1.2 x 1.5 mm cover-plate screwdriver pry notch at bottom edge for modular plate detachment
+    pry = std.rbox("_pry_notch", (0.0040, 0.0030, 0.0030), (0.0, -0.0006, -H / 2), mat=None, parent=parent, bev=0.0002)
+    _cut(cover, [ap, pry])
     std.bevel(cover, 0.0022, 4, angle=40)
     # back box frame (grid plate) visible as a dark gap around the modules
     fr = rr_prism("module_frame", n * MOD_W + 0.0012, MOD_H + 0.0012, 0.001, 0.0012, M["gap"], parent, (0, 0, 0), FACE_Y + 0.0045)
     x0 = -n * MOD_W / 2
+    # 0.3 mm gang separation grooves between modular gangs
+    gang_divs = [x0 + MOD_W] if variant == "6A" else [x0 + MOD_W, x0 + 2 * MOD_W]
+    for gi, gx in enumerate(gang_divs):
+        std.rbox(f"gang_groove_{gi}", (0.0003, 0.0010, MOD_H - 0.001), (gx, FACE_Y + 0.0005, 0.0), mat=M["gap"], parent=parent, bev=0.00008)
+        std.rbox(f"gang_notch_top_{gi}", (0.0003, 0.0008, 0.0015), (gx, FACE_Y - 0.0002, MOD_H / 2 + 0.0008), mat=M["gap"], parent=parent, bev=0.00005)
+        std.rbox(f"gang_notch_bot_{gi}", (0.0003, 0.0008, 0.0015), (gx, FACE_Y - 0.0002, -MOD_H / 2 - 0.0008), mat=M["gap"], parent=parent, bev=0.00005)
+
     if variant == "6A":
         switch_module(M, parent, x0 + MOD_W / 2, 6, window=True)
         _, (sx, sz) = socket_module(M, parent, x0 + MOD_W * 2, universal=False)

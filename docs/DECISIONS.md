@@ -3,6 +3,9 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-12
+- Standard Kit: Tier 4 Salon Pack Phase 1 & 2 completed with 6 production assets (`#32 styling_station`, `#33 styling_chair`, `#34 backwash_unit`, `#35 pedicure_chair`, `#36 manicure_table`, `#37 reception_desk`), each with >= 3 distinct variants, real dimensions, and Cycles proofs under zero-collision isolation (Claude).
+- Standard Kit: `#20 false_ceiling` sample gate completed with 3 variants (gypsum with x-ray framing reveal, Armstrong 600x600 T-bar grid with open service tile, industrial open concrete soffit with Unistrut P1000 and oak baffles) (Claude + Teamwork).
+- Standard Kit: Part A fix list verified and passed by 5-agent QA swarm (`chiller_air` rebuilt with non-intersecting V-coils and top deck, `power_socket` rectangular module notches, `avitor` rear square wire grid, re-framed proofs for `fcu_ducted`, `copper_lineset`, `geyser`, `instant_heater`, `vrf_outdoor`). Updated `TIER1_contact_sheet.jpg` and `TIER2_contact_sheet.jpg` (Claude + Teamwork).
 - Standard Kit: AVITOR unit height increased by +14% (3 TR: 1,100 mm, 5 TR: 1,450 mm, 8 TR: 1,820 mm), fan opening shifted rightwards towards center (FX = -0.115 on 5 TR). Elevated manufacturing detail across Tier 1 & 2 assets (geyser knurling/MFV, boiler tension bands/bolts, chiller hail guards/spokes, db_meter screws/hinges, instant_heater trim/pins) (Dev + Claude).
 - Standard Kit: Tier 2 fully completed (10 of 10 assets done with .glb, blend, SPEC.md, and proofs). Tier 2 contact sheet generated at `assets/standard/TIER2_contact_sheet.jpg` (Claude).
 - Standard Kit: `#19 instant_heater` built (3 L 3.0 kW instant water heater, active & standby halo LED variants, braided hoses) (Claude).

@@ -12,10 +12,10 @@ cd /tmp && /Users/devwaghela/bpyenv/bin/python /Users/devwaghela/JIVO\ DESK/Clau
 ## 1. Variants (roots in `avitor.glb` / `avitor.blend`)
 | Root | Capacity | Dimensions W × D × H (mm) | Tris | Purpose |
 | :--- | :--- | :--- | :--- | :--- |
-| `STD_avitor__5tr_closed` | 5 TR | 990 × 460 × 1,450 | 88,540 | Primary hero model for exterior shots |
-| `STD_avitor__5tr_open` | 5 TR | 990 × 460 × 1,450 | 120,562 | Cutaway / technical reveal of interior loops |
-| `STD_avitor__3tr_closed` | 3 TR | 990 × 460 × 1,100 | 78,572 | Residential / compact variant |
-| `STD_avitor__8tr_closed` | 8 TR | 1,250 × 460 × 1,820 | 103,584 | Commercial / high-capacity variant |
+| `STD_avitor__5tr_closed` | 5 TR | 990 × 460 × 1,450 | 83,948 | Primary hero model for exterior shots |
+| `STD_avitor__5tr_open` | 5 TR | 990 × 460 × 1,450 | 115,970 | Cutaway / technical reveal of interior loops |
+| `STD_avitor__3tr_closed` | 3 TR | 990 × 460 × 1,100 | 73,980 | Residential / compact variant |
+| `STD_avitor__8tr_closed` | 8 TR | 1,250 × 460 × 1,820 | 97,604 | Commercial / high-capacity variant |
 
 *Note on bounding box width:* Pipe nozzles and unions on the left (-X) side panel project outward by 85 mm plus insulated line runs, bringing total envelope width to ~1.47–2.13 m.
 

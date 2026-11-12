@@ -1,10 +1,12 @@
 """Generate Tier 1 Contact Sheet for AVITOR Standard 3D Asset Library."""
-import os, subprocess
+import os, subprocess, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, ".."))
 STANDARD = os.path.join(REPO, "assets", "standard")
 OUT = os.path.join(STANDARD, "TIER1_contact_sheet.jpg")
+
+ffmpeg_bin = shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
 
 ASSETS = [
     ("avitor", "01 avitor"),
@@ -33,7 +35,7 @@ def main():
         row_out = os.path.join(tmp_dir, f"row_{i:02d}_{asset_id}.jpg")
         vf = f"scale={target_w}:{target_h}:force_original_aspect_ratio=decrease,pad={target_w}:{target_h}:(ow-iw)/2:(oh-ih)/2:color=0x151618"
         cmd = [
-            "/opt/homebrew/bin/ffmpeg", "-y", "-v", "error",
+            ffmpeg_bin, "-y", "-v", "error",
             "-i", proof,
             "-vf", vf,
             "-q:v", "2",
@@ -49,7 +51,7 @@ def main():
 
     filter_complex = f"vstack=inputs={len(row_images)}"
     cmd_stack = [
-        "/opt/homebrew/bin/ffmpeg", "-y", "-v", "error",
+        ffmpeg_bin, "-y", "-v", "error",
         *inputs,
         "-filter_complex", filter_complex,
         "-q:v", "2",

@@ -42,7 +42,7 @@ props) comes from curated CC0/CC-BY libraries (Poly Haven, BlenderKit free, Sket
 ## Tier 3: installation and building fabric (shared across films; variants per building)
 | # | id | what | variants | status |
 |---|---|---|---|---|
-| 20 | `false_ceiling` | gypsum / grid ceiling module, cut-able for x-ray | gypsum / grid / open | ⬜ |
+| 20 | `false_ceiling` | gypsum / grid ceiling module, cut-able for x-ray | gypsum / grid / open | ✅ (SPEC.md, proof.jpg) |
 | 21 | `access_panel` | ceiling access panel | — | ⬜ |
 | 22 | `hvac_shaft` | louvred HVAC shaft / ledge for flats | — | ⬜ |
 | 23 | `equipment_pad` | concrete plinth + anti-vibration mounts (roof / yard) | — | ⬜ |
@@ -59,12 +59,12 @@ props) comes from curated CC0/CC-BY libraries (Poly Haven, BlenderKit free, Sket
 ### Salon / spa / gym (Films 02, 05)
 | # | id | status |
 |---|---|---|
-| 32 | `styling_station` (mirror + counter + light) | ⬜ |
-| 33 | `styling_chair` | ⬜ |
-| 34 | `backwash_unit` | ⬜ |
-| 35 | `pedicure_chair` | ⬜ |
-| 36 | `manicure_table` | ⬜ |
-| 37 | `reception_desk` | ⬜ |
+| 32 | `styling_station` (mirror + counter + light) | minimalist / industrial / luxury | ✅ (SPEC.md, proof.jpg) |
+| 33 | `styling_chair` | classic / modern / premium | ✅ (SPEC.md, proof.jpg) |
+| 34 | `backwash_unit` | professional / scandinavian / motorized_spa | ✅ (SPEC.md, proof.jpg) |
+| 35 | `pedicure_chair` | luxury_whirlpool / minimalist_plinth / modern_bench | ✅ (SPEC.md, proof.jpg) |
+| 36 | `manicure_table` | professional_vented / nordic_wood / double_station | ✅ (SPEC.md, proof.jpg) |
+| 37 | `reception_desk` | fluted_timber / calacatta_monolith / minimal_concrete | ✅ (SPEC.md, proof.jpg) |
 | 38 | `retail_shelf` | ⬜ |
 | 39 | `hood_dryer` | ⬜ |
 | 40 | `treatment_bed` | ⬜ |
