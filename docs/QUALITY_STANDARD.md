@@ -61,6 +61,32 @@ The message is already right. The craft has to rise to it.
 - Exposure and grade checked on a phone screen. Contrast with real blacks, highlights that roll off. Never dull and
   never blown out.
 
+### 5b. Light and colour realism (Dev, 12 Nov): never "bright all the time, everywhere"
+Real places have **light and shadow**: bright where the light comes from, falling off into darker corners. Our
+renders are lit evenly everywhere, which reads as CG. Every set and shot uses a **lightweight, physically based
+lighting model**: one shared preset, nothing heavy.
+- **Motivated light only.** Light comes from what's in the scene: sun through windows (with portals), the sky (a CC0
+  HDRI from Poly Haven), and the practicals you can see (downlights, coves, mirror lights, signage). No invisible fill
+  lights lifting everything, and no emission panels used as lamps.
+- **Contrast ratio:** key to fill about 3:1–4:1 indoors. About 30–40% of the frame sits in real shadow (under
+  counters, corners, ceiling edges, behind furniture). Pools of light under downlights, gradients across walls.
+- **Colour temperature as story:** warm practicals (2700–3000 K) against cooler daylight (5000–6500 K) in the same
+  frame. Cool blue for cooling beats, warm for hot water. Colour comes from the light, not only the paint.
+- **Depth and air:** a very light world volume or mist pass (cheap) so distance falls off; depth of field on details.
+- **One grade for the whole film:** AgX view + a shared look (per-film colour-script LUT in the compositor); contrast
+  with real blacks and soft highlight roll-off.
+- **Lightweight:** reuse the Tier 5 rig presets (`rig_light_interior_day` / `_evening` / `_exterior` / `_studio`),
+  HDRIs at 2–4k, ≤ ~30 lights per set, light linking where needed, adaptive sampling + denoise. No extra render
+  passes.
+- **Checks before a proof is shown** (measured on the frame):
+  - median luminance under ~0.45;
+  - 2nd-percentile luminance under ~10/255;
+  - under 1% of pixels clipped;
+  - colourfulness ≥ 30;
+  - at least one clear light pool and one shadow area in every interior shot.
+
+  A frame that fails is relit, not shipped.
+
 ### 6. Pace, voice and sound (not an airline safety video)
 - Rhythm: cut on the beat of the voice. Hold a shot only as long as the idea needs (≈ 2–4 s). Energy rises into the
   reveal.
