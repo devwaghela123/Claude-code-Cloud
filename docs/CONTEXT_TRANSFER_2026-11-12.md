@@ -10,8 +10,13 @@ points to. Branch: `claude/gallant-mccarthy-u715j8` (the main line now; it holds
   - the on-screen text at 3:12 and the end card still say "comprehensive";
   - Dev's verdict: still amateur. **Only about 25% better than before.**
 - **Renders:** nothing running. Dev's PC runner is stopped.
-- **Asset library:** started 12 Nov. **19 of 244 planned assets done** (all of Tier 1 and Tier 2). Tier 3 is being
-  built now by another agent on Dev's Mac (results not pushed yet).
+- **Asset library:** started 12 Nov. **29 of 244 planned assets done** (re-counted 12 Nov evening):
+  - all of Tier 1 and Tier 2, with the review fixes applied;
+  - `false_ceiling` (the Tier 3 sample);
+  - the salon pack #32–#40: styling station, styling chair, backwash unit, pedicure chair, manicure table, reception
+    desk, retail shelf, hood dryer, treatment bed.
+
+  More is being built by another agent on Dev's Mac.
 
 ## 2. New rules (must follow)
 - **Warranty:** "3-year warranty on the outdoor unit." **Never "comprehensive"** (`CLAUDE.md`).
@@ -87,13 +92,14 @@ points to. Branch: `claude/gallant-mccarthy-u715j8` (the main line now; it holds
   - pipe kit with real bends;
   - the full regular-way kit (VRF, split AC, wall split, geysers, sockets, copper lines);
   - controller and phone.
-- **Not ready:** the salon world:
-  - false ceiling (Tier 3, in progress);
-  - salon furniture pack (Tier 4 #32–#42);
+- **Now also ready:** the false ceiling and most salon furniture (#32–#40).
+- **Still missing:**
+  - the fill packs that stop the salon looking empty (Tier 6 #49 salon station pack, #46 reception front, #48 retail
+    shelf contents, #38 bathroom);
   - the ready salon set (Tier 5 `set_salon`);
-  - fill packs: salon station, reception, retail, bathroom (Tier 6).
+  - shower / vanity (#41–42) for the wash area.
 
-  Rendering before these exist would repeat Film 05 v2's empty-salon problem.
+  Rendering before the fill packs exist would repeat Film 05 v2's empty-salon problem.
 - **Recommended:**
   1. **Now:**
      - Enrich v3 pre-production in `docs/films/05_enrich_v3_*.md`;
@@ -104,8 +110,8 @@ points to. Branch: `claude/gallant-mccarthy-u715j8` (the main line now; it holds
      - inspection against `QUALITY_STANDARD.md` and its don'ts.
 
      None of this needs the new assets. Keep the v1/v2 script's thinking.
-  2. **Re-order the asset agent** to the film's needs: false ceiling → salon pack (#32–#42) → salon fill packs →
-     `set_salon`.
+  2. **Re-order the asset agent** to the film's needs: salon fill packs → `set_salon` (real floor plan, cameras,
+     variants).
   3. **Proof shots** of the machine side as soon as the script is approved (AVITOR in its yard, cassettes from the
      room, the ceiling x-ray). The salon proofs follow when the set lands. **Render the full film only after the
      salon set passes review.**
