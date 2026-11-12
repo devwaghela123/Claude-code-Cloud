@@ -79,3 +79,10 @@ The message is already right. The craft has to rise to it.
 Research → floor plan and shot list with references → inspection (`docs/INSPECTION.md`, now including §1–6) → proof
 frames at final quality → Dev greenlight → render → watch end to end on a phone → fix → deliver.
 "Best possible version of pro", not "best possible basic version".
+
+## AVITOR design corrections (Dev, 12 Nov, on the CAD renders / AI model)
+- "That is a shit AVITOR, it's not supposed to look like this." The real unit's **fan opening sits in the left half of
+  the front face**. The grille is **a simple circle: no wire guard, no fan visible from outside**.
+- Pipes get **realistic bends** (real bend radii, proper elbows), never sharp polyline corners.
+- "You are again leaning on the same old patterns": don't carry over earlier builds. Model from the real product.
+- Open: a photo of the real production unit, to lock the exact fan position and grille.
