@@ -31,15 +31,11 @@ The asset quality here came from the thinking: research real dimensions first, c
 check the proof, fix. Keep doing exactly that.
 
 ## 3. How to work
-- **Start with ONE asset only: `avitor` v2** (Tier 1, #1 on the sheet). Rework it to Dev's corrections:
-  - the fan opening sits in the **left half** of the front face;
-  - the grille is a **simple circle, with no wire guard and no fan visible from outside**;
-  - **pipes have realistic bends** (real bend radius, proper elbows; never sharp polyline corners);
-  - don't carry over the old film builds.
-
-  Sizes: deck 3 TR 990×460×965, 5 TR 990×460×1270, 8 TR 1250×460×1600 (the tech sheet says 1270; flag it).
-  **Ask Dev once for a photo of the real production unit** (front and side) before you lock the fan position.
-  Deliver a closed and an open variant, `SPEC.md` and proof renders. Then **stop and show Dev the proof. Wait.**
+- **Never rebuild or re-check an asset marked ✅ or 🟡 on the sheet** (the AVITOR is done: v2, 12 Nov). No benchmarks,
+  no tests, no questions about photos, no reports on things Dev didn't ask for.
+- **Start with ONE new asset: the first ⬜ (pending) row in Tier 1 of `assets/ASSET_SHEET.md`** (today:
+  `#6 fcu_ducted`). The deliverable is the **.glb model**, plus `build.py`, `SPEC.md` and one proof image so Dev can
+  see it. Then stop and say "ready for review" with the GitHub link to the .glb. **Wait for Dev's "go".**
 - **Only when Dev says "go"** do you continue down the sheet in its order: Tier 1 → Tier 2 → Tier 3 → Tier 4, pack
   by pack, in the order of the next film Dev picks. Show Dev each finished tier (one contact sheet) before starting
   the next.
