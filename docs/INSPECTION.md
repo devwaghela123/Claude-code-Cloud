@@ -33,7 +33,7 @@ Severity: **BLOCKER** (wrong or unproven; can't render), **FIX** (fixed in this 
 | F2 | Up to 40% less power vs separate AC + geyser (depends on simultaneous use) | HANDOFF |
 | F3 | 570 L/hr hot water from a 5 TR unit (~20 → 55 °C) | HANDOFF, MACHINE §2 |
 | F4 | Seven models 3, 5, 8, 10, 12, 16, 20 TR | MACHINE §6 (Dev, 2 Nov) |
-| F5 | 3-year comprehensive warranty on the outdoor unit | HANDOFF |
+| F5 | 3-year warranty on the outdoor unit (never "comprehensive") | Dev, 12 Nov |
 | F6 | Only water goes into the building; refrigerant is handled on site **at the machine** and never leaves it | MACHINE §7 |
 | F7 | Flats: the outdoor unit sits in the building's shaft area | MACHINE §7 (Dev, 3 Nov) |
 | F8 | **One AVITOR can't carry a whole residential building**, even at 20 TR: one per home; bigger buildings run several side by side (16/20 TR so fewer are needed) | Dev, 3 Nov · MACHINE §7 |

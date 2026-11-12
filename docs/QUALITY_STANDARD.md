@@ -86,3 +86,54 @@ frames at final quality → Dev greenlight → render → watch end to end on a 
 - Pipes get **realistic bends** (real bend radii, proper elbows), never sharp polyline corners.
 - "You are again leaning on the same old patterns": don't carry over earlier builds. Model from the real product.
 - Open: a photo of the real production unit, to lock the exact fan position and grille.
+
+## Don'ts: found in the Film 05 v2 review (12 Nov; measured on the delivered film)
+Each line is a mistake the film made. Inspection fails a shot that repeats one.
+
+**Set and realism**
+- Don't under-fill a set: Film 05 had 5 chairs + 3 basins in ~1,500 sq ft. Take station counts from a real floor plan.
+- Don't put a wall, sign or partition between the camera and the subject (the Enrich board wall hid the styling floor).
+- Don't place outdoor kit on a bare slab or dirt against a blank wall: show the building, the yard and the real mounting.
+- Don't show AVITOR or its tank unconnected. If the machine is on screen in a set, its pipes, valves and cable are too.
+- Don't leave a room showroom-empty: towels, products, trolleys, dryers, cables, signage. Realism even across the frame.
+
+**Picture vs words** (the picture is a claim)
+- Don't say what the picture doesn't show: "every chair taken, every dryer on" ran over empty chairs and no dryers.
+- Don't reuse a shot for a different idea: the winter line ran on the same salon shot as the rush. Change light and
+  season (window light, colour, warm air visibly from the units).
+- Don't hold a number over a static frame: "570 liters an hour" ran over 13 s of still basins. Show the water and the
+  heat moving.
+
+**Camera and pace**
+- Don't hold a shot longer than its idea: Film 05 averaged 11 s a shot (20 shots in 3:43), and one shot lasted 41 s.
+  Target 2–4 s per idea; anything over 6 s needs a reason in the shot script.
+- Don't use a high overhead view to explain plumbing (the x-ray and per-1,000 sq ft shots). Use eye level, the ceiling
+  cut away and the pipes lit.
+- Don't park products in a grey studio void for long stretches (6 shots, ~50 s). Studio = one beat, and it needs real
+  blacks and a coloured key.
+- Don't let a line-up lose items at the frame edges (3 TR and 20 TR were cut off). Every counted item stays fully in frame.
+
+**Make the point visible**
+- Don't draw pipes thin and pastel. The pipes being talked about are thick, saturated (blue #2F7BFF-like, red), and the
+  brightest thing in frame.
+- Don't let pipes cross, float or skip supports, even in an x-ray view. `mep.py` check before render.
+- Don't show an indoor unit that reads as a ceiling light (safe mode's glowing disc). Show the cassette's grille and
+  louvres, from the room, facing its outlet.
+
+**Colour and grade** (measured: median colourfulness 25, Hasler–Süsstrunk; studio shots 11–14)
+- Don't ship a shot under colourfulness ~30 unless it is deliberately calm, and none under 20.
+- Don't lift the blacks: the 2nd-percentile luminance must sit under ~10/255 (Film 05 had 39–55 in some shots).
+
+**Type**
+- Don't set footnotes, label pills or phone-screen text under ~16 px at 720p (Film 05: 7–9 px, unreadable on a phone).
+
+**Voice and sound**
+- Don't leave a third of the film without voice and without music (33% was silent apart from room tone). A music bed
+  under everything, Foley on actions.
+- Don't master hot: Film 05 was −13.3 LUFS. Target −14 to −16 LUFS, true peak ≤ −1 dBTP.
+- Don't approve a take until "AVITOR" is checked by ear: the timing transcript heard "Avatar" in 4 of 6 uses.
+- Don't run flat pace: 102 words a minute overall. Tighten pauses; cut picture on the voice.
+
+**Facts and assets**
+- Don't use an AVITOR other than `assets/standard/avitor` (Film 05's had the fan top-right behind a wire guard).
+- Don't leave "comprehensive" anywhere: on-screen text, end cards, VO, facts register.
