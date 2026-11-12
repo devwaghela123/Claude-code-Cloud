@@ -1,5 +1,7 @@
 # Working rules for this repo (AVITOR / Jivo Smart Climtech)
 
+**Start with `00_LATEST_CONTEXT.md`** (newest context; keep it updated at the end of every major job).
+
 ## Rendering and compute
 - **GPU rule:** if a render on Modal GPUs is estimated to cost **US$2.50 or less**, use GPUs (no need to ask).
   Above $2.50, ask first with the estimate and the cheaper CPU option.

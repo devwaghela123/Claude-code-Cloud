@@ -1,5 +1,7 @@
 # Handoff: start here
 
+> **Newest context (10–12 Nov: working style, Film 05, mistakes, money): read `00_LATEST_CONTEXT.md` first.**
+
 > **Antigravity / any new agent on Film 03:** start with `docs/ANTIGRAVITY.md`.
 
 You are picking up long-running work for **Dev Waghela** on **AVITOR® Smart Hydronic System** (Jivo Smart Climtech
