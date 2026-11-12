@@ -170,3 +170,22 @@ Each line is a mistake the film made. Inspection fails a shot that repeats one.
 **Facts and assets**
 - Don't use an AVITOR other than `assets/standard/avitor` (Film 05's had the fan top-right behind a wire guard).
 - Don't leave "comprehensive" anywhere: on-screen text, end cards, VO, facts register.
+
+## Rendering in 30-second blocks (Dev, 12 Nov)
+- **Every film renders in 30 s blocks** (1,800 frames at 60 fps), one block per job and one segment per block (about
+  55 MB, under GitHub's 100 MB). Never one render for the whole film.
+- **Block by block:** block N+1 starts only when block N passes its checks (frame count, `film/tools/light_check.py`,
+  a look at every shot in it). A fix re-renders only the blocks it touches.
+- Cost per frame is the same. Each block adds one GPU container start (about $0.01) and a free runner rebuild.
+- Dev reviews the first block of a film; later blocks go on automatically while their checks pass.
+
+## Layout check before any set renders (Dev, 12 Nov: assets inverted, the wash bay merged into the wall)
+- Every set build runs `layout_check` (`assets/standard/set_salon/salon_v2.py`). The build **fails** on any issue:
+  - **facing:** each placed asset's front (−Y) points at what it serves (chair → mirror, station → chair, backwash
+    away from its wall, shelves and reception → the room, AVITOR fan → open air);
+  - **clipping:** no asset inside a wall (> 3 cm) or another asset (> 8 cm).
+- Props are dropped onto real surfaces by raycast, never placed at a guessed height.
+- **Pivots:** an instance pivots on its variant root's real placement (`root.matrix_basis`). Never trust
+  `matrix_world` on library objects in an excluded collection: Blender never evaluates them, so it reads (0, 0, 0).
+  That bug put the sofa 7.3 m and the backwash units 1.3 m from where they were placed.
+- A top-down plan render is checked by eye with every set proof.

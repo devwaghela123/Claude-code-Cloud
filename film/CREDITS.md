@@ -21,3 +21,9 @@
   standing_picture_frame_01.
 - BlenderKit: Palm Tree Medium Dense (CC0); Modern Sofa – White, Weymouth Kitchen Faucet, Modern Persian Rug (royalty-free).
 - Brand: official AVITOR SVG logos and SF Pro Display supplied by Jivo; deck textures and segment photos from the final deck.
+
+## set_salon v2 fill (12 Nov 2026): Poly Haven, CC0 (no attribution required; listed for the record)
+potted_plant_01, potted_plant_02, potted_plant_04, ceramic_vase_01, ceramic_vase_02, ceramic_vase_03, brass_vase_03,
+book_encyclopedia_set_01, hanging_picture_frame_01, hanging_picture_frame_02, standing_picture_frame_01,
+modern_coffee_table_01, wicker_basket_01, wall_clock, modern_ceiling_lamp_01 (polyhaven.com/models), HDRI
+kloofendal_48d_partly_cloudy_puresky (polyhaven.com/hdris). Slimmed to 1k textures: assets/library/polyhaven/.

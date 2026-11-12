@@ -41,6 +41,8 @@ def mats():
         white=std._principled("print_white", S("#F7F7F4"), rough=0.4, noise=0.0),
         vinyl=std._principled("label_vinyl", S("#F2F2EE"), rough=0.3, noise=0.02),
         handle=std._principled("valve_handle_red", S("#B3121B"), rough=0.35, noise=0.04),
+        insul_red=std._principled("insulation_red", S("#C0161F"), rough=0.7, noise=0.08, bump=0.2),   # red-jacketed foam
+        plinth=std._principled("plinth_concrete", S("#8E8B85"), rough=0.92, noise=0.12, bump=0.3),
     )
 
 # ---------------------------------------------------------------- geometry helpers
@@ -211,7 +213,9 @@ def build(variant, x_off):
         # R: jacket radius; Hj: height of the top cap apex above the floor; leg: leg height (floor to bottom apex)
         L300=dict(R=0.310, top=1.640, leg=0.100, hd_top=0.080, hd_bot=0.060, litres=300, kw="300 L"),
         L500=dict(R=0.375, top=1.740, leg=0.100, hd_top=0.095, hd_bot=0.070, litres=500, kw="500 L"),
+        L500_PLANT=dict(R=0.375, top=1.740, leg=0.100, hd_top=0.095, hd_bot=0.070, litres=500, kw="500 L"),
     )[variant]
+    plant = variant.endswith("_PLANT")
     R = V["R"]; Rc = R + 0.003; root = std.root("hw_tank__" + variant, (x_off, 0, 0))
     root["std_version"] = "v1"; root["capacity_l"] = V["litres"]
     z_bot_apex = V["leg"]; z_bot_rim = z_bot_apex + V["hd_bot"]; z_bot_bead = z_bot_rim + 0.035
@@ -304,6 +308,7 @@ def build(variant, x_off):
     span = z_top_rim - z_bot_rim
     p_cold, d_cold = nozzle(M, root, R, NZ_AZ, z_bot_bead + 0.11, "cold_in", hot=False, label="COLD IN")
     p_ret, d_ret = nozzle(M, root, R, NZ_AZ, z_bot_rim + 0.62 * span, "hw_return", hot=True, label="HW RETURN")
+    port("PORT_cold_in_1", p_cold, d_cold, root); port("PORT_hw_return_1", p_ret, d_ret, root)   # (were missing; SPEC lists them)
     # sensor pocket (between cold and return): brass bush, pocket, black sensor head with cable gland
     az = math.radians(NZ_AZ); d = Vector((math.sin(az), -math.cos(az), 0)); zs = z_bot_rim + 0.40 * span; p0 = Vector((0, 0, zs)) + d * R
     flat_disc("sensor_escutcheon", 0.022, 0.0, 0.002, M["stainless"], root, R, az, zs, 0.0)
@@ -369,6 +374,8 @@ def build(variant, x_off):
     flat_disc("prv_clip_pad", 0.014, 0.0, 0.002, M["rubber"], root, R, math.pi / 2, zc, 0.0, seg=24)
     port("PORT_drain_2", (xo, 0, z_end), (0, 0, -1), root)
 
+    if plant:
+        plant_manifold(M, root, R, z_bot_rim, z_top_rim)
     # legs: three square tubes welded to pads on the bottom dome, levelling feet
     for k, a_deg in enumerate((60, 180, 300)):
         a = math.radians(a_deg); rl = Rc * 0.62
@@ -381,11 +388,39 @@ def build(variant, x_off):
         std.cyl(f"foot_stud{k}", 0.006, 0.016, (cx, cy, 0.019), mat=M["steel"], parent=root, verts=16, bev=0.0006)
         std.cyl(f"foot_nut{k}", 0.0095, 0.006, (cx, cy, 0.022), mat=M["steel"], parent=root, verts=6, bev=0.0008)
         std.cyl(f"foot_pad{k}", 0.026, 0.012, (cx, cy, 0.006), mat=M["rubber"], parent=root, verts=32, bev=0.002, seg=2)
+    if plant:   # 120 mm concrete plinth under the legs (the tank in a plant yard never stands on bare ground)
+        for o in root.children:
+            o.location.z += 0.12
+        pad = std.rbox("plinth", (2 * R + 0.30, 2 * R + 0.30, 0.12), (0, 0, 0.06), mat=M["plinth"], parent=root, bev=0.012, seg=3)
     return root
+
+def ball_valve(name, M, root, p, d, r):
+    """Inline full-bore ball valve on an insulated line: brass body, two hex ends, red lever (open = along the pipe)."""
+    d = Vector(d).normalized()
+    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=16, radius=r * 1.7)
+    vb = new_obj(name + "_body", bm, M["brass"], root); vb.location = p
+    for k, s_ in enumerate((-1, 1)):
+        ocyl(f"{name}_hex{k}", r * 1.5, r * 0.9, p + d * (s_ * r * 1.9), d, M["brass"], root, 6, 0.001)
+    ocyl(name + "_stem", r * 0.3, r * 1.6, p + Vector((0, 0, r * 2.2)), (0, 0, 1), M["brass"], root, 16)
+    h = std.rbox(name + "_lever", (r * 5.0, r * 0.9, r * 0.35), (0, 0, 0), mat=M["handle"], parent=root, bev=0.001, seg=1)
+    h.location = p + Vector((0, 0, r * 3.0)) + d * (r * 1.8); h.rotation_euler = (0, 0, math.atan2(d.y, d.x))
+
+def plant_manifold(M, root, R, z_bot_rim, z_top_rim):
+    """The AVITOR heat loop: two large nozzles on the front-left (FROM AVITOR high, TO AVITOR low), each with a ball
+    valve and an insulated red stub (OD 60 mm) that the set's pipe run continues. With HOT OUT (top) and HW RETURN this
+    makes the four-pipe manifold a real plant-room cylinder has, so it never reads as a domestic water heater."""
+    span = z_top_rim - z_bot_rim
+    for tag, frac, lab in (("heat_in", 0.80, "FROM AVITOR"), ("heat_out", 0.16, "TO AVITOR")):
+        az = 135.0     # back-right: in a plant yard the tank's front faces the viewer, the manifold faces the machines
+        p, d = nozzle(M, root, R, az, z_bot_rim + frac * span, tag, r_pipe=0.021, hot=True, label=lab, length=0.07)
+        ball_valve(tag + "_valve", M, root, p + d * 0.05, d, 0.021)
+        stub = [tuple(p + d * 0.09), tuple(p + d * 0.22)]
+        std.tube(tag + "_insulation", stub, 0.030, mat=M["insul_red"], parent=root, res=16)
+        port(f"PORT_{tag}_1", p + d * 0.22, d, root)
 
 if __name__ == "__main__":
     std.reset()
-    roots = [build("L300", -0.55), build("L500", 0.55)]
+    roots = [build("L300", -1.10), build("L500", 0.0), build("L500_PLANT", 1.25)]
     stats = std.finish("hw_tank", roots, HERE, proof_views=((32, 10), (0, 4), (205, 14)))
     for r in roots:
         lo, hi = std.bbox([r]); d = hi - lo

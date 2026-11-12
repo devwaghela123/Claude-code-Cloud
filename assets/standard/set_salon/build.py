@@ -67,9 +67,9 @@ def make_pbr_material(name, base_color, metallic=0.0, roughness=0.5, transmissio
             bsdf.inputs["Emission Strength"].default_value = emission_strength
     return mat
 
-def load_component_collection(asset_name, root_empty_name, target_collection_name):
+def load_component_collection(asset_name, root_empty_name, target_collection_name, blend_path=None):
     """Load objects under root_empty_name from asset_name.blend into a hidden library collection for instancing."""
-    blend_path = os.path.join(STANDARD_DIR, asset_name, f"{asset_name}.blend")
+    blend_path = blend_path or os.path.join(STANDARD_DIR, asset_name, f"{asset_name}.blend")
     if not os.path.exists(blend_path):
         print(f"Warning: {blend_path} not found")
         return None
@@ -110,7 +110,11 @@ def load_component_collection(asset_name, root_empty_name, target_collection_nam
     for lc in bpy.context.view_layer.layer_collection.children:
         if lc.collection is lib_coll:
             lc.exclude = True
-    lib_coll.instance_offset = target_root.matrix_world.translation.copy()
+    # FIX (12 Nov, v2): pivot on the variant root's real position. Freshly loaded objects are not evaluated, so
+    # root.matrix_world reads (0,0,0); variant files lay roots out side by side (sofa root at x = 7.0, backwash at
+    # 1.3), which put instances metres from where they were placed and rotated them about the wrong point.
+    # Roots are unparented, so matrix_basis is their true placement.
+    lib_coll.instance_offset = target_root.matrix_basis.translation.copy()
 
     for ob in descendants:
         lib_coll.objects.link(ob)
@@ -246,12 +250,12 @@ def build_salon_scene(variant_idx=0):
     # ------------------ Materials per Variant ------------------
     if variant_idx == 0:
         # 0: Scandinavian Minimalist Day
-        mat_floor = make_pbr_material("M_Floor_Travertine", (0.84, 0.81, 0.74, 1.0), roughness=0.35)
-        mat_wall = make_pbr_material("M_Wall_ChalkWhite", (0.58, 0.54, 0.48, 1.0), roughness=0.85)
-        mat_slats = make_pbr_material("M_Wood_LightAsh", (0.75, 0.62, 0.45, 1.0), roughness=0.45)
+        mat_floor = make_pbr_material("M_Floor_Terrazzo_Warm", (0.40, 0.36, 0.31, 1.0), roughness=0.32)
+        mat_wall = make_pbr_material("M_Wall_Greige", (0.34, 0.30, 0.26, 1.0), roughness=0.85)
+        mat_slats = make_pbr_material("M_Wood_Walnut", (0.17, 0.10, 0.06, 1.0), roughness=0.45)
         mat_glass = make_pbr_material("M_Glass_Shopfront", (0.95, 0.98, 1.0, 1.0), roughness=0.05, transmission=0.92)
         mat_mullion = make_pbr_material("M_Alum_Champagne", (0.72, 0.68, 0.60, 1.0), metallic=0.7, roughness=0.3)
-        mat_ceiling = make_pbr_material("M_Ceiling_Acoustic", (0.88, 0.88, 0.86, 1.0), roughness=0.9)
+        mat_ceiling = make_pbr_material("M_Ceiling_Acoustic", (0.50, 0.49, 0.47, 1.0), roughness=0.9)
         sun_color = (1.0, 0.95, 0.88)
         sun_strength = 4.2
         sun_elev, sun_azim = 42.0, 140.0
@@ -371,23 +375,7 @@ def build_salon_scene(variant_idx=0):
     create_box_mesh("Cove_Light_North", lights_coll, (-6.7, 5.35, 2.83), (6.7, 5.37, 2.85), mat_light_panel)
     create_box_mesh("Cove_Light_South", lights_coll, (-6.7, -5.37, 2.83), (6.7, -5.35, 2.85), mat_light_panel)
 
-    # Recessed Ceiling Light Panels (600x600 mm)
-    light_positions = [
-        (-4.5, -4.2), (-1.5, -4.2), (1.5, -4.2), (4.5, -4.2),
-        (-4.5, -1.5), (-1.5, -1.5), (1.5, -1.5), (4.5, -1.5),
-        (-4.5, 1.0),  (-1.5, 1.0),  (1.5, 1.0),  (4.5, 1.0),
-        (3.0, 3.5),   (5.0, 3.5),   (-0.5, 3.8)
-    ]
-    for i, (lx, ly) in enumerate(light_positions):
-        create_box_mesh(f"Ceiling_Light_{i}", lights_coll, (lx-0.28, ly-0.28, 2.795), (lx+0.28, ly+0.28, 2.805), mat_light_panel)
-        # Point light beneath panel for crisp diffuse illumination
-        pl = bpy.data.lights.new(f"Light_Spot_{i}", "POINT")
-        pl.energy = cove_strength * 0.3   # FIX 12 Nov: was blowing the set out to white
-        pl.color = cove_light_color[:3]
-        pl.shadow_soft_size = 0.35
-        pl_ob = bpy.data.objects.new(f"Light_Spot_{i}", pl)
-        pl_ob.location = (lx, ly, 2.75)
-        lights_coll.objects.link(pl_ob)
+    mat_light_panel.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.2   # coves: practicals, low
 
     # ------------------ Linked Standard Kit Components ------------------
     # Load required library collections
@@ -401,14 +389,11 @@ def build_salon_scene(variant_idx=0):
     coll_dryer = load_component_collection("hood_dryer", v_dryer, "Lib_HoodDryer")
 
     # MEP equipment collections
-    coll_avitor = load_component_collection("avitor", "STD_avitor__5tr_closed", "Lib_Avitor")
-    coll_tank = load_component_collection("hw_tank", "STD_hw_tank__L300", "Lib_HWTank")
-    coll_cassette = load_component_collection("cassette_4way", "STD_cassette_4way", "Lib_Cassette4Way")
 
     # Instance Reception Zone
     instance_collection(furniture_coll, coll_reception, "Inst_ReceptionDesk", (-4.6, -3.8, 0.0), rot_z=0.0)
-    instance_collection(furniture_coll, coll_shelf, "Inst_RetailShelf_1", (-6.9, -2.5, 0.0), rot_z=math.pi*0.5)
-    instance_collection(furniture_coll, coll_shelf, "Inst_RetailShelf_2", (-6.9, -1.0, 0.0), rot_z=math.pi*0.5)
+    instance_collection(furniture_coll, coll_shelf, "Inst_RetailShelf_1", (-6.78, -2.5, 0.0), rot_z=math.pi*0.5)
+    instance_collection(furniture_coll, coll_shelf, "Inst_RetailShelf_2", (-6.78, -1.0, 0.0), rot_z=math.pi*0.5)
 
     # Instance Styling Floor (6 stations + 6 chairs)
     # East perimeter wall (3 stations facing West, rot_z = math.pi)
@@ -429,128 +414,34 @@ def build_salon_scene(variant_idx=0):
         instance_collection(furniture_coll, coll_backwash, f"Inst_Backwash_{idx+1}", (bx, 4.8, 0.0), rot_z=0.0)
 
     # Hood Dryers in Wash Zone
-    instance_collection(furniture_coll, coll_dryer, "Inst_HoodDryer_1", (3.2, 2.6, 0.0), rot_z=math.pi)
-    instance_collection(furniture_coll, coll_dryer, "Inst_HoodDryer_2", (4.8, 2.6, 0.0), rot_z=math.pi)
+    instance_collection(furniture_coll, coll_dryer, "Inst_HoodDryer_1", (-2.15, 1.95, 0.0), rot_z=math.pi / 2)
+    instance_collection(furniture_coll, coll_dryer, "Inst_HoodDryer_2", (-1.45, 1.95, 0.0), rot_z=math.pi / 2)
 
     # Instance Nail & Pedicure Spa
     instance_collection(furniture_coll, coll_pedicure, "Inst_Pedicure_1", (-1.2, 4.4, 0.15), rot_z=0.0)
     instance_collection(furniture_coll, coll_pedicure, "Inst_Pedicure_2", (0.5, 4.4, 0.15), rot_z=0.0)
     instance_collection(furniture_coll, coll_manicure, "Inst_ManicureTable", (-0.3, 2.2, 0.0), rot_z=0.0)
 
-    # ------------------ MEP Plant Room & System Integration ------------------
-    # AVITOR 5 TR unit on equipment pad at (-5.5, 4.5, 0.0)
-    # FIX 12 Nov: AVITOR is an air-source outdoor unit, so it sits in the open service yard behind the north wall
-    mat_yard = make_pbr_material("M_Yard_Concrete", (0.42, 0.41, 0.39, 1.0), roughness=0.9)
-    create_box_mesh("Yard_Ground", arch_coll, (-9.0, 5.7, -0.02), (1.0, 11.0, 0.0), mat_yard)
-    create_box_mesh("Yard_BoundaryWall", arch_coll, (-9.0, 10.8, 0.0), (1.0, 11.0, 2.1), mat_wall)
-    create_box_mesh("Equipment_Pad_AVITOR", mep_coll, (-6.4, 6.1, 0.0), (-4.6, 7.4, 0.12), mat_yard)
-    instance_collection(mep_coll, coll_avitor, "Inst_AVITOR_5TR", (-5.5, 6.75, 0.12), rot_z=math.pi)
-
-    # 300L Hot Water Storage Tank at (-3.8, 4.5, 0.0)
-    create_box_mesh("Equipment_Pad_Tank", mep_coll, (-4.4, 3.9, 0.0), (-3.2, 5.1, 0.10), mat_floor)
-    instance_collection(mep_coll, coll_tank, "Inst_HWTank_300L", (-3.8, 4.5, 0.10), rot_z=0.0)
-
-    # 4-Way Ceiling Cassettes (Z = 2.80m)
-    cassette_coords = [
-        (-4.0, -2.8, 2.80),
-        (3.8, -2.8, 2.80),
-        (-4.0, 3.2, 2.80),
-        (4.2, 3.2, 2.80)
-    ]
-    for idx, (cx, cy, cz) in enumerate(cassette_coords):
-        instance_collection(mep_coll, coll_cassette, f"Inst_Cassette_{idx+1}", (cx, cy, cz), rot_z=0.0)
-
-    # ------------------ Routed MEP Piping Network ------------------
-    # 1. Domestic Hot Water Loop (Red Ø32mm): Tank -> Ceiling -> Hair Wash Basins & Pedicure
-    hw_points_main = [
-        Vector((-3.8, 4.5, 1.4)),   # Tank discharge
-        Vector((-3.8, 4.5, 3.0)),   # Rise to ceiling plenum
-        Vector((-3.8, 4.8, 3.0)),
-        Vector((2.0, 4.8, 3.0)),    # Cross eastward above corridor
-        Vector((6.6, 4.8, 3.0))     # Header across shampoo row
-    ]
-    create_pipe("MEP_Pipe_HW_MainHeader", mep_coll, hw_points_main, radius=0.016, mat=mat_hot_pipe)
-
-    # Drops to each of the 3 shampoo backwashes
-    for bx in backwash_x_locs:
-        hw_drop = [
-            Vector((bx, 4.8, 3.0)),
-            Vector((bx, 4.8, 0.45)),
-            Vector((bx, 5.0, 0.45))
-        ]
-        create_pipe(f"MEP_Pipe_HW_Drop_{bx}", mep_coll, hw_drop, radius=0.012, mat=mat_hot_pipe)
-
-    # Branch drop to Pedicure spa
-    hw_drop_pedi = [
-        Vector((-1.0, 4.8, 3.0)),
-        Vector((-1.0, 4.8, 0.35)),
-        Vector((-1.0, 4.5, 0.35))
-    ]
-    create_pipe("MEP_Pipe_HW_Drop_Pedicure", mep_coll, hw_drop_pedi, radius=0.012, mat=mat_hot_pipe)
-    for ob in list(mep_coll.objects):
-        if "Drop" in ob.name:
-            ob.hide_render = True   # concealed in the walls (FIX 12 Nov: they read as wires hanging in the room)
-
-    # 2. Cold Water Supply Loop (Blue Ø32mm)
-    cw_points_main = [
-        Vector((-6.5, 5.2, 0.2)),   # Mains entry
-        Vector((-6.5, 5.2, 3.08)),  # Rise to plenum
-        Vector((-3.5, 5.2, 3.08)),  # Feed tank & run eastward
-        Vector((6.6, 5.2, 3.08))
-    ]
-    create_pipe("MEP_Pipe_CW_MainHeader", mep_coll, cw_points_main, radius=0.016, mat=mat_cold_pipe)
-
-    # 3. Chilled Water Loop (Blue/Red Ø40mm insulated) connecting AVITOR to Ceiling Cassettes
-    # AVITOR ports (world): chw S (-4.929, 6.675, 0.656), chw R (-4.929, 6.895, 0.656), hw S (-4.929, 6.675, 0.439), hw R (-4.929, 6.81, 0.439)
-    for tag, py, xs, dx, z in (("Supply", 6.675, -4.60, 0.0, 3.14), ("Return", 6.895, -4.44, 0.16, 3.30)):
-        chw = [
-            Vector((-4.929, py, 0.656)),       # AVITOR chilled-water port
-            Vector((xs, py, 0.656)),
-            Vector((xs, 5.3, 0.656)),          # through the north wall (sleeve)
-            Vector((xs, 5.3, z)),              # rise to the plenum
-            Vector((-4.0 + dx, 5.3, z)),
-            Vector((-4.0 + dx, -2.8, z)),      # cassettes 3 and 1
-            Vector((3.8 + dx, -2.8, z)),       # cassette 2
-            Vector((3.8 + dx, 3.2, z)),        # cassette 4
-        ]
-        create_pipe(f"MEP_Pipe_CHW_{tag}", mep_coll, chw, radius=0.040, mat=mat_cold_pipe)   # insulated OD ~80 mm
-    for tag, py, xs, z in (("Flow", 6.675, -4.28, 0.439), ("Return", 6.81, -4.12, 0.439)):
-        hw = [
-            Vector((-4.929, py, z)),           # AVITOR hot-water port
-            Vector((xs, py, z)),
-            Vector((xs, 5.3, z)),              # through the wall
-            Vector((xs, 4.9, z)),
-            Vector((-3.8 + (xs + 4.28), 4.9, z)),  # tank nozzle
-        ]
-        create_pipe(f"MEP_Pipe_HW_AVITOR_{tag}", mep_coll, hw, radius=0.034, mat=mat_hot_pipe)
-
-    # 4. Condensate Drain Lines (PVC Ø25mm sloped)
-    drain_pipe = [
-        Vector((3.8, -2.8, 2.76)),
-        Vector((1.0, -2.8, 2.74)),
-        Vector((-4.0, -2.8, 2.70)),
-        Vector((-6.8, -2.8, 2.65)),
-        Vector((-6.8, -2.8, 0.10))  # Down to floor drain
-    ]
-    create_pipe("MEP_Pipe_Condensate_Drain", mep_coll, drain_pipe, radius=0.014, mat=mat_drain_pipe)
-
-    # ------------------ Sunlight & Exterior Environment ------------------
-    sun_data = bpy.data.lights.new("Exterior_Sun", "SUN")
-    sun_data.energy = sun_strength
-    sun_data.color = sun_color
-    sun_data.angle = math.radians(2.0)
-    sun_ob = bpy.data.objects.new("Exterior_Sun", sun_data)
-    # Track quaternion from azimuth & elevation
-    rad_azim = math.radians(sun_azim)
-    rad_elev = math.radians(sun_elev)
-    dir_vec = Vector((
-        math.cos(rad_azim) * math.cos(rad_elev),
-        math.sin(rad_azim) * math.cos(rad_elev),
-        math.sin(rad_elev)
-    ))
-    sun_ob.rotation_mode = 'QUATERNION'
-    sun_ob.rotation_quaternion = (-dir_vec).to_track_quat('-Z', 'Y')
-    lights_coll.objects.link(sun_ob)
+    # ------------------ v2 (12 Nov): 2 x 8 TR AVITORs, plant tank, 9 cassettes, pipes, rule-5b light, fill
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("salon_v2", os.path.join(OUT_DIR, "salon_v2.py"))
+    V2 = importlib.util.module_from_spec(spec); spec.loader.exec_module(V2)
+    B = sys.modules[__name__]
+    mats = dict(yard=make_pbr_material("M_Yard_Concrete", (0.42, 0.41, 0.39, 1.0), roughness=0.9), wall=mat_wall,
+                green=make_pbr_material("M_Tile_DeepGreen", (0.03, 0.16, 0.10, 1.0), roughness=0.25),
+                steel=make_pbr_material("M_Steel_Support", (0.30, 0.30, 0.31, 1.0), metallic=0.8, roughness=0.45),
+                terracotta=make_pbr_material("M_Plaster_Terracotta", (0.42, 0.16, 0.08, 1.0), roughness=0.85),
+                blue=mat_cold_pipe, red=mat_hot_pipe, drain=mat_drain_pipe,
+                trim=make_pbr_material("M_Downlight_Trim", (0.05, 0.05, 0.05, 1.0), metallic=0.6, roughness=0.35),
+                glow=make_pbr_material("M_Downlight_Lens", (1, 1, 1, 1), emission_color=(1.0, 0.80, 0.60, 1.0), emission_strength=25.0))
+    V2.build_mep(B, mep_coll, arch_coll, mats)
+    kicker = V2.rig_light_interior_day(sc, lights_coll, arch_coll, mats,
+                                       os.path.join(STANDARD_DIR, "..", "library", "polyhaven", "hdri", "kloofendal_48d_partly_cloudy_puresky_2k.hdr"))
+    V2.fill(B, sc, furniture_coll, lights_coll)
+    sc.view_settings.look = "AgX - High Contrast"
+    sc.view_settings.use_curve_mapping = True               # the film's one grade: a slight black point, real blacks
+    sc.view_settings.curve_mapping.black_level = (0.010, 0.010, 0.010)
+    sc.view_settings.curve_mapping.update()
 
     # ------------------ 5 Named Production Cameras ------------------
     cam_coll = bpy.data.collections.new("Cameras")
@@ -568,17 +459,35 @@ def build_salon_scene(variant_idx=0):
         cam_coll.objects.link(co)
         return co
 
-    # 1. Cam_Hero_Reception: Wide 35mm view from entrance door looking toward reception and into styling floor
-    c1 = create_cam("Cam_Hero_Reception", (-3.5, -5.2, 1.55), (-1.0, -1.0, 1.25), focal_len=32.0)
-    # 2. Cam_Eye_Styling_Floor: 50mm eye-level perspective down the central aisle of styling stations
-    c2 = create_cam("Cam_Eye_Styling_Floor", (4.35, -5.1, 1.55), (4.35, 2.0, 1.05), focal_len=32.0)   # down the aisle between both rows
-    # 3. Cam_Wash_Zone: 50mm intimate view of the backwash basins and shampoo bar
-    c3 = create_cam("Cam_Wash_Zone", (5.0, 1.75, 1.50), (4.6, 4.8, 0.80), focal_len=24.0)
-    # 4. Cam_Plant_MEP: 40mm view of AVITOR 5 TR unit, 300L tank and piping headers in backroom
-    c4 = create_cam("Cam_Plant_MEP", (-2.4, 9.9, 1.6), (-5.5, 6.6, 0.85), focal_len=35.0)   # FIX: AVITOR now in the open yard
-    # 5. Cam_Cutaway_Xray: 55mm elevated cutaway perspective showing false ceiling and pipe distribution
-    c5 = create_cam("Cam_Cutaway_Xray", (-6.4, -5.1, 2.2), (2.0, 1.5, 3.0), focal_len=24.0)   # eye level, ceiling cut away (xray_mode)
-
+    # eye level 1.45-1.6 m, 35 mm (rule 3); nothing between the lens and the subject
+    c1 = create_cam("Cam_Hero_Reception", (-0.4, -4.95, 1.55), (-5.2, -1.9, 1.05), focal_len=35.0)
+    c2 = create_cam("Cam_Eye_Styling_Floor", (3.6, -4.7, 1.50), (6.2, 0.4, 1.10), focal_len=35.0)
+    c3 = create_cam("Cam_Wash_Zone", (2.25, 1.75, 1.45), (5.0, 5.0, 0.80), focal_len=35.0)
+    c4 = create_cam("Cam_Plant_MEP", (2.6, 10.55, 1.65), (-3.6, 7.0, 0.95), focal_len=35.0)
+    c5 = create_cam("Cam_Cutaway_Xray", (-6.5, -5.2, 1.65), (2.0, 1.5, 2.95), focal_len=35.0)
+    # one frame per camera (markers bind them) so a batch renderer can do all five; frame 5 = x-ray
+    for f, c in enumerate((c1, c2, c3, c4, c5), 1):
+        m = sc.timeline_markers.new(c.name, frame=f); m.camera = c
+    sc.frame_start, sc.frame_end = 1, 5
+    for ob in sc.objects:
+        if ob.name.startswith(("False_Ceiling", "Ceiling_Light_")):
+            for f, h in ((1, False), (4, False), (5, True)):
+                ob.hide_render = h; ob.keyframe_insert("hide_render", frame=f)
+    for f, e in ((1, 0.0), (4, 0.0), (5, 420.0)):          # pipe kicker only in the x-ray (light-linked to the pipes)
+        kicker.data.energy = e; kicker.data.keyframe_insert("energy", frame=f)
+    kicker.light_linking.receiver_collection = mep_coll
+    for ob in sc.objects:                                   # x-ray: the pendant hides, room light drops to 50%
+        if ob.name.startswith(("Inst_Pendant", "Pendant_")):
+            for f, h in ((1, False), (4, False), (5, True)):
+                ob.hide_render = h; ob.keyframe_insert("hide_render", frame=f)
+        if ob.type == "LIGHT" and ob.name.startswith(("Downlight_", "Film_Fill")):
+            e = ob.data.energy
+            for f, k in ((1, 1.0), (4, 1.0), (5, 0.5)):
+                ob.data.energy = e * k; ob.data.keyframe_insert("energy", frame=f)
+            ob.data.energy = e
+    for f, ev in ((1, 0.25), (2, -0.15), (3, -0.5), (4, -1.45), (5, -0.45)):   # exposure per camera, as a DP would set it
+        sc.view_settings.exposure = ev; sc.view_settings.keyframe_insert("exposure", frame=f)
+    sc.frame_set(1)
     # Set default camera
     sc.camera = c1
     return sc
@@ -599,7 +508,7 @@ def render_proof_contact_sheet():
         cam_ob = bpy.data.objects.get(cname)
         if not cam_ob:
             continue
-        xray_mode("Xray" in cname)
+        sc.frame_set(idx + 1)   # markers + keyframes set camera, x-ray and the pipe kicker
         sc.camera = cam_ob
         out_png = os.path.join(temp_dir, f"view_{idx}.png")
         sc.render.filepath = out_png
@@ -623,128 +532,22 @@ def render_proof_contact_sheet():
 
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
-    t0 = time.time()
-    print("Building set_salon scene...")
     sc = build_salon_scene(variant_idx=0)
-
-    # Save .blend compressed
-    blend_path = os.path.join(OUT_DIR, "set_salon.blend")
-    bpy.ops.wm.save_as_mainfile(filepath=blend_path, compress=True)
-    blend_size = os.path.getsize(blend_path)
-    print(f"Saved {blend_path} ({blend_size / (1024*1024):.2f} MB)")
-
-    # Export .glb
-    glb_path = os.path.join(OUT_DIR, "set_salon.glb")
-    try:
-        bpy.ops.export_scene.gltf(filepath=glb_path, export_format='GLB', use_selection=False)
-        glb_size = os.path.getsize(glb_path)
-        print(f"Exported {glb_path} ({glb_size / (1024*1024):.2f} MB)")
-    except Exception as e:
-        print("GLB export notice:", e)
-        glb_size = 0
-
-    # Render proof contact sheet
-    render_time = render_proof_contact_sheet()
-
-    # Calculate total scene triangles
-    total_tris = 0
-    for ob in bpy.context.scene.objects:
-        if ob.type == 'MESH' and ob.data:
-            total_tris += len(ob.data.polygons)
-        elif ob.instance_type == 'COLLECTION' and ob.instance_collection:
-            for cob in ob.instance_collection.objects:
-                if cob.type == 'MESH' and cob.data:
-                    total_tris += len(cob.data.polygons)
-
-    print(f"Total scene triangles (with collection instances): ~{total_tris:,} tris")
-
-    # Generate SPEC.md
-    spec_content = f"""# Asset Specification: `set_salon` (Full-Service Salon & Spa Set)
-
-- **Asset ID:** `set_salon`
-- **Category:** Tier 5 Production Accelerators — B1 Ready Sets (Film 02 Keynote Production)
-- **Floor Area:** ~1,650 sq ft / 154 m² (14.0 m x 11.0 m clear interior, 3.4 m slab-to-soffit height)
-- **Output Files:**
-  - `set_salon.blend` ({blend_size / 1024:.1f} KB, compressed, limit < 25 MB)
-  - `set_salon.glb` ({glb_size / 1024:.1f} KB, limit < 20 MB)
-  - `proof.jpg` (2160x720 3:1 aspect ratio contact sheet)
-  - `SPEC.md`
-- **Render Performance:** {render_time:.2f} s total Cycles AgX render on Apple M-series CPU (~{render_time/3.0:.1f} s/view, target <= 3 s on L40S)
-- **Triangle Density:** ~{total_tris:,} tris (heavily instanced via Blender Collection Instances with zero data bloat)
-
----
-
-## Architectural Floor Plan & Functional Zoning
-The space reflects real full-service salon ergonomics based on modern hospitality salon design benchmarks:
-1. **Reception & Retail Zone (SW, ~30 m²):**
-   - Main street-facing entrance through 7.0 m wide double-glazed shopfront with champagne bronze mullions.
-   - 1x `reception_desk` in fluted solid ash millwork with hidden administrative cable raceways.
-   - 2x `retail_shelf` display units with integrated LED warm shelf washes.
-2. **Main Styling Floor (SE & Center, ~65 m²):**
-   - 6x `styling_station` paired with 6x `styling_chair`.
-   - 3 wall-hung styling stations along the East demising wall with full-length backlit mirrors.
-   - 3 styling stations on a central freestanding double-sided island.
-3. **Hair Wash & Treatment Lounge (NE, ~28 m²):**
-   - Enclosed behind an acoustic slatted vertical timber screen for client privacy and sound dampening.
-   - 3x `backwash_unit` ergonomic reclining shampoo stations with deep ceramic basins.
-   - 2x `hood_dryer` infrared processing hoods.
-4. **Nail & Pedicure Spa Suite (Center-North, ~20 m²):**
-   - Elevated 150 mm solid oak timber plinth.
-   - 2x `pedicure_chair` stations with pipeless hydrotherapy foot basins.
-   - 1x `manicure_table` double workstation with built-in dust extraction grille.
-5. **MEP Utility & Plant Backroom (NW, ~18 m²):**
-   - Dedicated fire-rated service closet accessible via `service_door`.
-   - 1x `avitor` 5 TR outdoor unit on a 100 mm reinforced concrete equipment pad.
-   - 1x `hw_tank` 300 L high-efficiency hot-water storage tank on matching equipment pad.
-   - Wall-mounted main electrical distribution board (`db_meter`).
-
----
-
-## MEP & HVAC System Integration
-- **HVAC Distribution:**
-  - 4x `cassette_4way` flush-mounted in the 2.80 m acoustic suspended ceiling grid.
-  - Insulated chilled-water supply and return loop (blue/red Ø40 mm) linking AVITOR hydro-box ports directly to the cassette coils.
-  - Sloped condensate drain piping (PVC Ø25 mm) with strict 1:100 fall leading to the service riser drain.
-- **Domestic Hot Water Loop:**
-  - Direct feed from AVITOR 300L hot water storage tank (60°C hot water supply).
-  - Main insulated red PEX header (Ø32 mm) routed through the ceiling plenum.
-  - Individual vertical drops concealed inside partition walls feeding all 3 shampoo basins and both pedicure basins.
-
----
-
-## 3 Production Variants
-1. `scandinavian_minimalist_day`:
-   - Honed 800x800 mm travertine slab floor, chalk white walls (RAL 9010), natural light ash wood slats, brushed champagne gold hardware.
-   - Exterior 5200K natural sunlight through shopfront with soft 3500K interior downlights.
-2. `industrial_luxury_evening`:
-   - Dark polished aggregate concrete slab, microcement walls, smoked walnut timber, blackened steel framing, reeded privacy glass.
-   - Exterior blue hour street ambient (8000K) + dramatic low-glare 2700K narrow-beam track spotlights.
-3. `mediterranean_terrazzo_noon`:
-   - Venetian micro-terrazzo floor with brass divider inlay, terracotta lime-wash render, bleached oak millwork.
-   - High-noon overhead sunlight (5600K) diffused with warm cove uplights.
-
----
-
-## 5 Named Production Cameras
-- `Cam_Hero_Reception`: 32mm wide-angle hero framing from entrance looking across reception desk into styling floor.
-- `Cam_Eye_Styling_Floor`: 45mm eye-level perspective down the central aisle highlighting mirror reflections.
-- `Cam_Wash_Zone`: 50mm intimate framing of the shampoo backwash basins and acoustic timber screen.
-- `Cam_Plant_MEP`: 38mm technical perspective of the AVITOR 5 TR unit, 300L tank, and insulated piping manifolds.
-- `Cam_Cutaway_Xray`: 55mm elevated cutaway view showing the entire floor plan, ceiling cassette distribution, and MEP piping routes.
-
----
-
-## Invariants & Compliance
-- Local Apple M-series CPU render ($0 compute spend).
-- Strictly NO human figures.
-- Standard kit linked via Blender Collection Instances (zero geometry duplication).
-- File sizes strictly within limits (.blend < 25 MB, .glb < 20 MB).
-"""
-    spec_path = os.path.join(OUT_DIR, "SPEC.md")
-    with open(spec_path, "w") as f:
-        f.write(spec_content)
-    print(f"Wrote {spec_path}")
-    print(f"=== set_salon Build Completed in {time.time() - t0:.2f} s ===")
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("salon_v2", os.path.join(OUT_DIR, "salon_v2.py"))
+    V2 = importlib.util.module_from_spec(spec); spec.loader.exec_module(V2)
+    issues = V2.layout_check(sc)
+    if issues and os.environ.get("ALLOW_ISSUES") != "1":
+        raise SystemExit("layout check failed: fix the set before rendering")
+    if os.environ.get("SET_RES"):            # e.g. "1280x720" for proofs / film frames
+        sc.render.resolution_x, sc.render.resolution_y = map(int, os.environ["SET_RES"].split("x"))
+        sc.render.resolution_percentage = 100
+    bpy.ops.file.pack_all()
+    out = os.environ.get("SET_BLEND", os.path.join(OUT_DIR, "set_salon.blend"))
+    bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
+    print(f"Saved {out} ({os.path.getsize(out) / 1e6:.1f} MB)")
+    if os.environ.get("RENDER") == "local":
+        render_proof_contact_sheet()
 
 if __name__ == "__main__":
     main()
