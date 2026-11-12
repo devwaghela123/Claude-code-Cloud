@@ -68,9 +68,9 @@ props) comes from curated CC0/CC-BY libraries (Poly Haven, BlenderKit free, Sket
 | 38 | `retail_shelf` | minimalist_brass / industrial_steel / luxury_backlit | ✅ (SPEC.md, proof.jpg) |
 | 39 | `hood_dryer` | classic_bonnet / modern_infrared / wall_mounted | ✅ (SPEC.md, proof.jpg) |
 | 40 | `treatment_bed` | luxury_spa / medical_aesthetic / traditional_thai | ✅ (SPEC.md, proof.jpg) |
-| 41 | `shower_set` | ⬜ |
-| 42 | `vanity_basin` | ⬜ |
-| 43 | `jacuzzi` | ⬜ |
+| 41 | `shower_set` | luxury_ceiling_rain / modern_matte_black / communal_locker | ✅ (SPEC.md, proof.jpg) |
+| 42 | `vanity_basin` | monolithic_travertine / dual_wash_terrazzo / industrial_concrete | ✅ (SPEC.md, proof.jpg) |
+| 43 | `jacuzzi` | sunken_timber / freestanding_slate / round_plunge | ✅ (SPEC.md, proof.jpg) |
 | 44 | `locker_bench` | ⬜ |
 | 45 | `treadmill` | ⬜ |
 | 46 | `gym_rack` | ⬜ |
