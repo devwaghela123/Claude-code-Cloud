@@ -71,9 +71,9 @@ props) comes from curated CC0/CC-BY libraries (Poly Haven, BlenderKit free, Sket
 | 41 | `shower_set` | luxury_ceiling_rain / modern_matte_black / communal_locker | ✅ (SPEC.md, proof.jpg) |
 | 42 | `vanity_basin` | monolithic_travertine / dual_wash_terrazzo / industrial_concrete | ✅ (SPEC.md, proof.jpg) |
 | 43 | `jacuzzi` | sunken_timber / freestanding_slate / round_plunge | ✅ (SPEC.md, proof.jpg) |
-| 44 | `locker_bench` | ⬜ |
-| 45 | `treadmill` | ⬜ |
-| 46 | `gym_rack` | ⬜ |
+| 44 | `locker_bench` | luxury_spa_wood / modern_industrial / communal_island | ✅ (SPEC.md, proof.jpg) |
+| 45 | `treadmill` | performance_curve / luxury_club / compact_boutique | ✅ (SPEC.md, proof.jpg) |
+| 46 | `gym_rack` | power_half_rack / dumbbell_tier / modular_storage | ✅ (SPEC.md, proof.jpg) |
 
 ### Hotel / restaurant (Film 03)
 | # | id | status |
