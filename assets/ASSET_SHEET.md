@@ -43,17 +43,17 @@ props) comes from curated CC0/CC-BY libraries (Poly Haven, BlenderKit free, Sket
 | # | id | what | variants | status |
 |---|---|---|---|---|
 | 20 | `false_ceiling` | gypsum / grid ceiling module, cut-able for x-ray | gypsum / grid / open | ✅ (SPEC.md, proof.jpg) |
-| 21 | `access_panel` | ceiling access panel | — | ⬜ |
-| 22 | `hvac_shaft` | louvred HVAC shaft / ledge for flats | — | ⬜ |
-| 23 | `equipment_pad` | concrete plinth + anti-vibration mounts (roof / yard) | — | ⬜ |
-| 24 | `cable_tray` | cable tray / strut support run | — | ⬜ |
-| 25 | `riser_shaft` | service riser with pipes (cutaway) | — | ⬜ |
-| 26 | `roof_parapet` | roof edge, parapet, waterproofing (Indian roofs) | — | ⬜ |
-| 27 | `overhead_tank` | rooftop plastic water tank (generic) | 500 / 1000 L | ⬜ |
-| 28 | `ladder_railing` | cat ladder + guard rail | — | ⬜ |
-| 29 | `window_unit` | aluminium / uPVC window | sliding / casement / fixed | ⬜ |
-| 30 | `door_set` | door + frame | wood / glass / steel | ⬜ |
-| 31 | `service_door` | louvred service door | — | ⬜ |
+| 21 | `access_panel` | ceiling access panel | beaded_frame / picture_frame / fire_rated | ✅ (SPEC.md, proof.jpg) |
+| 22 | `hvac_shaft` | louvred HVAC shaft / ledge for flats | precast_concrete / aluminium_louvre / steel_grating | ✅ (SPEC.md, proof.jpg) |
+| 23 | `equipment_pad` | concrete plinth + anti-vibration mounts (roof / yard) | roof_plinth / yard_pad / steel_dunnage | ✅ (SPEC.md, proof.jpg) |
+| 24 | `cable_tray` | cable tray / strut support run | perforated_tray / cable_ladder / wire_basket | ✅ (SPEC.md, proof.jpg) |
+| 25 | `riser_shaft` | service riser with pipes (cutaway) | commercial_chilled_hot / industrial_heavy / residential_compact | ✅ (SPEC.md, proof.jpg) |
+| 26 | `roof_parapet` | roof edge, parapet, waterproofing (Indian roofs) | brick_coping_mosaic / concrete_membrane / commercial_railed | ✅ (SPEC.md, proof.jpg) |
+| 27 | `overhead_tank` | rooftop plastic water tank (generic) | tank_500L_black / tank_1000L_white / tank_2000L_black | ✅ (SPEC.md, proof.jpg) |
+| 28 | `ladder_railing` | cat ladder + guard rail | caged_ladder / perimeter_railing / plant_deck_combo | ✅ (SPEC.md, proof.jpg) |
+| 29 | `window_unit` | aluminium / uPVC window | sliding_2track / casement_transom / fixed_picture | ✅ (SPEC.md, proof.jpg) |
+| 30 | `door_set` | door + frame | flush_wood_veneer / frameless_glass / fire_rated_steel | ✅ (SPEC.md, proof.jpg) |
+| 31 | `service_door` | louvred service door | single_louvred / double_acoustic / weathered_panel | ✅ (SPEC.md, proof.jpg) |
 
 ## Tier 4: setting packs (supporting assets that give each film its own world; ≥ 3 variants each)
 ### Salon / spa / gym (Films 02, 05)
