@@ -45,6 +45,9 @@
   .github/workflows/f05v2-modal.yml. Segments land in render/results/f05v2/.
 - PC runner: `C:\Users\Jash\Downloads\avitor rendering\actions-runner\run.cmd` (Dev starts it); push step made robust.
 - 11 Nov (Dev: "stop the PC, use its frames, finish on the third account"): PC stopped after 783 frames
-  (pc_collect.mp4, 1-783). Rest on Modal account 3 "projetx" (GitHub secrets THIRD_MODAL_*; $0 used at start):
-  third_00784 (784-6000) and third_10001 (10001-13390). forbiddenelon segments kept: 6001-10000. assemble.py updated.
-- The Modal workflow queue is now per branch (another branch's Film 05 run had cancelled and blocked these jobs).
+  (render/results/f05v2/pc_collect.mp4, frames 1-783). The remaining frames (784-6000, 10001-13390) were rendered on
+  Modal account 3 "projetx" by the epic-gates session (job render/f05v2/modal_rest.json: 20 spp, 10 L40S, spend guard;
+  segments modal_rest_*.mp4, at most 1,500 frames each). forbiddenelon segments (64 spp) cover 6001-10000.
+- **Delivered 11 Nov 12:37 UTC: `film/out/drafts/film05_v2_enrich_720p60.mp4`** (3:43, 720p60). Spoken "comprehensive"
+  bleeped (audio only); the on-screen text at 3:12 and the end card still say "comprehensive" (open: redo the type layer).
+- The gallant session duplicated the projetx render without knowing (~$8.7 wasted, nothing kept); see DECISIONS 11 Nov.

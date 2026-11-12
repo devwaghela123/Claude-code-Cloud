@@ -59,7 +59,7 @@ cards, contact site, brochures). Read this before proposing anything creative. F
   around the thing the frame is about (Dev, 4 Nov).
 - Never say it pulls indoor air outside / captures and reuses room air. Say: a normal AC cools your room while it heats
   the air outside; AVITOR keeps that heat and heats your water — effortlessly and simultaneously.
-- "3-year comprehensive warranty on the outdoor unit." "Up to 40% less power." "liters". "warm air".
+- "3-year warranty on the outdoor unit." (never "comprehensive": Dev, 12 Nov) "Up to 40% less power." "liters". "warm air".
 - No cheap literal visual puns (e.g. "free hot water" over a shower).
 - Geyser is said "gee-zer" (VO uses the spelling "geezer").
 - Marketing copy for WhatsApp etc.: short, human, slightly imperfect — not polished corporate.

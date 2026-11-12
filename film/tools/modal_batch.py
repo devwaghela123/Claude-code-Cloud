@@ -16,7 +16,7 @@ import time
 import modal
 
 GPU = "L40S"
-MAX_GPUS = 8
+MAX_GPUS = int(os.environ.get("MAX_GPUS", "8"))   # per job (render/f05v2/*.json "gpus")
 CACHE = "/scenes/_optix_cache"
 
 app = modal.App("avitor-batch")
@@ -99,10 +99,18 @@ def main(jobs: str, samples: int = 64, chunk: int = 30):
     print(f"{len(calls)} chunks, {sum(len(c[1]) for c in calls)} frames")
     t0, total, done = time.time(), 0.0, 0
     outdirs = {c[0]: c[2] for c in calls}
-    for result, call in zip(render_chunk.starmap([(c[0], c[1], samples) for c in calls], order_outputs=True), calls):
+    # spend guard: containers bill ~CONTAINER_USD_S each second they are up (measured: $3.54 for 8 L40S x 622 s);
+    # stop the run (Modal cancels the queued chunks) once the estimate reaches BUDGET_USD
+    budget = float(os.environ.get("BUDGET_USD", "0") or 0); rate = float(os.environ.get("CONTAINER_USD_S", "0.00071"))
+    nframes = sum(len(c[1]) for c in calls)
+    for result, call in zip(render_chunk.starmap([(c[0], c[1], samples) for c in calls], order_outputs=False), calls):
         for f, png, secs in result:
-            open(f"{call[2]}/f{f:04d}.jpg", "wb").write(png)
+            open(f"{outdirs[call[0]]}/f{f:04d}.jpg", "wb").write(png)
             total += secs
             done += 1
-        print(f"chunk {call[0]} {call[1][0]}-{call[1][-1]} ok · {done} frames · {time.time() - t0:.0f}s", flush=True)
+        wall = time.time() - t0; spent = wall * min(MAX_GPUS, len(calls)) * rate
+        proj = spent + (nframes - done) * (total / max(done, 1)) / max(MAX_GPUS, 1) * min(MAX_GPUS, len(calls)) * rate / 0.75 if done else 0
+        print(f"chunk {result[0][0]}-{result[-1][0]} ok · {done}/{nframes} frames · {wall:.0f}s · spent ~${spent:.2f} · projected ~${proj:.2f}", flush=True)
+        if budget and spent >= budget:
+            print(f"BUDGET STOP at ~${spent:.2f}: {done} of {nframes} frames done"); break
     print(f"DONE {done} frames, wall {time.time() - t0:.0f}s, gpu-render {total:.0f}s, shots {len(outdirs)}")

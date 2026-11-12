@@ -4,7 +4,7 @@
 name: PC render (RTX 4060)
 on:
   push:
-    branches: ["claude/epic-gates-sf5b58", "claude/gallant-mccarthy-u715j8"]
+    branches: ["claude/gallant-mccarthy-u715j8"]        # not epic-gates: the Film 05 merge must not re-queue the PC (Dev stopped it)
     paths: ["render/pc/*.json"]
   workflow_dispatch:
     inputs:

@@ -1,0 +1,39 @@
+# Modal usage this month for the "third" (projetx) account. Read-only: prints costs, never the keys.
+name: Modal usage (projetx)
+on:
+  push:
+    branches: ["claude/epic-gates-sf5b58"]
+    paths: [".github/workflows/modal-usage.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  usage:
+    runs-on: ubuntu-latest
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.THIRD_MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.THIRD_MODAL_TOKEN_SECRET }}
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -U modal && modal --version
+      - name: Usage (CLI)
+        run: |
+          START=$(date -u +%Y-%m-01); END=$(date -u -d tomorrow +%Y-%m-%d)
+          modal billing report --start "$START" --end "$END" --resolution d || modal billing report --help || true
+          modal billing report --start "$START" --end "$END" --resolution d --json > /tmp/usage.json 2>/dev/null && \
+            python3 -c "import json;r=json.load(open('/tmp/usage.json'));print('MONTH TOTAL USD', round(sum(float(x.get('cost',0)) for x in (r if isinstance(r,list) else r.get('items',[]))),2))" || true
+      - name: Usage (SDK fallback)
+        run: |
+          python3 - <<'PY' || true
+          import datetime as dt, modal
+          s = dt.datetime.now(dt.timezone.utc).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+          e = dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=1)
+          rep = modal.billing.workspace_billing_report(start=s, end=e, resolution="d")
+          tot = 0.0
+          for r in rep:
+              c = float(r.get("cost", 0)); tot += c
+              print(r.get("interval_start"), r.get("object_id") or r.get("description"), round(c, 4))
+          print("MONTH TOTAL USD", round(tot, 2))
+          PY
+      - run: modal app list || true

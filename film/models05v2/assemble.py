@@ -4,11 +4,17 @@ python assemble.py <type.mov> <vo_mp3_dir> <out.mp4>"""
 import json, os, subprocess, sys
 TYPE, VO, OUT = sys.argv[1:4]
 R = "render/results/f05v2"
-SEG = [("pc_collect.mp4", 1, 1, 783),                         # Dev's RTX 4060 (stopped by Dev after 783 frames)
-       ("third_a_00784.mp4", 784, 784, 2783), ("third_a_02784.mp4", 2784, 2784, 4783),
-       ("third_a_04784.mp4", 4784, 4784, 6000),                  # Modal, third account (projetx)
-       ("modal_06001_redo.mp4", 6001, 6001, 6801), ("modal_06001.mp4", 6001, 6802, 8000), ("modal_08001.mp4", 8001, 8001, 10000),
-       ("third_10001.mp4", 10001, 10001, 13390)]
+SEG = [('pc_collect.mp4', 1, 1, 783),
+       ('modal_rest_00784.mp4', 784, 784, 2283),
+       ('modal_rest_02284.mp4', 2284, 2284, 3783),
+       ('modal_rest_03784.mp4', 3784, 3784, 5283),
+       ('modal_rest_05284.mp4', 5284, 5284, 6000),
+       ('modal_06001_redo.mp4', 6001, 6001, 6801),
+       ('modal_06001.mp4', 6001, 6802, 8000),
+       ('modal_08001.mp4', 8001, 8001, 10000),
+       ('modal_rest_10001.mp4', 10001, 10001, 11500),
+       ('modal_rest_11501.mp4', 11501, 11501, 13000),
+       ('modal_rest_13001.mp4', 13001, 13001, 13390)]
 TOTAL = 13390
 tmp = "/tmp/f05v2/asm"; os.makedirs(tmp, exist_ok=True)
 parts, expect = [], 1
@@ -35,7 +41,14 @@ for m in sorted(os.listdir(VO)):
                         "-ar", "48000", "-ac", "1", os.path.join(wav, m[:-4] + ".wav")], check=True)
 mix = os.path.join(tmp, "mix.wav")
 subprocess.run([sys.executable, "film/mg/f05_mix.py", "film/mg/src/f05/timeline05.json", wav, mix], check=True)
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", plate, "-i", TYPE, "-i", mix, "-filter_complex",
+if os.path.isdir(TYPE):                          # PNG sequence from `remotion render Film05T --sequence` (index 0 = film frame 1)
+    import glob
+    first = sorted(glob.glob(os.path.join(TYPE, "element-*.png")))[0]
+    digits = len(os.path.basename(first)[8:-4])
+    type_in = ["-framerate", "60", "-start_number", "0", "-i", os.path.join(TYPE, f"element-%0{digits}d.png")]
+else:
+    type_in = ["-i", TYPE]
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", plate, *type_in, "-i", mix, "-filter_complex",
                 "[0:v][1:v]overlay=0:0:format=auto,fade=t=in:st=0:d=0.8,format=yuv420p[v]", "-map", "[v]", "-map", "2:a",
                 "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-r", "60", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
                 "-shortest", OUT], check=True)
