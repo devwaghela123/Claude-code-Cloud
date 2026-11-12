@@ -1,155 +1,152 @@
-# Brief: Tier 6, the premium general library (100 assets)
+# Brief: Tier 6, the general library: normal + premium (100 assets)
 
-Dev, 12 Nov 2026: "Think only about us. Think premium. Think *Succession*." Tier 6 is the broad library that gives
-every film a quiet, expensive, considered world: corporate towers, boardrooms, private homes, five-star hospitality,
-sculptural plants, architectural light, and premium information-design objects.
+Dev, 12 Nov 2026. Premium where the story needs it, *Succession*-calm, but **not only premium**. Most films also need
+ordinary, well-made buildings and rooms: how a real building's windows, balconies, corridors and lobbies look. Tier 6
+is the **supporting cast of objects** that keeps films full and believable.
 
-**Not in this tier (Dev):**
+**Not in this tier:**
 - no people;
 - no animals;
-- no street clutter (no rickshaws, shutters or stalls);
-- nothing gritty or cheap.
+- no gritty street clutter (rickshaws, shutters, stalls).
+
+"Normal" means clean, real and mid-market, not shabby.
 
 **Cap:** 100. Nothing tiny (no screws, dust or particles). Same conventions and QA as `assets/standard/README.md`.
-Every asset has at least 3 variants (finish palettes: stone / walnut / brass / black steel / travertine…).
+At least 3 variants each.
 
-## Look
-- **Restraint and materials:** stone, marble, travertine, walnut, oak, brushed brass, bronze, black steel, smoked
-  glass, bouclé, leather.
-- **Generous scale and negative space,** but never empty: every surface finished, every edge considered.
-- **Light as architecture:** coves, wall-washers, warm practicals.
-- **Unbranded everything.** Generic designs in the spirit of high-end design, never copies of real products or
-  logos.
+**No duplicates:** Tier 3 already has `window_unit` / `door_set` / `service_door` / `roof_parapet`, and Tier 4 has
+`apartment_block` / `shopfront` / `villa`. Tier 6 builds the **modular kit** those are assembled from, and reuses the
+Tier 3–4 assets instead of remaking them.
 
 ## How to work
-1. Build **one sample first** (`boardroom_table` with its chairs), show the .glb link + proof + SPEC, and **stop for
-   Dev's "go"**.
-2. After "go", go group by group in the order below. Show one contact sheet per group.
-3. Sculptural plants: free scans (Poly Haven, BlenderKit free, Sketchfab CC0/CC-BY), slimmed with
-   `film/models05v2/slim_asset.py`. Licence and author go in `SPEC.md` and `film/CREDITS.md`. Everything else is
-   modelled to real dimensions with sources.
+1. Build **one sample first: `facade_window_kit`** (part 1), show the .glb link + proof + SPEC, and **stop for Dev's
+   "go"**.
+2. After "go", work part by part in this order: 1 → 2 → 4 → 3. Show one contact sheet per part.
+3. Plants come from free scans (Poly Haven, BlenderKit free, Sketchfab CC0/CC-BY), slimmed with
+   `film/models05v2/slim_asset.py`. Licences go in `SPEC.md` and `film/CREDITS.md`. Everything else is modelled to
+   real dimensions with sources. Unbranded.
 
-## The list (#145–#244)
-**A. Executive and boardroom (14)**
-1. boardroom_table (stone / walnut)
-2. executive_chairs
-3. private_office_desk
-4. credenza
-5. lounge_chairs_pair
-6. executive_sofa
-7. bar_cart_decanters
-8. media_wall_display
-9. glass_meeting_room
-10. library_wall
-11. abstract_sculpture
-12. large_canvas_art
-13. premium_rug
-14. desk_objects_premium
+## Part 1. Building kit: normal, modular (30)
+Real Indian and modern buildings, the way they actually look.
 
-**B. Architecture and building (16)**
-15. glass_tower_module
-16. lobby_atrium
-17. villa_facade_double_height
-18. penthouse_terrace
-19. infinity_pool_edge
-20. glass_balustrade
-21. stone_cladding_panels
-22. timber_slat_ceiling
-23. floating_staircase
-24. elevator_lobby
-25. marble_feature_wall
-26. glass_sliding_doors_large
-27. skylight
-28. louvred_pergola
-29. landscaped_driveway
-30. porte_cochere
+| # | id | what (variants) |
+|---|---|---|
+| 1 | `facade_window_kit` | apartment and office windows: aluminium sliding, uPVC casement, ribbon, corner, French; with and without safety grilles; clear / tinted / reflective glass |
+| 2 | `window_grille_set` | modern MS safety grilles and invisible grilles |
+| 3 | `balcony_kit` | slab balconies with MS / glass / masonry railings |
+| 4 | `sunshade_chajja` | concrete chajjas, fins, aluminium louvres over windows |
+| 5 | `ac_ledge_facade` | clean AC ledges and louvred screens on facades |
+| 6 | `facade_cladding_kit` | plaster + paint, ACP panels, stone, tile, brick |
+| 7 | `curtain_wall_kit` | stick-system glazing, spandrels, mullions |
+| 8 | `building_core_kit` | stair core, lift shaft, lift doors |
+| 9 | `entrance_canopy` | building entrance canopy + steps + ramp |
+| 10 | `lobby_normal` | apartment / office lobby (letterboxes, notice board, seating) |
+| 11 | `corridor_module` | apartment / office corridor with doors and lights |
+| 12 | `staircase_module` | RCC stair with MS / SS railing |
+| 13 | `compound_wall_gate` | clean compound wall + sliding gate + security booth |
+| 14 | `parking_bay_kit` | stilt parking: columns, bays, markings, ramps |
+| 15 | `basement_ceiling_services` | basement soffit with ducts, trays, sprinklers |
+| 16 | `podium_landscape` | podium deck with planters, paving, benches |
+| 17 | `rooftop_misc` | lift machine room, stair headroom, solar panels |
+| 18 | `solar_panel_array` | rooftop solar rows on frames |
+| 19 | `rainwater_downpipes` | clean external downpipes and gutters |
+| 20 | `floor_finish_kit` | vitrified tile, Kota, granite, wood laminate, epoxy |
+| 21 | `wall_finish_kit` | paint, texture, wallpaper, tile dado |
+| 22 | `ceiling_finish_kit` | POP cove, plain gypsum, wood strip |
+| 23 | `skirting_and_trims` | skirting, door architraves, cornices |
+| 24 | `switch_and_light_points` | modular switch rows, light points (reuses `power_socket`) |
+| 25 | `standard_lights` | battens, panels, downlights, bulkheads |
+| 26 | `streetlight_and_bollard` | clean campus street lights |
+| 27 | `road_and_kerb` | asphalt, kerb, footpath tiles, markings (clean) |
+| 28 | `generic_cars_normal` | hatch, sedan, SUV (mid-market, unbranded) |
+| 29 | `signage_building` | building name signs, floor numbers, wayfinding |
+| 30 | `skyline_backdrop` | low-poly-safe distant city blocks for backgrounds (real silhouettes, lit windows at night) |
 
-**C. Luxury home (14)**
-31. designer_sofa_set
-32. marble_dining_set
-33. stone_kitchen_island
-34. luxury_bed_and_bench
-35. walk_in_wardrobe_island
-36. freestanding_bathtub
-37. stone_vanity_brass_fixtures
-38. frameless_glass_shower
-39. wine_wall
-40. home_cinema
-41. media_console
-42. outdoor_lounge_set
-43. pool_deck_loungers
-44. dressing_table
+## Part 2. Everyday interiors: normal, mid-market (20)
+| # | id |
+|---|---|
+| 31 | `sofa_normal` |
+| 32 | `bed_normal` |
+| 33 | `dining_normal` |
+| 34 | `wardrobe_normal` |
+| 35 | `study_desk` |
+| 36 | `tv_unit_normal` |
+| 37 | `modular_kitchen_normal` (fridge, hob, chimney) |
+| 38 | `bathroom_normal` (WC, basin, shower, mirror) |
+| 39 | `ceiling_fan` |
+| 40 | `curtains_and_blinds` |
+| 41 | `rugs_and_cushions` |
+| 42 | `office_workstations` |
+| 43 | `office_chairs` |
+| 44 | `meeting_room_normal` |
+| 45 | `pantry_normal` |
+| 46 | `reception_normal` |
+| 47 | `shelving_and_storage` |
+| 48 | `appliances_set` (washing machine, microwave, water purifier) |
+| 49 | `wall_decor_normal` (frames, clock, mirror) |
+| 50 | `indoor_plants_normal` (money plant, snake plant, areca in simple pots) |
 
-**D. Five-star hospitality and retail (12)**
-45. lobby_lounge_set
-46. concierge_desk
-47. suite_bed_headboard_wall
-48. spa_relaxation_loungers
-49. fine_dining_table_setting
-50. backlit_bar
-51. glass_vitrines
-52. fine_glassware_set
-53. floral_arrangements
-54. room_service_trolley
-55. brass_luggage_trolley
-56. lobby_water_feature
+## Part 3. Premium (32)
+| # | id |
+|---|---|
+| 51 | `boardroom_table` + `executive_chairs` |
+| 52 | `private_office` |
+| 53 | `credenza_and_library_wall` |
+| 54 | `lounge_chairs_pair` |
+| 55 | `media_wall_display` |
+| 56 | `glass_meeting_room` |
+| 57 | `art_and_sculpture` |
+| 58 | `lobby_atrium` |
+| 59 | `marble_feature_wall` |
+| 60 | `floating_staircase` |
+| 61 | `glass_balustrade` |
+| 62 | `penthouse_terrace` |
+| 63 | `infinity_pool_edge` |
+| 64 | `louvred_pergola` |
+| 65 | `designer_sofa_set` |
+| 66 | `marble_dining_set` |
+| 67 | `stone_kitchen_island` |
+| 68 | `luxury_bed_wall` |
+| 69 | `freestanding_bathtub` |
+| 70 | `stone_vanity_brass` |
+| 71 | `wine_wall` |
+| 72 | `home_cinema` |
+| 73 | `lobby_lounge_set` |
+| 74 | `concierge_desk` |
+| 75 | `backlit_bar` |
+| 76 | `fine_dining_setting` |
+| 77 | `sculptural_plants` (olive, bird of paradise, bonsai, orchids) |
+| 78 | `moss_wall_and_zen_garden` |
+| 79 | `reflecting_pool` |
+| 80 | `designer_lighting` (pendants, coves, wall-washers, chandelier) |
+| 81 | `luxury_cars` (generic sedan + SUV) |
+| 82 | `ev_wallbox_and_showroom_garage` |
 
-**E. Sculptural plants and landscape (12)**
-57. olive_tree_planter
-58. fiddle_leaf
-59. bird_of_paradise
-60. sculptural_euphorbia
-61. bonsai
-62. orchid_arrangement
-63. moss_wall
-64. bamboo_screen
-65. manicured_hedge
-66. zen_gravel_garden
-67. date_palm_courtyard
-68. reflecting_pool
+## Part 4. Information design: the thinking layer in 3D (18)
+| # | id |
+|---|---|
+| 83 | `numerals_3d` |
+| 84 | `arrows_3d` |
+| 85 | `callout_pins` |
+| 86 | `thermometer_gauge` |
+| 87 | `pressure_gauge` |
+| 88 | `energy_meter_display` |
+| 89 | `typographic_currency` (₹ figures in 3D type) |
+| 90 | `clock_and_timer` |
+| 91 | `calendar_page` |
+| 92 | `map_india_relief` |
+| 93 | `charts_3d` |
+| 94 | `check_and_cross` |
+| 95 | `warranty_badge` ("3-year warranty on the outdoor unit") |
+| 96 | `app_screens_pack` |
+| 97 | `glass_ui_cards` |
+| 98 | `flow_ribbons` (cool / warm / water) |
+| 99 | `product_plinths` |
+| 100 | `logo_plaque` |
 
-**F. Arrival (6)**
-69. luxury_sedan (generic)
-70. luxury_suv (generic)
-71. ev_wallbox_charger
-72. valet_podium
-73. glass_showroom_garage
-74. stone_driveway_gate
-
-**G. Architectural lighting (8)**
-75. designer_pendants
-76. linear_architectural_lights
-77. cove_profiles
-78. floor_lamps
-79. table_lamps
-80. wall_washers
-81. chandelier_modern
-82. landscape_uplights_bollards
-
-**H. Premium information design: the thinking layer in 3D (18)**
-83. numerals_3d (SF-style extruded figures and units)
-84. arrows_3d
-85. callout_pins
-86. thermometer_gauge
-87. pressure_gauge
-88. energy_meter_display
-89. typographic_currency (₹ figures in 3D type, no coins)
-90. clock_and_timer
-91. calendar_page
-92. map_india_relief
-93. charts_3d (bar / ring / line)
-94. check_and_cross
-95. warranty_badge ("3-year warranty on the outdoor unit")
-96. app_screens_pack (UI textures)
-97. glass_ui_cards (floating frosted panels for type)
-98. flow_ribbons (cool / warm / water, static meshes)
-99. product_plinths (stone / glass / light-box pedestals for the AVITOR)
-100. logo_plaque (brand slot)
-
-**Total: 100.** Kit total with Tiers 1–5: 244.
+**Total: 100** (normal 50 · premium 32 · information design 18). Kit total with Tiers 1–5: 244.
 
 ## Speed and money
-- The agent's thinking and writing is the bottleneck, not rendering. A proof takes about 37 s per asset on the M1
-  (measured).
-- Modal (account `projetx` only, never devwaghela44) is worth it only for **batch proof renders**, about $0.02–0.05
-  per asset (estimate). Check credit first with `.github/workflows/modal-billing.yml`.
+- The agent's thinking is the bottleneck. A proof takes about 37 s per asset on the M1 (measured).
+- Modal (account `projetx` only) is worth it only for batch proof renders, about $0.02–0.05 per asset (estimate).
+  Check credit first with `.github/workflows/modal-billing.yml`.
