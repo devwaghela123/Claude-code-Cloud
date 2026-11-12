@@ -78,9 +78,9 @@ props) comes from curated CC0/CC-BY libraries (Poly Haven, BlenderKit free, Sket
 ### Hotel / restaurant (Film 03)
 | # | id | status |
 |---|---|---|
-| 47 | `hotel_bed` | ⬜ |
-| 48 | `hotel_desk_tv` | ⬜ |
-| 49 | `rain_shower_enclosure` | ⬜ |
+| 47 | `hotel_bed` | luxury_hospitality / scandinavian_nordic / urban_industrial | ✅ (SPEC.md, proof.jpg) |
+| 48 | `hotel_desk_tv` | executive_walnut / nordic_minimal / modern_monolith | ✅ (SPEC.md, proof.jpg) |
+| 49 | `rain_shower_enclosure` | luxury_frameless_gold / industrial_black_grid / curved_walkin_minimal | ✅ (SPEC.md, proof.jpg) |
 | 50 | `kitchen_line` (range + hood) | ⬜ |
 | 51 | `commercial_dishwasher` (pre-heat only, never sanitising rinse) | ⬜ |
 | 52 | `sink_station` | ⬜ |
