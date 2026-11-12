@@ -100,3 +100,12 @@ The space reflects real full-service salon ergonomics based on modern hospitalit
     2 × 8 TR swap;
   - the room still needs the fill packs (products, towels, plants, decor) to stop it reading empty;
   - styling-station mirrors read as flat white panels (they reflect a bright, plain room).
+- **Tank (Dev, 12 Nov; for the next pass, not redone now):**
+  - the tank must be **visible** next to the AVITOR (today it sits inside the backroom, out of every camera);
+  - it must use the newest tank design. Older tanks read as "just a hot water heater" in direct renders.
+  - Candidates:
+    - `assets/standard/hw_tank` (12 Nov, Tier 1);
+    - the tank in `film/models05v2/f05v2_build.py` (Film 05 v2, 11 Nov).
+  - Nothing newer on `epic-gates`.
+  - Fix the tank asset's look first if it still reads as a geyser: size and proportion beside the AVITOR, the red band,
+    insulated jacket, a manifold of four pipes, and a pad.
