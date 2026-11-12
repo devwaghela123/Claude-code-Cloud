@@ -25,10 +25,12 @@ PI = math.pi
 
 # ----------------------------------------------------------------------------------------------------------- models
 # Overall L x D x H (deck). Fan grille: Dev 12 Nov: circular grille in the LEFT half of the front face.
+# Dev update turn 11: Increase height by 10-15% (3 TR: 1.100m, 5 TR: 1.450m, 8 TR: 1.820m).
+# Shift fan position rightwards towards centre (FX shifted from extreme left to comfortable left-of-centre).
 MODELS = {
-    3: dict(W=0.990, D=0.460, H=0.965, RG=0.190, FX=-0.235),
-    5: dict(W=0.990, D=0.460, H=1.270, RG=0.236, FX=-0.190),
-    8: dict(W=1.250, D=0.460, H=1.600, RG=0.300, FX=-0.250),
+    3: dict(W=0.990, D=0.460, H=1.100, RG=0.190, FX=-0.095),
+    5: dict(W=0.990, D=0.460, H=1.450, RG=0.236, FX=-0.115),
+    8: dict(W=1.250, D=0.460, H=1.820, RG=0.300, FX=-0.135),
 }
 OVH = 0.008          # lid overhang beyond the panels, each side
 LID_T = 0.035        # lid thickness
@@ -432,6 +434,9 @@ def cabinet(root, M, W, D, H, variant, FX, RG):
              bev=0.0015, seg=2)
         for sx in (-1, 1):
             cyl("base_skid_bolt", 0.009, 0.004, (sx * (xo - 0.06), sy * (yo - 0.055), SKID_H + 0.002), M["stain"], root, verts=6, bev=0.0008)
+        # Neoprene vibration isolator footpads under skid channels
+        for sx in (-1, 0, 1):
+            cyl(f"skid_isolator_{sy}_{sx}", 0.028, 0.012, (sx * (xo - 0.08), sy * (yo - 0.055), 0.006), M["rubber"], root, verts=24, bev=0.002)
     rbox("base_pan", (2 * xo - 0.006, 2 * yo - 0.006, BASE_TOP - SKID_H), (0, 0, (BASE_TOP + SKID_H) / 2), M["dark"], root, bev=0.003)
     # corner posts
     for sx in (-1, 1):
@@ -472,6 +477,12 @@ def cabinet(root, M, W, D, H, variant, FX, RG):
     wordmark("wordmark_AVITOR", wmw, (fx1 - 0.07 - wmw / 2, yf - 0.0001, uz1 - 0.085), (PI / 2, 0, 0), M, root)
     if not openv:
         front_back("panel_front_lower", yf, 1, pz0, pz1)
+        # Quarter-turn coin latches on lower service door
+        for lx in (-0.25, 0.25):
+            lathe(f"front_latch_bezel_{lx}", [[(0.012, 0.0), (0.016, 0.0), (0.0165, 0.002), (0.012, 0.002)]],
+                  M["stain"], root, loc=(lx, yf - 0.001, pz1 - 0.06), rot=(PI / 2, 0, 0), segs=24)
+            cyl(f"front_latch_core_{lx}", 0.011, 0.003, (lx, yf - 0.0015, pz1 - 0.06), M["dark"], root, axis="Y", verts=24)
+            rbox(f"front_latch_slot_{lx}", (0.014, 0.002, 0.003), (lx, yf - 0.0025, pz1 - 0.06), M["black"], root, bev=0.0004)
     front_back("panel_back_lower", yo - REC, -1, pz0, pz1)
     decal("label_rating_plate", "T01", 0.170, 0.125, (fx1 - 0.16, yo - REC + 0.0004, pz0 + 0.30), parent=root, rot=(PI / 2, 0, PI))
     # right (+X) side: lower panel with pressed louvres (kept in the cutaway too), upper panel (removed when open)
@@ -495,6 +506,10 @@ def cabinet(root, M, W, D, H, variant, FX, RG):
         cyl("power_gland_nut", 0.014, 0.012, (xl - 0.006, 0.12, uz0 + 0.07), M["black"], root, axis="X", verts=6, bev=0.001)
         cyl("power_gland_dome", 0.010, 0.016, (xl - 0.018, 0.12, uz0 + 0.07), M["black"], root, axis="X", verts=16, bev=0.003)
         port("PORT_power_1", (xl - 0.026, 0.12, uz0 + 0.07), root)
+    # Recessed lifting pocket handles on side panels
+    for sx, x_side in ((-1, xl), (1, xr)):
+        rbox(f"lift_handle_pocket_{sx}", (0.014, 0.130, 0.060), (x_side + sx * 0.004, 0, (pz0 + pz1) / 2), M["dark"], root, bev=0.003)
+        rbox(f"lift_handle_grip_{sx}", (0.008, 0.110, 0.016), (x_side - sx * 0.002, 0, (pz0 + pz1) / 2 + 0.012), M["stain"], root, bev=0.002)
     coil_and_grille(root, M, xo, yo, zs, zt)
     return dict(xo=xo, yo=yo, zs=zs, zt=zt, yf=yf, xl=xl, xr=xr, FZ=FZ)
 
@@ -582,10 +597,10 @@ def pump(name, M, parent, x, y, zp, inlet_dir=1):
     cyl(name + "_cable_gland", 0.008, 0.012, (x + 0.07, y, zm0 + 0.091), M["black"], parent, verts=12, bev=0.001)
     return (x - L2, x + L2)
 
-def internals_5tr(root, M, C, N):
+def internals_5tr(root, M, C, N, H=1.450):
     xo, yo, zs = C["xo"], C["yo"], C["zs"]; xin = xo - REC - PT
-    zc, ze = HW_K * 1.27, CHW_K * 1.27     # hot nozzle 0.2794, chilled 0.4699
-    zC, zE = 0.17, ze                       # condenser axis (bottom), evaporator axis (top) = chilled nozzle height
+    zc, ze = HW_K * H, CHW_K * H     # hot nozzle, chilled nozzle
+    zC, zE = 0.19, ze                 # condenser axis (bottom), evaporator axis (top) = chilled nozzle height
     yHX, rE, rC = 0.075, 0.080, 0.080
     # partition shelf between the bays (galvanised), with drain pan for the coil above
     rbox("shelf", (2 * xin, 2 * (yo - REC - PT), 0.003), (0, 0, zs - 0.0015), M["galv"], root, bev=0.0008, seg=1)
@@ -694,7 +709,7 @@ def build_unit(model, variant, x_at, M):
     port("PORT_drain_1", (C["xo"] - 0.12, C["yo"] - 0.14, SKID_H - 0.015), root, direction=(0, 0, -1))
     caps = []
     if variant == "open":
-        caps = internals_5tr(root, M, C, N)
+        caps = internals_5tr(root, M, C, N, H)
     return root, caps
 
 def hide_others(keep, roots):

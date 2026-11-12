@@ -12,36 +12,39 @@ cd /tmp && /Users/devwaghela/bpyenv/bin/python /Users/devwaghela/JIVO\ DESK/Clau
 ## 1. Variants (roots in `avitor.glb` / `avitor.blend`)
 | Root | Capacity | Dimensions W × D × H (mm) | Tris | Purpose |
 | :--- | :--- | :--- | :--- | :--- |
-| `STD_avitor__5tr_closed` | 5 TR | 990 × 460 × 1,270 | 83,548 | Primary hero model for exterior shots |
-| `STD_avitor__5tr_open` | 5 TR | 990 × 460 × 1,270 | 117,154 | Cutaway / technical reveal of interior loops |
-| `STD_avitor__3tr_closed` | 3 TR | 990 × 460 × 965 | 73,928 | Residential / compact variant |
-| `STD_avitor__8tr_closed` | 8 TR | 1,250 × 460 × 1,600 | 99,104 | Commercial / high-capacity variant |
+| `STD_avitor__5tr_closed` | 5 TR | 990 × 460 × 1,450 | 88,540 | Primary hero model for exterior shots |
+| `STD_avitor__5tr_open` | 5 TR | 990 × 460 × 1,450 | 120,562 | Cutaway / technical reveal of interior loops |
+| `STD_avitor__3tr_closed` | 3 TR | 990 × 460 × 1,100 | 78,572 | Residential / compact variant |
+| `STD_avitor__8tr_closed` | 8 TR | 1,250 × 460 × 1,820 | 103,584 | Commercial / high-capacity variant |
 
-*Note on bounding box width:* Pipe nozzles and unions on the left (-X) side panel project outward by 85 mm plus insulated line runs, bringing total envelope width to ~1.40–1.57 m.
+*Note on bounding box width:* Pipe nozzles and unions on the left (-X) side panel project outward by 85 mm plus insulated line runs, bringing total envelope width to ~1.47–2.13 m.
 
 ---
 
 ## 2. Real Dimensions & Engineering Sources
-- **Pitch Deck (Slide 10) & BOM Specifications:**
-  - 3 TR: 990 W × 460 D × 965 H mm
-  - 5 TR: 990 W × 460 D × 1,270 H mm
-  - 8 TR: 1,250 W × 460 D × 1,600 H mm *(Flagged: Technical data sheet notes 1,270 mm height; 1,600 mm used per CAD proportions)*
+- **Pitch Deck (Slide 10) & BOM Specifications (Elevated +14% per Dev review):**
+  - 3 TR: 990 W × 460 D × 1,100 H mm (+14.0% height)
+  - 5 TR: 990 W × 460 D × 1,450 H mm (+14.17% height)
+  - 8 TR: 1,250 W × 460 D × 1,820 H mm (+13.75% height)
 - **Internal Component Dimensions (from 5 TR BOM & CAD renders):**
   - Evaporator (Shell & Tube STCO-1-005): Ø140 mm × 660 mm length
   - Condenser (Shell & Tube Penex): Ø140 mm × 660 mm length
   - Water Pumps (Adeleno P1 chilled / P2 hot): Ø110 mm casing, 215 mm height
   - Compressor (Copeland Scroll / GMCC Inverter): Ø160 mm × 410 mm height
   - Axial Fan: Ø472 mm circular aperture (5 TR), 4-blade sickle geometry, behind circular slotted grille
-  - Base Skid: Galvanized C-channel rails (30 mm height) with mounting holes and anchor bolt details
+  - Base Skid: Galvanized C-channel rails with neoprene vibration isolation pads and stainless anchor bolts
+  - Service Hardware: Dual quarter-turn coin latches on lower access door; recessed lifting pocket handles on side panels
 
 ---
 
 ## 3. What is Modelled (Dev Corrections Applied)
 - **Front Face:**
-  - Fan opening situated strictly in the **left half** of the front face (`FX = -0.190` on 5 TR).
+  - Fan opening situated strictly in the **left half** of the front face, shifted comfortably rightwards towards center (`FX = -0.115` on 5 TR, shifted from `-0.190` so it does not hug the corner post).
   - Grille is a **simple circular flush bezel** with concentric slotted rings. **No wire guard; no fan blades visible from standard camera angles.**
   - AVITOR relief wordmark (0.4 mm proud, from brand SVG; **no delta symbol**) placed cleanly in the upper right.
   - Horizontal seam at 0.45 H dividing upper fan/coil chamber and lower mechanical bay.
+  - Dual quarter-turn slotted service coin latches on the lower access door.
+  - Neoprene vibration isolators under the base skid rails.
 - **Pipes & Fluid Loops:**
   - Realistic filleted pipe bends with true centreline bend radius ($R = 50\text{ mm} = 1.5\times \text{OD}$ long-radius elbows). Zero sharp polyline corners.
   - Insulated chilled water (blue jacket) and hot water (red jacket) lines.

@@ -44,3 +44,4 @@ Bounds: 0.585 x 0.175 x 0.490 m (across dual variant layout). Single unit: 0.280
 - Havells Instanio 3-Litre Instant Geyser Product Manual — https://www.havells.com
 - Bureau of Indian Standards IS 8978: Electric Instantaneous Water Heaters.
 - IS 1293: Three-Pin Plugs and Sockets (16A Type M).
+

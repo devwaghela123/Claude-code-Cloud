@@ -49,6 +49,7 @@ def mats():
     m_cable = std._principled("power_cord", S("#E6E6E2"), rough=0.4, noise=0.02)
     m_black = std.M("black_plastic")
     m_bracket = std.M("galvanized")
+    m_rubber = std.M("rubber")
 
     return dict(
         body=m_body, body_gloss=m_body_gloss, accent=m_accent_dark, band=m_band_grey,
@@ -56,7 +57,7 @@ def mats():
         bee_yellow=m_bee_yellow, bee_blue=m_bee_blue, bee_red=m_bee_red,
         pipe_blue=m_pipe_blue, pipe_red=m_pipe_red,
         brass=m_brass, chrome=m_chrome, stainless=m_stainless,
-        braid=m_braid, cable=m_cable, black=m_black, bracket=m_bracket
+        braid=m_braid, cable=m_cable, black=m_black, bracket=m_bracket, rubber=m_rubber
     )
 
 def cyl_axis(name, r, h, loc, mat, parent, axis="Y", verts=32, bev=0.001):
@@ -99,25 +100,39 @@ def build_vertical(x_off, M):
     std.torus("cap_bot_bead", R - 0.015, 0.015, (0, Y_c, Z_c - H / 2 + 0.015), mat=M["body"], parent=root, major=48, minor=12)
     cyl_axis("cap_bot_dome", R - 0.015, 0.030, (0, Y_c, Z_c - H / 2 + 0.015), M["accent"], root, axis="Z", verts=48, bev=0.010)
 
-    # Decorative central vertical fascia band (dark graphite grey)
+    # Decorative central vertical fascia band (dark graphite grey with chrome surround)
     band_y = Y_c - R + 0.002
+    std.rbox("fascia_chrome_trim", (0.116, 0.005, 0.386), (0, band_y + 0.001, Z_c - 0.040), mat=M["chrome"], parent=root, bev=0.002)
     std.rbox("fascia_panel", (0.110, 0.004, 0.380), (0, band_y, Z_c - 0.040), mat=M["accent"], parent=root, bev=0.003)
 
-    # 2. Control panel & thermostat dial knob
+    # 2. Control panel & thermostat dial knob with tactile gripping ridges
     dial_z = Z_c - 0.140
-    cyl_axis("dial_bezel", 0.028, 0.006, (0, band_y - 0.004, dial_z), M["band"], root, axis="Y", verts=32, bev=0.001)
+    cyl_axis("dial_bezel", 0.030, 0.006, (0, band_y - 0.004, dial_z), M["chrome"], root, axis="Y", verts=32, bev=0.001)
+    cyl_axis("dial_collar", 0.027, 0.008, (0, band_y - 0.006, dial_z), M["band"], root, axis="Y", verts=32, bev=0.001)
     cyl_axis("dial_knob", 0.024, 0.014, (0, band_y - 0.010, dial_z), M["dial"], root, axis="Y", verts=32, bev=0.002)
-    # Pointer notch on dial
-    std.rbox("dial_notch", (0.002, 0.004, 0.008), (0, band_y - 0.018, dial_z + 0.018), mat=M["body_gloss"], parent=root, bev=0.0005)
+    # Dial grip fluting (16 tactile ridges around knob edge)
+    for k in range(16):
+        a = k * math.pi / 8
+        rx = 0.0235 * math.cos(a); rz = 0.0235 * math.sin(a)
+        std.rbox(f"dial_flute_{k}", (0.002, 0.010, 0.002), (rx, band_y - 0.011, dial_z + rz), mat=M["band"], parent=root, bev=0.0004)
+    # Pointer notch and metallic indicator pip on dial
+    std.rbox("dial_notch", (0.002, 0.005, 0.008), (0, band_y - 0.018, dial_z + 0.018), mat=M["chrome"], parent=root, bev=0.0005)
+    cyl_axis("dial_pip", 0.003, 0.004, (0, band_y - 0.016, dial_z), M["chrome"], root, axis="Y", verts=16, bev=0.0005)
+    # Temperature scale markers (MIN, ECO, MAX)
+    text_curve("txt_scale_min", "MIN", 0.0024, (-0.020, band_y - 0.004, dial_z - 0.022), M["band"], root)
+    text_curve("txt_scale_eco", "ECO", 0.0026, (0.0, band_y - 0.004, dial_z + 0.024), M["bee_yellow"], root)
+    text_curve("txt_scale_max", "MAX", 0.0024, (0.020, band_y - 0.004, dial_z - 0.022), M["band"], root)
 
-    # Status LED indicator lights
+    # Status LED indicator lights with chrome surround bezels
     led_z = Z_c - 0.070
-    cyl_axis("led_power_ring", 0.0055, 0.003, (-0.025, band_y - 0.002, led_z), M["black"], root, axis="Y", verts=16)
-    cyl_axis("led_power", 0.0040, 0.004, (-0.025, band_y - 0.0025, led_z), M["led_red"], root, axis="Y", verts=16, bev=0.001)
+    cyl_axis("led_power_bezel", 0.0075, 0.003, (-0.025, band_y - 0.002, led_z), M["chrome"], root, axis="Y", verts=24, bev=0.0005)
+    cyl_axis("led_power_ring", 0.0055, 0.0035, (-0.025, band_y - 0.0022, led_z), M["black"], root, axis="Y", verts=16)
+    cyl_axis("led_power", 0.0040, 0.0045, (-0.025, band_y - 0.0028, led_z), M["led_red"], root, axis="Y", verts=16, bev=0.001)
     text_curve("txt_power", "POWER", 0.0032, (-0.025, band_y - 0.003, led_z - 0.010), M["band"], root)
 
-    cyl_axis("led_heat_ring", 0.0055, 0.003, (0.025, band_y - 0.002, led_z), M["black"], root, axis="Y", verts=16)
-    cyl_axis("led_heat", 0.0040, 0.004, (0.025, band_y - 0.0025, led_z), M["led_green"], root, axis="Y", verts=16, bev=0.001)
+    cyl_axis("led_heat_bezel", 0.0075, 0.003, (0.025, band_y - 0.002, led_z), M["chrome"], root, axis="Y", verts=24, bev=0.0005)
+    cyl_axis("led_heat_ring", 0.0055, 0.0035, (0.025, band_y - 0.0022, led_z), M["black"], root, axis="Y", verts=16)
+    cyl_axis("led_heat", 0.0040, 0.0045, (0.025, band_y - 0.0028, led_z), M["led_green"], root, axis="Y", verts=16, bev=0.001)
     text_curve("txt_heat", "HEATING", 0.0032, (0.025, band_y - 0.003, led_z - 0.010), M["band"], root)
 
     # Geyser capacity label
@@ -156,6 +171,7 @@ def build_vertical(x_off, M):
     # Flexible Braided Stainless Connector Hoses (looping down towards wall stopcocks)
     # Cold hose: from MFV down to wall angle valve at (inlet_x, -0.040, bot_z - 0.180)
     std.cyl("hose_cold_nut_top", 0.012, 0.014, (inlet_x, conn_y, mfv_z - 0.020), mat=M["chrome"], parent=root, verts=6)
+    cyl_axis("hose_cold_ferrule_top", 0.0095, 0.016, (inlet_x, conn_y, mfv_z - 0.028), M["stainless"], root, axis="Z", verts=24)
     pts_cold = [
         (inlet_x, conn_y, mfv_z - 0.025),
         (inlet_x - 0.015, conn_y + 0.040, bot_z - 0.090),
@@ -163,9 +179,11 @@ def build_vertical(x_off, M):
         (inlet_x, -0.030, bot_z - 0.180)
     ]
     std.tube("hose_cold_braid", pts_cold, 0.0075, mat=M["braid"], parent=root, bend=0.03)
+    cyl_axis("hose_cold_ferrule_bot", 0.0095, 0.016, (inlet_x, -0.035, bot_z - 0.176), M["stainless"], root, axis="Y", verts=24)
 
     # Hot hose: from hot nipple down to wall connection
     std.cyl("hose_hot_nut_top", 0.012, 0.014, (outlet_x, conn_y, bot_z - 0.034), mat=M["chrome"], parent=root, verts=6)
+    cyl_axis("hose_hot_ferrule_top", 0.0095, 0.016, (outlet_x, conn_y, bot_z - 0.042), M["stainless"], root, axis="Z", verts=24)
     pts_hot = [
         (outlet_x, conn_y, bot_z - 0.040),
         (outlet_x + 0.015, conn_y + 0.040, bot_z - 0.100),
@@ -173,6 +191,7 @@ def build_vertical(x_off, M):
         (outlet_x, -0.030, bot_z - 0.180)
     ]
     std.tube("hose_hot_braid", pts_hot, 0.0075, mat=M["braid"], parent=root, bend=0.03)
+    cyl_axis("hose_hot_ferrule_bot", 0.0095, 0.016, (outlet_x, -0.035, bot_z - 0.176), M["stainless"], root, axis="Y", verts=24)
 
     # Chrome wall angle stopcocks on the wall (y = 0)
     for x_pos, name in ((inlet_x, "stopcock_cold"), (outlet_x, "stopcock_hot")):
@@ -182,9 +201,11 @@ def build_vertical(x_off, M):
 
     # 5. Wall mounting bracket & rear hardware
     std.rbox("wall_bracket_top", (0.240, 0.018, 0.045), (0, -0.010, Z_c + 0.120), mat=M["bracket"], parent=root, bev=0.002)
-    # Heavy expansion anchor bolts
+    # Heavy expansion anchor bolts with washers and hex nuts
     for bx in (-0.090, 0.090):
         cyl_axis(f"bolt_{bx}", 0.008, 0.014, (bx, -0.007, Z_c + 0.120), M["stainless"], root, axis="Y", verts=6)
+        cyl_axis(f"bolt_washer_{bx}", 0.012, 0.002, (bx, -0.011, Z_c + 0.120), M["stainless"], root, axis="Y", verts=24)
+        cyl_axis(f"bolt_nut_{bx}", 0.009, 0.006, (bx, -0.014, Z_c + 0.120), M["stainless"], root, axis="Y", verts=6)
     std.rbox("wall_spacer_bot", (0.160, 0.018, 0.030), (0, -0.010, Z_c - 0.160), mat=M["black"], parent=root, bev=0.002)
 
     # 6. Electrical Power Cord & Wall Socket (16A Indian Modular Socket)
@@ -194,10 +215,13 @@ def build_vertical(x_off, M):
     # 16A switch + neon + socket slots
     std.rbox("power_switch", (0.0225, 0.003, 0.045), (socket_x - 0.040, -0.010, socket_z), mat=M["body"], parent=root, bev=0.001)
     cyl_axis("power_neon", 0.0035, 0.003, (socket_x - 0.015, -0.010, socket_z), M["led_red"], root, axis="Y", verts=12)
-    # 16A 3-pin plug plugged into socket
+    # 16A 3-pin plug plugged into socket with authentic brass pins
     plug_y = -0.010
     std.rbox("plug_body", (0.038, 0.032, 0.046), (socket_x + 0.025, plug_y - 0.016, socket_z), mat=M["body_gloss"], parent=root, bev=0.003)
     cyl_axis("plug_gland", 0.007, 0.014, (socket_x + 0.025, plug_y - 0.036, socket_z - 0.015), M["black"], root, axis="Z", verts=16)
+    cyl_axis("plug_pin_earth", 0.0042, 0.010, (socket_x + 0.025, plug_y - 0.005, socket_z + 0.013), M["brass"], root, axis="Y", verts=16)
+    cyl_axis("plug_pin_live", 0.0035, 0.009, (socket_x + 0.025 - 0.011, plug_y - 0.005, socket_z - 0.010), M["brass"], root, axis="Y", verts=16)
+    cyl_axis("plug_pin_neutral", 0.0035, 0.009, (socket_x + 0.025 + 0.011, plug_y - 0.005, socket_z - 0.010), M["brass"], root, axis="Y", verts=16)
 
     # Flexible white power cable cord from bottom of geyser to plug
     cable_start = (0.020, conn_y, bot_z - 0.010)
@@ -233,30 +257,43 @@ def build_horizontal(x_off, M):
     std.torus("cap_right_bead", R - 0.015, 0.015, (L / 2 - 0.015, Y_c, Z_c), mat=M["body"], parent=root, rot=(0, math.pi/2, 0), major=48, minor=12)
     cyl_axis("cap_right_dome", R - 0.015, 0.030, (L / 2 - 0.015, Y_c, Z_c), M["accent"], root, axis="X", verts=48, bev=0.010)
 
-    # Front fascia disc and dial on the left cap
+    # Front fascia disc and dial on the left cap with fluted grip dial
     fascia_x = -L / 2 + 0.008
-    cyl_axis("fascia_h", 0.080, 0.006, (fascia_x, Y_c, Z_c), M["accent"], root, axis="X", verts=32, bev=0.002)
-    cyl_axis("dial_h", 0.024, 0.014, (fascia_x - 0.006, Y_c, Z_c), M["dial"], root, axis="X", verts=32, bev=0.002)
+    cyl_axis("fascia_h_chrome", 0.084, 0.007, (fascia_x, Y_c, Z_c), M["chrome"], root, axis="X", verts=32, bev=0.001)
+    cyl_axis("fascia_h", 0.080, 0.006, (fascia_x - 0.002, Y_c, Z_c), M["accent"], root, axis="X", verts=32, bev=0.002)
+    cyl_axis("dial_h_bezel", 0.028, 0.016, (fascia_x - 0.004, Y_c, Z_c), M["chrome"], root, axis="X", verts=32, bev=0.001)
+    cyl_axis("dial_h", 0.024, 0.016, (fascia_x - 0.008, Y_c, Z_c), M["dial"], root, axis="X", verts=32, bev=0.002)
+    for k in range(16):
+        a = k * math.pi / 8; ry = 0.0235 * math.cos(a); rz = 0.0235 * math.sin(a)
+        std.rbox(f"dial_h_flute_{k}", (0.012, 0.002, 0.002), (fascia_x - 0.010, Y_c + ry, Z_c + rz), mat=M["band"], parent=root, bev=0.0004)
 
-    # LEDs on front
+    # LEDs on front with chrome bezels
     led_y = Y_c - R - 0.001
+    cyl_axis("led_power_h_bezel", 0.007, 0.003, (-0.060, led_y + 0.001, Z_c + 0.030), M["chrome"], root, axis="Y", verts=24, bev=0.0005)
     cyl_axis("led_power_h", 0.0040, 0.004, (-0.060, led_y, Z_c + 0.030), M["led_red"], root, axis="Y", verts=16, bev=0.001)
+    cyl_axis("led_heat_h_bezel", 0.007, 0.003, (-0.060, led_y + 0.001, Z_c - 0.030), M["chrome"], root, axis="Y", verts=24, bev=0.0005)
     cyl_axis("led_heat_h", 0.0040, 0.004, (-0.060, led_y, Z_c - 0.030), M["led_green"], root, axis="Y", verts=16, bev=0.001)
 
     # Title & BEE label
     text_curve("txt_h_title", "25 L HORIZONTAL", 0.0060, (0.040, led_y, Z_c + 0.040), M["accent"], root)
     std.rbox("bee_h_label", (0.050, 0.001, 0.065), (0.120, led_y, Z_c - 0.020), mat=M["bee_blue"], parent=root, bev=0.0008)
 
-    # 2. Saddle mounting wall brackets (twin heavy-gauge steel saddles)
+    # 2. Saddle mounting wall brackets (twin heavy-gauge steel saddles with isolator pads and wall bolts)
     for sx in (-0.160, 0.160):
         std.rbox(f"saddle_{sx}", (0.035, 0.180, 0.018), (sx, -0.090, Z_c - R - 0.008), mat=M["bracket"], parent=root, bev=0.002)
+        std.rbox(f"saddle_pad_{sx}", (0.036, 0.120, 0.004), (sx, Y_c, Z_c - R + 0.001), mat=M["rubber"], parent=root, bev=0.001)
         std.rbox(f"wall_mount_{sx}", (0.045, 0.018, 0.220), (sx, -0.010, Z_c), mat=M["bracket"], parent=root, bev=0.002)
+        cyl_axis(f"bolt_h_{sx}", 0.008, 0.014, (sx, -0.007, Z_c + 0.080), M["stainless"], root, axis="Y", verts=6)
+        cyl_axis(f"bolt_h_bot_{sx}", 0.008, 0.014, (sx, -0.007, Z_c - 0.080), M["stainless"], root, axis="Y", verts=6)
 
-    # 3. Water pipes exiting from bottom
+    # 3. Water pipes exiting from bottom with MFV valve on cold
     pipe_z = Z_c - R
     for px, name, collar_mat in ((-0.040, "cold_h", M["pipe_blue"]), (0.040, "hot_h", M["pipe_red"])):
         cyl_axis(f"{name}_collar", 0.018, 0.008, (px, Y_c, pipe_z - 0.004), collar_mat, root, axis="Z", verts=24)
         cyl_axis(f"{name}_nipple", 0.0105, 0.024, (px, Y_c, pipe_z - 0.020), M["brass"], root, axis="Z", verts=24, bev=0.001)
+    std.rbox("mfv_body_h", (0.024, 0.024, 0.032), (-0.040, Y_c, pipe_z - 0.040), mat=M["brass"], parent=root, bev=0.002)
+    cyl_axis("mfv_spout_h", 0.0045, 0.014, (-0.054, Y_c, pipe_z - 0.046), M["brass"], root, axis="X", verts=16)
+    std.rbox("mfv_lever_h", (0.018, 0.004, 0.008), (-0.040, Y_c - 0.014, pipe_z - 0.036), mat=M["black"], parent=root, bev=0.001)
 
     return root
 
@@ -281,3 +318,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

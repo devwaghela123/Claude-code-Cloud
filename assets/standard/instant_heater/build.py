@@ -44,7 +44,7 @@ def mats():
         pipe_blue=m_pipe_blue, pipe_red=m_pipe_red,
         braid=m_braid, cable=m_cable, clear_tube=m_clear_tube,
         brass=std.M("brass"), chrome=std.M("chrome"), stainless=std.M("stainless"),
-        black=std.M("black_plastic")
+        black=std.M("black_plastic"), bracket=std.M("galvanized")
     )
 
 def cyl_axis(name, r, h, loc, mat, parent, axis="Y", verts=32, bev=0.001):
@@ -81,9 +81,15 @@ def build_instant_heater(variant, x_off, M):
     # 1. Main outer casing (Sleek modern curved pill profile)
     body = std.rbox("heater_body", (W, D, H), (0, Y_c, Z_c), mat=M["body"], parent=root, bev=0.018, seg=4)
 
-    # Front decorative graphite accent fascia insert
+    # Front decorative graphite accent fascia insert with chrome outer bezel
     front_y = -D + 0.002
+    std.rbox("front_accent_chrome", (W - 0.040, 0.004, H * 0.72 + 0.006), (0, front_y + 0.001, Z_c - 0.010), mat=M["chrome"], parent=root, bev=0.006)
     std.rbox("front_accent_fascia", (W - 0.045, 0.003, H * 0.72), (0, front_y, Z_c - 0.010), mat=M["accent"], parent=root, bev=0.006)
+
+    # Rotary temperature adjustment knob at bottom of fascia
+    cyl_axis("temp_knob_bezel", 0.018, 0.006, (0, front_y - 0.003, Z_c - 0.080), M["chrome"], root, axis="Y", verts=24, bev=0.001)
+    cyl_axis("temp_knob", 0.015, 0.010, (0, front_y - 0.006, Z_c - 0.080), M["accent"], root, axis="Y", verts=24, bev=0.001)
+    std.rbox("temp_notch", (0.002, 0.004, 0.006), (0, front_y - 0.012, Z_c - 0.080 + 0.011), mat=M["chrome"], parent=root, bev=0.0004)
 
     # Smart LED Halo ring (Illuminated temperature/status indicator)
     halo_mat = M["halo_active"] if variant == "active" else M["halo_standby"]
@@ -119,6 +125,7 @@ def build_instant_heater(variant, x_off, M):
 
     # Flexible Braided Stainless Mini-Hoses (250 mm) connecting down to wall angle stopcocks
     std.cyl("cold_hose_nut", 0.011, 0.012, (in_x, conn_y, prv_z - 0.016), mat=M["chrome"], parent=root, verts=6)
+    cyl_axis("cold_hose_ferrule_top", 0.0085, 0.014, (in_x, conn_y, prv_z - 0.024), M["stainless"], root, axis="Z", verts=20)
     pts_cold_mini = [
         (in_x, conn_y, prv_z - 0.020),
         (in_x - 0.010, conn_y + 0.030, bot_z - 0.070),
@@ -126,8 +133,10 @@ def build_instant_heater(variant, x_off, M):
         (in_x, -0.015, bot_z - 0.150)
     ]
     std.tube("hose_cold_braid_mini", pts_cold_mini, 0.0065, mat=M["braid"], parent=root, bend=0.025)
+    cyl_axis("cold_hose_ferrule_bot", 0.0085, 0.014, (in_x, -0.018, bot_z - 0.146), M["stainless"], root, axis="Y", verts=20)
 
     std.cyl("hot_hose_nut", 0.011, 0.012, (out_x, conn_y, bot_z - 0.028), mat=M["chrome"], parent=root, verts=6)
+    cyl_axis("hot_hose_ferrule_top", 0.0085, 0.014, (out_x, conn_y, bot_z - 0.036), M["stainless"], root, axis="Z", verts=20)
     pts_hot_mini = [
         (out_x, conn_y, bot_z - 0.032),
         (out_x + 0.010, conn_y + 0.030, bot_z - 0.070),
@@ -135,6 +144,7 @@ def build_instant_heater(variant, x_off, M):
         (out_x, -0.015, bot_z - 0.150)
     ]
     std.tube("hose_hot_braid_mini", pts_hot_mini, 0.0065, mat=M["braid"], parent=root, bend=0.025)
+    cyl_axis("hot_hose_ferrule_bot", 0.0085, 0.014, (out_x, -0.018, bot_z - 0.146), M["stainless"], root, axis="Y", verts=20)
 
     # Chrome wall angle stopcocks on the wall (y = 0)
     for x_pos, name in ((in_x, "stopcock_cold_mini"), (out_x, "stopcock_hot_mini")):
@@ -142,11 +152,16 @@ def build_instant_heater(variant, x_off, M):
         std.cyl(f"{name}_body", 0.010, 0.022, (x_pos, -0.012, bot_z - 0.150), mat=M["chrome"], parent=root, rot=(math.pi/2, 0, 0), verts=20)
         std.cyl(f"{name}_lever", 0.014, 0.008, (x_pos, -0.025, bot_z - 0.150), mat=M["chrome"], parent=root, rot=(math.pi/2, 0, 0), verts=12)
 
+    # Wall mounting bracket on rear (y = 0)
+    std.rbox("wall_bracket_plate", (W * 0.70, 0.008, 0.040), (0, -0.004, Z_c + 0.080), mat=M["bracket"], parent=root, bev=0.0015)
+    cyl_axis("wall_screw_L", 0.0045, 0.006, (-0.055, -0.001, Z_c + 0.080), M["stainless"], root, axis="Y", verts=12)
+    cyl_axis("wall_screw_R", 0.0045, 0.006, (0.055, -0.001, Z_c + 0.080), M["stainless"], root, axis="Y", verts=12)
+
     # Ports
     std.cyl("PORT_cold_in", 0.007, 0.002, (in_x, -0.015, bot_z - 0.150), mat=M["brass"], parent=root, rot=(0, 0, 0))
     std.cyl("PORT_hw_supply", 0.007, 0.002, (out_x, -0.015, bot_z - 0.150), mat=M["brass"], parent=root, rot=(0, 0, 0))
 
-    # 3. Electrical Power Cord & Molded Plug
+    # 3. Electrical Power Cord & Molded Plug with authentic 3 pins
     cord_x = 0.065
     cyl_axis("cord_gland", 0.0065, 0.012, (cord_x, conn_y + 0.020, bot_z - 0.006), M["black"], root, axis="Z", verts=16)
     pts_flex = [
@@ -158,6 +173,9 @@ def build_instant_heater(variant, x_off, M):
     std.tube("power_flex_cable", pts_flex, 0.004, mat=M["cable"], parent=root, bend=0.03)
     # Molded 16A 3-pin plug
     std.rbox("molded_plug", (0.032, 0.026, 0.042), (0.150, -0.020, bot_z - 0.135), mat=M["body"], parent=root, bev=0.003)
+    cyl_axis("plug_pin_earth", 0.0042, 0.010, (0.150, -0.020 - 0.016, bot_z - 0.135 + 0.012), M["brass"], root, axis="Y", verts=16)
+    cyl_axis("plug_pin_live", 0.0035, 0.009, (0.150 - 0.009, -0.020 - 0.016, bot_z - 0.135 - 0.008), M["brass"], root, axis="Y", verts=16)
+    cyl_axis("plug_pin_neutral", 0.0035, 0.009, (0.150 + 0.009, -0.020 - 0.016, bot_z - 0.135 - 0.008), M["brass"], root, axis="Y", verts=16)
 
     return root
 
@@ -182,3 +200,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

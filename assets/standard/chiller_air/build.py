@@ -126,6 +126,12 @@ def build_chiller():
     cyl_axis("chw_return_pipe", 0.045, 0.180, (pipe_x - 0.060, -0.150, evap_z + 0.080), M["pipe_blue"], root, axis="X", verts=24)
     cyl_axis("chw_return_flange", 0.095, 0.022, (pipe_x + 0.020, -0.150, evap_z + 0.080), M["pipe_dark"], root, axis="X", verts=24, bev=0.002)
 
+    # 8 Hex bolts on each hydronic pipe flange
+    for p_name, py in (("chw_supply", 0.350), ("chw_return", -0.150)):
+        for k in range(8):
+            a = k * math.pi / 4; fy = py + 0.072 * math.cos(a); fz = evap_z + 0.080 + 0.072 * math.sin(a)
+            cyl_axis(f"{p_name}_bolt_{k}", 0.006, 0.026, (pipe_x + 0.020, fy, fz), M["stainless"], root, axis="X", verts=6)
+
     # Ports
     std.cyl("PORT_chw_supply_1", 0.045, 0.010, (pipe_x + 0.030, 0.350, evap_z + 0.080), mat=M["brass"], parent=root, rot=(0, math.pi/2, 0))
     std.cyl("PORT_chw_return_1", 0.045, 0.010, (pipe_x + 0.030, -0.150, evap_z + 0.080), mat=M["brass"], parent=root, rot=(0, math.pi/2, 0))
@@ -157,6 +163,13 @@ def build_chiller():
         c2 = std.rbox(f"coil_slab_{s_bank}_R", (c_w, coil_len, c_th), (c_w * 0.42, bank_y, coil_z0 + coil_h / 2), mat=M["coil_fin"], parent=root, bev=0.002)
         c2.rotation_euler = (0, -ang_v, 0)
 
+    # Protective louvered hail guards along the outer sides of the V-bank coils
+    for sx in (-W / 2 + 0.008, W / 2 - 0.008):
+        std.rbox(f"hail_guard_{sx}", (0.012, coil_len, coil_h), (sx, 0.100, coil_z0 + coil_h / 2), mat=M["chiller_grey"], parent=root, bev=0.002)
+        for li in range(12):
+            lz = coil_z0 + 0.050 + li * 0.048
+            std.rbox(f"hail_slot_{sx}_{li}", (0.004, coil_len - 0.060, 0.014), (sx, 0.100, lz), mat=M["frame_dark"], parent=root, bev=0.001)
+
     # Top plenum deck plate over V-coils
     deck_z = coil_z0 + coil_h
     std.rbox("top_fan_deck", (W - 0.020, coil_len + 0.040, 0.035), (0, 0.100, deck_z - 0.015), mat=M["chiller_grey"], parent=root, bev=0.003)
@@ -177,9 +190,12 @@ def build_chiller():
             by = fy + (fan_r * 0.52) * math.sin(bang)
             b_ob = std.rbox(f"blade_{i}_{b}", (fan_r * 0.75, 0.085, 0.008), (bx, by, fan_cowl_z - 0.010), mat=M["fan_blade"], parent=root, bev=0.001)
             b_ob.rotation_euler = (0, 0, bang + 0.4)
-        # Wire mesh dome finger guard on top
+        # Wire mesh dome finger guard on top with concentric rings and radial spokes
         std.torus(f"guard_rim_{i}", fan_r + 0.020, 0.006, (0, fy, deck_z + fan_cowl_h), mat=M["mesh_guard"], parent=root, rot=(0, 0, 0), major=48, minor=8)
         std.torus(f"guard_inner_{i}", fan_r * 0.55, 0.004, (0, fy, deck_z + fan_cowl_h + 0.015), mat=M["mesh_guard"], parent=root, rot=(0, 0, 0), major=36, minor=6)
+        for ri in range(8):
+            ra = ri * math.pi / 4
+            std.rbox(f"guard_radial_{i}_{ri}", (fan_r * 0.95, 0.004, 0.004), (0, fy, deck_z + fan_cowl_h + 0.008), mat=M["mesh_guard"], parent=root, rot=(0, 0, ra), bev=0.0008)
 
     # 7. Main Electrical Control Cabinet (Front face, Y = -L/2)
     cab_y = -L / 2 + 0.150
@@ -194,6 +210,10 @@ def build_chiller():
     front_y = cab_y - cab_d / 2 - 0.010
     cyl_axis("chiller_iso_yellow", 0.045, 0.003, (0.320, front_y, cab_z + 0.220), M["rotary_yellow"], root, axis="Y", verts=32)
     std.rbox("chiller_iso_lever", (0.016, 0.035, 0.075), (0.320, front_y - 0.018, cab_z + 0.235), mat=M["rotary_red"], parent=root, bev=0.002)
+
+    # Emergency stop mushroom pushbutton
+    cyl_axis("estop_base", 0.016, 0.006, (0.320, front_y, cab_z + 0.120), M["rotary_yellow"], root, axis="Y", verts=24)
+    cyl_axis("estop_mushroom", 0.022, 0.014, (0.320, front_y - 0.008, cab_z + 0.120), M["rotary_red"], root, axis="Y", verts=24, bev=0.003)
 
     # Microprocessor Touchscreen Display Panel (Carrier Touch Pilot class)
     std.rbox("touch_bezel", (0.190, 0.008, 0.130), (0, front_y - 0.004, cab_z + 0.160), mat=M["frame_dark"], parent=root, bev=0.002)
@@ -232,3 +252,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

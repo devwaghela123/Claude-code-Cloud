@@ -45,3 +45,4 @@ Bounds: 1.150 x 2.200 x 1.850 m.
 - Carrier 30XA AquaForce Air-Cooled Liquid Chiller Product Data Manual (dimensions, fan configurations, hydraulic headers) — https://www.carrier.com
 - Trane Sintesis Air-Cooled Chiller Model RTAF Technical Specifications — https://www.trane.com
 - Daikin Applied EWAD-TZ Series Air-Cooled Screw Chiller Engineering Data — https://www.daikinapplied.eu
+

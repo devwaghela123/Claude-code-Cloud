@@ -43,3 +43,4 @@ Bounds:
 - Bureau of Indian Standards IS 1293: Plugs and Socket-Outlets for Household and Similar Purposes of Rated Voltage up to and Including 250 V and Rated Current up to and Including 16 A.
 - IS 3854: Switches for Domestic and Similar Purposes.
 - Legrand Arteor / Anchor Roma modular accessory catalogs (plate and grid dimensions).
+

@@ -52,3 +52,4 @@ Bounds:
 - Viessmann Vitoplex 100 commercial heating boiler technical data sheet (100–150 kW capacity, shell dimensions Ø700–750 mm) — https://www.viessmann.co.uk
 - Thermax Commercial Heating Boilers (hot water generator models and skid dimensions) — https://www.thermaxglobal.com
 - Riello Burners Technical Guide: RS / RL series modulating gas and light oil burners — https://www.rielloburners.co.uk
+

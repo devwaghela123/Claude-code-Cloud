@@ -42,3 +42,4 @@ Bounds:
 - IEC 61439-3: Low-voltage switchgear and controlgear assemblies - Part 3: Distribution boards intended to be operated by ordinary persons (DBO).
 - Schneider Electric Acti9 Distribution Boards Catalog (8-way / 12-way double door dimensional drawings).
 - Schneider Electric PowerLogic PM5000 Series Power and Energy Meters Datasheet (96 x 96 mm DIN cut-out).
+

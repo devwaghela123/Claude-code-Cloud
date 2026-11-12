@@ -139,11 +139,27 @@ def build_home(x_off, M):
     # Door latch push button
     cyl_axis("db_door_latch", 0.006, 0.004, (db_x + db_w / 2 - 0.028, -db_d - 0.006, db_z), M["chrome"], root, axis="Y", verts=16)
 
+    # Cover fixing screws on DB deadfront
+    for sx in (-db_w / 2 + 0.016, db_w / 2 - 0.016):
+        for sz in (-db_h / 2 + 0.016, db_h / 2 - 0.016):
+            cyl_axis(f"db_cover_screw_{sx}_{sz}", 0.0035, 0.003, (db_x + sx, -db_d - 0.002, db_z + sz), M["stainless"], root, axis="Y", verts=16)
+
+    # Lead seal wire on energy meter
+    cyl_axis("meter_seal_wire", 0.0008, 0.024, (mx, -m_d - 0.004, mz - m_h * 0.28), M["busbar_copper"], root, axis="Z", verts=8)
+
     # Internal DIN rail & MCBs (visible through smoked acrylic door)
     din_y = -0.055
     # DIN rail steel strip
     std.rbox("din_rail_top", (db_w - 0.060, 0.004, 0.035), (db_x, din_y, db_z + 0.080), mat=M["din_rail"], parent=root, bev=0.0008)
     std.rbox("din_rail_bot", (db_w - 0.060, 0.004, 0.035), (db_x, din_y, db_z - 0.080), mat=M["din_rail"], parent=root, bev=0.0008)
+
+    # MCB terminal screws and label directories
+    for row_i, rz in enumerate((db_z + 0.080, db_z - 0.080)):
+        std.rbox(f"db_label_strip_{row_i}", (0.170, 0.001, 0.012), (db_x - 0.010, din_y - 0.046, rz - 0.046), mat=M["lcd_bg"], parent=root, bev=0.0005)
+        for k in range(8):
+            px = db_x - 0.075 + k * 0.018
+            cyl_axis(f"mcb_screw_t_{row_i}_{k}", 0.0022, 0.002, (px, din_y - 0.022, rz + 0.038), M["stainless"], root, axis="Z", verts=12)
+            cyl_axis(f"mcb_screw_b_{row_i}_{k}", 0.0022, 0.002, (px, din_y - 0.022, rz - 0.038), M["stainless"], root, axis="Z", verts=12)
 
     # Main Isolator MCB (Double Pole, 36 mm wide)
     std.rbox("mcb_main_iso", (0.036, 0.045, 0.082), (db_x - 0.085, din_y - 0.022, db_z + 0.080), mat=M["mcb_body"], parent=root, bev=0.0015)
@@ -186,10 +202,24 @@ def build_industrial(x_off, M):
     std.rbox("ind_cubicle", (W, D, H), (0, cy, 0), mat=M["industrial_grey"], parent=root, bev=0.004)
     # Hinged front door panel with edge chamfer
     std.rbox("ind_door", (W - 0.016, 0.012, H - 0.016), (0, -D - 0.006, 0), mat=M["industrial_grey"], parent=root, bev=0.003)
-    # Heavy industrial quarter-turn door latches (top & bottom)
+    # Continuous stainless piano hinge along left door edge
+    std.cyl("ind_piano_hinge", 0.005, H - 0.040, (-W / 2 + 0.005, -D - 0.008, 0), mat=M["stainless"], parent=root, verts=20)
+
+    # Lifting eyebolts on top of industrial cubicle
+    for ex in (-W / 2 + 0.060, W / 2 - 0.060):
+        std.torus(f"ind_eyebolt_{ex}", 0.016, 0.004, (ex, cy, H / 2 + 0.022), mat=M["stainless"], parent=root, rot=(0, math.pi / 2, 0), major=24, minor=8)
+        cyl_axis(f"ind_eyebolt_collar_{ex}", 0.012, 0.008, (ex, cy, H / 2 + 0.004), M["stainless"], root, axis="Z", verts=20)
+
+    # Heavy industrial quarter-turn door latches & chrome T-handle
     for ly in (-H / 2 + 0.140, H / 2 - 0.140):
         cyl_axis(f"ind_latch_{ly}", 0.014, 0.008, (W / 2 - 0.035, -D - 0.014, ly), M["chrome"], root, axis="Y", verts=24)
         std.rbox(f"ind_key_slot_{ly}", (0.003, 0.002, 0.010), (W / 2 - 0.035, -D - 0.018, ly), mat=M["mcb_black"], parent=root, bev=0.0005)
+    std.rbox("ind_t_handle_base", (0.024, 0.006, 0.060), (W / 2 - 0.035, -D - 0.014, 0.0), mat=M["chrome"], parent=root, bev=0.002)
+    std.rbox("ind_t_handle_bar", (0.014, 0.020, 0.110), (W / 2 - 0.035, -D - 0.024, 0.0), mat=M["chrome"], parent=root, bev=0.002)
+
+    # Bottom earthing stud with brass nut
+    cyl_axis("ind_earth_stud", 0.006, 0.016, (W / 2 - 0.040, -D - 0.008, -H / 2 + 0.035), M["gland_brass"], root, axis="Y", verts=16)
+    cyl_axis("ind_earth_nut", 0.008, 0.006, (W / 2 - 0.040, -D - 0.014, -H / 2 + 0.035), M["gland_brass"], root, axis="Y", verts=6)
 
     # 2. Main 3-Phase Rotary Isolator Switch (Centre-Right)
     iso_x, iso_z = 0.140, 0.080
@@ -272,3 +302,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

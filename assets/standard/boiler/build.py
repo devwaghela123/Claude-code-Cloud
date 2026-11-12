@@ -103,6 +103,17 @@ def build_boiler(variant, x_off, M):
     for ey in (-L / 2 + 0.040, L / 2 - 0.040):
         std.torus(f"shell_end_ring_{ey}", R, 0.018, (0, ey, Z_axis), mat=M["cast_dark"], parent=root, rot=(math.pi/2, 0, 0), major=48, minor=12)
 
+    # Stainless steel insulation jacket tension banding straps with turnbuckles
+    for by in (-L / 3, 0.0, L / 3):
+        std.torus(f"jacket_band_{by}", R + 0.003, 0.004, (0, by, Z_axis), mat=M["stainless"], parent=root, rot=(math.pi/2, 0, 0), major=48, minor=8)
+        std.rbox(f"band_turnbuckle_{by}", (0.024, 0.018, 0.032), (R + 0.004, by, Z_axis), mat=M["cast_dark"], parent=root, bev=0.002)
+
+    # Industrial specification rating plate on side
+    std.rbox("boiler_spec_plate", (0.002, 0.180, 0.120), (-R - 0.002, 0, Z_axis), mat=M["flue_ss"], parent=root, bev=0.001)
+    text_curve("spec_txt_1", "HOT WATER BOILER 120 kW", 0.007, (-R - 0.004, 0, Z_axis + 0.035), M["cast_dark"], root, rot=(math.pi/2, 0, -math.pi/2))
+    text_curve("spec_txt_2", "DESIGN PRESS: 6.0 BAR", 0.0055, (-R - 0.004, 0, Z_axis + 0.010), M["cast_dark"], root, rot=(math.pi/2, 0, -math.pi/2))
+    text_curve("spec_txt_3", "MAX TEMP: 95°C • EN 303", 0.0055, (-R - 0.004, 0, Z_axis - 0.015), M["cast_dark"], root, rot=(math.pi/2, 0, -math.pi/2))
+
     # 3. Front Hinged Burner Door (Smokebox door)
     door_y = -L / 2 + 0.020
     cyl_axis("door_base", R - 0.010, 0.045, (0, door_y - 0.022, Z_axis), M["cast_dark"], root, axis="Y", verts=48, bev=0.008)
@@ -169,13 +180,19 @@ def build_boiler(variant, x_off, M):
     top_z = Z_axis + R
     # 2-1/2" flanged hot water supply nozzle
     cyl_axis("hw_supply_nozzle", 0.038, 0.080, (0, top_y, top_z + 0.040), M["pipe_red"], root, axis="Z", verts=24)
-    # Flange ring
+    # Flange ring with 8 heavy hex bolts
     cyl_axis("hw_supply_flange", 0.075, 0.018, (0, top_y, top_z + 0.080), M["cast_dark"], root, axis="Z", verts=24, bev=0.002)
+    for k in range(8):
+        a = k * math.pi / 4; fx = 0.058 * math.cos(a); fy = top_y + 0.058 * math.sin(a)
+        cyl_axis(f"hw_flange_bolt_{k}", 0.0055, 0.024, (fx, fy, top_z + 0.080), M["stainless"], root, axis="Z", verts=6)
     # Cast steel isolation gate valve with red handwheel
     std.rbox("hw_gate_valve_body", (0.095, 0.120, 0.140), (0, top_y, top_z + 0.160), mat=M["cast_dark"], parent=root, bev=0.004)
     cyl_axis("hw_valve_stem", 0.014, 0.090, (0, top_y, top_z + 0.250), M["stainless"], root, axis="Z", verts=16)
-    # Red spoke handwheel
+    # Red spoke handwheel with 4 spoke arms
     std.torus("hw_valve_handwheel", 0.085, 0.010, (0, top_y, top_z + 0.300), mat=M["valve_red"], parent=root, rot=(0, 0, 0), major=32, minor=8)
+    for k in range(4):
+        a = k * math.pi / 2
+        std.rbox(f"handwheel_spoke_{k}", (0.080, 0.008, 0.008), (0, top_y, top_z + 0.300), mat=M["valve_red"], parent=root, rot=(0, 0, a), bev=0.001)
     # Port for hot water supply
     std.cyl("PORT_hw_supply_1", 0.035, 0.010, (0, top_y, top_z + 0.320), mat=M["brass"], parent=root, rot=(0, 0, 0))
 
@@ -202,12 +219,20 @@ def build_boiler(variant, x_off, M):
     # Emissions test port collar
     cyl_axis("flue_test_port", 0.018, 0.040, (0, flue_y - 0.130, top_z + 0.280), M["stainless"], root, axis="Y", verts=16)
 
-    # 7. Rear Cold Water Return Header
+    # 7. Rear Cold Water Return Header & Explosion Relief Door
     ret_y = L / 2 - 0.040
     ret_z = Z_axis - 0.120
     cyl_axis("ret_nozzle", 0.038, 0.090, (0, ret_y + 0.045, ret_z), M["pipe_blue"], root, axis="Y", verts=24)
     cyl_axis("ret_flange", 0.075, 0.018, (0, ret_y + 0.090, ret_z), M["cast_dark"], root, axis="Y", verts=24)
+    for k in range(8):
+        a = k * math.pi / 4; fx = 0.058 * math.cos(a); fz = ret_z + 0.058 * math.sin(a)
+        cyl_axis(f"ret_flange_bolt_{k}", 0.0055, 0.024, (fx, ret_y + 0.090, fz), M["stainless"], root, axis="Y", verts=6)
     std.cyl("PORT_hw_return_1", 0.035, 0.010, (0, ret_y + 0.100, ret_z), mat=M["brass"], parent=root, rot=(math.pi/2, 0, 0))
+
+    # Rear explosion relief door on back smokebox
+    std.rbox("explosion_door", (0.160, 0.015, 0.160), (0, L / 2 - 0.010, Z_axis + 0.080), mat=M["cast_dark"], parent=root, bev=0.004)
+    for k, bx in enumerate((-0.065, 0.065)):
+        cyl_axis(f"explosion_bolt_{k}", 0.007, 0.018, (bx, L / 2 - 0.005, Z_axis + 0.080), M["stainless"], root, axis="Y", verts=6)
 
     # 8. Boiler Electrical Control Console (Mounted on side of boiler)
     panel_x = R + 0.010
@@ -249,3 +274,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

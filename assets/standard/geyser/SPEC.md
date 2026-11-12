@@ -52,3 +52,4 @@ Bounds:
 - Bureau of Indian Standards IS 2082: Stationary Storage Type Electric Water Heaters for Domestic Use.
 - Bureau of Energy Efficiency (BEE) Schedule 1: Star Rating Table for Electric Storage Water Heaters.
 - IS 1293: Three-Pin Plugs and Sockets (16A Type M).
+
