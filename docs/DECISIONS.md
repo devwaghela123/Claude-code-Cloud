@@ -2,6 +2,9 @@
 
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
+## 2026-11-12
+- Standard Kit: `avitor` rebuilt to Dev's corrections (fan opening in left half, simple circular grille with no fan visible from outside, real pipe bend radii $1.5\times\text{OD}$, closed + open variants, full SPEC.md added) (Claude).
+
 ## 2026-11-05
 - Film 02 v2 (AI stills + 2.5D camera moves) rejected: "you were supposed to render things, not show images" (Dev). Never present stills as footage again.
 - **Film 02 v3** = keynote style on the Remotion/three.js engine (rendered 3D + motion graphics), all-new assets; one ~2,000 sq ft spa shown whole, then room by room (lifted out, turned, put back), plumbing x-ray, AVITOR + tank in a back service yard, VRF + water heaters comparison, safe mode, one-tap app, seven models (Dev brief, Claude's structure). → `docs/films/02_spa_v3_keynote.md`

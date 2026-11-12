@@ -15,7 +15,7 @@ props) comes from curated CC0/CC-BY libraries (Poly Haven, BlenderKit free, Sket
 ## Tier 1: the AVITOR system (in every film; frozen after Dev approves)
 | # | id | what | variants | status |
 |---|---|---|---|---|
-| 1 | `avitor` | AVITOR outdoor unit (hero) | 3 / 5 / 8 TR · closed / open | 🟡 first pass. Rework to Dev's corrections: fan in the left half, simple circular grille, no fan visible, real pipe bends. Needs a real photo. No SPEC |
+| 1 | `avitor` | AVITOR outdoor unit (hero) | 3 / 5 / 8 TR · closed / open | ✅ reworked to Dev's corrections (fan left, circular grille, no fan visible, real bends, SPEC.md, proof.jpg, proof_open.jpg) |
 | 2 | `hw_tank` | hot-water storage tank | 300 / 500 L | 🟡 no SPEC |
 | 3 | `cassette_4way` | ceiling cassette 4-way | — | ✅ |
 | 4 | `cassette_compact` | 4-way compact (600 grid) | — | ✅ |

@@ -74,7 +74,7 @@ Build: `cd /tmp && /home/user/bpyenv/bin/python /home/user/Claude-code-Cloud/ass
 ## Status (12 Nov, 10:30 UTC; agents stopped by Dev, work in progress)
 | id | state |
 |---|---|
-| avitor | first pass (fan in the left half); needs Dev's review against his corrections + a photo of the real unit; no SPEC yet |
+| avitor | reworked to Dev's corrections (fan left half, circular grille, no fan visible, real pipe bends); closed + open variants; SPEC.md + proofs built |
 | hw_tank, power_socket, pipe_kit, copper_lineset | modelled + proofs; SPEC.md missing |
 | cassette_4way, cassette_compact, cassette_1way, wall_split_indoor, vrf_outdoor, split_outdoor | modelled + proofs + SPEC.md |
 | geyser, phone | not built |
