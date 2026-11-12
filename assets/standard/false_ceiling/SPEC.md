@@ -69,3 +69,4 @@ Building fabric architectural suspended ceiling modules with plenum void and str
 - `galvanized`: Standard kit galvanized zinc spangle sheet metal.
 - `tbar_white`: Pre-painted polyester white grid capping.
 - `steel_brushed`, `stainless`, `brass`, `black_plastic`.
+

@@ -65,9 +65,9 @@ props) comes from curated CC0/CC-BY libraries (Poly Haven, BlenderKit free, Sket
 | 35 | `pedicure_chair` | luxury_whirlpool / minimalist_plinth / modern_bench | ✅ (SPEC.md, proof.jpg) |
 | 36 | `manicure_table` | professional_vented / nordic_wood / double_station | ✅ (SPEC.md, proof.jpg) |
 | 37 | `reception_desk` | fluted_timber / calacatta_monolith / minimal_concrete | ✅ (SPEC.md, proof.jpg) |
-| 38 | `retail_shelf` | ⬜ |
-| 39 | `hood_dryer` | ⬜ |
-| 40 | `treatment_bed` | ⬜ |
+| 38 | `retail_shelf` | minimalist_brass / industrial_steel / luxury_backlit | ✅ (SPEC.md, proof.jpg) |
+| 39 | `hood_dryer` | classic_bonnet / modern_infrared / wall_mounted | ✅ (SPEC.md, proof.jpg) |
+| 40 | `treatment_bed` | luxury_spa / medical_aesthetic / traditional_thai | ✅ (SPEC.md, proof.jpg) |
 | 41 | `shower_set` | ⬜ |
 | 42 | `vanity_basin` | ⬜ |
 | 43 | `jacuzzi` | ⬜ |

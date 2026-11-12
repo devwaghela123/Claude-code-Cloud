@@ -3,6 +3,7 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-12
+- Standard Kit: Tier 4 Salon Pack Batch 3 completed with 3 production assets (`#38 retail_shelf`, `#39 hood_dryer`, `#40 treatment_bed`), each with >= 3 distinct variants, real dimensions, and Cycles proofs under zero-collision isolation (Claude).
 - Standard Kit: Tier 4 Salon Pack Phase 1 & 2 completed with 6 production assets (`#32 styling_station`, `#33 styling_chair`, `#34 backwash_unit`, `#35 pedicure_chair`, `#36 manicure_table`, `#37 reception_desk`), each with >= 3 distinct variants, real dimensions, and Cycles proofs under zero-collision isolation (Claude).
 - Standard Kit: `#20 false_ceiling` sample gate completed with 3 variants (gypsum with x-ray framing reveal, Armstrong 600x600 T-bar grid with open service tile, industrial open concrete soffit with Unistrut P1000 and oak baffles) (Claude + Teamwork).
 - Standard Kit: Part A fix list verified and passed by 5-agent QA swarm (`chiller_air` rebuilt with non-intersecting V-coils and top deck, `power_socket` rectangular module notches, `avitor` rear square wire grid, re-framed proofs for `fcu_ducted`, `copper_lineset`, `geyser`, `instant_heater`, `vrf_outdoor`). Updated `TIER1_contact_sheet.jpg` and `TIER2_contact_sheet.jpg` (Claude + Teamwork).
