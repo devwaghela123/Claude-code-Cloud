@@ -70,3 +70,13 @@ Build: `cd /tmp && /home/user/bpyenv/bin/python /home/user/Claude-code-Cloud/ass
 | `copper_lineset` | refrigerant gas + liquid copper pair, black insulation, flare / brazed joints | modules |
 | `pipe_kit` | insulated chilled (blue) / hot (red) pipe modules, elbow, tee, valve, hanger, flexible hose, UPVC drain | modules |
 | `phone` | generic iPhone-style phone, screen material slot | — |
+
+## Status (12 Nov, 10:30 UTC; agents stopped by Dev, work in progress)
+| id | state |
+|---|---|
+| avitor | first pass (fan in the left half); needs Dev's review against his corrections + a photo of the real unit; no SPEC yet |
+| hw_tank, power_socket, pipe_kit, copper_lineset | modelled + proofs; SPEC.md missing |
+| cassette_4way, cassette_compact, cassette_1way, wall_split_indoor, vrf_outdoor, split_outdoor | modelled + proofs + SPEC.md |
+| geyser, phone | not built |
+Known fixes: copper_lineset insulation renders black/white striped (must be plain black); AVITOR pipes and grille per Dev (docs/QUALITY_STANDARD.md).
+Review sheet: `KIT_v1_contact_sheet.jpg`. How it was made: 5 parallel agents on the shared `_lib/std.py`, local CPU only ($0).
