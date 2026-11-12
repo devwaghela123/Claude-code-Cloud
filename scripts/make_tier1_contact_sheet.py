@@ -1,0 +1,64 @@
+"""Generate Tier 1 Contact Sheet for AVITOR Standard 3D Asset Library."""
+import os, subprocess
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, ".."))
+STANDARD = os.path.join(REPO, "assets", "standard")
+OUT = os.path.join(STANDARD, "TIER1_contact_sheet.jpg")
+
+ASSETS = [
+    ("avitor", "01 avitor"),
+    ("hw_tank", "02 hw_tank"),
+    ("cassette_4way", "03 cassette_4way"),
+    ("cassette_compact", "04 cassette_compact"),
+    ("cassette_1way", "05 cassette_1way"),
+    ("fcu_ducted", "06 fcu_ducted"),
+    ("pipe_kit", "07 pipe_kit"),
+    ("controller_panel", "08 controller_panel"),
+    ("phone", "09 phone"),
+]
+
+def main():
+    row_images = []
+    tmp_dir = "/tmp/tier1_contact"
+    os.makedirs(tmp_dir, exist_ok=True)
+
+    target_w, target_h = 1920, 640
+
+    for i, (asset_id, title) in enumerate(ASSETS):
+        proof = os.path.join(STANDARD, asset_id, "proof.jpg")
+        if not os.path.exists(proof):
+            raise FileNotFoundError(f"Missing proof for {asset_id} at {proof}")
+        
+        row_out = os.path.join(tmp_dir, f"row_{i:02d}_{asset_id}.jpg")
+        vf = f"scale={target_w}:{target_h}:force_original_aspect_ratio=decrease,pad={target_w}:{target_h}:(ow-iw)/2:(oh-ih)/2:color=0x151618"
+        cmd = [
+            "/opt/homebrew/bin/ffmpeg", "-y", "-v", "error",
+            "-i", proof,
+            "-vf", vf,
+            "-q:v", "2",
+            row_out
+        ]
+        subprocess.check_call(cmd)
+        row_images.append(row_out)
+
+    # Now stack all 9 rows vertically into one clean sheet
+    inputs = []
+    for r in row_images:
+        inputs.extend(["-i", r])
+
+    filter_complex = f"vstack=inputs={len(row_images)}"
+    cmd_stack = [
+        "/opt/homebrew/bin/ffmpeg", "-y", "-v", "error",
+        *inputs,
+        "-filter_complex", filter_complex,
+        "-q:v", "2",
+        OUT
+    ]
+    subprocess.check_call(cmd_stack)
+    print(f"TIER 1 CONTACT SHEET CREATED: {OUT}")
+    sz = os.path.getsize(OUT)
+    print(f"Size: {sz / 1024:.1f} KB")
+
+if __name__ == "__main__":
+    main()

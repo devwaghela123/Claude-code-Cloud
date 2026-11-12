@@ -17,8 +17,16 @@ from mathutils import Vector  # noqa: E402
 import std  # noqa: E402
 import style  # noqa: E402
 
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+FONT_CANDIDATES = [
+    os.path.join(REPO, "print", "stickers_v2", "fonts", "Inter-700.ttf"),
+    os.path.join(REPO, "film", "brand", "fonts", "Figtree-600.ttf"),
+    "/usr/share/fonts/opentype/inter/Inter-Bold.otf",
+    "/System/Library/Fonts/SFNS.ttf",
+]
+FONT = next((f for f in FONT_CANDIDATES if os.path.exists(f)), None)
+
 m = std.M
-FONT = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
 X90, Y90 = (math.pi / 2, 0, 0), (0, math.pi / 2, 0)       # std.cyl rotations: along Y, along X
 SHORT = {"cold": "chw", "hot": "hw"}
 

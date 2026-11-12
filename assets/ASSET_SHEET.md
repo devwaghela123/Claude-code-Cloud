@@ -16,14 +16,14 @@ props) comes from curated CC0/CC-BY libraries (Poly Haven, BlenderKit free, Sket
 | # | id | what | variants | status |
 |---|---|---|---|---|
 | 1 | `avitor` | AVITOR outdoor unit (hero) | 3 / 5 / 8 TR · closed / open | ✅ reworked to Dev's corrections (fan left, circular grille, no fan visible, real bends, SPEC.md, proof.jpg, proof_open.jpg) |
-| 2 | `hw_tank` | hot-water storage tank | 300 / 500 L | 🟡 no SPEC |
+| 2 | `hw_tank` | hot-water storage tank | 300 / 500 L | ✅ (SPEC.md, proof.jpg) |
 | 3 | `cassette_4way` | ceiling cassette 4-way | — | ✅ |
 | 4 | `cassette_compact` | 4-way compact (600 grid) | — | ✅ |
 | 5 | `cassette_1way` | 1-way slim cassette | — | ✅ |
-| 6 | `fcu_ducted` | concealed ducted fan-coil + linear grille (premium homes, hotels) | slim / high-static | ✅ |
-| 7 | `pipe_kit` | insulated chilled (blue) / hot (red) pipes, real bends, valves, hangers, hoses, drains | modules + `style.py` | 🟡 no SPEC; label UV flip on one run |
-| 8 | `controller_panel` | AVITOR wall controller / thermostat | — | ⬜ |
-| 9 | `phone` | generic iPhone-style phone, screen slot | — | ⬜ |
+| 6 | `fcu_ducted` | concealed ducted fan-coil + linear grille (premium homes, hotels) | slim / high-static | ✅ (SPEC.md, proof.jpg) |
+| 7 | `pipe_kit` | insulated chilled (blue) / hot (red) pipes, real bends, valves, hangers, hoses, drains | modules + `style.py` | ✅ (SPEC.md, proof.jpg, proof_runs.jpg) |
+| 8 | `controller_panel` | AVITOR wall controller / thermostat | white / black | ✅ (SPEC.md, proof.jpg) |
+| 9 | `phone` | generic iPhone-style phone, screen slot | titanium_dark / titanium_light | ✅ (SPEC.md, proof.jpg) |
 
 ## Tier 2: the regular way (comparison kit; unbranded; frozen)
 | # | id | what | variants | status |
@@ -143,7 +143,7 @@ props) comes from curated CC0/CC-BY libraries (Poly Haven, BlenderKit free, Sket
 | 93 | `tree_pack` (curated) | ⬜ |
 | 94 | `signage_kit` (sign boxes with a brand slot) | ⬜ |
 
-**Total: 94 of 100.** Done ✅ 6 · needs fixes or a SPEC 🟡 5 · pending ⬜ 83. Spare: 6.
+**Total: 94 of 100.** Done ✅ 12 · needs fixes or a SPEC 🟡 2 · pending ⬜ 80. Spare: 6.
 No humans (`docs/TASTE.md`), so no people assets.
 
 ## Order of work

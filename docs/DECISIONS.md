@@ -3,6 +3,12 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-12
+- Standard Kit: Tier 1 fully completed (9 of 9 assets done with .glb, blend, SPEC.md, and proofs). Tier 1 contact sheet generated at `assets/standard/TIER1_contact_sheet.jpg` (Claude).
+- Standard Kit: `#9 phone` built with 6.1" titanium rail chassis, active AVITOR control UI, triple camera system, dark and light titanium variants (Claude).
+- Standard Kit: `#8 controller_panel` built with 85x85x22 mm form factor (Daikin Madoka class), circular OLED UI, white and black variants (Claude).
+- Standard Kit: `#7 pipe_kit` font fallback updated for cross-platform compatibility, SPEC.md completed for CHW/HW/drain piping and supports (Claude).
+- Standard Kit: `#2 hw_tank` full SPEC.md completed for 300 L and 500 L insulated storage tanks with ports and relief valves (Claude).
+- Standard Kit: `#6 fcu_ducted` built with slim (200 mm H) and high-static (260 mm H) concealed FCU variants, plenum boots, and linear diffusers (Claude).
 - Standard Kit: `avitor` rebuilt to Dev's corrections (fan opening in left half, simple circular grille with no fan visible from outside, real pipe bend radii $1.5\times\text{OD}$, closed + open variants, full SPEC.md added) (Claude).
 
 ## 2026-11-05
