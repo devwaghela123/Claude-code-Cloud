@@ -65,9 +65,16 @@ The message is already right. The craft has to rise to it.
 Real places have **light and shadow**: bright where the light comes from, falling off into darker corners. Our
 renders are lit evenly everywhere, which reads as CG. Every set and shot uses a **lightweight, physically based
 lighting model**: one shared preset, nothing heavy.
-- **Motivated light only.** Light comes from what's in the scene: sun through windows (with portals), the sky (a CC0
-  HDRI from Poly Haven), and the practicals you can see (downlights, coves, mirror lights, signage). No invisible fill
-  lights lifting everything, and no emission panels used as lamps.
+- **Motivated first, cinematic on top.**
+  - The base light comes from what's in the scene: sun through windows (with portals), the sky (a CC0 HDRI from
+    Poly Haven), and the practicals you can see (downlights, coves, mirror lights, signage).
+  - **Hidden film lights are allowed and expected,** as a real crew would use them. Shaped area lights for a soft
+    fill on faces of objects, rim / kicker lights to separate the subject (the AVITOR, a cassette, the pipes) from
+    the background, bounce cards, and light linking so a hero object gets its own light without brightening the
+    room.
+  - The rule: every added light must look like it **could** come from a real source (direction, colour, softness),
+    must have falloff, and must never flatten the frame.
+  - Never a big uniform fill. Never emission panels used to light a room.
 - **Contrast ratio:** key to fill about 3:1–4:1 indoors. About 30–40% of the frame sits in real shadow (under
   counters, corners, ceiling edges, behind furniture). Pools of light under downlights, gradients across walls.
 - **Colour temperature as story:** warm practicals (2700–3000 K) against cooler daylight (5000–6500 K) in the same
@@ -75,7 +82,7 @@ lighting model**: one shared preset, nothing heavy.
 - **Depth and air:** a very light world volume or mist pass (cheap) so distance falls off; depth of field on details.
 - **One grade for the whole film:** AgX view + a shared look (per-film colour-script LUT in the compositor); contrast
   with real blacks and soft highlight roll-off.
-- **Lightweight:** reuse the Tier 5 rig presets (`rig_light_interior_day` / `_evening` / `_exterior` / `_studio`),
+- **Lightweight:** reuse the Tier 5 rig presets (each ships motivated sources + a small set of named film lights: fill, rim, hero kicker) (`rig_light_interior_day` / `_evening` / `_exterior` / `_studio`),
   HDRIs at 2–4k, ≤ ~30 lights per set, light linking where needed, adaptive sampling + denoise. No extra render
   passes.
 - **Checks before a proof is shown** (measured on the frame):
