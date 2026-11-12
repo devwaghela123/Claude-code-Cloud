@@ -95,15 +95,15 @@ props) comes from curated CC0/CC-BY libraries (Poly Haven, BlenderKit free, Sket
 | 57 | `process_vessel` (SS jacketed) | jacketed_mix_tank / fermentation_cone / horizontal_holding_tank | ✅ (SPEC.md, proof.jpg) |
 | 58 | `cip_skid` | automated_3tank / compact_dual_tank / central_pharma_skid | ✅ (SPEC.md, proof.jpg) |
 | 59 | `pallet_rack` | standard_heavy_duty / drive_in_rack / cantilever_rack | ✅ (SPEC.md, proof.jpg) |
-| 60 | `forklift` | ⬜ |
-| 61 | `conveyor` | ⬜ |
-| 62 | `wash_bay` (hose station) | ⬜ |
-| 63 | `ahu` | ⬜ |
-| 64 | `shed_bay` (portal frame + cladding module) | ⬜ |
-| 65 | `industrial_panel` | ⬜ |
-| 66 | `canteen_fridge` | ⬜ |
-| 67 | `worker_showers` | ⬜ |
-| 68 | `packing_bench` | ⬜ |
+| 60 | `forklift` | standard_warehouse_3t / compact_3wheel_electric / reach_truck_pantograph | ✅ (SPEC.md, proof.jpg) |
+| 61 | `conveyor` | motorized_belt_conveyor / gravity_roller_bed / modular_plastic_chain | ✅ (SPEC.md, proof.jpg) |
+| 62 | `wash_bay` (hose station) | retractable_hose_reel_wall / stainless_trench_grating_bay / oil_water_separator_sump | ✅ (SPEC.md, proof.jpg) |
+| 63 | `ahu` | modular_outdoor_rooftop_ahu / indoor_hygienic_cleanroom_ahu / compact_ceiling_suspended_ahu | ✅ (SPEC.md, proof.jpg) |
+| 64 | `shed_bay` (portal frame + cladding module) | standard_peb_tapered_portal / heavy_truss_lattice_girder / sawtooth_northlight_bay | ✅ (SPEC.md, proof.jpg) |
+| 65 | `industrial_panel` | form_4b_floor_mcc / scada_plc_automation_rack / wall_mount_distribution_board | ✅ (SPEC.md, proof.jpg) |
+| 66 | `canteen_fridge` | double_glass_door_reach_in / triple_door_supermarket_cooler / undercounter_pass_through | ✅ (SPEC.md, proof.jpg) |
+| 67 | `worker_showers` | quad_cubicle_phenolic_row / communal_stainless_shower_column / individual_privacy_pod | ✅ (SPEC.md, proof.jpg) |
+| 68 | `packing_bench` | anti_static_esd_electronics_bench / heavy_duty_kraft_shipping_table / dual_operator_conveyor_packing_station | ✅ (SPEC.md, proof.jpg) |
 
 ### Homes (residential support; Film 01)
 | # | id | status |
@@ -143,7 +143,8 @@ props) comes from curated CC0/CC-BY libraries (Poly Haven, BlenderKit free, Sket
 | 93 | `tree_pack` (curated) | ⬜ |
 | 94 | `signage_kit` (sign boxes with a brand slot) | ⬜ |
 
-**Total: 94 of 100.** Done ✅ 19 · needs fixes or a SPEC 🟡 0 · pending ⬜ 75. Spare: 6.
+**Total: 94 of 100.** Done ✅ 68 · needs fixes or a SPEC 🟡 0 · pending ⬜ 26. (Homes 10, Hospital/Office 8, Exterior 8). Spare: 6.
+Tier 5 expands cap to 150 assets (#95–#144 production accelerators).
 No humans (`docs/TASTE.md`), so no people assets.
 
 ## Order of work

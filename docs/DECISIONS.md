@@ -3,6 +3,7 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-12
+- Standard Kit: Tier 4 Factory Pack (Film 04) completed in full with 12 production assets (`#57 process_vessel` to `#68 packing_bench`), each with >= 3 distinct variants, realistic industrial PBR materials, real engineering dimensions, verified <= 80k tris, compressed .blend (<210 KB) and binary .glb (<1.1 MB), and master contact sheet rendered at `assets/standard/FACTORY_contact_sheet.jpg` (Claude + Teamwork).
 - Standard Kit: Tier 4 Salon Pack Batch 4 completed with 3 production assets (`#41 shower_set`, `#42 vanity_basin`, `#43 jacuzzi`), each with >= 3 distinct variants, real dimensions, and Cycles proofs under zero-collision isolation (Claude).
 - Standard Kit: Tier 4 Salon Pack Batch 3 completed with 3 production assets (`#38 retail_shelf`, `#39 hood_dryer`, `#40 treatment_bed`), each with >= 3 distinct variants, real dimensions, and Cycles proofs under zero-collision isolation (Claude).
 - Standard Kit: Tier 4 Salon Pack Phase 1 & 2 completed with 6 production assets (`#32 styling_station`, `#33 styling_chair`, `#34 backwash_unit`, `#35 pedicure_chair`, `#36 manicure_table`, `#37 reception_desk`), each with >= 3 distinct variants, real dimensions, and Cycles proofs under zero-collision isolation (Claude).
