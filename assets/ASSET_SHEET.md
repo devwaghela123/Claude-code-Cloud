@@ -108,42 +108,42 @@ props) comes from curated CC0/CC-BY libraries (Poly Haven, BlenderKit free, Sket
 ### Homes (residential support; Film 01)
 | # | id | status |
 |---|---|---|
-| 69 | `sofa_set` | ⬜ |
-| 70 | `bed_set` | ⬜ |
-| 71 | `dining_set` | ⬜ |
-| 72 | `kitchen_counter` (sink + tap) | ⬜ |
-| 73 | `bath_vanity` | ⬜ |
-| 74 | `bathroom_set` (shower + WC) | ⬜ |
-| 75 | `wardrobe` | ⬜ |
-| 76 | `tv_unit` | ⬜ |
-| 77 | `balcony_set` | ⬜ |
-| 78 | `floor_heating` (cutaway section) | ⬜ |
+| 69 | `sofa_set` | contemporary_l_sectional / midcentury_three_seater / curved_boucle_lounge | ✅ (SPEC.md, proof.jpg) |
+| 70 | `bed_set` | luxury_fluted_headboard / minimalist_platform_bed / canopy_four_poster | ✅ (SPEC.md, proof.jpg) |
+| 71 | `dining_set` | calacatta_marble_oval / solid_walnut_live_edge / minimalist_glass_terrazzo | ✅ (SPEC.md, proof.jpg) |
+| 72 | `kitchen_counter` (sink + tap) | indian_l_modular_counter / galley_prep_counter / island_breakfast_counter | ✅ (SPEC.md, proof.jpg) |
+| 73 | `bath_vanity` | floating_double_basin / monolithic_terrazzo_single / powder_room_compact | ✅ (SPEC.md, proof.jpg) |
+| 74 | `bathroom_set` (shower + WC) | luxury_walkin_wetroom / scandinavian_spa_bath / compact_apartment_suite | ✅ (SPEC.md, proof.jpg) |
+| 75 | `wardrobe` | walk_in_glass_illuminated / sliding_fluted_oak_doors / hinged_minimalist_matte_lacquer | ✅ (SPEC.md, proof.jpg) |
+| 76 | `tv_unit` | floating_slatted_media_wall / midcentury_credenza_tv_stand / modern_modular_bookcase_media | ✅ (SPEC.md, proof.jpg) |
+| 77 | `balcony_set` | compact_bistro_acacia_set / outdoor_rattan_lounge_pair / hanging_swing_egg_chair_nook | ✅ (SPEC.md, proof.jpg) |
+| 78 | `floor_heating` (cutaway section) | serpentine_pex_screed_cutaway / counterflow_spiral_tile_manifold / dry_system_aluminium_diffuser_plates | ✅ (SPEC.md, proof.jpg) |
 
 ### Hospital / office
 | # | id | status |
 |---|---|---|
-| 79 | `hospital_bed` | ⬜ |
-| 80 | `ward_curtain` | ⬜ |
-| 81 | `nurse_station` | ⬜ |
-| 82 | `office_workstation` | ⬜ |
-| 83 | `meeting_table` | ⬜ |
-| 84 | `pantry_counter` | ⬜ |
-| 85 | `washroom_row` | ⬜ |
-| 86 | `lobby_desk` | ⬜ |
+| 79 | `hospital_bed` | electric_icu_multisection / manual_general_ward / pediatric_crib_bed | ✅ (SPEC.md, proof.jpg) |
+| 80 | `ward_curtain` | ceiling_track_antimicrobial / mobile_folding_screen / u_shaped_privacy_cubicle | ✅ (SPEC.md, proof.jpg) |
+| 81 | `nurse_station` | curved_modular_reception / linear_service_counter / compact_mobile_workstation | ✅ (SPEC.md, proof.jpg) |
+| 82 | `office_workstation` | benching_4person_acoustic / executive_l_desk_veneer / height_adjustable_sit_stand | ✅ (SPEC.md, proof.jpg) |
+| 83 | `meeting_table` | boardroom_boat_table_12p / round_huddle_table_4p / modular_flip_training_table | ✅ (SPEC.md, proof.jpg) |
+| 84 | `pantry_counter` | modular_kitchenette_breakroom / high_bar_coffee_counter / compact_vending_counter | ✅ (SPEC.md, proof.jpg) |
+| 85 | `washroom_row` | commercial_3cubicle_phenolic / sensor_faucet_corian_trough / wall_hung_urinal_bank | ✅ (SPEC.md, proof.jpg) |
+| 86 | `lobby_desk` | fluted_terrazzo_concierge / monolithic_marble_curved / corporate_angular_metal | ✅ (SPEC.md, proof.jpg) |
 
 ### Exterior / context
 | # | id | status |
 |---|---|---|
-| 87 | `apartment_block` (Indian mid-rise module) | ⬜ |
-| 88 | `shopfront` (ground-floor retail module) | ⬜ |
-| 89 | `villa` | ⬜ |
-| 90 | `street_kit` (lamps, bollards, benches) | ⬜ |
-| 91 | `car_hatch` (generic) | ⬜ |
-| 92 | `car_sedan` (generic) | ⬜ |
-| 93 | `tree_pack` (curated) | ⬜ |
-| 94 | `signage_kit` (sign boxes with a brand slot) | ⬜ |
+| 87 | `apartment_block` (Indian mid-rise module) | indian_midrise_4floor_balconies / gated_community_tower_podium / suburban_stilt_plus_4 | ✅ (SPEC.md, proof.jpg) |
+| 88 | `shopfront` (ground-floor retail module) | ground_floor_glass_retail_awning / shutter_front_commercial_row / contemporary_boutique_facade | ✅ (SPEC.md, proof.jpg) |
+| 89 | `villa` | contemporary_concrete_villa / traditional_sloped_roof_kerala / minimalist_glass_pavilion | ✅ (SPEC.md, proof.jpg) |
+| 90 | `street_kit` (lamps, bollards, benches) | modern_led_streetlamp_bench_bollards / classic_ornamental_lamp_castiron / urban_smart_pole_planter | ✅ (SPEC.md, proof.jpg) |
+| 91 | `car_hatch` (generic) | modern_compact_electric_hatch / budget_city_hatchback / subcompact_crossover | ✅ (SPEC.md, proof.jpg) |
+| 92 | `car_sedan` (generic) | executive_luxury_sedan / modern_family_sedan / midsize_compact_sedan | ✅ (SPEC.md, proof.jpg) |
+| 93 | `tree_pack` (curated) | tropical_gulmohar_plumeria_cluster / royal_palm_avenue_pair / potted_ficus_monstera_set | ✅ (SPEC.md, proof.jpg) |
+| 94 | `signage_kit` (sign boxes with a brand slot) | back_lit_shop_fascia_brand_slot / totem_pylon_wayfinding_blade / projecting_blade_sign_bracket | ✅ (SPEC.md, proof.jpg) |
 
-**Total: 94 of 100.** Done ✅ 68 · needs fixes or a SPEC 🟡 0 · pending ⬜ 26. (Homes 10, Hospital/Office 8, Exterior 8). Spare: 6.
+**Total: 94 of 100 (Tier 1–4).** Done ✅ 94 · pending ⬜ 0. Spare: 6.
 Tier 5 expands cap to 150 assets (#95–#144 production accelerators).
 No humans (`docs/TASTE.md`), so no people assets.
 
@@ -153,3 +153,12 @@ No humans (`docs/TASTE.md`), so no people assets.
 3. Tier 2 fixes and pending
 4. Tier 3
 5. Tier 4, pack by pack, in the order of the next film Dev picks
+
+## Tier 5: production accelerators (#95–#144, cap 150) — see `assets/TIER5_BRIEF.md`
+| # | id | status |
+|---|---|---|
+| 95 | `set_salon` | ✅ (SPEC.md, proof.jpg) — sample set, awaiting Dev's "go" |
+| 116 | `asm_avitor_yard` | ✅ (SPEC.md, proof.jpg) |
+| 132 | `fx_waterflow` | ✅ (SPEC.md, proof.jpg) |
+| 136 | `dress_salon` | ✅ (SPEC.md, proof.jpg) |
+Remaining Tier 5 rows: ⬜ (build.py drafts exist for most; not yet rendered/verified).
