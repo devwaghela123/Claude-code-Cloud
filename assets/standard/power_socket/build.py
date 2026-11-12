@@ -69,6 +69,8 @@ def _apply_all(ob):
 
 def _cut(ob, cutters):
     """Boolean-subtract cutters (their material goes onto the cut faces), apply, delete the cutters."""
+    for c in cutters: c.parent = ob.parent        # cutters are placed in the same (root-local) frame as `ob`
+    bpy.context.view_layer.update()
     for c in cutters:
         m = ob.modifiers.new("cut", "BOOLEAN"); m.operation = "DIFFERENCE"; m.solver = "EXACT"; m.object = c
         m.material_mode = "TRANSFER"

@@ -215,16 +215,21 @@ def sweep(name, path, r, mat, parent, nseg=18, caps=True):
     return ob
 
 PIPE_LOG = []   # (name, dense path, radius) for the clearance check
+CONNECTED = {frozenset(p) for p in (   # parts that are meant to touch (pipe ends on their nozzles)
+    ("pipe_hw_pump_to_condenser", "condenser~shell"), ("pipe_hw_supply", "condenser~shell"),
+    ("pipe_chw_supply", "evaporator~shell"), ("pipe_chw_pump_to_evaporator", "evaporator~shell"),
+    ("cu_evaporator_0", "evaporator~shell"), ("cu_evaporator_1", "evaporator~shell"),
+    ("cu_condenser_0", "condenser~shell"), ("cu_condenser_1", "condenser~shell"),
+    ("pipe_hw_return", "pump_hw~casing"), ("pipe_hw_pump_to_condenser", "pump_hw~casing"),
+    ("pipe_chw_return", "pump_chw~casing"), ("pipe_chw_pump_to_evaporator", "pump_chw~casing"))}
 
-def pipe(name, pts, steel_r, jacket_r, jmat, M, parent, R=BEND_R, bare=0.04):
+def pipe(name, pts, steel_r, jacket_r, jmat, M, parent, R=BEND_R, bare=(0.04, 0.04)):
     """Insulated water pipe: steel core with filleted bends + cladding stopped `bare` short of each end."""
     path = fillet_path(pts, R, name)
     sweep(name + "_steel", path, steel_r, M["galv"], parent, nseg=16)
     if jacket_r:
-        jp = trim_path(path, bare, bare)
+        jp = trim_path(path, bare[0], bare[1])
         sweep(name + "_cladding", jp, jacket_r, jmat, parent, nseg=20)
-        for e, pt in (("a", jp[0]), ("b", jp[-1])):     # cladding end rings (aluminium band)
-            pass
     PIPE_LOG.append((name, path, jacket_r or steel_r))
     return path
 
@@ -246,6 +251,7 @@ def clearance_report(extra_capsules=()):
         for j in range(i + 1, len(items)):
             ni, pi_, ri = items[i]; nj, pj, rj = items[j]
             if ni.split("~")[0] == nj.split("~")[0]: continue
+            if frozenset((ni, nj)) in CONNECTED: continue
             d = min((a - b).length for a in pi_[::2] for b in pj[::2]) - ri - rj
             worst.append((d, ni, nj))
     worst.sort()
@@ -474,9 +480,8 @@ def cabinet(root, M, W, D, H, variant, FX, RG):
         for cy in (-0.024, 0.024):
             for k in range(5):
                 z = pz0 + 0.14 + k * 0.042
-                rbox("louvre_hood", (0.006, 0.040, 0.014), (xr + 0.0025, gy + cy, z), M["coat"], root, bev=0.002, seg=2,
-                     rot=(math.radians(-20), 0, 0) if False else (0, 0, 0))
-                rbox("louvre_slot", (0.002, 0.036, 0.004), (xr + 0.0042, gy + cy, z - 0.0055), M["slot"], root, bev=0.0005, seg=1)
+                rbox("louvre_hood", (0.006, 0.040, 0.012), (xr + 0.0025, gy + cy, z), M["coat"], root, bev=0.002, seg=2)
+                rbox("louvre_slot", (0.0012, 0.036, 0.004), (xr + 0.0004, gy + cy, z - 0.0085), M["slot"], root, bev=0.0004, seg=1)
     if not openv:
         side("panel_right_upper", 1, uz0, uz1)
     # left (-X) side: pipe connections (lower), electrics behind the upper panel
@@ -509,10 +514,8 @@ def side_nozzles(root, M, C, H, openv):
         if not openv:
             lathe(f"nozzle_grommet_{kind}", [[(0.0175, 0.0), (0.030, 0.0), (0.031, 0.003), (0.029, 0.006), (0.0175, 0.006)]],
                   M["rubber"], root, loc=(xl, y, z), rot=(0, -PI / 2, 0), segs=32)
-            cyl(f"nozzle_stub_{kind}", R_STEEL, -xl - 0.30 + NOZ_OUT * 0.0 + (x_end * 0) + 0.0001 + (xl - x_end) * 0 + 0.2,
-                (xl + 0.05, y, z), M["galv"], root, axis="X", verts=24, bev=0.001)   # short stub inside the panel
-        cyl(f"nozzle_pipe_{kind}", R_STEEL, (xl + 0.002) - (x_end + 0.03), ((xl + 0.002 + x_end + 0.03) / 2, y, z), M["galv"],
-            root, axis="X", verts=24, bev=0.001)
+            cyl(f"nozzle_pipe_{kind}", R_STEEL, (xl + 0.03) - (x_end + 0.03), ((xl + 0.03 + x_end + 0.03) / 2, y, z), M["galv"],
+                root, axis="X", verts=24, bev=0.001)   # in the cutaway the internal pipe itself runs out to the union
         cyl(f"nozzle_band_{kind}", R_STEEL + 0.0022, 0.022, (xl - 0.022, y, z), band, root, axis="X", verts=24, bev=0.0008)
         cyl(f"nozzle_union_{kind}", 0.0265, 0.022, (x_end + 0.045, y, z), M["brass"], root, axis="X", verts=6, bev=0.0015)
         cyl(f"nozzle_thread_{kind}", 0.0165, 0.034, (x_end + 0.017, y, z), M["brass"], root, axis="X", verts=24, bev=0.0012)
@@ -600,25 +603,26 @@ def internals_5tr(root, M, C, N):
     yH, yCh = NOZ_Y["hw_return"], NOZ_Y["chw_return"]
     pump("pump_hw", M, root, -0.25, yH, zC)
     pump("pump_chw", M, root, 0.05, yCh, zC)
-    xw = xin - 0.001; X = N  # nozzle points
+    X = {k: (v[0] + 0.03, v[1], v[2]) for k, v in N.items()}   # internal pipe runs out to the union
+    OUTB = 0.115   # cladding stops 30 mm inside the panel line
     pipes = []
     # hot water: return -> pump -> condenser (right head) ; condenser (left head) -> supply
     nozzle_flange("condenser_noz_R", M, root, (0.36 + 0.02, yHX, zC), (1, 0, 0))
     nozzle_flange("condenser_noz_L", M, root, (-0.36 - 0.02, yHX, zC), (-1, 0, 0))
     std.cyl("condenser_noz_R_neck", R_STEEL, 0.03, (0.36 + 0.005, yHX, zC), mat=M["flange"], parent=root, rot=(0, PI / 2, 0), verts=24)
     std.cyl("condenser_noz_L_neck", R_STEEL, 0.03, (-0.36 - 0.005, yHX, zC), mat=M["flange"], parent=root, rot=(0, PI / 2, 0), verts=24)
-    pipe("pipe_hw_return", [X["hw_return"], (-0.42, yH, zc), (-0.42, yH, zC), (-0.34, yH, zC)], R_STEEL, R_HW_JKT, M["jred"], M, root)
-    pipe("pipe_hw_pump_to_condenser", [(-0.16, yH, zC), (0.43, yH, zC), (0.43, yHX, zC), (0.386, yHX, zC)], R_STEEL, R_HW_JKT, M["jred"], M, root)
-    pipe("pipe_hw_supply", [(-0.386, yHX, zC), (-0.42 - 0.0, yHX, zC), (-0.42, yHX, zc), X["hw_supply"]], R_STEEL, R_HW_JKT, M["jred"], M, root)
+    pipe("pipe_hw_return", [X["hw_return"], (-0.42, yH, zc), (-0.42, yH, zC), (-0.34, yH, zC)], R_STEEL, R_HW_JKT, M["jred"], M, root, bare=(OUTB, 0.04))
+    pipe("pipe_hw_pump_to_condenser", [(-0.16, yH, zC), (0.44, yH, zC), (0.44, yHX, zC), (0.386, yHX, zC)], R_STEEL, R_HW_JKT, M["jred"], M, root)
+    pipe("pipe_hw_supply", [(-0.386, yHX, zC), (-0.44, yHX, zC), (-0.44, yHX, zc), X["hw_supply"]], R_STEEL, R_HW_JKT, M["jred"], M, root, bare=(0.04, OUTB))
     # chilled water: return -> pump -> evaporator (front nozzle, right) ; evaporator (left head) -> supply
     nozzle_flange("evaporator_noz_front", M, root, (0.24, yHX - rE - 0.022, zE), (0, -1, 0))
     std.cyl("evaporator_noz_front_neck", R_STEEL, 0.03, (0.24, yHX - rE - 0.008, zE), mat=M["flange"], parent=root, rot=(PI / 2, 0, 0), verts=24)
     nozzle_flange("evaporator_noz_L", M, root, (-0.36 - 0.02, yHX, zE), (-1, 0, 0))
     std.cyl("evaporator_noz_L_neck", R_STEEL, 0.03, (-0.36 - 0.005, yHX, zE), mat=M["flange"], parent=root, rot=(0, PI / 2, 0), verts=24)
-    pipe("pipe_chw_return", [X["chw_return"], (-0.40, yCh, ze), (-0.40, yCh, zC), (-0.04, yCh, zC)], R_STEEL, R_CHW_JKT, M["jblue"], M, root)
+    pipe("pipe_chw_return", [X["chw_return"], (-0.40, yCh, ze), (-0.40, yCh, zC), (-0.04, yCh, zC)], R_STEEL, R_CHW_JKT, M["jblue"], M, root, bare=(OUTB, 0.04))
     pipe("pipe_chw_pump_to_evaporator", [(0.14, yCh, zC), (0.24, yCh, zC), (0.24, yCh, zE), (0.24, yHX - rE - 0.028, zE)],
          R_STEEL, R_CHW_JKT, M["jblue"], M, root)
-    pipe("pipe_chw_supply", [(-0.386, yHX, zE), X["chw_supply"]], R_STEEL, R_CHW_JKT, M["jblue"], M, root)
+    pipe("pipe_chw_supply", [(-0.386, yHX, zE), X["chw_supply"]], R_STEEL, R_CHW_JKT, M["jblue"], M, root, bare=(0.04, OUTB))
     # refrigerant copper stubs into the shelf (lines continue to the compressor above)
     for k, x in enumerate((0.05, 0.16)):
         copper(f"cu_evaporator_{k}", [(x, yHX, zE + rE - 0.004), (x, yHX, zs + 0.004)], 0.008 if k else 0.011, M, root)
@@ -671,12 +675,11 @@ def internals_5tr(root, M, C, N):
     for k in range(3):
         cyl("ebox_cable_gland", 0.009, 0.016, (ex0 + 0.05, ey0 + 0.05 + k * 0.05, ez0 - 0.006), M["black"], root, verts=12, bev=0.002)
     port("PORT_power_1", (ex0 + 0.05, ey0 + 0.05, ez0 - 0.016), root, direction=(0, 0, -1))
-    decal("label_danger_electric", "T02", 0.112, 0.077, (ex1 - 0.06, ey0 - 0.0004, ez1 - 0.06), parent=root, rot=(PI / 2, 0, 0))
     # capsules for the clearance check (component envelopes)
-    caps = [("pump_hw~casing", (-0.25, yH, zC - 0.05), (-0.25, yH, zC + 0.30), 0.056),
-            ("pump_chw~casing", (0.05, yCh, zC - 0.05), (0.05, yCh, zC + 0.30), 0.056),
-            ("evaporator~shell", (-0.30, yHX, zE), (0.36, yHX, zE), rE + 0.016),
-            ("condenser~shell", (-0.30, yHX, zC), (0.36, yHX, zC), rC + 0.016)]
+    caps = [("pump_hw~casing", (-0.25, yH, zC - 0.05), (-0.25, yH, zC + 0.215), 0.055),
+            ("pump_chw~casing", (0.05, yCh, zC - 0.05), (0.05, yCh, zC + 0.215), 0.055),
+            ("evaporator~shell", (-0.30, yHX, zE), (0.36, yHX, zE), rE),
+            ("condenser~shell", (-0.30, yHX, zC), (0.36, yHX, zC), rC)]
     return caps
 
 # ----------------------------------------------------------------------------------------------------------- unit

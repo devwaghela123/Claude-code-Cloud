@@ -307,7 +307,8 @@ def build():
         std.rbox("bracket_leg", (A, T, LEG), (x, YW - T / 2, ztop - LEG / 2), BRK, br, bev=0.001)
         std.rbox("bracket_leg_flange", (T, A, LEG), (x + sx * (A / 2 - T / 2), YW - A / 2, ztop - LEG / 2), BRK, br, bev=0.001)
         # diagonal brace from the leg foot to the arm
-        p0 = Vector((x + sx * (A / 2 - T / 2), YW - 0.01, ztop - LEG + 0.03)); p1 = Vector((x + sx * (A / 2 - T / 2), y_front + 0.12, ztop - 0.03))
+        p0 = Vector((x + sx * (A / 2 - 1.5 * T - 0.0005), YW - 0.012, ztop - LEG + 0.03))
+        p1 = Vector((x + sx * (A / 2 - 1.5 * T - 0.0005), y_front + 0.12, ztop - 0.03))
         d = p1 - p0
         bra = std.rbox("bracket_brace", (T, d.length, 0.03), (p0 + p1) / 2, BRK, br, bev=0.001)
         bra.rotation_euler = (math.atan2(d.z, d.y), 0, 0)
