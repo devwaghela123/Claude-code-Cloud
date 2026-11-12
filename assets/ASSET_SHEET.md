@@ -1,0 +1,154 @@
+# Asset sheet: everything the films need, by priority (cap: 100 assets)
+
+Updated 12 Nov 2026. One row = one asset id. Variants (sizes, finishes, configurations) live inside an asset and don't
+count separately.
+**Out of scope:** tiny things (screws, dust, particles, cables as props). Those are details inside assets, or effects.
+Rules and conventions: `assets/standard/README.md`. The bar: `docs/QUALITY_STANDARD.md`.
+
+**Status key:** ✅ done (model + proof + SPEC) · 🟡 done but needs fixes or a SPEC · ⬜ pending.
+
+**Why tiers:** Tier 1–2 objects appear in every film and must be identical across films, so they're frozen.
+Tier 3–4 objects carry each film's world. They're built with **variants** (finish, size, layout), so a salon film, a
+factory film and a hotel film never look like the same set in different colours. Generic decor (plants, books,
+props) comes from curated CC0/CC-BY libraries (Poly Haven, BlenderKit free, Sketchfab) and isn't counted here.
+
+## Tier 1: the AVITOR system (in every film; frozen after Dev approves)
+| # | id | what | variants | status |
+|---|---|---|---|---|
+| 1 | `avitor` | AVITOR outdoor unit (hero) | 3 / 5 / 8 TR · closed / open | 🟡 first pass. Rework to Dev's corrections: fan in the left half, simple circular grille, no fan visible, real pipe bends. Needs a real photo. No SPEC |
+| 2 | `hw_tank` | hot-water storage tank | 300 / 500 L | 🟡 no SPEC |
+| 3 | `cassette_4way` | ceiling cassette 4-way | — | ✅ |
+| 4 | `cassette_compact` | 4-way compact (600 grid) | — | ✅ |
+| 5 | `cassette_1way` | 1-way slim cassette | — | ✅ |
+| 6 | `fcu_ducted` | concealed ducted fan-coil + linear grille (premium homes, hotels) | slim / high-static | ⬜ |
+| 7 | `pipe_kit` | insulated chilled (blue) / hot (red) pipes, real bends, valves, hangers, hoses, drains | modules + `style.py` | 🟡 no SPEC; label UV flip on one run |
+| 8 | `controller_panel` | AVITOR wall controller / thermostat | — | ⬜ |
+| 9 | `phone` | generic iPhone-style phone, screen slot | — | ⬜ |
+
+## Tier 2: the regular way (comparison kit; unbranded; frozen)
+| # | id | what | variants | status |
+|---|---|---|---|---|
+| 10 | `vrf_outdoor` | VRF outdoor unit, top discharge | single / twin fan | ✅ |
+| 11 | `split_outdoor` | split AC outdoor unit + wall bracket | 1.5 TR | ✅ |
+| 12 | `wall_split_indoor` | wall split AC indoor unit | — | ✅ |
+| 13 | `copper_lineset` | refrigerant copper pair in insulation | modules | 🟡 insulation renders striped (must be plain black); no SPEC |
+| 14 | `geyser` | electric storage water heater | vertical / horizontal 25 L | ⬜ |
+| 15 | `power_socket` | Indian modular switch + socket | 6 / 16 A | 🟡 no SPEC |
+| 16 | `db_meter` | distribution board + energy meter (bill beats) | home / HT industrial | ⬜ |
+| 17 | `boiler` | industrial / hotel boiler with flue | gas / diesel | ⬜ |
+| 18 | `chiller_air` | air-cooled chiller (factories, big buildings) | — | ⬜ |
+| 19 | `instant_heater` | small instant water heater (3 L, under-basin) | — | ⬜ |
+
+## Tier 3: installation and building fabric (shared across films; variants per building)
+| # | id | what | variants | status |
+|---|---|---|---|---|
+| 20 | `false_ceiling` | gypsum / grid ceiling module, cut-able for x-ray | gypsum / grid / open | ⬜ |
+| 21 | `access_panel` | ceiling access panel | — | ⬜ |
+| 22 | `hvac_shaft` | louvred HVAC shaft / ledge for flats | — | ⬜ |
+| 23 | `equipment_pad` | concrete plinth + anti-vibration mounts (roof / yard) | — | ⬜ |
+| 24 | `cable_tray` | cable tray / strut support run | — | ⬜ |
+| 25 | `riser_shaft` | service riser with pipes (cutaway) | — | ⬜ |
+| 26 | `roof_parapet` | roof edge, parapet, waterproofing (Indian roofs) | — | ⬜ |
+| 27 | `overhead_tank` | rooftop plastic water tank (generic) | 500 / 1000 L | ⬜ |
+| 28 | `ladder_railing` | cat ladder + guard rail | — | ⬜ |
+| 29 | `window_unit` | aluminium / uPVC window | sliding / casement / fixed | ⬜ |
+| 30 | `door_set` | door + frame | wood / glass / steel | ⬜ |
+| 31 | `service_door` | louvred service door | — | ⬜ |
+
+## Tier 4: setting packs (supporting assets that give each film its own world; ≥ 3 variants each)
+### Salon / spa / gym (Films 02, 05)
+| # | id | status |
+|---|---|---|
+| 32 | `styling_station` (mirror + counter + light) | ⬜ |
+| 33 | `styling_chair` | ⬜ |
+| 34 | `backwash_unit` | ⬜ |
+| 35 | `pedicure_chair` | ⬜ |
+| 36 | `manicure_table` | ⬜ |
+| 37 | `reception_desk` | ⬜ |
+| 38 | `retail_shelf` | ⬜ |
+| 39 | `hood_dryer` | ⬜ |
+| 40 | `treatment_bed` | ⬜ |
+| 41 | `shower_set` | ⬜ |
+| 42 | `vanity_basin` | ⬜ |
+| 43 | `jacuzzi` | ⬜ |
+| 44 | `locker_bench` | ⬜ |
+| 45 | `treadmill` | ⬜ |
+| 46 | `gym_rack` | ⬜ |
+
+### Hotel / restaurant (Film 03)
+| # | id | status |
+|---|---|---|
+| 47 | `hotel_bed` | ⬜ |
+| 48 | `hotel_desk_tv` | ⬜ |
+| 49 | `rain_shower_enclosure` | ⬜ |
+| 50 | `kitchen_line` (range + hood) | ⬜ |
+| 51 | `commercial_dishwasher` (pre-heat only, never sanitising rinse) | ⬜ |
+| 52 | `sink_station` | ⬜ |
+| 53 | `laundry_washer` | ⬜ |
+| 54 | `pool_module` | ⬜ |
+| 55 | `restaurant_dining_set` | ⬜ |
+| 56 | `bar_counter` | ⬜ |
+
+### Factory (Film 04)
+| # | id | status |
+|---|---|---|
+| 57 | `process_vessel` (SS jacketed) | ⬜ |
+| 58 | `cip_skid` | ⬜ |
+| 59 | `pallet_rack` | ⬜ |
+| 60 | `forklift` | ⬜ |
+| 61 | `conveyor` | ⬜ |
+| 62 | `wash_bay` (hose station) | ⬜ |
+| 63 | `ahu` | ⬜ |
+| 64 | `shed_bay` (portal frame + cladding module) | ⬜ |
+| 65 | `industrial_panel` | ⬜ |
+| 66 | `canteen_fridge` | ⬜ |
+| 67 | `worker_showers` | ⬜ |
+| 68 | `packing_bench` | ⬜ |
+
+### Homes (residential support; Film 01)
+| # | id | status |
+|---|---|---|
+| 69 | `sofa_set` | ⬜ |
+| 70 | `bed_set` | ⬜ |
+| 71 | `dining_set` | ⬜ |
+| 72 | `kitchen_counter` (sink + tap) | ⬜ |
+| 73 | `bath_vanity` | ⬜ |
+| 74 | `bathroom_set` (shower + WC) | ⬜ |
+| 75 | `wardrobe` | ⬜ |
+| 76 | `tv_unit` | ⬜ |
+| 77 | `balcony_set` | ⬜ |
+| 78 | `floor_heating` (cutaway section) | ⬜ |
+
+### Hospital / office
+| # | id | status |
+|---|---|---|
+| 79 | `hospital_bed` | ⬜ |
+| 80 | `ward_curtain` | ⬜ |
+| 81 | `nurse_station` | ⬜ |
+| 82 | `office_workstation` | ⬜ |
+| 83 | `meeting_table` | ⬜ |
+| 84 | `pantry_counter` | ⬜ |
+| 85 | `washroom_row` | ⬜ |
+| 86 | `lobby_desk` | ⬜ |
+
+### Exterior / context
+| # | id | status |
+|---|---|---|
+| 87 | `apartment_block` (Indian mid-rise module) | ⬜ |
+| 88 | `shopfront` (ground-floor retail module) | ⬜ |
+| 89 | `villa` | ⬜ |
+| 90 | `street_kit` (lamps, bollards, benches) | ⬜ |
+| 91 | `car_hatch` (generic) | ⬜ |
+| 92 | `car_sedan` (generic) | ⬜ |
+| 93 | `tree_pack` (curated) | ⬜ |
+| 94 | `signage_kit` (sign boxes with a brand slot) | ⬜ |
+
+**Total: 94 of 100.** Done ✅ 6 · needs fixes or a SPEC 🟡 5 · pending ⬜ 83. Spare: 6.
+No humans (`docs/TASTE.md`), so no people assets.
+
+## Order of work
+1. Tier 1 fixes (AVITOR v2 first)
+2. Tier 1 pending
+3. Tier 2 fixes and pending
+4. Tier 3
+5. Tier 4, pack by pack, in the order of the next film Dev picks
