@@ -20,7 +20,7 @@ props) comes from curated CC0/CC-BY libraries (Poly Haven, BlenderKit free, Sket
 | 3 | `cassette_4way` | ceiling cassette 4-way | — | ✅ |
 | 4 | `cassette_compact` | 4-way compact (600 grid) | — | ✅ |
 | 5 | `cassette_1way` | 1-way slim cassette | — | ✅ |
-| 6 | `fcu_ducted` | concealed ducted fan-coil + linear grille (premium homes, hotels) | slim / high-static | ⬜ |
+| 6 | `fcu_ducted` | concealed ducted fan-coil + linear grille (premium homes, hotels) | slim / high-static | ✅ |
 | 7 | `pipe_kit` | insulated chilled (blue) / hot (red) pipes, real bends, valves, hangers, hoses, drains | modules + `style.py` | 🟡 no SPEC; label UV flip on one run |
 | 8 | `controller_panel` | AVITOR wall controller / thermostat | — | ⬜ |
 | 9 | `phone` | generic iPhone-style phone, screen slot | — | ⬜ |
