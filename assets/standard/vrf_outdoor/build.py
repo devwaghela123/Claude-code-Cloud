@@ -43,7 +43,7 @@ def _fin_corrugation(mat, period=0.0045, strength=0.2):
 
 _fin_corrugation(FIN)
 COILBK = P("reg_coil_back", S("#6E7377"), rough=0.5, metal=0.3, noise=0.08)
-TUBE = P("reg_coil_tube", S("#B0704A"), rough=0.4, metal=1.0, noise=0.1)
+TUBE = P("reg_coil_tube", S("#9A7B66"), rough=0.45, metal=1.0, noise=0.1)
 LABEL = P("reg_label_silver", S("#C9CCCF"), rough=0.32, metal=0.7, noise=0.03)
 INK = P("reg_label_ink", S("#2A2C2F"), rough=0.5, noise=0.0)
 WARN = P("reg_warn_yellow", S("#F2C230"), rough=0.4, noise=0.02)

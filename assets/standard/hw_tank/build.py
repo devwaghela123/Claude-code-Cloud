@@ -264,8 +264,8 @@ def build(variant, x_off):
                       mat=M["ink_red"] if t >= 90 else M["ink"], parent=root, bev=0)
         tk.rotation_euler = (0, -(a - math.pi / 2), 0)
         if major:
-            tx = text_mesh(f"num{t}", str(t), 0.0062, M["ink"], root, 0.0002)
-            rr = 0.0285; tx.location = (rr * math.cos(a), fy - 0.0004, zg + rr * math.sin(a)); tx.rotation_euler = (math.pi / 2, 0, 0)
+            tx = text_mesh(f"num{t}", str(t), 0.0056, M["ink"], root, 0.0002)
+            rr = 0.0255; tx.location = (rr * math.cos(a), fy - 0.0004, zg + rr * math.sin(a)); tx.rotation_euler = (math.pi / 2, 0, 0)
     # red arc 90..120
     bm = bmesh.new(); n = 16; vs = []
     for i in range(n + 1):
@@ -273,7 +273,7 @@ def build(variant, x_off):
         for rr in (0.0405, 0.0435): vs.append(bm.verts.new((rr * math.cos(a), 0, rr * math.sin(a))))
     for i in range(n): bm.faces.new((vs[2 * i], vs[2 * i + 1], vs[2 * i + 3], vs[2 * i + 2]))
     arc = new_obj("gauge_redzone", bm, M["ink_red"], root); arc.location = (0, fy - 0.0006, zg)
-    for nm, txt, dz, sz in (("gauge_unit", "°C", -0.015, 0.0075), ("gauge_bar", "0-10 bar", -0.024, 0.0045)):
+    for nm, txt, dz, sz in (("gauge_unit", "°C", -0.015, 0.0075), ("gauge_bar", "TEMP", -0.024, 0.0045)):
         t_ = text_mesh(nm, txt, sz, M["ink"], root, 0.0002); t_.location = (0, fy - 0.0004, zg + dz); t_.rotation_euler = (math.pi / 2, 0, 0)
     nd = std.rbox("gauge_needle", (0.0016, 0.0008, 0.036), (0, fy - 0.0025, zg), mat=M["ink_red"], parent=root, bev=0.0003, seg=1)
     a60 = ang(62); nd.location = (0.012 * math.cos(a60), fy - 0.0025, zg + 0.012 * math.sin(a60)); nd.rotation_euler = (0, -(a60 - math.pi / 2), 0)
@@ -326,7 +326,7 @@ def build(variant, x_off):
     ocyl("drain_stem", 0.004, 0.022, pd + dd * 0.058 + Vector((0, 0, 0.026)), (0, 0, 1), M["brass"], root, 16)
     tng = Vector((math.cos(azd), math.sin(azd), 0))
     hdl = std.rbox("drain_handle", (0.075, 0.013, 0.004), (0, 0, 0), mat=M["handle"], parent=root, bev=0.0015, seg=2)
-    hdl.location = pd + dd * 0.058 + Vector((0, 0, 0.038)) + tng * 0.03; hdl.rotation_euler = (0, 0, azd)
+    hdl.location = pd + dd * 0.058 + Vector((0, 0, 0.038)) - tng * 0.03; hdl.rotation_euler = (0, 0, azd)
     std.cyl("drain_nut", 0.006, 0.005, tuple(pd + dd * 0.058 + Vector((0, 0, 0.0415))), mat=M["stainless"], parent=root, verts=6, bev=0.0008)
     tail0 = pd + dd * 0.089
     bent_tube("drain_tail", [tuple(tail0), tuple(tail0 + dd * 0.03), tuple(tail0 + dd * 0.03 - Vector((0, 0, 0.05)))], 0.0085, M["brass"], root, bend=0.018)
