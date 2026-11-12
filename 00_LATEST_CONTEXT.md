@@ -1,5 +1,7 @@
 # LATEST CONTEXT (read this first) — updated 12 Nov 2026
 
+> **Night of 12 Nov: newest hand-off is `docs/AGENT_PROMPT_continue.md`** (98 assets; set_salon fixed with open items; regulation 5b on light; next: finish set_salon → Enrich v3 pre-production).
+
 > **12 Nov, newest direction:** films are still amateur (dull, empty, game camera, unclear pipes and indoor units, flat
 > voice and sound). The bar and the rules are in **`docs/QUALITY_STANDARD.md`**. Recurring objects now come only from
 > **`assets/standard/`** (one AVITOR, tank, indoor units, regular-way kit, pipes, phone), built once and frozen.
