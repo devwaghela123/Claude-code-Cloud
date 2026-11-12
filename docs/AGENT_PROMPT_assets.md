@@ -31,6 +31,8 @@ The asset quality here came from the thinking: research real dimensions first, c
 check the proof, fix. Keep doing exactly that.
 
 ## 3. How to work
+- **STEP 1 is a capability sample.** Before anything else, build ONE asset to show Dev what you can do. Then stop. Dev reviews
+  it and either sets you free on the whole sheet or corrects you. Nothing else gets built before Dev's "go".
 - **Never rebuild or re-check an asset marked ✅ or 🟡 on the sheet** (the AVITOR is done: v2, 12 Nov). No benchmarks,
   no tests, no questions about photos, no reports on things Dev didn't ask for.
 - **Start with ONE new asset: the first ⬜ (pending) row in Tier 1 of `assets/ASSET_SHEET.md`** (today:
