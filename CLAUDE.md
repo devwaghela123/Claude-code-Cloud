@@ -21,6 +21,10 @@
 - Pipes must be exact: every pipe starts and ends on a real port, is supported at least every 1.5 m, never crosses or
   floats, drains fall. Build pipework only through `film/lib/mep.py`; its check must pass before anything renders.
 
+## Product facts (Dev, 12 Nov)
+- Warranty: **"3-year warranty on the outdoor unit."** We do NOT give a comprehensive warranty: never write or say "comprehensive".
+- Range: seven models, **3, 5, 8, 10, 12, 16 and 20 TR** ("3 to 20 TR").
+
 ## Memory: GitHub first
 - Everything that matters goes into the repo, then gets pushed: decisions, rules Dev sets, research findings, plans,
   scripts, and every finished file. Concise, no fluff, no raw jargon dumps.
