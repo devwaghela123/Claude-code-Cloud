@@ -1,0 +1,81 @@
+# Quality standard: where we are landing (Dev, 12 Nov 2026)
+
+Read with `00_LATEST_CONTEXT.md` and `docs/TASTE.md`. This file is the bar for every film from now on.
+
+## What Dev said (his words, kept)
+- "Our videos have gone just 25% better than we had before. Even now nothing is really clear in the video, many objects
+  are not placed properly, it still looks very amateur, there is loads of empty space, the AC indoor units are not clear,
+  we are still looking at this in a 3D strategy game way… we don't want any FPS or any game-like thing, but a proper
+  video."
+- "The pipes are not clear, nothing is very clear, and one thing is constant: dullness. No vibrance, no colours."
+- "We are treating this as a job to finish. It is not. It's a job to be taken very seriously."
+- "The films look very amateur… slow and steady, no-fun videos, like airline safety guides."
+- "**What** we display and say (the thought process) is perfect. **How** it is displayed, how the voice is, how the other
+  visuals and audio are, is not great. They look outlandish and very basic."
+- "They don't have on-ground realism." Enrich v2 shows a salon with 5 hairdressing chairs, 3 hair-wash stations "and a
+  heck ton of empty space". The hair area is blocked by a wall carrying the Enrich board. The pipes above aren't
+  highlighted. The AC indoor units face the other way: "like sitting in a movie theatre facing the projector."
+- "Realism is not only about resolution, it's about the human thing. The design is not thought through before, and we
+  drag the video to look the best possible… the best possible basic version of something pro. We don't want that. We
+  want the **best possible version of PRO**."
+- "Every AVITOR shown in videos is different" → one accurate AVITOR and one standard kit (VRF, AC units, indoor units…)
+  "like a quality standard", reused in every future film.
+
+## The real goal
+A film a CEO watches and believes, because every frame looks like a real place, shot by a real crew. Not a 3D demo.
+The message is already right. The craft has to rise to it.
+
+## Rules (each one comes from a failure above)
+
+### 1. Design before building (pre-production)
+- Every set starts from a **real floor plan** at real density, taken from researched references (a real salon's
+  station count per sq ft, real circulation, a real reception position), never from "enough to fill the shot".
+- Every shot gets a **reference frame** (a photo or still from pro work) before it is built. No reference, no shot.
+- Every shot is written as: **subject, what the viewer must understand, lens, camera height and position, what is
+  dimmed or hidden**.
+
+### 2. On-ground realism (the human thing)
+- Lived-in: products on shelves, towels, tools, cables, a used cup, signage at the right size, people's traces. No
+  showroom emptiness, no floating objects, no clipping.
+- Correct physics and installation: every unit is mounted the way a technician would mount it, faces where it blows,
+  and has its pipes, drain and cable. Cassettes are flush in the false ceiling with the louvres towards the room.
+- Real-world scale, bevelled edges (nothing razor-sharp), real material maps, wear and dirt where hands and water go.
+- Daylight and practical lights motivated by the place (window, signage, downlights), never a flat studio fill indoors.
+
+### 3. Cinematography, not a game camera
+- No god-view or strategy-game overviews except one short establishing beat, and then from a real vantage point
+  (across the street, from a mezzanine).
+- Eye level (1.2–1.7 m) for people places. 35/50/85 mm lenses, shallow depth of field on details, foreground layers.
+- Every camera move is motivated (reveal, follow, push in on the point). Vary the shot sizes: wide → medium → detail.
+- **The subject is never blocked.** If a wall hides it, the shot is wrong, not the wall.
+- **Indoor units are shot from the room, facing their outlet**: the viewer sits where the customer sits.
+
+### 4. Make the point visible
+- When the voice talks about pipes, the pipes are the brightest, most saturated thing in frame (ceiling cut away or
+  ghosted, the rest dimmed), and thick enough to read on a phone.
+- One idea per shot. The thing being talked about fills at least a quarter of the frame height.
+
+### 5. Colour and vibrance
+- A colour script per film: a key palette per sequence (warm salon gold, cool blue for cooling, red for hot water) and
+  saturated accents on a calm base. Not grey-on-beige.
+- Exposure and grade checked on a phone screen. Contrast with real blacks, highlights that roll off. Never dull and
+  never blown out.
+
+### 6. Pace, voice and sound (not an airline safety video)
+- Rhythm: cut on the beat of the voice. Hold a shot only as long as the idea needs (≈ 2–4 s). Energy rises into the
+  reveal.
+- Voice: directed, warm, confident, with emotion and pauses where a human would put them (ElevenLabs v3 emotion tags /
+  per-line takes), never a flat read.
+- Sound: a music bed (licence-cleared or generated), plus room tone, and Foley for doors, water, fans and the click of
+  the app. Mix and master to −14/−16 LUFS.
+
+### 7. Standard assets (one source of truth)
+- Every recurring object comes from `assets/standard/`, never rebuilt per film. The AVITOR, tank, indoor units,
+  regular-way kit, pipes and phone are each built once, checked, approved by Dev, then frozen. Changes bump the
+  version.
+- Each asset has a spec sheet (real dimensions, source, triangle count, materials) and a studio proof render.
+
+### 8. Process
+Research → floor plan and shot list with references → inspection (`docs/INSPECTION.md`, now including §1–6) → proof
+frames at final quality → Dev greenlight → render → watch end to end on a phone → fix → deliver.
+"Best possible version of pro", not "best possible basic version".

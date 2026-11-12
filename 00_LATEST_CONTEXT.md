@@ -1,5 +1,9 @@
 # LATEST CONTEXT (read this first) — updated 12 Nov 2026
 
+> **12 Nov, newest direction:** films are still amateur (dull, empty, game camera, unclear pipes and indoor units, flat
+> voice and sound). The bar and the rules are in **`docs/QUALITY_STANDARD.md`**. Recurring objects now come only from
+> **`assets/standard/`** (one AVITOR, tank, indoor units, regular-way kit, pipes, phone), built once and frozen.
+
 This is the newest picture of the AVITOR film work: what we did 10–12 Nov, how Dev and Claude work now, what we dropped,
 what we adopted, and every mistake and its fix. It sits on top of `HANDOFF.md`, `CLAUDE.md`, `docs/TASTE.md` and
 `docs/DECISIONS.md`. Where they disagree, this file and `CLAUDE.md` win. Facts are in `docs/MACHINE.md`.
