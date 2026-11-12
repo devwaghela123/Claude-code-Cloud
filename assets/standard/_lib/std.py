@@ -289,8 +289,23 @@ def proof(out_jpg, roots, views=((-35, 12), (0, 6), (145, 14)), res=720, samples
     for o in temp:
         if o and o.name in bpy.data.objects: bpy.data.objects.remove(o, do_unlink=True)
 
+def check_pivots(roots, tol=0.05):
+    """Pivot rule (12 Nov): every variant root must sit inside its own footprint (xy), with no parent. A root left at
+    the origin while its parts were built at an x-offset made sets place furniture up to 7.3 m off and spin it about
+    the wrong point (backwash units merged into walls, chairs facing away). Fails the build."""
+    bad = []
+    for r in roots:
+        lo, hi = bbox([r]); t = r.matrix_world.translation
+        if r.parent is not None: bad.append(f"{r.name}: root has a parent")
+        if not (lo.x - tol <= t.x <= hi.x + tol and lo.y - tol <= t.y <= hi.y + tol):
+            bad.append(f"{r.name}: root at ({t.x:.2f}, {t.y:.2f}) outside footprint x {lo.x:.2f}..{hi.x:.2f}, y {lo.y:.2f}..{hi.y:.2f}")
+    if bad:
+        raise SystemExit("PIVOT CHECK FAILED (move the root under the object, lay variants out by moving roots):\n  " + "\n  ".join(bad))
+    print(f"PIVOT CHECK: {len(roots)} root(s) OK")
+
 def finish(asset_id, roots, here, proof_views=None, glb=True, blend=True, do_proof=True, **kw):
     """Save <id>.blend + <id>.glb, render proof.jpg, print and return stats."""
+    check_pivots(roots)
     lo, hi = bbox(roots); dims = hi - lo; tris = tri_count(roots)
     print(f"STD {asset_id}: dims {dims.x:.3f} x {dims.y:.3f} x {dims.z:.3f} m, tris {tris}")
     if glb: export_glb(os.path.join(here, asset_id + ".glb"), roots)
@@ -299,3 +314,43 @@ def finish(asset_id, roots, here, proof_views=None, glb=True, blend=True, do_pro
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(here, asset_id + ".blend"), compress=True)
     if do_proof: proof(os.path.join(here, "proof.jpg"), roots, **({"views": proof_views} if proof_views else {}), **kw)
     return dict(dims=tuple(round(d, 4) for d in dims), tris=tris)
+
+
+# ---------------------------------------------------------------- the ONE way sets and films load standard assets
+# (12 Nov) Library objects in an excluded collection are never evaluated: their matrix_world reads identity. A loader
+# that trusted it shifted instances up to 7.3 m and pivoted them about the wrong point (furniture reversed, the wash
+# bay merged into a wall). Every set and film uses load_variant / place / world_of; never a hand-rolled loader.
+def world_of(o):
+    """True world matrix from the parent chain (never o.matrix_world on unevaluated library objects)."""
+    M = o.matrix_basis.copy()
+    while o.parent is not None:
+        M = o.parent.matrix_basis @ o.matrix_parent_inverse @ M; o = o.parent
+    return M
+
+def load_variant(blend_path, root_name, coll_name, scene=None):
+    """Append one variant (its root and descendants) into a library collection excluded from the view layer, pivoted
+    on the root's real placement (matrix_basis). Returns the collection, ready for place()."""
+    scene = scene or bpy.context.scene
+    with bpy.data.libraries.load(blend_path, link=False) as (src, dst):
+        dst.objects = list(src.objects)
+    root_ob = next((o for o in dst.objects if o and o.name == root_name), None)
+    if root_ob is None:
+        raise KeyError(f"{root_name} not in {blend_path}")
+    keep = set(); stack = [root_ob]
+    while stack:
+        o = stack.pop(); keep.add(o); stack.extend(o.children)
+    coll = bpy.data.collections.new(coll_name); scene.collection.children.link(coll)
+    for lc in bpy.context.view_layer.layer_collection.children:
+        if lc.collection is coll: lc.exclude = True
+    for o in keep: coll.objects.link(o)
+    for o in dst.objects:
+        if o and o not in keep: bpy.data.objects.remove(o, do_unlink=True)
+    coll.instance_offset = root_ob.matrix_basis.translation.copy()
+    return coll
+
+def place(coll, name, loc, rot_z=0.0, parent_coll=None):
+    """Instance a loaded variant. Its front (-Y) turns with rot_z: point it at what it serves."""
+    inst = bpy.data.objects.new(name, None); inst.instance_type = "COLLECTION"; inst.instance_collection = coll
+    inst.location = loc; inst.rotation_euler = (0, 0, rot_z)
+    (parent_coll or bpy.context.scene.collection).objects.link(inst)
+    return inst

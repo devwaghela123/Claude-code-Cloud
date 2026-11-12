@@ -189,3 +189,17 @@ Each line is a mistake the film made. Inspection fails a shot that repeats one.
   `matrix_world` on library objects in an excluded collection: Blender never evaluates them, so it reads (0, 0, 0).
   That bug put the sofa 7.3 m and the backwash units 1.3 m from where they were placed.
 - A top-down plan render is checked by eye with every set proof.
+
+## Never again: reversed or merged assets (Dev, 12 Nov). Root cause and the fix that prevents it
+**Cause:** the assets were right. The set's loader trusted `matrix_world` on library objects, which Blender never
+evaluates, so it reads (0, 0, 0). Instances landed up to 7.3 m from where they were placed and rotated about the
+wrong point: chairs facing away, the wash bay merged into the wall.
+**Prevention (all mandatory):**
+1. **One loader.** Sets and films load standard assets only through `assets/standard/_lib/std.py`:
+   `load_variant()`, `place()` and `world_of()`. No hand-rolled loaders, and never `matrix_world` on library objects.
+2. **Asset pivot check.** `std.finish()` runs `check_pivots()`: every variant root sits under its own object, with no
+   parent. Variants are laid out by moving their roots, never their parts. A failing asset doesn't build.
+3. **Set layout check** (`layout_check`): every placed asset's front (−Y) faces what it serves; no asset more than
+   3 cm inside a wall or more than 8 cm inside another asset. A failing set doesn't build.
+4. **Plan view:** a top-down render of every set goes with its proof, checked by eye.
+5. **Props:** dropped onto real surfaces by raycast, never at a guessed height.

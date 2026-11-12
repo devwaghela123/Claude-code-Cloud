@@ -46,6 +46,10 @@ Build: `cd /tmp && /home/user/bpyenv/bin/python /home/user/Claude-code-Cloud/ass
 - **Materials:** from `std.M(key)` (one palette across the kit). Add a key to `_lib/std.py` LIB when one is
   missing.
 
+- **Pivot rule (12 Nov):** each variant root sits under its own object, unparented. Lay variants out by moving roots,
+  never parts. `std.finish()` enforces it (`check_pivots`). Sets load assets only via `std.load_variant()` +
+  `std.place()`; `docs/QUALITY_STANDARD.md` explains why (reversed / merged furniture).
+
 ## QA before an asset is "approved"
 1. Dimensions match SPEC.md sources (±5 mm).
 2. Proof render checked at 100%: edges catch light, no black or blown-out areas, nothing floating, logos crisp.
