@@ -1,3 +1,4 @@
+# {"vo_only": true} in a job: voice only, no build, no Modal.
 # Set proofs on Modal (projetx only): build a ready set on the runner, render its 5 named cameras (frames 1-5, bound by
 # markers) on one L40S with a spend guard, run the rule-5b light check, push the frames. Push render/sets/*.json:
 #   {"name": "salon_v2_p1", "set": "set_salon", "res": "1280x720", "samples": 128, "budget_usd": 0.5}
@@ -42,7 +43,7 @@ jobs:
         run: |
           J=$(git diff --name-only HEAD~1 HEAD -- 'render/sets/*.json' | head -1)
           echo "job=$J" >> "$GITHUB_OUTPUT"; [ -n "$J" ] || exit 0
-          for k in name set res samples budget_usd builder frames gpus chunk; do echo "$(echo $k | tr a-z A-Z)=$(python -c "import json;print(json.load(open('$J')).get('$k',''))")" >> "$GITHUB_ENV"; done
+          for k in name set res samples budget_usd builder frames gpus chunk vo_only; do echo "$(echo $k | tr a-z A-Z)=$(python -c "import json;print(json.load(open('$J')).get('$k',''))")" >> "$GITHUB_ENV"; done
       - name: Add the builder's REQUIRES to the checkout
         if: steps.pick.outputs.job != ''
         run: |
@@ -60,7 +61,7 @@ jobs:
           mkdir -p render/results/f05v3/$NAME/vo
           python film/tools/film02_vo.py "$J" render/results/f05v3/$NAME/vo 2>&1 | tail -12
       - name: Build the set and upload it
-        if: steps.pick.outputs.job != ''
+        if: steps.pick.outputs.job != '' && env.VO_ONLY != 'True'
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
           pip install -q bpy==5.2.2 modal numpy pillow
@@ -69,7 +70,7 @@ jobs:
           modal volume create avitor-scenes 2>/dev/null || true
           modal volume put --force avitor-scenes /tmp/$SET.blend /$NAME.blend
       - name: Render the 5 cameras on one L40S (spend guard)
-        if: steps.pick.outputs.job != ''
+        if: steps.pick.outputs.job != '' && env.VO_ONLY != 'True'
         run: |
           python -c "import json,os;json.dump([{'blend':os.environ['NAME']+'.blend','frames':os.environ.get('FRAMES') or '1-5','outdir':'/tmp/frames'}],open('/tmp/jobs.json','w'))"
           MAX_GPUS=${GPUS:-1} BUDGET_USD=$BUDGET_USD modal run film/tools/modal_batch.py --jobs /tmp/jobs.json --samples $SAMPLES --chunk ${CHUNK:-5} 2>&1 | grep -vE "^\s*$" | tail -25
