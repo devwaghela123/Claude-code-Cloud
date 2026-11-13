@@ -3,6 +3,7 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-12
+- Standard Kit: Tier 5 batch (`#119 asm_ceiling_xray`, `#120 asm_bathroom_hot`, `#133 fx_thermal`, `#137 dress_spa`) built, pivot-checked, proof-rendered and verified on local CPU (Claude).
 - Standard Kit: Tier 4 fully completed (#69–#94: Homes, Hospital/Office, Exterior packs), each with 3 variants, SPEC.md and proof. Tier 5 started: `set_salon` sample (collection-instanced from the kit, 5 cameras, ~57 s/view at 720p on local CPU), `asm_avitor_yard`, `fx_waterflow`, `dress_salon` (Claude + Teamwork).
 - Standard Kit: Tier 4 Factory Pack (Film 04) completed in full with 12 production assets (`#57 process_vessel` to `#68 packing_bench`), each with >= 3 distinct variants, realistic industrial PBR materials, real engineering dimensions, verified <= 80k tris, compressed .blend (<210 KB) and binary .glb (<1.1 MB), and master contact sheet rendered at `assets/standard/FACTORY_contact_sheet.jpg` (Claude + Teamwork).
 - Standard Kit: Tier 4 Salon Pack Batch 4 completed with 3 production assets (`#41 shower_set`, `#42 vanity_basin`, `#43 jacuzzi`), each with >= 3 distinct variants, real dimensions, and Cycles proofs under zero-collision isolation (Claude).

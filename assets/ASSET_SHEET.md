@@ -159,6 +159,10 @@ No humans (`docs/TASTE.md`), so no people assets.
 |---|---|---|
 | 95 | `set_salon` | ✅ (SPEC.md, proof.jpg) — sample set, awaiting Dev's "go" |
 | 116 | `asm_avitor_yard` | ✅ (SPEC.md, proof.jpg) |
+| 119 | `asm_ceiling_xray` | ✅ (SPEC.md, proof.jpg) |
+| 120 | `asm_bathroom_hot` | ✅ (SPEC.md, proof.jpg) |
 | 132 | `fx_waterflow` | ✅ (SPEC.md, proof.jpg) |
+| 133 | `fx_thermal` | ✅ (SPEC.md, proof.jpg) |
 | 136 | `dress_salon` | ✅ (SPEC.md, proof.jpg) |
+| 137 | `dress_spa` | ✅ (SPEC.md, proof.jpg) |
 Remaining Tier 5 rows: ⬜ (build.py drafts exist for most; not yet rendered/verified).
