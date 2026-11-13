@@ -1,0 +1,2 @@
+{"name": "f05v3_teaser_a", "set": "set_salon", "builder": "film/f05v3/teaser_build.py", "res": "1280x720", "samples": 16,
+ "frames": "1-666", "gpus": 6, "chunk": 20, "budget_usd": 1.8}
