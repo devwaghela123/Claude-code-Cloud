@@ -158,6 +158,10 @@ No humans (`docs/TASTE.md`), so no people assets.
 | # | id | status |
 |---|---|---|
 | 95 | `set_salon` | ✅ (SPEC.md, proof.jpg) — sample set, awaiting Dev's "go" |
+| 96 | `set_spa` | ✅ (SPEC.md, proof.jpg) |
+| 97 | `set_gym` | ✅ (SPEC.md, proof.jpg) |
+| 99 | `set_hotel_lobby` | ✅ (SPEC.md, proof.jpg) |
+| 100 | `set_restaurant` | ✅ (SPEC.md, proof.jpg) |
 | 116 | `asm_avitor_yard` | ✅ (SPEC.md, proof.jpg) |
 | 118 | `asm_avitor_bank` | ✅ (SPEC.md, proof.jpg) |
 | 119 | `asm_ceiling_xray` | ✅ (SPEC.md, proof.jpg) |
