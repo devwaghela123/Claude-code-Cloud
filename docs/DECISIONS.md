@@ -2,6 +2,9 @@
 
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
+## 2026-11-13
+- Standard Kit: Tier 5 batch (`#118 asm_avitor_bank`, `#121 asm_regular_vrf`, `#124 asm_boiler_room`, `#125 asm_chiller_yard`, `#138 dress_kitchen`) built, pivot-checked, proof-rendered, and verified on local CPU (Claude).
+
 ## 2026-11-12
 - Standard Kit: Tier 5 batch (`#119 asm_ceiling_xray`, `#120 asm_bathroom_hot`, `#133 fx_thermal`, `#137 dress_spa`) built, pivot-checked, proof-rendered and verified on local CPU (Claude).
 - Standard Kit: Tier 4 fully completed (#69–#94: Homes, Hospital/Office, Exterior packs), each with 3 variants, SPEC.md and proof. Tier 5 started: `set_salon` sample (collection-instanced from the kit, 5 cameras, ~57 s/view at 720p on local CPU), `asm_avitor_yard`, `fx_waterflow`, `dress_salon` (Claude + Teamwork).
