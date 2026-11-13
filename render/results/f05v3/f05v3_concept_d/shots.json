@@ -1,0 +1,79 @@
+[
+ {
+  "name": "d1_street",
+  "kind": "motion",
+  "start": 1,
+  "end": 96,
+  "ev": -0.6
+ },
+ {
+  "name": "d2_rackfocus",
+  "kind": "motion",
+  "start": 97,
+  "end": 246,
+  "ev": -0.05
+ },
+ {
+  "name": "d3_wash",
+  "kind": "motion",
+  "start": 247,
+  "end": 366,
+  "ev": -0.2
+ },
+ {
+  "name": "d4_door",
+  "kind": "motion",
+  "start": 367,
+  "end": 486,
+  "ev": 0.0
+ },
+ {
+  "name": "d5_alley",
+  "kind": "motion",
+  "start": 487,
+  "end": 576,
+  "ev": -1.0
+ },
+ {
+  "name": "d6_yard_push",
+  "kind": "motion",
+  "start": 577,
+  "end": 741,
+  "ev": -0.55
+ },
+ {
+  "name": "d7_pullback",
+  "kind": "motion",
+  "start": 742,
+  "end": 861,
+  "ev": 0.0
+ },
+ {
+  "name": "x1_mirror",
+  "kind": "still",
+  "start": 862,
+  "end": 862,
+  "ev": -0.1
+ },
+ {
+  "name": "x2_coolair",
+  "kind": "still",
+  "start": 863,
+  "end": 863,
+  "ev": -0.1
+ },
+ {
+  "name": "x3_towels",
+  "kind": "still",
+  "start": 864,
+  "end": 864,
+  "ev": -0.2
+ },
+ {
+  "name": "x4_avitor_hero",
+  "kind": "still",
+  "start": 865,
+  "end": 865,
+  "ev": -0.55
+ }
+]
