@@ -249,3 +249,17 @@ cost **$0.36 = $2.01 per 1,000 frames** (v3's world).
 Before the full render: one v4 calibration (~$0.40) → quote within ±10%. projetx has **$2.02** of this month's free
 credit left; everything above it bills Dev's card. Modal sells no prepaid credit that we can find, and budgets/spend
 limits are set only in the dashboard (Usage & Billing), so an agent can't add the $10.
+
+**Budget cut (Dev, 13 Nov): 720p, about $10 in total, nothing reused from earlier renders.**
+Test: the 180 calibration frames scaled to 720p, every second frame dropped, rebuilt with motion interpolation
+(ffmpeg `minterpolate`, MCI) and compared with the real frames: PSNR 38–45 dB; at the worst spots the difference
+is hard to see at 2× (`img/05_enrich_v4_interp_test.png`). So: **render at 30 fps, interpolate to 60**; render
+natively at 60 only the shots interpolation can't handle (running water, fast moves).
+| Option (720p, 64 spp) | Rendered frames | Est. cost incl. ~$1 tests |
+|---|---|---|
+| Native 60 fps, ~3:20 | 12,000 | $16–20 |
+| **30 → 60 interpolated, ~3:00, water shots native** | **~6,000** | **$8.5–10.5** |
+| same, ~2:30 | ~5,000 | $7.5–9 |
+720p rate estimated at ~$1.0/1,000 frames (pixels ×0.44 of the measured 1080p $2.01, plus fixed start-up), ×1.3–1.6
+for the v4 set. The v4 calibration (~$0.20) makes it exact before the full render; the job's spend guard stops at
+Dev's cap.

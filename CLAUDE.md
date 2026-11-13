@@ -51,6 +51,8 @@
   `avitor_5tr_open.glb`). Never rebuild or restyle the machine in a film script, and never use old builds (rule 7b).
 - Current plan: `docs/films/05_enrich_v4_PLAN.md`.
 
+- **Every film is rendered fresh (Dev, 13 Nov):** never reuse clips or frames from earlier renders in a new film. Test frames are for measuring only.
+
 ## Memory: GitHub first
 - Everything that matters goes into the repo, then gets pushed: decisions, rules Dev sets, research findings, plans,
   scripts, and every finished file. Concise, no fluff, no raw jargon dumps.
