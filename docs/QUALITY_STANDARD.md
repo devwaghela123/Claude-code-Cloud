@@ -114,6 +114,16 @@ lighting model**: one shared preset, nothing heavy.
 
   A frame that fails is relit, not shipped.
 
+### 5c. No solid colours (Dev, 13 Nov)
+- **No large area of one flat colour.** Every surface carries real texture and variation:
+  - painted walls with roller texture, tone shifts and soft dirt;
+  - floors with grain or veining and varied reflections;
+  - metal with micro-roughness and edge wear.
+- **Brand colours appear as materials** that react to light, never as flat fills. Light makes gradients across every
+  wall.
+- **Graphics:** no flat colour panels behind type; chapter cards use a gradient or a blurred frame.
+- **Check:** no area > ~5% of the frame with a pixel spread under ~2 grey levels.
+
 ### 6. Pace, voice and sound (not an airline safety video)
 - Rhythm: cut on the beat of the voice. Hold a shot only as long as the idea needs (≈ 2–4 s). Energy rises into the
   reveal.
