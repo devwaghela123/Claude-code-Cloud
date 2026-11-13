@@ -478,11 +478,18 @@ def cabinet(root, M, W, D, H, variant, FX, RG):
         for z in (uz0 + 0.016, uz1 - 0.016):
             screw("screw_panel", (x, yf, z), (0, -1, 0), M, root)
     fan_assembly(root, M, yf, FX, FZ, RG)
-    # wordmark: top right of the plain part of the front (subtle, 15 % of the width)
-    wmw = 0.15 * W / 0.99
-    wordmark("wordmark_AVITOR", wmw, (fx1 - 0.07 - wmw / 2, yf - 0.0001, uz1 - 0.085), (PI / 2, 0, 0), M, root)
+    # BRANDING (Dev, 13 Nov: "the machine doesn't have the AVITOR logo, no branding"): the full-colour wordmark
+    # (black letters + red/blue bar + SMART HYDRONIC SYSTEM, from materials/08_brand) as a printed decal.
+    # Small mark top right of the fan panel; the big one centred on the lower front door (closed unit).
+    WM = os.path.join(os.path.dirname(__file__), "tex", "avitor_wordmark_color.png"); WM_AR = 501 / 2048
+    wms = 0.24 * W
+    std.image_plane("brand_wordmark_small", WM, wms, wms * WM_AR, (fx1 - 0.06 - wms / 2, yf - 0.0006, uz1 - 0.075),
+                    parent=root, rot=(PI / 2, 0, 0))
     if not openv:
         front_back("panel_front_lower", yf, 1, pz0, pz1)
+        wmb = 0.56 * W
+        std.image_plane("brand_wordmark_front", WM, wmb, wmb * WM_AR, (0.0, yf - 0.0006, pz0 + 0.52 * (pz1 - pz0)),
+                        parent=root, rot=(PI / 2, 0, 0))
         # Quarter-turn coin latches on lower service door
         for lx in (-0.25, 0.25):
             lathe(f"front_latch_bezel_{lx}", [[(0.012, 0.0), (0.016, 0.0), (0.0165, 0.002), (0.012, 0.002)]],

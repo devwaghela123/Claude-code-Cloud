@@ -82,3 +82,11 @@ All ports are empties parented to the root, with local -Z pointing along the pip
 - **Pumps:** `avitor_pump_casing` (#3E4A57) & `steel_brushed`.
 - **Insulated Jackets:** `jacket_blue` (Chilled water) & `jacket_red` (Hot water).
 - **Base Skid:** `galvanized` hot-dip spangle metal.
+
+## v3 branding (13 Nov, Dev: "the machine doesn't have the AVITOR logo, no branding")
+- The old 3D wordmark was single-colour dark grey at 15% of the width, so it disappeared on screen.
+- It's replaced by the **full-colour wordmark decal** from `materials/08_brand/logos_black/AVITOR-wordmark-R-black.svg`
+  (black letters, red/blue bar, SMART HYDRONIC SYSTEM, ®), rendered to `tex/avitor_wordmark_color.png`:
+  - **large, 56% of the width, centred on the lower front door** (closed variants);
+  - small, 24% of the width, at the top right of the fan panel (all variants).
+- No delta symbol.
