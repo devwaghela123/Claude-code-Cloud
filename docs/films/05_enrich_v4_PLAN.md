@@ -263,3 +263,9 @@ natively at 60 only the shots interpolation can't handle (running water, fast mo
 720p rate estimated at ~$1.0/1,000 frames (pixels ×0.44 of the measured 1080p $2.01, plus fixed start-up), ×1.3–1.6
 for the v4 set. The v4 calibration (~$0.20) makes it exact before the full render; the job's spend guard stops at
 Dev's cap.
+
+**30 s sample (13 Nov, rendered): `film/out/drafts/f05v4_sample_720p60.mp4`.** Fresh v4 salon (`film/f05v4/salon_build.py`,
+checks: MEP 0 problems, layout 0, semantic 0, subject in frame), 900 frames at 720p/30 fps, 48 spp, 5 L40S on projetx:
+**$0.53 = $0.59 per 1,000 frames** (Modal billing). Edit (`film/f05v4/edit_sample.py`): 30 → 60 fps per shot, type
+without boxes, tracked tag every frame at sub-pixel, glare + grain. At this rate a ~3:00 film is about **$3.5**
+(30 → 60) or **$6.5** (native 60): my earlier $8.5–10.5 overestimated the v4 scene weight.

@@ -9,6 +9,7 @@ import os
 import subprocess
 import sys
 import wave
+from multiprocessing import Pool
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -57,9 +58,9 @@ def fade(t, t0, t1, ramp=0.45):
 # ---------------------------------------------------------------- the information on each shot (one idea at a time)
 def g_aisle(t, dur, im):
     lay = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(lay)
-    a = fade(t, 0.9, dur - 0.2); rise = (1 - ease((t - 0.9) / 0.6)) * 10
+    a = fade(t, 0.6, 4.0); rise = (1 - ease((t - 0.6) / 0.6)) * 10       # gone before a ceiling unit slides under it
     text(d, (84, 92 + rise), "Cool air.", font(BIG, 72), a, -1)
-    a2 = fade(t, 1.6, dur - 0.2); rise2 = (1 - ease((t - 1.6) / 0.6)) * 10
+    a2 = fade(t, 1.2, 4.0); rise2 = (1 - ease((t - 1.2) / 0.6)) * 10
     text(d, (84, 170 + rise2), "Hot water.", font(BIG, 72), a2, -1)
     return Image.alpha_composite(im, layer_with_shadow(lay, 14, 0.5))
 
@@ -78,11 +79,11 @@ def g_stations(t, dur, im):
     return Image.alpha_composite(im, layer_with_shadow(lay, 8, 0.45))
 
 
-def pinned_tag(im, p, a, big, small, side=1):
+def pinned_tag(im, p, a, big, small, side=1, dx=70, dy=-70):
     """A small dot on the object + a thin leader + two lines of type, drawn at 4x and reduced: sub-pixel exact."""
-    S = 4; x, y = p; ox, oy = int(x) - 40, int(y) - 140; fx, fy = x - ox, y - oy
-    tile = Image.new("RGBA", (420 * S, 200 * S)); d = ImageDraw.Draw(tile)
-    cx, cy = fx * S, fy * S; ex, ey = cx + side * 70 * S, cy - 70 * S
+    S = 4; x, y = p; ox, oy = int(x) - 420, int(y) - 110; fx, fy = x - ox, y - oy
+    tile = Image.new("RGBA", (840 * S, 300 * S)); d = ImageDraw.Draw(tile)
+    cx, cy = fx * S, fy * S; ex, ey = cx + side * dx * S, cy + dy * S
     d.ellipse([cx - 5 * S, cy - 5 * S, cx + 5 * S, cy + 5 * S], fill=(*INK, int(255 * a)))
     d.ellipse([cx - 11 * S, cy - 11 * S, cx + 11 * S, cy + 11 * S], outline=(*INK, int(150 * a)), width=S)
     d.line([(cx, cy), (ex, ey), (ex + side * 26 * S, ey)], fill=(*INK, int(230 * a)), width=2 * S)
@@ -90,8 +91,8 @@ def pinned_tag(im, p, a, big, small, side=1):
     tx = ex + side * 36 * S if side > 0 else ex - 36 * S - fb.getlength(big)
     d.text((tx, ey - 40 * S), big, font=fb, fill=(*INK, int(255 * a)))
     d.text((tx + 2 * S, ey + 14 * S), small, font=fs, fill=(*INK, int(235 * a)))
-    tile = tile.resize((420, 200), Image.LANCZOS)
-    lay = Image.new("RGBA", (W, H)); lay.alpha_composite(tile, (max(0, ox), max(0, oy)) if ox >= 0 and oy >= 0 else (0, 0))
+    tile = tile.resize((840, 300), Image.LANCZOS)
+    lay = Image.new("RGBA", (W + 1680, H + 600)); lay.alpha_composite(tile, (ox + 840, oy + 300)); lay = lay.crop((840, 300, 840 + W, 300 + H))
     return Image.alpha_composite(im, layer_with_shadow(lay, 6, 0.5))
 
 
@@ -103,7 +104,7 @@ def pin_at(name, obj, t):
 
 def g_cassette(t, dur, im):
     a = fade(t, 0.8, dur - 0.2)
-    return pinned_tag(im, pin_at("cassette", "Inst_Cassette_4", t), a, "16 °C", "cool air", side=-1)
+    return pinned_tag(im, pin_at("cassette", "Inst_Cassette_4", t), a, "16 °C", "cool air", side=-1, dx=150, dy=125)
 
 
 def g_wash(t, dur, im):
@@ -117,9 +118,9 @@ def g_wash(t, dur, im):
 def g_avitor(t, dur, im):
     lay = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(lay)
     a = fade(t, 1.0, dur + 1.0); rise = (1 - ease((t - 1.0) / 0.7)) * 10
-    text(d, (W - 84 - font(BIG, 72).getlength("One machine."), 92 + rise), "One machine.", font(BIG, 72), a, -1)
-    k = "AVITOR  ·  COOLS THE SALON, HEATS ITS WATER"; fk = font(KICK, 16)
-    text(d, (W - 84 - fk.getlength(k) - 2.0 * len(k), 182 + rise), k, fk, fade(t, 1.8, dur + 1.0), 2.0)
+    fb = font(BIG, 64); text(d, (W - 84 - fb.getlength("One machine.") + 0.0, 46 + rise), "One machine.", fb, a, -1)
+    k = "COOLS THE SALON  ·  HEATS ITS WATER"; fk = font(KICK, 16)
+    text(d, (W - 84 - fk.getlength(k) - 1.8 * (len(k) - 1), 124 + rise), k, fk, fade(t, 1.8, dur + 1.0), 1.8)
     return Image.alpha_composite(im, layer_with_shadow(lay, 14, 0.5))
 
 
@@ -134,6 +135,14 @@ def glare(im, mix=0.06):
     return Image.fromarray((np.clip(a + b * mix * 4, 0, 1) * 255).astype(np.uint8)).convert("RGBA")
 
 
+def frame(job):
+    name, i, p, dur = job; t = i / FPS; im = glare(Image.open(p))
+    im = GFX[name](t, dur, im)
+    if name == ORDER[-1]:                              # a soft fade to black on the last half second
+        k = 1 - ease((t - (dur - 0.6)) / 0.6); im = Image.fromarray((np.asarray(im.convert("RGB"), np.float32) * k).astype(np.uint8))
+    im.convert("RGB").save(p)
+
+
 if __name__ == "__main__":
     total = 0
     for name in ORDER:                                    # 30 -> 60 fps inside each shot, then grade + type per frame
@@ -141,12 +150,8 @@ if __name__ == "__main__":
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vf",
                         "minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1", f"{fr}/f%05d.png"], check=True)
         files = sorted(glob.glob(f"{fr}/f*.png")); dur = len(files) / FPS
-        for i, p in enumerate(files):
-            t = i / FPS; im = glare(Image.open(p))
-            im = GFX[name](t, dur, im)
-            if name == ORDER[-1]:                          # a soft fade to black on the last half second
-                k = 1 - ease((t - (dur - 0.6)) / 0.6); im = Image.fromarray((np.asarray(im.convert("RGB"), np.float32) * k).astype(np.uint8))
-            im.convert("RGB").save(p)
+        with Pool(int(os.environ.get("WORKERS", "4"))) as pool:
+            pool.map(frame, [(name, i, p, dur) for i, p in enumerate(files)], chunksize=8)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "60", "-i", f"{fr}/f%05d.png", "-vf", "noise=alls=2:allf=t+u",
                         "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", f"{TMP}/{name}.mp4"], check=True)
         SH[name]["dur"] = dur; total += dur; print(name, f"{dur:.2f} s")
