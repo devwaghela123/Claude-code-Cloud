@@ -262,6 +262,9 @@ def layout_check(sc):
     for i, a in enumerate(big):
         for b in big[i + 1:]:
             ox, oy, oz = overlap(boxes[a], boxes[b])
+            A_, B_ = boxes[a], boxes[b]
+            inside = lambda p, q: p[0].x >= q[0].x - 0.01 and p[1].x <= q[1].x + 0.01 and p[0].y >= q[0].y - 0.01 and p[1].y <= q[1].y + 0.01
+            if inside(A_, B_) or inside(B_, A_): continue          # contents inside a building (vessel in a shed) is not a clash
             if min(ox, oy, oz) > 0.08: issues.append(f"CLIP {a} x {b}: {min(ox, oy):.2f} m")
     print(f"LAYOUT CHECK: {len(insts)} instances, {len(issues)} issue(s)")
     for s in issues: print("  " + s)

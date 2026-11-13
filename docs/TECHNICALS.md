@@ -110,6 +110,9 @@ A Tier 5/6 asset is film-ready only after its proof is checked at film distance 
 | `styling_station` minimalist | wall only | origin at the back plane, blank back |
 | `styling_station` industrial | island | double-sided |
 | `split_outdoor` | wall-mounted | origin at the bracket centre; z ≥ 0.45 m |
+| `asm_avitor_bank` | **banned in films** | carries an old, non-standard AVITOR (fan right); roots lack the `STD_<id>__` prefix |
+| `asm_regular_vrf`, VRF modules | lift 5 cm | feet sit 5 cm below the origin |
+| metaphor vignettes | shoot tight | catalogue objects on a void read cheap: macro crops (50–85 mm) + the film's grade |
 
 ## 11. Review checklist before any Modal job (copy into the job's commit message)
 1. Builder `REQUIRES` complete; preflight passed locally. 2. layout / semantic / shot checks: 0 issues.

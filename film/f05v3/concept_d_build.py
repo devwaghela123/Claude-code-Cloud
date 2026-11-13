@@ -151,97 +151,99 @@ B.instance_collection(D, util, "Inst_Yard_Utility", (2.2, 9.0, 0.0), rot_z=-math
 fg = V2.load_lib(B, "potted_plant_01")
 B.instance_collection(D, fg, "Inst_RackFocus_Plant", (-3.30, -3.80, 0.0))   # frames the right edge, never covers the subject
 
-# ---------------------------------------------------------------- shot table (data). path(t) -> (camera, target); subject: framed + unobstructed
-def L3(a, b, t): return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
-SHOTS = [  # name, frames, lens, path, exposure, dof (fstop, focus(t)) or None, subject, (min, max) frame-height fraction, kind, xray
-    ("d1_street", 96, 35, lambda t: (L3((1.2, -17.5, 1.6), (1.0, -15.3, 1.6), t), (0.8, -5.6, 2.7)), -0.6, None, "Ext_Enrich_Logo", (0.04, 0.25), "motion", False),
-    ("d2_dolly", 150, 85, lambda t: (L3((-4.15, -3.35, 1.25), (-4.15, -2.65, 1.25), t), L3((1.6, -2.0, 1.2), (1.6, -1.3, 1.2), t)), 1.2,
-     (2.0, lambda t: 5.8), "Inst_Station_Island_2", (0.25, 0.90), "motion", False),
-    ("d3_wash", 120, 50, lambda t: (L3((3.55, 2.35, 1.15), (4.0, 3.25, 1.10), t), (4.8, 5.0, 0.95)), -0.2, (2.8, lambda t: 2.6 - 0.9 * t), "Inst_Backwash_2", (0.25, 0.80), "motion", False),
-    ("d4_door", 120, 35, lambda t: (L3((-3.0, -0.6, 1.5), (-3.0, 0.45, 1.5), t), (-3.0, 1.56, 1.2)), 0.4, None, "Door_Staff", (0.40, 1.10), "motion", False),
-    ("d5_alley", 90, 35, lambda t: (L3((55.3, -3.35, 1.35), (55.9, -3.25, 1.35), t), (61.5, -0.6, 2.7)), -0.3, None, "Inst_Alley_Split_11", (0.03, 0.35), "motion", False),
-    ("d6_yard_push", 165, 50, lambda t: (L3((-3.4, 17.0, 1.45), (-3.5, 15.6, 1.4), t), (-3.5, 7.3, 1.0)), -0.55, None, "Inst_AVITOR_8TR_1", (0.25, 0.60), "motion", False),   # push: establishing -> hero
-    ("d7_pullback_open", 120, 35, lambda t: (L3((-1.2, -2.6, 1.6), (-1.6, -4.6, 1.6), t), (4.5, 1.5, 1.9)), 0.85, None, None, None, "motion", True),
-    ("x1_mirror", 1, 50, lambda t: ((5.3, -2.4, 1.45), (6.85, -1.4, 1.35)), 0.7, None, "Inst_Station_East_2", (0.30, 1.10), "still", False),
-    ("x2_cassette", 1, 50, lambda t: ((3.3, -1.9, 1.45), (4.5, -0.5, 2.35)), 0.7, None, "Inst_Cassette_4", (0.05, 0.60), "still", False),
-    ("x3_water", 1, 60, lambda t: ((4.15, 3.75, 1.20), (4.82, 4.98, 0.92)), -0.45, (2.8, lambda t: 1.35), "FX_Water", (0.05, 0.60), "still", False),
-    ("x4_avitor_hero", 1, 50, lambda t: ((-3.5, 15.6, 1.4), (-3.5, 7.3, 1.0)), -0.55, None, "Inst_AVITOR_8TR_1", (0.30, 0.60), "still", False),
-]
-SHOW_ONLY = {"FX_Steam": {"d3_wash", "x3_water"}, "FX_Water": {"d3_wash", "x3_water"}}
-def ease(t): return t * t * (3 - 2 * t)
-cams = bpy.data.collections.new("DCams"); sc.collection.children.link(cams)
-shots, f0 = [], 1
-for name, n, lens, path, ev, dof, subj, frac, kind, xray in SHOTS:
-    cd = bpy.data.cameras.new(name); cd.lens = lens; cd.sensor_width = 36.0
-    if dof: cd.dof.use_dof = True; cd.dof.aperture_fstop = dof[0]
-    co = bpy.data.objects.new(name, cd); cams.objects.link(co); co.rotation_mode = "QUATERNION"
-    for k in sorted(set(list(range(0, n, 3)) + [n - 1])):
-        u = k / max(1, n - 1); loc, tgt = path(ease(u))
-        co.location = loc; co.rotation_quaternion = (Vector(tgt) - Vector(loc)).to_track_quat("-Z", "Y")
-        co.keyframe_insert("location", frame=f0 + k); co.keyframe_insert("rotation_quaternion", frame=f0 + k)
-        if dof: cd.dof.focus_distance = dof[1](u); cd.dof.keyframe_insert("focus_distance", frame=f0 + k)
-    shots.append(dict(name=name, kind=kind, start=f0, end=f0 + n - 1, ev=ev, xray=xray, subject=subj, frac=frac, fps=FPS, cam=co)); f0 += n
-sc.frame_start, sc.frame_end = 1, f0 - 1
+LIBRARY = os.environ.get("D_AS_LIBRARY") == "1"     # imported by other builders: build the world, skip shots and save
+if not LIBRARY:
+    # ---------------------------------------------------------------- shot table (data). path(t) -> (camera, target); subject: framed + unobstructed
+    def L3(a, b, t): return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
+    SHOTS = [  # name, frames, lens, path, exposure, dof (fstop, focus(t)) or None, subject, (min, max) frame-height fraction, kind, xray
+        ("d1_street", 96, 35, lambda t: (L3((1.2, -17.5, 1.6), (1.0, -15.3, 1.6), t), (0.8, -5.6, 2.7)), -0.6, None, "Ext_Enrich_Logo", (0.04, 0.25), "motion", False),
+        ("d2_dolly", 150, 85, lambda t: (L3((-4.15, -3.35, 1.25), (-4.15, -2.65, 1.25), t), L3((1.6, -2.0, 1.2), (1.6, -1.3, 1.2), t)), 1.2,
+         (2.0, lambda t: 5.8), "Inst_Station_Island_2", (0.25, 0.90), "motion", False),
+        ("d3_wash", 120, 50, lambda t: (L3((3.55, 2.35, 1.15), (4.0, 3.25, 1.10), t), (4.8, 5.0, 0.95)), -0.2, (2.8, lambda t: 2.6 - 0.9 * t), "Inst_Backwash_2", (0.25, 0.80), "motion", False),
+        ("d4_door", 120, 35, lambda t: (L3((-3.0, -0.6, 1.5), (-3.0, 0.45, 1.5), t), (-3.0, 1.56, 1.2)), 0.4, None, "Door_Staff", (0.40, 1.10), "motion", False),
+        ("d5_alley", 90, 35, lambda t: (L3((55.3, -3.35, 1.35), (55.9, -3.25, 1.35), t), (61.5, -0.6, 2.7)), -0.3, None, "Inst_Alley_Split_11", (0.03, 0.35), "motion", False),
+        ("d6_yard_push", 165, 50, lambda t: (L3((-3.4, 17.0, 1.45), (-3.5, 15.6, 1.4), t), (-3.5, 7.3, 1.0)), -0.55, None, "Inst_AVITOR_8TR_1", (0.25, 0.60), "motion", False),   # push: establishing -> hero
+        ("d7_pullback_open", 120, 35, lambda t: (L3((-1.2, -2.6, 1.6), (-1.6, -4.6, 1.6), t), (4.5, 1.5, 1.9)), 0.85, None, None, None, "motion", True),
+        ("x1_mirror", 1, 50, lambda t: ((5.3, -2.4, 1.45), (6.85, -1.4, 1.35)), 0.7, None, "Inst_Station_East_2", (0.30, 1.10), "still", False),
+        ("x2_cassette", 1, 50, lambda t: ((3.3, -1.9, 1.45), (4.5, -0.5, 2.35)), 0.7, None, "Inst_Cassette_4", (0.05, 0.60), "still", False),
+        ("x3_water", 1, 60, lambda t: ((4.15, 3.75, 1.20), (4.82, 4.98, 0.92)), -0.45, (2.8, lambda t: 1.35), "FX_Water", (0.05, 0.60), "still", False),
+        ("x4_avitor_hero", 1, 50, lambda t: ((-3.5, 15.6, 1.4), (-3.5, 7.3, 1.0)), -0.55, None, "Inst_AVITOR_8TR_1", (0.30, 0.60), "still", False),
+    ]
+    SHOW_ONLY = {"FX_Steam": {"d3_wash", "x3_water"}, "FX_Water": {"d3_wash", "x3_water"}}
+    def ease(t): return t * t * (3 - 2 * t)
+    cams = bpy.data.collections.new("DCams"); sc.collection.children.link(cams)
+    shots, f0 = [], 1
+    for name, n, lens, path, ev, dof, subj, frac, kind, xray in SHOTS:
+        cd = bpy.data.cameras.new(name); cd.lens = lens; cd.sensor_width = 36.0
+        if dof: cd.dof.use_dof = True; cd.dof.aperture_fstop = dof[0]
+        co = bpy.data.objects.new(name, cd); cams.objects.link(co); co.rotation_mode = "QUATERNION"
+        for k in sorted(set(list(range(0, n, 3)) + [n - 1])):
+            u = k / max(1, n - 1); loc, tgt = path(ease(u))
+            co.location = loc; co.rotation_quaternion = (Vector(tgt) - Vector(loc)).to_track_quat("-Z", "Y")
+            co.keyframe_insert("location", frame=f0 + k); co.keyframe_insert("rotation_quaternion", frame=f0 + k)
+            if dof: cd.dof.focus_distance = dof[1](u); cd.dof.keyframe_insert("focus_distance", frame=f0 + k)
+        shots.append(dict(name=name, kind=kind, start=f0, end=f0 + n - 1, ev=ev, xray=xray, subject=subj, frac=frac, fps=FPS, cam=co)); f0 += n
+    sc.frame_start, sc.frame_end = 1, f0 - 1
 
-# per-shot state, keyed at both ends of every shot: camera, exposure, x-ray (open piping), FX visibility, door
-ceil = [o for o in sc.objects if o.name.startswith(("False_Ceiling", "Ceiling_Light_", "Inst_Pendant", "Pendant_"))]
-dim = [o for o in sc.objects if o.type == "LIGHT" and o.name.startswith(("Downlight_", "Film_Fill"))]
-base = {o.name: o.data.energy for o in dim}
-for s in shots:
-    sc.timeline_markers.new(s["name"], frame=s["start"]).camera = s["cam"]
-    for f in (s["start"], s["end"]):
-        sc.view_settings.exposure = s["ev"]; sc.view_settings.keyframe_insert("exposure", frame=f)
-        kicker.data.energy = 420.0 if s["xray"] else 0.0; kicker.data.keyframe_insert("energy", frame=f)
-        for o in ceil: o.hide_render = s["xray"]; o.keyframe_insert("hide_render", frame=f)
-        for o in dim: o.data.energy = base[o.name] * (0.5 if s["xray"] else 1.0); o.data.keyframe_insert("energy", frame=f)
-        for fx, allowed in SHOW_ONLY.items():
-            ob = bpy.data.objects[fx]; ob.hide_render = s["name"] not in allowed; ob.keyframe_insert("hide_render", frame=f)
-d4 = next(s for s in shots if s["name"] == "d4_door")
-for f, a in ((1, 0.0), (d4["start"] + 40, 0.0), (d4["start"] + 100, 95.0), (d4["end"], 95.0), (d4["end"] + 1, 0.0)):
-    door.rotation_euler = (0, 0, math.radians(a)); door.keyframe_insert("rotation_euler", frame=f)
+    # per-shot state, keyed at both ends of every shot: camera, exposure, x-ray (open piping), FX visibility, door
+    ceil = [o for o in sc.objects if o.name.startswith(("False_Ceiling", "Ceiling_Light_", "Inst_Pendant", "Pendant_"))]
+    dim = [o for o in sc.objects if o.type == "LIGHT" and o.name.startswith(("Downlight_", "Film_Fill"))]
+    base = {o.name: o.data.energy for o in dim}
+    for s in shots:
+        sc.timeline_markers.new(s["name"], frame=s["start"]).camera = s["cam"]
+        for f in (s["start"], s["end"]):
+            sc.view_settings.exposure = s["ev"]; sc.view_settings.keyframe_insert("exposure", frame=f)
+            kicker.data.energy = 420.0 if s["xray"] else 0.0; kicker.data.keyframe_insert("energy", frame=f)
+            for o in ceil: o.hide_render = s["xray"]; o.keyframe_insert("hide_render", frame=f)
+            for o in dim: o.data.energy = base[o.name] * (0.5 if s["xray"] else 1.0); o.data.keyframe_insert("energy", frame=f)
+            for fx, allowed in SHOW_ONLY.items():
+                ob = bpy.data.objects[fx]; ob.hide_render = s["name"] not in allowed; ob.keyframe_insert("hide_render", frame=f)
+    d4 = next(s for s in shots if s["name"] == "d4_door")
+    for f, a in ((1, 0.0), (d4["start"] + 40, 0.0), (d4["start"] + 100, 95.0), (d4["end"], 95.0), (d4["end"] + 1, 0.0)):
+        door.rotation_euler = (0, 0, math.radians(a)); door.keyframe_insert("rotation_euler", frame=f)
 
-# ---------------------------------------------------------------- checks: layout + semantic + per-shot camera (TECHNICALS 0, 3, 4)
-ISSUES += V2.layout_check(sc) + V2.semantic_check(sc)
-dg = None
-def members(name):
-    o = bpy.data.objects[name]
-    if o.instance_type == "COLLECTION" and o.instance_collection: return {x.name for x in o.instance_collection.all_objects}, o
-    return {name}, o
-def aabb_of(o):
-    return V2.inst_aabb(o) if (o.instance_type == "COLLECTION" and o.instance_collection) else V2.ob_aabb(o)
-for s in shots:
-    if not s["subject"]: continue
-    names, so = members(s["subject"])
-    for f in sorted({s["start"], (s["start"] + s["end"]) // 2, s["end"]}):
-        sc.frame_set(f); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); cam = s["cam"]
-        a, b = aabb_of(so); corners = [Vector((x, y, z)) for x in (a.x, b.x) for y in (a.y, b.y) for z in (a.z, b.z)]
-        ys = [world_to_camera_view(sc, cam, c).y for c in corners]; frac = max(0.0, min(1.0, max(ys)) - max(0.0, min(ys)))
-        lo, hi = s["frac"]
-        if not lo <= frac <= hi: ISSUES.append(f"SHOT {s['name']} f{f}: subject {s['subject']} height {frac:.2f} outside {lo}-{hi}")
-        tgt = (a + b) / 2; org = cam.matrix_world.translation; dvec = tgt - org
-        o2, left = org.copy(), dvec.length + 0.5
-        for _ in range(8):                                  # see through transparent FX volumes and render-hidden objects
-            hit, loc, nrm, idx, hob, mtx = sc.ray_cast(dg, o2, dvec.normalized(), distance=left)
-            if not hit or hob is None: break
-            nm = hob.original.name
-            if nm.startswith("FX_") or hob.original.hide_render:
-                step = (loc - o2).length + 0.01; o2 = loc + dvec.normalized() * 0.01; left -= step; continue
-            if nm not in names and hob.name not in names and (loc - org).length < dvec.length - 0.3:
-                ISSUES.append(f"SHOT {s['name']} f{f}: subject {s['subject']} blocked by {nm} at {(loc - org).length:.1f} m")
-            break
-print(f"SHOT CHECK: {len(shots)} shots, {sum(1 for i in ISSUES if i.startswith('SHOT'))} issue(s)")
-for i in ISSUES:
-    if i.startswith("SHOT"): print("  " + i)
+    # ---------------------------------------------------------------- checks: layout + semantic + per-shot camera (TECHNICALS 0, 3, 4)
+    ISSUES += V2.layout_check(sc) + V2.semantic_check(sc)
+    dg = None
+    def members(name):
+        o = bpy.data.objects[name]
+        if o.instance_type == "COLLECTION" and o.instance_collection: return {x.name for x in o.instance_collection.all_objects}, o
+        return {name}, o
+    def aabb_of(o):
+        return V2.inst_aabb(o) if (o.instance_type == "COLLECTION" and o.instance_collection) else V2.ob_aabb(o)
+    for s in shots:
+        if not s["subject"]: continue
+        names, so = members(s["subject"])
+        for f in sorted({s["start"], (s["start"] + s["end"]) // 2, s["end"]}):
+            sc.frame_set(f); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); cam = s["cam"]
+            a, b = aabb_of(so); corners = [Vector((x, y, z)) for x in (a.x, b.x) for y in (a.y, b.y) for z in (a.z, b.z)]
+            ys = [world_to_camera_view(sc, cam, c).y for c in corners]; frac = max(0.0, min(1.0, max(ys)) - max(0.0, min(ys)))
+            lo, hi = s["frac"]
+            if not lo <= frac <= hi: ISSUES.append(f"SHOT {s['name']} f{f}: subject {s['subject']} height {frac:.2f} outside {lo}-{hi}")
+            tgt = (a + b) / 2; org = cam.matrix_world.translation; dvec = tgt - org
+            o2, left = org.copy(), dvec.length + 0.5
+            for _ in range(8):                                  # see through transparent FX volumes and render-hidden objects
+                hit, loc, nrm, idx, hob, mtx = sc.ray_cast(dg, o2, dvec.normalized(), distance=left)
+                if not hit or hob is None: break
+                nm = hob.original.name
+                if nm.startswith("FX_") or hob.original.hide_render:
+                    step = (loc - o2).length + 0.01; o2 = loc + dvec.normalized() * 0.01; left -= step; continue
+                if nm not in names and hob.name not in names and (loc - org).length < dvec.length - 0.3:
+                    ISSUES.append(f"SHOT {s['name']} f{f}: subject {s['subject']} blocked by {nm} at {(loc - org).length:.1f} m")
+                break
+    print(f"SHOT CHECK: {len(shots)} shots, {sum(1 for i in ISSUES if i.startswith('SHOT'))} issue(s)")
+    for i in ISSUES:
+        if i.startswith("SHOT"): print("  " + i)
 
-sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
-sc.cycles.adaptive_threshold = 0.05; sc.cycles.samples = 16
-if os.environ.get("SET_RES"):
-    sc.render.resolution_x, sc.render.resolution_y = map(int, os.environ["SET_RES"].split("x")); sc.render.resolution_percentage = 100
-sc.frame_set(1)
-if ISSUES and os.environ.get("ALLOW_ISSUES") != "1":
-    raise SystemExit(f"PREFLIGHT FAILED: {len(ISSUES)} issue(s)")
-bpy.ops.file.pack_all()
-out = os.environ.get("SET_BLEND", "/tmp/f05v3_d.blend")
-bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
-json.dump([{k: v for k, v in s.items() if k != "cam"} for s in shots], open(os.path.join(os.path.dirname(out), "shots.json"), "w"), indent=1)
-print(f"TEASER BUILT {out} frames 1-{f0 - 1} ({len(shots)} shots)")
+    sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
+    sc.cycles.adaptive_threshold = 0.05; sc.cycles.samples = 16
+    if os.environ.get("SET_RES"):
+        sc.render.resolution_x, sc.render.resolution_y = map(int, os.environ["SET_RES"].split("x")); sc.render.resolution_percentage = 100
+    sc.frame_set(1)
+    if ISSUES and os.environ.get("ALLOW_ISSUES") != "1":
+        raise SystemExit(f"PREFLIGHT FAILED: {len(ISSUES)} issue(s)")
+    bpy.ops.file.pack_all()
+    out = os.environ.get("SET_BLEND", "/tmp/f05v3_d.blend")
+    bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
+    json.dump([{k: v for k, v in s.items() if k != "cam"} for s in shots], open(os.path.join(os.path.dirname(out), "shots.json"), "w"), indent=1)
+    print(f"TEASER BUILT {out} frames 1-{f0 - 1} ({len(shots)} shots)")
