@@ -6,3 +6,4 @@
 - **Dimensions:** `10.020 x 1.740 x 2.245 m` (3 variants side-by-side)
 - **Triangles:** `40,612`
 - **Files:** `modular_kitchen_normal.blend`, `modular_kitchen_normal.glb`, `proof.jpg`, `build.py`
+

@@ -6,3 +6,4 @@
 - **Dimensions:** `5.729 x 0.341 x 1.860 m` (3 variants side-by-side)
 - **Triangles:** `10,812`
 - **Files:** `shelving_and_storage.blend`, `shelving_and_storage.glb`, `proof.jpg`, `build.py`
+

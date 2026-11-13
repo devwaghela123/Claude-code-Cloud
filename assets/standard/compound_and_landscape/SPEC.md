@@ -6,3 +6,4 @@
 - **Dimensions:** `10.200 x 1.350 x 1.900 m` (3 variants side-by-side)
 - **Triangles:** `13,896`
 - **Files:** `compound_and_landscape.blend`, `compound_and_landscape.glb`, `proof.jpg`, `build.py`
+

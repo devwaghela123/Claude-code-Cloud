@@ -6,3 +6,4 @@
 - **Dimensions:** `9.800 x 1.850 x 2.230 m` (3 variants side-by-side)
 - **Triangles:** `9,856`
 - **Files:** `rooftop_misc.blend`, `rooftop_misc.glb`, `proof.jpg`, `build.py`
+

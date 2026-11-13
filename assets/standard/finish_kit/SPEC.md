@@ -6,3 +6,4 @@
 - **Dimensions:** `8.000 x 1.496 x 2.480 m` (3 variants side-by-side)
 - **Triangles:** `5,640`
 - **Files:** `finish_kit.blend`, `finish_kit.glb`, `proof.jpg`, `build.py`
+

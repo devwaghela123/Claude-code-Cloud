@@ -16,3 +16,4 @@
 ## Validation
 - `std.check_pivots` passed (`0` errors).
 - `proof.jpg` visually inspected across all 3 variants.
+

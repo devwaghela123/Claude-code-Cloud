@@ -6,3 +6,4 @@
 - **Dimensions:** `3.540 x 0.586 x 1.310 m` (3 variants side-by-side)
 - **Triangles:** `17,284`
 - **Files:** `office_chairs.blend`, `office_chairs.glb`, `proof.jpg`, `build.py`
+

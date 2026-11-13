@@ -6,3 +6,4 @@
 - **Dimensions:** `9.150 x 0.738 x 1.108 m` (3 variants side-by-side)
 - **Triangles:** `18,236`
 - **Files:** `reception_normal.blend`, `reception_normal.glb`, `proof.jpg`, `build.py`
+

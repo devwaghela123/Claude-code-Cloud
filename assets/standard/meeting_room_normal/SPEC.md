@@ -6,3 +6,4 @@
 - **Dimensions:** `10.257 x 1.848 x 0.858 m` (3 variants side-by-side)
 - **Triangles:** `46,888`
 - **Files:** `meeting_room_normal.blend`, `meeting_room_normal.glb`, `proof.jpg`, `build.py`
+

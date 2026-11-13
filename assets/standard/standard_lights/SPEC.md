@@ -6,3 +6,4 @@
 - **Dimensions:** `7.890 x 0.885 x 2.247 m` (3 variants side-by-side)
 - **Triangles:** `11,076`
 - **Files:** `standard_lights.blend`, `standard_lights.glb`, `proof.jpg`, `build.py`
+

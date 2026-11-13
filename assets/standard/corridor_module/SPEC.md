@@ -6,3 +6,4 @@
 - **Dimensions:** `9.400 x 1.650 x 2.630 m` (3 variants side-by-side)
 - **Triangles:** `10,764`
 - **Files:** `corridor_module.blend`, `corridor_module.glb`, `proof.jpg`, `build.py`
+

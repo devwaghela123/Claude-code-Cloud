@@ -6,3 +6,4 @@
 - **Dimensions:** `9.200 x 1.400 x 2.950 m` (3 variants side-by-side)
 - **Triangles:** `13,260`
 - **Files:** `entrance_and_lobby_normal.blend`, `entrance_and_lobby_normal.glb`, `proof.jpg`, `build.py`
+

@@ -6,3 +6,4 @@
 - **Dimensions:** `7.610 x 0.160 x 2.400 m` (3 variants side-by-side)
 - **Triangles:** `18,048`
 - **Files:** `facade_cladding_kit.blend`, `facade_cladding_kit.glb`, `proof.jpg`, `build.py`
+

@@ -6,3 +6,4 @@
 - **Dimensions:** `10.150 x 2.100 x 2.500 m` (3 variants side-by-side)
 - **Triangles:** `18,312`
 - **Files:** `building_core_kit.blend`, `building_core_kit.glb`, `proof.jpg`, `build.py`
+

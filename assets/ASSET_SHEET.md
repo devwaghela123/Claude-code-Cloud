@@ -308,4 +308,36 @@ No humans (`docs/TASTE.md`), so no people assets.
 | 99 | `product_plinths` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
 | 100 | `logo_plaque` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
 
-**Tier 6 Progress: 73 of 100 Done ✅ (Part 3: 25/25, Part 2: 15/15, Part 1: 15/15, Part 5: 18/18). Overall Kit: 217/244.**
+## Tier 6 — Part 4: Premium Showcase (27/27 Done ✅)
+
+| # | Asset ID | Variant Styles | Status |
+|---|---|---|---|
+| 56 | `boardroom_table_chairs` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 57 | `private_office` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 58 | `credenza_library_wall` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 59 | `lounge_chairs_pair` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 60 | `media_wall_display` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 61 | `glass_meeting_room` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 62 | `art_and_sculpture` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 63 | `lobby_atrium` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 64 | `marble_feature_wall` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 65 | `floating_staircase` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 66 | `glass_balustrade` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 67 | `penthouse_terrace` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 68 | `infinity_pool_edge` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 69 | `designer_sofa_set` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 70 | `marble_dining_set` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 71 | `stone_kitchen_island` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 72 | `luxury_bed_wall` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 73 | `freestanding_bathtub` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 74 | `stone_vanity_brass` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 75 | `wine_wall` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 76 | `home_cinema` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 77 | `lobby_lounge_concierge` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 78 | `backlit_bar` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 79 | `sculptural_plants` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 80 | `designer_lighting` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 81 | `luxury_cars` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 82 | `reflecting_pool_zen_garden` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+
+**Tier 6 Progress: 100 of 100 Done ✅ (Part 1: 15/15, Part 2: 15/15, Part 3: 25/25, Part 4: 27/27, Part 5: 18/18). Overall Kit: 244/244.**
