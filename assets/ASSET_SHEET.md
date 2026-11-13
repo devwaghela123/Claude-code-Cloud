@@ -285,4 +285,27 @@ No humans (`docs/TASTE.md`), so no people assets.
 | 14 | `standard_lights` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
 | 15 | `cars_and_road` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
 
-**Tier 6 Progress: 55 of 100 Done ✅ (Part 3: 25/25, Part 2: 15/15, Part 1: 15/15). Overall Kit: 199/244.**
+## Tier 6 — Part 5: Information Design 3D (18/18 Done ✅)
+
+| # | Asset ID | Variant Styles | Status |
+|---|---|---|---|
+| 83 | `numerals_3d` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 84 | `arrows_3d` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 85 | `callout_pins` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 86 | `thermometer_gauge` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 87 | `pressure_gauge` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 88 | `energy_meter_display` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 89 | `typographic_currency` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 90 | `clock_and_timer` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 91 | `calendar_page` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 92 | `map_india_relief` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 93 | `charts_3d` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 94 | `check_and_cross` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 95 | `warranty_badge` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 96 | `app_screens_pack` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 97 | `glass_ui_cards` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 98 | `flow_ribbons` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 99 | `product_plinths` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 100 | `logo_plaque` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+
+**Tier 6 Progress: 73 of 100 Done ✅ (Part 3: 25/25, Part 2: 15/15, Part 1: 15/15, Part 5: 18/18). Overall Kit: 217/244.**
