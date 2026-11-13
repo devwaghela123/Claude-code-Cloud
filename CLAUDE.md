@@ -40,11 +40,12 @@
 
 ## Regulations (Dev, 13 Nov): read `docs/QUALITY_STANDARD.md` before any film work
 - Hook in the first 10 s.
-- Camera discipline (3b): no macro crops or zooms, subject whole, 24–50 mm, depth of field off, no shimmer
-  (64 spp, 1080p60).
+- Camera discipline (3b): no macro crops or zooms, subject whole, 24–50 mm, physical depth of field
+  (f/5.6 wide, f/4 product, focus on the subject), camera level + lens shift, no shimmer.
 - Information without boxes (4b).
 - Light (5b): motivated light + shaped film lights, real shadow.
-- No solid colours (5c).
+- No solid colours (5c): albedo 0.03–0.80, walls saturation ≤ 0.35, skirting / shadow gaps. Light (5b): IES,
+  gobos, ≥ 4 diffuse bounces, no caves. Optical finish (5d): glare + light grain.
 - One AVITOR per site, sized by `docs/CALCULATIONS.md`; four pipes in one clean bundle.
 - **AVITOR source of truth:** only `assets/standard/avitor` v4 (`avitor.blend`, `avitor_5tr_closed.glb`,
   `avitor_5tr_open.glb`). Never rebuild or restyle the machine in a film script, and never use old builds (rule 7b).

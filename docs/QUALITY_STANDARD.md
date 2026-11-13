@@ -57,7 +57,14 @@ The message is already right. The craft has to rise to it.
   - equipment is shot from about 2 m or more;
   - lenses 24–50 mm (85 mm only for one product hero).
 - **Moves:** slow, constant-speed dolly / slide / crane with eased ends. No focal-length changes, no handheld.
-- **Depth of field off** by default. Only f/4+ on a deliberate detail, never on the subject.
+- **Depth of field ON, physical and gentle** (revised 14 Nov after the external review: a pinhole camera with
+  everything sharp from 1 m to 30 m is a video-game signature):
+  - f/5.6 for wide and medium shots, f/4 for equipment and product shots, never wider than f/4;
+  - focus locked to the subject (`dof.focus_object` = an empty on the subject's front face).
+
+  What v3 got wrong was f/1.4–2 on 1 m close-ups, not depth of field itself.
+- **Verticals vertical:** the camera stays level (pitch 0, i.e. X-rotation 90°); frame up / down with lens shift
+  (`shift_y`), never by tilting a wide lens.
 - **No noise boiling:** final settings (64 spp adaptive, denoiser with albedo + normal, 1080p) and a measured
   frame-to-frame change of < 0.3 grey levels on a static shot before any full render.
 - **One machine on screen** for a single site, sized by `docs/CALCULATIONS.md` (pick the floor area so one model is
@@ -121,8 +128,16 @@ lighting model**: one shared preset, nothing heavy.
   - The rule: every added light must look like it **could** come from a real source (direction, colour, softness),
     must have falloff, and must never flatten the frame.
   - Never a big uniform fill. Never emission panels used to light a room.
-- **Contrast ratio:** key to fill about 3:1–4:1 indoors. About 30–40% of the frame sits in real shadow (under
-  counters, corners, ceiling edges, behind furniture). Pools of light under downlights, gradients across walls.
+- **Contrast ratio:** key to fill about 3:1–4:1 indoors. Shadow lives under counters, behind furniture and in the
+  corners, with pools of light under downlights and gradients across walls. **Never a "cave":** ceilings and upper
+  walls keep bounce light (luma ≥ ~0.08 on a lit interior). Real rooms are lit by bounce off the floor.
+- **Physically correct light (14 Nov):**
+  - diffuse bounces ≥ 4, total ≥ 8 (glossy and transmission included);
+  - Cycles light tree on;
+  - **IES photometric profiles on every downlight / spot** (no perfect circles on walls);
+  - a soft **gobo** (leaf / window-frame shadow) on sun and window light, warm sun 3800–4300 K at 20–30° for day
+    exteriors;
+  - a camera-invisible, floor-tinted bounce fill is allowed where the real bounce is too weak.
 - **Colour temperature as story:** warm practicals (2700–3000 K) against cooler daylight (5000–6500 K) in the same
   frame. Cool blue for cooling beats, warm for hot water. Colour comes from the light, not only the paint.
 - **Depth and air:** a very light world volume or mist pass (cheap) so distance falls off; depth of field on details.
@@ -131,12 +146,13 @@ lighting model**: one shared preset, nothing heavy.
 - **Lightweight:** reuse the Tier 5 rig presets (each ships motivated sources + a small set of named film lights: fill, rim, hero kicker) (`rig_light_interior_day` / `_evening` / `_exterior` / `_studio`),
   HDRIs at 2–4k, ≤ ~30 lights per set, light linking where needed, adaptive sampling + denoise. No extra render
   passes.
-- **Checks before a proof is shown** (measured on the frame):
-  - median luminance under ~0.45;
-  - 2nd-percentile luminance under ~10/255;
+- **Checks before a proof is shown** (measured on the frame; recalibrated 14 Nov, because the old median / shadow
+  gate pushed rooms into caves and the colour gate pushed neon paint):
+  - 2nd-percentile luminance under ~10/255 (real blacks somewhere);
   - under 1% of pixels clipped;
-  - colourfulness ≥ 30;
-  - at least one clear light pool and one shadow area in every interior shot.
+  - at least one clear light pool and one shadow area in every interior shot;
+  - ceilings and upper walls not crushed (luma ≥ ~0.08 on lit interiors);
+  - colourfulness ≥ 25, from light, grade and materials, **never from paint saturated above 0.35** (rule 5c).
 
   A frame that fails is relit, not shipped.
 
@@ -148,7 +164,29 @@ lighting model**: one shared preset, nothing heavy.
 - **Brand colours appear as materials** that react to light, never as flat fills. Light makes gradients across every
   wall.
 - **Graphics:** no flat colour panels behind type; chapter cards use a gradient or a blurred frame.
+- **Physically plausible albedo (14 Nov):**
+  - base colour (linear) between ~0.03 and ~0.80: real white paint, ceramic and powder coat are 0.70–0.80, never
+    0.9–1.0, which washes out bevels and self-shadowing;
+  - painted walls: HSV saturation ≤ 0.35, value ≤ 0.65;
+  - accent and brand walls (Enrich green) get depth from a satin coat (coat weight ~0.2, coat roughness ~0.25), not
+    from saturation;
+  - `std.M()` clamps base colour to this range.
+- **No naked 90° junctions (14 Nov):**
+  - walls meet floors with a skirting board (~100 × 12 mm);
+  - false ceilings get a ~25 mm recessed shadow gap;
+  - exterior plinths sit in a gravel strip or a paving joint;
+  - parapets carry a coping overhang.
+
+  The room builder does this automatically.
 - **Check:** no area > ~5% of the frame with a pixel spread under ~2 grey levels.
+
+### 5d. Optical finish (14 Nov): a lens and a sensor, not raw CG pixels
+- Compositor:
+  - AgX with the "Medium High Contrast" look (a gentle S-curve allowed);
+  - **Glare / Fog Glow** at a low mix (~0.05) so practicals and bright speculars bloom softly.
+- **Light film grain** in the encode (`ffmpeg -vf noise=alls=2:allf=t+u`, tune 2–3). It hides banding and denoiser
+  wax.
+- Don't mix the raw noisy pass back in (that reintroduces the boiling we removed).
 
 ### 6. Pace, voice and sound (not an airline safety video)
 - Rhythm: cut on the beat of the voice. Hold a shot only as long as the idea needs (≈ 2–4 s). Energy rises into the
