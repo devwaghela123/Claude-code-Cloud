@@ -165,9 +165,13 @@ No humans (`docs/TASTE.md`), so no people assets.
 | 121 | `asm_regular_vrf` | ✅ (SPEC.md, proof.jpg) |
 | 124 | `asm_boiler_room` | ✅ (SPEC.md, proof.jpg) |
 | 125 | `asm_chiller_yard` | ✅ (SPEC.md, proof.jpg) |
+| 126 | `rig_light_interior_day` | ✅ (SPEC.md, proof.jpg) |
+| 129 | `rig_light_studio` | ✅ (SPEC.md, proof.jpg) |
 | 132 | `fx_waterflow` | ✅ (SPEC.md, proof.jpg) |
 | 133 | `fx_thermal` | ✅ (SPEC.md, proof.jpg) |
 | 136 | `dress_salon` | ✅ (SPEC.md, proof.jpg) |
 | 137 | `dress_spa` | ✅ (SPEC.md, proof.jpg) |
 | 138 | `dress_kitchen` | ✅ (SPEC.md, proof.jpg) |
+| 139 | `dress_office` | ✅ (SPEC.md, proof.jpg) |
+| 142 | `dress_outdoor` | ✅ (SPEC.md, proof.jpg) |
 Remaining Tier 5 rows: ⬜ (build.py drafts exist for most; not yet rendered/verified).
