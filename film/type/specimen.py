@@ -5,8 +5,16 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 R, OUT = sys.argv[1:3]; os.makedirs(OUT, exist_ok=True)
 FD = os.environ["FONT_DIR"]; W, H = 1280, 720
-def font(name, size, axes=None):
-    p = glob.glob(f"{FD}/*/*/Fonts/OTF/{name}.otf"); return ImageFont.truetype(p[0], size)
+_FC = {}
+def font(name, size):
+    """`Name` = a static cut; `SF-Pro@Expanded Semibold` = a named instance of Apple's variable SF Pro (widths 30-150)."""
+    base, _, inst = name.partition("@"); key = (name, size)
+    if key in _FC: return _FC[key]
+    ext = "ttf" if inst else "otf"
+    p = [q for d in FD.split(":") for q in glob.glob(f"{d}/**/{base}.{ext}", recursive=True)]
+    f = ImageFont.truetype(p[0], size)
+    if inst: f.set_variation_by_name(inst)
+    _FC[key] = f; return f
 def bg(n):
     p = f"{R}/{n}.jpg"
     if os.path.exists(p): return Image.open(p).convert("RGB")
@@ -39,6 +47,10 @@ SYS = {
                      kick=("Satoshi-Bold", 120), num=("Satoshi-Light", -30), note="Gambetta italic for the feeling words · Satoshi for facts — the serif/sans contrast in your reference"),
  "C_character": dict(title="C · Character display", big=("Boska-Light", -15), mid=("CabinetGrotesk-Bold", 0), small=("Satoshi-Light", 0),
                      kick=("CabinetGrotesk-Extrabold", 140), num=("Boska-Light", -25), note="Boska (high-contrast serif, the FahKwang-like flare) · Cabinet Grotesk · Satoshi"),
+  "D_apple_full": dict(title="D · Full SF family + New York (Apple's own pairing)", big=("SF-Pro@Semibold", -22), mid=("SF-Pro-Text-Medium", -5),
+                      small=("SF-Pro-Text-Regular", 0), kick=("SF-Pro@Expanded Semibold", 90), num=("SF-Pro-Display-Thin", -30),
+                      note="SF Pro Display / Text / Expanded (kickers) / Thin (numbers) · New York italic for the feeling words",
+                      feel=("NewYorkExtraLarge-RegularItalic", -10)),
 }
 def board(key, S):
     """Three uses per system: a chapter title (lower-left glass), a hero number (side glass), the end lockup line."""
@@ -46,7 +58,7 @@ def board(key, S):
     # 1. chapter title on the salon frame
     im = bg("t_salon"); im = glass(im, (64, 430, 700, 660), "dark"); d = ImageDraw.Draw(im)
     txt(d, (96, 482), "12:30 PM  ·  THE PIPES", font(S["kick"][0], 15), (255, 255, 255, ), S["kick"][1])
-    txt(d, (94, 560), "Water inside.", font(S["big"][0], 64), (255, 255, 255), S["big"][1])
+    txt(d, (94, 560), "Water inside.", font(S.get("feel", S["big"])[0], 64), (255, 255, 255), S.get("feel", S["big"])[1])
     txt(d, (96, 600), "The gas stays at the machine, outside.", font(S["mid"][0], 26), (232, 234, 238), S["mid"][1])
     txt(d, (96, 636), "Two blue pipes to every ceiling unit and back. Two red to every basin.", font(S["small"][0], 15), (190, 194, 202), S["small"][1])
     out.append(im)
@@ -68,14 +80,15 @@ def board(key, S):
     for i, im in enumerate(out): im.save(f"{OUT}/{key}_{i + 1}.png")
     # the hierarchy card, like Dev's reference
     c = Image.new("RGB", (W, H), (238, 236, 230)); d = ImageDraw.Draw(c)
-    txt(d, (64, 150), "Big — " + S["big"][0].split("-")[0], font(S["big"][0], 92), (12, 12, 14), S["big"][1])
+    txt(d, (64, 150), "Big — " + S["big"][0].split("-")[0].split("@")[0], font(S["big"][0], 92), (12, 12, 14), S["big"][1])
     txt(d, (66, 225), "Mid — " + S["mid"][0].split("-")[0], font(S["mid"][0], 44), (12, 12, 14), S["mid"][1])
     txt(d, (68, 270), "Small information — " + S["small"][0].replace("-", " "), font(S["small"][0], 18), (40, 40, 44), S["small"][1])
-    txt(d, (68, 330), "KICKER — " + S["kick"][0].replace("-", " "), font(S["kick"][0], 15), (40, 40, 44), S["kick"][1])
+    txt(d, (68, 330), "KICKER — " + S["kick"][0].replace("-", " ").replace("@", " "), font(S["kick"][0], 15), (40, 40, 44), S["kick"][1])
     txt(d, (64, 520), "16° 30° 55° 7°  ₹9,800", font(S["num"][0], 110), (12, 12, 14), S["num"][1])
     txt(d, (68, 600), S["note"], font(S["small"][0], 17), (90, 90, 96), S["small"][1])
     txt(d, (68, 690), S["title"], font(S["kick"][0], 14), (60, 60, 66), 80)
     c.save(f"{OUT}/{key}_0.png")
     sheet = Image.new("RGB", (W * 2, H * 2)); [sheet.paste(im, ((i % 2) * W, (i // 2) * H)) for i, im in enumerate([c] + out)]
     sheet.save(f"{OUT}/{key}.png"); print(key)
-for k, S in SYS.items(): board(k, S)
+for k, S in SYS.items():
+    if len(sys.argv) < 4 or k in sys.argv[3:]: board(k, S)

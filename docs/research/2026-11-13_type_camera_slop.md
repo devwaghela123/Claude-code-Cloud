@@ -2,7 +2,7 @@
 
 ## Findings (one line each)
 - AI slop = defaults: default sans (Inter), purple/blue gradients, everything centred, the same layout repeated, generic copy and numbers, too-perfect surfaces. Cure = specific choices made by a person. [venngage, 925studios, uxdesign.cc, builtin]
-- SF Pro licence covers Apple-platform app/UI work only; marketing and brand video appear to be outside it (takedowns reported). We stop using SF Pro in films. [Apple developer fonts page, Apple forums, expertbeacon]
+- SF Pro licence covers Apple-platform app/UI work only; marketing and brand video appear to be outside it (takedowns reported). Dev (13 Nov): films are internal/private, licences are fine and Dev will buy any needed; so the full SF family is back in play. [Apple developer fonts page, Apple forums, expertbeacon]
 - Fontshare (Indian Type Foundry) Free Font License, read in FFL.txt: "any media, including ... Video, Broadcasting"; personal + commercial; no redistribution, no giving files to agencies; organisation may store internal copies. We fetch at build time (film/type/fetch_fonts.sh) and never commit the files.
 - Glyph check: ₹ present in Clash Grotesk, General Sans, Satoshi, Boska, Cabinet Grotesk; missing in Switzer and Gambetta.
 - SF-style craft that matters: optical sizes (display vs text cut), tighter tracking at large sizes and looser at small ones, real ° and ₹ glyphs, kerning on. [WWDC20 "Details of UI typography"]
@@ -11,7 +11,7 @@
 - Fake-looking buildings: razor edges (no bevels), flawless surfaces, wrong scale (doors, textures), single-surface walls, no mullions/reveals, no context. [cgarchitect, architizer, renderahouse, d5render]
 
 ## Proposed for Enrich v3 long film (needs Dev's greenlight before it becomes a rule)
-- Type system A: Clash Grotesk (big, -2 % tracking), General Sans (mid/small/kicker +12 %), numbers Clash Grotesk Light. Left-aligned on a 64 px margin grid, never centred by default.
+- Type system D (recommended): SF Pro Display Semibold big (-2.2 % tracking), New York Extra Large italic for the feeling words, SF Pro Text for mid/small, SF Pro Expanded Semibold kickers (+9 %), SF Pro Display Thin numbers. Backup A: Clash Grotesk + General Sans (ITF) if we want an identity that is not Apple's. Left-aligned on a 64 px margin grid, never centred by default.
 - Info lives on frosted glass over the live shot (dark glass on dark scenes, light glass on bright), never black cards; anchored near the object it describes.
 - Camera: 28–35 mm spaces, 50 mm people-height mediums, 85 mm details; eye height 1.2–1.6 m; verticals kept vertical (lens shift, not tilt); moves are dolly/slide/crane/orbit at walking pace; no lens zooms and no punch-ins in the edit; hold ≥ 3 s; foreground layer for depth.
 - Buildings: real wall thickness, 15–20 cm window reveals, mullions, sills with drip, chajjas, grills, parapet coping, rooftop tanks, cable runs, rain streaks and stains, bevels on every edge, Poly Haven plaster/concrete at true scale, neighbours + street context, golden-hour HDRI.
