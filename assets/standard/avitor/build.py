@@ -59,6 +59,9 @@ def mats():
         blade=m("fan_blade"), black=m("black_plastic"), grey=m("grey_plastic"), white=m("white_abs"),
         jblue=m("jacket_blue"), jred=m("jacket_red"),
         grille=P("avitor_grille", s("#CFCCC4"), rough=0.38, noise=0.05, bump=0.06),
+        guard=P("avitor_guard_black", s("#151617"), rough=0.3, metal=0.55, coat=0.25, noise=0.05),   # v4: black wire fan guard (deck render)
+        bezel=P("avitor_guard_bezel", s("#2C2E31"), rough=0.36, metal=0.2, noise=0.05, bump=0.05),
+        vent=P("avitor_vent_dark", s("#0C0D0E"), rough=0.6, noise=0.0),
         teal=P("avitor_hx_teal", s("#1E8C8F"), rough=0.32, coat=0.35, noise=0.05),
         red=P("avitor_hx_red", s("#B42F27"), rough=0.32, coat=0.35, noise=0.05),
         castiron=P("avitor_pump_casing", s("#3E4A57"), rough=0.42, noise=0.08, bump=0.15),
@@ -325,20 +328,25 @@ def fan_assembly(root, M, yf, FX, FZ, RG):
     # bezel ring: sits on the panel face, overlaps the hole edge
     bez = [(ri, -0.008), (RH - 0.001, -0.008), (RH - 0.001, 0.0), (RG, 0.0), (RG, 0.0018), (RG - 0.0025, 0.0045),
            (ri + 0.0025, 0.0045), (ri, 0.0018)]
-    lathe("fan_grille_bezel", [bez], M["grille"], g, segs=128, smooth=True)
-    # concentric slotted bars: 3.5 mm bars, 7.5 mm pitch (4 mm slots)
-    loops = []; r = 0.058; w = 0.0035
-    while r < ri - 0.004:
-        loops.append([(r - w / 2, -0.006), (r + w / 2, -0.006), (r + w / 2, 0.0012), (r + w / 2 - 0.0008, 0.0026),
-                      (r - w / 2 + 0.0008, 0.0026), (r - w / 2, 0.0012)])
-        r += 0.0075
-    lathe("fan_grille_rings", loops, M["grille"], g, segs=112, smooth=False)
-    lathe("fan_grille_cap", [[(0.0, 0.0045), (0.025, 0.0042), (0.045, 0.0032), (0.056, 0.0016), (0.0575, 0.0),
-                              (0.0575, -0.008), (0.0, -0.008)]], M["grille"], g, segs=64, smooth=True)
-    for k in range(6):   # radial ribs behind the bars (they carry the rings)
-        a = PI / 6 + k * PI / 3; L = ri - 0.05; rm = 0.05 + L / 2
-        rbox(f"fan_grille_rib_{k}", (L, 0.004, 0.006), (rm * math.cos(a), rm * math.sin(a), -0.009), M["grille"], g,
-             bev=0.0008, seg=1, rot=(0, 0, a))
+    lathe("fan_grille_bezel", [bez], M["bezel"], g, segs=128, smooth=True)
+    # v4 (Dev, 13 Nov: "the grille is just a flat thing"): a black wire guard domed 28 mm proud of the panel,
+    # concentric round wire rings, an X of four spokes and a hub badge, the fan visible behind it, as in Jivo's deck renders.
+    DOME = 0.028
+    def zd(r): return 0.004 + DOME * max(0.0, 1 - (r / ri) ** 2)
+    rings, r = [], 0.075
+    while r < ri - 0.006:
+        w = 0.0026; zc = zd(r); circ = [(r + w * math.cos(k * PI / 4), zc + w * math.sin(k * PI / 4)) for k in range(8)]
+        rings.append(circ); r += 0.021
+    lathe("fan_guard_rings", rings, M["guard"], g, segs=112, smooth=True)
+    for k in range(4):
+        a = PI / 4 + k * PI / 2
+        path = [Vector((rr * math.cos(a), rr * math.sin(a), zd(rr) + 0.004)) for rr in [0.05 + (ri - 0.05) * t / 10 for t in range(11)]]
+        path.append(Vector((ri * math.cos(a), ri * math.sin(a), -0.004)))
+        sweep(f"fan_guard_spoke_{k}", path, 0.0042, M["guard"], g, nseg=10)
+    lathe("fan_guard_hub", [[(0.0, zd(0) + 0.012), (0.035, zd(0) + 0.011), (0.052, zd(0) + 0.006), (0.056, zd(0) - 0.004),
+                             (0.056, zd(0) - 0.012), (0.0, zd(0) - 0.012)]], M["guard"], g, segs=64, smooth=True)
+    lathe("fan_guard_rim", [[(ri - 0.003, -0.004), (ri + 0.004, -0.004), (ri + 0.004, zd(ri - 0.004) + 0.006),
+                             (ri - 0.003, zd(ri - 0.004) + 0.006)]], M["guard"], g, segs=128, smooth=True, bev=0.001)
     # venturi shroud behind the panel + flange
     lathe("fan_shroud", [[(RH - 0.003, -PT - 0.135), (RH - 0.0015, -PT - 0.135), (RH - 0.0015, -PT - 0.004),
                           (RH + 0.016, -PT - 0.0005), (RH + 0.016, -PT - 0.002), (RH - 0.003, -PT - 0.006)]],
@@ -482,12 +490,18 @@ def cabinet(root, M, W, D, H, variant, FX, RG):
     # (black letters + red/blue bar + SMART HYDRONIC SYSTEM, from materials/08_brand) as a printed decal.
     # Small mark top right of the fan panel; the big one centred on the lower front door (closed unit).
     WM = os.path.join(os.path.dirname(__file__), "tex", "avitor_wordmark_color.png"); WM_AR = 501 / 2048
-    wms = 0.24 * W
-    std.image_plane("brand_wordmark_small", WM, wms, wms * WM_AR, (fx1 - 0.06 - wms / 2, yf - 0.0006, uz1 - 0.075),
+    DL = os.path.join(os.path.dirname(__file__), "tex", "avitor_delta_color.png"); DL_AR = 800 / 1024
+    dlw = 0.13 * W   # v4 (Dev, 13 Nov): the delta logo at the top right of the fan panel, as on Jivo's deck renders
+    std.image_plane("brand_delta", DL, dlw, dlw * DL_AR, (fx1 - 0.075 - dlw / 2, yf - 0.0006, uz1 - 0.06 - dlw * DL_AR / 2),
                     parent=root, rot=(PI / 2, 0, 0))
+    # side intake vent beside the fan (two columns of pressed slots), as on the deck renders
+    vx = min(fx1 - 0.09, FX + RG + 0.11)
+    for cx in (vx - 0.016, vx + 0.016):
+        for k in range(6):
+            rbox("front_vent_slot", (0.018, 0.004, 0.0045), (cx, yf - 0.0004, FZ - 0.05 + k * 0.016), M["vent"], root, bev=0.0012, seg=2)
     if not openv:
         front_back("panel_front_lower", yf, 1, pz0, pz1)
-        wmb = 0.56 * W
+        wmb = 0.44 * W
         std.image_plane("brand_wordmark_front", WM, wmb, wmb * WM_AR, (0.0, yf - 0.0006, pz0 + 0.52 * (pz1 - pz0)),
                         parent=root, rot=(PI / 2, 0, 0))
         # Quarter-turn coin latches on lower service door
@@ -720,6 +734,16 @@ def build_unit(model, variant, x_at, M):
     # condensate drain under the base pan (back right)
     cyl("drain_nipple", 0.009, 0.03, (C["xo"] - 0.12, C["yo"] - 0.14, SKID_H + 0.0), M["black"], root, verts=16, bev=0.001)
     port("PORT_drain_1", (C["xo"] - 0.12, C["yo"] - 0.14, SKID_H - 0.015), root, direction=(0, 0, -1))
+    # v4: weatherproof electrical junction box above the pipe nozzles, conduit into the side panel (deck renders)
+    jx = C["xl"] - 0.045; jz = 0.80 * H
+    rbox("ebox_body", (0.085, 0.16, 0.20), (jx, 0.02, jz), M["grey"], root, bev=0.006, seg=3)
+    rbox("ebox_lid", (0.012, 0.165, 0.205), (jx - 0.047, 0.02, jz), M["grey"], root, bev=0.004, seg=3)
+    for dy in (-0.07, 0.07):
+        for dz in (-0.09, 0.09):
+            cyl("ebox_screw", 0.005, 0.004, (jx - 0.054, 0.02 + dy, jz + dz), M["stain"], root, axis="X", verts=12, bev=0.0006)
+    cpath = [Vector((jx, 0.05, jz - 0.10)), Vector((jx, 0.05, jz - 0.20)), Vector((C["xl"] + 0.002, 0.05, jz - 0.20))]
+    sweep("ebox_conduit", fillet_path(cpath, 0.04), 0.011, M["dark"], root, nseg=12)
+    cyl("ebox_gland", 0.016, 0.02, (jx, 0.05, jz - 0.105), M["black"], root, verts=16, bev=0.002)
     caps = []
     if variant == "open":
         caps = internals_5tr(root, M, C, N, H)

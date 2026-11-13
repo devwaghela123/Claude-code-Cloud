@@ -90,3 +90,18 @@ All ports are empties parented to the root, with local -Z pointing along the pip
   - **large, 56% of the width, centred on the lower front door** (closed variants);
   - small, 24% of the width, at the top right of the fan panel (all variants).
 - No delta symbol.
+
+## v4 (13 Nov): rebuilt to Jivo's deck renders (`materials/03_deck_images/image-11-1.jpg`, `image-4-1.jpg`)
+Dev: "it looks like a normal AC unit with a rectangle block below it… there needs to be the delta logo… the grille is
+just a flat thing".
+- **Fan guard:** black, domed 28 mm proud of the panel. Concentric round-wire rings, an X of four spokes, a hub cap and
+  a rim, on a dark bezel. The fan blades are visible behind it, as on the deck renders. This replaces the flat light
+  slotted disc; Dev's newer instruction wins over the 12 Nov "no fan visible" note.
+- **Delta logo** in full colour at the top right of the fan panel (as on the deck renders). This is a Dev override of
+  the "no delta symbol" rule, for the machine itself. The full-colour wordmark is on the lower door (44% of the width).
+- **Details:**
+  - pressed intake vent slots beside the fan;
+  - a weatherproof electrical junction box with lid screws, gland and a conduit into the side panel, above the pipe
+    nozzles.
+- **Viewer files:** `avitor_5tr_closed.glb`, `avitor_5tr_open.glb` (single units, origin at the floor). `avitor.glb`
+  has all variants.
