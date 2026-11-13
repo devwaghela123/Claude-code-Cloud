@@ -170,6 +170,10 @@ No humans (`docs/TASTE.md`), so no people assets.
 | 107 | `set_hospital_ward` | ✅ (SPEC.md, proof.jpg) |
 | 108 | `set_factory_bay` | ✅ (SPEC.md, proof.jpg) |
 | 109 | `set_factory_support` | ✅ (SPEC.md, proof.jpg) |
+| 110 | `set_plant_room` | ✅ (SPEC.md, proof.jpg) |
+| 111 | `set_rooftop` | ✅ (SPEC.md, proof.jpg) |
+| 112 | `set_hvac_shaft` | ✅ (SPEC.md, proof.jpg) |
+| 113 | `set_street_shopfront` | ✅ (SPEC.md, proof.jpg) |
 | 116 | `asm_avitor_yard` | ✅ (SPEC.md, proof.jpg) |
 | 118 | `asm_avitor_bank` | ✅ (SPEC.md, proof.jpg) |
 | 119 | `asm_ceiling_xray` | ✅ (SPEC.md, proof.jpg) |
