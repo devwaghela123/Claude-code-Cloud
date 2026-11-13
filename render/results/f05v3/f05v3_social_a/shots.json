@@ -1,0 +1,259 @@
+[
+ {
+  "name": "m_xray_push",
+  "kind": "motion",
+  "start": 1,
+  "end": 144,
+  "ev": 0.6,
+  "xray": true,
+  "subject": null,
+  "frac": null,
+  "fps": 45
+ },
+ {
+  "name": "m_orbit",
+  "kind": "motion",
+  "start": 145,
+  "end": 288,
+  "ev": -0.55,
+  "xray": false,
+  "subject": "Inst_AVITOR_8TR_1",
+  "frac": [
+   0.25,
+   0.6
+  ],
+  "fps": 45
+ },
+ {
+  "name": "m_water",
+  "kind": "motion",
+  "start": 289,
+  "end": 342,
+  "ev": -0.45,
+  "xray": false,
+  "subject": "FX_Water",
+  "frac": [
+   0.05,
+   0.7
+  ],
+  "fps": 45
+ },
+ {
+  "name": "m_wall_units",
+  "kind": "motion",
+  "start": 343,
+  "end": 396,
+  "ev": -0.3,
+  "xray": false,
+  "subject": "Inst_Alley_Split_11",
+  "frac": [
+   0.03,
+   0.35
+  ],
+  "fps": 45
+ },
+ {
+  "name": "s_roof_vrf",
+  "kind": "still",
+  "start": 397,
+  "end": 397,
+  "ev": -0.6,
+  "xray": false,
+  "subject": "Inst_VG_RoofVRF",
+  "frac": [
+   0.15,
+   1.0
+  ],
+  "fps": 45
+ },
+ {
+  "name": "s_thermal",
+  "kind": "still",
+  "start": 398,
+  "end": 398,
+  "ev": 0.0,
+  "xray": false,
+  "subject": "Inst_VG_Thermal",
+  "frac": [
+   0.2,
+   1.0
+  ],
+  "fps": 45
+ },
+ {
+  "name": "s_geyser",
+  "kind": "still",
+  "start": 399,
+  "end": 399,
+  "ev": -1.1,
+  "xray": false,
+  "subject": "Inst_Old_Geyser_VG",
+  "frac": [
+   0.15,
+   1.0
+  ],
+  "fps": 45
+ },
+ {
+  "name": "s_meter",
+  "kind": "still",
+  "start": 400,
+  "end": 400,
+  "ev": -1.1,
+  "xray": false,
+  "subject": "Inst_VG_Meter",
+  "frac": [
+   0.15,
+   1.0
+  ],
+  "fps": 45
+ },
+ {
+  "name": "s_boiler",
+  "kind": "still",
+  "start": 401,
+  "end": 401,
+  "ev": -0.4,
+  "xray": false,
+  "subject": "Inst_VG_Boiler",
+  "frac": [
+   0.2,
+   1.0
+  ],
+  "fps": 45
+ },
+ {
+  "name": "t_villa",
+  "kind": "still",
+  "start": 402,
+  "end": 402,
+  "ev": -0.7,
+  "xray": false,
+  "subject": "Inst_VG_Villa",
+  "frac": [
+   0.2,
+   1.0
+  ],
+  "fps": 45
+ },
+ {
+  "name": "t_apartment",
+  "kind": "still",
+  "start": 403,
+  "end": 403,
+  "ev": -0.7,
+  "xray": false,
+  "subject": "Inst_VG_Apartment",
+  "frac": [
+   0.2,
+   1.0
+  ],
+  "fps": 45
+ },
+ {
+  "name": "t_hotel",
+  "kind": "still",
+  "start": 404,
+  "end": 404,
+  "ev": -1.0,
+  "xray": false,
+  "subject": "Inst_VG_Hotel",
+  "frac": [
+   0.1,
+   1.0
+  ],
+  "fps": 45
+ },
+ {
+  "name": "t_factory",
+  "kind": "still",
+  "start": 405,
+  "end": 405,
+  "ev": -0.5,
+  "xray": false,
+  "subject": "Inst_VG_Shed",
+  "frac": [
+   0.2,
+   1.0
+  ],
+  "fps": 45
+ },
+ {
+  "name": "t_kitchen",
+  "kind": "still",
+  "start": 406,
+  "end": 406,
+  "ev": -1.0,
+  "xray": false,
+  "subject": "Inst_VG_Kitchen",
+  "frac": [
+   0.15,
+   1.0
+  ],
+  "fps": 45
+ },
+ {
+  "name": "t_salon",
+  "kind": "still",
+  "start": 407,
+  "end": 407,
+  "ev": 0.85,
+  "xray": false,
+  "subject": null,
+  "frac": null,
+  "fps": 45
+ },
+ {
+  "name": "s_cassette",
+  "kind": "still",
+  "start": 408,
+  "end": 408,
+  "ev": 0.7,
+  "xray": false,
+  "subject": "Inst_Cassette_4",
+  "frac": [
+   0.05,
+   0.6
+  ],
+  "fps": 45
+ },
+ {
+  "name": "s_tank_band",
+  "kind": "still",
+  "start": 409,
+  "end": 409,
+  "ev": -0.55,
+  "xray": false,
+  "subject": "Inst_HWTank_500L",
+  "frac": [
+   0.3,
+   1.1
+  ],
+  "fps": 45
+ },
+ {
+  "name": "s_ports",
+  "kind": "still",
+  "start": 410,
+  "end": 410,
+  "ev": -0.55,
+  "xray": false,
+  "subject": null,
+  "frac": null,
+  "fps": 45
+ },
+ {
+  "name": "s_hero",
+  "kind": "still",
+  "start": 411,
+  "end": 411,
+  "ev": -0.55,
+  "xray": false,
+  "subject": "Inst_AVITOR_8TR_1",
+  "frac": [
+   0.25,
+   0.6
+  ],
+  "fps": 45
+ }
+]
