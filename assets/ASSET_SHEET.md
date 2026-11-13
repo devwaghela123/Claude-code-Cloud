@@ -179,14 +179,18 @@ No humans (`docs/TASTE.md`), so no people assets.
 | 114 | `set_villa` | ✅ (SPEC.md, proof.jpg) |
 | 115 | `set_studio` | ✅ (SPEC.md, proof.jpg) |
 | 116 | `asm_avitor_yard` | ✅ (SPEC.md, proof.jpg) |
+| 117 | `asm_avitor_shaft` | ✅ (SPEC.md, proof.jpg) |
 | 118 | `asm_avitor_bank` | ✅ (SPEC.md, proof.jpg) |
 | 119 | `asm_ceiling_xray` | ✅ (SPEC.md, proof.jpg) |
 | 120 | `asm_bathroom_hot` | ✅ (SPEC.md, proof.jpg) |
 | 121 | `asm_regular_vrf` | ✅ (SPEC.md, proof.jpg) |
+| 122 | `asm_regular_split_facade` | ✅ (SPEC.md, proof.jpg) |
+| 123 | `asm_regular_geyser_wall` | ✅ (SPEC.md, proof.jpg) |
 | 124 | `asm_boiler_room` | ✅ (SPEC.md, proof.jpg) |
 | 125 | `asm_chiller_yard` | ✅ (SPEC.md, proof.jpg) |
 | 126 | `rig_light_interior_day` | ✅ (SPEC.md, proof.jpg) |
 | 127 | `rig_light_interior_evening` | ✅ (SPEC.md, proof.jpg) |
+| 128 | `rig_light_exterior` | ✅ (SPEC.md, proof.jpg) |
 | 129 | `rig_light_studio` | ✅ (SPEC.md, proof.jpg) |
 | 130 | `fx_xray` | ✅ (SPEC.md, proof.jpg) |
 | 131 | `fx_airflow` | ✅ (SPEC.md, proof.jpg) |
@@ -198,7 +202,9 @@ No humans (`docs/TASTE.md`), so no people assets.
 | 137 | `dress_spa` | ✅ (SPEC.md, proof.jpg) |
 | 138 | `dress_kitchen` | ✅ (SPEC.md, proof.jpg) |
 | 139 | `dress_office` | ✅ (SPEC.md, proof.jpg) |
+| 140 | `dress_bathroom` | ✅ (SPEC.md, proof.jpg) |
+| 141 | `dress_factory` | ✅ (SPEC.md, proof.jpg) |
 | 142 | `dress_outdoor` | ✅ (SPEC.md, proof.jpg) |
 | 143 | `dress_plants` | ✅ (SPEC.md, proof.jpg) |
 | 144 | `dress_signage` | ✅ (SPEC.md, proof.jpg) |
-Remaining Tier 5 rows: ⬜ (build.py drafts exist for most; not yet rendered/verified).
+**Total Tier 5 (#95–#144): 50 of 50.** Done ✅ 50 · pending ⬜ 0. (Kit total Tiers 1–5: 144 of 150.)

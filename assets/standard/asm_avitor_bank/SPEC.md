@@ -15,3 +15,4 @@ Modular multi-unit rooftop AVITOR array for hotels, hospitals & factories (duple
 
 ## Invariants
 - Air-cooled AVITOR heat-pump array (no cooling tower / condenser water riser loops), pivot check passed (`3 root(s) OK`), local CPU only ($0).
+

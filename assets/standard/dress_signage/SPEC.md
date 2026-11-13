@@ -15,3 +15,4 @@ Architectural wayfinding and signage modules with brand slots (projecting illumi
 
 ## Invariants
 - Pivot check passed (`3 root(s) OK`), local CPU only ($0).
+

@@ -15,3 +15,4 @@ False-color infrared thermography / FLIR thermal-camera shader presets for Film 
 
 ## Invariants
 - No humans, no noisy particle emitters, pivot check passed (`3 root(s) OK`), local CPU only ($0).
+

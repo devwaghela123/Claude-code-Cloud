@@ -15,3 +15,4 @@ Look-dev & compositor color-grade calibration rigs (24-patch Macbeth ColorChecke
 
 ## Invariants
 - Pivot check passed (`3 root(s) OK`), local CPU only ($0).
+

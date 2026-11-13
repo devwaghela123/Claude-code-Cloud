@@ -15,3 +15,4 @@ Scatter-ready luxury spa dressing groups: hot basalt stone aromatherapy tray, fr
 
 ## Invariants
 - No humans, no loose particles/dust, unbranded vessels, pivot check passed (`3 root(s) OK`), local CPU only ($0).
+

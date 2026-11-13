@@ -15,3 +15,4 @@ Cutaway / ghost-ready ceiling + indoor unit + routed blue/red hydronic pipework 
 
 ## Invariants
 - Zero refrigerant in occupied ceiling voids (100% water-based hydronic loop), pivot check passed (`3 root(s) OK`), local CPU only ($0).
+

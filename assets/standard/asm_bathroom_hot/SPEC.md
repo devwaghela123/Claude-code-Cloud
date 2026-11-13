@@ -15,3 +15,4 @@ Drop-in AVITOR hot-water side assembly connecting an insulated storage tank (300
 
 ## Invariants
 - No humans, pivot check passed (`3 root(s) OK`), local CPU only ($0).
+
