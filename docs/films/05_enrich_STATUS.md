@@ -51,3 +51,8 @@
 - **Delivered 11 Nov 12:37 UTC: `film/out/drafts/film05_v2_enrich_720p60.mp4`** (3:43, 720p60). Spoken "comprehensive"
   bleeped (audio only); the on-screen text at 3:12 and the end card still say "comprehensive" (open: redo the type layer).
 - The gallant session duplicated the projetx render without knowing (~$8.7 wasted, nothing kept); see DECISIONS 11 Nov.
+
+## v3 long film (13 Nov)
+- **Delivered: `film/out/drafts/f05v3_enrich_long_720p60.mp4`** (3:23, 1280x720, 60 fps, Lily, -16.7 LUFS). Script + inspection:
+  docs/films/05_enrich_v3_long.md. Render projetx $4.42 (8,773 frames, 18 spp, 10 L40S); billed $0.00; projetx ~$2.23 left this month.
+- Line-up: all seven models; 10-20 TR bodies are the 8 TR scaled (real sizes not on file), marked "shown for illustration".

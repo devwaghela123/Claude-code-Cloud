@@ -174,3 +174,4 @@ One line per decision, newest first. Who decided in brackets. Details live in th
 - 2026-11-13: AVITOR social style test A cut: 30.0 s, 45 fps, 1280x720, text-only narration (no VO), own 3D only (no stock); s_meter dropped (unreadable), s_thermal cropped (asset label text). Edit: film/f05v3/edit_social.py.
 - 2026-11-13: Social style test A rejected by Dev (too fast). Pivot: Enrich v3 as the original 3–4 min film, new assets + regulations, 720p60. SF Pro dropped for films (licence); type study A/B/C in docs/type_study, A recommended.
 - 2026-11-13: Enrich v3 long film: built in the current world (v2 rejected as visuals), script docs/films/05_enrich_v3_long.md; type A (Clash Grotesk + General Sans); all remaining projetx credit approved by Dev for the render.
+- 2026-11-13: Enrich v3 long film delivered (3:23, 720p60), render $4.42 on projetx; all seven models shown, 10-20 TR illustrative.
