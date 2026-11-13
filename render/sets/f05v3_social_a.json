@@ -1,0 +1,2 @@
+{"name": "f05v3_social_a", "set": "set_salon", "builder": "film/f05v3/social_build.py", "res": "1280x720", "samples": 32,
+ "frames": "1-411", "gpus": 6, "chunk": 12, "budget_usd": 1.0}
