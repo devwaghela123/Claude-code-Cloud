@@ -167,8 +167,12 @@ No humans (`docs/TASTE.md`), so no people assets.
 | 125 | `asm_chiller_yard` | ✅ (SPEC.md, proof.jpg) |
 | 126 | `rig_light_interior_day` | ✅ (SPEC.md, proof.jpg) |
 | 129 | `rig_light_studio` | ✅ (SPEC.md, proof.jpg) |
+| 130 | `fx_xray` | ✅ (SPEC.md, proof.jpg) |
+| 131 | `fx_airflow` | ✅ (SPEC.md, proof.jpg) |
 | 132 | `fx_waterflow` | ✅ (SPEC.md, proof.jpg) |
 | 133 | `fx_thermal` | ✅ (SPEC.md, proof.jpg) |
+| 134 | `cam_library` | ✅ (SPEC.md, proof.jpg) |
+| 135 | `grade_presets` | ✅ (SPEC.md, proof.jpg) |
 | 136 | `dress_salon` | ✅ (SPEC.md, proof.jpg) |
 | 137 | `dress_spa` | ✅ (SPEC.md, proof.jpg) |
 | 138 | `dress_kitchen` | ✅ (SPEC.md, proof.jpg) |
