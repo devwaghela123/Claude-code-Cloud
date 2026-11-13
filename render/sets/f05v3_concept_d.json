@@ -1,0 +1,9 @@
+{"name": "f05v3_concept_d", "set": "set_salon", "builder": "film/f05v3/concept_d_build.py", "res": "1280x720", "samples": 16,
+ "frames": "1-865", "gpus": 6, "chunk": 20, "budget_usd": 1.0,
+ "lines": [{"key": "d1", "text": "Front of house."},
+           {"key": "d2", "text": "Cool. Quiet. Unhurried."},
+           {"key": "d3", "text": "Hot water at every basin. All day."},
+           {"key": "d4", "text": "And back of house..."},
+           {"key": "d5", "text": "usually, a wall of machines."},
+           {"key": "d6", "text": "Here, just one. Ah-vee-tor. It cools the salon, and heats its water, at the same time."},
+           {"key": "d7", "text": "Weather changes. Ah-vee-tor doesn't."}]}
