@@ -160,12 +160,14 @@ No humans (`docs/TASTE.md`), so no people assets.
 | 95 | `set_salon` | ✅ (SPEC.md, proof.jpg) — sample set, awaiting Dev's "go" |
 | 96 | `set_spa` | ✅ (SPEC.md, proof.jpg) |
 | 97 | `set_gym` | ✅ (SPEC.md, proof.jpg) |
+| 98 | `set_hotel_room` | ✅ (SPEC.md, proof.jpg) |
 | 99 | `set_hotel_lobby` | ✅ (SPEC.md, proof.jpg) |
 | 100 | `set_restaurant` | ✅ (SPEC.md, proof.jpg) |
 | 101 | `set_commercial_kitchen` | ✅ (SPEC.md, proof.jpg) |
 | 102 | `set_home_living` | ✅ (SPEC.md, proof.jpg) |
 | 103 | `set_home_bedroom` | ✅ (SPEC.md, proof.jpg) |
 | 104 | `set_home_kitchen` | ✅ (SPEC.md, proof.jpg) |
+| 105 | `set_home_bathroom` | ✅ (SPEC.md, proof.jpg) |
 | 106 | `set_office_floor` | ✅ (SPEC.md, proof.jpg) |
 | 107 | `set_hospital_ward` | ✅ (SPEC.md, proof.jpg) |
 | 108 | `set_factory_bay` | ✅ (SPEC.md, proof.jpg) |
@@ -174,6 +176,8 @@ No humans (`docs/TASTE.md`), so no people assets.
 | 111 | `set_rooftop` | ✅ (SPEC.md, proof.jpg) |
 | 112 | `set_hvac_shaft` | ✅ (SPEC.md, proof.jpg) |
 | 113 | `set_street_shopfront` | ✅ (SPEC.md, proof.jpg) |
+| 114 | `set_villa` | ✅ (SPEC.md, proof.jpg) |
+| 115 | `set_studio` | ✅ (SPEC.md, proof.jpg) |
 | 116 | `asm_avitor_yard` | ✅ (SPEC.md, proof.jpg) |
 | 118 | `asm_avitor_bank` | ✅ (SPEC.md, proof.jpg) |
 | 119 | `asm_ceiling_xray` | ✅ (SPEC.md, proof.jpg) |
