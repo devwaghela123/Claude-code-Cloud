@@ -179,10 +179,11 @@ def render_seg(si):
                 im = card(im, dict(k="WARRANTY", t="3-year warranty", s="on the outdoor unit.*", n="*Terms and conditions apply."), *a2)
             elif fx == "sizes":
                 a = ease((t - seg["starts"][0] - 0.2) / 0.4)
-                for nm, lab in (("Inst_Lineup_3TR", "3 TR"), ("Inst_Lineup_5TR", "5 TR"), ("Inst_Lineup_8TR", "8 TR")):
-                    p = SH[src]["pins"][nm][min(len(SH[src]["pins"][nm]) - 1, i // 2)]; im = chip(im, (p[0], p[1] - 52), lab, a)
+                for tr_ in ("3", "5", "8", "10", "12", "16", "20"):
+                    nm, lab = f"Inst_Lineup_{tr_}TR", f"{tr_} TR"
+                    p = SH[src]["pins"][nm][min(len(SH[src]["pins"][nm]) - 1, i // 2)]; im = chip(im, (p[0], p[1] - 46), lab, a)
                 ca = card_alpha(dict(seg, card=dict(at=0)), t)
-                im = card(im, dict(k="THE RANGE", t="Seven models, 3 to 20 TR.", s="3  ·  5  ·  8  ·  10  ·  12  ·  16  ·  20 TR", n="One for every Enrich, from the mall salon to the flagship."), *ca)
+                im = card(im, dict(k="THE RANGE", t="Seven models, 3 to 20 TR.", s="One for every Enrich, mall salon to flagship.", n="10–20 TR sizes shown for illustration."), *ca)
             else:
                 im = card(im, c, *card_alpha(seg, t))
         elif kind == "still":

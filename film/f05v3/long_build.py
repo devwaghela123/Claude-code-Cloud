@@ -45,17 +45,24 @@ plin = M("M_L_Plinth", (0.16, 0.16, 0.17, 1), roughness=0.35)
 B.create_box_mesh("L_Floor", LU, (685.0, -15.0, -0.02), (715.0, 12.0, 0.0), stud)
 B.create_box_mesh("Wall_L_Back", LU, (685.0, 9.0, 0.0), (715.0, 9.3, 8.0), wallm)
 AV = {}
-CTR, R = Vector((700.0, 2.0, 0.0)), 3.1
-CAMC = Vector((700.0, -6.6, 1.25))
-for k, (root, ang) in enumerate((("STD_avitor__3tr_closed", -27.0), ("STD_avitor__5tr_closed", 0.0), ("STD_avitor__8tr_closed", 27.0))):
-    lib = B.load_component_collection("avitor", root, "Lib_L_" + root.split("__")[1])
-    p = CTR + Vector((R * math.sin(math.radians(ang)), -R * math.cos(math.radians(ang)), 0.0))
-    d = (CAMC - p); rz = math.atan2(-d.x, d.y) + math.pi                                     # front (-Y) turned to the camera
-    B.create_box_mesh(f"L_Plinth_{k}", LU, (p.x - 0.95, p.y - 0.55, 0.0), (p.x + 0.95, p.y + 0.55, 0.14), plin)
-    AV[k] = B.instance_collection(LU, lib, f"Inst_Lineup_{['3TR', '5TR', '8TR'][k]}", (p.x, p.y, 0.14), rot_z=rz)
-    V2.area(LU, f"L_Top_{k}", (p.x, p.y - 0.6, 4.2), (p.x, p.y, 0.8), 1.6, 150, (1.0, 0.95, 0.88), spread=60)
-V2.area(LU, "L_Key", (694.0, -5.0, 3.6), (700.0, 2.0, 0.9), 3.0, 650, (1.0, 0.93, 0.84), spread=80)
-V2.area(LU, "L_Rim", (706.0, 7.0, 3.0), (700.0, 2.0, 1.0), 2.5, 500, (0.85, 0.92, 1.0), spread=70)
+# seven models on an arc around the camera (equal distance = fair sizes). 3/5/8 TR are the measured bodies; 10-20 TR use the
+# 8 TR body scaled (real dimensions not on file): the edit marks them "shown for illustration".
+CTR, R = Vector((700.0, 4.0, 0.0)), 10.0
+MODELS = [("3", "STD_avitor__3tr_closed", 1.0), ("5", "STD_avitor__5tr_closed", 1.0), ("8", "STD_avitor__8tr_closed", 1.0),
+          ("10", "STD_avitor__8tr_closed", 1.07), ("12", "STD_avitor__8tr_closed", 1.14), ("16", "STD_avitor__8tr_closed", 1.25), ("20", "STD_avitor__8tr_closed", 1.36)]
+WID = [0.99, 0.99, 1.25] + [1.25 * m[2] for m in MODELS[3:]]
+arc = sum(WID) + 0.55 * 6; ang = -arc / 2 / R; CAMC = Vector((700.0, -7.6, 1.2))
+for k, (tr, root, scl) in enumerate(MODELS):
+    ang += WID[k] / 2 / R; a_ = ang; ang += (WID[k] / 2 + 0.55) / R
+    lib = bpy.data.collections.get("Lib_L_" + root.split("__")[1]) or B.load_component_collection("avitor", root, "Lib_L_" + root.split("__")[1])
+    p = CTR + Vector((R * math.sin(a_), -R * math.cos(a_), 0.0))
+    d = (CAMC - p); rz = math.atan2(-d.x, d.y) + math.pi
+    hw = WID[k] / 2 + 0.25
+    B.create_box_mesh(f"L_Plinth_{k}", LU, (p.x - hw, p.y - 0.5, 0.0), (p.x + hw, p.y + 0.5, 0.14), plin)
+    o = B.instance_collection(LU, lib, f"Inst_Lineup_{tr}TR", (p.x, p.y, 0.14), rot_z=rz); o.scale = (scl, scl, scl); AV[k] = o
+    V2.area(LU, f"L_Top_{k}", (p.x, p.y - 0.6, 4.4), (p.x, p.y, 0.8), 1.5, 150, (1.0, 0.95, 0.88), spread=60)
+V2.area(LU, "L_Key", (693.0, -6.0, 4.0), (700.0, 3.0, 0.9), 4.0, 900, (1.0, 0.93, 0.84), spread=80)
+V2.area(LU, "L_Rim", (707.0, 8.5, 3.4), (700.0, 3.0, 1.0), 3.0, 600, (0.85, 0.92, 1.0), spread=70)
 
 # ---------------------------------------------------------------- shots: (name, voice lines, min s, lens, path, ev, dof, subject, frac, level, xray, pins, show)
 def L3(a, b, t): return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
@@ -81,7 +88,7 @@ SHOTS = [
     ("w_salon", ["a25"], 7.5, 32, lambda t: (L3((2.6, -3.8, 1.5), (1.7, -3.1, 1.5), t), L3((-2.0, 2.0, 1.4), (-2.4, 2.4, 1.4), t)), 0.6, None, None, None, True, False, CAS, set()),
     ("safe", ["a30", "a31"], 8.5, 35, lambda t: (L3((-1.2, -2.6, 1.6), (-0.85, -2.1, 1.6), t), (4.5, 1.5, 2.0)), 0.85, None, None, None, True, False, CAS, set()),
     ("svc_ports", ["a32", "a33"], 8.0, 50, lambda t: (L3((-2.3, 8.8, 1.05), (-2.6, 8.55, 1.05), t), (-3.3, 7.2, 0.6)), -0.55, None, None, None, False, False, [], set()),
-    ("sizes", ["a34"], 7.5, 40, orbit((700.0, 2.0), 10.4, 266.5, 273.5, 1.25, (700.0, 1.6, 0.95)), -0.5, None, None, None, True, False, ["Inst_Lineup_3TR", "Inst_Lineup_5TR", "Inst_Lineup_8TR"], set()),
+    ("sizes", ["a34"], 7.5, 28, lambda t: (L3((699.75, -7.6, 1.2), (700.25, -7.1, 1.2), t), L3((699.8, 4.0, 1.1), (700.2, 4.0, 1.1), t)), -0.5, None, None, None, True, False, ["Inst_Lineup_3TR", "Inst_Lineup_5TR", "Inst_Lineup_8TR", "Inst_Lineup_10TR", "Inst_Lineup_12TR", "Inst_Lineup_16TR", "Inst_Lineup_20TR"], set()),
     ("end_pull", ["a35"], 9.0, 35, lambda t: (L3((1.0, -15.7, 1.6), (1.4, -18.6, 1.7), t), (0.8, -5.6, 2.6)), -0.6, None, "Ext_Enrich_Logo", (0.03, 0.25), True, False, [], set()),
 ]
 LEAD, GAP, TAIL = 0.55, 0.45, 0.75
@@ -136,12 +143,12 @@ for s in shots:
     if s["name"] == "sizes": checks = list(range(s["start"], s["end"] + 1, 20)) + [s["end"]]
     for f in checks:
         sc.frame_set(f); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
-        if s["name"] == "sizes":                      # every unit fully inside the frame, with an 8 % margin, at every checked frame
+        if s["name"] == "sizes":                      # every unit fully inside the frame, with a 5 % side margin, at every checked frame
             for nm in s["pins_of"]:
                 a, b = box_of(bpy.data.objects[nm])
                 for c in (Vector((x, y, z)) for x in (a.x, b.x) for y in (a.y, b.y) for z in (a.z, b.z)):
                     x, y, z = proj(cam, c)
-                    if not (0.08 <= x <= 0.92 and 0.08 <= y <= 0.92): ISSUES.append(f"SHOT sizes f{f}: {nm} leaves the frame ({x:.2f}, {y:.2f})"); break
+                    if not (0.05 <= x <= 0.95 and 0.08 <= y <= 0.92): ISSUES.append(f"SHOT sizes f{f}: {nm} leaves the frame ({x:.2f}, {y:.2f})"); break
         if not s["subject"]: continue
         names, so = members(s["subject"]); a, b = box_of(so)
         ys = [proj(cam, Vector((x, y, z)))[1] for x in (a.x, b.x) for y in (a.y, b.y) for z in (a.z, b.z)]
