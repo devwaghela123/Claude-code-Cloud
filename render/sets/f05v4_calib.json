@@ -1,0 +1,13 @@
+{
+ "name": "f05v4_calib",
+ "set": "set_salon",
+ "builder": "film/f05v3/long_build.py",
+ "res": "1920x1080",
+ "samples": 64,
+ "quality": "final",
+ "frames": "1200-1259,2200-2259,6100-6159",
+ "gpus": 3,
+ "chunk": 20,
+ "budget_usd": 2.5,
+ "note": "v4 calibration: measured cost per 1080p60 frame at final settings + noise/sharpness gates vs v3 (same frames)"
+}

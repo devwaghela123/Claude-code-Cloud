@@ -177,6 +177,10 @@ for s in shots:
         s["pins"][nm] = tr
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
 sc.cycles.adaptive_threshold = 0.05; sc.cycles.samples = 16
+if os.environ.get("QUALITY") == "final":               # v4 final settings (rule 3b): 64 spp adaptive, albedo+normal denoise, 1/4 shutter
+    sc.render.motion_blur_shutter = 0.25; sc.cycles.adaptive_threshold = 0.02; sc.cycles.samples = 64
+    sc.cycles.use_denoising = True; sc.cycles.denoiser = "OPENIMAGEDENOISE"
+    sc.cycles.denoising_input_passes = "RGB_ALBEDO_NORMAL"; sc.cycles.denoising_prefilter = "ACCURATE"; sc.cycles.denoising_quality = "HIGH"
 if os.environ.get("SET_RES"):
     sc.render.resolution_x, sc.render.resolution_y = map(int, os.environ["SET_RES"].split("x")); sc.render.resolution_percentage = 100
 sc.frame_set(1)

@@ -43,7 +43,7 @@ jobs:
         run: |
           J=$(git diff --name-only HEAD~1 HEAD -- 'render/sets/*.json' | head -1)
           echo "job=$J" >> "$GITHUB_OUTPUT"; [ -n "$J" ] || exit 0
-          for k in name set res samples budget_usd builder frames gpus chunk vo_only; do echo "$(echo $k | tr a-z A-Z)=$(python -c "import json;print(json.load(open('$J')).get('$k',''))")" >> "$GITHUB_ENV"; done
+          for k in name set res samples budget_usd builder frames gpus chunk vo_only quality; do echo "$(echo $k | tr a-z A-Z)=$(python -c "import json;print(json.load(open('$J')).get('$k',''))")" >> "$GITHUB_ENV"; done
       - name: Add the builder's REQUIRES to the checkout
         if: steps.pick.outputs.job != '' && env.VO_ONLY != 'True'
         run: |
