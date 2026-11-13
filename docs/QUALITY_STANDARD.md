@@ -51,6 +51,25 @@ The message is already right. The craft has to rise to it.
 - **The subject is never blocked.** If a wall hides it, the shot is wrong, not the wall.
 - **Indoor units are shot from the room, facing their outlet**: the viewer sits where the customer sits.
 
+### 3b. Camera discipline (Dev, 13 Nov, after Enrich v3: "awkward zooms", "barely visible", "shaky")
+- **No macro crops:**
+  - the subject is shown whole and fills 25–60% of the frame (a geyser, a tank, a basin, never its knob or badge);
+  - equipment is shot from about 2 m or more;
+  - lenses 24–50 mm (85 mm only for one product hero).
+- **Moves:** slow, constant-speed dolly / slide / crane with eased ends. No focal-length changes, no handheld.
+- **Depth of field off** by default. Only f/4+ on a deliberate detail, never on the subject.
+- **No noise boiling:** final settings (64 spp adaptive, denoiser with albedo + normal, 1080p) and a measured
+  frame-to-frame change of < 0.3 grey levels on a static shot before any full render.
+- **One machine on screen** for a single site, sized by `docs/CALCULATIONS.md` (pick the floor area so one model is
+  correct).
+- **Pipes near the machine:**
+  - four in one neat, parallel bundle;
+  - orthogonal, long-radius bends;
+  - one wall sleeve;
+  - never crossing or looping.
+- **Branding:** the AVITOR shows its full-colour wordmark (asset v3) and is readable whenever the machine is the
+  subject.
+
 ### 4. Make the point visible
 - When the voice talks about pipes, the pipes are the brightest, most saturated thing in frame (ceiling cut away or
   ghosted, the rest dimmed), and thick enough to read on a phone.
