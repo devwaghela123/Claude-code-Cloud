@@ -32,6 +32,8 @@ jobs:
             render/sets
             render/results/sets
             film/f05v3
+            film/f05v4
+            film/lib
             film/models05v2/enrich_white.png
             render/results/f05v3
             print/stickers_v2/fonts

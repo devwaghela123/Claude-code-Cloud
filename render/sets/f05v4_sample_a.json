@@ -1,0 +1,12 @@
+{
+ "name": "f05v4_sample_a",
+ "set": "set_salon",
+ "builder": "film/f05v4/salon_build.py",
+ "res": "1280x720",
+ "samples": 48,
+ "frames": "1-900",
+ "gpus": 5,
+ "chunk": 25,
+ "budget_usd": 3.0,
+ "note": "Enrich v4 30 s sample: fresh v4 salon (floor plan), one branded 8 TR AVITOR, 4-pipe bundle; 30 fps plates, edit interpolates to 60"
+}
