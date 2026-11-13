@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 sys.path.insert(0, os.path.join(ROOT, "film", "tools")); import prod_sound as SND
 OUT = sys.argv[1]; NW = int(sys.argv[2]) if len(sys.argv) > 2 else 4
 W, H, FPS = 1280, 720, 60
-CL = os.path.join(ROOT, "render/results/f05v3/f05v3_long_a"); STL = os.path.join(ROOT, "render/results/f05v3/f05v3_social_a")
+CL = os.environ.get("CLIPS_DIR") or os.path.join(ROOT, "render/results/f05v3/f05v3_long_a"); STL = os.path.join(ROOT, "render/results/f05v3/f05v3_social_a")
 VOD = os.path.join(ROOT, "render/results/f05v3/f05v3_long_vo/vo"); VO = json.load(open(f"{VOD}/vo.json"))["durations"]
 SH = {s["name"]: s for s in json.load(open(f"{CL}/shots.json"))}
 FD = os.environ["FONT_DIR"]; TMP = os.environ.get("EDIT_TMP", "/tmp/edit_long"); os.makedirs(TMP, exist_ok=True)
@@ -224,12 +224,13 @@ def render_seg(si):
     enc.stdin.close(); enc.wait(); return path
 
 if __name__ == "__main__":
-    order = list(range(len(SEG)))
-    end_i = next(i for i, s in enumerate(SEG) if s["kind"] == "end")
-    with Pool(NW) as pool: parts = pool.map(render_seg, [i for i in order if i != end_i])
-    parts.insert(end_i, render_seg(end_i))                      # needs the end_pull's last frame
-    lst = f"{TMP}/list.txt"; open(lst, "w").writelines(f"file '{p}'\n" for p in parts)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", f"{TMP}/pic.mp4"], check=True)
+    if os.environ.get("SOUND_ONLY") != "1":
+        order = list(range(len(SEG)))
+        end_i = next(i for i, s in enumerate(SEG) if s["kind"] == "end")
+        with Pool(NW) as pool: parts = pool.map(render_seg, [i for i in order if i != end_i])
+        parts.insert(end_i, render_seg(end_i))                      # needs the end_pull's last frame
+        lst = f"{TMP}/list.txt"; open(lst, "w").writelines(f"file '{p}'\n" for p in parts)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", f"{TMP}/pic.mp4"], check=True)
     # ------------------------------------------------------------ sound: Lily on the timeline, a quiet warm bed, small real sounds, voice first
     SR = SND.SR; n = int(TOTAL / FPS * SR) + SR; vo = np.zeros(n); bed = np.zeros(n)
     def put(buf, t, x, g=1.0):
@@ -244,9 +245,9 @@ if __name__ == "__main__":
         x = sum(np.sin(2 * np.pi * f * d_ + ci) * (0.5 if j == 0 else 0.28) for j, f in enumerate(chords[ci % 4])) * env * 0.06; put(bed, a0, x)
     for s in SEG:
         t0s = s["f0"] / FPS; dur = s["n"] / FPS
-        if s["src"] in ("o1_water", "r_water"): put(bed, t0s, SND.sfx("water")[: int(dur * SR)], 0.8)
-        if s["src"] in ("ow_alley", "c_pair", "meet_orbit", "fit_yard", "svc_ports", "g_pipes"): put(bed, t0s, SND.sfx("hum")[: int(dur * SR)], 0.5)
-        if s["src"] in ("day_glide", "r_glide", "w_salon", "safe", "o2_cassette"): put(bed, t0s, SND.sfx("room")[: int(dur * SR)], 0.6)
+        if s["src"] in ("o1_water", "r_water"): put(bed, t0s, SND.sfx("water", dur), 0.8)
+        if s["src"] in ("ow_alley", "c_pair", "meet_orbit", "fit_yard", "svc_ports", "g_pipes"): put(bed, t0s, SND.sfx("hum", dur), 0.5)
+        if s["src"] in ("day_glide", "r_glide", "w_salon", "safe", "o2_cassette"): put(bed, t0s, SND.sfx("room", dur), 0.6)
     env = np.convolve(np.abs(vo), np.ones(int(0.25 * SR)) / int(0.25 * SR), "same"); duck = 1 - 0.55 * np.clip(env / 0.05, 0, 1)
     mix = vo + bed * duck; mix /= max(1e-6, np.abs(mix).max() / 0.9)
     wf = wave.open(f"{TMP}/mix.wav", "wb"); wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR); wf.writeframes((mix * 32767).astype(np.int16).tobytes()); wf.close()
