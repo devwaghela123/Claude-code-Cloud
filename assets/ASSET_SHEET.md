@@ -208,3 +208,58 @@ No humans (`docs/TASTE.md`), so no people assets.
 | 143 | `dress_plants` | ✅ (SPEC.md, proof.jpg) |
 | 144 | `dress_signage` | ✅ (SPEC.md, proof.jpg) |
 **Total Tier 5 (#95–#144): 50 of 50.** Done ✅ 50 · pending ⬜ 0. (Kit total Tiers 1–5: 144 of 150.)
+
+
+---
+
+## Tier 6 — Part 3: Fill & Vignettes (25/25 Done ✅)
+
+| # | Asset ID | Variant Styles | Status |
+|---|---|---|---|
+| 31 | `vignette_living_coffee_table` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 32 | `vignette_console_entry` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 33 | `vignette_bookshelf` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 34 | `vignette_bedside` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 35 | `vignette_dining_set_table` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 36 | `pack_kitchen_counter` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 37 | `pack_fridge_and_pantry` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 38 | `pack_bathroom` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 39 | `pack_wardrobe_contents` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 40 | `pack_soft_furnishings` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 41 | `pack_wall_decor` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 42 | `pack_lamps` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 43 | `pack_indoor_plants` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 44 | `pack_office_desk` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 45 | `pack_meeting_room` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 46 | `pack_reception_front` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 47 | `pack_pantry_cafe` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 48 | `pack_retail_shelf` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 49 | `pack_salon_station` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 50 | `pack_spa_room` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 51 | `pack_hotel_room` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 52 | `pack_restaurant_table` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 53 | `pack_kids_and_study` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 54 | `pack_balcony_terrace` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 55 | `pack_utility_laundry` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+
+## Tier 6 — Part 2: Interior Furniture, Normal (15/15 Done ✅)
+
+| # | Asset ID | Variant Styles | Status |
+|---|---|---|---|
+| 16 | `sofa_normal` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 17 | `bed_normal` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 18 | `dining_normal` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 19 | `wardrobe_normal` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 20 | `study_desk` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 21 | `tv_unit_normal` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 22 | `modular_kitchen_normal` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 23 | `bathroom_normal` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 24 | `ceiling_fan` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 25 | `curtains_and_blinds` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 26 | `office_workstations` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 27 | `office_chairs` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 28 | `meeting_room_normal` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 29 | `reception_normal` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 30 | `shelving_and_storage` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+
+**Tier 6 Progress: 40 of 100 Done ✅ (Part 3: 25/25, Part 2: 15/15). Overall Kit: 184/244.**
