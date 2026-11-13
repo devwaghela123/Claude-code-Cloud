@@ -11,6 +11,6 @@ for s in shots:
     have = [f for f in range(s["start"], s["end"] + 1) if os.path.exists(f"{frames}/f{f:04d}.jpg")]
     print(s["name"], len(have), "of", s["end"] - s["start"] + 1)
     if len(have) != s["end"] - s["start"] + 1: continue
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "60", "-start_number", str(s["start"]), "-i", f"{frames}/f%04d.jpg",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(s.get("fps", 60)), "-start_number", str(s["start"]), "-i", f"{frames}/f%04d.jpg",
                     "-frames:v", str(len(have)), "-c:v", "libx264", "-preset", "slow", "-crf", "12", "-pix_fmt", "yuv420p", f"{out}/{s['name']}.mp4"], check=True)
 json.dump(shots, open(f"{out}/shots.json", "w"), indent=1)

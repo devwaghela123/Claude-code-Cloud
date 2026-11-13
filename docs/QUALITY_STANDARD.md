@@ -1,6 +1,7 @@
 # Quality standard: where we are landing (Dev, 12 Nov 2026)
 
 Read with `00_LATEST_CONTEXT.md` and `docs/TASTE.md`. This file is the bar for every film from now on.
+How to build, check and render to this bar: **`docs/TECHNICALS.md`** (mandatory; preflight before any Modal job).
 
 ## What Dev said (his words, kept)
 - "Our videos have gone just 25% better than we had before. Even now nothing is really clear in the video, many objects
@@ -203,3 +204,14 @@ wrong point: chairs facing away, the wash bay merged into the wall.
    3 cm inside a wall or more than 8 cm inside another asset. A failing set doesn't build.
 4. **Plan view:** a top-down render of every set goes with its proof, checked by eye.
 5. **Props:** dropped onto real surfaces by raycast, never at a guessed height.
+
+## Don'ts: found in the Enrich v3 concept D proof (13 Nov)
+- Don't draw air as lines, tubes or streamlines (the neon `fx_airflow` arcs, even visible from the street).
+- Don't let the camera see an unfinished back (wall-only stations used as an island read as tombstones).
+- Don't place wall-mounted equipment by guesswork: AC units sank 0.43 m into a "table" because their origin is the
+  bracket. Mount on a wall at real heights.
+- Don't leave a shot with nothing sharp for more than 1 s (the rack focus opened on 2 s of blur).
+- Don't let a pipe run off the edge of frame to nowhere: frame what it connects to (the tank beside the AVITORs).
+- Don't patch a scene globally to fix one shot (hidden objects still block rays; material loops by name hit
+  everything). Per-shot state is keyed; replaced objects are removed.
+- Don't send a job to Modal without the preflight (layout + semantic + shot checks + previs sheet), `docs/TECHNICALS.md`.

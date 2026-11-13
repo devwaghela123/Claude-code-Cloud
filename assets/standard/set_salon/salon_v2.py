@@ -59,6 +59,14 @@ def area(coll, name, loc, target, size, power, color, shape="RECTANGLE", size_y=
     coll.objects.link(o); hide(o); return o
 
 SUPPORT_STEP = 1.4
+def clamp_ring(coll, mat, p, d, r, name):
+    """A pipe clamp ring around the pipe at p, its axis along the run d (no flat boxes under pipes)."""
+    bpy.ops.mesh.primitive_torus_add(major_radius=r + 0.008, minor_radius=0.007, major_segments=24, minor_segments=8, location=tuple(p))
+    t = bpy.context.active_object; t.name = name
+    t.rotation_mode = "QUATERNION"; t.rotation_quaternion = Vector(d).normalized().to_track_quat("Z", "Y")
+    t.data.materials.append(mat)
+    for c in t.users_collection: c.objects.unlink(t)
+    coll.objects.link(t)
 def supports(B, coll, mat, pts, r):
     """Rule 8: a support at least every 1.5 m. Plenum runs hang on threaded rods from the slab (z 3.40); runs within
     0.35 m of a wall face get a wall bracket; low runs in the yard stand on a steel post with a saddle."""
@@ -71,12 +79,13 @@ def supports(B, coll, mat, pts, r):
             p = a + d * (i / (k + 1)); n += 1
             if p.z > 2.84:                                          # hanger rod to the slab + clamp ring
                 B.create_box_mesh(f"Hanger_{n}_{coll.name}", coll, (p.x - 0.006, p.y - 0.006, p.z + r), (p.x + 0.006, p.y + 0.006, 3.40), mat)
-                B.create_box_mesh(f"Clamp_{n}_{coll.name}", coll, (p.x - 0.012, p.y - r - 0.01, p.z - r - 0.01), (p.x + 0.012, p.y + r + 0.01, p.z + r + 0.01), mat)
+                clamp_ring(coll, mat, p, d, r, f"Clamp_{n}_{coll.name}")
             elif p.y < 6.10 and p.y > 5.70:                         # bracket off the building's north wall (face y 5.70)
                 B.create_box_mesh(f"Bracket_{n}_{coll.name}", coll, (p.x - 0.02, 5.70, p.z - r - 0.03), (p.x + 0.02, p.y + r, p.z - r), mat)
-            else:                                                   # ground stand: post + saddle
-                B.create_box_mesh(f"Stand_{n}_{coll.name}", coll, (p.x - 0.025, p.y - 0.025, 0.0), (p.x + 0.025, p.y + 0.025, p.z - r), mat)
-                B.create_box_mesh(f"Saddle_{n}_{coll.name}", coll, (p.x - 0.06, p.y - r, p.z - r - 0.012), (p.x + 0.06, p.y + r, p.z - r), mat)
+            else:                                                   # ground stand: slim post + clamp ring, base plate
+                B.create_box_mesh(f"Stand_{n}_{coll.name}", coll, (p.x - 0.018, p.y - 0.018, 0.0), (p.x + 0.018, p.y + 0.018, p.z - r), mat)
+                B.create_box_mesh(f"StandBase_{n}_{coll.name}", coll, (p.x - 0.06, p.y - 0.06, 0.0), (p.x + 0.06, p.y + 0.06, 0.008), mat)
+                clamp_ring(coll, mat, p, d, r, f"Clamp_{n}_{coll.name}")
     return n
 
 # ---------------------------------------------------------------- MEP: two AVITORs, tank, cassettes, pipes
@@ -128,12 +137,13 @@ def build_mep(B, mep, arch, mats):
     # hot water to the salon: tank top -> sleeve east of the back room -> plenum -> wash zone + pedicure (drops in walls)
     ts = port_world(tank, lib_tank, "PORT_hw_supply"); tr = port_world(tank, lib_tank, "PORT_hw_return")
     tx, ty = tank.location.x, tank.location.y
-    P("MEP_HW_Building_Supply", [ts, (ts.x, ts.y, ts.z + 0.12), (tx - 0.55, ts.y, ts.z + 0.12), (tx - 0.55, ty, 0.30),
-                                 (tx - 0.55, 5.88, 0.30), (tx - 0.55, 5.88, 2.45), (-2.05, 5.88, 2.45), (-2.05, 5.30, 2.45),
+    # outer pair (supply) and inner pair (return) run along the wall low and turn in at different x: no crossing in plan
+    P("MEP_HW_Building_Supply", [ts, (ts.x, ts.y, ts.z + 0.12), (tx - 0.55, ts.y, ts.z + 0.12), (tx - 0.55, ty, 0.42),
+                                 (tx - 0.55, 6.02, 0.42), (-2.05, 6.02, 0.42), (-2.05, 5.30, 0.42),
                                  (-2.05, 5.30, 3.00), (-2.05, 4.90, 3.00), (6.60, 4.90, 3.00)], 0.020, red)
-    P("MEP_HW_Building_Return", [tr, (tr.x + 0.25 * (tr.x - tx), tr.y + 0.25 * (tr.y - ty), tr.z), (tx - 0.42, tr.y + 0.25 * (tr.y - ty), tr.z),
-                                 (tx - 0.42, 6.02, 0.22), (-1.85, 6.02, 0.22), (-1.85, 6.02, 2.30), (-1.85, 5.30, 2.30),
-                                 (-1.85, 5.30, 2.92), (-1.85, 5.08, 2.92), (6.60, 5.08, 2.92)], 0.016, red)
+    P("MEP_HW_Building_Return", [tr, (tr.x + 0.25 * (tr.x - tx), tr.y + 0.25 * (tr.y - ty), tr.z), (tx - 0.40, tr.y + 0.25 * (tr.y - ty), tr.z),
+                                 (tx - 0.40, 5.88, 0.26), (-1.70, 5.88, 0.26), (-1.70, 5.30, 0.26),
+                                 (-1.70, 5.30, 2.92), (-1.70, 5.08, 2.92), (6.60, 5.08, 2.92)], 0.016, red)
     # condensate: one sloped drain per cassette row (1:100) to the west wall, down to the floor trap
     for k, (cy, xs) in enumerate(((3.2 + 0.45, 5.8), (-0.5 + 0.45, 4.5), (-3.5 + 0.45, 4.5))):
         z0 = 2.98; L = xs + 6.85
@@ -143,7 +153,7 @@ def build_mep(B, mep, arch, mats):
 # ---------------------------------------------------------------- light (rule 5b): motivated base + shaped film lights
 DOWNLIGHTS = [(5.4, -3.8), (5.4, -1.4), (5.4, 1.0), (3.3, -3.8), (3.3, -1.4), (3.3, 1.0), (-4.6, -3.4), (-3.2, -3.6),
               (-6.2, -2.5), (-6.2, -1.0), (3.0, 4.4), (4.8, 4.4), (6.6, 4.4), (-1.2, 4.0), (0.5, 4.0), (-0.3, 2.2),
-              (0.8, -4.3), (-1.8, -1.6)]
+              (0.8, -4.3), (-1.8, -1.6), (0.9, -3.8), (0.9, -1.4), (0.9, 1.0)]   # + the island's west chairs (v2.1)
 def rig_light_interior_day(sc, lights, arch, mats, sky_path):
     w = sc.world; nt = w.node_tree; bg = nt.nodes["Background"]
     env = nt.nodes.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(sky_path); env.image.pack()
@@ -182,7 +192,7 @@ def rig_light_interior_day(sc, lights, arch, mats, sky_path):
 # ---------------------------------------------------------------- fill (Poly Haven CC0 + dress_salon), dropped on surfaces
 FILL = [  # (library id, x, y, rot_z deg, z_from)  z_from: raycast start height (drop onto the first surface below it)
     ("potted_plant_01", -6.45, -5.0, 20, 2.6), ("potted_plant_02", 6.45, -5.0, 0, 2.6), 
-    ("potted_plant_01", -2.85, 1.05, 0, 2.6), ("potted_plant_04", -4.15, -3.85, 0, 1.4), ("potted_plant_02", -1.90, 0.95, 60, 2.6),
+    ("potted_plant_01", -6.55, 1.10, 0, 2.6), ("potted_plant_04", -4.15, -3.85, 0, 1.4), ("potted_plant_02", -1.90, 0.95, 60, 2.6),
     ("standing_picture_frame_01", -5.05, -3.85, 15, 1.4), ("ceramic_vase_01", -6.75, -2.85, 0, 1.75), ("ceramic_vase_02", -6.75, -2.25, 0, 1.25),
     ("brass_vase_03", -6.75, -1.25, 0, 1.75), ("ceramic_vase_03", -6.75, -0.75, 0, 0.9), ("book_encyclopedia_set_01", -6.75, -2.5, 90, 0.9),
     ("book_encyclopedia_set_01", -6.75, -1.0, 90, 1.25), ("modern_coffee_table_01", -5.0, -0.50, 0, 1.0), ("wicker_basket_01", 2.45, 4.3, 0, 1.0),
@@ -225,6 +235,7 @@ def fill(B, sc, furn, lights):
 FACING = {  # instance name prefix -> target the front (-Y) must point at
     "Inst_Chair_East_": lambda o: (o.location.x + 1.0, o.location.y), "Inst_Station_East_": lambda o: (o.location.x - 1.0, o.location.y),
     "Inst_Chair_Island_": lambda o: (o.location.x - 1.0, o.location.y), "Inst_Station_Island_": lambda o: (o.location.x + 1.0, o.location.y),
+    "Inst_Chair_IslandW_": lambda o: (o.location.x + 1.0, o.location.y),
     "Inst_Backwash_": lambda o: (o.location.x, 0.0), "Inst_Pedicure_": lambda o: (o.location.x, 0.0),
     "Inst_RetailShelf_": lambda o: (0.0, o.location.y), "Inst_ReceptionDesk": lambda o: (o.location.x, -9.0),
     "Inst_AVITOR_": lambda o: (o.location.x, 20.0), "Inst_Waiting_Sofa": lambda o: (o.location.x, -9.0),
@@ -255,3 +266,79 @@ def layout_check(sc):
     print(f"LAYOUT CHECK: {len(insts)} instances, {len(issues)} issue(s)")
     for s in issues: print("  " + s)
     return issues
+
+
+# ---------------------------------------------------------------- semantic check (docs/TECHNICALS.md section 3)
+WALL_BACKED = ("Inst_Station_East_", "Inst_RetailShelf_", "Inst_Old_Geyser_", "Inst_Alley_Split_", "Inst_Backwash_")
+def semantic_check(sc):
+    """Pairs (chair <-> station), finished backs (wall-backed assets have a wall behind), floor (nothing sunk)."""
+    bpy.context.view_layer.update(); issues = []
+    insts = [o for o in sc.objects if o.instance_type == "COLLECTION" and o.instance_collection and o.name.startswith("Inst_")]
+    box = {o.name: inst_aabb(o) for o in insts}
+    walls = [ob_aabb(w) for w in sc.objects if w.type == "MESH" and w.name.startswith(("Wall_", "Alley_Wall", "Old_Wall", "Yard_BoundaryWall"))]
+    def front(o):
+        f = o.matrix_world.to_3x3() @ Vector((0, -1, 0)); f.z = 0; return f.normalized()
+    def centre(n): a, b = box[n]; return (a + b) / 2
+    chairs = [o for o in insts if o.name.startswith("Inst_Chair_")]; stations = [o for o in insts if o.name.startswith("Inst_Station_")]
+    for c in chairs:                                         # a station within 1.4 m in front of every chair
+        ok = any((centre(s.name) - c.location).dot(front(c)) > 0.2 and (centre(s.name) - c.location).length < 1.4 for s in stations)
+        if not ok: issues.append(f"PAIR {c.name}: no station in front within 1.4 m")
+    for st in stations:                                      # and a chair in front of every station face
+        faces = [front(st)] + ([-front(st)] if "Island" in st.name else [])
+        for f in faces:
+            if not any((c.location - st.location).dot(f) > 0.2 and (c.location - st.location).length < 1.4 for c in chairs):
+                issues.append(f"PAIR {st.name}: a station face with no chair in front")
+    for o in insts:                                          # finished backs: wall within 0.15 m behind
+        if o.name.startswith(WALL_BACKED) and box[o.name]:
+            a, b = box[o.name]; back = -front(o)
+            ext = abs(back.x) * (b - a).x / 2 + abs(back.y) * (b - a).y / 2          # half depth along the back direction
+            probe = centre(o.name) + back * (ext + 0.05)
+            hit = any(w[0].x - 0.15 <= probe.x <= w[1].x + 0.15 and w[0].y - 0.15 <= probe.y <= w[1].y + 0.15 for w in walls)
+            if not hit: issues.append(f"BACK {o.name}: unfinished back with no wall behind")
+    for o in insts:                                          # floor: nothing sunk (ceiling units excepted)
+        if box[o.name] and not o.name.startswith(("Inst_Cassette", "Inst_Pendant", "Inst_FX")) and box[o.name][0].z < -0.03:
+            issues.append(f"FLOOR {o.name}: {box[o.name][0].z:.2f} m below the floor")
+    print(f"SEMANTIC CHECK: {len(insts)} instances, {len(issues)} issue(s)")
+    for i in issues: print("  " + i)
+    return issues
+
+# ---------------------------------------------------------------- physics you can see (TECHNICALS section 6)
+def part_world(inst, keyword):
+    """World position of a named part inside an instanced variant (e.g. the backwash faucet spout)."""
+    lib = inst.instance_collection
+    for o in lib.all_objects:
+        if keyword in o.name:
+            return (inst.matrix_world @ Matrix.Translation(-lib.instance_offset) @ chain(o)).translation.copy()
+    raise KeyError(keyword)
+
+def water_stream(B, coll, spout, bowl, name="FX_Water"):
+    """A real stream: a thin tube from the spout, arcing into the bowl; clear water (IOR 1.33)."""
+    m = bpy.data.materials.get("M_Water") or bpy.data.materials.new("M_Water")
+    m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (0.95, 0.97, 1.0, 1); b.inputs["Roughness"].default_value = 0.12
+    b.inputs["IOR"].default_value = 1.33; b.inputs["Transmission Weight"].default_value = 0.55   # aerated tap water reads white-ish
+    mid = spout + Vector((0, 0, -0.02)) + (bowl - spout) * 0.35
+    pts = [spout, mid, bowl]
+    return B.create_pipe(name, coll, pts, radius=0.0065, mat=m)
+
+def volume_box(coll, name, centre, size, density, color, fade_up=True):
+    """Low-density volume (steam / cool air): a box with a gradient so it fades out, never a solid shape."""
+    bpy.ops.mesh.primitive_cube_add(size=1, location=tuple(centre)); o = bpy.context.active_object; o.name = name
+    o.scale = tuple(size)
+    m = bpy.data.materials.new("M_" + name); m.use_nodes = True; nt = m.node_tree
+    for n in list(nt.nodes):
+        if n.type != "OUTPUT_MATERIAL": nt.nodes.remove(n)
+    out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+    vol = nt.nodes.new("ShaderNodeVolumePrincipled"); vol.inputs["Color"].default_value = (*color, 1)
+    tc = nt.nodes.new("ShaderNodeTexCoord"); sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 6.0; mr = nt.nodes.new("ShaderNodeMapRange"); mul = nt.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"
+    mul2 = nt.nodes.new("ShaderNodeMath"); mul2.operation = "MULTIPLY"; mul2.inputs[1].default_value = density
+    nt.links.new(tc.outputs["Generated"], sep.inputs[0]); nt.links.new(tc.outputs["Generated"], nz.inputs["Vector"])
+    nt.links.new(sep.outputs["Z"], mr.inputs["Value"])
+    mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = (1.0, 0.0) if fade_up else (0.0, 1.0)
+    nt.links.new(mr.outputs["Result"], mul.inputs[0]); nt.links.new(nz.outputs["Fac"], mul.inputs[1])
+    nt.links.new(mul.outputs["Value"], mul2.inputs[0]); nt.links.new(mul2.outputs["Value"], vol.inputs["Density"])
+    nt.links.new(vol.outputs["Volume"], out.inputs["Volume"])
+    o.data.materials.append(m)
+    for c in o.users_collection: c.objects.unlink(o)
+    coll.objects.link(o); return o

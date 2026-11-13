@@ -37,8 +37,8 @@ def hblur(im, k):
 
 
 print("loading shots")
-M = {n: clip(n) for n in ("d1_street", "d2_rackfocus", "d3_wash", "d4_door", "d5_alley", "d6_yard_push", "d7_pullback")}
-S = {n: still(n) for n in ("x1_mirror", "x2_coolair", "x3_towels", "x4_avitor_hero")}
+M = {n: clip(n) for n in ("d1_street", "d2_dolly", "d3_wash", "d4_door", "d5_alley", "d6_yard_push", "d7_pullback_open")}
+S = {n: still(n) for n in ("x1_mirror", "x2_cassette", "x3_water", "x4_avitor_hero")}
 def vo_len(k):
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{VO}/{k}.mp3"], capture_output=True, text=True).stdout
     return float(out.strip() or 0) - 0.25
@@ -52,10 +52,10 @@ tb, tm, tr = F("b", 46), F("m", 24), F("r", 16)
 def fr(n, t0, t): return M[n][min(len(M[n]) - 1, int((t - t0) * FPS))]
 def frame(t):
     if t < 0.9:                                                # three cuts on the beat
-        k = int(t / 0.3); n = ("x1_mirror", "x2_coolair", "x3_towels")[k]
+        k = int(t / 0.3); n = ("x1_mirror", "x2_cassette", "x3_water")[k]
         return zoom(S[n], 1.14 - 0.10 * ease((t - 0.3 * k) / 0.12))
     if t < 4.1: return fr("d1_street", 0.9, t)
-    if t < 9.1: return fr("d2_rackfocus", 4.1, t)
+    if t < 9.1: return fr("d2_dolly", 4.1, t)
     if t < 13.1: return fr("d3_wash", 9.1, t)
     if t < 17.1:
         im = fr("d4_door", 13.1, t)
@@ -79,7 +79,7 @@ def frame(t):
         im = text(im, "Cools the salon.", tb, (64, 560), fill=BLUE)
         return text(im, "Heats its water. At the same time.", tb, (64, 620), fill=RED)
     if t < END:
-        im = fr("d7_pullback", 26.0, t)
+        im = fr("d7_pullback_open", 26.0, t)
         im = text(im, "Up to 40% less power.*", F("b", 56), (64, 590), a=fade_in(t - 26.3))
         return text(im, "*Compared with a separate AC and water heaters. Savings depend on use.", tr, (66, 672), a=fade_in(t - 26.5))
     u = t - END; im = Image.new("RGB", (W, H), (11, 13, 16)); a = fade_in(u, 0.4)

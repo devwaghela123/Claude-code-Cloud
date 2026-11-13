@@ -381,6 +381,7 @@ def build_salon_scene(variant_idx=0):
     # Load required library collections
     coll_station = load_component_collection("styling_station", v_station, "Lib_StylingStation")
     coll_chair = load_component_collection("styling_chair", v_chair, "Lib_StylingChair")
+    coll_island = load_component_collection("styling_station", "STD_styling_station__industrial", "Lib_StylingIsland")
     coll_backwash = load_component_collection("backwash_unit", v_backwash, "Lib_BackwashUnit")
     coll_pedicure = load_component_collection("pedicure_chair", v_pedicure, "Lib_PedicureChair")
     coll_manicure = load_component_collection("manicure_table", v_manicure, "Lib_ManicureTable")
@@ -405,8 +406,11 @@ def build_salon_scene(variant_idx=0):
     # Central Island (3 stations facing East, rot_z = 0)
     island_y_locs = [-3.8, -1.4, 1.0]
     for idx, iy in enumerate(island_y_locs):
-        instance_collection(furniture_coll, coll_station, f"Inst_Station_Island_{idx+1}", (1.8, iy, 0.0), rot_z=math.pi*0.5)
+        # v2.1 (13 Nov): the island is DOUBLE-SIDED (industrial variant: twin mirrors, finished both sides) with a chair on
+        # each side. The minimalist variant is wall-only (origin at its back plane, blank back): TECHNICALS section 3.
+        instance_collection(furniture_coll, coll_island, f"Inst_Station_Island_{idx+1}", (1.8, iy, 0.0), rot_z=math.pi*0.5)
         instance_collection(furniture_coll, coll_chair, f"Inst_Chair_Island_{idx+1}", (2.8, iy, 0.0), rot_z=-math.pi*0.5)
+        instance_collection(furniture_coll, coll_chair, f"Inst_Chair_IslandW_{idx+1}", (0.8, iy, 0.0), rot_z=math.pi*0.5)
 
     # Instance Hair Wash Zone (3 backwash units facing South)
     backwash_x_locs = [3.0, 4.8, 6.6]
@@ -414,8 +418,9 @@ def build_salon_scene(variant_idx=0):
         instance_collection(furniture_coll, coll_backwash, f"Inst_Backwash_{idx+1}", (bx, 4.8, 0.0), rot_z=0.0)
 
     # Hood Dryers in Wash Zone
-    instance_collection(furniture_coll, coll_dryer, "Inst_HoodDryer_1", (-2.15, 1.95, 0.0), rot_z=math.pi / 2)
-    instance_collection(furniture_coll, coll_dryer, "Inst_HoodDryer_2", (-1.45, 1.95, 0.0), rot_z=math.pi / 2)
+    # dryers sit in the colour corner by the west island chairs, out of the door and wash sightlines
+    instance_collection(furniture_coll, coll_dryer, "Inst_HoodDryer_1", (-0.55, -4.75, 0.0), rot_z=0.0)
+    instance_collection(furniture_coll, coll_dryer, "Inst_HoodDryer_2", (0.35, -4.75, 0.0), rot_z=0.0)
 
     # Instance Nail & Pedicure Spa
     instance_collection(furniture_coll, coll_pedicure, "Inst_Pedicure_1", (-1.2, 4.4, 0.15), rot_z=0.0)
@@ -536,7 +541,7 @@ def main():
     import importlib.util
     spec = importlib.util.spec_from_file_location("salon_v2", os.path.join(OUT_DIR, "salon_v2.py"))
     V2 = importlib.util.module_from_spec(spec); spec.loader.exec_module(V2)
-    issues = V2.layout_check(sc)
+    issues = V2.layout_check(sc) + V2.semantic_check(sc)
     if issues and os.environ.get("ALLOW_ISSUES") != "1":
         raise SystemExit("layout check failed: fix the set before rendering")
     if os.environ.get("SET_RES"):            # e.g. "1280x720" for proofs / film frames

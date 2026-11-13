@@ -27,3 +27,18 @@ Footnote on screen (≥ 16 px): *Compared with a separate AC and water heaters. 
 **Render plan when approved:** 30 s at 30 fps = 900 frames, one 30 s block, Modal projetx (estimate ~$0.40 from A's
 measured $0.00042 a frame). New VO via the `XI_KEY` GitHub secret.
 **Weakness:** the regular-way alley (shot 5) is a new small set; it must be as dressed as the salon or it repeats A's problem.
+
+## Review of the v1 proof (13 Nov) and what v2 changes (built and preflighted, not rendered)
+| # | v1 fault | Cause | v2 |
+|---|---|---|---|
+| 1 | Neon blue air arcs everywhere | unvetted `fx_airflow` asset | banned; no air FX (two volume attempts failed) |
+| 2 | Tombstone slabs mid-salon, chairs looking wrong | wall-only stations used as an island | double-sided industrial island, chairs both sides (9 stations); semantic check |
+| 3 | AC units "on a table" in the alley | split origin is the bracket; placed at z 0 | wall-mounted under windows on 3 floors; floor check |
+| 4 | Alley read as a room | one wall, interior light | two walls, windows, copper + drains, VRF at ground, daylight |
+| 5 | Wash: one basin, bare wall, no water | not dressed; claim not shown | backbar + towels; real tap stream (from the spout's world position) + faint steam |
+| 6 | Door shot blocked, blank walls | no subject check | centred door + STAFF ONLY plaque; dryers moved; shot check |
+| 7 | 2 s of blur; card-like leaves | focus timing; low-poly plant | shallow-focus dolly held on the island; Poly Haven plant at the edge |
+| 8 | No open piping | dropped from the script | close: ceiling cut away, pipes lit (as in style test A) |
+| 9 | Red pipe "goalpost" | tank out of frame; high routing | tank in frame; low wall entry; clamp-ring supports |
+| 10 | Runner build failed | hand-kept sparse list | builder `REQUIRES` read by the workflow |
+Preflight (local): layout 0 · semantic 0 · shot 0 issues; previs sheet checked shot by shot.

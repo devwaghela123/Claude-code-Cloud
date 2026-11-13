@@ -26,6 +26,7 @@
 ## Product facts (Dev, 12 Nov)
 - Warranty: **"3-year warranty on the outdoor unit."** We do NOT give a comprehensive warranty: never write or say "comprehensive".
 - Range: seven models, **3, 5, 8, 10, 12, 16 and 20 TR** ("3 to 20 TR").
+- Building, checking and rendering: **`docs/TECHNICALS.md`** (preflight before any Modal job).
 - Sizing, piping and hot-water maths: **`docs/CALCULATIONS.md`** (8.75 TR per 1,000 sq ft, 120–140% diversity, block load).
 
 ## Memory: GitHub first

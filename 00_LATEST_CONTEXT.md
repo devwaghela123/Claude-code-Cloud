@@ -1,4 +1,9 @@
-# LATEST CONTEXT (read this first) — updated 12 Nov 2026
+# LATEST CONTEXT (read this first)
+
+> **13 Nov:** engineering rules in **`docs/TECHNICALS.md`** (preflight: layout + semantic + shot checks + previs before
+> any Modal job). Enrich v3 concept D v2 is built and preflighted (not rendered): `film/f05v3/concept_d_build.py`,
+> review in `docs/films/05_enrich_v3_concept_D.md`. Style test A (`film/out/drafts/f05v3_style_test_A.mp4`) is the
+> current quality reference. — updated 12 Nov 2026
 
 > **Night of 12 Nov: newest hand-off is `docs/AGENT_PROMPT_continue.md`** (98 assets; set_salon fixed with open items; regulation 5b on light; next: finish set_salon → Enrich v3 pre-production).
 
