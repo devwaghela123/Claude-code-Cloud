@@ -1,1 +1,1 @@
-{"name": "f05v3_long_a", "set": "set_salon", "builder": "film/f05v3/long_build.py", "res": "1280x720", "samples": 18, "frames": "1-8773", "gpus": 10, "chunk": 40, "budget_usd": 6.2, "attempt": 2, "note": "all seven models in the line-up"}
+{"name": "f05v3_long_a", "set": "set_salon", "builder": "film/f05v3/long_build.py", "res": "1280x720", "samples": 18, "frames": "1-8773", "gpus": 10, "chunk": 40, "budget_usd": 6.2, "attempt": 3, "note": "all seven models in the line-up"}
