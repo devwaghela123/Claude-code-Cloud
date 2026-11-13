@@ -162,6 +162,10 @@ No humans (`docs/TASTE.md`), so no people assets.
 | 97 | `set_gym` | ✅ (SPEC.md, proof.jpg) |
 | 99 | `set_hotel_lobby` | ✅ (SPEC.md, proof.jpg) |
 | 100 | `set_restaurant` | ✅ (SPEC.md, proof.jpg) |
+| 101 | `set_commercial_kitchen` | ✅ (SPEC.md, proof.jpg) |
+| 102 | `set_home_living` | ✅ (SPEC.md, proof.jpg) |
+| 103 | `set_home_bedroom` | ✅ (SPEC.md, proof.jpg) |
+| 104 | `set_home_kitchen` | ✅ (SPEC.md, proof.jpg) |
 | 116 | `asm_avitor_yard` | ✅ (SPEC.md, proof.jpg) |
 | 118 | `asm_avitor_bank` | ✅ (SPEC.md, proof.jpg) |
 | 119 | `asm_ceiling_xray` | ✅ (SPEC.md, proof.jpg) |

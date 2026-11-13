@@ -3,6 +3,7 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-13
+- Standard Kit: Tier 5 Ready Sets Batch 2 (`#101 set_commercial_kitchen`, `#102 set_home_living`, `#103 set_home_bedroom`, `#104 set_home_kitchen`) built, proof-rendered, and verified on local CPU (Claude).
 - Standard Kit: Tier 5 Ready Sets Batch 1 (`#96 set_spa`, `#97 set_gym`, `#99 set_hotel_lobby`, `#100 set_restaurant`) built, proof-rendered, and verified on local CPU (Claude).
 - Standard Kit: Tier 5 B2/B3/B4 complete (`#127 rig_light_interior_evening`, `#143 dress_plants`, `#144 dress_signage` built, pivot-checked, proof-rendered, and verified on local CPU) (Claude).
 - Standard Kit: Tier 5 batch (`#130 fx_xray`, `#131 fx_airflow`, `#134 cam_library`, `#135 grade_presets`) built, pivot-checked, proof-rendered, and verified on local CPU (Claude).
