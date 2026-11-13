@@ -75,6 +75,29 @@ The message is already right. The craft has to rise to it.
   ghosted, the rest dimmed), and thick enough to read on a phone.
 - One idea per shot. The thing being talked about fills at least a quarter of the frame height.
 
+### 4b. Information on screen: no floating grey boxes (Dev, 13 Nov)
+The frosted panels used for all information in Enrich v3 made the film harder to understand. **No boxes or panels
+behind type.** Each kind of information has one style (menu with mock-ups and references in
+`docs/research/info_styles/`):
+
+| Information | Style |
+|---|---|
+| Place, time, context | lower third, no box: kicker + thin rule + title, a soft shadow at the bottom of the frame |
+| One number per scene | one big number beside the subject, footnote small at the bottom |
+| Facts on objects (cassette, pipe, tank) | small tags pinned to the object, tracked from Blender as the camera moves |
+| Explaining the machine | thin leader-line callouts (2–3 at most), or a cutaway with coloured labels |
+| A statement (hook, safe mode) | big type in the shot's planned empty space, or one centred line over a dimmed shot |
+| A comparison | one image split down the middle, two short labels (never split-screen cards) |
+| Chapter break (at most 2 per film) | a chapter card with a gradient or a blurred frame, never a flat fill |
+| The summary at the end | a strip of three facts |
+
+**Type rules:**
+- one layout grid and safe margins;
+- one idea on screen at a time, placed on the spoken word;
+- never over the subject or a logo;
+- minimum 24 px at 1080p (16 px at 720p);
+- footnotes with an asterisk where `CLAUDE.md` requires them.
+
 ### 5. Colour and vibrance
 - A colour script per film: a key palette per sequence (warm salon gold, cool blue for cooling, red for hot water) and
   saturated accents on a calm base. Not grey-on-beige.
@@ -244,3 +267,31 @@ wrong point: chairs facing away, the wash bay merged into the wall.
 - Don't patch a scene globally to fix one shot (hidden objects still block rays; material loops by name hit
   everything). Per-shot state is keyed; replaced objects are removed.
 - Don't send a job to Modal without the preflight (layout + semantic + shot checks + previs sheet), `docs/TECHNICALS.md`.
+
+## Don'ts: found in the Enrich v3 long film (13 Nov; measured; Dev: "totally garbage")
+Inspection fails a shot that repeats one of these. Evidence: `docs/films/img/v3_review/`; plan: `docs/films/05_enrich_v4_PLAN.md`.
+- **Opening:**
+  - Don't open on details. The first 10 s must say what the film is about (v3: a basin close-up, AVITOR only at 0:45).
+- **Camera:**
+  - Don't crop a subject into a macro (geyser knob, tank badge, pipe joint, basin). Show it whole, at 24–50 mm, from
+    about 2 m or more.
+  - Don't hold a close-up: the basin ran 12 s.
+- **Render:**
+  - Don't render at 16–18 samples: per-frame denoising boils (0.7–1.6 grey levels/frame on static shots) and reads as
+    shaking.
+  - Final settings are 64 spp adaptive + denoiser with albedo / normal, 1080p.
+- **Branding:**
+  - Don't show the machine without its brand: the AVITOR's full-colour wordmark must be readable when the machine is
+    the subject.
+- **One site:**
+  - Don't show two machines for one site, or pipes that cross and loop. One machine, four pipes in one bundle.
+- **Sets:**
+  - Don't let station frames, mirrors or chairs sit between the camera and the subject.
+  - Don't say "busiest hour" over empty chairs.
+- **Look:**
+  - Don't use flat single-colour materials or large solid colour areas (rule 5c).
+- **Type and comparisons:**
+  - Don't tell comparisons with split-screen cards, or put numbers over a blurred background.
+  - Don't use floating boxes (rule 4b).
+- **Line-up:**
+  - Don't fake model sizes by scaling a body. Show only measured bodies (3, 5, 8 TR) and name the rest.

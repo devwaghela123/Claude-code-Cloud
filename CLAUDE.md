@@ -38,6 +38,16 @@
 - Building, checking and rendering: **`docs/TECHNICALS.md`** (preflight before any Modal job).
 - Sizing, piping and hot-water maths: **`docs/CALCULATIONS.md`** (8.75 TR per 1,000 sq ft, 120–140% diversity, block load).
 
+## Regulations (Dev, 13 Nov): read `docs/QUALITY_STANDARD.md` before any film work
+- Hook in the first 10 s.
+- Camera discipline (3b): no macro crops or zooms, subject whole, 24–50 mm, depth of field off, no shimmer
+  (64 spp, 1080p60).
+- Information without boxes (4b).
+- Light (5b): motivated light + shaped film lights, real shadow.
+- No solid colours (5c).
+- One AVITOR per site, sized by `docs/CALCULATIONS.md`; four pipes in one clean bundle.
+- Current plan: `docs/films/05_enrich_v4_PLAN.md`.
+
 ## Memory: GitHub first
 - Everything that matters goes into the repo, then gets pushed: decisions, rules Dev sets, research findings, plans,
   scripts, and every finished file. Concise, no fluff, no raw jargon dumps.
