@@ -202,3 +202,50 @@ The full menu, with mock-ups and references, is in `docs/research/info_styles/`.
 2. Set rebuilt and dressed → 5 proof frames at final quality + gate numbers → **Dev OK**.
 3. Calibration render → exact quote → **Dev OK on the spend**.
 4. Full render → watch end to end on a phone-sized screen → fix only what changed → deliver.
+
+## 12. Second assessment (13 Nov, evening): tested, not guessed
+**The real goal:** Enrich's decision-maker understands in the first 10 s that **one machine cools the salon and
+heats its water**, and **believes the picture**. Every frame that reads as CG ("matte blocks") makes the 40% claim
+less credible, so the order of work is: real-looking set → camera → words. Not the other way round.
+
+**What the plan gets right:** sections 1–11 stand. One machine, hook first, rules 3b/5b/5c, no boxes, a floor plan
+with cameras, look-dev and calibration before any full render.
+
+**What it misses (added):**
+| # | Gap | Evidence | Fix |
+|---|---|---|---|
+| A | **Light and textures alone don't make it real.** | Look test (`img/05_enrich_v4_lookdev_reception.jpg`, same camera, same set): CC0 PBR walls/floor + HDRI sky + shaped spots + bevelled edges took the flat area from **29.5% → 1.2%**, real shadow **1% → 27%**, clipping **4.4% → 0%**. The frame still reads CG because of the **furniture** (box chairs, stick tables, white mirror slabs). | Rebuild the 4 hero pieces (styling chair, station + mirror, backwash, reception desk) with real forms and rounded edges; dress with **Poly Haven CC0 scanned models** (522 on file: plants, vases, frames, lamps, stools, books). Mirrors reflect the room, never glow white. |
+| B | **"Busiest hour" with nobody in it.** The story asks for a busy salon; the set rule says no people. | v3 played "the busiest hour" over empty chairs. | Dev decides: (1) **no people**, and the words never claim a crowd (the busy beat is shown by every cassette and basin running), or (2) a few **posed scanned people** (Renderpeople's free posed figures allow commercial use; Dev downloads them, account needed) at stations, only in slow moves. Recommended: (1). |
+| C | **Old AVITOR copies.** `asm_avitor_yard` builds its own unbranded AVITOR; that's why v3's yard had no logo. | `assets/standard/asm_avitor_yard/build.py` (own `wordmark` plate). | Rule 7b (13 Nov): v4 loads only `assets/standard/avitor` (8 TR, branded); the tank and pipes come from `hw_tank` + `mep.py`. |
+| D | **Shimmer was measured, not just seen.** | v3 frames boil **0.58–1.64 grey levels/frame** (gate 0.3). | Final settings measured on the same frames (below). |
+| E | **Cost was quoted from the final render only.** v3's day on 13 Nov billed **$5.56** (render $4.42 + three test runs $1.14), and the month is at **$27.76** of $30 free. | Modal billing report, 13 Nov. | Every quote and report from now on = all Modal lines for the job, tests included, read from `modal billing report`. |
+
+**Floor plan + cameras (step 1 of section 11):** `img/05_enrich_v4_plan.png`, source `film/f05v4/floorplan.py`.
+8.0 × 12.8 m (1,102 sq ft) → 9.6 TR indoor → 5 cassettes × 2 TR → one **8 TR** AVITOR + **500 L** tank in the yard
+behind. 8 stations along the two long walls, chairs facing their mirrors; 4 m clear aisle; 3 basins face the room
+at the back; nails by the window. Eight cameras, each a straight, slow move with nothing between lens and subject.
+
+**Shake and blur: measured on the same 180 frames (v3 at 720p/18 spp vs final settings at 1080p/64 spp adaptive
+0.02, albedo+normal denoise, 1/4 shutter):**
+| Measure | v3 | Final settings | Verdict |
+|---|---|---|---|
+| Camera jitter (frame-to-frame change in image motion) | 0.006–0.015 px | 0.005–0.009 px | the camera never shook |
+| Render noise in flat areas (grey levels/frame) | 0.36–0.58 | 0.27–0.46 | −25%; part of what's left is JPEG frames, not the render |
+| Sharpness (Laplacian variance, compared at 720p) | 125–235 | 186–340 | about 1.5× crisper |
+
+**The real cause of "shaky":** v3's labels, chips and heat-haze were drawn from pins stored **every 2nd frame**
+and snapped to **whole pixels** (`film/f05v3/edit_long.py` lines 117, 165, 184), over plates moving smoothly at 60 fps,
+so the graphics stepped at 30 Hz against the picture. The frosted panels also re-blurred a moving background every
+frame. Fix: pins exported every frame, drawn at sub-pixel positions; no blur panels (rule 4b). Render frames as PNG,
+not JPEG.
+
+**Cost, measured** (Modal billing, start-up included): the calibration job, 180 frames at 1080p/64 spp on 3 L40S,
+cost **$0.36 = $2.01 per 1,000 frames** (v3's world).
+| v4 item | Frames | Cost |
+|---|---|---|
+| Full film, ~3:20 at 60 fps | ~12,000 | $24 at v3's scene weight; **$31–39** with the v4 set (textures, bevels, more lights: ×1.3–1.6, to be measured) |
+| Proof frames + 2 look rounds + v4 calibration | — | ~$3–5 |
+| **Total to a finished v4** | | **about $35–45** |
+Before the full render: one v4 calibration (~$0.40) → quote within ±10%. projetx has **$2.02** of this month's free
+credit left; everything above it bills Dev's card. Modal sells no prepaid credit that we can find, and budgets/spend
+limits are set only in the dashboard (Usage & Billing), so an agent can't add the $10.

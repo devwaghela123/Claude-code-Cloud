@@ -91,6 +91,9 @@ behind type.** Each kind of information has one style (menu with mock-ups and re
 | Chapter break (at most 2 per film) | a chapter card with a gradient or a blurred frame, never a flat fill |
 | The summary at the end | a strip of three facts |
 
+- **Graphics move with the picture:** anything tracked to the scene (tags, leaders, effects) is evaluated **every frame
+  at sub-pixel positions**. v3 stepped its labels every 2nd frame on whole pixels, which read as "shaky".
+
 **Type rules:**
 - one layout grid and safe margins;
 - one idea on screen at a time, placed on the spoken word;
