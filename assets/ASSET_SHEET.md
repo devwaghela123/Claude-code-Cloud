@@ -166,6 +166,10 @@ No humans (`docs/TASTE.md`), so no people assets.
 | 102 | `set_home_living` | ✅ (SPEC.md, proof.jpg) |
 | 103 | `set_home_bedroom` | ✅ (SPEC.md, proof.jpg) |
 | 104 | `set_home_kitchen` | ✅ (SPEC.md, proof.jpg) |
+| 106 | `set_office_floor` | ✅ (SPEC.md, proof.jpg) |
+| 107 | `set_hospital_ward` | ✅ (SPEC.md, proof.jpg) |
+| 108 | `set_factory_bay` | ✅ (SPEC.md, proof.jpg) |
+| 109 | `set_factory_support` | ✅ (SPEC.md, proof.jpg) |
 | 116 | `asm_avitor_yard` | ✅ (SPEC.md, proof.jpg) |
 | 118 | `asm_avitor_bank` | ✅ (SPEC.md, proof.jpg) |
 | 119 | `asm_ceiling_xray` | ✅ (SPEC.md, proof.jpg) |
