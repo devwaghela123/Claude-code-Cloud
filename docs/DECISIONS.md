@@ -3,6 +3,7 @@
 One line per decision, newest first. Who decided in brackets. Details live in the linked file.
 
 ## 2026-11-13
+- Standard Kit: Tier 5 B2/B3/B4 complete (`#127 rig_light_interior_evening`, `#143 dress_plants`, `#144 dress_signage` built, pivot-checked, proof-rendered, and verified on local CPU) (Claude).
 - Standard Kit: Tier 5 batch (`#130 fx_xray`, `#131 fx_airflow`, `#134 cam_library`, `#135 grade_presets`) built, pivot-checked, proof-rendered, and verified on local CPU (Claude).
 - Standard Kit: Tier 5 batch (`#126 rig_light_interior_day`, `#129 rig_light_studio`, `#139 dress_office`, `#142 dress_outdoor`) built, pivot-checked, proof-rendered, and verified on local CPU (Claude).
 - Standard Kit: Tier 5 batch (`#118 asm_avitor_bank`, `#121 asm_regular_vrf`, `#124 asm_boiler_room`, `#125 asm_chiller_yard`, `#138 dress_kitchen`) built, pivot-checked, proof-rendered, and verified on local CPU (Claude).
