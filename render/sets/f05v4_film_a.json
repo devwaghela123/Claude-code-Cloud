@@ -1,0 +1,12 @@
+{
+ "name": "f05v4_film_a",
+ "set": "set_salon",
+ "builder": "film/f05v4/film_build.py",
+ "res": "1920x1080",
+ "samples": 32,
+ "frames": "1-4763",
+ "gpus": 10,
+ "chunk": 30,
+ "budget_usd": 7.0,
+ "note": "Enrich v4 full film, 21 shots timed to Lily; 1080p plates at 30 fps (edit makes 60); projetx; Dev cap $8"
+}
