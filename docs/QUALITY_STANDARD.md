@@ -161,6 +161,26 @@ lighting model**: one shared preset, nothing heavy.
   version.
 - Each asset has a spec sheet (real dimensions, source, triangle count, materials) and a studio proof render.
 
+### 7b. The AVITOR source of truth (Dev, 13 Nov)
+- **Every AVITOR in every future render comes from `assets/standard/avitor` v4**, and only from there:
+  - `avitor.blend` (all variants), built by `assets/standard/avitor/build.py`;
+  - `avitor_5tr_closed.glb` / `avitor_5tr_open.glb` for Remotion / three.js.
+- **What v4 is:** built to Jivo's deck renders (`materials/03_deck_images/image-11-1.jpg`, `image-4-1.jpg`):
+  - black domed wire fan guard with spokes, the fan visible behind it;
+  - colour delta logo top right;
+  - full-colour wordmark on the lower door;
+  - intake vents, electrical box + conduit, threaded pipe connections on the side.
+- **Never:**
+  - model, rebuild, scale or restyle the AVITOR inside a film or set script;
+  - use the old builds (`film/lib/avitor.py`, `film/models05/build_avitor.py`, the Film 05 v2 / v3 builders, the AI
+    scan `materials/05_3d_model/*.glb`, Remotion `gear*.ts` units) for any new render;
+  - fake other sizes by scaling a body.
+
+  Only the measured bodies (3, 5, 8 TR) are shown; 10–20 TR are named, not shown.
+- **Changes go into the asset only** (`build.py` → rebuild → proof → Dev's OK), then every film picks them up. Record
+  the version in its `SPEC.md`.
+- **Inspection fails any shot** whose AVITOR isn't the v4 asset.
+
 ### 8. Process
 Research → floor plan and shot list with references → inspection (`docs/INSPECTION.md`, now including §1–6) → proof
 frames at final quality → Dev greenlight → render → watch end to end on a phone → fix → deliver.

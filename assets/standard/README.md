@@ -1,4 +1,7 @@
-# AVITOR Standard Kit (v1, started 12 Nov 2026)
+# AVITOR Standard Kit
+
+> **AVITOR SOURCE OF TRUTH (Dev, 13 Nov):** `avitor/` v4 is the only AVITOR for any render (rule 7b in `docs/QUALITY_STANDARD.md`).
+ (v1, started 12 Nov 2026)
 
 One source of truth for every object that recurs across the AVITOR films. **Films load these. They never rebuild them.**
 Why: every film had its own AVITOR, indoor units and kit, so nothing matched and everything looked improvised

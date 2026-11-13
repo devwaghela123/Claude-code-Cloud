@@ -46,6 +46,8 @@
 - Light (5b): motivated light + shaped film lights, real shadow.
 - No solid colours (5c).
 - One AVITOR per site, sized by `docs/CALCULATIONS.md`; four pipes in one clean bundle.
+- **AVITOR source of truth:** only `assets/standard/avitor` v4 (`avitor.blend`, `avitor_5tr_closed.glb`,
+  `avitor_5tr_open.glb`). Never rebuild or restyle the machine in a film script, and never use old builds (rule 7b).
 - Current plan: `docs/films/05_enrich_v4_PLAN.md`.
 
 ## Memory: GitHub first
