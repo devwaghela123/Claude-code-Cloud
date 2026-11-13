@@ -263,3 +263,26 @@ No humans (`docs/TASTE.md`), so no people assets.
 | 30 | `shelving_and_storage` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
 
 **Tier 6 Progress: 40 of 100 Done ✅ (Part 3: 25/25, Part 2: 15/15). Overall Kit: 184/244.**
+
+
+## Tier 6 — Part 1: Building Essentials (15/15 Done ✅)
+
+| # | Asset ID | Variant Styles | Status |
+|---|---|---|---|
+| 1 | `facade_window_kit` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 2 | `balcony_kit` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 3 | `sunshade_and_fins` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 4 | `ac_ledge_facade` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 5 | `facade_cladding_kit` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 6 | `curtain_wall_kit` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 7 | `building_core_kit` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 8 | `corridor_module` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 9 | `entrance_and_lobby_normal` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 10 | `parking_and_basement` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 11 | `rooftop_misc` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 12 | `compound_and_landscape` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 13 | `finish_kit` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 14 | `standard_lights` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+| 15 | `cars_and_road` | `normal_light` / `warm_indian_lived_in` / `premium_busy` | ✅ |
+
+**Tier 6 Progress: 55 of 100 Done ✅ (Part 3: 25/25, Part 2: 15/15, Part 1: 15/15). Overall Kit: 199/244.**
