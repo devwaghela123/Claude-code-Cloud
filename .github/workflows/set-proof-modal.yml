@@ -45,7 +45,7 @@ jobs:
           echo "job=$J" >> "$GITHUB_OUTPUT"; [ -n "$J" ] || exit 0
           for k in name set res samples budget_usd builder frames gpus chunk vo_only; do echo "$(echo $k | tr a-z A-Z)=$(python -c "import json;print(json.load(open('$J')).get('$k',''))")" >> "$GITHUB_ENV"; done
       - name: Add the builder's REQUIRES to the checkout
-        if: steps.pick.outputs.job != ''
+        if: steps.pick.outputs.job != '' && env.VO_ONLY != 'True'
         run: |
           B=${BUILDER:-assets/standard/$SET/build.py}
           R=$(python -c "import ast,sys;t=ast.parse(open('$B').read());print(' '.join(next((ast.literal_eval(n.value) for n in t.body if isinstance(n,ast.Assign) and getattr(n.targets[0],'id','')=='REQUIRES'),[])))")
