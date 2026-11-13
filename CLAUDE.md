@@ -25,6 +25,15 @@
 
 ## Product facts (Dev, 12 Nov)
 - Warranty: **"3-year warranty on the outdoor unit."** We do NOT give a comprehensive warranty: never write or say "comprehensive".
+  On screen it always carries an asterisk: "3-year warranty on the outdoor unit*" with "*Terms and conditions apply." (Dev, 13 Nov)
+- Words (Dev, 13 Nov): never "close", "closing", "shut" or other negative words about a client's business, and no shutter-down
+  pictures. Openings start with a hook, not "every morning the doors open".
+- Savings (Dev, 13 Nov): say "up to 40% less power" and show the comparison; no per-1,000 sq ft plates and no rupee maths.
+- Configurations and after-sales may be shown: yard / terrace / shaft, several units side by side, one large tank or several
+  smaller (Jivo's sizing software), safe mode, the app, our team always ready. Repairs: "built from standard, proven parts, so
+  any trained technician can work on it" (never "anyone can fix it").
+- Model line-up: only bodies we have measured (3, 5, 8 TR); name the other sizes, never fake them by scaling; every unit stays
+  fully inside the frame for the whole shot (checked in the build).
 - Range: seven models, **3, 5, 8, 10, 12, 16 and 20 TR** ("3 to 20 TR").
 - Building, checking and rendering: **`docs/TECHNICALS.md`** (preflight before any Modal job).
 - Sizing, piping and hot-water maths: **`docs/CALCULATIONS.md`** (8.75 TR per 1,000 sq ft, 120–140% diversity, block load).
