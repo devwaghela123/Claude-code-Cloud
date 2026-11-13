@@ -67,7 +67,7 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
           pip install -q bpy==5.2.2 modal numpy pillow
-          SET_RES=$RES SET_BLEND=/tmp/$SET.blend python ${BUILDER:-assets/standard/$SET/build.py} 2>&1 | grep -E "LAYOUT|  (FACING|CLIP)|Saved /|TEASER|Error|Traceback|failed"
+          SET_RES=$RES SET_BLEND=/tmp/$SET.blend python ${BUILDER:-assets/standard/$SET/build.py} 2>&1 | grep -E "LAYOUT|CHECK|PREFLIGHT|BUILT|^  [A-Z-]|Saved /|TEASER|Error|Traceback|failed"
           test -f /tmp/$SET.blend
           modal volume create avitor-scenes 2>/dev/null || true
           modal volume put --force avitor-scenes /tmp/$SET.blend /$NAME.blend
