@@ -31,7 +31,7 @@ image = (modal.Image.debian_slim(python_version="3.12").apt_install("ffmpeg").pi
 app = modal.App("avitor-edit", image=image)
 
 
-@app.function(cpu=8.0, memory=8192, timeout=1500)
+@app.function(cpu=16.0, memory=16384, timeout=1500)
 def shot(name):
     import glob, shutil, subprocess, sys
     from multiprocessing import Pool
@@ -41,7 +41,7 @@ def shot(name):
     import edit_film as EF
     files = EF.interp(f"{EF.SH[name]['dir']}/{name}.mp4", f"/tmp/e/{name}_f")
     dur = len(files) / EF.FPS
-    with Pool(8) as pool:
+    with Pool(16) as pool:
         pool.map(EF.frame, [(name, i, p, dur, None) for i, p in enumerate(files)], chunksize=6)
     out = f"/tmp/e/{name}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "60", "-i", f"/tmp/e/{name}_f/f%05d.jpg", "-vf", "noise=alls=2:allf=t+u",
