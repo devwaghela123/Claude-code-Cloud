@@ -44,13 +44,13 @@ for (const p of S.people) {
   s.addImage({ path: A(p.qr), x: S.qr.x, y: S.qr.y, w: S.qr.w, h: S.qr.h, altText: "QR code: " + p.url, objectName: "QR" });
   const R = S.x.right, T = S.x.text, B = S.base, Z = S.type;
   line(s, p.name, { x: R, base: B.name, size: Z.name, bold: true, align: "right", w: 2.0, name: "Name" });
-  block(s, p.title, { x: R - 2.0, w: 2.0, base: B.title, step: B.titleStep, size: Z.title, color: "737373", align: "right", name: "Title" });
+  block(s, p.title, { x: R - 2.0, w: 2.0, base: B.title, step: B.titleStep, size: Z.title, color: "000000", align: "right", name: "Title" });
   line(s, p.phone, { x: T, base: B.rows[0], size: Z.row, name: "Phone" });
   line(s, p.email, { x: T, base: B.rows[1], size: Z.row, name: "Email" });
   line(s, p.web, { x: T, base: B.rows[2], size: Z.row, name: "Website" });
   const tel = "Tel No.: " + S.office.filter((n) => n !== p.phone).join(" | ");
   const addr = [S.company, ...S.address, tel];
-  block(s, addr, { x: T, w: S.qr.x - T - 0.05, base: B.company, step: B.addrStep, size: Z.addr, color: "262626", name: "Company and address",
+  block(s, addr, { x: T, w: S.qr.x - T - 0.05, base: B.company, step: B.addrStep, size: Z.addr, color: "000000", name: "Company and address",
     runs: addr.map((_, i) => (i === 0 ? { fontSize: Z.company, color: "000000", charSpacing: 0.3 } : i === addr.length - 1 ? { color: "000000" } : {})) });
 }
 

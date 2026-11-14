@@ -142,7 +142,7 @@ def title_lines(title):
 def wordmark(c, x, top, w):
     """AVITOR + its red/blue bar + SMART HYDRONIC SYSTEM, without the delta mark: top-left at (x, top) inches, width w"""
     _, parts = LOGOS["lockup"]
-    parts = [p for p in parts if not p[0].startswith("mark")]
+    parts = [p for p in parts if not p[0].startswith("mark") and p[0] != "registered"]   # no delta mark, no (R) (Dev, 14 Nov)
     xs = [v for _, _, ops in parts for o in ops for v in o[1::2]]
     ys = [v for _, _, ops in parts for o in ops for v in o[2::2]]
     x0, y0 = min(xs), min(ys)
@@ -171,7 +171,7 @@ def card(c, ox, oy, person):
     # name and title, top-right
     text(c, name, right, px(0, 652)[1], S_NAME, "TEXTB", right=True, track=0.005)
     for k, line in enumerate(title_lines(title)):
-        text(c, line, right, px(0, 674 + 24 * k)[1], S_TITLE, "TEXT", col=K55, right=True)
+        text(c, line, right, px(0, 674 + 24 * k)[1], S_TITLE, "TEXT", right=True)            # all type black (Dev, 14 Nov)
     # contact rows, the reference's rhythm: icon ring, then the line
     ix, tx = 50 * PX, 76 * PX
     rows = [(icon_phone, phone), (icon_mail, email(name)), (icon_globe, f"www.{DOMAIN}")]
@@ -185,7 +185,7 @@ def card(c, ox, oy, person):
     text(c, COMPANY, tx, px(0, ay + 4.3)[1], S_CO, "TEXTM", track=0.02)
     lines = ADDRESS + ["Tel No.: " + " | ".join(n for n in OFFICE if n != phone)]
     for k, line in enumerate(lines):
-        text(c, line, tx, px(0, ay + 4.3 + 20 * (k + 1))[1], S_ADDR, col=K if k == len(lines) - 1 else CMYKColor(0, 0, 0, 0.85))
+        text(c, line, tx, px(0, ay + 4.3 + 20 * (k + 1))[1], S_ADDR)
     # QR (this person's contact page), bottom-right, in a hairline frame
     qs = 122 * PX
     qx, qy = right - qs, px(0, ay + 4.3 + 20 * (len(ADDRESS) + 1) + 2)[1]

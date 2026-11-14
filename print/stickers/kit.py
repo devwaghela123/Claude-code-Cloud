@@ -120,7 +120,9 @@ def _parse_d(d):
 
 
 def _load_logo(fname):
-    s = open(os.path.join(ROOT, "film", "mg", "public", fname)).read()
+    p = os.path.join(ROOT, "film", "mg", "public", fname)
+    if not os.path.exists(p): p = os.path.join(ROOT, "materials", "08_brand", "logos_white", fname)   # the brand folder since Nov
+    s = open(p).read()
     vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', s).group(1).split()]
     parts = []
     for m in re.finditer(r'<g([^>]*)>\s*<path d="([^"]*)"[^>]*fill="(#[0-9A-Fa-f]{6})"', s):
