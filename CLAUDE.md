@@ -35,6 +35,8 @@
 - Model line-up: only bodies we have measured (3, 5, 8 TR); name the other sizes, never fake them by scaling; every unit stays
   fully inside the frame for the whole shot (checked in the build).
 - Range: seven models, **3, 5, 8, 10, 12, 16 and 20 TR** ("3 to 20 TR").
+- Refrigerant (Dev, 14 Nov): **R134a**. It stays sealed in the outdoor unit; only water goes inside. This overrides the
+  R410A / R407C in the older tech sheet and BOMs.
 - Building, checking and rendering: **`docs/TECHNICALS.md`** (preflight before any Modal job).
 - Sizing, piping and hot-water maths: **`docs/CALCULATIONS.md`** (8.75 TR per 1,000 sq ft, 120–140% diversity, block load).
 

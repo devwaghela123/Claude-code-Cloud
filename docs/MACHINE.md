@@ -18,7 +18,7 @@ becomes the hot water, instead of being thrown into the street. Up to 40% less p
    heat flows from the water into the gas. Boiling soaks up heat (like sweat). Water comes out at 7 °C.
 3. **Compressor (the engine).** That gas is only ~5–10 °C; it can't heat 55 °C water (heat only flows hot → cold).
    Squeezing it (like a diesel engine squeezing air) lifts it to ~80 °C. Same heat, made hotter, plus the motor's work.
-4. **Hot side (condenser).** At ~25 bar the gas condenses at ~58 °C and hands its heat to the tank water → up to 55 °C.
+4. **Hot side (condenser).** At ~16 bar (R134a) the gas condenses at ~58 °C and hands its heat to the tank water → up to 55 °C.
    That's why 55 °C is the ceiling. Then the **expansion valve** (a tiny orifice / EEV) drops it back to 5 bar and 2 °C.
 5. **The brain.** A PLC (ANIO 30D controller) + 6 solenoid valves (SV-1…SV-6) + temperature/pressure sensors decide
    which heat exchanger is condenser and which is evaporator, minute by minute. (Modes in §4.)
@@ -54,6 +54,9 @@ Key ideas that unlocked it for Dev:
 Compressor + 3 heat exchangers + pumps ≈ ₹1.69 lakh (68%) of the 30 Apr build. "We bought the parts; the invention is the system."
 
 Refrigerants: R410A (higher pressure, common in modern ACs) vs R407C (older blend, lower pressure, glide). Both HFCs under phase-down.
+**Current (Dev, 14 Nov): AVITOR uses R134a.** This supersedes the R410A (tech sheet) and R407C (30 Apr BOM) above.
+R134a is a single-component HFC, lower pressure than R410A, widely used in heat-pump water heaters and chillers.
+At ~58 °C condensing it runs at about 16 bar, not ~25 bar.
 
 ## 4. Modes (patent: "air-source load balancing")
 - **Simultaneous heating + cooling:** evaporator (7) makes chilled water, condenser (5) makes hot water. SV1 open, SV2 closed.

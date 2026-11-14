@@ -35,7 +35,7 @@ Branch: `claude/epic-gates-sf5b58` in `devwaghela123/Claude-code-Cloud`. Commit 
 ## Locked facts (use exactly)
 16 °C cool air · 30 °C warm air · 7 °C chilled water · 55 °C hot water · up to 40% less power (vs a separate AC + geyser)
 · 570 liters/hr hot water from a 5 TR unit · patent applied · seven models 3–20 TR (3, 5, 8, 10, 12, 16, 20) · 3-year warranty
-on the outdoor unit · only water inside the home (no gas). The machine's own lines: `film/edit/vo_lines.py`,
+on the outdoor unit · refrigerant **R134a** (Dev, 14 Nov), sealed in the outdoor unit · only water inside the home (no gas). The machine's own lines: `film/edit/vo_lines.py`,
 `film/mg/src/Keynote.tsx` ("Cools your home. Heats your water." · "AVITOR stops you paying twice." · "Weather changes. AVITOR doesn't.").
 Don't name the parent (Zenith Universal) or holding company (JIVO) on marketing pieces; the product is AVITOR.
 
