@@ -118,7 +118,7 @@ def pin_at(name, obj, t):
     return a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f
 
 
-def sub_px(lay_fn, p, size=(1100, 420), anchor=(550, 260)):
+def sub_px(lay_fn, p, size=(1400, 800), anchor=(700, 400)):
     """Draw a tracked graphic at 4x around integer origin, then reduce: the result lands at sub-pixel p."""
     S = 4; x, y = p; ox, oy = int(x) - anchor[0], int(y) - anchor[1]; fx, fy = x - ox, y - oy
     tile = Image.new("RGBA", (size[0] * S, size[1] * S)); lay_fn(ImageDraw.Draw(tile), fx * S, fy * S, S)
@@ -263,11 +263,11 @@ def gfx(name, t, dur, im, extra=None):
     if name == "wash_reg":
         im = lower_third(im, t, "THE REGULAR WAY", "A water heater at every basin.", st("v06"), en("v06") + 0.2)
         return centred_over_dim(im, t, "The same heat, paid for twice.", st("v07"), dur - 0.1)
-    if name == "avitor": return statement(im, t, ["Meet AVITOR."], st("v08"), dur - 0.1, "tr", 72, sub="COOLS THE SALON  ·  HEATS ITS WATER")
+    if name == "avitor": return lower_third(im, t, "COOLS THE SALON  ·  HEATS ITS WATER", "Meet AVITOR.", st("v08"), dur - 0.1)
     if name == "capture":
         pts = [pin_at(name, k, t) for k in sorted(s["pins"])]
         im = flow(im, pts, t, fade(t, st("v10") + 0.6, dur - 0.1))
-        return statement(im, t, ["The heat stays."], st("v10") + 3.2, dur - 0.1, "tl", 64, sub="IT BECOMES HOT WATER IN THE TANK")
+        return lower_third(im, t, "IT BECOMES HOT WATER IN THE TANK", "The heat stays.", st("v10") + 3.2, dur - 0.1)
     if name == "pipes_out": return tag(im, pin_at(name, s["pins_of"][0], t), fade(t, st("v11"), dur - 0.1), "7 °C", "chilled water", dx=150, dy=-110, colour=COOL)
     if name == "cassette":
         p = pin_at(name, "Inst_Cassette_4", t); im = cool_air(im, p, t, fade(t, st("v12"), dur + 1))
@@ -289,7 +289,7 @@ def gfx(name, t, dur, im, extra=None):
         d.line([(split, 0), (split, H)], fill=(*INK, 220), width=3); a = fade(t, 0.9, dur - 0.1); f = font(KICK, 18 * U)
         text(d, (M, int(70 * U)), "THE REGULAR WAY", f, a, 2.2 * U); text(d, (W - M - tw("AVITOR", f, 2.2 * U), int(70 * U)), "AVITOR", f, a, 2.2 * U)
         out = shadowed(out, lay, 8, 0.5)
-        out = statement(out, t, ["Up to 40% less power*"], st("v20") + 0.8, dur - 0.1, "cc", 64)
+        out = centred_over_dim(out, t, "Up to 40% less power*", st("v20") + 0.8, dur - 0.1)
         return footnote(out, t, "*Compared with a separate air conditioner and water heaters doing the same work. Savings depend on use.", st("v20") + 1.2, dur - 0.1)
     if name == "safe": return chips_safe(im, s, t, fade(t, st("v21") + 0.6, dur - 0.1))
     if name == "app": return phone(im, t, fade(t, st("v22"), dur - 0.1), M, int(H * 0.16))
@@ -303,7 +303,7 @@ def gfx(name, t, dur, im, extra=None):
             im = shadowed(im, lay, 8, 0.5)
         return statement(im, t, ["Seven models, 3 to 20 TR."], st("v25"), dur - 0.1, "tl", 60, sub="ALSO 10, 12, 16 AND 20 TR")
     if name == "close":
-        im = statement(im, t, ["Weather changes.", "AVITOR doesn't."], st("v26"), st("v26") + 3.2, "tl")
+        im = lower_third(im, t, "AVITOR  ·  MADE FOR ENRICH", "Weather changes. AVITOR doesn't.", st("v26"), st("v26") + 3.2)
         return end_card(im, t, st("v26") + 3.3)
     return im
 
@@ -346,7 +346,7 @@ if __name__ == "__main__":
         SH[name]["dur"] = dur; total += dur; print(name, f"{dur:.2f} s", flush=True)
     open(f"{TMP}/list.txt", "w").writelines(f"file '{TMP}/{n}.mp4'\n" for n in ORDER)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{TMP}/list.txt", "-c", "copy", f"{TMP}/pic.mp4"], check=True)
-    # ---- sound: Lily first; real room sound inside (public-domain recording), the machine's hum in the yard, water at basins, a quiet pad
+    # ---- sound: Lily first; synthesised room tone inside (no recording could be downloaded), the machine's hum in the yard, water at basins, a quiet pad
     SR = SND.SR; n = int((total + 1) * SR); vo = np.zeros(n); bed = np.zeros(n)
 
     def put(buf, t, x, g=1.0):
