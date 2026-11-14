@@ -22,8 +22,20 @@ sys.path.insert(0, os.path.join(ROOT, "film", "tools")); import prod_sound as SN
 FD = os.environ["FONT_DIR"]; CLIPS = os.environ["CLIPS_DIR"]; VOD = os.environ["VO_DIR"]; AMB = os.environ.get("AMB", "")
 TMP = os.environ.get("EDIT_TMP", "/tmp/edit_v4f"); os.makedirs(TMP, exist_ok=True)
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/dev/null"; FPS = 60; W, H = 1920, 1080; U = 1.5   # type scale vs 720p
-SH = {s["name"]: s for s in json.load(open(f"{CLIPS}/shots.json"))}
-ORDER = [s for s in SH if s != "split_av"]
+SH = {}
+for d_ in [CLIPS] + ([os.environ["CLIPS_B"]] if os.environ.get("CLIPS_B") else []):      # first render + the inserts
+    for s_ in json.load(open(f"{d_}/shots.json")): s_["dir"] = d_; SH[s_["name"]] = s_
+ORDER = ["street", "aisle", "yard_reg", "wash_reg", "avitor", "capture", "tank", "pipes_out", "cassette", "cas_air", "wash",
+         "chat_wash", "xray_blue", "xray_cas", "xray_red", "floor", "stations", "chat_desk", "busy", "winter", "modes", "split_reg",
+         "safe2", "app", "service", "lineup7", "recap", "close"]
+ORDER = [n for n in ORDER if n in SH] if "tank" in SH else [s_ for s_ in SH if s_ != "split_av"]
+VODS = [VOD] + ([os.environ["VO_DIR_B"]] if os.environ.get("VO_DIR_B") else [])
+VO = {}
+for d_ in VODS: VO.update(json.load(open(f"{d_}/vo.json"))["durations"])
+
+
+def vo_wav(k):
+    return next(f"{d_}/{k}.wav" for d_ in VODS if os.path.exists(f"{d_}/{k}.wav"))
 _FC = {}
 BIG, MID, SMALL, KICK, LIGHT = "ClashGrotesk-Medium", "GeneralSans-Medium", "GeneralSans-Regular", "GeneralSans-Semibold", "ClashGrotesk-Light"
 INK = (246, 243, 237); COOL = (124, 196, 255); HOT = (255, 120, 84); OK = (120, 214, 150)
@@ -210,14 +222,20 @@ def phone(im, t, a, x, y):
     return shadowed(im, lay, 24, 0.55)
 
 
+PAUSED = {"safe": 1, "safe2": 3}   # safe2: Inst_Cassette_4, the east unit at the back pair
+
+
 def chips_safe(im, s, t, a_on):
     """Safe mode: one station veiled and marked Paused; the rest marked Running."""
     if a_on <= 0: return im
     pins = sorted(s["pins"].keys()); out = im
     for i, nm in enumerate(pins):
-        x, y = pin_at(s["name"], nm, t); paused = i == 1
+        x, y = pin_at(s["name"], nm, t); paused = i == PAUSED.get(s["name"], 1)
+        if not (60 < x < W - 60 and 60 < y < H - 60): continue
+        if s["name"] == "safe2": y += 46 * U; x += 40 * U         # under the ceiling unit
         if paused:
-            veil, dv = L(); dv.rounded_rectangle([x - 230, y - 330, x + 230, y + 420], 30, fill=(0, 0, 0, int(120 * a_on)))
+            r_ = 330 if s["name"] == "safe" else 150
+            veil, dv = L(); dv.rounded_rectangle([x - r_ * 0.7, y - r_, x + r_ * 0.7, y + r_ * 1.2], 30, fill=(0, 0, 0, int(120 * a_on)))
             out = Image.alpha_composite(out, veil.filter(ImageFilter.GaussianBlur(40)))
         lay, d = L(); c = HOT if paused else OK; lab = "Paused" if paused else "Running"; f = font(MID, 22 * U)
         d.ellipse([x - 60, y - 6, x - 44, y + 10], fill=(*c, int(255 * a_on))); text(d, (x - 34, y - 16), lab, f, a_on)
@@ -238,6 +256,9 @@ def end_card(im, t, t0):
     wm = wm.resize((ww, int(wm.height * ww / wm.width)), Image.LANCZOS); wm.putalpha(Image.fromarray((np.asarray(wm.split()[-1]) * a).astype(np.uint8)))
     lay.alpha_composite(wm, ((W - ww) // 2, int(H * 0.30)))
     fk = font(KICK, 18 * U); s = "MADE FOR ENRICH"; text(d, ((W - tw(s, fk, 3 * U)) / 2, H * 0.30 + wm.height + 40 * U), s, fk, a, 3 * U)
+    fp = font(KICK, 15 * U); pa = "PATENT APPLIED"; pw_ = tw(pa, fp, 2.5 * U) + 44 * U; px = (W - pw_) / 2; py = H * 0.30 - 70 * U
+    d.rounded_rectangle([px, py, px + pw_, py + 40 * U], 20 * U, outline=(243, 214, 184, int(150 * a)), width=2)
+    text(d, (px + 22 * U, py + 10 * U), pa, fp, a, 2.5 * U, fill=(243, 214, 184))
     strip = ["3 to 20 TR", "Up to 40% less power*", "3-year warranty on the outdoor unit*"]; f = font(MID, 26 * U)
     total = sum(tw(x, f) for x in strip) + 2 * 90 * U; x = (W - total) / 2; y = H * 0.30 + wm.height + 110 * U
     for i, s in enumerate(strip):
@@ -251,6 +272,56 @@ def end_card(im, t, t0):
 
 
 # ---------------------------------------------------------------- one function per shot: the information it carries
+def caption(im, t, s_, key, who):
+    """A line someone in the salon says: a quiet subtitle, bottom centre."""
+    t0 = line_start(s_, key); a = fade(t, t0 - 0.1, t0 + VO[key] + 0.35, 0.25)
+    if a <= 0: return im
+    lay, d = L(); f = font(MID, 30 * U); fk = font(KICK, 14 * U); line = TXT.get(key, ""); y = H - int(118 * U)
+    text(d, ((W - tw(who, fk, 2 * U)) / 2, y - 30 * U), who, fk, a * 0.85, 2 * U)
+    text(d, ((W - tw(line, f)) / 2, y), line, f, a)
+    return shadowed(bottom_shade(im, a * 0.8), lay, 8, 0.6)
+
+
+def compare(im, t, t0, t1):
+    """Standard VRF vs AVITOR: what each one does (keynote fact)."""
+    a = fade(t, t0, t1)
+    if a <= 0: return im
+    im = Image.alpha_composite(im, Image.new("RGBA", (W, H), (0, 0, 0, int(130 * a)))); lay, d = L()
+    fk, fr = font(KICK, 17 * U), font(MID, 34 * U); cols = [("STANDARD VRF", ["Cool air"]), ("AVITOR", ["Cool air", "Warm air", "Hot water", "Chilled water", "Floor heating"])]
+    for c, (head, rows) in enumerate(cols):
+        x = W * (0.24 if c == 0 else 0.56); y = H * 0.26
+        text(d, (x, y), head, fk, a, 2.2 * U); d.line([(x, y + 34 * U), (x + 300 * U, y + 34 * U)], fill=(*INK, int(160 * a)), width=2)
+        for i, r in enumerate(rows):
+            ai = a * fade(t, t0 + 0.4 + i * 0.45 * (c == 1), t1); yy = y + (62 + i * 58) * U
+            col = COOL if r in ("Cool air", "Chilled water") else HOT
+            d.ellipse([x, yy + 12 * U, x + 14 * U, yy + 26 * U], fill=(*col, int(255 * ai))); text(d, (x + 30 * U, yy), r, fr, ai)
+    return shadowed(im, lay, 10, 0.5)
+
+
+def nums3(im, t, t0s_, t1):
+    """Cool air down to 16, warm air up to 30, hot water up to 55 (keynote numbers), one after another."""
+    lay, d = L(); fb, fs = font(LIGHT, 104 * U), font(SMALL, 20 * U)
+    rows = [("16 °C", "Cool air, down to", COOL), ("30 °C", "Warm air, up to", HOT), ("55 °C", "Hot water, up to", HOT)]
+    for i, (big, small, col) in enumerate(rows):
+        a = fade(t, t0s_[i], t1); x = M + i * 520 * U; y = int(92 * U) + (1 - ease((t - t0s_[i]) / 0.6)) * 10 * U
+        if a <= 0: continue
+        text(d, (x + 4, y), small, fs, a); text(d, (x, y + 30 * U), big, fb, a, -2)
+        d.line([(x + 4, y + 168 * U), (x + 4 + 80 * U, y + 168 * U)], fill=(*col, int(230 * a)), width=4)
+    return shadowed(im, lay, 14, 0.5)
+
+
+def words(im, t, items, t1, where="tl"):
+    lay, d = L(); f = font(BIG, 70 * U)
+    for i, (w_, t0) in enumerate(items):
+        a = fade(t, t0, t1)
+        if a > 0: text(d, (M, int(92 * U) + i * 78 * U + (1 - ease((t - t0) / 0.6)) * 8 * U), w_, f, a, -1)
+    return shadowed(im, lay, 14, 0.5)
+
+
+TXT = {"c01": "“It’s so hot outside. How is it this cool in here?”", "c02": "“New system. The same machine heats our water, too.”",
+       "c03": "“Mm. The water’s just right.”", "c04": "“It’s like this all day now. Even on a Saturday.”"}
+
+
 def gfx(name, t, dur, im, extra=None):
     s = SH[name]; st = lambda k: line_start(s, k); en = lambda k: vo_end(s, k)
     if name == "street":
@@ -302,6 +373,39 @@ def gfx(name, t, dur, im, extra=None):
             x, y = pin_at(name, k, t); lay, d = L(); f = font(MID, 30 * U); text(d, (x - tw(lab, f) / 2, y - 70 * U), lab, f, fade(t, 0.8, dur - 0.1))
             im = shadowed(im, lay, 8, 0.5)
         return statement(im, t, ["Seven models, 3 to 20 TR."], st("v25"), dur - 0.1, "tl", 60, sub="ALSO 10, 12, 16 AND 20 TR")
+    if name == "tank":
+        p = pin_at(name, "Pin_Tank", t)
+        im = tag(im, p, fade(t, st("w01") + 0.4, st("w02") - 0.2), "Hot water tank", "not a separate water heater", dx=-170, dy=-120, colour=HOT)
+        n = int(round(570 * ease((t - st("w02") - 0.3) / 2.6)))
+        return number(im, t, f"{n} L", "of hot water every hour, from a 5 TR AVITOR  ·  about ten hot showers", st("w02"), dur - 0.1, "tl")
+    if name == "cas_air":
+        p = pin_at(name, "Inst_Cassette_3", t); im = cool_air(im, p, t, fade(t, st("w03") - 0.2, dur + 1))
+        return lower_third(im, t, "4-WAY CEILING UNIT", "Cool air, four ways, across every chair.", st("w03"), dur - 0.1)
+    if name in ("chat_wash", "chat_desk"):
+        who = {"c01": "CLIENT", "c02": "RECEPTION", "c03": "CLIENT", "c04": "STYLIST"}
+        for k in s["lines"]: im = caption(im, t, s, k, who[k])
+        return im
+    if name == "xray_cas":
+        im = lower_third(im, t, "INSIDE THE CEILING", "Hung on steel rods. Two water pipes in.", st("w04"), en("w04") + 0.2)
+        return centred_over_dim(im, t, "No gas inside. Only water.", st("w05"), dur - 0.1, sub="NOT IN THE CEILING, NOT IN THE WALLS")
+    if name == "floor":
+        im = lower_third(im, t, "UNDER THE FLOOR", "Warm floors, from the same hot water.", st("w06"), en("w06") + 0.2)
+        return compare(im, t, st("w07"), dur - 0.1)
+    if name == "modes":
+        ws_ = st("w08"); D_ = VO["w08"]
+        im = nums3(im, t, [ws_, ws_ + D_ * 0.22, ws_ + D_ * 0.42], dur - 0.1)
+        return lower_third(im, t, "DAY AND NIGHT", "It switches by itself.", ws_ + D_ * 0.66, dur - 0.1)
+    if name == "safe2": return chips_safe(im, s, t, fade(t, st("w10") + 0.6, dur - 0.1))
+    if name == "lineup7":
+        labs = ("3 TR", "5 TR", "8 TR", "10 TR", "12 TR", "16 TR", "20 TR")
+        for k, lab in zip(sorted(s["pins"]), labs):
+            x, y = pin_at(name, k, t); lay, d = L(); f = font(MID, 26 * U); text(d, (x - tw(lab, f) / 2, y - 56 * U), lab, f, fade(t, 0.8, dur - 0.1))
+            im = shadowed(im, lay, 8, 0.5)
+        im = statement(im, t, ["Seven models, 3 to 20 TR."], st("v25"), dur - 0.1, "tl", 60)
+        return footnote(im, t, "10 to 20 TR shown to indicative scale.", st("v25") + 0.6, dur - 0.1)
+    if name == "recap":
+        w0 = st("w09"); D_ = VO["w09"]
+        return words(im, t, [("Cool air.", w0 + D_ * 0.28), ("Hot water.", w0 + D_ * 0.45), ("Less power.", w0 + D_ * 0.62), ("One machine.", w0 + D_ * 0.82)], dur - 0.1)
     if name == "close":
         im = lower_third(im, t, "AVITOR  ·  MADE FOR ENRICH", "Weather changes. AVITOR doesn't.", st("v26"), st("v26") + 3.2)
         return end_card(im, t, st("v26") + 3.3)
@@ -327,14 +431,13 @@ def interp(src, dst):
     return sorted(glob.glob(f"{dst}/f*.jpg"))
 
 
-VO = json.load(open(f"{VOD}/vo.json"))["durations"]
 if __name__ == "__main__":
     total, t0s = 0.0, {}
     for name in ORDER:
         mp4 = f"{TMP}/{name}.mp4"; t0s[name] = total
         files_n = SH[name]["end"] - SH[name]["start"] + 1
         if not os.path.exists(mp4):
-            files = interp(f"{CLIPS}/{name}.mp4", f"{TMP}/{name}_f")
+            files = interp(f"{SH[name]['dir']}/{name}.mp4", f"{TMP}/{name}_f")
             other = interp(f"{CLIPS}/split_av.mp4", f"{TMP}/split_av_f") if name == "split_reg" else None
             dur = len(files) / FPS
             with Pool(int(os.environ.get("WORKERS", "4"))) as pool:
@@ -358,12 +461,14 @@ if __name__ == "__main__":
     amb = rd(AMB) if AMB and os.path.exists(AMB) else None
     for name in ORDER:
         s = SH[name]; t0 = t0s[name]; dur = s["dur"]
-        for k, stt in zip(s["lines"], s["starts"]): put(vo, t0 + stt, rd(f"{VOD}/{k}.wav"), 1.0)
+        for k, stt in zip(s["lines"], s["starts"]): put(vo, t0 + stt, rd(vo_wav(k)), 0.85 if k.startswith("c") else 1.0)
         inside = name in ("aisle", "wash_reg", "cassette", "wash", "stations", "busy", "winter", "safe", "app", "xray_blue", "xray_red")
         if inside and amb is not None:
             o = int((t0 * 7.3) % max(1, len(amb) / SR - dur - 1) * SR); seg = amb[o:o + int(dur * SR)]
             env = np.minimum(1, np.arange(len(seg)) / (0.4 * SR)) * np.minimum(1, (len(seg) - np.arange(len(seg))) / (0.4 * SR)); put(bed, t0, seg * env, 0.35)
-        if name in ("wash_reg", "wash"): put(bed, t0, SND.sfx("water", dur), 0.45)
+        if name in ("wash_reg", "wash", "chat_wash"): put(bed, t0, SND.sfx("water", dur), 0.45)
+        if name in ("tank", "recap"): put(bed, t0, SND.sfx("hum", dur), 0.35)
+        if name in ("chat_desk", "chat_wash", "stations", "busy"): put(bed, t0, SND.sfx("room", dur), 0.3)
         if name in ("yard_reg",): put(bed, t0, SND.sfx("hum", dur), 0.7)
         if name in ("avitor", "capture", "pipes_out", "service"): put(bed, t0, SND.sfx("hum", dur), 0.35)
         if name in ("street", "close"): put(bed, t0, SND.sfx("room", dur), 0.25)

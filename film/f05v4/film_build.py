@@ -200,7 +200,7 @@ place(MT, "Inst_Manicure", (1.7, 1.55, 0), 0)
 place(PC, "Inst_Pedicure_0", (0.75, 2.45, 0), 0)
 CASSETTES = [(2.4, 4.2), (5.6, 4.2), (2.4, 7.4), (5.6, 7.4), (2.4, 10.4)]
 for i, (x, y) in enumerate(CASSETTES):
-    B.instance_collection(MEPC, CAS, f"Inst_Cassette_{i + 1}", (x, y, H_CEIL), rot_z=0.0)
+    B.instance_collection(MEPC, CAS, f"Inst_Cassette_{i + 1}", (x, y, H_CEIL), rot_z=math.pi if x > 4 else 0.0)   # fittings face the aisle mains
 
 for m in bpy.data.materials:                     # mirror LED borders and panels: warm practicals at a real level
     b_ = m.node_tree.nodes.get("Principled BSDF") if m.use_nodes and m.node_tree else None
@@ -302,23 +302,19 @@ XRAY_C = coll("XRay"); before = set(MEPC.objects)
 mep.BEND["branch"] = 0.06
 XS, XR, YE = ENTRY["chw_supply"], ENTRY["chw_return"], D - 0.25
 zs, zr, zh = ZE["chw_supply"], ZE["chw_return"], ZE["dhw_supply"]
-east, west = [c for c in CASSETTES if c[0] > 4], [c for c in CASSETTES if c[0] < 4]
-for i, (cx, cy) in enumerate(CASSETTES):
-    side = cx - 0.42 if cx > 4 else cx + 0.42; dd = (-1, 0, 0) if cx > 4 else (1, 0, 0)
-    so, ro = (-0.08, 0.12) if cx > 4 else (0.14, 0.30)
-    mep.port(f"CAS{i}_s", (side, cy + so, zs), dd); mep.port(f"CAS{i}_r", (side, cy + ro, 3.0), dd)
-first = 1   # the main ends in cassette 1 (5.6, 4.2); the return main ends in its return port
-mep.run(MEPC, "IN_CHW_S_main", "cold", "S", [(XS, YE, zs), (XS, 4.2 - 0.08, zs), (5.18, 4.2 - 0.08, zs)], style.R["cold"], mep.tee("CHW_S", (XS, YE, zs)), f"CAS{first}_s", cold["S"], supports=None)
-mep.run(MEPC, "IN_CHW_R_main", "cold", "R", [(XR, YE, zr), (XR, 4.2 + 0.12, zr), (4.93, 4.32, zr), (4.93, 4.32, 3.0), (5.18, 4.32, 3.0)],
-        style.R["cold"], mep.tee("CHW_R", (XR, YE, zr)), f"CAS{first}_r", cold["R"], supports=None)
-for i, (cx, cy) in enumerate(CASSETTES):
+CI = [bpy.data.objects[f"Inst_Cassette_{i + 1}"] for i in range(len(CASSETTES))]
+for i, c_ in enumerate(CI):      # the cassette's own fittings (assets/standard/cassette_4way): supply + return, leaving sideways
+    for k, t_ in (("chw_supply", "s"), ("chw_return", "r")): mep.port(f"CAS{i}_{t_}", pw(c_, f"PORT_{k}_1"), dirv(c_, f"PORT_{k}_1"))
+ZB = 2.96                         # the fittings' height: branches drop from the mains, then run level into the unit
+first = 1                         # the mains end in cassette 2 (5.6, 4.2), the furthest pair; the rest tee off
+ps, pr_ = mep.PORTS[f"CAS{first}_s"]["p"], mep.PORTS[f"CAS{first}_r"]["p"]
+mep.run(MEPC, "IN_CHW_S_main", "cold", "S", [(XS, YE, zs), (XS, ps.y, zs), (XS, ps.y, ZB), ps], style.R["cold"], mep.tee("CHW_S", (XS, YE, zs)), f"CAS{first}_s", cold["S"], supports=None)
+mep.run(MEPC, "IN_CHW_R_main", "cold", "R", [(XR, YE, zr), (XR, pr_.y, zr), (XR, pr_.y, ZB), pr_], style.R["cold"], mep.tee("CHW_R", (XR, YE, zr)), f"CAS{first}_r", cold["R"], supports=None)
+for i in range(len(CASSETTES)):
     if i == first: continue
-    side = cx - 0.42 if cx > 4 else cx + 0.42; so, ro = (-0.08, 0.12) if cx > 4 else (0.14, 0.30); k = -0.25 if cx > 4 else 0.25
-    t = mep.tee("IN_CHW_S_main", (XS, cy + so, zs))
-    mep.run(MEPC, f"IN_CHW_S_{i}", "cold", "S", [(XS, cy + so, zs), (side, cy + so, zs)], style.R["cold"], t, f"CAS{i}_s", cold["S"], size="branch", supports=None)
-    t = mep.tee("IN_CHW_R_main", (XR, cy + ro, zr))
-    mep.run(MEPC, f"IN_CHW_R_{i}", "cold", "R", [(XR, cy + ro, zr), (side + k, cy + ro, zr), (side + k, cy + ro, 3.0), (side, cy + ro, 3.0)],
-            style.R["cold"], t, f"CAS{i}_r", cold["R"], size="branch", supports=None)
+    for t_, xm, zm, main, fl in (("s", XS, zs, "IN_CHW_S_main", "S"), ("r", XR, zr, "IN_CHW_R_main", "R")):
+        q = mep.PORTS[f"CAS{i}_{t_}"]["p"]; t = mep.tee(main, (xm, q.y, zm))
+        mep.run(MEPC, f"IN_CHW_{fl}_{i}", "cold", fl, [(xm, q.y, zm), (xm, q.y, ZB), q], style.R["cold"], t, f"CAS{i}_{t_}", cold[fl], size="branch", supports=None)
 BP = [pw(b_, "PORT_hw_supply_1") for b_ in BASINS]; YW = D - 0.035; YM = D - 0.50
 for i, p in enumerate(BP): mep.port(f"BAS{i}", p, (0, 1, 0))
 xe = ENTRY["dhw_supply"]
@@ -330,6 +326,20 @@ for i in (1, 2):
 for nm in [n for n in mep.RUNS if n.startswith("IN_")]: mep.auto_supports(MEPC, nm)
 for o in set(MEPC.objects) - before:
     MEPC.objects.unlink(o); XRAY_C.objects.link(o)
+bpy.context.view_layer.update()
+ROD_TOPS = []
+for c_ in CI:                    # the cassette's M10 hanger rods stop 200 mm above the body: carry each on to the slab
+    for o in c_.instance_collection.all_objects:
+        if o.type == "MESH" and "rod" in o.name.lower():
+            ws = [c_.matrix_world @ o.matrix_world @ Vector(v) for v in o.bound_box]
+            top = max(ws, key=lambda v: v.z); cx_ = sum(v.x for v in ws) / 8; cy_ = sum(v.y for v in ws) / 8
+            ROD_TOPS.append((cx_, cy_, top.z))
+for k, (x_, y_, z_) in enumerate(ROD_TOPS):
+    mep.cyl_between(XRAY_C, Vector((x_, y_, z_ - 0.02)), Vector((x_, y_, mep.SLAB_Z)), 0.005, MAT["steel"], name=f"CasRod_{k}")
+    box(f"CasRod_Anchor_{k}", (x_ - 0.03, y_ - 0.03, mep.SLAB_Z - 0.008), (x_ + 0.03, y_ + 0.03, mep.SLAB_Z), MAT["steel"], XRAY_C)
+print("CASSETTE RODS", len(ROD_TOPS))
+for k, y_ in enumerate((5.8, 9.4)):     # x-ray only: a soft work light in the plenum so the pipework reads
+    V2.area(XRAY_C, f"XRay_Plenum_Light_{k}", (4.0, y_, 2.70), (4.0, y_, 3.40), 3.0, 120, (1.0, 0.95, 0.88), size_y=2.0, spread=80)
 mep.wall_sleeves(MEPC)
 style.match_mep_supports(mep)
 # the ONE wall entry: a galvanised frame around the four pipes, fire-stopped
@@ -375,6 +385,26 @@ for k, x in enumerate((1.0, 3.3, 5.6)):
     box(f"Win_Glass_{k}", (x, -T_WALL - 0.035, 4.40), (x + 1.40, -T_WALL - 0.03, 6.20), plain("v4_win_dark", (0.05, 0.06, 0.07), 0.05, coat=0.5))
 for k, x in enumerate((0.5, W - 0.5)):
     B.instance_collection(FURN, V2.load_lib(B, "potted_plant_01"), f"Inst_street_plant_{k}", (x, -0.75, 0.0))
+# floor heating in the salon's own floor (its shot only): the finish lifts off the waiting + nails zone and shows the
+# screed with one serpentine PEX loop (150 mm pitch) to a wall manifold; the furniture stays where it stands
+FH_C = coll("FloorHeat"); FX0, FX1, FY0, FY1 = 0.0, 3.3, 0.0, 3.0
+for nm, mn, mx in (("N", (0, FY1, -0.10), (W, D, 0)), ("E", (FX1, 0, -0.10), (W, FY1, 0))):
+    box(f"Floor_Cut_{nm}", mn, mx, MAT["floor"], FH_C)
+box("Floor_Screed", (FX0, FY0, -0.10), (FX1, FY1, -0.014), pbr("v4_screed", "concrete_wall_006", 1.2, (0.62, 0.60, 0.57), rough=(0.8, 0.95), nstr=0.4), FH_C)
+box("Floor_Edge_Strip", (FX1 - 0.01, FY0, -0.10), (FX1, FY1, -0.004), plain("v4_edge_foam", (0.20, 0.45, 0.75), 0.8), FH_C)
+MAN = (0.06, 2.55)                                   # manifold on the west wall, behind the pedicure corner, low
+box("FH_Manifold", (0.0, MAN[1] - 0.30, 0.10), (0.11, MAN[1] + 0.30, 0.62), plain("v4_manifold", (0.78, 0.78, 0.76), 0.35, coat=0.2), FH_C)
+zp, rp = -0.014, 0.009
+pts = [(0.14, MAN[1] + 0.05, 0.25), (0.14, MAN[1] + 0.05, zp)]
+y = MAN[1] + 0.05; xa, xb = 0.30, FX1 - 0.15; k = 0
+while y > 0.25:
+    pts += [(xa if k % 2 == 0 else xb, y, zp), (xb if k % 2 == 0 else xa, y, zp)]; y -= 0.15; k += 1
+end = pts[-1]
+ret = [(end[0], end[1], zp), (end[0], 0.12, zp), (0.18, 0.12, zp), (0.18, MAN[1] - 0.05, zp), (0.14, MAN[1] - 0.05, zp), (0.14, MAN[1] - 0.05, 0.25)]
+if end[0] > 1: ret = [(end[0], 0.12, zp), (0.18, 0.12, zp), (0.18, MAN[1] - 0.05, zp), (0.14, MAN[1] - 0.05, zp), (0.14, MAN[1] - 0.05, 0.25)]
+path = mep.fillet([Vector(q) for q in pts + ret[1 if ret[0][:2] == end[:2] else 0:]], 0.06)
+mep.sweep("FH_Loop", FH_C, path, rp, hot["S"])
+PIN_FH0 = ((FX0 + FX1) / 2, (FY0 + FY1) / 2)
 # the regular way (shown only in its own shots): two split outdoor units on the yard wall, a water heater at every basin
 REG = coll("Regular")
 spl = lib("split_outdoor", "STD_split_outdoor__1p5tr", "Lib_Split")
@@ -387,21 +417,30 @@ for k, b_ in enumerate(BASINS):
     g = B.instance_collection(REG, gey, f"Inst_Reg_Geyser_{k}", (b_.location.x + 0.05, D - 0.20, 1.55), rot_z=0.0)
 # line-up stage (x 40): the three measured bodies, branded, fully in frame; the other sizes are named in the edit
 STAGE = (40.0, 0.0)
-box("Stage_Floor", (33, -9, -0.02), (47, 4, 0.0), pbr("v4_stage_floor", "concrete_wall_006", 0.5, (0.22, 0.22, 0.23), rough=(0.35, 0.6), nstr=0.3))
-box("Stage_Wall", (33, 2.5, 0), (47, 2.7, 6), pbr("v4_stage_wall", "concrete_wall_006", 0.5, (0.16, 0.16, 0.17), rough=(0.7, 0.9), nstr=0.4))
+box("Stage_Floor", (30, -16, -0.02), (50, 4, 0.0), pbr("v4_stage_floor", "concrete_wall_006", 0.5, (0.22, 0.22, 0.23), rough=(0.35, 0.6), nstr=0.3))
+box("Stage_Wall", (30, 2.5, 0), (50, 2.7, 7), pbr("v4_stage_wall", "concrete_wall_006", 0.5, (0.16, 0.16, 0.17), rough=(0.7, 0.9), nstr=0.4))
 LINE = []
-for k, (root, x) in enumerate((("STD_avitor__3tr_closed", 38.15), ("STD_avitor__5tr_closed", 39.90), ("STD_avitor__8tr_closed", 41.80))):
+# 3 / 5 / 8 TR are the measured bodies; 10-20 TR have no drawings yet: the 8 TR body at indicative scale (said in the edit)
+SIZES = [("3", "STD_avitor__3tr_closed", 1.0, 0.99), ("5", "STD_avitor__5tr_closed", 1.0, 0.99), ("8", "STD_avitor__8tr_closed", 1.0, 1.25),
+         ("10", "STD_avitor__8tr_closed", 1.06, 1.25), ("12", "STD_avitor__8tr_closed", 1.12, 1.25),
+         ("16", "STD_avitor__8tr_closed", 1.22, 1.25), ("20", "STD_avitor__8tr_closed", 1.32, 1.25)]
+GAPL = 0.35; tot = sum(w * sc_ for _, _, sc_, w in SIZES) + GAPL * (len(SIZES) - 1); xx = 40.0 - tot / 2
+for k, (tr_, root, sc_, w) in enumerate(SIZES):
+    x = xx + w * sc_ / 2; xx += w * sc_ + GAPL
     lc = lib("avitor", root, "Lib_L_" + root.split("__")[1])
-    box(f"Stage_Plinth_{k}", (x - 0.75, -0.45, 0), (x + 0.75, 0.45, 0.10), MAT["pad"])
-    LINE.append(B.instance_collection(FURN, lc, f"Inst_Line_{k}", (x, 0.0, 0.10), rot_z=0.0).name)
-    V2.area(LIGHTS, f"Stage_Top_{k}", (x, -0.8, 3.6), (x, 0.0, 0.8), 1.4, 260, (1.0, 0.96, 0.9), size_y=1.0, spread=50)
-V2.area(LIGHTS, "Stage_Key", (36.5, -5.0, 2.6), (40.0, 0.0, 1.0), 2.5, 420, (1.0, 0.95, 0.88), size_y=1.6, spread=60)
+    box(f"Stage_Plinth_{k}", (x - w * sc_ / 2 - 0.22, -0.45 * sc_, 0), (x + w * sc_ / 2 + 0.22, 0.45 * sc_, 0.10), MAT["pad"])
+    u = B.instance_collection(FURN, lc, f"Inst_Line_{k}", (x, 0.0, 0.10), rot_z=0.0); u.scale = (sc_,) * 3; LINE.append(u.name)
+    V2.area(LIGHTS, f"Stage_Top_{k}", (x, -0.9, 3.9), (x, 0.0, 0.9), 1.2, 200, (1.0, 0.96, 0.9), size_y=1.0, spread=50)
+V2.area(LIGHTS, "Stage_Key", (36.0, -7.0, 3.0), (40.0, 0.0, 1.0), 3.5, 700, (1.0, 0.95, 0.88), size_y=1.6, spread=60)
 V2.area(LIGHTS, "Stage_Rim", (44.5, 2.2, 2.8), (40.0, 0.0, 1.0), 1.5, 260, (0.85, 0.92, 1.0), size_y=0.8, spread=50)
 # pin empties for the edit (heat path, the blue pipe, stations)
 def pin_empty(name, loc, c=CAMS):
     e = bpy.data.objects.new(name, None); e.location = loc; c.objects.link(e); return name
 CAP = [pin_empty(f"Pin_Cap_{k}", p) for k, p in enumerate(((3.92, Y0 + 0.93, 0.52), (4.55, Y0 + 0.13, 0.52), (5.65, Y0 + 0.13, 1.05), (5.65, Y0 + 1.20, 1.35)))]
 PIN_BLUE = pin_empty("Pin_Blue", (4.32, Y0 + 0.13, 2.1))
+PIN_CAS = [f"Inst_Cassette_{i + 1}" for i in range(len(CASSETTES))]
+PIN_TANK = pin_empty("Pin_Tank", (5.65, Y0 + 1.20, 1.55))
+PIN_FH = pin_empty("Pin_FloorHeat", (1.7, 1.9, 0.0))
 PIN_ST = [pin_empty(f"Pin_StE_{i}", (W - 0.30, y, 1.55)) for i, y in enumerate(STATION_Y)]
 
 
@@ -463,6 +502,8 @@ def L3(a, b, t): return Vector(a).lerp(Vector(b), t)
 
 VOJ = os.environ.get("VO_JSON", os.path.join(REPO, "render/results/f05v3/f05v4_vo/vo/vo.json"))
 VO = json.load(open(VOJ))["durations"]
+VOB = os.environ.get("VO_JSON_B", os.path.join(REPO, "render/results/f05v3/f05v4b_vo/vo/vo.json"))
+if os.path.exists(VOB): VO.update(json.load(open(VOB))["durations"])
 LEAD, GAP, TAIL = 0.7, 0.45, 0.9
 Q = Y0  # yard origin
 SHOTS = [  # name, lines, lens, f-stop, (from, to), look (from, to), mode, pins, extra seconds
@@ -488,6 +529,20 @@ SHOTS = [  # name, lines, lens, f-stop, (from, to), look (from, to), mode, pins,
     ("lineup", ["v25"], 35, 5.6, ((39.8, -6.4, 1.15), (40.2, -6.4, 1.15)), ((40.0, 0.0, 0.95), (40.0, 0.0, 0.95)), "day", LINE, 0),
     ("close", ["v26"], 28, 5.6, ((4.0, -6.2, 1.6), (4.0, -7.7, 1.6)), ((4.0, 0.0, 2.4), (4.0, 0.0, 2.4)), "day", [], 4.5),
 ]
+SHOTS_B = [   # the inserts (rendered alone; the edit splices them between the first render's shots)
+    ("tank", ["w01", "w02"], 35, 4.0, ((7.3, Q + 4.3, 1.5), (6.9, Q + 3.9, 1.5)), ((5.6, Q + 1.2, 1.15), (5.6, Q + 1.2, 1.15)), "day", [PIN_TANK], 0),
+    ("cas_air", ["w03"], 24, 4.0, ((4.45, 4.85, 1.5), (4.2, 5.15, 1.5)), ((2.4, 7.4, 2.6), (2.4, 7.4, 2.6)), "day", ["Inst_Cassette_3"], 0.6),
+    ("chat_wash", ["c03", "c04"], 28, 4.0, ((4.7, 9.35, 1.35), (4.35, 9.8, 1.35)), ((2.9, D, 0.9), (2.9, D, 0.9)), "day", [], 0.8),
+    ("xray_cas", ["w04", "w05"], 28, 5.6, ((4.3, 5.2, 2.62), (3.95, 5.5, 2.62)), ((2.5, 7.45, 3.0), (2.5, 7.45, 3.0)), "xray", ["Inst_Cassette_3"], 0),
+    ("floor", ["w06", "w07"], 24, 5.6, ((4.7, 4.4, 2.25), (4.45, 4.0, 2.15)), ((1.6, 1.4, 0.0), (1.6, 1.4, 0.0)), "floor", [PIN_FH], 0),
+    ("chat_desk", ["c01", "c02"], 28, 4.0, ((6.95, 0.6, 1.5), (6.75, 0.95, 1.5)), ((4.8, 6.5, 1.2), (4.8, 6.5, 1.2)), "day", [], 0.8),
+    ("modes", ["w08"], 24, 5.6, ((5.3, 9.7, 1.1), (4.9, 8.8, 1.1)), ((3.4, 2.0, 2.4), (3.4, 2.0, 2.4)), "day", [], 0),
+    ("safe2", ["w10"], 24, 5.6, ((4.0, 1.3, 1.45), (4.0, 2.2, 1.45)), ((4.0, 9.0, 2.7), (4.0, 9.0, 2.7)), "day", PIN_CAS, 0),
+    ("lineup7", ["v25"], 35, 5.6, ((39.7, -14.2, 1.15), (40.3, -14.2, 1.15)), ((40.0, 0.0, 1.25), (40.0, 0.0, 1.25)), "day", LINE, 2.5),
+    ("recap", ["w09"], 28, 4.0, ((6.9, Q + 5.2, 1.6), (6.3, Q + 5.4, 1.6)), ((4.4, Q + 1.0, 1.1), (4.4, Q + 1.0, 1.1)), "day", ["Inst_AVITOR_8TR"], 0.6),
+]
+PART = os.environ.get("PART") or ("b" if os.environ.get("NAME", "").startswith("f05v4b") else "")   # CI passes the job name
+if PART == "b": SHOTS = SHOTS_B
 shots, f0, prev_n = [], 1, 0
 for name, lines, lens, fstop, path, look, mode, pins, extra in SHOTS:
     secs = prev_secs if extra == "same" else LEAD + sum(VO[k] for k in lines) + GAP * max(0, len(lines) - 1) + TAIL + extra
@@ -517,7 +572,8 @@ for c in bpy.data.actions:
 # per-shot visibility: the regular way, the x-ray (ceiling, raft and trims off; pipes inside on), the normal salon
 YARD_MEP = [o for o in MEPC.objects if not o.name.startswith("Inst_Cassette")]
 CEIL = [o for o in ARCH.objects if o.name.startswith(("Ceiling_False", "Ceiling_Gap", "Downlight_Trim", "Downlight_Lens"))] + RAFT
-GROUPS = {"reg_on": list(REG.objects), "reg_off": YARD_MEP, "xray_on": list(XRAY_C.objects), "xray_off": CEIL}
+GROUPS = {"reg_on": list(REG.objects), "reg_off": YARD_MEP, "xray_on": list(XRAY_C.objects), "xray_off": CEIL,
+          "floor_on": list(FH_C.objects), "floor_off": [bpy.data.objects["Floor_Slab"]]}
 
 
 def vis(o, frame, hidden):
@@ -530,6 +586,8 @@ for s in shots:
     for o in GROUPS["reg_off"]: vis(o, s["start"], m == "reg")
     for o in GROUPS["xray_on"]: vis(o, s["start"], m != "xray")
     for o in GROUPS["xray_off"]: vis(o, s["start"], m == "xray")
+    for o in GROUPS["floor_on"]: vis(o, s["start"], m != "floor")
+    for o in GROUPS["floor_off"]: vis(o, s["start"], m == "floor")
 for o in set(sum(GROUPS.values(), [])):
     ad = o.animation_data
     if ad and ad.action:
@@ -556,7 +614,7 @@ for s in shots:      # 2D pins EVERY frame, sub-pixel (rule: tracked graphics mo
 lay = V2.layout_check(sc); sem = V2.semantic_check(sc)
 ISSUES += [i for i in lay if "Inst_AVITOR" not in i and "Inst_Reg_" not in i] + sem   # the regular way is never on screen with AVITOR
 for s in shots:
-    if not s["pins_of"] or s["name"] in ("yard_reg", "capture", "pipes_out", "safe"): continue
+    if not s["pins_of"] or s["name"] in ("yard_reg", "capture", "pipes_out", "safe", "safe2", "floor", "tank"): continue
     for nm_ in s["pins_of"]:
       o = bpy.data.objects[nm_]
       for f in range(s["start"], s["end"] + 1, 15):

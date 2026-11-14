@@ -1,0 +1,13 @@
+{
+ "name": "f05v4b_film",
+ "set": "set_salon",
+ "builder": "film/f05v4/film_build.py",
+ "res": "1920x1080",
+ "samples": 24,
+ "frames": "1-3697",
+ "gpus": 20,
+ "chunk": 30,
+ "budget_usd": 3.1,
+ "note": "Enrich v4 inserts (10 shots: tank 570 L, 4-way air, ceiling x-ray, floor heating in the salon, modes, safe on ceiling units, 7-model line-up, recap, two salon conversations); same look as f05v4_film_a; Dev cap $8 total",
+ "attempt": 1
+}
