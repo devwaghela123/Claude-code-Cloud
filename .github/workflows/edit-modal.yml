@@ -8,14 +8,14 @@ on:
     branches: ["claude/gallant-mccarthy-u715j8"]
     paths: ["film/f05v4/edit_job.json"]
 concurrency:
-  group: f05v2-modal            # waits behind any running render on the same account
+  group: avitor-edit            # its own queue: it waits for the render's shots itself (below), so no deadlock
   cancel-in-progress: false
 permissions:
   contents: write
 jobs:
   edit:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     environment: MODAL_TOKEN_ID
     env:
       MODAL_TOKEN_ID: ${{ secrets.THIRD_MODAL_TOKEN_ID }}        # projetx; never devwaghela44
@@ -32,17 +32,29 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Wait for every shot to be rendered (up to 60 min), then merge the clip folders
+        run: |
+          J=film/f05v4/edit_job.json
+          for i in $(seq 1 60); do
+            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD
+            miss=$(python -c "import json,os;j=json.load(open('$J'));d=j['clips_b'] if isinstance(j['clips_b'],list) else [j['clips_b']];print(' '.join(s for s in j['shots'] if not any(os.path.exists(f'{x}/{s}.mp4') for x in d)))")
+            [ -z "$miss" ] && break; echo "waiting for: $miss"; sleep 60
+          done
+          [ -z "$miss" ] || { echo "shots never arrived: $miss"; exit 1; }
+          mkdir -p /tmp/clips_b
+          for d in $(python -c "import json;j=json.load(open('$J'));d=j['clips_b'];print(' '.join(d if isinstance(d,list) else [d]))"); do cp $d/*.mp4 /tmp/clips_b/ 2>/dev/null || true; cp $d/shots.json /tmp/clips_b/shots.json; done
+          ls /tmp/clips_b
       - name: Fonts (Fontshare, run time only)
         run: |
           mkdir -p /tmp/fonts && cd /tmp/fonts
           for f in clash-grotesk general-sans; do curl -fsSL -o $f.zip "https://api.fontshare.com/v2/fonts/download/$f" && unzip -q -o $f.zip -d $f; done
-          find /tmp/fonts -name "*.otf" | head -20
+          mkdir -p /tmp/fontsflat && find /tmp/fonts -path "*OTF*" -name "*.otf" -exec cp {} /tmp/fontsflat/ \; && ls /tmp/fontsflat
       - name: Edit on Modal
         run: |
           pip install -q modal
           J=film/f05v4/edit_job.json
           get() { python -c "import json;v=json.load(open('$J'))['$1'];print(','.join(v) if isinstance(v,list) else v)"; }
-          export CLIPS_DIR=$(get clips_a) CLIPS_B=$(get clips_b) VO_DIR=$(get vo_a) VO_DIR_B=$(get vo_b) SHOTS=$(get shots) OUT_DIR=$(get out) FONT_DIR=/tmp/fonts
+          export CLIPS_DIR=$(get clips_a) CLIPS_B=/tmp/clips_b VO_DIR=$(get vo_a) VO_DIR_B=$(get vo_b) SHOTS=$(get shots) OUT_DIR=$(get out) FONT_DIR=/tmp/fontsflat
           ls $CLIPS_B | head -20
           modal run film/tools/modal_edit.py 2>&1 | grep -vE "^\s*$" | tail -30
           ls -la $OUT_DIR

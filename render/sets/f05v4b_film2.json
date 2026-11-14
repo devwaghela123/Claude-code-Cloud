@@ -1,0 +1,13 @@
+{
+ "name": "f05v4b_film2",
+ "set": "set_salon",
+ "builder": "film/f05v4/film_build.py",
+ "res": "1920x1080",
+ "samples": 24,
+ "frames": "1199-3697",
+ "gpus": 20,
+ "chunk": 30,
+ "budget_usd": 5.5,
+ "note": "Enrich v4 inserts, the 7 shots the first pass did not reach (its guard estimates ~2x the real bill: first pass guard $3.10, billed $1.38). Expected real ~$2.5.",
+ "attempt": 1
+}

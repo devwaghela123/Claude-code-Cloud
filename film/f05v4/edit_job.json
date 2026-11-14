@@ -1,6 +1,9 @@
 {
  "clips_a": "render/results/f05v3/f05v4_film_a",
- "clips_b": "render/results/f05v3/f05v4b_film",
+ "clips_b": [
+  "render/results/f05v3/f05v4b_film",
+  "render/results/f05v3/f05v4b_film2"
+ ],
  "vo_a": "render/results/f05v3/f05v4_vo/vo",
  "vo_b": "render/results/f05v3/f05v4b_vo/vo",
  "shots": [
@@ -16,5 +19,5 @@
   "recap"
  ],
  "out": "render/results/f05v3/f05v4b_edit",
- "attempt": 1
+ "attempt": 2
 }
