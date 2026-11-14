@@ -45,12 +45,18 @@ text_c(d,720,"ENERGY SAVING",H1,D); text_c(d,830,"BY AVITOR",H2,F); out.append((
 # 05 Circular seal with ring text
 im,d=canvas(); d.ellipse([60,60,940,940],fill=D); d.ellipse([170,170,830,830],fill=W_)
 mw=400; s_=mw/vw; mx0=min(p[0] for g in P for p in P[g]); mx1=max(p[0] for g in P for p in P[g]); my0=min(p[1] for g in P for p in P[g]); my1=max(p[1] for g in P for p in P[g])
-ox=500-((mx0+mx1)/2-vx)*s_; oy=500-((my0+my1)/2-vy)*s_+12          # the symbol's own bounds centred in the ring (+12: optical centre of a triangle)
+ox=500-((mx0+mx1)/2-vx)*s_; oy=500-((my0+my1)/2-vy)*s_                # the symbol's bounds centred exactly in the ring
 s=mark(d,ox,oy,mw); cx=ox+(627-vx)*s; leaf(d,cx,oy+(575-vy)*s,oy+(868-vy)*s,70*s,L,w=5)
-ring="ENERGY SAVING  ·  SMART HYDRONIC SYSTEM  ·  "; fr=font("GeneralSans-Semibold",46); R=393; n=len(ring)
-for i,ch in enumerate(ring):
-    a=-math.pi/2+2*math.pi*i/n; g=Image.new("RGBA",(70,70)); ImageDraw.Draw(g).text((35,35),ch,font=fr,fill=W_,anchor="mm")
-    g=g.rotate(-math.degrees(a)-90,resample=Image.BICUBIC); im.paste(g,(int(500+R*math.cos(a)-35),int(500+R*math.sin(a)-35)),g)
+fr=font("GeneralSans-Semibold",44); R=388
+def arc(txt, centre, top):              # text centred on an arc, upright: clockwise across the top, anticlockwise along the bottom
+    step=math.radians(7.0); n=len(txt)
+    for i,ch in enumerate(txt):
+        a=math.radians(centre)+((i-(n-1)/2)*step if top else -(i-(n-1)/2)*step)
+        g=Image.new("RGBA",(80,80)); ImageDraw.Draw(g).text((40,40),ch,font=fr,fill=W_,anchor="mm")
+        g=g.rotate(-math.degrees(a)-90 if top else -math.degrees(a)+90,resample=Image.BICUBIC)
+        im.paste(g,(int(500+R*math.cos(a)-40),int(500+R*math.sin(a)-40)),g)
+arc("ENERGY SAVING",-90,True); arc("SMART HYDRONIC SYSTEM",90,False)
+for a in (0,180): x_,y_=500+R*math.cos(math.radians(a)),500+R*math.sin(math.radians(a)); d.ellipse([x_-9,y_-9,x_+9,y_+9],fill=W_)
 out.append((im,"05_round_seal"))
 # 06 Energy-label rating bars (the familiar appliance label), the Λ on the top bar
 im,d=canvas(PALE); cols=[(0,140,70),(60,170,70),(140,200,70),(200,220,80)]
