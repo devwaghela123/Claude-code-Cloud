@@ -44,7 +44,9 @@ d.polygon([(cx+30,t),(cx-60,t+h*.58),(cx-2,t+h*.58),(cx-34,b),(cx+66,t+h*.40),(c
 text_c(d,720,"ENERGY SAVING",H1,D); text_c(d,830,"BY AVITOR",H2,F); out.append((im,"04_energy_bolt"))
 # 05 Circular seal with ring text
 im,d=canvas(); d.ellipse([60,60,940,940],fill=D); d.ellipse([170,170,830,830],fill=W_)
-s=mark(d,300,270,400); cx=300+(627-vx)*s; leaf(d,cx,270+(575-vy)*s,270+(868-vy)*s,70*s,L,w=5)
+mw=400; s_=mw/vw; mx0=min(p[0] for g in P for p in P[g]); mx1=max(p[0] for g in P for p in P[g]); my0=min(p[1] for g in P for p in P[g]); my1=max(p[1] for g in P for p in P[g])
+ox=500-((mx0+mx1)/2-vx)*s_; oy=500-((my0+my1)/2-vy)*s_+12          # the symbol's own bounds centred in the ring (+12: optical centre of a triangle)
+s=mark(d,ox,oy,mw); cx=ox+(627-vx)*s; leaf(d,cx,oy+(575-vy)*s,oy+(868-vy)*s,70*s,L,w=5)
 ring="ENERGY SAVING  ·  SMART HYDRONIC SYSTEM  ·  "; fr=font("GeneralSans-Semibold",46); R=393; n=len(ring)
 for i,ch in enumerate(ring):
     a=-math.pi/2+2*math.pi*i/n; g=Image.new("RGBA",(70,70)); ImageDraw.Draw(g).text((35,35),ch,font=fr,fill=W_,anchor="mm")
