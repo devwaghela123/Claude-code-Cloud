@@ -43,7 +43,7 @@ OFFICE = ["+91 98201 12340", "+91 91526 13999"]    # a person whose own number i
 CARD_URL = "https://contacts-page-rho.vercel.app/{slug}"
 
 # type sizes (pt): smaller than the first draft, for a finer, quieter card
-S_NAME, S_TITLE, S_ROW, S_CO, S_ADDR = 9.0, 6.3, 6.4, 5.9, 5.75
+S_NAME, S_TITLE, S_ROW, S_CO, S_ADDR = 9.0, 5.3, 6.4, 5.9, 5.75   # titles smaller (Dev, 14 Nov)
 
 
 def px(x, y):                              # reference screenshot pixels -> card inches (bottom-left origin)
@@ -171,7 +171,7 @@ def card(c, ox, oy, person):
     # name and title, top-right
     text(c, name, right, px(0, 652)[1], S_NAME, "TEXTB", right=True, track=0.005)
     for k, line in enumerate(title_lines(title)):
-        text(c, line, right, px(0, 674 + 24 * k)[1], S_TITLE, "TEXT", right=True)            # all type black (Dev, 14 Nov)
+        text(c, line, right, px(0, 672 + 20 * k)[1], S_TITLE, "TEXT", right=True)            # all type black (Dev, 14 Nov)
     # contact rows, the reference's rhythm: icon ring, then the line
     ix, tx = 50 * PX, 76 * PX
     rows = [(icon_phone, phone), (icon_mail, email(name)), (icon_globe, f"www.{DOMAIN}")]

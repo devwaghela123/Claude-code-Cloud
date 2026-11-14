@@ -52,7 +52,7 @@ spec = {
     "icons": icons,
     "type": {"name": C.S_NAME, "title": C.S_TITLE, "row": C.S_ROW, "company": C.S_CO, "addr": C.S_ADDR},
     "base": {                                    # text baselines, inches from the card top
-        "name": top(C.px(0, 652)[1]), "title": top(C.px(0, 674)[1]), "titleStep": 24 * PX,
+        "name": top(C.px(0, 652)[1]), "title": top(C.px(0, 672)[1]), "titleStep": 20 * PX,
         "rows": [top(C.px(0, y0 + step * k + 4.3)[1]) for k in range(3)],
         "company": top(C.px(0, ay + 4.3)[1]), "addrStep": 20 * PX,
     },
