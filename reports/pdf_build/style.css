@@ -349,3 +349,8 @@ ul.bul.tight li { margin: 1.5pt 0; }
 .verdict .tile { padding: 8pt 8pt 9pt; }
 .verdict .hero { padding: 10pt 10pt; }
 .verdict .blocker { padding: 9pt 9pt; }
+
+.page.flow { break-before: auto; margin-top: 16pt; }
+.page.flow > .kicker { break-after: avoid; }
+.page.flow > h2 { break-after: avoid; }
+thead { display: table-header-group; }
