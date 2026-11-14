@@ -303,7 +303,7 @@ def nums3(im, t, t0s_, t1):
     lay, d = L(); fb, fs = font(LIGHT, 104 * U), font(SMALL, 20 * U)
     rows = [("16 °C", "Cool air, down to", COOL), ("30 °C", "Warm air, up to", HOT), ("55 °C", "Hot water, up to", HOT)]
     for i, (big, small, col) in enumerate(rows):
-        a = fade(t, t0s_[i], t1); x = M + i * 520 * U; y = int(92 * U) + (1 - ease((t - t0s_[i]) / 0.6)) * 10 * U
+        a = fade(t, t0s_[i], t1); x = M + i * 440 * U; y = int(92 * U) + (1 - ease((t - t0s_[i]) / 0.6)) * 10 * U
         if a <= 0: continue
         text(d, (x + 4, y), small, fs, a); text(d, (x, y + 30 * U), big, fb, a, -2)
         d.line([(x + 4, y + 168 * U), (x + 4 + 80 * U, y + 168 * U)], fill=(*col, int(230 * a)), width=4)
@@ -375,9 +375,9 @@ def gfx(name, t, dur, im, extra=None):
         return statement(im, t, ["Seven models, 3 to 20 TR."], st("v25"), dur - 0.1, "tl", 60, sub="ALSO 10, 12, 16 AND 20 TR")
     if name == "tank":
         p = pin_at(name, "Pin_Tank", t)
-        im = tag(im, p, fade(t, st("w01") + 0.4, st("w02") - 0.2), "Hot water tank", "not a separate water heater", dx=-170, dy=-120, colour=HOT)
+        im = tag(im, p, fade(t, st("w01") + 0.4, st("w02") - 0.2), "Hot water tank", "not a separate water heater", dx=170, dy=-120, colour=HOT)
         n = int(round(570 * ease((t - st("w02") - 0.3) / 2.6)))
-        return number(im, t, f"{n} L", "of hot water every hour, from a 5 TR AVITOR  ·  about ten hot showers", st("w02"), dur - 0.1, "tl")
+        return lower_third(im, t, "FROM A 5 TR AVITOR  ·  ABOUT TEN HOT SHOWERS", f"{n} litres of hot water, every hour.", st("w02"), dur - 0.1)
     if name == "cas_air":
         p = pin_at(name, "Inst_Cassette_3", t); im = cool_air(im, p, t, fade(t, st("w03") - 0.2, dur + 1))
         return lower_third(im, t, "4-WAY CEILING UNIT", "Cool air, four ways, across every chair.", st("w03"), dur - 0.1)
