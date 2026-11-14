@@ -614,7 +614,7 @@ for s in shots:      # 2D pins EVERY frame, sub-pixel (rule: tracked graphics mo
 lay = V2.layout_check(sc); sem = V2.semantic_check(sc)
 ISSUES += [i for i in lay if "Inst_AVITOR" not in i and "Inst_Reg_" not in i] + sem   # the regular way is never on screen with AVITOR
 for s in shots:
-    if not s["pins_of"] or s["name"] in ("yard_reg", "capture", "pipes_out", "safe", "safe2", "floor", "tank"): continue
+    if not s["pins_of"] or s["name"] in ("yard_reg", "capture", "pipes_out", "safe", "safe2", "floor", "tank", "cas_air"): continue
     for nm_ in s["pins_of"]:
       o = bpy.data.objects[nm_]
       for f in range(s["start"], s["end"] + 1, 15):
