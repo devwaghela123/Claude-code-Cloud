@@ -161,13 +161,30 @@ def wordmark(c, x, top, w):
     return (max(ys) - y0) * k / IN
 
 
+SEAL = os.path.join(os.path.dirname(__file__), "..", "..", "materials", "08_brand", "energy_saving", "avitor_energy_saving_seal.png")
+SEAL_GAP = 0.12
+
+
+def seal_box(lw):                          # (x, y-centre, size) of the seal, inches; y from the card bottom
+    h = lw * 1.30
+    return 42 * PX + 232 * PX + SEAL_GAP * 1.6, H - 38 * PX - lw / 2, h
+
+
+def energy_seal(c, lw):
+    from reportlab.lib.utils import ImageReader
+    x, cy, h = seal_box(lw); xd = 42 * PX + 232 * PX + SEAL_GAP * 0.8
+    c.setStrokeColor(K30); c.setLineWidth(0.35); c.line(xd * IN, (cy - lw * 0.55) * IN, xd * IN, (cy + lw * 0.55) * IN)
+    c.drawImage(ImageReader(SEAL), x * IN, (cy - h / 2) * IN, h * IN, h * IN, mask="auto")
+
+
 # ---------------------------------------------------------------- one card
 def card(c, ox, oy, person):
     name, title, phone = person
     c.saveState(); c.translate(ox * IN, oy * IN)
     right = 689 * PX
     # logo, top-left, where NITCO's sits: wordmark + tagline in black, the red/blue bar in brand colour, no delta mark
-    wordmark(c, 42 * PX, H - 38 * PX, 232 * PX)
+    lw = wordmark(c, 42 * PX, H - 38 * PX, 232 * PX)
+    energy_seal(c, lw)                     # the Energy Saving seal beside the wordmark (Dev, 14 Nov)
     # name and title, top-right
     text(c, name, right, px(0, 652)[1], S_NAME, "TEXTB", right=True, track=0.005)
     for k, line in enumerate(title_lines(title)):

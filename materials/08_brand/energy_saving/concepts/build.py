@@ -45,7 +45,7 @@ text_c(d,720,"ENERGY SAVING",H1,D); text_c(d,830,"BY AVITOR",H2,F); out.append((
 # 05 Circular seal with ring text
 im,d=canvas(); d.ellipse([60,60,940,940],fill=D); d.ellipse([170,170,830,830],fill=W_)
 mw=400; s_=mw/vw; mx0=min(p[0] for g in P for p in P[g]); mx1=max(p[0] for g in P for p in P[g]); my0=min(p[1] for g in P for p in P[g]); my1=max(p[1] for g in P for p in P[g])
-ox=500-((mx0+mx1)/2-vx)*s_; oy=500-((my0+my1)/2-vy)*s_                # the symbol's bounds centred exactly in the ring
+ox=500-((mx0+mx1)/2-vx)*s_; oy=500-((my0+my1)/2-vy)*s_-40             # centred, then 40 px up (Dev: it read low)
 s=mark(d,ox,oy,mw); cx=ox+(627-vx)*s; leaf(d,cx,oy+(575-vy)*s,oy+(868-vy)*s,70*s,L,w=5)
 fr=font("GeneralSans-Semibold",44); R=388
 def arc(txt, centre, top):              # text centred on an arc, upright: clockwise across the top, anticlockwise along the bottom

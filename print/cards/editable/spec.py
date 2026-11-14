@@ -47,7 +47,7 @@ qrs = [clip(f"qr_{C.slug(n)}.png", qbox["x"], qbox["y"], qbox["x"] + qbox["w"], 
        for k, (n, _, _) in enumerate(C.PEOPLE)]
 spec = {
     "card": {"w": W, "h": H},
-    "logo": clip("logo.png", lx - 0.005, ltop - 0.005, lx + lw + 0.005, ltop + lh + 0.005),
+    "logo": clip("logo.png", lx - 0.005, ltop - lh * 0.16, C.seal_box(lh)[0] + C.seal_box(lh)[2] + 0.005, ltop + lh * 1.16),   # wordmark + seal
     "qr": qbox,                                  # every person has their own QR (their contact page): qr_<slug>.png
     "icons": icons,
     "type": {"name": C.S_NAME, "title": C.S_TITLE, "row": C.S_ROW, "company": C.S_CO, "addr": C.S_ADDR},
