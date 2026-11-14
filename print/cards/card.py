@@ -31,7 +31,7 @@ PEOPLE = [
     ("Bhavesh Mistry", "General Manager - SCM", "+91 99781 28728"),
     ("Vrushali Yadav", "Manager - Product Development", "+91 91526 13999"),
     ("Jash Dharamshi", "General Manager - Service Operations", "+91 99302 12340"),
-    ("Dev Waghela", "Brand Communication & Marketing", "+91 95944 39233"),
+    ("Dev Waghela", "Senior Executive - Brand Communication & Marketing", "+91 95944 39233"),
     ("Hardik Shah", "Software & Tech Consultant", "+91 93210 12106"),
 ]
 COMPANY = "JIVO SMART CLIMTECH SOLUTIONS PVT. LTD."
