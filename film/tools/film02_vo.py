@@ -24,6 +24,22 @@ voice = lily(key)
 durs = {}
 model = None
 LINES = [(ln["key"], ln["text"]) for ln in J.get("lines", [])] + [tuple(x) for sh in J.get("shots", []) for x in sh.get("say", [])]
+WHO = {ln["key"]: ln["voice"] for ln in J.get("lines", []) if ln.get("voice")}   # optional: other speakers, by name
+
+
+def by_name(names):
+    try:
+        vs = json.loads(api("/v1/voices", key))["voices"]
+    except Exception as e:  # noqa: BLE001
+        print("voice list failed:", e); return voice
+    for n in names:
+        for v in vs:
+            if v["name"].lower().startswith(n.lower()):
+                print("voice", n, "->", v["voice_id"]); return v["voice_id"]
+    return voice
+
+
+VOICES = {}
 for k, text in LINES:
     mp3 = os.path.join(out, k + ".mp3")
     if not (os.path.exists(mp3) and os.path.getsize(mp3) > 2000):
@@ -34,7 +50,11 @@ for k, text in LINES:
             try:
                 for attempt in range(6):
                     try:
-                        data = api(f"/v1/text-to-speech/{voice}?output_format=mp3_44100_128", key, body)
+                        vid = voice
+                        if k in WHO:
+                            nm = tuple(WHO[k]); VOICES.setdefault(nm, by_name(nm)); vid = VOICES[nm]
+                            body["voice_settings"]["style"] = 0.35
+                        data = api(f"/v1/text-to-speech/{vid}?output_format=mp3_44100_128", key, body)
                         break
                     except urllib.error.HTTPError as e:
                         if e.code != 429:

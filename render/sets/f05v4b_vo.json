@@ -1,0 +1,89 @@
+{
+ "name": "f05v4b_vo",
+ "vo_only": true,
+ "attempt": 1,
+ "note": "Enrich v4 inserts: Lily + salon conversation voices",
+ "lines": [
+  {
+   "key": "w01",
+   "text": "That big tank is not another water heater you pay to run. It's a hot water tank, filled with the heat Ah-vee-tor takes out of the salon."
+  },
+  {
+   "key": "w02",
+   "text": "A five-ton Ah-vee-tor warms about five hundred and seventy litres of water, every hour. Around ten hot showers, every single hour. And this one is eight tons."
+  },
+  {
+   "key": "w03",
+   "text": "Each ceiling unit sends cool air out four ways, evenly, across every chair."
+  },
+  {
+   "key": "w04",
+   "text": "Above the ceiling, every unit hangs from four steel rods, fed by two insulated water pipes."
+  },
+  {
+   "key": "w05",
+   "text": "There is no gas inside the salon. Not in the ceiling, not in the walls. Only water."
+  },
+  {
+   "key": "w06",
+   "text": "The same hot water can also run under the floor. Warm floors, on a cold winter morning."
+  },
+  {
+   "key": "w07",
+   "text": "A standard VRF can only cool the air. Ah-vee-tor also warms it, heats water, chills water, and warms floors."
+  },
+  {
+   "key": "w08",
+   "text": "Cool air, down to sixteen degrees. Warm air, up to thirty. Hot water, up to fifty-five. Day and night. It switches by itself."
+  },
+  {
+   "key": "w09",
+   "text": "So, three things. Cool air. Hot water. Less power. One machine."
+  },
+  {
+   "key": "w10",
+   "text": "If a ceiling unit ever needs attention, only that one pauses. Every other unit keeps running."
+  },
+  {
+   "key": "c01",
+   "text": "It's so hot outside. How is it this cool in here?",
+   "voice": [
+    "Sarah",
+    "Jessica",
+    "Laura",
+    "Alice"
+   ]
+  },
+  {
+   "key": "c02",
+   "text": "New system. The same machine heats our water, too.",
+   "voice": [
+    "Chris",
+    "Eric",
+    "Brian",
+    "Will",
+    "George"
+   ]
+  },
+  {
+   "key": "c03",
+   "text": "Mm. The water's just right.",
+   "voice": [
+    "Sarah",
+    "Jessica",
+    "Laura",
+    "Alice"
+   ]
+  },
+  {
+   "key": "c04",
+   "text": "It's like this all day now. Even on a Saturday.",
+   "voice": [
+    "Matilda",
+    "Alice",
+    "Laura",
+    "Jessica"
+   ]
+  }
+ ]
+}

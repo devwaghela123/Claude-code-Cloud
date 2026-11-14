@@ -256,6 +256,11 @@ T = {k: pw(tank, f"PORT_{k}_1") for k in ("heat_in", "heat_out", "hw_supply", "h
 for k, p in P.items(): mep.port(f"AV_{k}", p, dirv(avitor, f"PORT_{k}_1"))
 for k, p in T.items(): mep.port(f"TK_{k}", p, (0, 0, 1) if k == "hw_supply" else dirv(tank, f"PORT_{k}_1"))
 if os.environ.get("PROBE"):
+    for i in range(len(CASSETTES)):
+        c_ = bpy.data.objects[f"Inst_Cassette_{i + 1}"]
+        for k in ("chw_supply", "chw_return", "drain"):
+            try: print("CASPORT", i, k, tuple(round(v, 3) for v in pw(c_, f"PORT_{k}_1")))
+            except Exception as e: print("CASPORT", i, k, "ERR", e)
     for b_ in BASINS: print("BASIN", b_.name, tuple(round(c, 3) for c in pw(b_, "PORT_hw_supply_1")), tuple(dirv(b_, "PORT_hw_supply_1")))
     raise SystemExit(0)
 if os.environ.get("PORTS_ONLY"):
