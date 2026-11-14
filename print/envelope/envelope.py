@@ -36,6 +36,24 @@ ADDRESS = ["A701, 7th Floor, Integrated Arcade (Karma Siddhi),", "Above Laxmi Fa
            "RB Mehta Marg, Patel Chowk, Ghatkopar (E),", "Mumbai - 400077 (INDIA)"]
 PHONES = "+91 98201 12340  |  +91 91526 13999"
 WEB = "jivoscs.com"
+# Jivo logo (Dev, 14 Nov: "we need both logos"). Drop the official file here as jivo_logo.png (transparent, high-res)
+# or jivo_logo.svg-converted PNG; until then a marked placeholder box shows where it goes. Never redraw their logo.
+JIVO_LOGO = os.path.join(HERE, "jivo_logo.png")
+
+
+def jivo(c, x, y, w, h, align="r"):
+    """Jivo logo in a box w x h mm whose bottom-right (align r) / bottom-centre (align c) is at x, y mm."""
+    x0 = x - w if align == "r" else x - w / 2
+    if os.path.exists(JIVO_LOGO):
+        from reportlab.lib.utils import ImageReader
+        img = ImageReader(JIVO_LOGO); iw, ih = img.getSize()
+        k = min(w / iw, h / ih); dw, dh = iw * k, ih * k
+        dx = x0 + (w - dw) if align == "r" else x0 + (w - dw) / 2
+        c.drawImage(img, dx * MM, y * MM, dw * MM, dh * MM, mask="auto")
+    else:
+        c.setStrokeColor(CMYKColor(0, 0, 0, 0.35)); c.setLineWidth(0.5); c.setDash(2, 1.5)
+        c.rect(x0 * MM, y * MM, w * MM, h * MM, stroke=1, fill=0); c.setDash()
+        t(c, "JIVO LOGO", x0 + w / 2, y + h / 2 - 1.2, 6.0, "TEXTB", CMYKColor(0, 0, 0, 0.4), "c", track=0.2)
 
 
 def t(c, s, x, y, size, face="TEXT", col=K, align="l", track=0.0):
@@ -84,6 +102,7 @@ def front(W, H, s):
         lh = logo_h("wordmark", lw / 25.4) * 25.4
         logo(c, "wordmark", mx / 25.4, (H - my - lh) / 25.4, lw / 25.4, ink=K)
         t(c, COMPANY, mx, H - my - lh - 5.6 * s, 5.6 * s, "TEXTM", K60, track=0.16)
+        jivo(c, W - mx, H - my - lh, 30 * s, lh, "r")
         # addressee block: right of centre, lower half
         ax = W * 0.48; ay = H * 0.47
         t(c, "TO", ax, ay, 6.0 * s, "TEXTB", K35, track=0.3)
@@ -99,6 +118,7 @@ def back(W, H, s, flap):
     """flap = flap depth in mm on the back (where the return address sits, as on the cards' address block)"""
     def draw(c):
         cy = H - flap * 0.52
+        jivo(c, W / 2, cy + 14.5 * s, 26 * s, 9 * s, "c")
         t(c, "IF UNDELIVERED, PLEASE RETURN TO", W / 2, cy + 9.5 * s, 5.0 * s, "TEXTB", K35, "c", track=0.28)
         t(c, COMPANY, W / 2, cy + 3.8 * s, 6.4 * s, "TEXTB", K, "c", track=0.08)
         lines = [" ".join(ADDRESS[:2]), " ".join(ADDRESS[2:]), PHONES + "   ·   " + WEB]
