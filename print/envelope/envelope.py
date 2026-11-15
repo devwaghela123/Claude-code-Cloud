@@ -14,7 +14,7 @@ through the paper against the light (standard for cheque / payslip envelopes). P
 import os
 import sys
 
-from reportlab.lib.colors import CMYKColor
+from reportlab.lib.colors import CMYKColor, CMYKColorSep, Color
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfgen import canvas
 
@@ -28,6 +28,9 @@ K60 = CMYKColor(0, 0, 0, 0.6)
 K35 = CMYKColor(0, 0, 0, 0.35)
 K12 = CMYKColor(0, 0, 0, 0.12)
 TINT = CMYKColor(0, 0, 0, 0.42)
+# invisible UV-fluorescent ink: its own spot plate. Alternate is 0% so it never prints visibly by mistake.
+UV = CMYKColorSep(0, 0, 0, 0, spotName="UV_INVISIBLE")
+JIVO_AR = 504 / 1428   # height / width of jivo_logo.png
 BLEED = 3.0  # mm
 
 # company details: same source as the visiting cards (print/cards/card.py)
@@ -101,8 +104,14 @@ def front(W, H, s):
         lw = 46 * s
         lh = logo_h("wordmark", lw / 25.4) * 25.4
         logo(c, "wordmark", mx / 25.4, (H - my - lh) / 25.4, lw / 25.4, ink=K)
-        t(c, COMPANY, mx, H - my - lh - 5.6 * s, 5.6 * s, "TEXTM", K60, track=0.16)
-        jivo(c, W - mx, H - my - lh, 30 * s, lh, "r")
+        jw = 34 * s; jh = jw * JIVO_AR
+        jivo(c, W - mx, H - my - jh, jw, jh, "r")
+        t(c, COMPANY, W - mx, H - my - jh - 5.0 * s, 5.4 * s, "TEXTM", K60, "r", track=0.14)
+        # microtext above the brand bar: reads as a fine rule; under a loupe it says the line (banknote-style)
+        mt = "WEATHER CHANGES. AVITOR DOESN'T.   " * 40
+        c.saveState(); p_ = c.beginPath(); p_.rect(mx * MM, 0, (W - 2 * mx) * MM, 10 * MM); c.clipPath(p_, stroke=0)
+        t(c, mt, mx, 1.6 * s + 1.2, 1.3, "TEXTM", K35, track=0.05); c.restoreState()
+        uv_front(c, W, H, s, UV)
         # addressee block: right of centre, lower half
         ax = W * 0.48; ay = H * 0.47
         t(c, "TO", ax, ay, 6.0 * s, "TEXTB", K35, track=0.3)
@@ -117,8 +126,8 @@ def front(W, H, s):
 def back(W, H, s, flap):
     """flap = flap depth in mm on the back (where the return address sits, as on the cards' address block)"""
     def draw(c):
-        cy = H - flap * 0.52
-        jivo(c, W / 2, cy + 14.5 * s, 26 * s, 9 * s, "c")
+        cy = H - 26 * s
+        jivo(c, W / 2, cy + 12.5 * s, 24 * s, 24 * s * JIVO_AR, "c")
         t(c, "IF UNDELIVERED, PLEASE RETURN TO", W / 2, cy + 9.5 * s, 5.0 * s, "TEXTB", K35, "c", track=0.28)
         t(c, COMPANY, W / 2, cy + 3.8 * s, 6.4 * s, "TEXTB", K, "c", track=0.08)
         lines = [" ".join(ADDRESS[:2]), " ".join(ADDRESS[2:]), PHONES + "   ·   " + WEB]
@@ -128,6 +137,53 @@ def back(W, H, s, flap):
         lw = 20 * s
         lh = logo_h("wordmark", lw / 25.4) * 25.4
         logo(c, "wordmark", (W / 2 - lw / 2) / 25.4, (10 * s) / 25.4, lw / 25.4, ink=K)
+        uv_back(c, W, H, s, UV)
+    return draw
+
+
+# ---------------------------------------------------------------- the easter egg: invisible UV ink (Dev, 15 Nov)
+# Like the model label Apple hides on its boxes, but ours is a deadpan "rating plate" for the envelope itself.
+# Invisible in daylight; glows blue-white under a UV torch. Printed as its own plate in invisible UV-fluorescent ink.
+PLATE = [("UNDER UV? YOU'RE OUR KIND OF ENGINEER.", "TEXTB", 6.4, 0.14),
+         ("MODEL  ENVELOPE · {model}", "TEXTM", 5.0, 0.12),
+         ("CONTENTS  IMPORTANT", "TEXTM", 5.0, 0.12),
+         ("REFRIGERANT  NONE.  OURS STAYS SEALED IN THE MACHINE.", "TEXTM", 5.0, 0.12),
+         ("WARRANTY  3 YEARS ON THE OUTDOOR UNIT*.  NOT ON THIS ENVELOPE.", "TEXTM", 5.0, 0.12),
+         ("*Terms and conditions apply.", "TEXT", 4.0, 0.06)]
+
+
+def uv_back(c, W, H, s, col, model=None):
+    model = model or ("DL" if W < 250 else "C4")
+    bw, bh = 128 * s, 34 * s
+    x0, y0 = W / 2 - bw / 2, 22 * s
+    c.saveState(); c.setStrokeColor(col); c.setFillColor(col); c.setLineWidth(0.6)
+    if isinstance(col, CMYKColorSep): c.setStrokeOverprint(True); c.setFillOverprint(True)
+    c.roundRect(x0 * MM, y0 * MM, bw * MM, bh * MM, 2.2 * s * MM, stroke=1, fill=0)
+    c.line((x0 + 4 * s) * MM, (y0 + bh - 9.5 * s) * MM, (x0 + bw - 4 * s) * MM, (y0 + bh - 9.5 * s) * MM)
+    y = y0 + bh - 6.6 * s
+    for i, (line, face, size, tr) in enumerate(PLATE):
+        t(c, line.format(model=model), W / 2, y, size * s, face, col, "c", track=tr)
+        y -= (5.8 if i == 0 else 4.6) * s
+    c.restoreState()
+
+
+def uv_front(c, W, H, s, col):
+    c.saveState()
+    if isinstance(col, CMYKColorSep): c.setFillOverprint(True)
+    t(c, "PSST. FLIP ME OVER. BRING A UV LIGHT.", 14 * s, 10 * s, 5.6 * s, "TEXTB", col, track=0.22)
+    c.restoreState()
+
+
+def uv_plate(W, H, s):
+    """the UV plate on its own, in black, for the plate maker (print in invisible UV ink, not black!)"""
+    def draw(c):
+        uv_back(c, W, H, s, K)
+    return draw
+
+
+def uv_front_plate(W, H, s):
+    def draw(c):
+        uv_front(c, W, H, s, K)
     return draw
 
 
@@ -201,6 +257,8 @@ def build(out):
         page(c, W, H, f"AVITOR envelope {name} {W:.0f} x {H:.0f} mm · FRONT · 3 mm bleed · CMYK", front(W, H, s))
         page(c, W, H, f"AVITOR envelope {name} {W:.0f} x {H:.0f} mm · BACK (flap side; return address on the flap)", back(W, H, s, flap))
         page(c, W, H, f"AVITOR envelope {name} {W:.0f} x {H:.0f} mm · INSIDE security tint (print on the inner face only)", inside(W, H, s))
+        page(c, W, H, f"AVITOR envelope {name} · UV PLATE, FRONT: print in INVISIBLE UV-FLUORESCENT ink (spot UV_INVISIBLE), shown here in black", uv_front_plate(W, H, s))
+        page(c, W, H, f"AVITOR envelope {name} · UV PLATE, BACK: print in INVISIBLE UV-FLUORESCENT ink (spot UV_INVISIBLE), shown here in black", uv_plate(W, H, s))
         c.save(); print("wrote", path)
     path = os.path.join(out, "avitor_envelope_DL_flat.pdf")
     c = canvas.Canvas(path); c.setTitle("AVITOR DL envelope flat"); flat_dl(c); c.save(); print("wrote", path)
