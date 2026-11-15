@@ -37,7 +37,7 @@ right, tx, ix = 689 * PX, 76 * PX, 50 * PX
 y0, step = 772, 27.5
 ay = y0 + step * 3
 qs = 122 * PX
-qbot = top(C.px(0, ay + 4.3 + 20 * (len(C.ADDRESS) + 1) + 2)[1])
+qbot = top(C.px(0, ay + 4.3 + C.ADDR_STEP * (len(C.ADDRESS) + 1) + 2)[1])
 icons = []
 for k, nm in enumerate(["phone", "mail", "globe", "pin"]):
     cy = top(C.px(0, y0 + step * k)[1]); r = C.R + 0.01
@@ -54,7 +54,7 @@ spec = {
     "base": {                                    # text baselines, inches from the card top
         "name": top(C.px(0, 652)[1]), "title": top(C.px(0, 672)[1]), "titleStep": 20 * PX,
         "rows": [top(C.px(0, y0 + step * k + 4.3)[1]) for k in range(3)],
-        "company": top(C.px(0, ay + 4.3)[1]), "addrStep": 20 * PX,
+        "company": top(C.px(0, ay + 4.3)[1]), "addrStep": C.ADDR_STEP * PX,
     },
     "x": {"right": right, "text": tx},
     "company": C.COMPANY, "address": C.ADDRESS, "office": C.OFFICE,

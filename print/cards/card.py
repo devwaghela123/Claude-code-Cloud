@@ -43,7 +43,8 @@ OFFICE = ["+91 98201 12340", "+91 91526 13999"]    # a person whose own number i
 CARD_URL = "https://contacts-page-rho.vercel.app/{slug}"
 
 # type sizes (pt): smaller than the first draft, for a finer, quieter card
-S_NAME, S_TITLE, S_ROW, S_CO, S_ADDR = 9.0, 5.3, 6.4, 5.9, 5.75   # titles smaller (Dev, 14 Nov)
+S_NAME, S_TITLE, S_ROW, S_CO, S_ADDR = 9.0, 5.3, 6.4, 5.1, 4.85   # titles smaller (Dev, 14 Nov); address block smaller (Dev, 15 Nov)
+ADDR_STEP = 16.5                       # address line pitch in reference px (was 20): a lighter, less filled block
 
 
 def px(x, y):                              # reference screenshot pixels -> card inches (bottom-left origin)
@@ -202,10 +203,10 @@ def card(c, ox, oy, person):
     text(c, COMPANY, tx, px(0, ay + 4.3)[1], S_CO, "TEXTM", track=0.02)
     lines = ADDRESS + ["Tel No.: " + " | ".join(n for n in OFFICE if n != phone)]
     for k, line in enumerate(lines):
-        text(c, line, tx, px(0, ay + 4.3 + 20 * (k + 1))[1], S_ADDR)
+        text(c, line, tx, px(0, ay + 4.3 + ADDR_STEP * (k + 1))[1], S_ADDR)
     # QR (this person's contact page), bottom-right, in a hairline frame
     qs = 122 * PX
-    qx, qy = right - qs, px(0, ay + 4.3 + 20 * (len(ADDRESS) + 1) + 2)[1]
+    qx, qy = right - qs, px(0, ay + 4.3 + ADDR_STEP * (len(ADDRESS) + 1) + 2)[1]
     c.setStrokeColor(K30); c.setLineWidth(0.35); c.rect(qx * IN, qy * IN, qs * IN, qs * IN, stroke=1, fill=0)
     qr(c, qx + 6 * PX, qy + 6 * PX, qs - 12 * PX, CARD_URL.format(slug=slug(name)))
     c.restoreState()
