@@ -28,8 +28,6 @@ K60 = CMYKColor(0, 0, 0, 0.6)
 K35 = CMYKColor(0, 0, 0, 0.35)
 K12 = CMYKColor(0, 0, 0, 0.12)
 TINT = CMYKColor(0, 0, 0, 0.42)
-# invisible UV-fluorescent ink: its own spot plate. Alternate is 0% so it never prints visibly by mistake.
-UV = CMYKColorSep(0, 0, 0, 0, spotName="UV_INVISIBLE")
 JIVO_AR = 504 / 1428   # height / width of jivo_logo.png
 BLEED = 3.0  # mm
 
@@ -96,7 +94,10 @@ def bar(c, x, y, w, h):
     c.setFillColor(INK["blue"]); c.rect((x + w / 2) * MM, y * MM, w / 2 * MM, h * MM, stroke=0, fill=1)
 
 
-def front(W, H, s):
+SEAL = os.path.join(HERE, "..", "..", "materials", "08_brand", "energy_saving", "avitor_energy_saving_seal.png")
+
+
+def front(W, H, s, seal=False):
     """s = scale (DL = 1). Wordmark top left, company line under it, the brand bar along the bottom edge (into the
     bleed), a quiet 'To' line for the addressee."""
     def draw(c):
@@ -104,6 +105,12 @@ def front(W, H, s):
         lw = 46 * s
         lh = logo_h("wordmark", lw / 25.4) * 25.4
         logo(c, "wordmark", mx / 25.4, (H - my - lh) / 25.4, lw / 25.4, ink=K)
+        if seal:   # the green Energy Saving seal, as on the visiting cards
+            from reportlab.lib.utils import ImageReader
+            dx = mx + lw + 4.0 * s; sd = lh * 1.55
+            c.setStrokeColor(K35); c.setLineWidth(0.35)
+            c.line(dx * MM, (H - my - lh * 1.25) * MM, dx * MM, (H - my + lh * 0.25) * MM)
+            c.drawImage(ImageReader(SEAL), (dx + 4.0 * s) * MM, (H - my - lh / 2 - sd / 2) * MM, sd * MM, sd * MM, mask=[250, 255, 250, 255, 250, 255])
         jw = 34 * s; jh = jw * JIVO_AR
         jivo(c, W - mx, H - my - jh, jw, jh, "r")
         t(c, COMPANY, W - mx, H - my - jh - 5.0 * s, 5.4 * s, "TEXTM", K60, "r", track=0.14)
@@ -111,7 +118,6 @@ def front(W, H, s):
         mt = "WEATHER CHANGES. AVITOR DOESN'T.   " * 40
         c.saveState(); p_ = c.beginPath(); p_.rect(mx * MM, 0, (W - 2 * mx) * MM, 10 * MM); c.clipPath(p_, stroke=0)
         t(c, mt, mx, 1.6 * s + 1.2, 1.3, "TEXTM", K35, track=0.05); c.restoreState()
-        uv_front(c, W, H, s, UV)
         # addressee block: right of centre, lower half
         ax = W * 0.48; ay = H * 0.47
         t(c, "TO", ax, ay, 6.0 * s, "TEXTB", K35, track=0.3)
@@ -137,53 +143,6 @@ def back(W, H, s, flap):
         lw = 20 * s
         lh = logo_h("wordmark", lw / 25.4) * 25.4
         logo(c, "wordmark", (W / 2 - lw / 2) / 25.4, (10 * s) / 25.4, lw / 25.4, ink=K)
-        uv_back(c, W, H, s, UV)
-    return draw
-
-
-# ---------------------------------------------------------------- the easter egg: invisible UV ink (Dev, 15 Nov)
-# Like the model label Apple hides on its boxes, but ours is a deadpan "rating plate" for the envelope itself.
-# Invisible in daylight; glows blue-white under a UV torch. Printed as its own plate in invisible UV-fluorescent ink.
-PLATE = [("UNDER UV? YOU'RE OUR KIND OF ENGINEER.", "TEXTB", 6.4, 0.14),
-         ("MODEL  ENVELOPE · {model}", "TEXTM", 5.0, 0.12),
-         ("CONTENTS  IMPORTANT", "TEXTM", 5.0, 0.12),
-         ("REFRIGERANT  NONE.  OURS STAYS SEALED IN THE MACHINE.", "TEXTM", 5.0, 0.12),
-         ("WARRANTY  3 YEARS ON THE OUTDOOR UNIT*.  NOT ON THIS ENVELOPE.", "TEXTM", 5.0, 0.12),
-         ("*Terms and conditions apply.", "TEXT", 4.0, 0.06)]
-
-
-def uv_back(c, W, H, s, col, model=None):
-    model = model or ("DL" if W < 250 else "C4")
-    bw, bh = 128 * s, 34 * s
-    x0, y0 = W / 2 - bw / 2, 22 * s
-    c.saveState(); c.setStrokeColor(col); c.setFillColor(col); c.setLineWidth(0.6)
-    if isinstance(col, CMYKColorSep): c.setStrokeOverprint(True); c.setFillOverprint(True)
-    c.roundRect(x0 * MM, y0 * MM, bw * MM, bh * MM, 2.2 * s * MM, stroke=1, fill=0)
-    c.line((x0 + 4 * s) * MM, (y0 + bh - 9.5 * s) * MM, (x0 + bw - 4 * s) * MM, (y0 + bh - 9.5 * s) * MM)
-    y = y0 + bh - 6.6 * s
-    for i, (line, face, size, tr) in enumerate(PLATE):
-        t(c, line.format(model=model), W / 2, y, size * s, face, col, "c", track=tr)
-        y -= (5.8 if i == 0 else 4.6) * s
-    c.restoreState()
-
-
-def uv_front(c, W, H, s, col):
-    c.saveState()
-    if isinstance(col, CMYKColorSep): c.setFillOverprint(True)
-    t(c, "PSST. FLIP ME OVER. BRING A UV LIGHT.", 14 * s, 10 * s, 5.6 * s, "TEXTB", col, track=0.22)
-    c.restoreState()
-
-
-def uv_plate(W, H, s):
-    """the UV plate on its own, in black, for the plate maker (print in invisible UV ink, not black!)"""
-    def draw(c):
-        uv_back(c, W, H, s, K)
-    return draw
-
-
-def uv_front_plate(W, H, s):
-    def draw(c):
-        uv_front(c, W, H, s, K)
     return draw
 
 
@@ -210,7 +169,23 @@ def inside(W, H, s):
             t(c, line, -BLEED - off, y, size, "TEXTB", CMYKColor(0, 0, 0, 0.55), track=0.12)
             y += 3.2; row += 1
         c.restoreState()
+        egg(c, W, H, s)
     return draw
+
+
+# ---------------------------------------------------------------- the easter egg (Dev, 15 Nov)
+# Opening an envelope lets a little warm air out. AVITOR's whole idea is that heat isn't waste: it becomes hot water.
+# So the first thing you see under the flap, printed inside: a deadpan one-liner that only lands once you've opened it.
+EGG = ["You just let a little heat out.", "We'd have turned it into hot water."]
+
+
+def egg(c, W, H, s):
+    bh = 24 * s; y0 = H - bh - 2 * s
+    c.setFillColor(CMYKColor(0, 0, 0, 0)); c.rect(-BLEED * MM, y0 * MM, (W + 2 * BLEED) * MM, (H - y0 + BLEED) * MM, stroke=0, fill=1)
+    t(c, EGG[0], W / 2, y0 + 15.0 * s, 9.0 * s, "TEXTB", K, "c")
+    t(c, EGG[1], W / 2, y0 + 9.4 * s, 9.0 * s, "TEXTB", INK["red"], "c")
+    bar(c, W / 2 - 9 * s, y0 + 6.2 * s, 18 * s, 0.7 * s)
+    t(c, "AVITOR  ·  COOL AIR AND HOT WATER, AT THE SAME TIME", W / 2, y0 + 2.6 * s, 4.4 * s, "TEXTM", K60, "c", track=0.18)
 
 
 def flat_dl(c):
@@ -251,14 +226,14 @@ def flat_dl(c):
 
 def build(out):
     os.makedirs(out, exist_ok=True)
-    for name, (W, H, s, flap) in {"DL": (220.0, 110.0, 1.0, 40.0), "C4": (324.0, 229.0, 1.45, 60.0)}.items():
-        path = os.path.join(out, f"avitor_envelope_{name}.pdf")
+    for (name, (W, H, s, flap)), (tag, seal) in [(k, v) for k in {"DL": (220.0, 110.0, 1.0, 40.0), "C4": (324.0, 229.0, 1.45, 60.0)}.items()
+                                                  for v in (("", False), ("_seal", True))]:
+        path = os.path.join(out, f"avitor_envelope_{name}{tag}.pdf")
         c = canvas.Canvas(path); c.setTitle(f"AVITOR envelope {name}"); c.setAuthor("Jivo Smart Climtech Solutions")
-        page(c, W, H, f"AVITOR envelope {name} {W:.0f} x {H:.0f} mm · FRONT · 3 mm bleed · CMYK", front(W, H, s))
+        page(c, W, H, f"AVITOR envelope {name}{tag} {W:.0f} x {H:.0f} mm · FRONT · 3 mm bleed · CMYK", front(W, H, s, seal))
         page(c, W, H, f"AVITOR envelope {name} {W:.0f} x {H:.0f} mm · BACK (flap side; return address on the flap)", back(W, H, s, flap))
-        page(c, W, H, f"AVITOR envelope {name} {W:.0f} x {H:.0f} mm · INSIDE security tint (print on the inner face only)", inside(W, H, s))
-        page(c, W, H, f"AVITOR envelope {name} · UV PLATE, FRONT: print in INVISIBLE UV-FLUORESCENT ink (spot UV_INVISIBLE), shown here in black", uv_front_plate(W, H, s))
-        page(c, W, H, f"AVITOR envelope {name} · UV PLATE, BACK: print in INVISIBLE UV-FLUORESCENT ink (spot UV_INVISIBLE), shown here in black", uv_plate(W, H, s))
+        page(c, W, H, f"AVITOR envelope {name} {W:.0f} x {H:.0f} mm · INSIDE: security tint + the line under the flap (inner face only)", inside(W, H, s))
+
         c.save(); print("wrote", path)
     path = os.path.join(out, "avitor_envelope_DL_flat.pdf")
     c = canvas.Canvas(path); c.setTitle("AVITOR DL envelope flat"); flat_dl(c); c.save(); print("wrote", path)
