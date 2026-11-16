@@ -114,10 +114,6 @@ def front(W, H, s, seal=False):
         jw = 34 * s; jh = jw * JIVO_AR
         jivo(c, W - mx, H - my - jh, jw, jh, "r")
         t(c, COMPANY, W - mx, H - my - jh - 5.0 * s, 5.4 * s, "TEXTM", K60, "r", track=0.14)
-        # microtext above the brand bar: reads as a fine rule; under a loupe it says the line (banknote-style)
-        mt = "WEATHER CHANGES. AVITOR DOESN'T.   " * 40
-        c.saveState(); p_ = c.beginPath(); p_.rect(mx * MM, 0, (W - 2 * mx) * MM, 10 * MM); c.clipPath(p_, stroke=0)
-        t(c, mt, mx, 1.6 * s + 1.2, 1.3, "TEXTM", K35, track=0.05); c.restoreState()
         # addressee block: right of centre, lower half
         ax = W * 0.48; ay = H * 0.47
         t(c, "TO", ax, ay, 6.0 * s, "TEXTB", K35, track=0.3)
@@ -169,23 +165,7 @@ def inside(W, H, s):
             t(c, line, -BLEED - off, y, size, "TEXTB", CMYKColor(0, 0, 0, 0.55), track=0.12)
             y += 3.2; row += 1
         c.restoreState()
-        egg(c, W, H, s)
     return draw
-
-
-# ---------------------------------------------------------------- the easter egg (Dev, 15 Nov)
-# Opening an envelope lets a little warm air out. AVITOR's whole idea is that heat isn't waste: it becomes hot water.
-# So the first thing you see under the flap, printed inside: a deadpan one-liner that only lands once you've opened it.
-EGG = ["You just let a little heat out.", "We'd have turned it into hot water."]
-
-
-def egg(c, W, H, s):
-    bh = 24 * s; y0 = H - bh - 2 * s
-    c.setFillColor(CMYKColor(0, 0, 0, 0)); c.rect(-BLEED * MM, y0 * MM, (W + 2 * BLEED) * MM, (H - y0 + BLEED) * MM, stroke=0, fill=1)
-    t(c, EGG[0], W / 2, y0 + 15.0 * s, 9.0 * s, "TEXTB", K, "c")
-    t(c, EGG[1], W / 2, y0 + 9.4 * s, 9.0 * s, "TEXTB", INK["red"], "c")
-    bar(c, W / 2 - 9 * s, y0 + 6.2 * s, 18 * s, 0.7 * s)
-    t(c, "AVITOR  ·  COOL AIR AND HOT WATER, AT THE SAME TIME", W / 2, y0 + 2.6 * s, 4.4 * s, "TEXTM", K60, "c", track=0.18)
 
 
 def flat_dl(c):
@@ -232,7 +212,7 @@ def build(out):
         c = canvas.Canvas(path); c.setTitle(f"AVITOR envelope {name}"); c.setAuthor("Jivo Smart Climtech Solutions")
         page(c, W, H, f"AVITOR envelope {name}{tag} {W:.0f} x {H:.0f} mm · FRONT · 3 mm bleed · CMYK", front(W, H, s, seal))
         page(c, W, H, f"AVITOR envelope {name} {W:.0f} x {H:.0f} mm · BACK (flap side; return address on the flap)", back(W, H, s, flap))
-        page(c, W, H, f"AVITOR envelope {name} {W:.0f} x {H:.0f} mm · INSIDE: security tint + the line under the flap (inner face only)", inside(W, H, s))
+        page(c, W, H, f"AVITOR envelope {name} {W:.0f} x {H:.0f} mm · INSIDE: security tint (inner face only)", inside(W, H, s))
 
         c.save(); print("wrote", path)
     path = os.path.join(out, "avitor_envelope_DL_flat.pdf")
