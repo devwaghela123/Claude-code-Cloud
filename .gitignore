@@ -19,3 +19,5 @@ deliver/*.pdf
 
 # agent orchestration scratch
 .agents/
+
+.claude/settings.local.json
