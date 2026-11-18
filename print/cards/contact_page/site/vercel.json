@@ -16,7 +16,15 @@
    "continue": true
   },
   {
-   "src": "/jayesh/Jayesh-Dharamshi\\.vcf",
+   "src": "/jayesh/Jayessh-Dharamshi\\.vcf",
+   "headers": {
+    "Content-Type": "text/vcard; charset=utf-8",
+    "Content-Disposition": "attachment"
+   },
+   "continue": true
+  },
+  {
+   "src": "/vasant/Vasant-Chheda\\.vcf",
    "headers": {
     "Content-Type": "text/vcard; charset=utf-8",
     "Content-Disposition": "attachment"
@@ -107,7 +115,7 @@
    "dest": "/blank.html"
   },
   {
-   "src": "/(jayesh|diviyang|keran|smeet|hetavi|bhavesh|vrushali|jash|dev|hardik)/?",
+   "src": "/(jayesh|vasant|diviyang|keran|smeet|hetavi|bhavesh|vrushali|jash|dev|hardik)/?",
    "dest": "/$1/index.html"
   },
   {

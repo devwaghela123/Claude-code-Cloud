@@ -1,13 +1,27 @@
 BEGIN:VCARD
 VERSION:3.0
-N:Dharamshi;Jayesh;;;
-FN:Jayesh Dharamshi
+N:Dharamshi;Jayessh;;;
+FN:Jayessh Dharamshi
 ORG:Jivo Smart Climtech Solutions Pvt. Ltd.
 TITLE:Chairman
 TEL;TYPE=CELL,VOICE,pref:+919167723531
 TEL;TYPE=WORK,VOICE:+919820112340
 TEL;TYPE=WORK,VOICE:+919152613999
 EMAIL;TYPE=INTERNET,WORK:jayesh@jivoscs.com
+URL:https://jivoscs.com
+ADR;TYPE=WORK:;;A701\, 7th Floor\, Integrated Arcade (Karma Siddhi)\, Above Laxmi Farsan\, Near Natural Ice Creams\, RB Mehta Marg\, Patel Chowk;Ghatkopar (E)\, Mumbai;Maharashtra;400077;India
+NOTE:AVITOR Smart Hydronic System
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Chheda;Vasant;;;
+FN:Vasant Chheda
+ORG:Jivo Smart Climtech Solutions Pvt. Ltd.
+TITLE:Chief Mentor
+TEL;TYPE=CELL,VOICE,pref:+919869161390
+TEL;TYPE=WORK,VOICE:+919820112340
+TEL;TYPE=WORK,VOICE:+919152613999
+EMAIL;TYPE=INTERNET,WORK:vasant@jivoscs.com
 URL:https://jivoscs.com
 ADR;TYPE=WORK:;;A701\, 7th Floor\, Integrated Arcade (Karma Siddhi)\, Above Laxmi Farsan\, Near Natural Ice Creams\, RB Mehta Marg\, Patel Chowk;Ghatkopar (E)\, Mumbai;Maharashtra;400077;India
 NOTE:AVITOR Smart Hydronic System
@@ -114,7 +128,7 @@ VERSION:3.0
 N:Waghela;Dev;;;
 FN:Dev Waghela
 ORG:Jivo Smart Climtech Solutions Pvt. Ltd.
-TITLE:Brand Communication & Marketing
+TITLE:Senior Executive\, Brand Communication & Marketing
 TEL;TYPE=CELL,VOICE,pref:+919594439233
 TEL;TYPE=WORK,VOICE:+919820112340
 TEL;TYPE=WORK,VOICE:+919152613999

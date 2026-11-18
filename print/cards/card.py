@@ -24,7 +24,7 @@ TBD = "+91 00000 00000"                    # placeholder until the real number i
 # name, title ("Role - Department" sets on two lines), phone. Email = first name @ DOMAIN unless in EMAILS.
 PEOPLE = [
     ("Jayessh Dharamshi", "Chairman", "+91 91677 23531"),
-    ("Vasant Chheda", "Chief Mentor", TBD),                   # title agreed 18 Nov; his own mobile still to come
+    ("Vasant Chheda", "Chief Mentor", "+91 98691 61390"),     # title + number from Dev, 18 Nov
     ("Diviyang Chheda", "Managing Director", "+91 98203 14722"),
     ("Keran Dharamshi", "Director - Product & Innovation", "+91 95948 41234"),
     ("Smeet Dharamshi", "General Manager - Sales & Business Development", "+91 88288 12340"),
