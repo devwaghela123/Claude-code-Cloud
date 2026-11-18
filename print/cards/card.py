@@ -24,6 +24,7 @@ TBD = "+91 00000 00000"                    # placeholder until the real number i
 # name, title ("Role - Department" sets on two lines), phone. Email = first name @ DOMAIN unless in EMAILS.
 PEOPLE = [
     ("Jayessh Dharamshi", "Chairman", "+91 91677 23531"),
+    ("Vasant Chheda", "Chief Mentor", TBD),                   # title agreed 18 Nov; his own mobile still to come
     ("Diviyang Chheda", "Managing Director", "+91 98203 14722"),
     ("Keran Dharamshi", "Director - Product & Innovation", "+91 95948 41234"),
     ("Smeet Dharamshi", "General Manager - Sales & Business Development", "+91 88288 12340"),
@@ -42,13 +43,26 @@ OFFICE = ["+91 98201 12340", "+91 91526 13999"]    # a person whose own number i
 # live on Vercel. If the address changes, set CARD_URL and rebuild the cards and the pages (contact_page/README.md).
 CARD_URL = "https://contacts-page-rho.vercel.app/{slug}"
 
-# type sizes (pt): smaller than the first draft, for a finer, quieter card
-S_NAME, S_TITLE, S_ROW, S_CO, S_ADDR = 9.0, 5.3, 6.4, 5.1, 4.85   # titles smaller (Dev, 14 Nov); address block smaller (Dev, 15 Nov)
-ADDR_STEP = 16.5                       # address line pitch in reference px (was 20): a lighter, less filled block
+# everything on the card 15% larger: the first print read too small in hand (Dev, 18 Nov). The card stays 3.5 x 2 in;
+# the margins tighten to make room (left/right/top 30 ref px = 0.143 in, still inside the 0.125 in safe zone).
+S = 1.15
+ML, MR, MT = 30, 706, 36               # new left edge, right edge, top margin (reference px; were 42, 689, 38)
+Y0 = 764                               # first contact row (reference px; was 772): pulled up so the larger block keeps a safe bottom margin
+# type sizes (pt): the 15 Nov sizes x S
+S_NAME, S_TITLE, S_ROW, S_CO, S_ADDR = (round(v * S, 2) for v in (9.0, 5.3, 6.4, 5.1, 4.85))
+ADDR_STEP = 16.5                       # address line pitch in reference px, before S
 
 
-def px(x, y):                              # reference screenshot pixels -> card inches (bottom-left origin)
-    return x * PX, H - (y - TOP) * PX
+def lx(x):                                 # a left-anchored reference x -> scaled reference x
+    return ML + (x - 42) * S
+
+
+def rx(x):                                 # a right-anchored reference x -> scaled reference x
+    return MR - (689 - x) * S
+
+
+def px(x, y):                              # reference screenshot pixels -> card inches (bottom-left origin), y scaled from the top
+    return x * PX, H - (MT + (y - TOP - 38) * S) * PX
 
 
 def text(c, s, x, y, size, face="TEXT", col=K, right=False, track=0.0):
@@ -63,12 +77,20 @@ def text(c, s, x, y, size, face="TEXT", col=K, right=False, track=0.0):
 R = 0.056
 
 
+def scaled(f):                             # draw an icon S times larger about its centre
+    def g(c, cx, cy):
+        c.saveState(); c.translate(cx * IN, cy * IN); c.scale(S, S); c.translate(-cx * IN, -cy * IN)
+        f(c, cx, cy); c.restoreState()
+    return g
+
+
 def ring(c, cx, cy):
     c.setStrokeColor(K30); c.setLineWidth(0.4)
     c.circle(cx * IN, cy * IN, R * IN, stroke=1, fill=0)
     c.setStrokeColor(K); c.setFillColor(K); c.setLineWidth(0.5); c.setLineCap(1); c.setLineJoin(1)
 
 
+@scaled
 def icon_phone(c, cx, cy):
     ring(c, cx, cy)
     s = 0.027 * IN
@@ -81,6 +103,7 @@ def icon_phone(c, cx, cy):
     c.restoreState()
 
 
+@scaled
 def icon_mail(c, cx, cy):
     ring(c, cx, cy)
     w, h = 0.05, 0.034
@@ -89,6 +112,7 @@ def icon_mail(c, cx, cy):
     c.drawPath(p, stroke=1, fill=0)
 
 
+@scaled
 def icon_globe(c, cx, cy):
     ring(c, cx, cy)
     r = 0.024
@@ -98,6 +122,7 @@ def icon_globe(c, cx, cy):
     c.line((cx - r) * IN, cy * IN, (cx + r) * IN, cy * IN)
 
 
+@scaled
 def icon_pin(c, cx, cy):
     ring(c, cx, cy)
     r = 0.017; x0, y0 = cx, cy + 0.006
@@ -168,12 +193,12 @@ SEAL_GAP = 0.12
 
 def seal_box(lw):                          # (x, y-centre, size) of the seal, inches; y from the card bottom
     h = lw * 1.30
-    return 42 * PX + 232 * PX + SEAL_GAP * 1.6, H - 38 * PX - lw / 2, h
+    return lx(42 + 232) * PX + SEAL_GAP * S * 1.6, H - MT * PX - lw / 2, h
 
 
 def energy_seal(c, lw):
     from reportlab.lib.utils import ImageReader
-    x, cy, h = seal_box(lw); xd = 42 * PX + 232 * PX + SEAL_GAP * 0.8
+    x, cy, h = seal_box(lw); xd = lx(42 + 232) * PX + SEAL_GAP * S * 0.8
     c.setStrokeColor(K30); c.setLineWidth(0.35); c.line(xd * IN, (cy - lw * 0.55) * IN, xd * IN, (cy + lw * 0.55) * IN)
     c.drawImage(ImageReader(SEAL), x * IN, (cy - h / 2) * IN, h * IN, h * IN, mask="auto")
 
@@ -182,18 +207,18 @@ def energy_seal(c, lw):
 def card(c, ox, oy, person):
     name, title, phone = person
     c.saveState(); c.translate(ox * IN, oy * IN)
-    right = 689 * PX
+    right = rx(689) * PX
     # logo, top-left, where NITCO's sits: wordmark + tagline in black, the red/blue bar in brand colour, no delta mark
-    lw = wordmark(c, 42 * PX, H - 38 * PX, 232 * PX)
+    lw = wordmark(c, lx(42) * PX, H - MT * PX, 232 * S * PX)
     energy_seal(c, lw)                     # the Energy Saving seal beside the wordmark (Dev, 14 Nov)
     # name and title, top-right
     text(c, name, right, px(0, 652)[1], S_NAME, "TEXTB", right=True, track=0.005)
     for k, line in enumerate(title_lines(title)):
         text(c, line, right, px(0, 672 + 20 * k)[1], S_TITLE, "TEXT", right=True)            # all type black (Dev, 14 Nov)
     # contact rows, the reference's rhythm: icon ring, then the line
-    ix, tx = 50 * PX, 76 * PX
+    ix, tx = lx(50) * PX, lx(76) * PX
     rows = [(icon_phone, phone), (icon_mail, email(name)), (icon_globe, f"www.{DOMAIN}")]
-    y0, step = 772, 27.5
+    y0, step = Y0, 27.5
     for k, (icon, s) in enumerate(rows):
         yy = y0 + step * k
         icon(c, ix, px(0, yy)[1])
@@ -205,10 +230,10 @@ def card(c, ox, oy, person):
     for k, line in enumerate(lines):
         text(c, line, tx, px(0, ay + 4.3 + ADDR_STEP * (k + 1))[1], S_ADDR)
     # QR (this person's contact page), bottom-right, in a hairline frame
-    qs = 122 * PX
+    qs = 122 * S * PX
     qx, qy = right - qs, px(0, ay + 4.3 + ADDR_STEP * (len(ADDRESS) + 1) + 2)[1]
     c.setStrokeColor(K30); c.setLineWidth(0.35); c.rect(qx * IN, qy * IN, qs * IN, qs * IN, stroke=1, fill=0)
-    qr(c, qx + 6 * PX, qy + 6 * PX, qs - 12 * PX, CARD_URL.format(slug=slug(name)))
+    qr(c, qx + 6 * S * PX, qy + 6 * S * PX, qs - 12 * S * PX, CARD_URL.format(slug=slug(name)))
     c.restoreState()
 
 

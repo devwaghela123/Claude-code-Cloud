@@ -31,16 +31,16 @@ def clip(name, x0, t0, x1, t1, dpi=1200, pg=None):
 
 
 dummy = canvas.Canvas(os.devnull)
-lw, lx, ltop = 232 * PX, 42 * PX, 38 * PX
+lw, lx, ltop = 232 * C.S * PX, C.lx(42) * PX, C.MT * PX
 lh = C.wordmark(dummy, 0, 0, lw)
-right, tx, ix = 689 * PX, 76 * PX, 50 * PX
-y0, step = 772, 27.5
+right, tx, ix = C.rx(689) * PX, C.lx(76) * PX, C.lx(50) * PX
+y0, step = C.Y0, 27.5
 ay = y0 + step * 3
-qs = 122 * PX
+qs = 122 * C.S * PX
 qbot = top(C.px(0, ay + 4.3 + C.ADDR_STEP * (len(C.ADDRESS) + 1) + 2)[1])
 icons = []
 for k, nm in enumerate(["phone", "mail", "globe", "pin"]):
-    cy = top(C.px(0, y0 + step * k)[1]); r = C.R + 0.01
+    cy = top(C.px(0, y0 + step * k)[1]); r = C.R * C.S + 0.01
     icons.append(clip(f"icon_{nm}.png", ix - r, cy - r, ix + r, cy + r))
 qbox = {"x": right - qs - 0.004, "y": qbot - qs - 0.004, "w": qs + 0.008, "h": qs + 0.008}
 qrs = [clip(f"qr_{C.slug(n)}.png", qbox["x"], qbox["y"], qbox["x"] + qbox["w"], qbox["y"] + qbox["h"], pg=doc[k])["file"]
@@ -52,9 +52,9 @@ spec = {
     "icons": icons,
     "type": {"name": C.S_NAME, "title": C.S_TITLE, "row": C.S_ROW, "company": C.S_CO, "addr": C.S_ADDR},
     "base": {                                    # text baselines, inches from the card top
-        "name": top(C.px(0, 652)[1]), "title": top(C.px(0, 672)[1]), "titleStep": 20 * PX,
+        "name": top(C.px(0, 652)[1]), "title": top(C.px(0, 672)[1]), "titleStep": 20 * C.S * PX,
         "rows": [top(C.px(0, y0 + step * k + 4.3)[1]) for k in range(3)],
-        "company": top(C.px(0, ay + 4.3)[1]), "addrStep": C.ADDR_STEP * PX,
+        "company": top(C.px(0, ay + 4.3)[1]), "addrStep": C.ADDR_STEP * C.S * PX,
     },
     "x": {"right": right, "text": tx},
     "company": C.COMPANY, "address": C.ADDRESS, "office": C.OFFICE,
