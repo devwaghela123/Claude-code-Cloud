@@ -56,7 +56,7 @@ AV_SCHEMES = {
     "white":          {"ink": "white", "red": "white", "blue": "white"},
 }
 LAYOUTS = {
-    "JIVO": {"logo": list(JIVO), "wordmark": [k for k in JIVO if k != "tagline"]},
+    "JIVO": {"logo": list(JIVO), "wordmark": [k for k in JIVO if k != "tagline"], "symbol": ["O_ring", "star"]},
     "AVITOR": {"lockup": list(AVITOR),
                "wordmark": ["wordmark", "registered", "bar_red", "bar_blue", "tagline"],
                "symbol": ["symbol_delta", "symbol_bar_red", "symbol_bar_blue"]},
