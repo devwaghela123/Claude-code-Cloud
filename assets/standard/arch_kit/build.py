@@ -33,8 +33,8 @@ w = bpy.data.worlds.new("W"); sc.world = w; w.use_nodes = True; w.node_tree.node
 bpy.ops.mesh.primitive_plane_add(size=60, location=(3, 5, 0)); bpy.context.object.data.materials.append(M["concrete"])
 L = bpy.data.lights.new("Sun", "SUN"); L.energy = 3.5; L.angle = math.radians(2); L.color = (1, 0.92, 0.82)
 s = bpy.data.objects.new("Sun", L); s.rotation_euler = (math.radians(50), 0, math.radians(-30)); sc.collection.objects.link(s)
-cd = bpy.data.cameras.new("Cam"); cd.lens = 28; cd.shift_y = 0.12; cam = bpy.data.objects.new("Cam", cd); sc.collection.objects.link(cam)
-cam.location = (3.4, -11.5, 1.4); cam.rotation_euler = (math.radians(90), 0, 0); sc.camera = cam
+cd = bpy.data.cameras.new("Cam"); cd.lens = 22; cd.shift_y = 0.05; cam = bpy.data.objects.new("Cam", cd); sc.collection.objects.link(cam)
+cam.location = (3.2, -10.5, 1.3); cam.rotation_euler = (math.radians(90), 0, 0); sc.camera = cam
 sc.render.engine = "CYCLES"; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.device = "CPU"
 sc.render.resolution_x, sc.render.resolution_y = 2160, 720; sc.view_settings.view_transform = "AgX"
 sc.render.filepath = os.path.join(HERE, "proof.jpg"); sc.render.image_settings.file_format = "JPEG"
