@@ -10,9 +10,8 @@ F = lambda n, s: ImageFont.truetype(os.path.join(FD, n + ".otf"), s)
 PAIRS = [  # key, old time, kicker, title, small
     ("home_dusk", "0:04", "AT HOME", "Every home needs two things.", "Cool air and hot water."),
     ("regular", "0:14", "THE REGULAR WAY", "Two separate machines.", "The outdoor unit heats up the air outside."),
-    ("hero", "0:45", "", "", ""),
+    ("hero", "0:45", "", "", ""),            # the one original AVITOR, 1:1 (also the "seven models" beat, sizes in type)
     ("yard", "0:58", "ONE MACHINE", "Cooling and heating. Both at the same time.", "Four pipes, one wall sleeve, one 300 L tank."),
-    ("lineup", "2:24", "SEVEN MODELS", "From 3 to 20 tons.", "Shown: 3, 5 and 8 TR. Also 10, 12, 16 and 20 TR."),
     ("home_night", "3:03", "", "Weather changes. AVITOR doesn't.", ""),
 ]
 W, H = 1280, 720

@@ -22,7 +22,8 @@ What it does well and keeps: the script and its order, one idea per beat, the co
 the Apple-style "three things" structure, the end card.
 
 ## 2. The redesign idea
-**One real Indian home, one evening, filmed like a product film.** The film follows a family home from blue hour to
+**One real home of an HNI Mumbai family (a contemporary Juhu / Alibaug bungalow: exposed concrete, travertine, teak,
+glass, deep canopies; no stereotype), one evening, filmed like a product film.** The film follows a family home from blue hour to
 night: every line of the voice gets a real picture in that home (its yard, its rooms, its pipes, its machine). The
 abstract beats ("three things", "one machine", the models) move to a dark product stage, the only place that is not
 the home. Two worlds only: **the Home** (warm, lived-in, motivated light) and **the Stage** (black, the AVITOR lit
@@ -52,7 +53,7 @@ like a car launch). No void, no orbit, no neon.
 | 11 | 1:43 | "A standard VRF can cool your air. That's it. AVITOR also…" | two grey boxes + orbs | split image: a VRF outdoor unit (left) vs the AVITOR (right); AVITOR's five outputs appear as tags on real things | vrf_outdoor, avitor, floor_heating, pool_module |
 | 12 | 1:56 | "Picture it at home, a chilled bedroom, a living room with warm floors… a warm pool outside…" | dollhouse with tags | a slow crane over the real home at night: each room lights as it is named, the pool last | the home set + pool_module |
 | 13 | 2:14 | "Homes, hotels, hospitals, offices, industry, defence…" | white toy blocks | five real places, one 2 s shot each, each with its AVITOR yard | set_hotel_lobby, set_hospital_ward, set_office_floor, set_factory_bay, apartment_block |
-| 14 | 2:22 | "**Seven** models, from three to twenty tons." (re-voiced) | 6 scaled bodies | the Stage: the 3, 5, 8 TR bodies (measured); 10–20 TR named in type only | avitor v4 |
+| 14 | 2:22 | "**Seven** models, from three to twenty tons." (re-voiced) | 6 scaled bodies | the Stage: the one original AVITOR, 1:1; the seven sizes named in type only (Dev, 25 Nov: never resize by tonnage) | avitor v4 (5 TR body) |
 | 15 | 2:26 | "Flats, bungalows, villas, row houses, penthouses…" | toy houses on a strip | five real home types along one street at dusk, tracking | apartment_block, villa ×3, balcony_set, penthouse_terrace |
 | 16 | 2:37 | "So, three things… One machine." | orbs + old AVITOR | the Stage again: the three objects, then the AVITOR | as 4–5 |
 | 17 | 2:47 | "Oh, and one more thing." | black, tiny text | the home's yard at night, one light on the machine | |
@@ -61,17 +62,20 @@ like a car launch). No void, no orbit, no neon.
 
 ## 4. Concept frames (rendered for this plan, local CPU, $0)
 `docs/films/img/keynote_v2/pair_*.jpg`: the old frame (left) and the new direction (right), same moment and words.
-Built by `film/keynote_v2/concepts.py` from the asset library (villa re-materialled with CC0 PBR, v4 AVITOR, tank,
-split unit, geyser, trees, furniture), Cycles 64 spp, AgX, level cameras, f/4–5.6.
+Built by `film/keynote_v2/concepts.py` + `home_v2.py`: the home is assembled from the new **architecture kit**
+(`assets/standard/arch_kit`: real bricks repeated from a 3 × 4 module, window units with frames, mullions and sills,
+sliding and pivot doors, coping, plinth, glass balustrade, timber fins, downpipe, slab canopy with downlights), furnished
+with library furniture, the one original AVITOR + a 500 L tank, pipework through `film/lib/mep.py` (check passes:
+ports, supports ≤ 1.6 m, no clashes). Cycles 64 spp, AgX, level cameras, f/4–5.6.
 They are direction frames, not final shots: dressing, the people question and the home's architecture still need
 the full pre-production pass.
 
 ## 5. What the asset library can and can't do yet (checked, not assumed)
 - **Ready to use:** the v4 AVITOR (3/5/8 TR), hw_tank, split_outdoor, geyser, vrf_outdoor, cassettes, furniture
   (sofa_set, dining_set, designer_lighting), tree cluster, the light rigs.
-- **Not hero quality:** `villa` is a massing model (boxes); good as a plan, not as the star of the film. The redesign
-  needs one hero home built properly (real façade depth, openings with reveals, roof edges, a furnished interior
-  behind every window) — the same work the Enrich v4 salon got.
+- **Not hero quality:** `villa` is a massing model (boxes). Replaced: buildings are now assembled from `arch_kit`
+  (Dev, 25 Nov). The other building assets (apartment_block, sets for hotel / hospital / office / factory) need the
+  same treatment before scene 13 and 15.
 - **Breaks rule 7b:** `villa`, `set_villa` and `set_studio` contain their own AVITOR (not the v4 asset); the
   palm-tree pair reads cheap. Fix in the assets before any film uses them.
 
@@ -87,4 +91,4 @@ the full pre-production pass.
    it was heard as "Avatar".
 2. 30 fps (recommended for 3D) or native 60.
 3. People in the home (a family, seen from behind / in silhouette) or no people.
-4. The hero home: modern Indian villa (as the concept) or a city apartment.
+4. The hero home: a bungalow (as the concept) or a sea-facing Worli / Bandra apartment.

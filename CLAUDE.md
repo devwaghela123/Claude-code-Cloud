@@ -32,8 +32,8 @@
 - Configurations and after-sales may be shown: yard / terrace / shaft, several units side by side, one large tank or several
   smaller (Jivo's sizing software), safe mode, the app, our team always ready. Repairs: "built from standard, proven parts, so
   any trained technician can work on it" (never "anyone can fix it").
-- Model line-up: only bodies we have measured (3, 5, 8 TR); name the other sizes, never fake them by scaling; every unit stays
-  fully inside the frame for the whole shot (checked in the build).
+- AVITOR on screen (Dev, 25 Nov): always the one original body (`avitor_5tr_closed`), 1:1 shape and size, whatever the
+  tonnage; no 3 / 8 TR variants, no resizing. Sizes are named in type only. Every unit stays fully inside the frame.
 - Range: seven models, **3, 5, 8, 10, 12, 16 and 20 TR** ("3 to 20 TR").
 - Refrigerant (Dev, 14 Nov): **R134a**. It stays sealed in the outdoor unit; only water goes inside. This overrides the
   R410A / R407C in the older tech sheet and BOMs.

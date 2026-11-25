@@ -104,6 +104,8 @@ def camera(loc, target, lens=35, fstop=5.6, focus=None, shift_y=0.0):
 
 
 def load(asset, root, coll=None):
+    c = bpy.data.collections.get(coll or ("L_" + root))
+    if c: return c                                   # a variant loads once; instance it as often as needed
     return std.load_variant(f"{A}/{asset}/{asset}.blend", root, coll or ("L_" + root))
 
 
@@ -252,31 +254,76 @@ def f_lineup():
 
 
 def f_regular():
-    """the regular way: a split AC's outdoor unit on an apartment wall at dusk, a geyser seen through the bathroom window"""
-    plaster = pbr("ext_plaster", "white_plaster_02", 0.5, (0.74, 0.70, 0.64), (0.6, 0.95), nstr=0.8)
-    wall = box("Wall", (-6, 0, 0), (6, 0.3, 9), plaster)
-    glass = plain("glass", (0.9, 0.93, 0.95), 0.02, trans=1.0, ior=1.5); frame = plain("frame", (0.05, 0.05, 0.055), 0.4, 0.5)
-    for k, (x, z) in enumerate(((-2.6, 4.2), (2.2, 4.2), (-2.6, 1.0), (2.2, 1.0))):
-        cut = box(f"Win_{k}_cut", (x - 0.8, -0.1, z), (x + 0.8, 0.4, z + 1.4), frame); cut.hide_render = True; cut.hide_viewport = True
-        bm = wall.modifiers.new(f"hole{k}", "BOOLEAN"); bm.object = cut; bm.operation = "DIFFERENCE"
-        box(f"Win_{k}_glass", (x - 0.75, 0.05, z + 0.05), (x + 0.75, 0.07, z + 1.35), glass)
-        box(f"Win_{k}_sill", (x - 0.9, -0.12, z - 0.06), (x + 0.9, 0.0, z), plaster)
-        area(f"Win_{k}_room", (x, 1.2, z + 0.7), (math.radians(90), 0, math.radians(180)), 1.6, 18 if k != 1 else 10, 2900, sy=1.2)
-    room = plain("room_wall", (0.62, 0.56, 0.48), 0.8); box("Room_Back", (-6, 2.4, 0), (6, 2.5, 9), room)
-    gy = load("geyser", "STD_geyser__vertical_25L"); put(gy, "Geyser", (2.2, 2.38, 5.2), math.pi)   # inside, on the bathroom wall
-    sp = load("split_outdoor", "STD_split_outdoor__1p5tr"); put(sp, "Split", (-0.2, -0.45, 3.25), 0.0)
-    put(sp, "Split2", (-0.2, -0.45, 0.2), 0.0)
-    brk = plain("bracket", (0.35, 0.35, 0.36), 0.4, 0.8)
-    for z in (3.2, 0.15):
-        for dx in (-0.35, 0.35): box(f"Brk_{z}_{dx}", (-0.2 + dx - 0.02, -0.55, z - 0.05), (-0.2 + dx + 0.02, 0.0, z), brk)
-    ground = pbr("ground", "concrete_pavers_02", 0.5, (0.6, 0.58, 0.55), (0.3, 0.7)); plane("Ground", (40, 40), (0, -8, 0), ground)
-    world("evening_road_01_puresky", 0.6, 190)
-    area("Street", (-4.0, -7.0, 4.5), (math.radians(65), 0, math.radians(-30)), 2.0, 420, 3400, spread=70)
-    camera((1.4, -6.2, 1.7), (0.4, 0.0, 3.6), lens=32, fstop=5.6, focus=(-0.2, -0.4, 3.6), shift_y=0.2)
+    """the regular way, on a premium apartment tower: a split AC's outdoor unit on its bracket under a bedroom window,
+    the bathroom window beside it showing the geyser. Walls, windows, sills and bands from the architecture kit."""
+    sys.path.insert(0, os.path.join(REPO, "assets", "standard", "arch_kit")); import archkit as K
+    M = K.mats(); c = C
+    for fl in range(3):                                            # three floors of the tower face, 3.2 m apart
+        z0 = fl * 3.2
+        opens = [(-3.3, -1.5, z0 + 0.9, z0 + 2.5), (1.0, 1.7, z0 + 1.5, z0 + 2.4), (3.0, 4.8, z0 + 0.9, z0 + 2.5)]
+        K.wall(c, f"Tower_{fl}", -6.0, 6.0, z0, z0 + 3.2, 0.0, 0.23, M["plaster_warm"], opens)
+        K.box(c, f"Band_{fl}", (-6.0, -0.06, z0 + 3.05), (6.0, 0.0, z0 + 3.2), M["stone"], 0.003)
+        for k, (a0, a1, zb, zt) in enumerate(opens):
+            K.window(c, f"W{fl}_{k}", a0, a1, zb, zt, 0.0, panes=1 if a1 - a0 < 1 else 2)
+            col = (1.0, 0.76, 0.52) if k != 1 else (0.95, 0.9, 0.8)
+            L = bpy.data.lights.new(f"Room{fl}{k}", "AREA"); L.size = 1.4; L.energy = 7 if k != 1 else 4; L.color = col
+            o = bpy.data.objects.new(f"Room{fl}{k}", L); o.location = ((a0 + a1) / 2, 1.4, zt - 0.2); o.rotation_euler = (math.radians(40), 0, math.radians(180)); c.objects.link(o); o.visible_camera = False
+            K.box(c, f"RoomBack{fl}{k}", (a0 - 0.6, 2.6, z0), (a1 + 0.6, 2.7, z0 + 3.1), plain("room_back", (0.42, 0.36, 0.30), 0.8))
+        K.box(c, f"Curtain{fl}", (-3.25, 0.5, z0 + 0.95), (-2.6, 0.55, z0 + 2.45), plain("curtain", (0.62, 0.55, 0.46), 0.9))
+    gy = load("geyser", "STD_geyser__vertical_25L"); put(gy, "Geyser", (1.35, 2.58, 3.2 + 1.65), math.pi)       # middle floor bathroom
+    sp = load("split_outdoor", "STD_split_outdoor__1p5tr")
+    for fl in range(3):
+        put(sp, f"Split{fl}", (-2.4, -0.42, fl * 3.2 + 0.22), 0.0)
+        for dx in (-0.32, 0.32):
+            K.box(c, f"Brk{fl}{dx}", (-2.4 + dx - 0.02, -0.52, fl * 3.2 + 0.17), (-2.4 + dx + 0.02, 0.0, fl * 3.2 + 0.22), M["steel"])
+    ground = pbr("ground", "concrete_pavers_02", 0.5, (0.6, 0.58, 0.55), (0.3, 0.7)); plane("Ground", (40, 40), (0, -8, -0.01), ground)
+    world("evening_road_01_puresky", 0.30, 190)
+    area("Street", (-5.0, -7.0, 5.5), (math.radians(62), 0, math.radians(-35)), 2.0, 260, 3400, spread=70)
+    camera((2.6, -7.2, 1.7), (-0.4, 0.0, 4.6), lens=32, fstop=5.6, focus=(-2.4, -0.4, 3.6), shift_y=0.30)
 
 
-{"home_dusk": lambda: f_home(False), "home_night": lambda: f_home(True), "yard": f_yard, "hero": f_hero,
- "lineup": f_lineup, "regular": f_regular}[FRAME]()
+# ---------------------------------------------------------------- v2: the kit-built home (Dev, 25 Nov)
+def ground_v2(night):
+    grass = pbr("lawn", "leafy_grass", 0.25, (0.50, 0.58, 0.42), (0.7, 1.0), nstr=1.0)
+    plane("Lawn", (90, 90), (0, -10, 0.0), grass)
+    sys.path.insert(0, os.path.join(REPO, "assets", "standard", "arch_kit")); import archkit as K
+    M = K.mats(); c = C
+    for i in range(9):                                          # travertine stepping slabs to the entrance
+        K.box(c, f"Step_Slab{i}", (4.15, -3.2 - i * 1.0, 0.0), (5.45, -2.6 - i * 1.0, 0.04), M["stone"], 0.004)
+    bm = K.brick_module(c); bm.hide_render = True
+    K.brick_wall(c, "Compound_L", -14.4, -1.0, 0.0, 0.68, -13.0, module=bm)     # low brick compound wall, a gate gap
+    K.brick_wall(c, "Compound_R", 7.0, 14.2, 0.0, 0.68, -13.0, module=bm)
+    K.coping(c, "Compound_L_cap", -14.4, -1.0, -13.0, -12.89, 0.68); K.coping(c, "Compound_R_cap", 7.0, 14.2, -13.0, -12.89, 0.68)
+    clus = load("tree_pack", "STD_tree_pack__tropical_gulmohar_plumeria_cluster"); put(clus, "Cluster", (-10.5, -3.0, 0), 0.4)
+    pots = load("tree_pack", "STD_tree_pack__potted_ficus_monstera_set"); put(pots, "Pots", (3.7, -1.2, 0.45), 0.0)
+
+
+def f_home2(night):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import home_v2
+    home_v2.build(night=night); ground_v2(night)
+    for e in home_v2.ISSUES: print("ISSUE", e)
+    if night:
+        world("dikhololo_night", 0.18, 120)
+    else:
+        world("evening_road_01_puresky", 0.11, 200)            # blue hour: rooms brighter than the sky
+        area("Sky_Bounce", (0, -22, 10), (math.radians(62), 0, 0), 16, 160, 9000, sy=6, spread=90)
+    camera((-2.2, -24.0, 1.65), (0.4, 0.0, 1.65), lens=35, fstop=5.6, focus=(0, -1.6, 3.0), shift_y=0.16)
+
+
+def f_yard2():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import home_v2
+    home_v2.build(night=False); ground_v2(False)
+    for e in home_v2.ISSUES: print("ISSUE", e)
+    world("evening_road_01_puresky", 0.28, 200)
+    area("Key_Yard", (12.5, -2.5, 4.0), (math.radians(62), 0, math.radians(50)), 2.5, 300, 4300, spread=60)
+    area("Fill_Yard", (9.0, -4.5, 1.2), (math.radians(85), 0, math.radians(15)), 3.0, 60, 6500, spread=90)
+    camera((11.6, -4.8, 1.55), (8.0, 2.3, 1.35), lens=35, fstop=5.6, focus=(8.05, 1.5, 1.0), shift_y=0.10)
+
+
+{"home_dusk": lambda: f_home2(False), "home_night": lambda: f_home2(True), "yard": f_yard2, "hero": f_hero,
+ "regular": f_regular}[FRAME]()
 render_setup()
 bpy.ops.render.render(write_still=True)
 print("WROTE", OUT)

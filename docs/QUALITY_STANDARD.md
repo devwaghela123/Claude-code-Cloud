@@ -217,7 +217,9 @@ lighting model**: one shared preset, nothing heavy.
     scan `materials/05_3d_model/*.glb`, Remotion `gear*.ts` units) for any new render;
   - fake other sizes by scaling a body.
 
-  Only the measured bodies (3, 5, 8 TR) are shown; 10–20 TR are named, not shown.
+  **One body, 1:1 (Dev, 25 Nov):** every shot uses the original `avitor_5tr_closed` body at its true shape and size,
+  whatever tonnage the story is about. Never swap in the 3 / 8 TR variants, never resize for tonnage; sizes are
+  named in type only ("Seven models, 3 to 20 TR").
 - **Changes go into the asset only** (`build.py` → rebuild → proof → Dev's OK), then every film picks them up. Record
   the version in its `SPEC.md`.
 - **Inspection fails any shot** whose AVITOR isn't the v4 asset.
