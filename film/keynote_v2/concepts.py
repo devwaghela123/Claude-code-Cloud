@@ -304,7 +304,7 @@ def f_home2(night):
     home_v2.build(night=night); ground_v2(night)
     for e in home_v2.ISSUES: print("ISSUE", e)
     if night:
-        world("dikhololo_night", 0.18, 120)
+        world("dikhololo_night", 0.30, 120); sc.view_settings.exposure = 1.0      # night, exposed for the house
     else:
         world("evening_road_01_puresky", 0.11, 200)            # blue hour: rooms brighter than the sky
         area("Sky_Bounce", (0, -22, 10), (math.radians(62), 0, 0), 16, 160, 9000, sy=6, spread=90)
