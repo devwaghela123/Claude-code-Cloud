@@ -1,0 +1,22 @@
+Old keynote, measured on every frame (11,444 at 1080p60, scaled to 192x108): median per scene
+scene        dur   luma  p2/255 clip%  colourful  flat%  motion
+intro        6.9    44     10   0.0      47.2   14.1    0.32
+waste        9.2    50     11   0.6      45.8    8.3    0.51
+twice        7.2    79     11   1.4      48.0    7.1    0.54
+three        8.5    58     13   0.3      33.0    8.7    0.18
+again        6.4    68     14   0.7      58.9    3.8    2.51
+one          9.0    62     13   0.6      44.3    7.7    0.74
+both        17.0    43      6   0.5      44.2   14.4    0.25
+liters      12.0    54     12   0.0      53.6   17.0    1.97
+power        6.4    49     11   0.0      58.9   20.8    0.14
+temps       12.8    59     13   0.3      42.5    9.0    0.39
+heater       7.5    18      1   0.5      44.8   13.1    1.42
+compare     13.2    56     13   0.0      38.9    9.6    0.37
+property    18.3    55     10   1.7      52.7    8.3    0.35
+who         11.8    49     12   0.0      29.5    8.3    1.29
+fits        10.4    50     10   0.0      49.8    9.9    2.60
+recap        8.4    57     13   0.1      33.3    7.5    0.39
+omt          4.1     5      1   0.0      21.1   67.9    0.02
+promise     10.5    36     10   0.1      36.6   17.9    0.39
+close       11.3    47     10   0.4      37.5   15.1    0.94
+hard cuts (mean abs change > 18 grey levels): 1
