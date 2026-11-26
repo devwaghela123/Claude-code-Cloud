@@ -92,3 +92,18 @@ the full pre-production pass.
 2. 30 fps (recommended for 3D) or native 60.
 3. People in the home (a family, seen from behind / in silhouette) or no people.
 4. The hero home: a bungalow (as the concept) or a sea-facing Worli / Bandra apartment.
+
+## 8. Decisions on 26 Nov (Dev)
+- **Script:** the new film uses the original keynote's voice-over **word for word** (`film/mg/src/timeline.json`,
+  `film/edit/mg_lines.py`). Flag (Dev's call): two of those lines conflict with later product rules in `CLAUDE.md`:
+  "Six models, from three to 20 tonnes" (the range is now seven models) and "three-year **comprehensive** warranty"
+  (banned word). Kept as is until Dev decides.
+- **The AVITOR gets its own court** (not left in a side yard): a 3.4 × 4.2 m court beside the house, 2.4 m walls with
+  travertine coping, a timber louvre screen and a louvred gate on the garden side (the fan blows through it, 1.2 m
+  clear), paved floor with a drain channel, a warm wall light. The machine, the tank and the four-pipe bundle live
+  inside; pipework still through `mep.py` (check passes).
+- **Interiors** are part of the film: the living room (ceiling cassettes, warm floor), the bedroom (cassette, bed),
+  the master bathroom (stone vanity, brass, rain shower) — concept frames in `img/keynote_v2/`.
+- **Fonts and information:** still open. `img/keynote_v2/type_options.jpg` shows three systems on one frame:
+  A lower third without a box (Clash Grotesk + General Sans), B one centred line (Inter Display), C facts pinned to the
+  real objects (General Sans).

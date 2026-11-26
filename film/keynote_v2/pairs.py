@@ -7,11 +7,14 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 FR, FD, OUT = sys.argv[1:4]
 F = lambda n, s: ImageFont.truetype(os.path.join(FD, n + ".otf"), s)
-PAIRS = [  # key, old time, kicker, title, small
-    ("home_dusk", "0:04", "AT HOME", "Every home needs two things.", "Cool air and hot water."),
-    ("regular", "0:14", "THE REGULAR WAY", "Two separate machines.", "The outdoor unit heats up the air outside."),
-    ("hero", "0:45", "", "", ""),            # the one original AVITOR, 1:1 (also the "seven models" beat, sizes in type)
-    ("yard", "0:58", "ONE MACHINE", "Cooling and heating. Both at the same time.", "Four pipes, one wall sleeve, one 300 L tank."),
+PAIRS = [  # key, old time, kicker, title, small: the words are the original keynote's, unchanged (Dev, 26 Nov)
+    ("home_dusk", "0:04", "", "Every home needs two things,", "cool air and hot water."),
+    ("regular", "0:14", "", "Your AC cools your room", "while its outdoor unit heats up the air outside."),
+    ("hero", "0:45", "", "", ""),
+    ("court", "0:58", "", "Cooling and heating,", "both at the same time."),
+    ("bedroom", "1:59", "", "A chilled bedroom,", ""),
+    ("living", "2:01", "", "a living room with warm floors,", ""),
+    ("bathroom", "2:04", "", "a hot shower upstairs.", ""),
     ("home_night", "3:03", "", "Weather changes. AVITOR doesn't.", ""),
 ]
 W, H = 1280, 720

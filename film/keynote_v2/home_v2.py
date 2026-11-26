@@ -123,24 +123,38 @@ def furnish(IN, night):
     k.box(IN, "Living_Ceiling", (-3.4, T, 3.15), (3.4, 6.5, 3.2), M["plaster_int"])
     k.box(IN, "Living_WallL", (-3.6, T, FFL0), (-3.4, 6.5, 3.25), M["plaster_int"])
     k.box(IN, "Living_Panel", (-1.4, 6.25, FFL0 + 0.3), (1.4, 6.3, 3.0), M["timber"], 0.003)
+    k.box(IN, "Living_WallR", (3.4, T, FFL0), (3.6, 6.5, 3.25), M["plaster_int"])
+    for nm, lo, hi in (("Gap_L", (-3.4, T, 3.13), (-3.37, 6.5, 3.15)), ("Gap_B", (-3.4, 6.27, 3.13), (3.4, 6.3, 3.15))):
+        k.box(IN, nm, lo, hi, kit._plain("shadow_gap", (0.02, 0.02, 0.02), 0.9))          # 25 mm ceiling shadow gap (5c)
+    k.box(IN, "Living_Skirting", (-3.4, 6.2, FFL0), (3.4, 6.3, FFL0 + 0.1), M["plaster_int"], 0.002)
+    k.box(IN, "Living_Rug", (-3.0, 2.2, FFL0), (0.2, 5.4, FFL0 + 0.012), kit._plain("rug", (0.36, 0.30, 0.25), 0.95, noise=0.1))
+    cas = load("cassette_4way", "STD_cassette_4way")
+    for i, (x, y) in enumerate(((-1.4, 3.6), (1.9, 2.6))): place(cas, f"Cassette_L{i}", (x, y, 3.15), 0.0, IN)
     try:
-        place(load("sofa_set", "STD_sofa_set__contemporary_l_sectional"), "Sofa", (-1.6, 3.2, FFL0), math.pi, IN)
+        place(load("sofa_set", "STD_sofa_set__contemporary_l_sectional"), "Sofa", (-1.4, 4.6, FFL0), 0.0, IN)
+        place(load("pack_wall_decor", "STD_pack_wall_decor__premium_busy"), "Decor", (-3.38, 3.8, FFL0), -math.pi / 2, IN)
         place(load("dining_set", "STD_dining_set__calacatta_marble_oval"), "Dining", (2.0, 3.6, FFL0), 0.0, IN)
         place(load("designer_lighting", "STD_designer_lighting_warm_indian_lived_in"), "Lamps", (-2.6, 4.4, FFL0), 0.0, IN)
         place(load("tree_pack", "STD_tree_pack__potted_ficus_monstera_set"), "Pots_In", (-3.0, 1.0, FFL0), 0.0, IN)
     except Exception as e: ISSUES.append(f"furniture: {e}")
     s = 1.0 if not night else 1.6
     for i, x in enumerate((-2.0, 1.8)):
-        area(IN, f"Living_Down{i}", (x, 3.2, 3.1), (0, 0, 0), 1.2, 140 * s, WARM)
+        area(IN, f"Living_Down{i}", (x, 3.2, 3.1), (0, 0, 0), 1.2, 260 * s, WARM)
     area(IN, "Living_Cove", (0, 6.0, 3.05), (math.radians(30), 0, 0), 6.0, 90 * s, WARM, sy=0.2)
     # first floor: the bedroom behind the ribbon window, the lounge behind the balcony doors
-    k.box(IN, "Bed_Floor", (-4.4, -1.3, FFL1 - 0.01), (2.4, 3.0, FFL1), M["timber"])
+    k.box(IN, "Bed_Floor", (-4.4, -1.3, FFL1), (2.4, 3.0, FFL1 + 0.012), M["timber"])
     k.box(IN, "Bed_Back", (-4.4, 2.8, FFL1), (2.4, 3.0, SOFF2), M["plaster_int"])
     k.box(IN, "Bed_Ceiling", (-4.4, -1.3, 6.6), (2.4, 3.0, 6.65), M["plaster_int"])
-    k.box(IN, "Bed_Headboard", (-2.6, 2.7, FFL1 + 0.4), (0.4, 2.8, FFL1 + 1.6), M["timber"], 0.003)
-    try: place(load("bed_set", "STD_bed_set__" + bed_variant()), "Bed", (-1.1, 1.6, FFL1), math.pi, IN)
+    k.box(IN, "Bed_WallL", (-4.4, -1.3, FFL1), (-4.2, 3.0, SOFF2), M["plaster_int"])
+    k.box(IN, "Bed_WallR", (2.2, -1.3, FFL1), (2.4, 3.0, SOFF2), M["plaster_int"])
+    try:
+        place(load("luxury_bed_wall", "STD_luxury_bed_wall_premium_busy"), "BedWall", (-1.1, 2.78, FFL1), 0.0, IN)
+        place(load("bed_set", "STD_bed_set__luxury_fluted_headboard"), "Bed", (-1.1, 1.6, FFL1), math.pi / 2, IN)   # head to the back wall
+        place(load("curtains_and_blinds", "STD_curtains_and_blinds__premium_busy"), "Curtains", (-3.4, -1.15, FFL1), 0.0, IN)
     except Exception as e: ISSUES.append(f"bed: {e}")
-    area(IN, "Bed_Light", (-1.0, 0.8, 6.5), (0, 0, 0), 2.5, 160 * s, WARM, sy=1.6)
+    place(load("cassette_4way", "STD_cassette_4way"), "Cassette_B", (-1.1, -0.2, 6.6), 0.0, IN)
+    area(IN, "Bed_Light", (-1.0, 0.8, 6.5), (0, 0, 0), 2.5, 380 * s, WARM, sy=1.6)
+    area(IN, "Bed_Wash", (-1.1, 2.5, 6.5), (math.radians(20), 0, 0), 3.0, 160 * s, WARM, sy=0.3)
     k.box(IN, "Lounge_Back", (2.8, 3.5, FFL1), (7.0, 3.7, SOFF2), M["plaster_int"])
     k.box(IN, "Lounge_Floor", (2.8, 0.6, FFL1 - 0.01), (7.0, 3.7, FFL1), M["timber"])
     area(IN, "Lounge_Light", (4.8, 2.0, 6.5), (0, 0, 0), 2.0, 120 * s, WARM)
@@ -153,10 +167,37 @@ def bed_variant():
     return names[0].split("__", 1)[1] if names else "x"
 
 
+CX0, CX1, CY0, CY1, CH = X1, X1 + 3.4, 0.2, 4.4, 2.4       # the AVITOR court: 3.4 x 4.2 m, 2.4 m walls, open to the sky
+
+
+def court(Y):
+    """the AVITOR's own court beside the house (Dev, 26 Nov): walls on two sides, a timber louvre screen and a louvred
+    gate on the garden side (the fan blows through it, 1.2 m clear), paved floor with a drain channel, a wall light"""
+    M = kit.mats()
+    kit.box(Y, "Court_Floor", (CX0, CY0, 0.0), (CX1, CY1, 0.03), M["stone"], 0.004)
+    kit.box(Y, "Court_Drain", (CX0 + 0.3, CY0 + 0.35, 0.028), (CX1 - 0.3, CY0 + 0.45, 0.032), M["steel"])
+    kit.box(Y, "Court_WallN", (CX0, CY1, 0.0), (CX1 + 0.2, CY1 + 0.2, CH), M["plaster"], 0.004)
+    kit.box(Y, "Court_WallE", (CX1, CY0, 0.0), (CX1 + 0.2, CY1, CH), M["plaster"], 0.004)
+    kit.coping(Y, "Court_CapN", CX0, CX1 + 0.2, CY1, CY1 + 0.2, CH)
+    kit.coping(Y, "Court_CapE", CY0, CY1, CX1, CX1 + 0.2, CH, axis="y")
+    kit.fins(Y, "Court_Screen", CX0 + 0.05, CX0 + 1.35, CY0, 0.0, CH, pitch=0.11)
+    kit.fins(Y, "Court_Screen2", CX0 + 2.55, CX1, CY0, 0.0, CH, pitch=0.11)
+    kit.box(Y, "Court_Head", (CX0, CY0 - 0.14, CH - 0.12), (CX1, CY0 + 0.02, CH), M["alu"], 0.003)
+    gate = bpy.data.collections.new("Court_Gate"); Y.children.link(gate)                     # louvred gate, open 70 degrees
+    kit.fins(gate, "Gate", 0.0, 1.15, 0.0, 0.05, CH - 0.15, pitch=0.11)
+    piv = bpy.data.objects.new("Gate_Pivot", None); Y.objects.link(piv); piv.location = (CX0 + 1.38, CY0, 0.0)
+    for o in gate.objects: o.parent = piv
+    piv.rotation_euler = (0, 0, math.radians(-105))
+    L = bpy.data.lights.new("Court_Light", "AREA"); L.shape = "DISK"; L.size = 0.18; L.energy = 70; L.color = WARM
+    L.spread = math.radians(110); lo = bpy.data.objects.new("Court_Light", L); Y.objects.link(lo)
+    lo.location = (CX0 + 0.08, 1.0, 2.2); lo.rotation_euler = (0, math.radians(90), 0)
+    kit.box(Y, "Court_Lamp", (CX0, 0.88, 2.12), (CX0 + 0.06, 1.12, 2.3), M["alu"], 0.004)
+
+
 def yard(Y):
     """east yard: one AVITOR 5 TR and one 500 L tank on a pad; four pipes in one bundle into one wall entry"""
     M = kit.mats(); pipe_tex = None
-    kit.box(Y, "Yard_Gravel", (X1, -1.0, 0.0), (X1 + 3.4, 6.0, 0.02), M["concrete"])
+    court(Y)
     kit.box(Y, "Yard_Pad", (X1 + 0.3, 1.0, 0.0), (X1 + 2.0, 3.9, 0.12), M["stone"], 0.006)
     av = place(load("avitor", "STD_avitor__5tr_closed"), "AVITOR_5TR", (X1 + 1.05, 1.6, 0.12), 0.0, Y)
     tk = place(load("hw_tank", "STD_hw_tank__L500_PLANT"), "Tank_500L", (X1 + 1.25, 3.3, 0.12), math.radians(225), Y)
@@ -203,3 +244,28 @@ def yard(Y):
     kit.box(Y, "Wall_Entry_Frame", (X1, 2.66, ZE - 0.14), (X1 + 0.035, 3.39, ZE + 0.14), M["steel"])
     for e in mep.check(): ISSUES.append("MEP " + e)
     return av, tk
+
+
+def bathroom(c, ox=30.0, oy=0.0, night=False):
+    """the master bathroom (an interior set off-site): travertine walls, a stone vanity with brass taps, a frameless
+    rain shower, a frosted window, a ceiling with a shadow gap and warm downlights"""
+    M = kit.mats(); z0, z1 = 0.0, 2.9; W_, D_ = 3.8, 3.0
+    stone = kit._tex_mat("bath_stone", kit.ACG, "Travertine009", 0.45, (0.90, 0.85, 0.78), (0.15, 0.45), 0.5)
+    kit.box(c, "Bath_Floor", (ox, oy, z0 - 0.02), (ox + W_, oy + D_, z0), kit._tex_mat("bath_floor", kit.ACG, "Travertine009", 0.6, (0.62, 0.58, 0.53), (0.2, 0.5), 0.5))
+    kit.box(c, "Bath_Back", (ox, oy + D_, z0), (ox + W_, oy + D_ + 0.1, z1), stone, 0.003)
+    kit.box(c, "Bath_Left", (ox - 0.1, oy, z0), (ox, oy + D_, z1), stone, 0.003)
+    kit.wall(c, "Bath_Right", oy, oy + D_, z0, z1, ox + W_, 0.12, stone, [(oy + 0.9, oy + 2.1, 1.6, 2.5)], axis="y")
+    kit.box(c, "Bath_Win", (ox + W_ + 0.05, oy + 0.9, 1.6), (ox + W_ + 0.06, oy + 2.1, 2.5), kit._plain("frosted", (0.9, 0.92, 0.94), 0.35, trans=1.0))
+    kit.box(c, "Bath_Ceiling", (ox, oy, z1), (ox + W_, oy + D_, z1 + 0.05), M["plaster_int"])
+    kit.box(c, "Bath_Gap", (ox, oy + D_ - 0.03, z1 - 0.025), (ox + W_, oy + D_, z1), kit._plain("shadow_gap", (0.02, 0.02, 0.02), 0.9))
+    place(load("stone_vanity_brass", "STD_stone_vanity_brass_premium_busy"), "Vanity", (ox + 1.3, oy + D_, z0), 0.0, c)
+    mirror = kit._plain("mirror", (0.9, 0.9, 0.9), 0.02, 1.0); brass = kit._plain("brass", (0.80, 0.58, 0.28), 0.25, 1.0)
+    for i, x in enumerate((ox + 0.85, ox + 1.75)):        # round mirrors with brass rims over the basins
+        kit.cyl(c, f"Mirror{i}", 0.34, (x, oy + D_ - 0.012, 1.75), (x, oy + D_ - 0.002, 1.75), brass, 48)
+        kit.cyl(c, f"MirrorG{i}", 0.32, (x, oy + D_ - 0.016, 1.75), (x, oy + D_ - 0.012, 1.75), mirror, 48)
+    place(load("rain_shower_enclosure", "STD_rain_shower_enclosure__luxury_frameless_gold"), "Shower", (ox + 3.1, oy + D_ - 0.6, z0), 0.0, c)
+    s_ = 1.4 if night else 1.0
+    for i, x in enumerate((ox + 1.0, ox + 2.6)):
+        area(c, f"Bath_Down{i}", (x, oy + 1.6, z1 - 0.02), (0, 0, 0), 0.5, 70 * s_, WARM)
+    area(c, "Bath_Mirror", (ox + 1.3, oy + D_ - 0.6, 2.4), (math.radians(30), 0, 0), 1.6, 18 * s_, (1.0, 0.86, 0.72), sy=0.2)
+    area(c, "Bath_Window", (ox + W_ + 0.6, oy + 1.5, 2.1), (0, math.radians(-90), 0), 1.2, 220, (0.75, 0.82, 1.0))

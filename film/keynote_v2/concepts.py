@@ -308,7 +308,7 @@ def f_home2(night):
     else:
         world("evening_road_01_puresky", 0.11, 200)            # blue hour: rooms brighter than the sky
         area("Sky_Bounce", (0, -22, 10), (math.radians(62), 0, 0), 16, 160, 9000, sy=6, spread=90)
-    camera((-2.2, -24.0, 1.65), (0.4, 0.0, 1.65), lens=35, fstop=5.6, focus=(0, -1.6, 3.0), shift_y=0.16)
+    camera((0.8, -25.0, 1.65), (1.6, 0.0, 1.65), lens=35, fstop=5.6, focus=(0, -1.6, 3.0), shift_y=0.16)
 
 
 def f_yard2():
@@ -322,8 +322,45 @@ def f_yard2():
     camera((11.6, -4.8, 1.55), (8.0, 2.3, 1.35), lens=35, fstop=5.6, focus=(8.05, 1.5, 1.0), shift_y=0.10)
 
 
+def _home(night=False):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import home_v2
+    home_v2.build(night=night); ground_v2(night)
+    for e in home_v2.ISSUES: print("ISSUE", e)
+    return home_v2
+
+
+def f_court():
+    """the AVITOR court, seen from the garden through its open louvred gate"""
+    _home(False)
+    world("evening_road_01_puresky", 0.22, 200)
+    area("Garden_Fill", (8.8, -6.0, 2.0), (math.radians(80), 0, 0), 3.0, 120, 6000, spread=80)
+    camera((9.4, -6.2, 1.6), (8.6, 2.0, 1.2), lens=35, fstop=5.6, focus=(8.05, 1.4, 1.0), shift_y=0.08)
+
+
+def f_living():
+    _home(False)
+    world("evening_road_01_puresky", 0.25, 200)
+    camera((2.75, 0.75, 1.25), (-1.4, 4.6, 1.45), lens=24, fstop=5.6, focus=(-1.2, 4.4, 1.0), shift_y=0.14)
+
+
+def f_bedroom():
+    _home(True)
+    world("dikhololo_night", 0.25, 120)
+    camera((2.0, -1.15, 5.05), (-2.2, 2.0, 5.05), lens=24, fstop=5.6, focus=(-1.1, 1.6, 4.4), shift_y=0.0)
+
+
+def f_bathroom():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import home_v2
+    home_v2.bathroom(C)
+    for e in home_v2.ISSUES: print("ISSUE", e)
+    world("evening_road_01_puresky", 0.2, 200)
+    camera((32.0, 0.25, 1.5), (31.9, 3.0, 1.5), lens=24, fstop=5.6, focus=(31.3, 2.8, 1.2), shift_y=0.04)
+
+
 {"home_dusk": lambda: f_home2(False), "home_night": lambda: f_home2(True), "yard": f_yard2, "hero": f_hero,
- "regular": f_regular}[FRAME]()
+ "regular": f_regular, "court": f_court, "living": f_living, "bedroom": f_bedroom, "bathroom": f_bathroom}[FRAME]()
 render_setup()
 bpy.ops.render.render(write_still=True)
 print("WROTE", OUT)
