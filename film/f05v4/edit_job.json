@@ -1,0 +1,23 @@
+{
+ "clips_a": "render/results/f05v3/f05v4_film_a",
+ "clips_b": [
+  "render/results/f05v3/f05v4b_film",
+  "render/results/f05v3/f05v4b_film2"
+ ],
+ "vo_a": "render/results/f05v3/f05v4_vo/vo",
+ "vo_b": "render/results/f05v3/f05v4b_vo/vo",
+ "shots": [
+  "tank",
+  "cas_air",
+  "chat_wash",
+  "xray_cas",
+  "floor",
+  "chat_desk",
+  "modes",
+  "safe2",
+  "lineup7",
+  "recap"
+ ],
+ "out": "render/results/f05v3/f05v4b_edit",
+ "attempt": 2
+}
