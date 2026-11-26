@@ -1,5 +1,7 @@
 # Handoff: start here
 
+> **Newest (27 Nov): `docs/handoff/2026-11-27_CONTEXT_TRANSFER_keynote_v2_new_method.md`** (Keynote v2 + the new render method).
+
 > **Newest context (10–12 Nov: working style, Film 05, mistakes, money): read `00_LATEST_CONTEXT.md` first.**
 
 > **Antigravity / any new agent on Film 03:** start with `docs/ANTIGRAVITY.md`.

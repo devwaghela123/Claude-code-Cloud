@@ -1,3 +1,7 @@
+> **Newest (27 Nov): context transfer for any new agent: `docs/handoff/2026-11-27_CONTEXT_TRANSFER_keynote_v2_new_method.md`**
+> (Keynote v2 + Antigravity's new render method, every screenshot, corrected costs, open decisions). Antigravity's
+> integration pass (`antigravity/new-method-standard`) is in flight; don't duplicate it.
+
 > **Newest (26 Nov): Keynote v2 redesign.** Start with `docs/films/keynote_v2_pack/00_README.md` (goal, recipe, status,
 > decisions for Dev) and `docs/films/06_keynote_v2_REDESIGN.md`. New rules: the AVITOR is always the one original body
 > 1:1 (`avitor_5tr_closed`); buildings come from `assets/standard/arch_kit` (never boxes); the keynote's original
