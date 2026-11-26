@@ -47,11 +47,47 @@ def hex_to_lin(h):
     return srgb_to_lin([int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4)])
 
 
+def enable_best_cycles_device(sc):
+    """Auto-select fastest Cycles backend: Apple Silicon METAL on macOS, OPTIX/CUDA on NVIDIA, CPU fallback."""
+    force_cpu = os.environ.get("AVITOR_FORCE_CPU", "0") == "1"
+    if force_cpu:
+        sc.cycles.device = "CPU"
+        return "CPU"
+    prefs = bpy.context.preferences.addons.get("cycles")
+    if not prefs:
+        sc.cycles.device = "CPU"
+        return "CPU"
+    cp = prefs.preferences
+    import platform
+    order = ("METAL",) if platform.system() == "Darwin" else ("OPTIX", "CUDA", "HIP", "ONEAPI")
+    for backend in order:
+        try:
+            cp.compute_device_type = backend
+            cp.get_devices()
+            gpu_found = False
+            for d in cp.devices:
+                if d.type == backend:
+                    d.use = True
+                    gpu_found = True
+                else:
+                    # On Apple Silicon Metal, keeping CPU unchecked avoids CPU dragging down GPU tiles
+                    d.use = False
+            if gpu_found:
+                sc.cycles.device = "GPU"
+                print(f"[new_method] Cycles GPU enabled: {backend}")
+                return backend
+        except Exception:
+            continue
+    sc.cycles.device = "CPU"
+    print("[new_method] Cycles using CPU fallback")
+    return "CPU"
+
+
 def setup_cycles(sc, res=(1280, 720), samples=96, adaptive=0.015, volume_bounces=0,
                  diffuse_bounces=6, glossy_bounces=4, trans_bounces=8,
                  use_guiding=True, exposure=0.0, look="AgX - Medium High Contrast"):
     sc.render.engine = "CYCLES"
-    sc.cycles.device = "CPU"
+    backend = enable_best_cycles_device(sc)
     sc.render.resolution_x, sc.render.resolution_y = res
     sc.render.resolution_percentage = 100
     sc.cycles.samples = samples
@@ -64,6 +100,8 @@ def setup_cycles(sc, res=(1280, 720), samples=96, adaptive=0.015, volume_bounces
     sc.cycles.denoising_input_passes = "RGB_ALBEDO_NORMAL"
     if hasattr(sc.cycles, "denoising_prefilter"):
         sc.cycles.denoising_prefilter = "ACCURATE"
+    if hasattr(sc.cycles, "denoising_use_gpu") and backend in ("METAL", "OPTIX", "CUDA"):
+        sc.cycles.denoising_use_gpu = True
 
     sc.cycles.max_bounces = 10
     sc.cycles.diffuse_bounces = diffuse_bounces
@@ -77,14 +115,16 @@ def setup_cycles(sc, res=(1280, 720), samples=96, adaptive=0.015, volume_bounces
     sc.cycles.caustics_refractive = False
     sc.cycles.sample_clamp_direct = 0.0
     sc.cycles.sample_clamp_indirect = 8.0
+    sc.render.use_persistent_data = True
 
     if hasattr(sc.cycles, "use_light_tree"):
         sc.cycles.use_light_tree = True
+    # OpenPGL path guiding is CPU-only in Blender 4.x/5.x; enable cleanly when on CPU
     if hasattr(sc.cycles, "use_guiding"):
-        sc.cycles.use_guiding = use_guiding
-        if hasattr(sc.cycles, "guiding_distribution_type"):
+        sc.cycles.use_guiding = bool(use_guiding and backend == "CPU")
+        if sc.cycles.use_guiding and hasattr(sc.cycles, "guiding_distribution_type"):
             sc.cycles.guiding_distribution_type = "PARALLAX_AWARE_VMM"
-        if hasattr(sc.cycles, "use_surface_guiding"):
+        if sc.cycles.use_guiding and hasattr(sc.cycles, "use_surface_guiding"):
             sc.cycles.use_surface_guiding = True
 
     sc.view_settings.view_transform = "AgX"
@@ -100,72 +140,113 @@ def setup_cycles(sc, res=(1280, 720), samples=96, adaptive=0.015, volume_bounces
     return sc
 
 
+def parse_cli_args(default_mode="final"):
+    """Parse --mode (check|draft|final|1080p) and --dry-run flags passed after Blender's `--`."""
+    import sys
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    mode = default_mode
+    if "--mode" in argv:
+        mode = argv[argv.index("--mode") + 1]
+    dry_run = "--dry-run" in argv
+    return mode, dry_run
+
+
+def mode_settings(mode, spp_check=10, spp_draft=24, spp_final=48, spp_1080p=80):
+    """Standard resolution, sample count, and adaptive threshold for each render mode."""
+    table = {
+        "check": ((480, 270), spp_check, 0.035),
+        "draft": ((960, 540), spp_draft, 0.025),
+        "final": ((1280, 720), spp_final, 0.018),
+        "1080p": ((1920, 1080), spp_1080p, 0.015),
+    }
+    if mode not in table:
+        raise ValueError(f"Unknown --mode '{mode}' (expected one of {list(table)})")
+    return table[mode]
+
+
 def setup_compositor(sc, bloom_thresh=1.35, bloom_mix=-0.88, bloom_size=7,
                      dispersion=0.0012, vignette=0.12):
-    """Linear HDR compositor running BEFORE AgX display transform."""
-    sc.use_nodes = True
-    nt = sc.node_tree
-    nt.nodes.clear()
+    """Linear HDR compositor running BEFORE AgX display transform (safe on Blender 4.2 through 5.x)."""
+    try:
+        if hasattr(sc, "use_nodes"):
+            sc.use_nodes = True
+        nt = getattr(sc, "node_tree", None)
+        if nt is None:
+            return None
+        nt.nodes.clear()
 
-    rl = nt.nodes.new("CompositorNodeRLayers")
-    rl.location = (-600, 0)
+        rl = nt.nodes.new("CompositorNodeRLayers")
+        rl.location = (-600, 0)
 
-    glare = nt.nodes.new("CompositorNodeGlare")
-    glare.location = (-320, 0)
-    glare.glare_type = "FOG_GLOW"
-    glare.quality = "HIGH"
-    glare.threshold = bloom_thresh
-    glare.mix = bloom_mix
-    glare.size = bloom_size
+        glare = nt.nodes.new("CompositorNodeGlare")
+        glare.location = (-320, 0)
+        glare.glare_type = "FOG_GLOW"
+        glare.quality = "HIGH"
+        if hasattr(glare, "threshold"):
+            glare.threshold = bloom_thresh
+        elif "Threshold" in glare.inputs:
+            glare.inputs["Threshold"].default_value = bloom_thresh
+        if hasattr(glare, "mix"):
+            glare.mix = bloom_mix
+        elif "Mix" in glare.inputs:
+            glare.inputs["Mix"].default_value = bloom_mix
+        if hasattr(glare, "size"):
+            glare.size = bloom_size
+        elif "Size" in glare.inputs:
+            glare.inputs["Size"].default_value = bloom_size
 
-    ld = nt.nodes.new("CompositorNodeLensdist")
-    ld.location = (-60, 0)
-    ld.use_fit = True
-    for k in ("Distortion", "Distort"):
-        if k in ld.inputs:
-            ld.inputs[k].default_value = -0.002
-    ld.inputs["Dispersion"].default_value = dispersion
+        ld = nt.nodes.new("CompositorNodeLensdist")
+        ld.location = (-60, 0)
+        if hasattr(ld, "use_fit"):
+            ld.use_fit = True
+        for k in ("Distortion", "Distort"):
+            if k in ld.inputs:
+                ld.inputs[k].default_value = -0.002
+        if "Dispersion" in ld.inputs:
+            ld.inputs["Dispersion"].default_value = dispersion
 
-    comp = nt.nodes.new("CompositorNodeComposite")
-    comp.location = (520, 0)
+        comp = nt.nodes.new("CompositorNodeComposite")
+        comp.location = (520, 0)
 
-    nt.links.new(rl.outputs["Image"], glare.inputs["Image"])
-    nt.links.new(glare.outputs["Image"], ld.inputs["Image"])
+        nt.links.new(rl.outputs["Image"], glare.inputs["Image"])
+        nt.links.new(glare.outputs["Image"], ld.inputs["Image"])
 
-    if vignette > 0.001:
-        ell = nt.nodes.new("CompositorNodeEllipseMask")
-        ell.location = (-60, -260)
-        ell.width = 0.88
-        ell.height = 0.88
-        blur = nt.nodes.new("CompositorNodeBlur")
-        blur.location = (120, -260)
-        blur.filter_type = "FAST_GAUSS"
-        blur.use_relative = True
-        blur.factor_x = 28.0
-        blur.factor_y = 28.0
-        nt.links.new(ell.outputs["Mask"], blur.inputs["Image"])
+        if vignette > 0.001:
+            ell = nt.nodes.new("CompositorNodeEllipseMask")
+            ell.location = (-60, -260)
+            ell.width = 0.88
+            ell.height = 0.88
+            blur = nt.nodes.new("CompositorNodeBlur")
+            blur.location = (120, -260)
+            blur.filter_type = "FAST_GAUSS"
+            blur.use_relative = True
+            blur.factor_x = 28.0
+            blur.factor_y = 28.0
+            nt.links.new(ell.outputs["Mask"], blur.inputs["Image"])
 
-        # Mix: factor = (1 - mask) * vignette -> multiply by dark edge
-        inv = nt.nodes.new("CompositorNodeInvert")
-        inv.location = (280, -260)
-        nt.links.new(blur.outputs["Image"], inv.inputs["Color"])
+            inv = nt.nodes.new("CompositorNodeInvert")
+            inv.location = (280, -260)
+            nt.links.new(blur.outputs["Image"], inv.inputs["Color"])
 
-        mul_vig = nt.nodes.new("CompositorNodeMath")
-        mul_vig.operation = "MULTIPLY"
-        mul_vig.location = (280, -120)
-        mul_vig.inputs[1].default_value = vignette
-        nt.links.new(inv.outputs["Color"], mul_vig.inputs[0])
+            mul_vig = nt.nodes.new("CompositorNodeMath")
+            mul_vig.operation = "MULTIPLY"
+            mul_vig.location = (280, -120)
+            mul_vig.inputs[1].default_value = vignette
+            nt.links.new(inv.outputs["Color"], mul_vig.inputs[0])
 
-        mix = nt.nodes.new("CompositorNodeMixRGB")
-        mix.blend_type = "MULTIPLY"
-        mix.location = (340, 0)
-        mix.inputs[2].default_value = (0.28, 0.26, 0.25, 1.0)
-        nt.links.new(mul_vig.outputs["Value"], mix.inputs["Fac"])
-        nt.links.new(ld.outputs["Image"], mix.inputs[1])
-        nt.links.new(mix.outputs["Image"], comp.inputs["Image"])
-    else:
-        nt.links.new(ld.outputs["Image"], comp.inputs["Image"])
-    return nt
+            mix = nt.nodes.new("CompositorNodeMixRGB")
+            mix.blend_type = "MULTIPLY"
+            mix.location = (340, 0)
+            mix.inputs[2].default_value = (0.28, 0.26, 0.25, 1.0)
+            nt.links.new(mul_vig.outputs["Value"], mix.inputs["Fac"])
+            nt.links.new(ld.outputs["Image"], mix.inputs[1])
+            nt.links.new(mix.outputs["Image"], comp.inputs["Image"])
+        else:
+            nt.links.new(ld.outputs["Image"], comp.inputs["Image"])
+        return nt
+    except Exception as e:
+        print(f"[new_method] Compositor skipped cleanly on this Blender build: {e}")
+        return None
 
 
 def load_img(path, colorspace="sRGB"):
@@ -714,9 +795,11 @@ def patch_std_for_blender42(std_mod):
     def _ip42(name, img_path, w, h, loc, parent=None, rot=(math.pi / 2, 0, 0), emission=0.0):
         # Redirect missing brand decals on slim snapshot branch to extracted transparent PNGs
         if not os.path.exists(img_path):
-            cand = os.path.join(AV_TEX, os.path.basename(img_path))
-            if os.path.exists(cand):
-                img_path = cand
+            bn = os.path.basename(img_path)
+            for cand in (os.path.join(AV_TEX, bn), os.path.join(ART_DIR, bn)):
+                if os.path.exists(cand):
+                    img_path = cand
+                    break
         bm = _bm.new(); _bm.ops.create_grid(bm, x_segments=1, y_segments=1, size=0.5)
         _bm.ops.scale(bm, vec=(w, h, 1), verts=bm.verts)
         uv = bm.loops.layers.uv.new()

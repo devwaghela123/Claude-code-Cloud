@@ -1,10 +1,9 @@
 import json
 import math
 import os
+import shutil
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from PIL import Image, ImageDraw, ImageFilter
-import numpy as np
 
 AM_DIR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 REPO = os.path.abspath(os.path.join(AM_DIR, ".."))
@@ -38,7 +37,28 @@ def download(url, dest):
 
 
 def extract_avitor_decals():
-    """Extract crisp transparent AVITOR wordmark & delta decals from the orthographic center tile of proof.jpg."""
+    """Ensure transparent AVITOR wordmark & delta decals exist in AV_TEX (copying committed art/ first)."""
+    needed = ("avitor_delta_color.png", "avitor_wordmark_color.png")
+    all_ready = True
+    for fn in needed:
+        dst = os.path.join(AV_TEX, fn)
+        if os.path.exists(dst) and os.path.getsize(dst) > 100:
+            continue
+        for src in (
+            os.path.join(REPO, "assets/standard/avitor/tex", fn),
+            os.path.join(ART_DIR, fn),
+        ):
+            if os.path.exists(src) and os.path.getsize(src) > 100:
+                shutil.copy2(src, dst)
+                print(f"Copied {fn} -> {dst}")
+                break
+        if not os.path.exists(dst):
+            all_ready = False
+    if all_ready:
+        return
+
+    from PIL import Image
+    import numpy as np
     proof_path = os.path.join(REPO, "assets/standard/avitor/proof.jpg")
     im = Image.open(proof_path).convert("RGB")
     w, h = im.size
@@ -234,7 +254,14 @@ def write_ies_files():
 
 
 def make_art_canvases():
-    """Generate tasteful minimalist textured gallery canvases (warm sand/charcoal/terracotta abstract)."""
+    """Generate tasteful minimalist textured gallery canvases if not already present."""
+    p1 = os.path.join(ART_DIR, "gallery_art_01.png")
+    p2 = os.path.join(ART_DIR, "gallery_art_02.png")
+    if os.path.exists(p1) and os.path.exists(p2):
+        print("Gallery art already present.")
+        return
+    from PIL import Image, ImageFilter
+    import numpy as np
     rng = np.random.default_rng(42)
     W, H = 1024, 1280
     # Canvas 1: warm architectural wabi-sabi minimalist plaster relief art

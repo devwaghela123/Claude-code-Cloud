@@ -379,11 +379,10 @@ def build_apothecary_bottle(coll, name, loc, h, r, mat_amber, mat_brass, mat_lab
     return root
 
 
-def build_scene(mode="draft"):
+def build_scene(mode="draft", dry_run=False):
     sc = nm.reset_scene()
-    res = (480, 270) if mode == "check" else ((960, 540) if mode == "draft" else (1280, 720))
-    spp = 12 if mode == "check" else (24 if mode == "draft" else 32)
-    nm.setup_cycles(sc, res=res, samples=spp, adaptive=0.03 if mode == "check" else (0.025 if mode == "draft" else 0.022),
+    res, spp, adapt = nm.mode_settings(mode, spp_check=10, spp_draft=24, spp_final=32, spp_1080p=80)
+    nm.setup_cycles(sc, res=res, samples=spp, adaptive=adapt,
                     volume_bounces=0, diffuse_bounces=5, glossy_bounces=4, trans_bounces=6,
                     use_guiding=True, exposure=0.85)
     nm.setup_compositor(sc, bloom_thresh=1.25, bloom_mix=-0.85, dispersion=0.0010, vignette=0.14)
@@ -581,10 +580,14 @@ def build_scene(mode="draft"):
 
     out_path = os.path.join(nm.RENDER_OUT, f"bathroom_{mode}.png")
     sc.render.filepath = out_path
+    if dry_run:
+        print(f"DRY-RUN OK: bathroom_{mode} -> {out_path}")
+        return
     bpy.ops.render.render(write_still=True)
     nm.audit_frame(out_path, f"bathroom_{mode}")
     print(f"RENDERED: {out_path}")
 
 
 if __name__ == "__main__":
-    build_scene(parse_args())
+    m, dr = nm.parse_cli_args("draft")
+    build_scene(m, dry_run=dr)

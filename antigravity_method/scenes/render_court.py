@@ -163,11 +163,10 @@ def get_port_world(root, port_name):
     raise KeyError(f"Port {port_name} not found under {root.name}")
 
 
-def build_scene(mode="draft"):
+def build_scene(mode="draft", dry_run=False):
     sc = nm.reset_scene()
-    res = (480, 270) if mode == "check" else ((960, 540) if mode == "draft" else (1280, 720))
-    spp = 12 if mode == "check" else (24 if mode == "draft" else 48)
-    nm.setup_cycles(sc, res=res, samples=spp, adaptive=0.03 if mode == "check" else (0.024 if mode == "draft" else 0.018),
+    res, spp, adapt = nm.mode_settings(mode, spp_check=10, spp_draft=24, spp_final=48, spp_1080p=80)
+    nm.setup_cycles(sc, res=res, samples=spp, adaptive=adapt,
                     volume_bounces=0, diffuse_bounces=5, use_guiding=True, exposure=0.38)
     mep.reset()
     mep.setup_aovs(bpy.context.view_layer)
@@ -403,10 +402,14 @@ def build_scene(mode="draft"):
 
     out_path = os.path.join(nm.RENDER_OUT, f"court_{mode}.png")
     sc.render.filepath = out_path
+    if dry_run:
+        print(f"DRY-RUN OK: court_{mode} -> {out_path}")
+        return
     bpy.ops.render.render(write_still=True)
     nm.audit_frame(out_path, f"court_{mode}")
     print(f"RENDERED: {out_path}")
 
 
 if __name__ == "__main__":
-    build_scene(parse_args())
+    m, dr = nm.parse_cli_args("draft")
+    build_scene(m, dry_run=dr)

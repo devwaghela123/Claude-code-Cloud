@@ -20,25 +20,34 @@ This folder is a **completely separate, self-contained package** documenting the
 | [`scenes/render_living.py`](scenes/render_living.py) | Shot 1: Mumbai Living Room + repo `cassette_4way` + physical Coandă cool-air mist & motes |
 | [`scenes/render_court.py`](scenes/render_court.py) | Shot 2: 1:1 repo `STD_avitor__5tr_closed` + `hw_tank` 500 L + `film/lib/mep.py` (`0 problems`) + directional pipe flow waves |
 | [`scenes/render_bathroom.py`](scenes/render_bathroom.py) | Shot 3: Enclosed Master Bathroom + refractive `IOR 1.333` hot rain shower + backlit rising steam |
+| [`scenes/render_studio_reveal.py`](scenes/render_studio_reveal.py) | Shot 4 (`[one]`, 0:38–0:47): Apple-Keynote obsidian studio reveal of exact 1:1 `STD_avitor__5tr_closed` |
+| [`scenes/render_bungalow_pool.py`](scenes/render_bungalow_pool.py) | Shot 5 (`[property]`, 1:56–2:14): Blue-hour 2-storey luxury Mumbai bungalow + illuminated steaming turquoise infinity pool + AVITOR court |
+| [`scenes/render_bedroom.py`](scenes/render_bedroom.py) | Shot 6 (`[property]`, 1:58): Enclosed dusk Master Bedroom + fluted teak headboard + opal pendants + linear-slot Coandă cool airflow |
+| [`scenes/render_kitchen.py`](scenes/render_kitchen.py) | Shot 7 (`[property]`, 2:05): Pietra Grey marble waterfall island kitchen + brushed-brass gooseneck tap pouring refractive `IOR 1.333` hot water + rising steam |
+| [`scenes/render_cutaway.py`](scenes/render_cutaway.py) | Shot 8 (`[omt]`, 2:49–2:53): Apple-style engineering cutaway (`STD_avitor__5tr_open`) + `film/lib/mep.py` water-only headers (`0 problems`) |
 | [`ies/`](ies/) | Real LM-63-1995 photometric IES profiles (`downlight_36deg.ies`, `downlight_55deg.ies`, `sconce_updown.ies`) |
-| [`art/`](art/) | Minimalist textured gallery art canvases (`gallery_art_01.png`, `gallery_art_02.png`) |
-| [`runners/render_4gpu_worker.sh`](runners/render_4gpu_worker.sh) | Multi-GPU worker script (1 Blender process per GPU, `-nooverwrite` checkpointing, Blackwell driver check, auto-destroy trap) |
+| [`art/`](art/) | Minimalist textured gallery art canvases (`gallery_art_01.png`, `gallery_art_02.png`) + AVITOR brand decals |
+| [`runners/render_on_mac.sh`](runners/render_on_mac.sh) | **1-command Apple Silicon Metal GPU runner** (renders all 5 new Keynote shots at `1920×1080 @ 80–96 spp` on M1/M2/M3/M4 Mac) |
+| [`runners/render_4gpu_worker.sh`](runners/render_4gpu_worker.sh) | Multi-GPU Linux worker script (1 Blender process per GPU, `-nooverwrite` checkpointing, Blackwell driver check, auto-destroy trap) |
 | [`renders/standalone/`](renders/standalone/) | Clean `1280×720` New-Method renders (`living_final.png`, `court_final.png`, `bathroom_final.png`) |
 | [`renders/comparisons/`](renders/comparisons/) | High-res side-by-side BEFORE vs. AFTER boards (`compare_01_*.jpg` – `compare_03_*.jpg`) |
 
 ---
 
-## Quick Start (Reproduce Locally or on GPU)
+## Quick Start on MacBook Pro (Apple Silicon Metal GPU)
+
+`new_method.py` automatically selects Apple Silicon **Metal GPU** (with GPU OIDN denoising) on macOS and **OptiX/CUDA** on NVIDIA Linux.
 
 ```bash
-# 1. Fetch CC0 Poly Haven 2K textures + props into /tmp/avitor_new_method_cache
-python3 antigravity_method/lib/fetch_assets.py
+# Render the 5 new Keynote v2 shots at full 1920x1080 (~3-4 min total on M1 Pro Metal GPU):
+bash antigravity_method/runners/render_on_mac.sh
 
-# 2. Run fast 12-spp exposure & composition check (~20-30s on CPU, ~1s on GPU)
-blender -b --python antigravity_method/scenes/render_living.py -- --mode check
+# Or render ALL 8 shots (3 original + 5 new) at full 1920x1080:
+bash antigravity_method/runners/render_on_mac.sh --all
 
-# 3. Render final 1280x720 still (or set AVITOR_RENDER_OUT=/path/to/out)
-blender -b --python antigravity_method/scenes/render_living.py -- --mode final
-blender -b --python antigravity_method/scenes/render_court.py -- --mode final
-blender -b --python antigravity_method/scenes/render_bathroom.py -- --mode final
+# Or render specific shots only:
+bash antigravity_method/runners/render_on_mac.sh studio_reveal cutaway
 ```
+
+Outputs land in `antigravity_method/renders/mac_1080p/` and open automatically in Finder on macOS.
+
