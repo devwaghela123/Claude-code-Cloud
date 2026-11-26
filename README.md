@@ -3,6 +3,7 @@
 A slim copy of the repo for an outside review of our method (about 285 MB instead of ~8 GB). Every file sits at the
 same path as on the main working branch `claude/gallant-mccarthy-u715j8`; nothing here is edited separately.
 
+**Read `00_START_HERE/` first** (brief, goal, recipe, status, screenshots).
 **The brief:** `docs/reviews/2026-11-26_PROMPT_antigravity_self_review.md`
 **Start reading:** `docs/films/keynote_v2_pack/00_README.md`, then `CLAUDE.md` and `docs/QUALITY_STANDARD.md`.
 
