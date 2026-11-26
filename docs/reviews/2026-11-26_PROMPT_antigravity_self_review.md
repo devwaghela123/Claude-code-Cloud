@@ -16,6 +16,9 @@ us a concrete, ranked plan we can execute ourselves. Judge from what already exi
 the finished films and stills (extracting and cropping frames from existing videos to look closely is fine).
 
 ## Where everything is
+- **First, right after cloning: open `00_START_HERE/` and read it before anything else.** It holds the goal, the
+  recipe (our whole process), the status and open items, the original keynote script, the latest regulations, both
+  plans, the key code, and the screenshots (before / after boards, font options, the old keynote, Enrich v4).
 - Repo: https://github.com/devwaghela123/Claude-code-Cloud. Clone **only** the review branch `claude/review-pack`
   (about 300 MB; the full repo is ~8 GB): `git clone --depth 1 --single-branch --branch claude/review-pack
   https://github.com/devwaghela123/Claude-code-Cloud.git avitor-review`. It holds every file this review needs at the same
