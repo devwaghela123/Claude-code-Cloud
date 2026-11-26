@@ -153,44 +153,11 @@ def tag(im, p, a, big, small, dx=-150, dy=125, colour=INK):
     return shadowed(im, sub_px(draw, p), 6, 0.5)
 
 
-def heat_haze(im, pts, t, a):
-    """Warm air thrown out of the regular AC: a shimmering, rising warm gradient above each fan (no particles)."""
-    if a <= 0: return im
-    arr = np.asarray(im.convert("RGB"), np.float32)
-    for (x, y) in pts:
-        x0, x1, y0, y1 = int(x - 170), int(x + 170), int(y - 520), int(y + 40)
-        x0, y0 = max(0, x0), max(0, y0); x1, y1 = min(W, x1), min(H, y1)
-        if x1 <= x0 or y1 <= y0: continue
-        reg = arr[y0:y1, x0:x1]; yy, xx = np.mgrid[y0:y1, x0:x1]
-        off = (np.sin(yy / 9.0 + t * 7.0) * 3.0 * a * np.clip((y - yy) / 400, 0, 1)).astype(int)
-        src = np.clip(xx + off, 0, W - 1); reg = arr[yy, src]
-        wgt = np.exp(-((xx - x) / 150) ** 2) * np.clip((y + 40 - yy) / 560, 0, 1) * 0.28 * a
-        arr[y0:y1, x0:x1] = reg * (1 - wgt[..., None]) + np.array(HOT, np.float32) * wgt[..., None]
-    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).convert("RGBA")
-
-
-def flow(im, pts, t, a, colour=HOT):
-    """Heat carried along the pipes into the tank: soft dots moving along the tracked path."""
-    if a <= 0 or len(pts) < 2: return im
-    lay, d = L(); seg = [math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]; tot = sum(seg)
-    for k in range(14):
-        s = ((k / 14) + t * 0.22) % 1.0 * tot; i = 0
-        while i < len(seg) - 1 and s > seg[i]: s -= seg[i]; i += 1
-        f = s / max(seg[i], 1e-6); x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f; y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f
-        r = 7 * U; d.ellipse([x - r, y - r, x + r, y + r], fill=(*colour, int(220 * a)))
-    lay = lay.filter(ImageFilter.GaussianBlur(3)); return Image.alpha_composite(im, lay)
-
-
-def cool_air(im, p, t, a):
-    """Cool air leaving the four slots: faint blue sheets sliding down and out (a real cassette's throw)."""
-    if a <= 0: return im
-    lay, d = L(); x, y = p
-    for k in range(4):
-        ph = (t * 0.35 + k * 0.25) % 1.0; al = int(70 * a * (1 - ph))
-        for sx in (-1, 1):
-            cx = x + sx * (60 + ph * 260) * U; cy = y + (30 + ph * 330) * U
-            d.ellipse([cx - 120 * U, cy - 26 * U, cx + 120 * U, cy + 26 * U], fill=(*COOL, al))
-    return Image.alpha_composite(im, lay.filter(ImageFilter.GaussianBlur(28)))
+# RETIRED (2026-11-26): 2D post-render flow hacks (`heat_haze`, `flow`, `cool_air`) have been moved to
+# `film/retired/legacy_2d_fx.py` and raise RuntimeError if called in new work.
+# Use `film/lib/lookdev.py` (`add_coanda_airflow`, `pipe_flow_material`, `add_water_stream_and_steam`) instead.
+sys.path.insert(0, os.path.join(REPO, "film", "retired"))
+from legacy_2d_fx import heat_haze, flow, cool_air  # noqa: E402, F401
 
 
 def grade(im, warm):

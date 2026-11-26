@@ -1,8 +1,7 @@
-# Antigravity New Method — AVITOR Cycles Rendering Pack
+# Antigravity New Method — Original Showcase Pack (Merged into Canonical Repo Standard on 2026-11-26)
 
-This folder is a **completely separate, self-contained package** documenting the visual audit, new rendering methodology, proposed regulations, reusable Cycles library, proof-of-concept scenes, standalone renders, comparison boards, and gaming-GPU cloud blueprint created on **2026-11-26**.
-
-**Zero existing repo files, rules, assets, or scenes were modified or deleted.**
+> **Canonical standard lives in [`docs/method/README.md`](../docs/method/README.md).**
+> `lib/new_method.py` has been merged into `assets/standard/_lib/std.py`, `assets/standard/arch_kit/archkit.py`, `film/lib/lookdev.py`, `film/lib/preflight.py`, and `film/tools/light_check.py` (leaving `lib/new_method.py` as a zero-logic compatibility facade so the 8 showcase scenes in `scenes/` and `runners/render_on_mac.sh` keep running cleanly with ONE underlying codebase).
 
 ---
 
@@ -12,7 +11,7 @@ This folder is a **completely separate, self-contained package** documenting the
 | :--- | :--- |
 | [`01_METHODOLOGY.md`](01_METHODOLOGY.md) | Complete visual, material, lighting, physical air/water flow, compositor, and lookdev methodology |
 | [`02_REGULATIONS_AND_MAPPING.md`](02_REGULATIONS_AND_MAPPING.md) | Proposed enforceable rules + 1:1 mapping against your existing `CLAUDE.md`, `QUALITY_STANDARD.md`, `TECHNICALS.md`, and `INSPECTION.md` |
-| [`03_GPU_CLOUD_BLUEPRINT.md`](03_GPU_CLOUD_BLUEPRINT.md) | Consultant guide & cost math for **3:20 @ 1080p60** on **Vast.ai / RunPod RTX 4090 & RTX 5090** GPUs (~6× cheaper than Modal L40S) |
+| [`03_GPU_CLOUD_BLUEPRINT.md`](03_GPU_CLOUD_BLUEPRINT.md) | **Proposal (unverified estimates, NOT a rule):** RTX 4090/5090 cloud cost comparison — Modal remains sole approved cloud |
 | [`../docs/reviews/2026-11-26_method_review.md`](../docs/reviews/2026-11-26_method_review.md) | Full 15-flaw evidence-backed audit of Keynote v2 & Enrich v4 |
 | [`lib/new_method.py`](lib/new_method.py) | Reusable Cycles library: calibrated 2K PBR builder, shadow-transparent glass, IES downlights, Light Portals, linear HDR compositor, clean Poly Haven loader, automated `audit_frame()` |
 | [`lib/fetch_assets.py`](lib/fetch_assets.py) | Reproducible downloader for CC0 Poly Haven 2K PNG maps & `.blend` props + LM-63 `.ies` & gallery canvas generators |

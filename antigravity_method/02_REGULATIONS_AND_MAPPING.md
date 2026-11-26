@@ -1,9 +1,7 @@
-# 02 — Regulations & 1:1 Mapping Against Existing Repo Rules
+# 02 — Historical Proposal: Regulations & Mapping (Superseded 2026-11-26)
 
-This document explicitly records:
-1. **Which of your existing repo regulations we honored** in building our proof-of-concept scenes,
-2. **Which existing repo rules need revision** (and why), and
-3. **Our proposed New Method Regulations** (enforceable in code via `audit_frame()` + `mep.check()` + `new_method.py`).
+> **Merged into repo standards (2026-11-26):** These proposals have now been integrated into `CLAUDE.md`, `docs/QUALITY_STANDARD.md`, `docs/TECHNICALS.md`, `docs/INSPECTION.md`, `assets/standard/README.md`, and the canonical method record in **`docs/method/`**.
+> Note: NM-7 dark-stage exception is now enforced in `film/tools/light_check.py --mode stage`; NM-8 (delivery frame rate) is **NOT** a settled rule and remains an **Open Decision for Dev** in `docs/method/README.md`.
 
 ---
 

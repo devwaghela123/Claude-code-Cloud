@@ -1,10 +1,10 @@
-# 03 — Gaming-GPU Cloud Blueprint (3:20 Film @ 1080p60 for ~\$6.50–\$8.50)
+# 03 — Gaming-GPU Cloud Blueprint (**PROPOSAL / UNVERIFIED ESTIMATES — NOT A RULE**)
 
-Moving Cycles rendering from serverless datacenter GPUs (**Modal `L40S`**) to consumer/gaming GPU rental clouds (**Vast.ai**, **RunPod**, **TensorDock**) cuts cost per frame by **~6×**, making **native 1080p60** in our New Method cheaper than your previous `30→60` Modal workflow.
+> **Status (2026-11-26):** Per `docs/reviews/2026-11-26_analysis_of_antigravity.md` §3 and Dev's no-auto-billing rule, **Modal remains the ONLY approved cloud provider** (ask Dev above US\$2.50/job). All GPU rates and benchmark scores below are **unverified marketplace estimates** — confirm live vendor pricing and get Dev's explicit approval before using any new cloud vendor or billing method. Frame rate (`24 / 30 / native 60 / RIFE`) also remains an Open Decision for Dev in `docs/method/README.md`.
 
 ---
 
-## 1. Benchmark & Cost Comparison (Verified Nov 2026 Rates)
+## 1. Illustrative Benchmark & Cost Estimates (Unverified — Live Quote Required)
 
 | GPU | VRAM | Blender 5.2 OptiX Score | Typical Cloud Rate | Speed vs. L40S | Cost / Frame vs. Modal L40S |
 | :--- | :---: | :---: | :---: | :---: | :---: |

@@ -74,7 +74,7 @@ The message is already right. The craft has to rise to it.
   - orthogonal, long-radius bends;
   - one wall sleeve;
   - never crossing or looping.
-- **Branding:** the AVITOR shows its full-colour wordmark (asset v3) and is readable whenever the machine is the
+- **Branding:** the AVITOR shows its full-colour wordmark (asset v4, Rule 7b, real decals from `assets/standard/avitor/tex/`) and is readable whenever the machine is the
   subject.
 
 ### 4. Make the point visible
@@ -114,79 +114,32 @@ behind type.** Each kind of information has one style (menu with mock-ups and re
 - Exposure and grade checked on a phone screen. Contrast with real blacks, highlights that roll off. Never dull and
   never blown out.
 
-### 5b. Light and colour realism (Dev, 12 Nov): never "bright all the time, everywhere"
-Real places have **light and shadow**: bright where the light comes from, falling off into darker corners. Our
-renders are lit evenly everywhere, which reads as CG. Every set and shot uses a **lightweight, physically based
-lighting model**: one shared preset, nothing heavy.
-- **Motivated first, cinematic on top.**
-  - The base light comes from what's in the scene: sun through windows (with portals), the sky (a CC0 HDRI from
-    Poly Haven), and the practicals you can see (downlights, coves, mirror lights, signage).
-  - **Hidden film lights are allowed and expected,** as a real crew would use them. Shaped area lights for a soft
-    fill on faces of objects, rim / kicker lights to separate the subject (the AVITOR, a cassette, the pipes) from
-    the background, bounce cards, and light linking so a hero object gets its own light without brightening the
-    room.
-  - The rule: every added light must look like it **could** come from a real source (direction, colour, softness),
-    must have falloff, and must never flatten the frame.
-  - Never a big uniform fill. Never emission panels used to light a room.
-- **Contrast ratio:** key to fill about 3:1–4:1 indoors. Shadow lives under counters, behind furniture and in the
-  corners, with pools of light under downlights and gradients across walls. **Never a "cave":** ceilings and upper
-  walls keep bounce light (luma ≥ ~0.08 on a lit interior). Real rooms are lit by bounce off the floor.
-- **Physically correct light (14 Nov):**
-  - diffuse bounces ≥ 4, total ≥ 8 (glossy and transmission included);
-  - Cycles light tree on;
-  - **IES photometric profiles on every downlight / spot** (no perfect circles on walls);
-  - a soft **gobo** (leaf / window-frame shadow) on sun and window light, warm sun 3800–4300 K at 20–30° for day
-    exteriors;
-  - a camera-invisible, floor-tinted bounce fill is allowed where the real bounce is too weak.
-- **Colour temperature as story:** warm practicals (2700–3000 K) against cooler daylight (5000–6500 K) in the same
-  frame. Cool blue for cooling beats, warm for hot water. Colour comes from the light, not only the paint.
-- **Depth and air:** a very light world volume or mist pass (cheap) so distance falls off; depth of field on details.
-- **One grade for the whole film:** AgX view + a shared look (per-film colour-script LUT in the compositor); contrast
-  with real blacks and soft highlight roll-off.
-- **Lightweight:** reuse the Tier 5 rig presets (each ships motivated sources + a small set of named film lights: fill, rim, hero kicker) (`rig_light_interior_day` / `_evening` / `_exterior` / `_studio`),
-  HDRIs at 2–4k, ≤ ~30 lights per set, light linking where needed, adaptive sampling + denoise. No extra render
-  passes.
-- **Checks before a proof is shown** (measured on the frame; recalibrated 14 Nov, because the old median / shadow
-  gate pushed rooms into caves and the colour gate pushed neon paint):
-  - 2nd-percentile luminance under ~10/255 (real blacks somewhere);
-  - under 1% of pixels clipped;
-  - at least one clear light pool and one shadow area in every interior shot;
-  - ceilings and upper walls not crushed (luma ≥ ~0.08 on lit interiors);
-  - colourfulness ≥ 25, from light, grade and materials, **never from paint saturated above 0.35** (rule 5c).
+### 5b. Light and colour realism (Dev, 12 Nov · unified 26 Nov): never "bright all the time, everywhere"
+Real places have **light and shadow**: bright where light enters or pools from real fixtures, falling off into darker corners.
+- **Motivated first, cinematic on top (`film/lib/lookdev.py`):**
+  - Base daylight enters through `std.arch_glass()` (transparent to Shadow & Diffuse rays) guided by Cycles Light Portals (`lookdev.add_window_portal()`), lit by a 2K CC0 HDRI (`lookdev.setup_hdri_world()`).
+  - Practical fixtures use `lookdev.add_recessed_downlight()` with canonical LM-63 IES profiles (`assets/standard/_lib/ies/`, calibrated `IES_STRENGTH = 0.0025`).
+  - **Never** use giant `1.2–2.5 m` invisible ceiling area slabs to flood an interior, and **never** put plain `Transmission = 1.0` glass in windows.
+  - Shaped film lights (key, soft fill, rim/kicker) are allowed only when physically plausible and preserving shadow contrast.
+- **Physically correct light:** `diffuse_bounces >= 6` (min 4), `glossy >= 4`, `transmission >= 8`, `max_bounces = 10`, Cycles Light Tree ON, OIDN `RGB_ALBEDO_NORMAL` Accurate (`lookdev.setup_cycles()`).
+- **Colour temperature as story:** warm practicals (`2700–3000 K`) against cooler blue-hour/daylight (`5500–7500 K`).
+- **Enforced checks (`film/tools/light_check.py`, blocks GPU/delivery on FAIL):**
+  - `interior`: `p2 < 12/255`, `clipped < 1.0%`, `crushed < 8.0%`, `colourfulness >= 25`, `ceiling_luma >= 0.08`, `shadow >= 12%`.
+  - `exterior`: `p2 < 16/255`, `clipped < 1.0%`, `crushed < 8.0%`, `colourfulness >= 25`, `shadow >= 12%`.
+  - `stage` (dark cyclorama exception): `p2 < 10/255`, `clipped < 1.0%`, subject ROI (`L > 0.04`) `>= 8%` area & `p95 >= 140`.
+  - Temporal stability (`--boiling`): `< 0.30` grey levels on static frames.
 
-  A frame that fails is relit, not shipped.
+### 5c. Calibrated PBR & no solid colours (Dev, 13 Nov · unified 26 Nov)
+- **One material builder (`std.pbr_mat()`):** prefers 2K PNG/EXR maps, auto-normalizes dark 1K diffuse maps via `target_albedo` into physically plausible linear albedo **`0.03–0.80`** (real white plaster `0.68–0.74`; never multiply dark 1K photos by dark tints), maps real metric UVs (`std.rbox()` / `archkit.box()`), stretches roughness via `MapRange`, adds dual-scale anti-tiling macro variation + 2-sample local crevice AO.
+- **Painted walls:** HSV saturation ≤ 0.35; brand colours react to light as satin materials (`Coat Weight ~ 0.2`), never flat fills.
+- **No naked 90° junctions:** skirting boards (~100 mm), recessed ~25 mm ceiling shadow gaps, stone plinths, parapet coping overhangs.
+- **Physical air & water (`film/lib/lookdev.py`):** cool air = `add_coanda_airflow()` (never arrows, tubes, or 2D ovals); pipe water = `pipe_flow_material()` on `film/lib/mep.py` runs (never 2D dots or standalone neon pipes); taps/showers = `add_water_stream_and_steam()` (`IOR 1.333` + backlit steam). See `docs/method/RETIRED_PATTERNS.md`.
 
-### 5c. No solid colours (Dev, 13 Nov)
-- **No large area of one flat colour.** Every surface carries real texture and variation:
-  - painted walls with roller texture, tone shifts and soft dirt;
-  - floors with grain or veining and varied reflections;
-  - metal with micro-roughness and edge wear.
-- **Brand colours appear as materials** that react to light, never as flat fills. Light makes gradients across every
-  wall.
-- **Graphics:** no flat colour panels behind type; chapter cards use a gradient or a blurred frame.
-- **Physically plausible albedo (14 Nov):**
-  - base colour (linear) between ~0.03 and ~0.80: real white paint, ceramic and powder coat are 0.70–0.80, never
-    0.9–1.0, which washes out bevels and self-shadowing;
-  - painted walls: HSV saturation ≤ 0.35, value ≤ 0.65;
-  - accent and brand walls (Enrich green) get depth from a satin coat (coat weight ~0.2, coat roughness ~0.25), not
-    from saturation;
-  - `std.M()` clamps base colour to this range.
-- **No naked 90° junctions (14 Nov):**
-  - walls meet floors with a skirting board (~100 × 12 mm);
-  - false ceilings get a ~25 mm recessed shadow gap;
-  - exterior plinths sit in a gravel strip or a paving joint;
-  - parapets carry a coping overhang.
-
-  The room builder does this automatically.
-- **Check:** no area > ~5% of the frame with a pixel spread under ~2 grey levels.
-
-### 5d. Optical finish (14 Nov): a lens and a sensor, not raw CG pixels
-- Compositor:
-  - AgX with the "Medium High Contrast" look (a gentle S-curve allowed);
-  - **Glare / Fog Glow** at a low mix (~0.05) so practicals and bright speculars bloom softly.
-- **Light film grain** in the encode (`ffmpeg -vf noise=alls=2:allf=t+u`, tune 2–3). It hides banding and denoiser
-  wax.
-- Don't mix the raw noisy pass back in (that reintroduces the boiling we removed).
+### 5d. Optical finish (14 Nov · unified 26 Nov): a lens and a sensor, not raw CG pixels
+- **Linear HDR Compositor (`lookdev.setup_compositor()`, runs BEFORE AgX):**
+  - AgX `"AgX - Medium High Contrast"` look;
+  - `FOG_GLOW` Glare (`threshold = 1.35`, `mix = -0.88` = 6% optical bloom) + subtle lens distortion (`-0.002`), chromatic dispersion (`0.0012`), and soft vignette (`0.12`).
+- **Light film grain** in the final encode (`ffmpeg -vf noise=alls=2:allf=t+u`, tune 2–3). Never mix the raw noisy pass back in.
 
 ### 6. Pace, voice and sound (not an airline safety video)
 - Rhythm: cut on the beat of the voice. Hold a shot only as long as the idea needs (≈ 2–4 s). Energy rises into the
@@ -198,35 +151,26 @@ lighting model**: one shared preset, nothing heavy.
 
 ### 7. Standard assets (one source of truth)
 - Every recurring object comes from `assets/standard/`, never rebuilt per film. The AVITOR, tank, indoor units,
-  regular-way kit, pipes and phone are each built once, checked, approved by Dev, then frozen. Changes bump the
-  version.
-- Each asset has a spec sheet (real dimensions, source, triangle count, materials) and a studio proof render.
+  regular-way kit, pipes and phone are each built once, checked via **per-variant HDRI + 1:1 close-up crop proof** (`std.proof()`), approved by Dev, then frozen. Changes bump the version.
+- Each asset has a spec sheet (real dimensions, source, triangle count, materials) and per-variant studio proofs.
 
-### 7b. The AVITOR source of truth (Dev, 13 Nov)
+### 7b. The AVITOR source of truth (Dev, 13 Nov · updated 25–26 Nov)
 - **Every AVITOR in every future render comes from `assets/standard/avitor` v4**, and only from there:
-  - `avitor.blend` (all variants), built by `assets/standard/avitor/build.py`;
+  - `avitor.blend` (all variants), built by `assets/standard/avitor/build.py` using real PNG decals from `assets/standard/avitor/tex/`;
   - `avitor_5tr_closed.glb` / `avitor_5tr_open.glb` for Remotion / three.js.
 - **What v4 is:** built to Jivo's deck renders (`materials/03_deck_images/image-11-1.jpg`, `image-4-1.jpg`):
   - black domed wire fan guard with spokes, the fan visible behind it;
-  - colour delta logo top right;
-  - full-colour wordmark on the lower door;
+  - colour delta logo top right + full-colour wordmark on the lower door;
   - intake vents, electrical box + conduit, threaded pipe connections on the side.
 - **Never:**
   - model, rebuild, scale or restyle the AVITOR inside a film or set script;
-  - use the old builds (`film/lib/avitor.py`, `film/models05/build_avitor.py`, the Film 05 v2 / v3 builders, the AI
-    scan `materials/05_3d_model/*.glb`, Remotion `gear*.ts` units) for any new render;
-  - fake other sizes by scaling a body.
+  - use legacy builds (`film/lib/avitor.py`, `film/models05/build_avitor.py`, AI scans, `asm_avitor_bank`);
+  - fake other sizes by scaling a body, or place AVITOR bare beside a house wall (sited inside its own dedicated paved court with walls & louvred gate in every home shot, Dev 26 Nov).
+- **One body, 1:1 (Dev, 25 Nov):** every shot uses `STD_avitor__5tr_closed` (or `STD_avitor__5tr_open` for cutaways) at scale `1.0`, whatever tonnage the story names; sizes are named in type only ("Seven models, 3 to 20 TR").
+- **Enforced in code:** `film/lib/preflight.py:check_avitor_rule7b()` fails any violating shot before render.
 
-  **One body, 1:1 (Dev, 25 Nov):** every shot uses the original `avitor_5tr_closed` body at its true shape and size,
-  whatever tonnage the story is about. Never swap in the 3 / 8 TR variants, never resize for tonnage; sizes are
-  named in type only ("Seven models, 3 to 20 TR").
-- **Changes go into the asset only** (`build.py` → rebuild → proof → Dev's OK), then every film picks them up. Record
-  the version in its `SPEC.md`.
-- **Inspection fails any shot** whose AVITOR isn't the v4 asset.
-
-### 8. Process
-Research → floor plan and shot list with references → inspection (`docs/INSPECTION.md`, now including §1–6) → proof
-frames at final quality → Dev greenlight → render → watch end to end on a phone → fix → deliver.
+### 8. Process (updated 26 Nov — see `docs/method/NEW_WAYS.md`)
+Research & reference photos → floor plan & shot script → inspection (`docs/INSPECTION.md`) → **golden lookdev room** (`archkit` + `std` + `lookdev`) → cheap `480×270` check stills (`preflight.py` + `light_check.py`) → **independent review (Builder ≠ Reviewer) at 1080p with 1:1 crops** → Dev greenlight → GPU blocks → watch end to end on a phone → fix → deliver.
 "Best possible version of pro", not "best possible basic version".
 
 ## AVITOR design corrections (12 Nov) — superseded by rule 7b (13 Nov)
@@ -356,4 +300,4 @@ Inspection fails a shot that repeats one of these. Evidence: `docs/films/img/v3_
   - Don't tell comparisons with split-screen cards, or put numbers over a blurred background.
   - Don't use floating boxes (rule 4b).
 - **Line-up:**
-  - Don't fake model sizes by scaling a body. Show only measured bodies (3, 5, 8 TR) and name the rest.
+  - Don't fake model sizes by scaling a body or showing 3/8 TR variants. Per Rule 7b (25 Nov), show only the one 1:1 `avitor_5tr_closed` body and name all seven models (3–20 TR) in type only (`preflight.check_avitor_rule7b()`).

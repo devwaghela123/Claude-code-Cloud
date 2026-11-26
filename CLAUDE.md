@@ -40,26 +40,26 @@
 - Building, checking and rendering: **`docs/TECHNICALS.md`** (preflight before any Modal job).
 - Sizing, piping and hot-water maths: **`docs/CALCULATIONS.md`** (8.75 TR per 1,000 sq ft, 120–140% diversity, block load).
 
-## Regulations (Dev, 13 Nov): read `docs/QUALITY_STANDARD.md` before any film work
-- Hook in the first 10 s.
-- Camera discipline (3b): no macro crops or zooms, subject whole, 24–50 mm, physical depth of field
-  (f/5.6 wide, f/4 product, focus on the subject), camera level + lens shift, no shimmer.
-- Information without boxes (4b).
-- Light (5b): motivated light + shaped film lights, real shadow.
-- No solid colours (5c): albedo 0.03–0.80, walls saturation ≤ 0.35, skirting / shadow gaps. Light (5b): IES,
-  gobos, ≥ 4 diffuse bounces, no caves. Optical finish (5d): glare + light grain.
-- One AVITOR per site, sized by `docs/CALCULATIONS.md`; four pipes in one clean bundle.
-- **AVITOR source of truth:** only `assets/standard/avitor` v4 (`avitor.blend`, `avitor_5tr_closed.glb`,
-  `avitor_5tr_open.glb`). Never rebuild or restyle the machine in a film script, and never use old builds (rule 7b).
-- Current plan: `docs/films/05_enrich_v4_PLAN.md`.
-
+## Regulations (Dev, 13 Nov · unified New-Method standard, 26 Nov)
+Read **`docs/QUALITY_STANDARD.md`**, **`docs/TECHNICALS.md`**, and **`docs/method/README.md`** before any film work.
+- **One canonical code stack (never build a parallel library):**
+  - Materials, metric UVs, daylight-passing `arch_glass()`, Poly Haven loader, per-variant HDRI + 1:1 crop proofs → `assets/standard/_lib/std.py`.
+  - Real-geometry buildings → `assets/standard/arch_kit/archkit.py` (never box massing).
+  - Cycles AgX, linear HDR compositor, window portals, IES practicals (`assets/standard/_lib/ies/`), physical Coandă air & `mep.py` directional pipe / `IOR 1.333` water flow → `film/lib/lookdev.py`.
+  - Enforced pre-render gate → `film/lib/preflight.py` (coplanar faces, room enclosure, subject unblocked, grounding, Rule 7b, `mep.check() == 0`).
+  - Enforced post-render frame audit → `film/tools/light_check.py` (with `--mode stage` dark-stage exception and `--boiling`).
+- **Retired patterns (banned in code, see `docs/method/RETIRED_PATTERNS.md`):** dark 1K tinting, UV-less boxes, opaque window glass, giant invisible ceiling area slabs, 2D post flow (`heat_haze`, `flow`, `cool_air` in `film/retired/`), neon FX assets (`assets/standard/_retired/`), and ffmpeg `minterpolate`.
+- **Visual & craft bar:** hook in first 10 s; camera discipline 3b (24–50 mm, level + `shift_y`, physical DoF f/4–5.6); info without boxes (4b); motivated HDRI + IES practicals + warm/cool contrast (5b); calibrated PBR albedo `0.03–0.80` linear (5c); linear HDR Glare + light grain (5d); Builder ≠ Reviewer at 1080p before GPU.
+- **One AVITOR per site**, sized by `docs/CALCULATIONS.md`, placed in its own dedicated paved court with walls & louvred gate in every home shot (Dev, 26 Nov); four pipes in one clean bundle via `film/lib/mep.py`.
+- **AVITOR source of truth:** only `assets/standard/avitor` v4 (`avitor.blend`, `avitor_5tr_closed.glb`, `avitor_5tr_open.glb`) with real decals from `assets/standard/avitor/tex/`. Never rebuild, resize, or restyle the machine in a film script, and never use old builds (rule 7b).
+- **Keynote v2:** keeps the original keynote script word for word (Dev, 26 Nov); open decisions listed in `docs/method/README.md`.
 - **Every film is rendered fresh (Dev, 13 Nov):** never reuse clips or frames from earlier renders in a new film. Test frames are for measuring only.
 
 ## Memory: GitHub first
 - Everything that matters goes into the repo, then gets pushed: decisions, rules Dev sets, research findings, plans,
   scripts, and every finished file. Concise, no fluff, no raw jargon dumps.
-- Where it goes: rules → this file or `docs/TASTE.md`; decisions → `docs/DECISIONS.md` (dated, one line each);
-  research → `docs/research/<date>_<topic>.md` with sources; film plans → `docs/films/`; status → `HANDOFF.md`.
+- Where it goes: rules → this file, `docs/QUALITY_STANDARD.md`, `docs/TECHNICALS.md`, `docs/TASTE.md`; method & proofs → `docs/method/`; decisions → `docs/DECISIONS.md` (dated, one line each);
+  research → `docs/research/<date>_<topic>.md` with sources; film plans → `docs/films/`; status → `00_LATEST_CONTEXT.md` & `HANDOFF.md`.
 
 ## Notifications
 - Never send push notifications or "needs your review / done" alerts. Dev is always in the chat. Files go in the reply

@@ -1,11 +1,11 @@
-> **Newest (27 Nov): context transfer for any new agent: `docs/handoff/2026-11-27_CONTEXT_TRANSFER_keynote_v2_new_method.md`**
-> (Keynote v2 + Antigravity's new render method, every screenshot, corrected costs, open decisions). Antigravity's
-> integration pass (`antigravity/new-method-standard`) is in flight; don't duplicate it.
+> **Newest (26–27 Nov, branch `antigravity/new-method-standard`): New Method integration COMPLETE — now the ONE repo standard.**
+> Start with **`docs/method/README.md`** (`NEW_WAYS.md`, `RETIRED_PATTERNS.md`, `DONT.md`, `proofs/INDEX.md`) and the context transfer **`docs/handoff/2026-11-27_CONTEXT_TRANSFER_keynote_v2_new_method.md`**.
+> One unified code stack replaces all legacy material/lighting/flow paths: `assets/standard/_lib/std.py` (calibrated PBR `0.03–0.80`, metric UVs, `arch_glass()`, per-variant HDRI + 1:1 crop proofs), `assets/standard/arch_kit/archkit.py`, `film/lib/lookdev.py` (Cycles AgX, linear HDR compositor, canonical IES practicals, physical Coandă air & `mep.py`/refractive water), `film/lib/preflight.py`, and `film/tools/light_check.py` (with `--mode stage` dark-stage exception & `--boiling`).
+> Legacy 2D flow hacks (`heat_haze`, `flow`, `cool_air`) moved to `film/retired/legacy_2d_fx.py`; neon FX assets (`fx_airflow`, `fx_waterflow`, `flow_ribbons`) moved to `assets/standard/_retired/`.
+> **New workflow loop:** reference photos → golden lookdev room → cheap `480×270` check + `preflight.py` + `light_check.py` → independent reviewer (**Builder ≠ Reviewer**) at 1080p with 1:1 crops → GPU.
+> **Open decisions for Dev** (listed in `docs/method/README.md`): delivery frame rate (`24/30/60/RIFE`), GPU cloud vendor/billing (Modal stays sole approved cloud), BlenderKit/Sketchfab soft goods, paid audio, and the 2 verbatim keynote script conflict lines (`"six models"`, `"comprehensive"`).
 
-> **Newest (26 Nov): Keynote v2 redesign.** Start with `docs/films/keynote_v2_pack/00_README.md` (goal, recipe, status,
-> decisions for Dev) and `docs/films/06_keynote_v2_REDESIGN.md`. New rules: the AVITOR is always the one original body
-> 1:1 (`avitor_5tr_closed`); buildings come from `assets/standard/arch_kit` (never boxes); the keynote's original
-> script is kept word for word; the AVITOR sits in its own court. Zip: `deliver/AVITOR_keynote_v2_pack.zip`.
+> **26 Nov earlier: Keynote v2 redesign.** See `00_START_HERE/00_README.md` and `docs/films/06_keynote_v2_REDESIGN.md`. Standing rules: AVITOR is always the one original body 1:1 (`avitor_5tr_closed`, real decals in `assets/standard/avitor/tex/`); buildings come from `arch_kit` (never boxes); Keynote v2 keeps the original script verbatim; AVITOR sits in its own dedicated court.
 
 # LATEST CONTEXT (read this first)
 

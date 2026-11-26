@@ -1,8 +1,6 @@
-# Inspection: the ruthless pass before anything renders (Dev, 3 Nov 2026)
+# Inspection: the ruthless pass before anything renders (Dev, 3 Nov 2026 · updated 26 Nov)
 
-Every film goes **shot script → inspection → fixes → Dev's greenlight → render**, and the first proof frames get the
-visual passes again. The inspector is paid per real finding, so they hunt; but they work fast: one line per finding,
-no essays, no re-checking what's already sourced.
+Every film goes **shot script + reference photos → inspection → golden lookdev + preflight → independent visual review (Builder ≠ Reviewer) → Dev's greenlight → GPU render**. The inspector is paid per real finding, so they hunt; one line per finding, no essays, no re-checking what's already sourced.
 
 ## What gets checked, in this order
 1. **Facts.** Every claim gets a source tag from the facts register (below): voice-over, on-screen text, numbers,
@@ -18,9 +16,14 @@ no essays, no re-checking what's already sourced.
 5. **Readability** (lessons in `docs/TASTE.md`): one new idea at a time, held ≥ 3 s; on-screen text held ≥ 1.5 s
    + 0.3 s per word; the subject of a comparison fills ≥ ~8% of frame height (a 10-pixel AC unit doesn't exist); type
    on calm background; counters and clocks slow enough to read.
-6. **Taste** (`docs/TASTE.md`): no humans, Apple-calm, realistic Indian buildings, machine accurate and big, no
-   explaining the technology, no servicing schedules (ease of repair is allowed).
-7. **Make-ability and cost:** buildable with our pipeline (`docs/RENDERS.md`); GPU estimate against the US$2.50 rule.
+6. **Taste** (`docs/TASTE.md` & `docs/method/DONT.md`): no humans, Apple-calm, realistic Indian buildings, machine
+   accurate 1:1 (Rule 7b) inside its own court in every home shot, no explaining the technology, no servicing schedules.
+7. **Make-ability and cost:** buildable with the single canonical pipeline (`docs/TECHNICALS.md`); GPU estimate against
+   the US\$2.50 rule (Modal only unless Dev approves a new vendor).
+8. **Code gates & independent visual review (26 Nov):**
+   - `film/lib/preflight.py` passes with `0 issues` (coplanar faces, enclosure, sightline, grounding, Rule 7b, `mep.check()`).
+   - `film/tools/light_check.py` passes (using `--mode stage` only on dark cycloramas; `--boiling < 0.30` on static shots).
+   - **Builder ≠ Reviewer:** lookdev stills at `1920×1080` + 1:1 crops are judged by a separate reviewer against each shot's reference photo and `docs/method/DONT.md`.
 
 ## Output
 An inspection log in the film's shot script: `# · shot · finding · type · severity · fix`.

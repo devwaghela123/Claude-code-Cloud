@@ -83,7 +83,7 @@ def build_pendant_lamp(coll, name, ceil_loc, drop_len, mat_brass, temp_k=2650.0,
         b.inputs["Base Color"].default_value = (1.0, 0.90, 0.74, 1.0)
         b.inputs["Roughness"].default_value = 0.25
         b.inputs["Emission Color"].default_value = (1.0, 0.78, 0.48, 1.0)
-        b.inputs["Emission Strength"].default_value = 8.5
+        b.inputs["Emission Strength"].default_value = 4.2
     me_g.materials.append(gmat)
     o_g = bpy.data.objects.new(f"{name}_Globe", me_g)
     o_g.location = (cx, cy, globe_z)

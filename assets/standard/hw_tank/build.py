@@ -144,7 +144,9 @@ def decal(name, img, w, h, parent, R, az, v0, w0=0.0004):
         for l in f.loops: l[uv].uv = (l.vert.co.x / w + 0.5, l.vert.co.y / h + 0.5)
     mat = bpy.data.materials.get("wordmark_decal")
     if mat is None:
-        mat = bpy.data.materials.new("wordmark_decal"); nt = mat.node_tree
+        mat = bpy.data.materials.new("wordmark_decal")
+        mat.use_nodes = True
+        nt = mat.node_tree
         b = nt.nodes["Principled BSDF"]; t = nt.nodes.new("ShaderNodeTexImage")
         t.image = bpy.data.images.load(img, check_existing=True); t.interpolation = "Cubic"
         nt.links.new(t.outputs["Color"], b.inputs["Base Color"]); nt.links.new(t.outputs["Alpha"], b.inputs["Alpha"])

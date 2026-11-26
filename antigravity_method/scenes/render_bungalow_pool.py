@@ -345,14 +345,23 @@ def build_scene(mode="final", dry_run=False):
     nm.make_box("Roof_Slab", (12.0, 6.6, 0.36), (-0.4, 2.35, 6.90), mat=mat_concrete, bevel_w=0.008, coll=coll)
     nm.make_box("Roof_TeakSoffit", (11.5, 2.4, 0.04), (-0.4, 0.25, 6.71), mat=mat_teak, bevel_w=0.004, coll=coll)
 
-    # Side Utility Alcove on Right (X = 4.4..6.2) housing exact 1:1 AVITOR v4 neatly screened with teak!
-    nm.make_box("Util_Plinth", (1.35, 0.80, 0.08), (5.25, 1.35, 0.04), mat=mat_concrete, bevel_w=0.006, coll=coll)
-    nm.make_box("Util_BackWall", (2.4, 0.24, 2.45), (5.45, 2.35, 1.225), mat=mat_stucco, bevel_w=0.008, coll=coll)
+    # Dedicated Enclosed AVITOR Court on Right (Dev, 26 Nov: walls, coping, teak louvre screen + open gate!)
+    nm.make_box("Util_Court_Floor", (2.6, 2.8, 0.04), (5.55, 1.35, 0.02), mat=mat_deck, bevel_w=0.004, coll=coll)
+    nm.make_box("Util_Plinth", (1.35, 0.80, 0.08), (5.30, 1.45, 0.08), mat=mat_concrete, bevel_w=0.006, coll=coll)
+    nm.make_box("Util_BackWall", (2.6, 0.24, 2.35), (5.55, 2.65, 1.175), mat=mat_stucco, bevel_w=0.008, coll=coll)
+    nm.make_box("Util_SideWall_E", (0.24, 2.8, 2.35), (6.75, 1.35, 1.175), mat=mat_stucco, bevel_w=0.008, coll=coll)
+    nm.make_box("Util_Coping_N", (2.7, 0.30, 0.05), (5.55, 2.65, 2.375), mat=mat_concrete, bevel_w=0.004, coll=coll)
+    nm.make_box("Util_Coping_E", (0.30, 2.9, 0.05), (6.75, 1.35, 2.375), mat=mat_concrete, bevel_w=0.004, coll=coll)
+    # Teak louver screen framing the front of the AVITOR court (leaving open gate sightline to AVITOR!)
+    nm.make_box("Util_ScreenHead", (2.4, 0.08, 0.08), (5.55, 0.05, 2.30), mat=mat_bronze, bevel_w=0.003, coll=coll)
+    for k in range(6):
+        nm.make_box(f"Util_Louver_{k}", (0.04, 0.09, 2.22), (6.05 + k * 0.12, 0.05, 1.13),
+                    rot=(0, 0, math.radians(22)), mat=mat_teak, bevel_w=0.003, coll=coll)
     av_mod = load_module("avitor_build", os.path.join(REPO, "assets/standard/avitor/build.py"))
     av_mats = av_mod.mats()
     av_root, _ = av_mod.build_unit(5, "closed", 0.0, av_mats)
-    av_root.location = (5.25, 1.35, 0.08)
-    av_root.rotation_euler = (0.0, 0.0, math.radians(-12.0))
+    av_root.location = (5.30, 1.45, 0.12)
+    av_root.rotation_euler = (0.0, 0.0, math.radians(-8.0))
 
     # Compound garden perimeter wall far back/sides
     nm.make_box("Comp_Wall_R", (0.24, 14.0, 2.15), (7.6, -0.2, 1.075), mat=mat_stucco, bevel_w=0.008, coll=coll)
