@@ -16,8 +16,10 @@ us a concrete, ranked plan we can execute ourselves. Judge from what already exi
 the finished films and stills (extracting and cropping frames from existing videos to look closely is fine).
 
 ## Where everything is
-- Repo: https://github.com/devwaghela123/Claude-code-Cloud — branch `claude/gallant-mccarthy-u715j8` (work on your own
-  branch off it; never push to `main`). Dev's local copy: `/Users/devwaghela/JIVO DESK/Claude-code-Cloud`.
+- Repo: https://github.com/devwaghela123/Claude-code-Cloud. Clone **only** the review branch `claude/review-pack`
+  (about 300 MB; the full repo is ~8 GB): `git clone --depth 1 --single-branch --branch claude/review-pack
+  https://github.com/devwaghela123/Claude-code-Cloud.git avitor-review`. It holds every file this review needs at the same
+  paths as the main working branch `claude/gallant-mccarthy-u715j8`. Dev's local copy: `/Users/devwaghela/JIVO DESK/Claude-code-Cloud`.
 - Start with `docs/films/keynote_v2_pack/00_README.md` (goal, recipe, status), then the rules: `CLAUDE.md`,
   `docs/QUALITY_STANDARD.md`, `docs/TECHNICALS.md`, `docs/INSPECTION.md`, `docs/DECISIONS.md`, and the last rules
   review `docs/reviews/2026-11-25_regulations_vs_enrich_v4.md`.
@@ -98,5 +100,5 @@ the finished films and stills (extracting and cropping frames from existing vide
 - Measure, crop and compare; never say "improve lighting" without the exact change, where it goes, and how we'd test it.
 - Don't recommend upscaling to 4K, AI-generated video, or restyling the AVITOR.
 - Commit only your report (and decision lines in `docs/DECISIONS.md` if any) to your own branch off
-  `claude/gallant-mccarthy-u715j8`; never push to `main`.
+  `claude/review-pack`; never push to `main`.
 - Never send Dev push notifications; deliver the report in the chat.
