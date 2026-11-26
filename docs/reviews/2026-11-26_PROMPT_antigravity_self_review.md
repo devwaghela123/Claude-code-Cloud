@@ -1,4 +1,4 @@
-# Prompt for Antigravity: a ruthless review of how we make AVITOR films, then fix the look
+# Prompt for Antigravity: a ruthless review of how we make AVITOR films, and how to take it to the next level
 
 ## Dev's brief
 You are working in a repo where we do our whole Blender rendering pipeline, all of it done by Claude Code: the assets,
@@ -9,10 +9,11 @@ especially where we show **cool air flowing and hot water flowing**: those parts
 and I don't want that. The **lighting and textures look off — like a 2017 Android game — especially in interiors**.
 
 ## The real goal
-Not a longer list of problems. **Find the root causes of "good, not great", prove the fixes on test renders, and
-change the pipeline so every future film gets them by default.** The test of success is simple: a still from our
-interior, put next to a photo of a real premium Mumbai interior, should not give itself away; and a viewer should
-*understand* cool air and hot water moving without anything looking like a game effect.
+You are the **reviewer and advisor, not the maker.** Do not render, generate or edit any video or images, and do not
+rebuild our scenes. Your job: **find the flaws in our methods and tell us exactly how to take this to the next level.**
+Find the root causes of "good, not great" (in the process that produces the frames, not just in the frames), and give
+us a concrete, ranked plan we can execute ourselves. Judge from what already exists: the code, the rules, the assets,
+the finished films and stills (extracting and cropping frames from existing videos to look closely is fine).
 
 ## Where everything is
 - Repo: https://github.com/devwaghela123/Claude-code-Cloud — branch `claude/gallant-mccarthy-u715j8` (work on your own
@@ -36,7 +37,7 @@ interior, put next to a photo of a real premium Mumbai interior, should not give
     `fx_thermal` (false-colour FLIR shader); `film/lib/mep.py` already writes per-pixel AOVs for pipes
     (`pu` distance along the network, `pk` hot/cold, `pd` supply/return) that nobody uses well yet.
 
-## Hard constraints (do not break; flag if you think one is wrong)
+## Our hard constraints (your recommendations must respect them; flag any you think is wrong)
 - 1080p delivery. Modal GPU spend: ask Dev above US$2.50 per job (`CLAUDE.md`); local CPU tests are free.
 - The AVITOR is only the v4 asset, the one body `avitor_5tr_closed`, 1:1, never restyled or resized (rule 7b).
 - Pipes only through `film/lib/mep.py`; its check must pass.
@@ -45,55 +46,57 @@ interior, put next to a photo of a real premium Mumbai interior, should not give
 - Product facts (warranty wording, R134a, "up to 40%") exactly as in `CLAUDE.md`.
 
 ## What to do, in order
-1. **Audit (evidence, not opinion).** For each flaw: what, where (file / frame / time), why it happens (root cause),
-   how you know (a measurement or a crop), cost to fix. Cover four layers:
+1. **Audit (evidence, not opinion).** For each flaw: what, where (file / frame / time), why it happens (the root cause
+   in our method or code), how you know (a measurement, a crop of an existing frame, a line of code), and the cost to
+   fix. Cover four layers:
    - **Look:** materials and textures (map resolution vs. on-screen size, box projection and repetition, roughness /
      specular variation, bevels and edge highlights, fabric sheen, wear), lighting (motivated sources, daylight in
      interiors, light ratios, exposure, colour temperature, contact shadows, bounce), camera and optics (DoF, lens
      character, motion blur), grade and finish, sound.
-   - **Flow visualisation:** air and water — what reads as a game effect and why.
+   - **Flow visualisation:** air and water — what reads as a game effect, and why.
    - **Method:** how scenes are built (references or not, lookdev before shots or not, who checks), how assets are made
-     and approved, test protocol, the rules themselves (sprawl, contradictions, rules that aren't enforced in code).
-   - **Pipeline:** samples, denoising, 30 → 60 fps interpolation, Modal job flow, edit, voice and sound.
+     and approved, how we test, the rules themselves (sprawl, contradictions, rules not enforced in code).
+   - **Pipeline:** samples, denoising, 30 → 60 fps interpolation, the Modal job flow, edit, voice and sound.
    Our own suspicions to confirm or reject (not proven): 1K CC0 maps box-projected at arbitrary scales (mottled
    ceilings, smeared walls); colour maps multiplied by a tint (kills the photo's variation); many library assets are
    primitive (blocky sofas, cartoon trees) and lack bevels or UVs; interiors lit by invisible area lights with no real
    window daylight; 24–48 spp + denoiser wax; no lookdev scene or reference photo per room; the same agent that builds
    a scene also judges it; proofs at 640 px / low samples hide problems.
-2. **Benchmark against the real thing.** Pick 3–5 reference photos of premium Mumbai interiors and 2–3 frames from top
-   HVAC / product films (Daikin, Mitsubishi Electric, Dyson, Apple-level product work). Use them only for comparison,
-   not in the film. Say concretely what they do that we don't (texture detail at that distance, light falloff,
-   bounce colour, edge highlights, imperfection, depth).
-3. **Find the best way to show air and water flow.** Weigh at least four approaches per element, then **test**, don't
-   guess. Candidates to consider (you may find better ones):
+2. **Benchmark against the real thing.** Compare our stills with how premium Mumbai interiors look in real photos and
+   with top HVAC / product films (Daikin, Mitsubishi Electric, Dyson, Apple-level product work). Say concretely what
+   they do that we don't (texture detail at that distance, light falloff, bounce colour, edge highlights,
+   imperfection, depth, pacing). Cite your sources; don't invent what a studio does.
+3. **How should air and water flow be shown?** Weigh at least four approaches for each and recommend one, with the
+   reasons, the expected look, the cost and risk at 1080p in Blender Cycles, and **how we should test it** (the test
+   shot, what to measure, what "good" looks like). Candidates to weigh (you may find better ones):
    - **air:** scene-lit micro-particles (dust motes) moving along a precomputed flow field, motion-blurred, visible
-     only where a light beam crosses them (the way air looks in sunlight); a low-resolution smoke / volume simulation
-     from the cassette; refractive shimmer driven by motion vectors in the compositor; a thermal-camera grade pass on
-     a temperature attribute; restrained comp graphics (one tracked line, not ribbons);
+     only where a light beam crosses them; a low-resolution smoke / volume simulation from the cassette; refractive
+     shimmer driven by motion vectors in the compositor; a thermal-camera grade pass on a temperature attribute;
+     restrained comp graphics;
    - **water:** cut-away pipe sections with a real liquid shader and moving bubbles; the existing `pu` / `pk` / `pd`
-     AOVs graded into slow, physical-looking pulses; a small real liquid simulation for the tap / shower with a steam
-     volume; a thermal pass on the tank and pipes.
-   For each: one 3–4 s 1080p test on the same shot, render time and cost per frame (local CPU or ≤ $2.50 on Modal),
-   and a side-by-side. Recommend one system for air and one for water, with the reasons.
-4. **Fix the interior look on one golden room.** Use the Keynote v2 living room (`concepts.py living`) as the test
-   scene. Change one thing at a time and show before / after for each: texture resolution, mapping and scale; material
+     AOVs graded into slow, physical-looking pulses; a small liquid simulation for the tap / shower with steam; a
+     thermal pass on the tank and pipes.
+4. **How should the interior look be fixed?** For our living room (`film/keynote_v2/concepts.py living`, stills in
+   `docs/films/img/keynote_v2/`), list the changes in order of impact: texture resolution, mapping and scale; material
    variation and imperfection; bevels; real daylight through the windows (portals, an exterior plate) plus motivated
-   practicals; exposure and light ratios; samples, path guiding (check if your Cycles version and device support it)
-   and denoiser settings; grade. Keep within 1080p and a cost per frame you state.
-5. **Change the pipeline.** Implement the winners as defaults in code (`std.py` materials, the kit, light rigs, a
-   lookdev scene + checks), not just in one scene. Update the rules: replace lines, don't stack new ones on old ones.
-   Bring `film/tools/light_check.py` and `std.M()` in line with `QUALITY_STANDARD.md`.
-6. **Report.**
-   - the top 15 flaws ranked by impact, each with root cause, evidence and the fix;
-   - the test boards;
-   - what changed in the repo (files, defaults, rules);
-   - cost per frame before and after;
-   - what you could not fix and why.
+   practicals; exposure and light ratios; samples, path guiding (check what our Cycles version and device support) and
+   denoiser settings; grade. Give the exact settings or code-level change for each, and the test that would prove it.
+5. **How should the method change?** What a top studio's pipeline has that ours doesn't (references and lookdev before
+   shots, an independent reviewer, golden test scenes, versioned asset approval, colour management, review at final
+   quality), and which of these give the most for our setup (AI agents building everything in code, 1080p, a small
+   GPU budget). Point to the files and rules that should change, and propose the replacement rule text.
+6. **Report** (`docs/reviews/<date>_method_review.md`, pushed to your branch):
+   - the top 15 flaws ranked by impact, each with root cause, evidence and the recommended fix;
+   - the recommendations for air, water and the interior look, each with its test plan;
+   - the method changes and the exact rule / file changes;
+   - a "next level" roadmap: first 3 things to do this week, then the rest;
+   - what you are unsure about.
 
 ## How to work
-- Measure, crop and compare; never say "improve lighting" without the exact change and a frame that proves it.
-- Don't upscale to 4K, don't swap in AI-generated video, don't add assets for the sake of it, don't restyle the AVITOR.
-- If an approach fails twice, switch or report it. Stop when another pass wouldn't change what Dev would notice.
-- Commit and push to your branch as you go; record decisions in `docs/DECISIONS.md` (one dated line each) and the
-  report in `docs/reviews/<date>_look_and_method_review.md`.
-- Never send Dev push notifications; deliver files in the chat.
+- You review and advise; you do not render, generate or edit videos or images, and you do not change our scenes or
+  assets. Reading code, running read-only checks and extracting frames from existing videos to study them is fine.
+- Measure, crop and compare; never say "improve lighting" without the exact change, where it goes, and how we'd test it.
+- Don't recommend upscaling to 4K, AI-generated video, or restyling the AVITOR.
+- Commit only your report (and decision lines in `docs/DECISIONS.md` if any) to your own branch off
+  `claude/gallant-mccarthy-u715j8`; never push to `main`.
+- Never send Dev push notifications; deliver the report in the chat.
