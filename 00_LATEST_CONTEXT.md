@@ -1,3 +1,8 @@
+> **Newest (26 Nov): Keynote v2 redesign.** Start with `docs/films/keynote_v2_pack/00_README.md` (goal, recipe, status,
+> decisions for Dev) and `docs/films/06_keynote_v2_REDESIGN.md`. New rules: the AVITOR is always the one original body
+> 1:1 (`avitor_5tr_closed`); buildings come from `assets/standard/arch_kit` (never boxes); the keynote's original
+> script is kept word for word; the AVITOR sits in its own court. Zip: `deliver/AVITOR_keynote_v2_pack.zip`.
+
 # LATEST CONTEXT (read this first)
 
 > **13 Nov:** engineering rules in **`docs/TECHNICALS.md`** (preflight: layout + semantic + shot checks + previs before

@@ -46,7 +46,7 @@ The message is already right. The craft has to rise to it.
 ### 3. Cinematography, not a game camera
 - No god-view or strategy-game overviews except one short establishing beat, and then from a real vantage point
   (across the street, from a mezzanine).
-- Eye level (1.2–1.7 m) for people places. 35/50/85 mm lenses, shallow depth of field on details, foreground layers.
+- Eye level (1.2–1.7 m) for people places. Lenses and depth of field: rule 3b (24–50 mm, f/4–5.6); foreground layers.
 - Every camera move is motivated (reveal, follow, push in on the point). Vary the shot sizes: wide → medium → detail.
 - **The subject is never blocked.** If a wall hides it, the shot is wrong, not the wall.
 - **Indoor units are shot from the room, facing their outlet**: the viewer sits where the customer sits.
@@ -229,12 +229,11 @@ Research → floor plan and shot list with references → inspection (`docs/INSP
 frames at final quality → Dev greenlight → render → watch end to end on a phone → fix → deliver.
 "Best possible version of pro", not "best possible basic version".
 
-## AVITOR design corrections (Dev, 12 Nov, on the CAD renders / AI model)
-- "That is a shit AVITOR, it's not supposed to look like this." The real unit's **fan opening sits in the left half of
-  the front face**. The grille is **a simple circle: no wire guard, no fan visible from outside**.
-- Pipes get **realistic bends** (real bend radii, proper elbows), never sharp polyline corners.
-- "You are again leaning on the same old patterns": don't carry over earlier builds. Model from the real product.
-- Open: a photo of the real production unit, to lock the exact fan position and grille.
+## AVITOR design corrections (12 Nov) — superseded by rule 7b (13 Nov)
+The 12 Nov notes ("simple circle grille, no wire guard, no fan visible") described an earlier build. The machine is now
+the v4 asset only (rule 7b: black domed wire guard, fan visible, colour delta top right, wordmark on the lower door),
+shown 1:1 (one body for every tonnage). Still valid from 12 Nov: pipes get real bend radii, never sharp polyline
+corners; never carry over earlier builds.
 
 ## Don'ts: found in the Film 05 v2 review (12 Nov; measured on the delivered film)
 Each line is a mistake the film made. Inspection fails a shot that repeats one.
@@ -270,7 +269,7 @@ Each line is a mistake the film made. Inspection fails a shot that repeats one.
   louvres, from the room, facing its outlet.
 
 **Colour and grade** (measured: median colourfulness 25, Hasler–Süsstrunk; studio shots 11–14)
-- Don't ship a shot under colourfulness ~30 unless it is deliberately calm, and none under 20.
+- Don't ship a shot under colourfulness 25 (rule 5b) unless it is deliberately calm, and none under 20.
 - Don't lift the blacks: the 2nd-percentile luminance must sit under ~10/255 (Film 05 had 39–55 in some shots).
 
 **Type**

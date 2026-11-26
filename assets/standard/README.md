@@ -42,7 +42,7 @@ Build: `cd /tmp && /home/user/bpyenv/bin/python /home/user/Claude-code-Cloud/ass
   - real details at the scale they'll be seen: screws, seams, vents, labels, gaskets, drain pans;
   - no floating parts, no clipping;
   - wear only where real units get it.
-- **Brand:** only the AVITOR has a brand (wordmark, no delta). Regular-way kit is **unbranded** (generic, believable,
+- **Brand:** only the AVITOR has a brand (v4: colour delta top right + wordmark, rule 7b). Regular-way kit is **unbranded** (generic, believable,
   no logos of real makers).
 - **Budget:** hero ≤ 250k triangles; secondary units ≤ 80k; small parts ≤ 20k. Detail goes into real geometry where it
   shows in silhouette, and into materials where it doesn't.

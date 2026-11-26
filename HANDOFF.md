@@ -58,6 +58,7 @@ Don't name the parent (Zenith Universal) or holding company (JIVO) on marketing 
   Before every commit, scan the diff for keys/tokens.
 
 ## Current task: niche films (planning, discussion first)
+- **Latest (26 Nov): Keynote v2 redesign** (full replacement of the old keynote, same words): `docs/films/keynote_v2_pack/`, plan `docs/films/06_keynote_v2_REDESIGN.md`, code `film/keynote_v2/`, architecture kit `assets/standard/arch_kit/`.
 - **Latest (5 Nov): Film 01 v12** = Film 02 engine, residential + commercial, 4:05: `docs/films/01_v12_keynote.md`, code `film/mg/src/f01/`, comp `Film01`, mix `film/mg/f01_mix.py`. Film 03 (hotels/restaurants) is with Antigravity (`docs/ANTIGRAVITY.md`).
 - Plan in `docs/NICHE_FILMS.md`. ~100 s each, 6–9 films, rendering on another device. Nothing rendered yet.
 - **Film 01: Residential and commercial**, production script **v6.1 final** `docs/films/01_production_script.md`
