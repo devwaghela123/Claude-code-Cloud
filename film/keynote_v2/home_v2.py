@@ -184,10 +184,10 @@ def court(Y):
     kit.fins(Y, "Court_Screen2", CX0 + 2.55, CX1, CY0, 0.0, CH, pitch=0.11)
     kit.box(Y, "Court_Head", (CX0, CY0 - 0.14, CH - 0.12), (CX1, CY0 + 0.02, CH), M["alu"], 0.003)
     gate = bpy.data.collections.new("Court_Gate"); Y.children.link(gate)                     # louvred gate, open 70 degrees
-    kit.fins(gate, "Gate", 0.0, 1.15, 0.0, 0.05, CH - 0.15, pitch=0.11)
-    piv = bpy.data.objects.new("Gate_Pivot", None); Y.objects.link(piv); piv.location = (CX0 + 1.38, CY0, 0.0)
+    kit.fins(gate, "Gate", -1.15, 0.0, 0.0, 0.05, CH - 0.15, pitch=0.11)        # hinged on the right, swung open outwards
+    piv = bpy.data.objects.new("Gate_Pivot", None); Y.objects.link(piv); piv.location = (CX0 + 2.52, CY0, 0.0)
     for o in gate.objects: o.parent = piv
-    piv.rotation_euler = (0, 0, math.radians(-105))
+    piv.rotation_euler = (0, 0, math.radians(105))
     L = bpy.data.lights.new("Court_Light", "AREA"); L.shape = "DISK"; L.size = 0.18; L.energy = 70; L.color = WARM
     L.spread = math.radians(110); lo = bpy.data.objects.new("Court_Light", L); Y.objects.link(lo)
     lo.location = (CX0 + 0.08, 1.0, 2.2); lo.rotation_euler = (0, math.radians(90), 0)

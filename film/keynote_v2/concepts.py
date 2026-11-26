@@ -335,7 +335,7 @@ def f_court():
     _home(False)
     world("evening_road_01_puresky", 0.22, 200)
     area("Garden_Fill", (8.8, -6.0, 2.0), (math.radians(80), 0, 0), 3.0, 120, 6000, spread=80)
-    camera((9.4, -6.2, 1.6), (8.6, 2.0, 1.2), lens=35, fstop=5.6, focus=(8.05, 1.4, 1.0), shift_y=0.08)
+    camera((8.7, -5.8, 1.55), (8.3, 2.0, 1.2), lens=35, fstop=5.6, focus=(8.05, 1.4, 1.0), shift_y=0.08)
 
 
 def f_living():
