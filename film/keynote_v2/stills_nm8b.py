@@ -154,9 +154,9 @@ def outside(c, name, x0, x1, yw, z0=0.0):
     K.box(c, f"{name}_CompoundWall", (x0 - 9.0, yw + 10.5, z0 - 0.05), (x1 + 9.0, yw + 10.8, z0 + 2.6), MAT["beige"], 0.004)
     xm = (x0 + x1) / 2
     ph(c, "tree_small_02", f"{name}_Tree", (x1 + 1.2, yw + 6.0, z0 - 0.05), 65.0, 1.6)
-    ph(c, "shrub_01", f"{name}_Shrub", (x0 - 0.2, yw + 5.0, z0 - 0.05), 30.0, 1.5)
-    ph(c, "shrub_02", f"{name}_Shrub2", (xm + 0.6, yw + 8.5, z0 - 0.05), 120.0, 1.4)
-    ph(c, "potted_plant_04", f"{name}_DeckPlant", (xm - 0.9, yw + 1.3, z0 - 0.03), 20.0, 1.5)
+    for k, x in enumerate((x0 + 0.1, x1 - 0.2)):          # planters standing on the deck (nothing floats over the coping)
+        K.box(c, f"{name}_Planter{k}", (x - 0.35, yw + 1.0, z0 - 0.03), (x + 0.35, yw + 1.6, z0 + 0.42), M["concrete"], 0.006)
+        ph(c, "potted_plant_02", f"{name}_DeckPlant{k}", (x, yw + 1.3, z0 + 0.42), 40.0 * k, 1.1)
 
 
 def cam(name, loc, target, lens=28.0, fstop=4.5, focus=None, shift_y=0.0, level=True):
@@ -190,18 +190,18 @@ def s_study(ox=0.0):
     K.box(c, "Study_DeskModesty", (dx - 0.76, dy + 0.30, 0.32), (dx + 0.76, dy + 0.33, 0.72), MAT["walnut"], 0.003)
     ph(c, "modern_arm_chair_01", "Study_Chair", (dx - 0.15, dy - 0.85, 0.0), 180.0 + 12.0, 1.0)
     # desk lamp (opal shade, a real practical) and objects
-    K.cyl(c, "Study_LampStem", 0.008, (dx + 0.55, dy + 0.12, 0.76), (dx + 0.55, dy + 0.12, 1.12), MAT["brass"], 16)
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.085, location=(dx + 0.55, dy + 0.12, 1.19), segments=32, ring_count=16)
+    K.cyl(c, "Study_LampStem", 0.008, (dx - 0.62, dy + 0.12, 0.76), (dx - 0.62, dy + 0.12, 1.02), MAT["brass"], 16)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.075, location=(dx - 0.62, dy + 0.12, 1.09), segments=32, ring_count=16)
     g = bpy.context.active_object
     g.name = "Study_LampGlobe"
-    g.data.materials.append(MAT["lamp"])
+    g.data.materials.append(emit_mat("b_lamp_opal_dim", (1.0, 0.84, 0.62), 1.6))
     for p in g.data.polygons:
         p.use_smooth = True
     for cc in list(g.users_collection):
         cc.objects.unlink(g)
     c.objects.link(g)
-    bb_light(c, "Study_LampLight", "POINT", (dx + 0.55, dy + 0.12, 1.19), 22.0, 2700.0, size=0.08)
-    ph(c, "brass_vase_03", "Study_Vase", (dx - 0.55, dy + 0.10, 0.76), 10.0, 0.8)
+    bb_light(c, "Study_LampLight", "POINT", (dx - 0.62, dy + 0.12, 1.09), 12.0, 2700.0, size=0.07)
+    ph(c, "brass_vase_03", "Study_Vase", (dx + 0.45, dy + 0.10, 0.76), 10.0, 0.8)
     # right wall: built-in walnut library in a recess, books, ceramics; left wall: framed art
     K.box(c, "Study_LibBack", (ox + W - 0.02, 0.6, 0.0), (ox + W, 3.6, 2.4), MAT["linen"])
     for k, z in enumerate((0.0, 0.45, 0.90, 1.35, 1.80, 2.25)):
@@ -209,9 +209,12 @@ def s_study(ox=0.0):
     for k, y in enumerate((0.6, 1.6, 2.6, 3.57)):
         K.box(c, f"Study_LibFin{k}", (ox + W - 0.38, y, 0.0), (ox + W - 0.02, y + 0.03, 2.4), MAT["oak"], 0.003)
     K.box(c, "Study_LibHead", (ox + W - 0.38, 0.6, 2.25), (ox + W, 3.63, 2.4), MAT["oak"], 0.003)
-    for k, (y, z) in enumerate(((0.75, 0.48), (1.8, 0.93), (2.75, 1.38), (1.0, 1.83), (2.2, 0.48))):
-        ph(c, "book_encyclopedia_set_01", f"Study_Books{k}", (ox + W - 0.20, y + 0.3, z), 90.0, 0.9)
-    ph(c, "ceramic_vase_02", "Study_Ceramic", (ox + W - 0.20, 2.0, 1.38), 0.0, 0.8)
+    props = (("book_encyclopedia_set_01", 0.75, 0.48, 0.8), ("ceramic_vase_01", 1.9, 0.48, 0.9), ("wicker_basket_01", 2.9, 0.03, 0.9),
+             ("standing_picture_frame_01", 0.9, 0.93, 0.9), ("ceramic_vase_03", 2.2, 0.93, 0.8), ("book_encyclopedia_set_01", 2.8, 1.38, 0.6),
+             ("brass_vase_03", 1.0, 1.38, 0.7), ("wall_clock", 2.0, 1.83, 0.6), ("potted_plant_04", 3.0, 1.83, 0.6))
+    for k, (mdl, y, z, sc_) in enumerate(props):
+        ph(c, mdl, f"Study_Prop{k}", (ox + W - 0.20, y + 0.15, z), 90.0 if "book" in mdl else 25.0 * k, sc_)
+    
     ph(c, "potted_plant_01", "Study_Plant", (ox + 0.45, D - 0.45, 0.0), 30.0, 1.25)
     K.box(c, "Study_ArtFrame", (ox + 0.0, 1.05, 1.05), (ox + 0.035, 2.45, 2.05), MAT["bronze"], 0.003)
     std.image_plane("Study_Art", os.path.join(ART, "gallery_art_01.png"), 1.30, 0.90, (ox + 0.037, 1.75, 1.55),
@@ -219,7 +222,12 @@ def s_study(ox=0.0):
     K.box(c, "Study_Rug", (ox + 0.9, 0.7, 0.0), (ox + 3.3, 2.9, 0.012), MAT["linen"], 0.004)
     # 1-way slot cassette between camera and window: its cool-air veil reads against the bright glass
     put(c, "cassette_1way", "STD_cassette_1way", "Study_Cassette", (ox + 2.0, 3.45, H), 0.0)
-    lookdev.add_coanda_airflow(c, "Study_CoolAir", (ox + 2.0, 3.05, H - 0.28), (1.7, 1.3, 0.52), density=0.22)
+    lookdev.add_coanda_airflow(c, "Study_CoolAir", (ox + 2.0, 3.05, H - 0.28), (1.7, 1.3, 0.52), density=0.45)
+    ca = bpy.data.materials.get("Study_CoolAir_Mat")
+    if ca:                                   # gently readable against the window: a touch more self-light than the default
+        for n in ca.node_tree.nodes:
+            if n.bl_idname == "ShaderNodeVolumePrincipled":
+                n.inputs["Emission Strength"].default_value = 0.035
     for k, (x, y) in enumerate(((W - 0.7, 1.2), (W - 0.7, 3.0))):
         lookdev.add_recessed_downlight(f"Study_DL{k}", (ox + x, y, H), "downlight_36deg.ies", power=85.0, temp_k=2850.0, coll=c)
     lookdev.add_recessed_downlight("Study_DLart", (ox + 0.6, 1.75, H), "downlight_36deg.ies", power=75.0, temp_k=2850.0, coll=c)
@@ -250,6 +258,9 @@ def s_roof(ox=60.0):
         K.box(c, f"Roof_Planter{i}", (ox + x - 0.45, y - 0.32, 0.0), (ox + x + 0.45, y + 0.32, 0.55), M["concrete"], 0.006)
         ph(c, mdl, f"Roof_Plant{i}", (ox + x, y, 0.55), 37.0 * i, 1.2 if "potted" in mdl else 0.9)
     ph(c, "tree_small_02", "Roof_Tree", (ox + 7.8, -1.0, 0.0), 20.0, 1.3)
+    for k, x in enumerate((0.2, 3.3)):                   # two planters in front of the court, inside the frame
+        K.box(c, f"Roof_FrontPlanter{k}", (ox + x - 0.4, -1.0, 0.0), (ox + x + 0.4, -0.4, 0.5), M["concrete"], 0.006)
+        ph(c, "potted_plant_04" if k else "potted_plant_02", f"Roof_FrontPlant{k}", (ox + x, -0.7, 0.5), 30.0 * k, 1.0)
     K.box(c, "Roof_Deck", (ox + 4.4, -5.4, 0.0), (ox + 8.4, -1.8, 0.04), MAT["oak"], 0.003)
     ph(c, "sofa_02", "Roof_Sofa", (ox + 6.4, -4.6, 0.04), 0.0, 1.0)
     ph(c, "side_table_01", "Roof_SideTable", (ox + 7.6, -4.4, 0.04), 0.0, 1.0)
@@ -271,11 +282,12 @@ def s_roof(ox=60.0):
     piv.location = (CX0 + 2.75, CY0, 0.0)
     for o in gate.objects:
         o.parent = piv
-    piv.rotation_euler = (0, 0, math.radians(112))
+    piv.location = (CX0 + 2.75, CY0 - 0.07, 0.0)
+    piv.rotation_euler = (0, 0, math.radians(180))      # gate folded flat against the right screen
     K.box(c, "Court_Lamp", (CX1 - 0.07, 2.2, 1.92), (CX1, 2.36, 2.14), M["alu"], 0.004)
     bb_light(c, "Court_LampLight", "POINT", (CX1 - 0.12, 2.28, 2.03), 25.0, 2750.0, size=0.04)
     # timber pergola over the court's north half (it shades the tank and carries the pipe hangers)
-    PZ = 2.47
+    PZ = CH + 0.04                         # beams sit on the wall coping (and pocket into the core wall)
     for k in range(9):
         y = 2.30 + k * 0.25
         K.box(c, f"Court_Pergola{k}", (CX0 - 0.05, y, PZ), (CX1 + 0.2, y + 0.06, PZ + 0.16), MAT["oak"], 0.003)
@@ -335,10 +347,10 @@ def s_roof(ox=60.0):
     mep.wall_sleeves(c)
     style.match_mep_supports(mep)
     K.box(c, "Roof_WallEntry", (X1, 2.66, ZE - 0.14), (X1 + 0.035, 3.39, ZE + 0.14), M["steel"])
-    cam_o = cam("Cam_2_roof", (ox + 3.9, -3.9, 1.50), (ox + 1.4, 2.2, 1.15), lens=26.0, fstop=5.6,
+    cam_o = cam("Cam_2_roof", (ox + 4.6, -4.8, 1.55), (ox + 1.5, 2.0, 1.10), lens=26.0, fstop=5.6,
                 focus=(ox + 1.05, 1.6, 0.8), shift_y=0.06)
-    shot("roof_court", cam_o, "exterior", -0.40, "morning", 0.50, 30.0,
-         sun=dict(elev=8.0, az=28.0, energy=7.5, temp=3400.0), subjects=("AVITOR_5TR",), mep_check=True,
+    shot("roof_court", cam_o, "exterior", -0.10, "morning", 0.85, 30.0,
+         sun=dict(elev=10.0, az=40.0, energy=5.5, temp=3500.0), subjects=("AVITOR_5TR",), mep_check=True,
          crops=((0.45, 0.60), (0.40, 0.25)))
 
 
@@ -350,22 +362,29 @@ def s_laundry(ox=120.0):
     room(c, "Laun", ox, 0.0, W, D, H, MAT["terrazzo"], back_open=[(ox + wx0, ox + wx1, wz0, wz1)])
     K.window(c, "Laun_Win", ox + wx0, ox + wx1, wz0, wz1, D, t=0.2, panes=1)
     outside(c, "LaunOut", ox + wx0, ox + wx1, D)
-    # washer 400 mm off the back wall: hot (AVITOR) and cold lines with valves are visible in the gap
-    wy = D - 0.25 - 0.60
-    wa = put(c, "laundry_washer", "STD_laundry_washer__freestanding_rigid_mount", "Laun_Washer", (ox + 0.75, wy, 0.0), 0.0)
-    bpy.context.view_layer.update()
-    ph_hot = HV.port_world(wa, "PORT_avitor_hot_water_inlet")
-    ph_cold = HV.port_world(wa, "PORT_cold_water_inlet")
-    hot = lookdev.pipe_flow_material("hot", "S", phase_t=0.55)
-    cold = lookdev.pipe_flow_material("cold", "S", phase_t=0.55)
+    # bespoke front-loader (white enamel body, chrome-ringed glass door), 200 mm off a finished pietra backsplash;
+    # the AVITOR hot line (copper) and the cold line (CPVC) leave angle valves at counter height into its back inlets
+    K.box(c, "Laun_Splash2", (ox + 0.02, D - 0.02, 0.0), (ox + 1.50, D, 1.12), MAT["pietra"], 0.002)
+    enamel = std._principled("b_enamel", (0.86, 0.86, 0.85), rough=0.22, coat=0.5, noise=0.0)
+    wx0, wx1, wyb, wh = ox + 0.40, ox + 1.00, D - 0.20, 0.85
+    std.rbox("Laun_Washer", (wx1 - wx0, 0.58, wh), ((wx0 + wx1) / 2, wyb - 0.29, wh / 2), mat=enamel, bev=0.02, coll=c)
+    K.box(c, "Laun_WasherPanel", (wx0 + 0.02, wyb - 0.585, wh - 0.13), (wx1 - 0.02, wyb - 0.575, wh - 0.02), MAT["bronze"], 0.002)
+    K.cyl(c, "Laun_WasherKnob", 0.025, ((wx0 + wx1) / 2 + 0.15, wyb - 0.585, wh - 0.075), ((wx0 + wx1) / 2 + 0.15, wyb - 0.60, wh - 0.075), M["steel"], 24)
+    dcx, dcz = (wx0 + wx1) / 2, 0.42
+    std.torus("Laun_WasherRing", 0.205, 0.022, (dcx, wyb - 0.59, dcz), mat=M["steel"], rot=(math.pi / 2, 0, 0))
+    K.cyl(c, "Laun_WasherGlass", 0.19, (dcx, wyb - 0.585, dcz), (dcx, wyb - 0.60, dcz), std.arch_glass("b_washer_glass", tint=(0.80, 0.86, 0.90), rough=0.03), 48)
+    K.cyl(c, "Laun_WasherDrum", 0.18, (dcx, wyb - 0.40, dcz), (dcx, wyb - 0.42, dcz), M["steel"], 48)
+    copper = std.metal_mat("b_copper", "#B06A3A", rough=0.30)
+    cpvc = std._principled("b_cpvc", (0.78, 0.74, 0.62), rough=0.45, noise=0.0)
     mep.WALLS.append((Vector((ox - 0.2, D, 0.0)), Vector((ox + W + 0.2, D + 0.2, H))))
-    for nm, p, kind, mat in (("Laun_HW", ph_hot, "hot", hot), ("Laun_CW", ph_cold, "cold", cold)):
-        wp = Vector((p.x, D + 0.10, 1.86))           # angle valves on the wall above the washer, hoses drop into its inlets
+    for nm, px, kind, mat in (("Laun_HW", wx0 + 0.15, "hot", copper), ("Laun_CW", wx0 + 0.30, "cold", cpvc)):
+        wp = Vector((px, D + 0.10, 0.95))
+        ip = Vector((px, wyb, 0.70))
         mep.port(f"{nm}_wall", wp, (0, -1, 0), kind="wall")
-        mep.port(f"{nm}_washer", p, (0, 1, 0))
-        mep.run(c, nm, kind, "S", [wp, (p.x, D - 0.11, 1.86), (p.x, D - 0.11, p.z), p], 0.011, f"{nm}_wall", f"{nm}_washer",
+        mep.port(f"{nm}_washer", ip, (0, 1, 0))
+        mep.run(c, nm, kind, "S", [wp, (px, D - 0.06, 0.95), (px, D - 0.06, 0.70), ip], 0.009, f"{nm}_wall", f"{nm}_washer",
                 mat, size="branch", supports=None)
-        mep.valve(c, f"{nm}_Valve", nm, (p.x, D - 0.035, 1.86), kind)
+        mep.valve(c, f"{nm}_Valve", nm, (px, D - 0.012, 0.95), kind)
     mep.wall_sleeves(c)
     # counter: walnut base, pietra marble top built around a real sink opening, undermount basin, brass gooseneck
     cx0, cx1, cy0, cy1, tz = ox + 1.55, ox + W, D - 0.64, D, 0.90
@@ -400,7 +419,7 @@ def s_laundry(ox=120.0):
     ph(c, "ceramic_vase_02", "Laun_Vessel", (cx0 + 0.25, cy1 - 0.20, tz), 15.0, 0.8)
     ph(c, "potted_plant_04", "Laun_Herb", (cx1 - 0.25, cy1 - 0.22, tz), 40.0, 0.7)
     # left wall: two walnut shelves with folded linen (stacked flush, resting on the shelf), basket below
-    for k, z in enumerate((1.80, 2.20)):
+    for k, z in enumerate((1.35, 1.70)):
         K.box(c, f"Laun_Shelf{k}", (ox + 0.0, 0.30, z), (ox + 0.30, 1.70, z + 0.03), MAT["walnut"], 0.002)
         for j in range(3):
             y = 0.40 + j * 0.42
@@ -408,7 +427,7 @@ def s_laundry(ox=120.0):
                 K.box(c, f"Laun_Towel{k}{j}{q}", (ox + 0.03, y, z + 0.03 + q * 0.05), (ox + 0.29, y + 0.34, z + 0.08 + q * 0.05),
                       MAT["linen"] if (j + q) % 2 else MAT["linen_b"], 0.012)
     ph(c, "potted_plant_02", "Laun_FloorPlant", (ox + 0.40, 0.55, 0.0), 0.0, 1.0)
-    cam_o = cam("Cam_3_laundry", (ox + W - 0.40, 0.55, 1.55), (ox + 1.45, D, 1.15), lens=24.0, fstop=4.5,
+    cam_o = cam("Cam_3_laundry", (ox + W - 0.45, 0.75, 1.35), (ox + 1.55, D, 0.95), lens=26.0, fstop=4.5,
                 focus=(bx, tip_y, tz + 0.1), shift_y=0.02)
     shot("laundry_morning", cam_o, "interior", 0.80, "morning", 0.90, 200.0,
          sun=dict(elev=24.0, az=-20.0, energy=4.5, temp=4600.0), subjects=("Laun_Washer",), mep_check=True,

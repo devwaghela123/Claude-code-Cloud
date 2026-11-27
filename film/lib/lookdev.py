@@ -400,13 +400,13 @@ def pipe_flow_material(kind, flow="S", phase_t=0.38, wavelength=PIPE_FLOW_WAVELE
         band_col = std._srgb("#72ADE4")
         pk_col = (0.0, 0.0, 1.0)
         em_col = (0.14, 0.72, 1.0, 1.0)
-        amp = glow_amp if glow_amp is not None else 2.6
+        amp = glow_amp if glow_amp is not None else 0.0
     else:
         base_col = std._srgb("#781B18")
         band_col = std._srgb("#E88A74")
         pk_col = (1.0, 0.0, 0.0)
         em_col = (1.0, 0.30, 0.06, 1.0)
-        amp = glow_amp if glow_amp is not None else 2.8
+        amp = glow_amp if glow_amp is not None else 0.0
 
     bsdf.inputs["Roughness"].default_value = 0.36
     bsdf.inputs["Coat Weight"].default_value = 0.22
