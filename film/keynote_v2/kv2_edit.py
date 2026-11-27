@@ -37,7 +37,9 @@ def plate(pid, frame=1):
         p = os.path.join(root, pid, f"f{frame:04d}.jpg")
         if os.path.exists(p):
             return p
-    raise FileNotFoundError(pid)
+    if os.environ.get("KV2_PROOF_OK"):
+        return os.path.join(PL, "stage", "f0004.jpg")
+    raise FileNotFoundError(f"{pid} f{frame}")
 
 
 def seq(mid):
@@ -269,6 +271,8 @@ def frame(scn_name, scn, shot, t, dur):
     k = (t - t0) / max(min(t1, dur) - t0, 0.01)
     if src[0] == "k":
         img = Image.new("RGB", (W, H), (6, 7, 9))
+    elif src[0] == "m" and not os.path.isdir(seq(src[1])):     # proof before the moves are rendered
+        img = Image.new("RGB", (W, H), (40, 10, 10))
     elif src[0] == "m":
         d = seq(src[1])
         n = len([f for f in os.listdir(d) if f.endswith(".jpg")])
