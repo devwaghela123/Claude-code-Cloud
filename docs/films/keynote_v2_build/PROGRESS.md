@@ -48,3 +48,6 @@ legacy builds (Antigravity flaw #4): usable as mid/background, not as hero.
 - 03:55 batch 1 "kv2_plates" (forbiddenelon, free): 6 Antigravity rooms + 3 round-3 stills + 10 stage plates
 - 04:20 batch 2 "kv2_motion" (projetx, guard $6): 5 native-60 moves (reveal, court, cutaway, pool, heat shimmer) + regular-way plates + floor section
 - next: kv2_edit.py (local): plates moved at 60 fps, 4b type, VO + score + Foley at -16 LUFS -> film/out/AVITOR_keynote_v2_1080p60.mp4
+- 03:35 batch 1 plates done ($0.39 guard, forbiddenelon free). Found + fixed modal_batch bug (multi-blend results filed under the wrong shot); plates re-filed by eye (each image unmistakable); stage frame 3 lost, re-rendered in batch 2
+- 03:40 batch 2 (motion) relaunched on projetx; batch 3 queued: court/cutaway re-render with Antigravity's glowing ARCH_PIPE emission cut (Dev: no neon)
+- 03:40 editor + audio done and proven: 46 proof frames (type, count-up, numerals, footnote, end card); audio -16.4 LUFS, 3:19
