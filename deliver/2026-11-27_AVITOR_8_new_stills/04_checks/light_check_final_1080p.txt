@@ -1,0 +1,8 @@
+PASS [interior] 01_study_sunrise | p2=1.1 · p50=57.2 · p98=209.8 · clipped=0.43 · crushed=2.45 · colour=37.7 · ceiling=0.26 · pool=2.71 · shadow=35.5
+PASS [interior] 02_dining_night | p2=0.2 · p50=58.1 · p98=177.8 · clipped=0.44 · crushed=4.2 · colour=67.4 · ceiling=0.241 · pool=0.72 · shadow=31.6
+PASS [stage] 03_floor_section | p2=2.9 · p50=38.5 · p98=241.0 · clipped=0.78 · crushed=0.96 · colour=36.7 · ceiling=0.018 · pool=19.46 · shadow=52.0
+PASS [exterior] 04_roof_court | p2=12.2 · p50=34.6 · p98=192.6 · clipped=0.18 · crushed=0.95 · colour=40.3 · ceiling=0.066 · pool=0.62 · shadow=63.7
+PASS [interior] 05_laundry_morning | p2=0.9 · p50=39.9 · p98=214.7 · clipped=0.06 · crushed=3.56 · colour=33.4 · ceiling=0.26 · pool=5.66 · shadow=62.4
+PASS [interior] 06_media_night | p2=2.9 · p50=26.9 · p98=214.8 · clipped=0.09 · crushed=1.09 · colour=43.7 · ceiling=0.47 · pool=4.92 · shadow=59.2
+PASS [interior] 07_foyer_dusk | p2=1.5 · p50=55.8 · p98=233.5 · clipped=0.04 · crushed=2.12 · colour=63.2 · ceiling=0.395 · pool=15.74 · shadow=37.1
+PASS [exterior] 08_roof_plan | p2=2.0 · p50=86.8 · p98=195.9 · clipped=0.01 · crushed=2.01 · colour=55.9 · ceiling=0.421 · pool=0.03 · shadow=14.5

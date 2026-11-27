@@ -1,0 +1,18 @@
+Modal run: GitHub Actions "Set proof (Modal, projetx)" run 45959715251, 27 Nov 2026 07:37-07:42 UTC
+Build on the runner (bpy 5.2.2):
+  PREFLIGHT PASS [interior] study_sunrise    0 issues
+  PREFLIGHT PASS [interior] dining_night     0 issues
+  PREFLIGHT PASS [stage]    floor_section    0 issues
+  PREFLIGHT PASS [exterior] roof_court       0 issues
+  PREFLIGHT PASS [interior] laundry_morning  0 issues
+  PREFLIGHT PASS [interior] media_night      0 issues
+  PREFLIGHT PASS [interior] foyer_dusk       0 issues
+  PREFLIGHT PASS [exterior] roof_plan        0 issues
+  MEP CHECK: 9 runs, 18 ports, 7 supports, 0 problems
+Render (Modal L40S x2, OptiX, 1920x1080, 64 spp, adaptive 0.015, OIDN):
+  chunk 5-8 ok  148 s
+  chunk 1-4 ok  161 s   -> DONE 8 frames, wall 161 s, gpu-render 183 s
+  Spend guard estimate ~$0.23 (the guard reads ~2.3x high: real bill ~ $0.10)
+Note: the run shows "failure" only because GitHub's artifact storage quota is full (backup upload);
+the frames were committed to the repo normally.
+Earlier attempt (run 45958528699) stopped before Modal: film/keynote_v2 was missing from the workflow checkout. $0.
