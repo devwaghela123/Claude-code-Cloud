@@ -51,3 +51,7 @@ legacy builds (Antigravity flaw #4): usable as mid/background, not as hero.
 - 03:35 batch 1 plates done ($0.39 guard, forbiddenelon free). Found + fixed modal_batch bug (multi-blend results filed under the wrong shot); plates re-filed by eye (each image unmistakable); stage frame 3 lost, re-rendered in batch 2
 - 03:40 batch 2 (motion) relaunched on projetx; batch 3 queued: court/cutaway re-render with Antigravity's glowing ARCH_PIPE emission cut (Dev: no neon)
 - 03:40 editor + audio done and proven: 46 proof frames (type, count-up, numerals, footnote, end card); audio -16.4 LUFS, 3:19
+- 04:55 DELIVERED film/out/AVITOR_keynote_v2_1080p60.mp4 (3:18.7, 1920x1080, 60 fps native, 11,924 frames, -16.4 LUFS, 90 MB two-pass H.264); full-quality master (146 MB) in deliver/keynote_v2_master/ (2 parts + join command)
+- Spend (Modal billing, read 23:16 UTC): projetx $3.06 real money (cap $10); forbiddenelon $0.33 free credit; devwaghela44 untouched
+- Open (not done tonight): row/flat/office places are kit-built stand-ins (no hotel/hospital/office interiors); no wall controller; heat shimmer subtle; 30->60 RIFE not used (native 60 instead)
+## Status: DONE. The 07:10 IST check-in has nothing left to resume.

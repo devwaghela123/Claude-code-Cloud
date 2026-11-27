@@ -323,7 +323,7 @@ def render_scene(args):
     seg = os.path.join(TMP, f"seg_{name}.mp4")
     nfr = int(round(dur * FPS))
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                           "-vf", "noise=alls=3:allf=t", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", seg],
+                           "-vf", "noise=alls=2:allf=t", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", seg],
                           stdin=subprocess.PIPE)
     for i in range(nfr):
         t = i / FPS

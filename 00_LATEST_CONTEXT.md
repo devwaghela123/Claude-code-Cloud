@@ -1,3 +1,8 @@
+> **Newest (28 Nov, overnight): Keynote v2 delivered: `film/out/AVITOR_keynote_v2_1080p60.mp4`** (3:18.7, 1920x1080, native 60 fps, -16.4 LUFS; master in `deliver/keynote_v2_master/`).
+> The original keynote's 19 beats word for word (Lily re-voiced; only fixes: seven models 3-20 TR, "3-year warranty on the outdoor unit*", AVITOR said right).
+> Pictures: Antigravity's new-method rooms + round-3 stills + new dark stage (`film/keynote_v2/kv2_stage.py`) + regular-way builder (`kv2_regular.py`) + 5 native-60 moves; plates moved at 60 fps and 4b type in `kv2_edit.py`; sound `kv2_audio.py`.
+> Spend: projetx $3.06 real (cap $10, enforced by `film/tools/spend_cap.py`), forbiddenelon $0.33 free. Log: `docs/films/keynote_v2_build/PROGRESS.md`, shots: `SHOTS.md`.
+
 > **Newest (27 Nov, branch `antigravity/nm8-review-2026-11-27`): Independent 1:1 review of `nm8_stills_v1` + 5 library/gate fixes (`docs/reviews/2026-11-27_nm8_stills_review.md`).**
 > Fixed `archkit.mats()["plaster_int"]` (neutral `Plaster001` cures interior brown mud-cast), `archkit.wall()` empty-openings hang, auto-INTERNAL IES embedding in `lookdev.py`, `preflight.py` (Rule 3b lens + open-sky MEP hanger gates), `light_check.py` (exterior sky-collapse check + `rb` readout), loud missing-Poly-Haven logging in `home_v2.py`, and `continue-on-error` on CI artifact upload.
 >
