@@ -1,0 +1,1 @@
+{"name": "nm8_stills_v1", "set": "stills_nm8", "builder": "film/keynote_v2/stills_nm8.py", "res": "1920x1080", "samples": 64, "frames": "1-8", "gpus": 2, "chunk": 4, "budget_usd": 1.0}
