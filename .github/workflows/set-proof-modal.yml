@@ -58,6 +58,7 @@ jobs:
           A=${ACCOUNT:-projetx}; echo "ACCOUNT=$A" >> "$GITHUB_ENV"
           if [ "$A" = forbidden ]; then echo "MODAL_TOKEN_ID=$F_TOKEN_ID" >> "$GITHUB_ENV"; echo "MODAL_TOKEN_SECRET=$F_TOKEN_SECRET" >> "$GITHUB_ENV"; export MODAL_TOKEN_ID=$F_TOKEN_ID MODAL_TOKEN_SECRET=$F_TOKEN_SECRET; fi
           modal token info 2>&1 | grep -i workspace
+          git fetch -q origin "$GITHUB_REF_NAME" && git checkout FETCH_HEAD -- render/spend 2>/dev/null || true   # newest ledger, not the trigger's copy
           B=$(python film/tools/spend_cap.py check "$A" "${BUDGET_USD:-0.5}")
           echo "BUDGET_USD=$B" >> "$GITHUB_ENV"; echo "job budget capped to \$$B"
       - name: Add the builder's REQUIRES to the checkout

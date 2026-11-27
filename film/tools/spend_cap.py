@@ -14,7 +14,8 @@ import re
 import subprocess
 import sys
 
-LEDGER = os.path.join(os.path.dirname(__file__), "..", "..", "render", "spend", "ledger_keynote_v2.json")
+LEDGER = os.path.join(os.path.dirname(__file__), "..", "..", "render", "spend", "ledger_keynote_v2.json")   # first entries
+LEDGER_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "render", "spend", "keynote_v2")       # one file per job (no merge conflicts)
 ACCOUNTS = {
     # baseline = 'Metered Cost' read 27 Nov 21:30 UTC, before any Keynote v2 job
     "projetx":   {"baseline": 39.01, "cap": 10.00, "kind": "real money (credit already used up)"},
@@ -33,9 +34,14 @@ def metered():
 
 def load():
     try:
-        return json.load(open(LEDGER))
+        jobs = json.load(open(LEDGER))["jobs"]
     except Exception:
-        return {"jobs": []}
+        jobs = []
+    if os.path.isdir(LEDGER_DIR):
+        for f in sorted(os.listdir(LEDGER_DIR)):
+            if f.endswith(".json"):
+                jobs.append(json.load(open(os.path.join(LEDGER_DIR, f))))
+    return {"jobs": jobs}
 
 
 def spent(acct):
@@ -64,11 +70,11 @@ def main():
         txt = open(log).read() if os.path.exists(log) else ""
         vals = [float(v) for v in re.findall(r"spent ~\$([\d.]+)", txt)]
         usd = max(vals) if vals else 0.0
-        d = load()
-        d["jobs"].append({"account": acct, "job": name, "usd": round(usd, 3)})
-        os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
-        json.dump(d, open(LEDGER, "w"), indent=1)
-        tot = sum(j["usd"] for j in d["jobs"] if j["account"] == acct)
+        os.makedirs(LEDGER_DIR, exist_ok=True)
+        import time
+        json.dump({"account": acct, "job": name, "usd": round(usd, 3), "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
+                  open(os.path.join(LEDGER_DIR, f"{time.strftime('%Y%m%dT%H%M%S', time.gmtime())}_{name}.json"), "w"))
+        tot = sum(j["usd"] for j in load()["jobs"] if j["account"] == acct)
         print(f"LEDGER {acct}: +${usd:.2f} ({name}) -> ${tot:.2f} of ${cap:.2f}")
 
 

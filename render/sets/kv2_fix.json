@@ -1,1 +1,1 @@
-{"name": "kv2_fix", "set": "kv2_fix", "builder": "film/keynote_v2/kv2_build.py", "batch": "fix", "account": "projetx", "res": "1920x1080", "samples": 32, "gpus": 8, "chunk": 30, "budget_usd": 2.5}
+{"name": "kv2_fix", "set": "kv2_fix", "builder": "film/keynote_v2/kv2_build.py", "batch": "fix", "account": "projetx", "res": "1920x1080", "samples": 32, "gpus": 8, "chunk": 30, "budget_usd": 2.5, "attempt": 2}
