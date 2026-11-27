@@ -4,6 +4,11 @@
    "account": "forbidden",
    "job": "kv2_plates",
    "usd": 0.39
+  },
+  {
+   "account": "projetx",
+   "job": "kv2_motion",
+   "usd": 2.17
   }
  ]
 }
