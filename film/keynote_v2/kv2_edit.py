@@ -59,7 +59,7 @@ SHOTS = {
     "twice": [(0, 99, ("p", "regular", 3), (1.02, 1.12, (0.45, 0.45), (0.42, 0.42)))],
     "three": [(0, 99, ("x", [("stage", 1, 0.0), ("stage", 2, "p1"), ("stage", 3, "p2"), ("stage", 4, "p3")]), (1.00, 1.05, (0.5, 0.55), (0.5, 0.55)))],
     "again": [(0, 99, ("p", "stage", 4), (1.05, 1.12, (0.5, 0.55), (0.5, 0.55)))],
-    "one": [(0, 99, ("m", "m_one", 1), None)],
+    "one": [(0, 99, ("m", "m_one", 1, 450), None)],      # the push ends before the unit touches the frame edge
     "both": [(0, 6.0, ("m", "m_court", 1), None), (6.0, 10.6, ("p", "nm8b_study", 1), SLOW_IN),
              (10.6, 99, ("p", "ag_living", 1), (1.02, 1.09, (0.5, 0.5), (0.47, 0.5)))],
     "liters": [(0, 3.4, ("p", "stage", 5), (1.00, 1.04, (0.5, 0.5), (0.5, 0.5))), (3.4, 7.6, ("p", "stage", 6), (1.04, 1.08, (0.5, 0.5), (0.5, 0.5))),
@@ -280,7 +280,10 @@ def frame(scn_name, scn, shot, t, dur):
     elif src[0] == "m":
         d = seq(src[1])
         n = len([f for f in os.listdir(d) if f.endswith(".jpg")])
-        i = min(src[2] + int((t - t0) * FPS), n)
+        if len(src) > 3:                      # time-remap: play frames src[2]..src[3] across the whole shot
+            i = int(round(src[2] + (src[3] - src[2]) * min(max((t - t0) / max(min(t1, dur) - t0, 0.01), 0), 1)))
+        else:
+            i = min(src[2] + int((t - t0) * FPS), n)
         img = load(os.path.join(d, f"f{i:04d}.jpg"))
         if img.size != (W, H):
             img = img.resize((W, H), Image.LANCZOS)
