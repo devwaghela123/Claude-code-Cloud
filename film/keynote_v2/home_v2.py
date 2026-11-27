@@ -182,10 +182,15 @@ def build(night=False, interiors=True):
 
 
 def _try_place_polyhaven(coll_tgt, model_id, name, loc, rot_z_deg=0.0, scale=1.0, ground_z=None):
-    """Place a cached Poly Haven CC0 model if available."""
-    cache = os.path.join(os.environ.get("AVITOR_WORK_DIR", "/tmp/avitor_new_method_cache"), "ph", "models", model_id, f"{model_id}.blend")
-    if os.path.exists(cache):
-        return std.load_polyhaven_blend(cache, coll_tgt, name, loc=loc, rot_z_deg=rot_z_deg, scale=scale, ground_z=ground_z)
+    """Place a cached Poly Haven CC0 model if available; log loudly to ISSUES if missing (never vanish silently on CI!)."""
+    candidates = (
+        os.path.join(REPO, "assets", "library", "polyhaven", "models", model_id, f"{model_id}.blend"),
+        os.path.join(os.environ.get("AVITOR_WORK_DIR", "/tmp/avitor_new_method_cache"), "ph", "models", model_id, f"{model_id}.blend"),
+    )
+    for cache in candidates:
+        if os.path.exists(cache):
+            return std.load_polyhaven_blend(cache, coll_tgt, name, loc=loc, rot_z_deg=rot_z_deg, scale=scale, ground_z=ground_z)
+    ISSUES.append(f"MISSING POLYHAVEN MODEL: '{model_id}' for '{name}' (not cached locally or in assets/library/polyhaven/models — prop vanished!)")
     return None
 
 
@@ -311,8 +316,7 @@ def court(Y):
     ies_p = os.path.join(std.IES_DIR, "sconce_updown.ies")
     if os.path.exists(ies_p):
         ies = sc_ld.node_tree.nodes.new("ShaderNodeTexIES")
-        ies.mode = "EXTERNAL"
-        ies.filepath = ies_p
+        lookdev.embed_ies_profile(ies, ies_p)
         ies.inputs["Strength"].default_value = lookdev.IES_STRENGTH
         sc_ld.node_tree.links.new(ies.outputs["Fac"], em.inputs["Strength"])
     lo = bpy.data.objects.new("Court_Sconce_IES", sc_ld)

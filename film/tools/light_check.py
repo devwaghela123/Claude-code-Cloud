@@ -62,11 +62,12 @@ def audit_frame(path, mode="interior", label=""):
     subj_pct = float(np.mean(subj_mask) * 100.0)
     subj_p95 = float(np.percentile(L[subj_mask] * 255.0, 95)) if np.any(subj_mask) else 0.0
 
+    rb = float(np.mean(a[..., 0]) / max(float(np.mean(a[..., 2])), 1.0))
     m = dict(
         p2=round(p2, 1), p50=round(p50, 1), p98=round(p98, 1),
         clipped=round(clipped, 2), crushed=round(crushed, 2),
         colour=round(col, 1), ceiling=round(ceil_luma, 3),
-        pool=round(pool, 2), shadow=round(shadow, 1),
+        pool=round(pool, 2), shadow=round(shadow, 1), rb=round(rb, 2),
     )
 
     if mode == "stage":
@@ -77,7 +78,7 @@ def audit_frame(path, mode="interior", label=""):
             subj_visible=subj_pct >= 8.0 and subj_p95 >= 140.0,
             shadow=shadow >= 20.0,
         )
-    elif mode == "exterior":
+    elif mode in ("exterior", "exterior_night"):
         ok = dict(
             p2=p2 < 16.0,
             clipped=clipped < 1.0,
@@ -85,6 +86,9 @@ def audit_frame(path, mode="interior", label=""):
             colour=col >= 25.0,
             shadow=shadow >= 12.0,
         )
+        if mode == "exterior":
+            # Daytime/sunrise/dusk exteriors must not collapse the sky into midnight black (caught 04_roof_court ceiling=0.066)
+            ok["ceiling"] = ceil_luma >= 0.08
     else:  # interior
         ok = dict(
             p2=p2 < 12.0,

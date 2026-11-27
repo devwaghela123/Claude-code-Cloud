@@ -339,8 +339,7 @@ def add_recessed_downlight(name, loc, ies_name="downlight_55deg.ies", power=45.0
     ies_path = os.path.join(IES_DIR, ies_name)
     if os.path.exists(ies_path):
         ies = N.new("ShaderNodeTexIES")
-        ies.mode = "EXTERNAL"
-        ies.filepath = ies_path
+        embed_ies_profile(ies, ies_path)
         ies.inputs["Strength"].default_value = IES_STRENGTH
         L.new(ies.outputs["Fac"], em.inputs["Strength"])
 
@@ -349,6 +348,20 @@ def add_recessed_downlight(name, loc, ies_name="downlight_55deg.ies", power=45.0
     lo.location = (0, 0, -0.025)
     c.objects.link(lo)
     return rt
+
+
+def embed_ies_profile(ies_node, ies_path):
+    """Attach an LM-63 IES file as an INTERNAL text datablock so Modal / packed .blend renders never lose IES data."""
+    fname = os.path.basename(ies_path)
+    txt = bpy.data.texts.get(fname)
+    if txt is None:
+        txt = bpy.data.texts.new(fname)
+    if not txt.as_string():
+        with open(ies_path, "r", encoding="utf-8") as f:
+            txt.write(f.read())
+    ies_node.mode = "INTERNAL"
+    ies_node.ies = txt
+    return txt
 
 
 def aim_camera(cam_obj, target, lens_mm=32.0, fstop=4.5, focus_dist=None,

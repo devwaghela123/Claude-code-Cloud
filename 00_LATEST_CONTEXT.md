@@ -1,4 +1,7 @@
-> **Newest (26–27 Nov, branch `antigravity/new-method-standard`): New Method integration COMPLETE — now the ONE repo standard.**
+> **Newest (27 Nov, branch `antigravity/nm8-review-2026-11-27`): Independent 1:1 review of `nm8_stills_v1` + 5 library/gate fixes (`docs/reviews/2026-11-27_nm8_stills_review.md`).**
+> Fixed `archkit.mats()["plaster_int"]` (neutral `Plaster001` cures interior brown mud-cast), `archkit.wall()` empty-openings hang, auto-INTERNAL IES embedding in `lookdev.py`, `preflight.py` (Rule 3b lens + open-sky MEP hanger gates), `light_check.py` (exterior sky-collapse check + `rb` readout), loud missing-Poly-Haven logging in `home_v2.py`, and `continue-on-error` on CI artifact upload.
+>
+> **26–27 Nov: New Method is the ONE repo standard.**
 > Start with **`docs/method/README.md`** (`NEW_WAYS.md`, `RETIRED_PATTERNS.md`, `DONT.md`, `proofs/INDEX.md`) and the context transfer **`docs/handoff/2026-11-27_CONTEXT_TRANSFER_keynote_v2_new_method.md`**.
 > One unified code stack replaces all legacy material/lighting/flow paths: `assets/standard/_lib/std.py` (calibrated PBR `0.03–0.80`, metric UVs, `arch_glass()`, per-variant HDRI + 1:1 crop proofs), `assets/standard/arch_kit/archkit.py`, `film/lib/lookdev.py` (Cycles AgX, linear HDR compositor, canonical IES practicals, physical Coandă air & `mep.py`/refractive water), `film/lib/preflight.py`, and `film/tools/light_check.py` (with `--mode stage` dark-stage exception & `--boiling`).
 > Legacy 2D flow hacks (`heat_haze`, `flow`, `cool_air`) moved to `film/retired/legacy_2d_fx.py`; neon FX assets (`fx_airflow`, `fx_waterflow`, `flow_ribbons`) moved to `assets/standard/_retired/`.

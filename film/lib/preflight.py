@@ -227,6 +227,56 @@ def check_grounded(scene, prop_names, floor_z, max_sink=0.035, max_float=0.045):
     return issues
 
 
+def check_camera_rule3b(scene, cam_obj, mode="interior"):
+    """Rule 3b: lenses must stay within 24–50 mm (up to 85 mm for a single product hero on stage)."""
+    if cam_obj is None or cam_obj.type != "CAMERA":
+        return ["CAMERA MISSING: scene.camera is not set"]
+    lens = float(cam_obj.data.lens)
+    hi = 85.0 if mode == "stage" else 50.0
+    if lens < 23.9 or lens > hi + 0.1:
+        return [f"CAMERA RULE 3b: '{cam_obj.name}' lens={lens:.1f} mm outside allowed 24–{hi:.0f} mm"]
+    return []
+
+
+def check_mep_sky_hangers(scene):
+    """Detect ceiling-hanger MEP rods ending in open sky (e.g. mep.SLAB_Z set inside an open-air roof court)."""
+    issues = []
+    try:
+        import mep
+    except Exception:
+        return issues
+    if not getattr(mep, "RODS", None):
+        return issues
+    dg = bpy.context.evaluated_depsgraph_get()
+    up = Vector((0.0, 0.0, 1.0))
+    for rod in mep.RODS:
+        a, b = Vector(rod[0]), Vector(rod[1])
+        run_nm = rod[3] if len(rod) > 3 else "pipe"
+        # Only inspect upward ceiling hangers (floor stands go downward: b.z < a.z)
+        if b.z <= a.z + 0.05:
+            continue
+        origin = Vector((b.x, b.y, b.z - 0.04))
+        # Walk up to 3 hits skipping small MEP bar/plate meshes to verify a real slab/soffit exists above
+        hit_solid = False
+        cur = origin
+        for _ in range(4):
+            hit, loc, _, _, ob, _ = scene.ray_cast(dg, cur, up, distance=0.20)
+            if not hit or ob is None:
+                break
+            nl = ob.name.lower()
+            if any(k in nl for k in ("mep", "rod", "bar", "plate", "ring", "hanger", "pipe", "sleeve")):
+                cur = loc + Vector((0.0, 0.0, 0.005))
+                continue
+            hit_solid = True
+            break
+        if not hit_solid:
+            issues.append(
+                f"MEP SKY HANGER: '{run_nm}' ceiling hanger ends at ({b.x:.2f}, {b.y:.2f}, {b.z:.2f}) "
+                f"in open air with no slab/ceiling above (set mep.SLAB_Z=None or use floor stands in open-air courts)"
+            )
+    return issues
+
+
 def run_preflight(scene=None, mode="interior", subjects=(), grounded_props=(),
                   floor_z=None, check_mep=True, strict=True):
     """Run all scene preflight checks; exit non-zero on failure when strict=True."""
@@ -235,6 +285,7 @@ def run_preflight(scene=None, mode="interior", subjects=(), grounded_props=(),
     issues = []
     issues.extend(check_coplanar(sc))
     issues.extend(check_avitor_rule7b(sc))
+    issues.extend(check_camera_rule3b(sc, sc.camera, mode=mode))
     if mode == "interior":
         issues.extend(check_enclosure(sc, sc.camera))
     if subjects:
@@ -247,6 +298,7 @@ def run_preflight(scene=None, mode="interior", subjects=(), grounded_props=(),
             if mep.RUNS:
                 for e in mep.check(verbose=False):
                     issues.append("MEP: " + e)
+                issues.extend(check_mep_sky_hangers(sc))
         except Exception:
             pass
 

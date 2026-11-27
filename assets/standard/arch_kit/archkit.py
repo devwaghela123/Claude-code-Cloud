@@ -116,9 +116,11 @@ def brick_material():
 def mats():
     """Canonical calibrated kit material palette (Rule 5c: true physical linear albedo 0.03..0.80, daylight-passing glass)."""
     return {
-        "plaster":      _tex_mat("kit_plaster_ext", ACG, "Plaster001", 0.55, (0.98, 0.96, 0.92), (0.65, 0.92), 0.38, target_albedo=0.66),
-        "plaster_warm": _tex_mat("kit_plaster_warm", ACG, "PaintedPlaster017", 0.50, (0.98, 0.93, 0.86), (0.62, 0.88), 0.32, target_albedo=0.62),
-        "plaster_int":  _tex_mat("kit_plaster_int", PH, "white_plaster_02", 0.55, (0.98, 0.95, 0.90), (0.68, 0.90), 0.24, target_albedo=0.70),
+        "plaster":      _tex_mat("kit_plaster_ext", ACG, "Plaster001", 0.55, (0.99, 0.97, 0.94), (0.65, 0.92), 0.34, target_albedo=0.68),
+        "plaster_warm": _tex_mat("kit_plaster_warm", ACG, "PaintedPlaster017", 0.50, (0.99, 0.96, 0.92), (0.62, 0.88), 0.24, target_albedo=0.66),
+        "plaster_int":  std.pbr_mat("kit_plaster_int", tex_id="Plaster001", folder=ACG, uv_scale=(0.55, 0.55),
+                                    base_tint=(0.99, 0.98, 0.96), target_albedo=0.72, sat_mult=0.35,
+                                    rough_to=(0.72, 0.92), normal_strength=0.16, macro_var=0.04, ao_dark=0.12),
         "stone":        _tex_mat("kit_travertine", ACG, "Travertine009", 0.65, (0.98, 0.95, 0.90), (0.24, 0.52), 0.42, target_albedo=0.56),
         "concrete":     _tex_mat("kit_concrete", PH, "concrete_wall_006", 0.45, (0.95, 0.94, 0.91), (0.50, 0.82), 0.42, target_albedo=0.40),
         "timber":       _tex_mat("kit_timber", PH, "wood_planks", 0.95, (0.90, 0.65, 0.44), (0.30, 0.52), 0.36, coat=0.15, target_albedo=0.32),
@@ -264,9 +266,10 @@ def wall(coll, name, x0, x1, z0, z1, yf, t, mat, openings=(), axis="x"):
         m.object = c
         m.operation = "DIFFERENCE"
         m.solver = "EXACT"
-    # Keep bevel + weighted_normal after boolean cuts
-    while o.modifiers[0].type in ("BEVEL", "WEIGHTED_NORMAL"):
-        o.modifiers.move(0, len(o.modifiers) - 1)
+    # Keep bevel + weighted_normal after boolean cuts (only when openings actually added BOOLEAN modifiers!)
+    if openings:
+        while o.modifiers[0].type in ("BEVEL", "WEIGHTED_NORMAL"):
+            o.modifiers.move(0, len(o.modifiers) - 1)
     return o
 
 
