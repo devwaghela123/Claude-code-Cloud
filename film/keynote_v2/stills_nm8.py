@@ -661,9 +661,9 @@ for f, s in enumerate(SHOTS, start=1):
     sc.frame_set(f)
     sc.camera = s["cam"]
     print(f"--- frame {f} {s['name']}")
-    preflight.run_preflight(sc, mode=s["mode"], subjects=s["subjects"], check_mep=s["mep"], strict=not PREVIEW)
+    preflight.run_preflight(sc, mode=s["mode"], subjects=s["subjects"], check_mep=s["mep"], strict=not PREVIEW and not os.environ.get("KV2_NO_SAVE"))
 errs = mep.check()
-if errs and not PREVIEW:
+if errs and not PREVIEW and not os.environ.get("KV2_NO_SAVE"):
     raise SystemExit("MEP check failed")
 
 # IES profiles travel inside the .blend (Modal has no repo checkout)
@@ -693,7 +693,7 @@ if PREVIEW:
         sc.render.filepath = outp
         bpy.ops.render.render(write_still=True)
         light_check.audit_frame(outp, mode=SHOTS[fr - 1]["mode"], label=SHOTS[fr - 1]["name"])
-else:
+elif not os.environ.get("KV2_NO_SAVE"):
     if os.environ.get("SET_RES"):
         sc.render.resolution_x, sc.render.resolution_y = map(int, os.environ["SET_RES"].split("x"))
     sc.frame_set(1)

@@ -1,0 +1,138 @@
+{
+ "total": 198.75,
+ "scenes": [
+  {
+   "name": "intro",
+   "start": 0.0,
+   "dur": 6.925,
+   "vo_at": 1.2,
+   "vo_len": 4.650938
+  },
+  {
+   "name": "waste",
+   "start": 6.925,
+   "dur": 10.122,
+   "vo_at": 8.125,
+   "vo_len": 8.021792
+  },
+  {
+   "name": "twice",
+   "start": 17.047,
+   "dur": 7.6,
+   "vo_at": 18.247,
+   "vo_len": 5.500458
+  },
+  {
+   "name": "three",
+   "start": 24.647,
+   "dur": 9.861,
+   "vo_at": 25.847,
+   "vo_len": 7.760688
+  },
+  {
+   "name": "again",
+   "start": 34.508,
+   "dur": 7.765,
+   "vo_at": 35.708,
+   "vo_len": 5.665021
+  },
+  {
+   "name": "one",
+   "start": 42.273,
+   "dur": 8.973,
+   "vo_at": 43.473,
+   "vo_len": 6.136208
+  },
+  {
+   "name": "both",
+   "start": 51.246,
+   "dur": 17.257,
+   "vo_at": 52.446,
+   "vo_len": 15.156896
+  },
+  {
+   "name": "liters",
+   "start": 68.503,
+   "dur": 12.653,
+   "vo_at": 69.703,
+   "vo_len": 10.553104
+  },
+  {
+   "name": "power",
+   "start": 81.156,
+   "dur": 6.796,
+   "vo_at": 82.356,
+   "vo_len": 4.695958
+  },
+  {
+   "name": "temps",
+   "start": 87.952,
+   "dur": 13.124,
+   "vo_at": 89.152,
+   "vo_len": 11.024417
+  },
+  {
+   "name": "heater",
+   "start": 101.076,
+   "dur": 7.893,
+   "vo_at": 102.276,
+   "vo_len": 5.793333
+  },
+  {
+   "name": "compare",
+   "start": 108.97,
+   "dur": 13.932,
+   "vo_at": 110.17,
+   "vo_len": 11.831646
+  },
+  {
+   "name": "property",
+   "start": 122.901,
+   "dur": 18.689,
+   "vo_at": 124.101,
+   "vo_len": 16.588979
+  },
+  {
+   "name": "who",
+   "start": 141.59,
+   "dur": 11.972,
+   "vo_at": 142.79,
+   "vo_len": 9.871625
+  },
+  {
+   "name": "fits",
+   "start": 153.562,
+   "dur": 10.539,
+   "vo_at": 154.762,
+   "vo_len": 8.439479
+  },
+  {
+   "name": "recap",
+   "start": 164.101,
+   "dur": 8.715,
+   "vo_at": 165.301,
+   "vo_len": 6.615292
+  },
+  {
+   "name": "omt",
+   "start": 172.817,
+   "dur": 4.113,
+   "vo_at": 173.417,
+   "vo_len": 2.031083
+  },
+  {
+   "name": "promise",
+   "start": 176.93,
+   "dur": 10.499,
+   "vo_at": 178.13,
+   "vo_len": 7.977396
+  },
+  {
+   "name": "close",
+   "start": 187.428,
+   "dur": 11.322,
+   "vo_at": 188.028,
+   "vo_len": 2.822042
+  }
+ ]
+}

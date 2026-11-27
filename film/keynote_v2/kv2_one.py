@@ -50,6 +50,15 @@ sc.render.fps = 60
 f0 = 1
 if kind == "nm8b":                               # a plate on that still's own keyed frame (world / sun / exposure)
     f0 = int(spec.get("nm8b_frame", 1)); N = 1
+if kind == "py" and N == 1 and spec.get("frame"):  # a plate of one shot of a multi-shot builder
+    f0 = int(spec["frame"])
+if spec.get("freeze_at"):                        # a multi-shot builder: take one shot's keyed light, then drop all keys
+    sc.frame_set(int(spec["freeze_at"]))         # (drivers, e.g. the heat-shimmer noise, keep running)
+    ids = list(bpy.data.scenes) + list(bpy.data.objects) + list(bpy.data.lights) + list(bpy.data.worlds) + list(bpy.data.materials)
+    ids += [i.node_tree for i in list(bpy.data.lights) + list(bpy.data.worlds) + list(bpy.data.materials) if getattr(i, "node_tree", None)]
+    for idb in ids:
+        if idb.animation_data and idb.animation_data.action:
+            idb.animation_data.action = None
 sc.frame_start, sc.frame_end = f0, f0 + N - 1
 if N > 1:
     sc.render.motion_blur_shutter = 0.5

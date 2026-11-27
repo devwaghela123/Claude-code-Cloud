@@ -1,0 +1,1 @@
+{"name": "kv2_motion", "set": "kv2_motion", "builder": "film/keynote_v2/kv2_build.py", "batch": "motion", "account": "projetx", "res": "1920x1080", "samples": 32, "gpus": 8, "chunk": 30, "budget_usd": 6.0}

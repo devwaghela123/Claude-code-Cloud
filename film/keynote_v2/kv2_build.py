@@ -29,6 +29,9 @@ BATCHES = {
         ("m_court", "ag:court", {"frames": 360, "push": 0.9}),
         ("m_cutaway", "ag:cutaway", {"frames": 360, "push": 0.6}),
         ("m_pool", "ag:bungalow_pool", {"frames": 240, "push": 1.2, "rise": 0.15}),
+        ("m_wastehot", "py:film/keynote_v2/kv2_regular.py", {"frames": 300, "push": 0.25, "camera": "Cam_WasteHot", "freeze_at": 2}),
+        ("regular", "py:film/keynote_v2/kv2_regular.py", {"res": P, "keep_frames": True}),
+        ("floor", "py:film/keynote_v2/stills_nm8.py", {"res": P, "frame": 3, "camera": "Cam_3_floor"}),
     ],
 }
 

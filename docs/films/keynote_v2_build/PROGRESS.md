@@ -43,3 +43,8 @@ legacy builds (Antigravity flaw #4): usable as mid/background, not as hero.
 3. One-frame 1080p contact sheet of every shot on Modal (~$0.3), review, fix.
 4. Sequences at 30 fps, 32-48 spp, chunks <= 1,500 frames, budget cap per job.
 5. GPU RIFE 30->60 on Modal; Remotion 4b type layer at native 1080p60; mix -16 LUFS; stitch; verify; push.
+- 03:35 voice: 19 Lily lines generated (render/results/f05v3/kv2_vo/vo), 151 s of speech; timing = original scene slots -> 3:18.75 (/tmp timeline in film/keynote_v2/kv2_timeline.json)
+- 03:40 RIFE: running a downloaded binary was blocked on this VM; switched to native 60 fps for camera moves + 2560x1440 plates moved in post at 60 fps (no interpolation at all)
+- 03:55 batch 1 "kv2_plates" (forbiddenelon, free): 6 Antigravity rooms + 3 round-3 stills + 10 stage plates
+- 04:20 batch 2 "kv2_motion" (projetx, guard $6): 5 native-60 moves (reveal, court, cutaway, pool, heat shimmer) + regular-way plates + floor section
+- next: kv2_edit.py (local): plates moved at 60 fps, 4b type, VO + score + Foley at -16 LUFS -> film/out/AVITOR_keynote_v2_1080p60.mp4
