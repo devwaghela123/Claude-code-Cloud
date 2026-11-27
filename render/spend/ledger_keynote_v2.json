@@ -1,1 +1,9 @@
-{"jobs": []}
+{
+ "jobs": [
+  {
+   "account": "forbidden",
+   "job": "kv2_plates",
+   "usd": 0.39
+  }
+ ]
+}
