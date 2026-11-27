@@ -50,7 +50,7 @@ jobs:
         run: |
           J=$(git diff --name-only HEAD~1 HEAD -- 'render/sets/*.json' | head -1)
           echo "job=$J" >> "$GITHUB_OUTPUT"; [ -n "$J" ] || exit 0
-          for k in name set res samples budget_usd builder frames gpus chunk vo_only quality account; do echo "$(echo $k | tr a-z A-Z)=$(python -c "import json;print(json.load(open('$J')).get('$k',''))")" >> "$GITHUB_ENV"; done
+          for k in name set res samples budget_usd builder frames gpus chunk vo_only quality account batch; do echo "$(echo $k | tr a-z A-Z)=$(python -c "import json;print(json.load(open('$J')).get('$k',''))")" >> "$GITHUB_ENV"; done
       - name: Spend cap (Dev, 28 Nov - projetx $10 real money total, forbiddenelon free credit only)
         if: steps.pick.outputs.job != '' && env.VO_ONLY != 'True'
         run: |
@@ -91,18 +91,23 @@ jobs:
           pip install -q bpy==5.2.2 modal numpy pillow
           python antigravity_method/lib/fetch_assets.py 2>&1 | tail -3      # 2K maps + Poly Haven models; packed into the .blend below
           SET_RES=$RES SET_BLEND=/tmp/$SET.blend python ${BUILDER:-assets/standard/$SET/build.py} 2>&1 | grep -E "LAYOUT|CHECK|PREFLIGHT|BUILT|ISSUE|BLOCKED|^  [A-Z-]|Saved /|TEASER|Error|Traceback|failed"
-          test -f /tmp/$SET.blend
           modal volume create avitor-scenes 2>/dev/null || true
-          modal volume put --force avitor-scenes /tmp/$SET.blend /$NAME.blend
+          if [ -f /tmp/multi.json ]; then       # a batch builder: several .blend files, one per shot source
+            for row in $(python -c "import json;[print(r['id']+'='+r['blend']) for r in json.load(open('/tmp/multi.json'))]"); do
+              modal volume put --force avitor-scenes "${row#*=}" "/${NAME}_${row%%=*}.blend"; done
+          else
+            test -f /tmp/$SET.blend
+            modal volume put --force avitor-scenes /tmp/$SET.blend /$NAME.blend
+          fi
       - name: Render the 5 cameras on one L40S (spend guard)
         if: steps.pick.outputs.job != '' && env.VO_ONLY != 'True'
         run: |
-          python -c "import json,os;json.dump([{'blend':os.environ['NAME']+'.blend','frames':os.environ.get('FRAMES') or '1-5','outdir':'/tmp/frames'}],open('/tmp/jobs.json','w'))"
+          python -c "import json,os;N=os.environ['NAME'];M='/tmp/multi.json';json.dump([{'blend':f\"{N}_{r['id']}.blend\",'frames':r['frames'],'outdir':'/tmp/frames/'+r['id']} for r in json.load(open(M))] if os.path.exists(M) else [{'blend':N+'.blend','frames':os.environ.get('FRAMES') or '1-5','outdir':'/tmp/frames'}],open('/tmp/jobs.json','w'))"
           MAX_GPUS=${GPUS:-1} BUDGET_USD=$BUDGET_USD modal run film/tools/modal_batch.py --jobs /tmp/jobs.json --samples $SAMPLES --chunk ${CHUNK:-5} 2>&1 | tee /tmp/render.log | grep -vE "^\s*$" | tail -25
           python film/tools/spend_cap.py record "$ACCOUNT" "$NAME" /tmp/render.log
-          if [ -f /tmp/shots.json ]; then D=render/results/f05v3/$NAME; python film/f05v3/pack.py /tmp/shots.json /tmp/frames $D; else D=render/results/sets/$NAME; mkdir -p $D; cp /tmp/frames/*.jpg $D/; fi
+          if [ -f /tmp/shots.json ]; then D=render/results/f05v3/$NAME; python film/f05v3/pack.py /tmp/shots.json /tmp/frames $D; else D=render/results/sets/$NAME; mkdir -p $D; cp -r /tmp/frames/. $D/; fi
           echo "D=$D" >> "$GITHUB_ENV"
-          python film/tools/light_check.py $D/*.jpg || true
+          python film/tools/light_check.py $(find $D -name "*.jpg" | sort | head -60) || true
           ls -la $D
       - name: Keep the frames as an artifact too
         if: always() && steps.pick.outputs.job != ''

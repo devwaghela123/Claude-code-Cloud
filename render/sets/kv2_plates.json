@@ -1,0 +1,1 @@
+{"name": "kv2_plates", "set": "kv2_plates", "builder": "film/keynote_v2/kv2_build.py", "batch": "plates", "account": "forbidden", "res": "2560x1440", "samples": 64, "gpus": 4, "chunk": 1, "budget_usd": 2.6}

@@ -551,7 +551,7 @@ if PREVIEW:
             crop.filepath_raw = os.path.join(outd, f"f{fr}_{s['name']}_crop{k}.png")
             crop.file_format = "PNG"
             crop.save()
-else:
+elif not os.environ.get("KV2_NO_SAVE"):
     if os.environ.get("SET_RES"):
         sc.render.resolution_x, sc.render.resolution_y = map(int, os.environ["SET_RES"].split("x"))
     sc.frame_set(1)
