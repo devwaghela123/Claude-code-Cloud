@@ -21,6 +21,7 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 R = os.path.join(REPO, "render", "results", "sets")
 PL = os.path.join(R, "kv2_plates")
 MO = os.path.join(R, "kv2_motion")
+FX = os.path.join(R, "kv2_fix")          # re-renders (no glowing pipes) win over the first takes
 VO = os.path.join(REPO, "render", "results", "f05v3", "kv2_vo", "vo")
 TL = json.load(open(os.path.join(os.path.dirname(__file__), "kv2_timeline.json")))
 FD = os.environ.get("FONT_DIR", "/tmp/kv2_fonts")
@@ -33,7 +34,7 @@ def F(name, size):
 
 
 def plate(pid, frame=1):
-    for root in (PL, MO):
+    for root in (FX, PL, MO):
         p = os.path.join(root, pid, f"f{frame:04d}.jpg")
         if os.path.exists(p):
             return p
@@ -43,7 +44,8 @@ def plate(pid, frame=1):
 
 
 def seq(mid):
-    return os.path.join(MO, mid)
+    f = os.path.join(FX, mid)
+    return f if os.path.isdir(f) and len(os.listdir(f)) > 30 else os.path.join(MO, mid)
 
 
 # ---------------------------------------------------------------- shots: (t0, t1 within scene, source, move)
