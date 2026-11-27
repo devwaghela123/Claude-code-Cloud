@@ -65,7 +65,7 @@ def render_chunk(blend: str, frames: list, samples: int) -> list:
         path = f"/tmp/f{f:04d}.jpg"
         sc.render.filepath = path
         bpy.ops.render.render(write_still=True)
-        out.append((f, open(path, "rb").read(), round(time.time() - t, 1)))
+        out.append((f, open(path, "rb").read(), round(time.time() - t, 1), blend))   # results arrive out of order: carry the blend
     print(f"{blend} {frames[0]}-{frames[-1]} device={chosen} open={time.time() - t0 - sum(o[2] for o in out):.0f}s "
           f"frames={[o[2] for o in out][:3]}...")
     try:
@@ -103,9 +103,9 @@ def main(jobs: str, samples: int = 64, chunk: int = 30):
     # stop the run (Modal cancels the queued chunks) once the estimate reaches BUDGET_USD
     budget = float(os.environ.get("BUDGET_USD", "0") or 0); rate = float(os.environ.get("CONTAINER_USD_S", "0.00071"))
     nframes = sum(len(c[1]) for c in calls)
-    for result, call in zip(render_chunk.starmap([(c[0], c[1], samples) for c in calls], order_outputs=False), calls):
-        for f, png, secs in result:
-            open(f"{outdirs[call[0]]}/f{f:04d}.jpg", "wb").write(png)
+    for result in render_chunk.starmap([(c[0], c[1], samples) for c in calls], order_outputs=False):
+        for f, png, secs, blend in result:
+            open(f"{outdirs[blend]}/f{f:04d}.jpg", "wb").write(png)
             total += secs
             done += 1
         wall = time.time() - t0; spent = wall * min(MAX_GPUS, len(calls)) * rate

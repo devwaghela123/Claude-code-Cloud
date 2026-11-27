@@ -32,6 +32,7 @@ BATCHES = {
         ("m_wastehot", "py:film/keynote_v2/kv2_regular.py", {"frames": 300, "push": 0.25, "camera": "Cam_WasteHot", "freeze_at": 2}),
         ("regular", "py:film/keynote_v2/kv2_regular.py", {"res": P, "keep_frames": True}),
         ("floor", "py:film/keynote_v2/stills_nm8.py", {"res": P, "frame": 3, "camera": "Cam_3_floor"}),
+        ("stage", "py:film/keynote_v2/kv2_stage.py", {"res": P, "keep_frames": True, "only": "3-3"}),
     ],
 }
 
@@ -51,7 +52,7 @@ def main():
             n = len(m.group(1).split(",")) if m else 0
             if r.returncode or not os.path.exists(blend):
                 print("KV2 FAILED", bid); continue
-            out.append({"id": bid, "blend": blend, "frames": f"1-{n}"})
+            out.append({"id": bid, "blend": blend, "frames": spec.get("only", f"1-{n}")})
             continue
         r = subprocess.run([sys.executable, os.path.join(REPO, "film", "keynote_v2", "kv2_one.py"), scene, blend, json.dumps(spec)],
                            capture_output=True, text=True)
