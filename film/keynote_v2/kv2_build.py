@@ -30,6 +30,7 @@ BATCHES = {
         ("ag_court", "ag:court", {"res": P}),
         ("ag_pool", "ag:bungalow_pool", {"res": P}),
     ],
+    "extra": [("stage", "py:film/keynote_v2/kv2_stage.py", {"res": P, "keep_frames": True, "only": "11-11"})],
     # motion: native 60 fps camera moves at 1920x1080
     "motion": [
         ("m_one", "ag:studio_reveal", {"frames": 540, "push": 0.55, "lights_up": 1.6}),

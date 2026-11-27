@@ -208,6 +208,19 @@ kW, r1W, r2W = rig(X, (X, 0, 0.8), 2.4)
 cW = cam("Cam_Who", (X - 0.9, -4.9, 1.25), (X, 0.0, 0.95), lens=40.0)
 FRAMES.append(("who", cW, {kW: 140, r1W: 95, r2W: 85}, 0.0, []))
 
+# ---- 11 inside a ducted fan-coil unit: casing off, water coil + blowers + drip tray, hung on its rods   (x = 86)
+X = 86.0
+fl = HV.load("fcu_ducted", "STD_fcu_ducted__slim")
+for ob in [x for x in fl.objects if x is not None]:   # the cutaway: casing, plenum boxes and stiffeners lifted off
+    if any(k in ob.name for k in ("fcu_casing", "casing_stiffener", "return_plenum_box", "electrical_warn")):
+        ob.hide_render = True
+fcu = HV.place(fl, "FCU_Open", (X, 0.0, 1.35), math.radians(-28), C)
+kU = light("FcuKey", (X - 0.4, -1.8, 3.0), (X, 0.4, 1.45), 1.6, 1.0, 5200, 110, 60)
+r1U = light("FcuRimC", (X - 2.4, 1.6, 2.4), (X, 0.4, 1.55), 0.8, 1.6, 9000, 70, 70)
+r2U = light("FcuRimW", (X + 2.4, 1.4, 2.2), (X, 0.4, 1.55), 0.7, 1.6, 3000, 70, 70)
+cU = cam("Cam_FcuOpen", (X + 0.75, -1.75, 2.45), (X - 0.02, 0.38, 1.42), lens=40.0, f=5.6)
+FRAMES.append(("fcu_open", cU, {kU: 120, r1U: 70, r2U: 70}, 0.15, []))
+
 # ---------------------------------------------------------------- world, keys per frame, gates
 w = bpy.data.worlds.new("KV2_Stage_World")
 sc.world = w

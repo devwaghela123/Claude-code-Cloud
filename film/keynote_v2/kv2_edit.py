@@ -22,6 +22,7 @@ R = os.path.join(REPO, "render", "results", "sets")
 PL = os.path.join(R, "kv2_plates")
 MO = os.path.join(R, "kv2_motion")
 FX = os.path.join(R, "kv2_fix")          # re-renders (no glowing pipes) win over the first takes
+EXR = os.path.join(R, "kv2_extra")
 VO = os.path.join(REPO, "render", "results", "f05v3", "kv2_vo", "vo")
 TL = json.load(open(os.path.join(os.path.dirname(__file__), "kv2_timeline.json")))
 FD = os.environ.get("FONT_DIR", "/tmp/kv2_fonts")
@@ -34,7 +35,7 @@ def F(name, size):
 
 
 def plate(pid, frame=1):
-    for root in (FX, PL, MO):
+    for root in (FX, EXR, PL, MO):
         p = os.path.join(root, pid, f"f{frame:04d}.jpg")
         if os.path.exists(p):
             return p
@@ -60,8 +61,9 @@ SHOTS = {
     "three": [(0, 99, ("x", [("stage", 1, 0.0), ("stage", 2, "p1"), ("stage", 3, "p2"), ("stage", 4, "p3")]), (1.00, 1.05, (0.5, 0.55), (0.5, 0.55)))],
     "again": [(0, 99, ("p", "stage", 4), (1.05, 1.12, (0.5, 0.55), (0.5, 0.55)))],
     "one": [(0, 99, ("m", "m_one", 1, 450), None)],      # the push ends before the unit touches the frame edge
-    "both": [(0, 6.0, ("m", "m_court", 1), None), (6.0, 10.6, ("p", "nm8b_study", 1), SLOW_IN),
-             (10.6, 99, ("p", "ag_living", 1), (1.02, 1.09, (0.5, 0.5), (0.47, 0.5)))],
+    "both": [(0, 5.4, ("m", "m_court", 1), None), (5.4, 9.0, ("p", "nm8b_study", 1), SLOW_IN),
+             (9.0, 13.0, ("p", "stage", 11), (1.00, 1.07, (0.5, 0.5), (0.48, 0.5))),
+             (13.0, 99, ("p", "ag_living", 1), (1.02, 1.09, (0.5, 0.5), (0.47, 0.5)))],
     "liters": [(0, 3.4, ("p", "stage", 5), (1.00, 1.04, (0.5, 0.5), (0.5, 0.5))), (3.4, 7.6, ("p", "stage", 6), (1.04, 1.08, (0.5, 0.5), (0.5, 0.5))),
                (7.6, 9.3, ("p", "ag_bathroom", 1), (1.10, 1.16, (0.5, 0.45), (0.5, 0.45))), (9.3, 11.0, ("p", "ag_kitchen", 1), (1.08, 1.14, (0.55, 0.5), (0.55, 0.5))),
                (11.0, 99, ("p", "nm8b_laundry", 3), (1.06, 1.12, (0.7, 0.75), (0.7, 0.72)))],
@@ -93,7 +95,9 @@ TYPE = {
     "three": [("p1", 99, "label3", ("Cooling system", 0)), ("p2", 99, "label3", ("Water heater", 1)), ("p3", 99, "label3", ("Energy saver", 2))],
     "again": [("v0", 99, "label3", ("Cooling system", 0)), ("v0", 99, "label3", ("Water heater", 1)), ("v0", 99, "label3", ("Energy saver", 2))],
     "one": [("p2", 99, "wordmark", None)],
-    "both": [("p1", 99, "lower", ("Cools your rooms. Heats your water.", "At the same time."))],
+    "both": [("p1", 9.0, "lower", ("Cools your rooms. Heats your water.", "At the same time.")),
+             (9.0, 13.0, "lower", ("Inside: a water coil, two blowers, a drip tray.", "Only water reaches the room. The gas stays outside.")),
+             (13.0, 99, "lower", ("Cooling and heating,", "both at the same time."))],
     "liters": [(3.4, 7.6, "count", (570, "litres of hot water an hour", "5 TR AVITOR")), (7.6, 99, "lower", ("About 10 hot showers, every hour.", None))],
     "power": [("v0", 99, "big40", None), ("v0", 99, "foot", FOOT_40)],
     "temps": [(0.3, 4.4, "num", ("16 °C", "Cool air")), (4.4, 8.8, "num", ("30 °C", "Warm air")), (8.8, 99, "num", ("55 °C", "Hot water")),
@@ -221,7 +225,9 @@ def draw_type(img, scn_name, scn, t, dur):
             for i, item in enumerate(pay):
                 ai = al * ease((t - t0 - 0.9 * i) / 0.35)
                 if ai > 0:
-                    shadow_text(img, (120, 90 + i * 58), item, F("GeneralSans-Medium.otf", 40), alpha=ai)
+                    if i == 0:
+                        vignette(img, al)
+                    shadow_text(img, (120 + (i // 3) * 620, H - 250 + (i % 3) * 58), item, F("GeneralSans-Medium.otf", 40), alpha=ai)
         elif kind == "scale":
             shadow_text(img, (W // 2, 120), pay[0], F("ClashGrotesk-Medium.otf", 64), alpha=al, anchor="mm")
             shadow_text(img, (W // 2, 210), pay[1], F("ClashGrotesk-Medium.otf", 52), alpha=al, anchor="mm")

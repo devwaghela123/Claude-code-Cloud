@@ -1,0 +1,1 @@
+{"name": "kv2_extra", "set": "kv2_extra", "builder": "film/keynote_v2/kv2_build.py", "batch": "extra", "account": "forbidden", "res": "2560x1440", "samples": 64, "gpus": 1, "chunk": 1, "budget_usd": 0.6}
