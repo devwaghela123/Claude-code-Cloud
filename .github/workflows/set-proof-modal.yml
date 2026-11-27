@@ -35,6 +35,7 @@ jobs:
             film/f05v4
             film/lib
             film/keynote_v2
+            antigravity_method
             film/models05v2/enrich_white.png
             render/results/f05v3
             print/stickers_v2/fonts
@@ -63,12 +64,21 @@ jobs:
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg >/dev/null)
           mkdir -p render/results/f05v3/$NAME/vo
           python film/tools/film02_vo.py "$J" render/results/f05v3/$NAME/vo 2>&1 | tail -12
+      - name: Cache the 2K Poly Haven maps and models (CC0)
+        if: steps.pick.outputs.job != '' && env.VO_ONLY != 'True'
+        uses: actions/cache@v4
+        with:
+          path: /tmp/avitor_new_method_cache
+          key: avitor-assets-${{ hashFiles('antigravity_method/lib/fetch_assets.py') }}
       - name: Build the set and upload it
         if: steps.pick.outputs.job != '' && env.VO_ONLY != 'True'
+        env:
+          AVITOR_WORK_DIR: /tmp/avitor_new_method_cache
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
           pip install -q bpy==5.2.2 modal numpy pillow
-          SET_RES=$RES SET_BLEND=/tmp/$SET.blend python ${BUILDER:-assets/standard/$SET/build.py} 2>&1 | grep -E "LAYOUT|CHECK|PREFLIGHT|BUILT|^  [A-Z-]|Saved /|TEASER|Error|Traceback|failed"
+          python antigravity_method/lib/fetch_assets.py 2>&1 | tail -3      # 2K maps + Poly Haven models; packed into the .blend below
+          SET_RES=$RES SET_BLEND=/tmp/$SET.blend python ${BUILDER:-assets/standard/$SET/build.py} 2>&1 | grep -E "LAYOUT|CHECK|PREFLIGHT|BUILT|ISSUE|BLOCKED|^  [A-Z-]|Saved /|TEASER|Error|Traceback|failed"
           test -f /tmp/$SET.blend
           modal volume create avitor-scenes 2>/dev/null || true
           modal volume put --force avitor-scenes /tmp/$SET.blend /$NAME.blend

@@ -185,6 +185,7 @@ def _try_place_polyhaven(coll_tgt, model_id, name, loc, rot_z_deg=0.0, scale=1.0
     """Place a cached Poly Haven CC0 model if available; log loudly to ISSUES if missing (never vanish silently on CI!)."""
     candidates = (
         os.path.join(REPO, "assets", "library", "polyhaven", "models", model_id, f"{model_id}.blend"),
+        os.path.join(REPO, "assets", "library", "polyhaven", f"{model_id}.blend"),    # the 16 models already in the repo
         os.path.join(os.environ.get("AVITOR_WORK_DIR", "/tmp/avitor_new_method_cache"), "ph", "models", model_id, f"{model_id}.blend"),
     )
     for cache in candidates:
