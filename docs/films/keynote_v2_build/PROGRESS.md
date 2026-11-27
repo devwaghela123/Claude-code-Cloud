@@ -1,0 +1,39 @@
+# Keynote v2 build: progress log (read this first when resuming)
+
+## Status: ASSESSED, WAITING FOR DEV'S GO (28 Nov, 03:10 IST). Nothing rendered, nothing spent.
+Timer: a scheduled check-in fires at 07:10 IST (trig_015K3FzuvpC7UzYcVZtTTypC). Do not start renders before Dev approves.
+
+## Assessment (28 Nov, 03:00 IST)
+**Modal billing (read live via modal-billing.yml, run 46070719471, $0):**
+| Account | Metered Nov | Credit used | Billed (real money) | Left |
+|---|---|---|---|---|
+| projetx | $39.01 | $30.00 | **$8.66 already billed** | $0 free: every new job is real money |
+| forbiddenelon | $27.02 | $26.96 | $0 | ~$3 free |
+| devwaghela44 | not checked (never used) | | | |
+Credits reset 1 Dec (UTC), about 3 days.
+
+**Cost of the film (measured rates):** 3:15 at 30 fps = ~5,850 frames. New-method frames measured 3-5 s each on L40S at
+64 spp after warm-up (nm8 runs) -> ~$7-9 at 32-48 spp, ~$12-14 at 64 spp, plus GPU RIFE 30->60 (~$1-2), Remotion type
+layer (~$2 CPU fan-out), contact sheets/proofs (~$0.5). **Total ~ $10-16.**
+
+**Voice:** no clean stems of the original Lily VO exist in the repo (only the final mix inside the old MP4). Patching two
+lines means re-voicing all 19 lines with Lily (same voice, same settings) on the GitHub runner (XI_KEY), ~2,400 characters.
+Fixed lines: "Seven models, from three to twenty tons." / "...comes with a three-year warranty on the outdoor unit." (on
+screen: "3-year warranty on the outdoor unit*" + "*Terms and conditions apply."), "AVITOR" never "Avatar".
+
+**Tools:** Remotion project film/mg (no node_modules here; CI/Modal path film/tools/modal_remotion.py exists, proven).
+GPU RIFE: not in the repo yet (needs a Modal function, rife-ncnn-vulkan or Practical-RIFE, + a test). minterpolate banned.
+**Assets:** every named asset exists (asm_ceiling_xray, floor_heating, fcu_ducted, wall_split_indoor, cassette_compact,
+ahu, fx_thermal, energy_meter_display, product_plinths, geyser, split facade, vrf_outdoor, pool_module, warranty_badge,
+hotel/hospital/office/factory sets, apartment_block, penthouse_terrace, showers, controller_panel). Many are untextured
+legacy builds (Antigravity flaw #4): usable as mid/background, not as hero.
+**End card (Keynote.tsx):** PATENT APPLIED, +91 98201 12340 | +91 91526 13999, A701, 7th Floor, Integrated Arcade
+(Karma Siddhi), Above Laxmi Farsan, Near Natural Ice Creams, RB Mehta Marg, Patel Chowk, Ghatkopar (E), Mumbai 400 077.
+
+## Plan once approved (7-8 h)
+1. Voice: re-voice 19 lines (Lily) on the runner -> timing -> scene lengths (>= 187 s).
+2. Build: one scene file per world (home exterior + court, interiors x5, stage, regular-way, places), all shots as
+   cameras in few .blends (multi-camera pattern from nm8), preflight + light_check per camera.
+3. One-frame 1080p contact sheet of every shot on Modal (~$0.3), review, fix.
+4. Sequences at 30 fps, 32-48 spp, chunks <= 1,500 frames, budget cap per job.
+5. GPU RIFE 30->60 on Modal; Remotion 4b type layer at native 1080p60; mix -16 LUFS; stitch; verify; push.
