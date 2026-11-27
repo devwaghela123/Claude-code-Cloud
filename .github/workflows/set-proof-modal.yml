@@ -2,7 +2,7 @@
 # Set proofs on Modal (projetx only): build a ready set on the runner, render its 5 named cameras (frames 1-5, bound by
 # markers) on one L40S with a spend guard, run the rule-5b light check, push the frames. Push render/sets/*.json:
 #   {"name": "salon_v2_p1", "set": "set_salon", "res": "1280x720", "samples": 128, "budget_usd": 0.5}
-name: Set proof (Modal, projetx)
+name: Set proof (Modal, projetx / forbiddenelon, spend-capped)
 on:
   push:
     branches: ["claude/gallant-mccarthy-u715j8"]
@@ -18,8 +18,10 @@ jobs:
     timeout-minutes: 60
     environment: MODAL_TOKEN_ID
     env:
-      MODAL_TOKEN_ID: ${{ secrets.THIRD_MODAL_TOKEN_ID }}        # projetx; never devwaghela44
+      MODAL_TOKEN_ID: ${{ secrets.THIRD_MODAL_TOKEN_ID }}        # projetx (default); never devwaghela44
       MODAL_TOKEN_SECRET: ${{ secrets.THIRD_MODAL_TOKEN_SECRET }}
+      F_TOKEN_ID: ${{ secrets.FORBIDDEN_MODAL_TOKEN_ID }}         # forbiddenelon: free credit only ("account": "forbidden")
+      F_TOKEN_SECRET: ${{ secrets.FORBIDDEN_MODAL_SECRET }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,6 +33,7 @@ jobs:
             film/tools
             render/sets
             render/results/sets
+            render/spend
             film/f05v3
             film/f05v4
             film/lib
@@ -47,7 +50,16 @@ jobs:
         run: |
           J=$(git diff --name-only HEAD~1 HEAD -- 'render/sets/*.json' | head -1)
           echo "job=$J" >> "$GITHUB_OUTPUT"; [ -n "$J" ] || exit 0
-          for k in name set res samples budget_usd builder frames gpus chunk vo_only quality; do echo "$(echo $k | tr a-z A-Z)=$(python -c "import json;print(json.load(open('$J')).get('$k',''))")" >> "$GITHUB_ENV"; done
+          for k in name set res samples budget_usd builder frames gpus chunk vo_only quality account; do echo "$(echo $k | tr a-z A-Z)=$(python -c "import json;print(json.load(open('$J')).get('$k',''))")" >> "$GITHUB_ENV"; done
+      - name: Spend cap (Dev, 28 Nov - projetx $10 real money total, forbiddenelon free credit only)
+        if: steps.pick.outputs.job != '' && env.VO_ONLY != 'True'
+        run: |
+          pip install -q modal
+          A=${ACCOUNT:-projetx}; echo "ACCOUNT=$A" >> "$GITHUB_ENV"
+          if [ "$A" = forbidden ]; then echo "MODAL_TOKEN_ID=$F_TOKEN_ID" >> "$GITHUB_ENV"; echo "MODAL_TOKEN_SECRET=$F_TOKEN_SECRET" >> "$GITHUB_ENV"; export MODAL_TOKEN_ID=$F_TOKEN_ID MODAL_TOKEN_SECRET=$F_TOKEN_SECRET; fi
+          modal token info 2>&1 | grep -i workspace
+          B=$(python film/tools/spend_cap.py check "$A" "${BUDGET_USD:-0.5}")
+          echo "BUDGET_USD=$B" >> "$GITHUB_ENV"; echo "job budget capped to \$$B"
       - name: Add the builder's REQUIRES to the checkout
         if: steps.pick.outputs.job != '' && env.VO_ONLY != 'True'
         run: |
@@ -86,7 +98,8 @@ jobs:
         if: steps.pick.outputs.job != '' && env.VO_ONLY != 'True'
         run: |
           python -c "import json,os;json.dump([{'blend':os.environ['NAME']+'.blend','frames':os.environ.get('FRAMES') or '1-5','outdir':'/tmp/frames'}],open('/tmp/jobs.json','w'))"
-          MAX_GPUS=${GPUS:-1} BUDGET_USD=$BUDGET_USD modal run film/tools/modal_batch.py --jobs /tmp/jobs.json --samples $SAMPLES --chunk ${CHUNK:-5} 2>&1 | grep -vE "^\s*$" | tail -25
+          MAX_GPUS=${GPUS:-1} BUDGET_USD=$BUDGET_USD modal run film/tools/modal_batch.py --jobs /tmp/jobs.json --samples $SAMPLES --chunk ${CHUNK:-5} 2>&1 | tee /tmp/render.log | grep -vE "^\s*$" | tail -25
+          python film/tools/spend_cap.py record "$ACCOUNT" "$NAME" /tmp/render.log
           if [ -f /tmp/shots.json ]; then D=render/results/f05v3/$NAME; python film/f05v3/pack.py /tmp/shots.json /tmp/frames $D; else D=render/results/sets/$NAME; mkdir -p $D; cp /tmp/frames/*.jpg $D/; fi
           echo "D=$D" >> "$GITHUB_ENV"
           python film/tools/light_check.py $D/*.jpg || true
@@ -104,6 +117,6 @@ jobs:
         if: always() && steps.pick.outputs.job != ''
         run: |
           git config user.name "modal-render"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --sparse -- render/results 2>/dev/null || true; git diff --cached --quiet && exit 0
+          git add --sparse -- render/results render/spend 2>/dev/null || true; git diff --cached --quiet && exit 0
           git commit -q -m "Set proof frames: $NAME"
           for i in 1 2 3 4; do git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git fetch -q origin "$GITHUB_REF_NAME" && git rebase -q FETCH_HEAD; sleep $((4 * i)); done; exit 1

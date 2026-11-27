@@ -11,6 +11,10 @@
 - Modal credits are a monthly free allowance (billed above it). Keep a spend limit set; report spend after each job.
 - Keynote (Remotion, headless Chrome WebGL): GPU path on Modal still needs a one-time test; CPU fan-out
   (`film/tools/modal_remotion.py`) is the proven fallback (~20 min, ~$2 per full video).
+- **Hard spend cap (Dev, 28 Nov): Keynote v2 may spend at most US$10 of REAL money on projetx (its free credit is
+  used up), plus only the free credit left on forbiddenelon (~$3, use it first). Never devwaghela44.** Enforced in code:
+  `film/tools/spend_cap.py` (live Modal billing + ledger `render/spend/ledger_keynote_v2.json`) caps every
+  set-proof job's guard budget and refuses jobs once the cap is reached. A job cut short by the cap is acceptable.
 - Never commit or publish credentials (Modal token lives only in `~/.modal.toml`; ElevenLabs key via `XI_KEY` env).
 
 ## Scripts and inspection (before any render)

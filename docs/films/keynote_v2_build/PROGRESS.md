@@ -1,6 +1,12 @@
 # Keynote v2 build: progress log (read this first when resuming)
 
-## Status: ASSESSED, WAITING FOR DEV'S GO (28 Nov, 03:10 IST). Nothing rendered, nothing spent.
+## Status: PRODUCTION APPROVED by Dev (28 Nov 03:20 IST): full film tonight, ~8 h, Dev asleep, do not ask.
+Money: projetx <= $10 real (hard cap in code), forbiddenelon free ~$3 first, never devwaghela44.
+Approach (Dev): no 3-pass loops; single-frame checks of crucial shots on the local VM ($0); then render sequences.
+VO: re-record all 19 Lily lines; only fixes: seven models 3-20 TR; 3-year warranty on the outdoor unit* (no "comprehensive"); AVITOR said right.
+
+### Log
+- 03:25 spend cap built (film/tools/spend_cap.py + workflow), CLAUDE.md rule added.
 Timer: a scheduled check-in fires at 07:10 IST (trig_015K3FzuvpC7UzYcVZtTTypC). Do not start renders before Dev approves.
 
 ## Assessment (28 Nov, 03:00 IST)
