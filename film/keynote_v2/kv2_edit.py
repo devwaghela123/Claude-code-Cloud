@@ -95,7 +95,7 @@ TYPE = {
     "liters": [(3.4, 7.6, "count", (570, "litres of hot water an hour", "5 TR AVITOR")), (7.6, 99, "lower", ("About 10 hot showers, every hour.", None))],
     "power": [("v0", 99, "big40", None), ("v0", 99, "foot", FOOT_40)],
     "temps": [(0.3, 4.4, "num", ("16 °C", "Cool air")), (4.4, 8.8, "num", ("30 °C", "Warm air")), (8.8, 99, "num", ("55 °C", "Hot water")),
-              ("p4", 99, "lower", ("Day and night. It switches by itself.", None))],
+              ("p4", 99, "top", "Day and night. It switches by itself.")],
     "heater": [("v0", 4.0, "lower", ("Winter: warm floors", "Hot water through the floor")), (4.0, 99, "num", ("30 °C", "Warm rooms in winter"))],
     "compare": [(0.3, 5.6, "vs", ("Standard VRF", "Cool air only", "AVITOR", "")),
                 (5.6, 99, "list", ["Cools your air", "Warms your air", "Heats your water", "Chills water", "Warms your floors", "Warms your pool"])],
@@ -107,7 +107,7 @@ TYPE = {
     "fits": [(0.1, 2.0, "lower", ("Flats", None)), (2.0, 4.0, "lower", ("Bungalows", None)), (4.0, 6.0, "lower", ("Villas", None)),
              (6.0, 8.0, "lower", ("Row houses", None)), (8.0, 99, "lower", ("Penthouses", "Tailored to fit every home"))],
     "recap": [("v0", 4.6, "label3", ("Cool air", 0)), ("p1", 4.6, "label3", ("Hot water", 1)), ("p2", 4.6, "label3", ("Less power", 2)),
-              (4.6, 99, "center", "One machine.")],
+              (4.6, 99, "top", "One machine.")],
     "omt": [("v0", 99, "center", "One more thing.")],
     "promise": [("v0", 6.0, "lower", ("No gas inside your home.", "Only water.")),
                 (6.0, 99, "warranty", ("3-year warranty on the outdoor unit*", "*Terms and conditions apply."))],
@@ -179,6 +179,8 @@ def draw_type(img, scn_name, scn, t, dur):
                 shadow_text(img, (122, H - 118), pay[1], F("GeneralSans-Regular.otf", 34), fill=(222, 226, 232), alpha=al)
         elif kind == "center":
             shadow_text(img, (W // 2, H - 150), pay, F("ClashGrotesk-Medium.otf", 64), alpha=al, anchor="mm")
+        elif kind == "top":
+            shadow_text(img, (W // 2, 130), pay, F("ClashGrotesk-Medium.otf", 64), alpha=al, anchor="mm")
         elif kind == "label3":
             txt, i = pay
             x = (W // 2 - 520, W // 2, W // 2 + 520)[i]
@@ -217,14 +219,14 @@ def draw_type(img, scn_name, scn, t, dur):
             for i, item in enumerate(pay):
                 ai = al * ease((t - t0 - 0.9 * i) / 0.35)
                 if ai > 0:
-                    shadow_text(img, (W // 2, 120 + i * 62), item, F("GeneralSans-Medium.otf", 40), alpha=ai, anchor="mm")
+                    shadow_text(img, (120, 90 + i * 58), item, F("GeneralSans-Medium.otf", 40), alpha=ai)
         elif kind == "scale":
             shadow_text(img, (W // 2, 120), pay[0], F("ClashGrotesk-Medium.otf", 64), alpha=al, anchor="mm")
-            shadow_text(img, (W // 2, H - 150), pay[1], F("ClashGrotesk-Medium.otf", 52), alpha=al, anchor="mm")
-            shadow_text(img, (W // 2, H - 70), pay[2], F("GeneralSans-Regular.otf", 24), fill=(200, 205, 212), alpha=al, anchor="mm")
+            shadow_text(img, (W // 2, 210), pay[1], F("ClashGrotesk-Medium.otf", 52), alpha=al, anchor="mm")
+            shadow_text(img, (W // 2, H - 60), pay[2], F("GeneralSans-Regular.otf", 24), fill=(200, 205, 212), alpha=al, anchor="mm")
         elif kind == "warranty":
-            shadow_text(img, (W // 2, H - 190), pay[0], F("ClashGrotesk-Medium.otf", 60), alpha=al, anchor="mm")
-            shadow_text(img, (W // 2, H - 110), pay[1], F("GeneralSans-Regular.otf", 26), fill=(205, 210, 216), alpha=al, anchor="mm")
+            shadow_text(img, (W // 2, 130), pay[0], F("ClashGrotesk-Medium.otf", 60), alpha=al, anchor="mm")
+            shadow_text(img, (W // 2, H - 60), pay[1], F("GeneralSans-Regular.otf", 26), fill=(205, 210, 216), alpha=al, anchor="mm")
         elif kind == "endcard":
             if LOCKUP is None:
                 draw_type  # noqa: B018

@@ -23,6 +23,13 @@ BATCHES = {
         ("stage", "py:film/keynote_v2/kv2_stage.py", {"res": P, "keep_frames": True}),
     ],
     "stage": [("stage", "py:film/keynote_v2/kv2_stage.py", {"res": P, "keep_frames": True})],
+    # re-renders with every pipe's emission cut (Antigravity's court / cutaway scripts carry a glowing pipe shader)
+    "fix": [
+        ("m_court", "ag:court", {"frames": 360, "push": 0.9}),
+        ("m_cutaway", "ag:cutaway", {"frames": 360, "push": 0.6}),
+        ("ag_court", "ag:court", {"res": P}),
+        ("ag_pool", "ag:bungalow_pool", {"res": P}),
+    ],
     # motion: native 60 fps camera moves at 1920x1080
     "motion": [
         ("m_one", "ag:studio_reveal", {"frames": 540, "push": 0.55, "lights_up": 1.6}),

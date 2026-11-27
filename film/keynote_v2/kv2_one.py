@@ -83,6 +83,17 @@ if N > 1:
             L.keyframe_insert("energy", frame=1)
             L.energy = e
             L.keyframe_insert("energy", frame=int(lu * 60))
+# Dev, 27 Nov: pipes are physical, never glowing. Antigravity's scene scripts carry their own emissive pipe shader
+# (ARCH_PIPE_*): cut every pipe material's emission so no pipe throws neon light on walls or pads.
+for mt in bpy.data.materials:
+    if mt.use_nodes and any(k in mt.name.upper() for k in ("ARCH_PIPE", "FLOW_PIPE", "PIPE_FLOW", "MEP_PIPE")):
+        for n in mt.node_tree.nodes:
+            if n.bl_idname == "ShaderNodeBsdfPrincipled":
+                es = n.inputs["Emission Strength"]
+                for l in list(es.links):
+                    mt.node_tree.links.remove(l)
+                es.default_value = 0.0
+                print("KV2 pipe emission off:", mt.name)
 if sc.camera is None:
     raise SystemExit("no camera")
 bpy.ops.file.pack_all()
