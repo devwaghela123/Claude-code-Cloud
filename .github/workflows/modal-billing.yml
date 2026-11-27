@@ -1,5 +1,5 @@
 # Read-only: who each Modal token belongs to, this month's billing summary (credits) and spend by resource.
-# Never prints a secret, starts nothing on Modal, costs $0. Re-run by editing the run number below. (run 11)
+# Never prints a secret, starts nothing on Modal, costs $0. Re-run by editing the run number below. (run 12)
 # devwaghela44 = repo secrets MODAL_TOKEN_*; forbiddenelon = FORBIDDEN_MODAL_* in the GitHub environment "MODAL_TOKEN_ID".
 name: Modal billing
 on:
@@ -8,8 +8,7 @@ on:
     paths: [".github/workflows/modal-billing.yml"]
   workflow_dispatch:
 jobs:
-  devwaghela44:
-    if: false
+  devwaghela44:                    # read-only billing check only (Dev asked, 28 Nov); this account is never used for jobs
     runs-on: ubuntu-latest
     env:
       MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
