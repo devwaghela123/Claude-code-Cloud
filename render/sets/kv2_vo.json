@@ -1,0 +1,84 @@
+{
+ "name": "kv2_vo",
+ "vo_only": true,
+ "attempt": 1,
+ "note": "Keynote v2: the original 19 lines, word for word; fixes: seven models 3-20 TR, no 'comprehensive', AVITOR said Ah-vee-tor",
+ "lines": [
+  {
+   "key": "01_intro",
+   "text": "Every home needs two things. Cool air. And hot water."
+  },
+  {
+   "key": "02_waste",
+   "text": "Today, that takes two separate machines. Your AC cools your room, while its outdoor unit heats up the air outside."
+  },
+  {
+   "key": "03_twice",
+   "text": "Then your geezer burns power, to make that heat all over again. You pay twice."
+  },
+  {
+   "key": "04_three",
+   "text": "So today, we are introducing three things. A cooling system. A water heater. And an energy saver."
+  },
+  {
+   "key": "05_again",
+   "text": "A cooling system. A water heater. An energy saver. Are you getting it?"
+  },
+  {
+   "key": "06_one",
+   "text": "These are not three separate machines. This is one machine. And we call it, Ah-vee-tor."
+  },
+  {
+   "key": "07_both",
+   "text": "Ah-vee-tor cools your rooms too. But instead of heating the air outside, it simultaneously heats your water. Cooling and heating. Both at the same time. Effortlessly, because that is exactly what it was built for."
+  },
+  {
+   "key": "08_liters",
+   "text": "A five ton Ah-vee-tor warms about five hundred and seventy litres of water, every hour. That is around ten hot showers. Every single hour."
+  },
+  {
+   "key": "09_power",
+   "text": "And it uses up to forty percent less power, than a separate AC and geezer."
+  },
+  {
+   "key": "10_temps",
+   "text": "Cool air, down to sixteen degrees. Warm air, up to thirty. Hot water, up to fifty five. Day and night. It switches by itself."
+  },
+  {
+   "key": "11_heater",
+   "text": "And when winter comes, it warms your rooms too. Like a heater, up to thirty degrees."
+  },
+  {
+   "key": "12_compare",
+   "text": "A standard VRF can cool your air. That's it. Ah-vee-tor also warms your air, heats your water, chills water, and even warms your floors, and your pool."
+  },
+  {
+   "key": "13_property",
+   "text": "Picture it at home. A chilled bedroom. A living room with warm floors. A hot shower upstairs. A cool kitchen, with hot water at the tap. A warm pool outside. All at the same time, anywhere across your property."
+  },
+  {
+   "key": "14_who",
+   "text": "Homes. Hotels. Hospitals. Offices. Industry. Defence. Seven models, from three to twenty tons."
+  },
+  {
+   "key": "15_fits",
+   "text": "Flats. Bungalows. Villas. Row houses. Penthouses. Ah-vee-tor is tailored to fit every home."
+  },
+  {
+   "key": "16_recap",
+   "text": "So, three things. Cool air. Hot water. Less power. One machine."
+  },
+  {
+   "key": "17_omt",
+   "text": "Oh, and one more thing."
+  },
+  {
+   "key": "18_promise",
+   "text": "There is no gas inside your home. Only water. And every Ah-vee-tor comes with a three year warranty on the outdoor unit."
+  },
+  {
+   "key": "19_close",
+   "text": "Weather changes. Ah-vee-tor doesn't."
+  }
+ ]
+}
