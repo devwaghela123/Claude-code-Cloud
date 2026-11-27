@@ -351,8 +351,12 @@ def main():
     if proof:
         print("PROOFS", sum(len(r) for r in res))
         return
-    lst = os.path.join(TMP, "segs.txt")
-    open(lst, "w").write("".join(f"file '{r}'\n" for r in res))
+    lst = os.path.join(TMP, "segs.txt")             # every scene in film order (re-cut ones replace their old segment)
+    allseg = [os.path.join(TMP, f"seg_{s['name']}.mp4") for s in TL["scenes"]]
+    missing = [p for p in allseg if not os.path.exists(p)]
+    if missing:
+        raise SystemExit(f"missing segments: {missing}")
+    open(lst, "w").write("".join(f"file '{r}'\n" for r in allseg))
     vid = os.path.join(TMP, "video.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", vid], check=True)
     aud = os.path.join(TMP, "mix.wav")
