@@ -1,0 +1,108 @@
+<title>AVITOR Indoor Units</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+/* layout: a spec-sheet grid, one 3D stage per unit, specs as label/value rows under each stage */
+:root {
+  --bg: #f3f5f7; --panel: #ffffff; --stage: #e6eaee; --fg: #12161b; --muted: #5d6874; --line: #d5dbe1;
+  --blue: #0446F9; --red: #F71426;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif; --body: "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1014; --panel: #151a20; --stage: #1c232b; --fg: #eef1f4; --muted: #94a0ad; --line: #28313b; --blue: #5b84ff; --red: #ff4a57; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #0d1014; --panel: #151a20; --stage: #1c232b; --fg: #eef1f4; --muted: #94a0ad; --line: #28313b; --blue: #5b84ff; --red: #ff4a57; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 48px; }
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 28px; }
+header { display: grid; gap: 8px; }
+.brand { display: flex; gap: 6px; align-items: center; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.brand i { width: 22px; height: 4px; background: var(--red); display: inline-block; }
+.brand i + i { background: var(--blue); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 4vw, 44px); margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+.lede { color: var(--muted); max-width: 68ch; margin: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 18px; }
+.unit { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+model-viewer { width: 100%; height: 320px; background: var(--stage); --poster-color: transparent; }
+.info { padding: 14px 16px 16px; display: grid; gap: 8px; align-content: start; }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+h2 { font-family: var(--display); font-size: 19px; font-weight: 700; margin: 0; }
+.tag { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.tag.new { color: var(--blue); }
+p { margin: 0; color: var(--muted); font-size: 14px; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; margin: 4px 0 0; font-size: 13px; }
+dt { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding-top: 2px; }
+dd { margin: 0; font-variant-numeric: tabular-nums; }
+.note { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; max-width: 80ch; }
+@media (prefers-reduced-motion: reduce) { model-viewer { --auto-rotate: 0 } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand"><i></i><i></i> AVITOR standard kit · assets/standard</div>
+    <h1>Every indoor unit AVITOR feeds</h1>
+    <p class="lede">The 3D models we have built, one per unit type. Drag to turn a model, scroll or pinch to zoom. On the AVITOR side every unit runs on water: chilled or hot water comes in, and the refrigerant stays sealed in the outdoor unit.</p>
+  </header>
+
+  <section class="grid" id="grid"></section>
+
+  <p class="note">Files: each model is <code>assets/standard/&lt;name&gt;/&lt;name&gt;.glb</code> with its <code>.blend</code>, <code>build.py</code>, <code>SPEC.md</code> and <code>proof.jpg</code> beside it. Some files hold several variants side by side (ducted FCU: 2, AHU: 3, floor heating: 3). The wall-mounted split is the "regular way" unit and carries refrigerant tails; the pillar unit was added on 28 Nov 2026.</p>
+</div>
+
+<script>
+const UNITS = [
+  { id: "floor_standing_indoor", name: "Pillar (floor-standing)", tag: "new · 28 Nov", isNew: true,
+    text: "Tower unit for large living rooms and halls. Tall outlet column with louvres and swing vanes, display, front and side intake.",
+    dims: "520 × 1800 × 330 mm", fits: "Living rooms, halls, shops", feed: "Chilled / hot water + drain" },
+  { id: "cassette_4way", name: "4-way ceiling cassette", tag: "v1",
+    text: "Standard ceiling cassette that throws air four ways from one panel.",
+    dims: "950 × 950 mm panel", fits: "Living, dining, offices", feed: "Chilled / hot water + drain" },
+  { id: "cassette_1way", name: "1-way slot cassette", tag: "v1",
+    text: "Slim ceiling cassette with one long outlet for narrow rooms and corridors.",
+    dims: "1200 × 480 mm panel", fits: "Bedrooms, studies, corridors", feed: "Chilled / hot water + drain" },
+  { id: "cassette_compact", name: "Compact cassette", tag: "v1",
+    text: "4-way cassette sized for 600 × 600 grid ceilings.",
+    dims: "670 × 670 mm panel", fits: "Small rooms, dressing, offices", feed: "Chilled / hot water + drain" },
+  { id: "fcu_ducted", name: "Ducted fan-coil (FCU)", tag: "v1 · 2 variants",
+    text: "Hidden above the ceiling: water coil, two blowers and a drip tray, with a linear slot diffuser below.",
+    dims: "1050 × 1220 × 500 mm", fits: "Living suites, hotels, offices", feed: "Chilled / hot water + drain" },
+  { id: "wall_split_indoor", name: "Hi-wall unit", tag: "v1 · regular way",
+    text: "Wall-mounted split indoor unit, 1.5 TR class. Used to show the regular way (it carries refrigerant tails).",
+    dims: "998 × 345 × 210 mm", fits: "Guest rooms, retrofits", feed: "Refrigerant (regular way)" },
+  { id: "ahu", name: "Air handling unit (AHU)", tag: "v1 · 3 variants",
+    text: "Commercial and industrial AHUs: rooftop, hygienic cleanroom and compact ceiling-suspended.",
+    dims: "up to 2.5 × 1.5 × 1.35 m", fits: "Hotels, hospitals, factories", feed: "Chilled / hot water" },
+  { id: "floor_heating", name: "Floor heating", tag: "v1 · 3 variants",
+    text: "Cutaway floor sections: PEX loops in screed, dry-system diffuser plates, and a spiral loop with manifold.",
+    dims: "1.6 × 1.6 m sections", fits: "Living rooms, bathrooms", feed: "Hot water up to 30 °C rooms" },
+];
+const grid = document.getElementById("grid");
+for (const u of UNITS) {
+  const a = document.createElement("article");
+  a.className = "unit";
+  a.innerHTML = `
+    <model-viewer alt="3D model: ${u.name}" camera-controls touch-action="pan-y"
+      auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg" shadow-intensity="0.8" exposure="1.05"
+      environment-image="neutral" camera-orbit="-30deg 72deg auto" interaction-prompt="none"></model-viewer>
+    <div class="info">
+      <div class="top"><h2></h2><span class="tag${u.isNew ? " new" : ""}"></span></div>
+      <p></p>
+      <dl><dt>Size</dt><dd class="d1"></dd><dt>Fits</dt><dd class="d2"></dd><dt>Fed by</dt><dd class="d3"></dd><dt>File</dt><dd class="d4"></dd></dl>
+    </div>`;
+  a.querySelector("h2").textContent = u.name;
+  a.querySelector(".tag").textContent = u.tag;
+  a.querySelector("p").textContent = u.text;
+  a.querySelector(".d1").textContent = u.dims;
+  a.querySelector(".d2").textContent = u.fits;
+  a.querySelector(".d3").textContent = u.feed;
+  a.querySelector(".d4").textContent = `${u.id}.glb`;
+  grid.appendChild(a);
+  const mv = a.querySelector("model-viewer");
+  fetch(`models/${u.id}.txt`).then(r => r.text()).then(b64 => {          // each model ships as base64 text
+    const bytes = Uint8Array.from(atob(b64.trim()), c => c.charCodeAt(0));
+    mv.src = URL.createObjectURL(new Blob([bytes], { type: "model/gltf-binary" }));
+  }).catch(() => { mv.insertAdjacentHTML("afterend", "<p style='padding:12px 16px'>This model did not load. Refresh the page to try again.</p>"); });
+}
+</script>
