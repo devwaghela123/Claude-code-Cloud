@@ -25,6 +25,7 @@ if [ ! -x "$PY" ] || ! "$PY" -c "import bpy; assert bpy.app.version >= (5, 2, 0)
   "$UV" venv --python 3.13 "$HOME/avitor_bpyenv"
   VIRTUAL_ENV="$HOME/avitor_bpyenv" "$UV" pip install bpy==5.2.2 numpy
 fi
+"$PY" -c "import PIL" 2>/dev/null || { UV=$(command -v uv || echo "$HOME/.local/bin/uv"); VIRTUAL_ENV="$HOME/avitor_bpyenv" "$UV" pip install pillow 2>/dev/null || "$PY" -m pip install -q pillow; }
 export AVITOR_WORK_DIR="$HOME/avitor_new_method_cache"
 "$PY" "$REPO/antigravity_method/lib/fetch_assets.py" > "$OUT/fetch.log" 2>&1 || { tail -20 "$OUT/fetch.log"; exit 1; }
 cd /tmp

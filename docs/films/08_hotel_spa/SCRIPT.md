@@ -25,22 +25,26 @@ Built in Blender, with no people. The voice is confident and plain, never soft-s
 **What we never show:** a steam room or sauna (they need more than 55 °C), cold rooms (colder than 7 °C), or server
 rooms.
 
-**The look: bright, warm, Indian, not dark.**
-- **The palette** comes from how India's top hotels actually look:
-  - ivory plaster;
-  - warm Jaisalmer-yellow sandstone;
-  - soft white marble;
-  - light teak and caramel wood;
-  - brushed antique brass;
-  - linen and oatmeal fabrics;
-  - small accents of marigold saffron, terracotta tiles and lots of green plants.
-- **We drop what looks great in real life but bad in a render:**
-  - ivory-on-ivory rooms (render flat, like a clay model);
-  - mirror-work and polished gold (render glittery and cheap);
-  - lapis blue and red stone floors (they would fight our blue = cool, red = hot pipes);
-  - black granite and dark wenge wood (crush to black).
-- **Light:** daylight and golden hour for the hotel's day, blue hour only for the close. Every room bright enough to
-  read on a phone.
+**The look: modern and natural, not boosted** (Dev, 30 Nov: no sand / clay colours; "nothing looks modern").
+- **The hotel:** "The Wrenfield", our own invented name, not a real brand. It is a modern tower:
+  - rounded white stone floor plates;
+  - floor-to-ceiling glass in every room;
+  - staggered glass balconies with planters;
+  - slim champagne-bronze fins;
+  - a glass sky lounge on top;
+  - a two-storey glass podium with the name on its fascia;
+  - a white canopy, a reflecting pool with a bronze ring sculpture, and a brass urli of marigolds at the door.
+- **Palette:**
+  - warm white;
+  - white marble;
+  - light grey limestone;
+  - champagne bronze and charcoal;
+  - clear glass;
+  - light oak and walnut;
+  - green plants;
+  - marigold only as a small accent.
+- **Dropped, as before:** mirror-work, polished gold, lapis, red stone, black granite.
+- **Light:** natural daylight and soft practicals, never artificially bright.
 
 **The AVITOR:**
 - always the real machine at true size, in its walled roof court, fully in the picture;
@@ -165,6 +169,18 @@ at up to 55."
   **On screen:** "Up to 40% less power*". Footnote: "*Compared with a separate air conditioner and water heater doing
   the same work; savings depend on use. Terms and conditions apply."
   **Voice:** "Up to 40% less power than a separate AC and water heater."
+
+## 6b. Same space, more work (Dev, 30 Nov)
+The roof is shown as one picture split down the middle.
+- **Left:** standard HVAC outdoor units.
+- **Right:** the same number of AVITORs in the same footprint.
+
+**On screen:** "Same space." with the labels:
+- **Left:** "Standard HVAC · Cools your air. That's it."
+- **Right:** "AVITOR · Cools your air, and heats your water up to 55 °C · Chilled water at 7 °C · warm air up to 30 °C in
+  winter · Warms floors and the pool · up to 40% less power* · Safe mode, and alerts on your phone".
+
+The footnote sits on a dark band.
 
 ## 7. Peace of mind (3:10–3:35)
 - **No gas above any guest.** The transparent guest-floor ceilings from section 2 again, but now only water pipes run
