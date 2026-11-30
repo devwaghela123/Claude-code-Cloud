@@ -34,7 +34,9 @@ app = modal.App("avitor-hotel-film")
 @app.function(gpu="L40S", image=image, timeout=1800, max_containers=MAXC, scaledown_window=2)
 def chunk(key: str, f0: int, f1: int, res: int, spp: int, fps: int) -> dict:
     t0 = time.time()
-    out = "/tmp/o"
+    import shutil
+    out = f"/tmp/o_{key}_{f0}"
+    shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out, exist_ok=True)
     env = dict(os.environ, AVITOR_WORK_DIR="/cache")
     p = subprocess.run(["python", "/repo/film/hotel/hotel_film.py", "--", "--shot", key, "--frames", f"{f0}-{f1}",

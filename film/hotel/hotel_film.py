@@ -455,12 +455,24 @@ def setup_shot(key):
     return n, mode, ex
 
 
+def lean(s):
+    """Film light paths: fewer bounces and a looser adaptive threshold than the stills (60 fps hides grain that a still
+    shows); OIDN with albedo + normal keeps edges. Measured on the 720p test before the full run."""
+    c = s.cycles
+    c.max_bounces, c.diffuse_bounces, c.glossy_bounces = 6, 3, 3
+    c.transmission_bounces, c.transparent_max_bounces = 6, 8
+    c.adaptive_threshold, c.adaptive_min_samples = 0.03, 8
+    if hasattr(c, "caustics_reflective"):
+        c.caustics_reflective = False
+
+
 def render(key, f0, f1, out, res, spp):
     n, mode, ex = setup_shot(key)
     backend = lookdev.setup_cycles(sc, res=(res, res * 9 // 16), samples=spp, adaptive=0.02, volume_bounces=0,
                                    diffuse_bounces=4, exposure=sc.view_settings.exposure)
     sc.render.use_persistent_data = True
     sc.render.fps = FPS
+    lean(sc)
     lookdev.setup_compositor(sc)
     os.makedirs(out, exist_ok=True)
     errs = mep.check(verbose=False)
@@ -506,6 +518,7 @@ def render_set(key, f0, f1, out, res, spp):
                     exposure=expo)
     s.view_settings.exposure = expo
     s.render.use_persistent_data = True
+    lean(s)
     os.makedirs(out, exist_ok=True)
     for f in range(max(1, f0), min(n, f1) + 1):
         s.frame_set(f)
