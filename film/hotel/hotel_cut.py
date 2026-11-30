@@ -52,9 +52,9 @@ TITLES = {
     "S02a": [(0.3, 2.3, "label", "Cool air")],
     "S03a": [(0.3, 2.1, "label", "Hot water")],
     "S04": [(0.6, 4.4, "label", "Warmth")],
-    "S06": [(3.4, 4.95, "center", "You pay twice.")],
-    "S08": [(4.7, 5.6, "center", "A cooling system."), (5.6, 6.6, "center", "A water heater."),
-            (6.6, 7.7, "center", "An energy saver."), (8.2, 10.9, "wordmark", "")],
+    "S06": [(3.65, 4.98, "center", "You pay twice.")],
+    "S08": [(4.55, 5.7, "center", "A cooling system."), (5.75, 6.75, "center", "A water heater."),
+            (6.8, 7.95, "center", "An energy saver."), (8.6, 10.95, "wordmark", "")],
     "S09": [(12.3, 13.3, "center", "Cool air."), (13.3, 14.2, "center", "Hot water."), (14.2, 15.1, "center", "Warmth."),
             (15.1, 16.0, "center", "Energy saving."), (16.0, 17.35, "centerbig", "One system.")],
     "S10": [(1.0, 12.8, "label", "Only water inside")],
@@ -73,8 +73,8 @@ TITLES = {
     "S18": [(0.6, 4.6, "label", "No gas above any guest. Only water.")],
     "S19a": [(0.6, 4.9, "label", "Safe mode")],
     "S20": [(0.5, 5.1, "label", "Standard, proven parts")],
-    "S21": [(1.0, 6.8, "label", "Homes · Hotels · Hospitals · Offices · Industry · Defence"),
-            (7.0, 13.9, "label", "Seven models · 3 to 20 TR · side by side")],
+    "S21": [(1.0, 4.6, "label", "Homes · Hotels · Hospitals · Offices · Industry · Defence"),
+            (4.8, 13.9, "label", "Seven models · 3 to 20 TR · side by side")],
     "S22": [(1.0, 5.9, "label", "3-year warranty on the outdoor unit*"), (1.0, 5.9, "foot", "*Terms and conditions apply.")],
     "END": [(0.4, 7.9, "end1", ""), (1.3, 7.9, "end2", ""), (2.6, 7.9, "end3", "")],
 }
@@ -215,7 +215,7 @@ def shot_final(key):
             x, y = int(u0 * W) // 2 * 2, int((1 - v1) * H) // 2 * 2
             w, h = int((u1 - u0) * W) // 2 * 2, int((v1 - v0) * H) // 2 * 2
             flt.append(f"{last}split[a][b];[b]crop={w}:{h}:{x}:{y},hue=s=0,eq=brightness=-0.04[g];"
-                       f"[a][g]overlay={x}:{y}:enable='gte(t,6.2)'[v0]")
+                       f"[a][g]overlay={x}:{y}:enable='gte(t,5.4)'[v0]")
             last = "[v0]"
     for i, (t0, t1, kind, *texts) in enumerate(TITLES.get(key, [])):
         png = os.path.join(TMP, f"{key}_t{i}.png")
