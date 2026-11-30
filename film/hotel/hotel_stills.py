@@ -534,7 +534,7 @@ def s_room(ox=600.0):
         lookdev.add_recessed_downlight(f"GR_DL{k}", (ox + x, y, H), "downlight_36deg.ies", power=70.0, temp_k=3500.0, coll=c)
     cam_o = cam("Cam_3_room", (ox + 4.05, 0.30, 1.40), (ox + 0.9, D - 0.8, 1.40), lens=24.0, fstop=5.0,
                 focus=(ox + 1.4, 3.0, 1.0), shift_y=0.06)
-    shot("guest_room", cam_o, "interior", 0.75, "morning", 0.95, 140.0,
+    shot("guest_room", cam_o, "interior", 1.1, "morning", 0.95, 140.0,
          sun=dict(elev=48.0, az=20.0, energy=4.5, temp=5800.0), subjects=("GR_Headboard",),
          crops=((0.55, 0.85), (0.30, 0.45)))
 

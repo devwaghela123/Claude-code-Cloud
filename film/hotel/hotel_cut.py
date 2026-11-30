@@ -273,7 +273,7 @@ def sound(starts, total):
     lift = np.ones(n, np.float32) * 0.55
     for shot, a0, a1, g in (("S08", 0.0, 3.0, 0.9), ("S09", 12.0, 17.4, 1.2), ("S21", 0.0, 14.0, 0.9), ("END", 0.0, 8.0, 1.1)):
         if shot in starts:
-            i0, i1 = int((starts[shot] + a0) * SR), int((starts[shot] + a1) * SR)
+            i0, i1 = int((starts[shot] + a0) * SR), min(n, int((starts[shot] + a1) * SR))
             lift[i0:i1] = g
     lift = np.convolve(lift, np.ones(SR) / SR, mode="same")
     music = (pad * 0.020 + pulse * 0.010) * lift * (1.0 - 0.55 * duck)
@@ -288,7 +288,9 @@ def sound(starts, total):
                           (("S03a", "S03b", "S03c", "S12", "S14a"), water, 0.012), (("S06",), lp * 3.0, 0.03)):
         for s_ in shots:
             if s_ in starts:
-                i0, i1 = int(starts[s_] * SR), int((starts[s_] + DUR[s_]) * SR)
+                i0, i1 = int(starts[s_] * SR), min(n, int((starts[s_] + DUR[s_]) * SR))
+                if i1 - i0 < SR:
+                    continue
                 e = np.ones(i1 - i0, np.float32)
                 r = min(len(e) // 3, SR // 3)
                 e[:r] = np.linspace(0, 1, r)

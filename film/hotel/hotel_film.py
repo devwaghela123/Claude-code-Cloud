@@ -49,14 +49,14 @@ def flags(c, ox):
         bs.inputs["Sheen Weight"].default_value = 0.4
     for k in range(5):
         x = ox + 14.0 + k * 3.0
-        K.cyl(c, f"Flag_Pole{k}", 0.045, (x, -10.2, 0.0), (x, -10.2, 9.0), MAT["brass"], 16)
-        sphere(c, f"Flag_Finial{k}", 0.07, (x, -10.2, 9.05), MAT["brass"], 12)
+        K.cyl(c, f"Flag_Pole{k}", 0.055, (x, -10.2, 0.0), (x, -10.2, 7.3), MAT["brass"], 16)
+        sphere(c, f"Flag_Finial{k}", 0.08, (x, -10.2, 7.36), MAT["brass"], 12)
         bpy.ops.mesh.primitive_grid_add(x_subdivisions=36, y_subdivisions=24, size=1.0)
         g = bpy.context.active_object
         g.name = f"Flag_{k}"
-        g.scale = (1.8, 1.2, 1.0)
+        g.scale = (2.2, 1.45, 1.0)
         g.rotation_euler = (math.pi / 2, 0.0, 0.0)
-        g.location = (x + 0.95, -10.2, 8.25)
+        g.location = (x + 1.15, -10.2, 6.5)
         g.data.materials.append(fm)
         for cc in list(g.users_collection):
             cc.objects.unlink(g)
@@ -292,7 +292,7 @@ def cam_path(name, keys, lens=28.0, fstop=5.6, shift_y=0.0, frames=120, level=Tr
 ROOM, LOUNGE, BATH = 600.0, 2100.0, 1500.0
 SHOTS_FILM = [
     # key, secs, scenes, light, camera keys, extras
-    ("S01", 8.0, [1], "exterior_morning", [(0, (20.0, -74.0, 1.7), (20.0, 0.0, 8.0)), (1, (20.0, -63.0, 2.6), (20.0, 0.0, 8.5))], dict(lens=24.0, shift_y=0.13)),
+    ("S01", 8.0, [1], "exterior_morning", [(0, (20.0, -82.0, 1.7), (20.0, 0.0, 9.0)), (1, (20.0, -55.0, 3.2), (20.0, 0.0, 9.5))], dict(lens=24.0, shift_y=0.13)),
     ("S02a", 2.4, [10], "floor_cooling_beam", [(0, (LOUNGE + 5.6, 0.4, 1.5), (LOUNGE + 1.2, 4.2, 1.1)), (1, (LOUNGE + 5.2, 0.5, 1.5), (LOUNGE + 0.6, 4.0, 1.1))], dict(lens=26.0, nobeam=True)),
     ("S02b", 2.4, [3], "guest_room", [(0, (ROOM + 4.05, 0.40, 1.45), (ROOM + 1.2, 5.0, 1.5)), (1, (ROOM + 3.7, 0.45, 1.45), (ROOM + 0.7, 5.2, 1.5))], dict(lens=24.0, shift_y=0.06)),
     ("S03a", 2.2, [7], "winter_bath", [(0, (BATH + 3.9, 0.25, 1.6), (BATH + 2.9, 4.3, 1.0)), (1, (BATH + 3.7, 0.6, 1.5), (BATH + 2.9, 4.3, 0.9))], dict(lens=28.0, nobeam=True)),
@@ -327,7 +327,7 @@ EXTRA_LIGHT = {
 }
 SET_SHOTS = [   # rendered straight from the standard set .blend (furnished rooms), camera nudged forward over the shot
     ("S02c", 2.2, "set_gym", "Cam_Hero_Gym_Floor", 0.9, -0.3),
-    ("S03b", 2.2, "set_commercial_kitchen", "Cam_PotWash_ColdStorage", 0.7, -1.0),
+    ("S03b", 2.2, "set_commercial_kitchen", "Cam_PotWash_ColdStorage", 0.7, -2.2),
 ]
 
 
@@ -341,7 +341,9 @@ def build(scenes):
     for k in scenes:
         B[k]()
         if k == 1:
-            flags(bpy.data.collections["H1_Exterior"], 0.0)
+            c1 = bpy.data.collections["H1_Exterior"]
+            flags(c1, 0.0)
+            K.box(c1, "Ext_Plaza", (-160.0, -160.0, -0.20), (200.0, -42.0, 0.08), MAT["pavers"])
         if k == 10:     # a floor-standing tower in the lounge (one more indoor-unit type, never named)
             c = bpy.data.collections["H10_Floor"]
             put(c, "floor_standing_indoor", "STD_floor_standing_indoor", "FH_Tower", (LOUNGE + 0.3, 4.05, 0.0), 90.0)

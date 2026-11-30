@@ -1,0 +1,2 @@
+file '/home/user/Claude-code-Cloud/render/hotel_film/t720/S01/S01_0001.mp4'
+file '/home/user/Claude-code-Cloud/render/hotel_film/t720/S01/S01_0151.mp4'
