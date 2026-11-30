@@ -1,0 +1,38 @@
+✓ Initialized. View run at 
+https://modal.com/apps/projetx/main/ap-QgP3UdceUFGeDaHoOPrllM
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/tools/modal_hotel
+│   _film.py
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/antigravity_method/ies
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/antigravity_method/lib
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/antigravity_method/art
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/lib
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/hotel
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/keynote_v2
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/tools
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/assets/library
+├── ✓ Uploaded /tmp/avitor_new_method_cache
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/assets/standard
+└── ✓ Created Function chunk.
+4 chunks, 240 frames
+S09 61-120: rc=0 n=60 126.7s (2.11s/frame incl. build) | 00:04.877  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+fans: 1
+S09: frames 1044, device OPTIX, mep problems 0 []
+S02b 1-60: rc=0 n=60 181.2s (3.02s/frame incl. build) | 00:02.731  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+S02b: frames 144, device OPTIX, mep problems 0 []
+S13a 181-240: rc=0 n=60 158.1s (2.63s/frame incl. build) | 00:05.172  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+fans: 1
+S13a: frames 576, device OPTIX, mep problems 0 []
+S10 121-180: rc=0 n=60 190.1s (3.17s/frame incl. build) | 00:05.396  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+S10: frames 804, device OPTIX, mep problems 0 []
+DONE 360s wall, 0.18 GPU-h (~$0.36 at L40S list price)
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/projetx/main/ap-QgP3UdceUFGeDaHoOPrllM
