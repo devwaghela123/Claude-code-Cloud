@@ -1,0 +1,51 @@
+# Renders on Dev's MacBook Pro (self-hosted runner "Devs-MacBook-Pro-M3", labels self-hosted / macOS / ARM64), Metal GPU.
+# Push a job file to render/mac/*.json on this branch; the Mac runs film/tools/mac/job.sh and pushes results to
+# render/results/mac/<name>/. Only push events on this branch trigger it (never pull requests).
+name: Mac render (Metal)
+on:
+  push:
+    branches: ["claude/gallant-mccarthy-u715j8"]
+    paths: ["render/mac/*.json"]
+concurrency:
+  group: mac-render
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  run:
+    if: github.event_name == 'push' && github.repository == 'devwaghela123/Claude-code-Cloud'
+    runs-on: [self-hosted, macOS, ARM64]
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            assets
+            antigravity_method
+            film/lib
+            film/tools
+            film/keynote_v2
+            film/hotel
+            render/mac
+      - name: Render
+        run: bash film/tools/mac/job.sh
+      - name: Push results to the branch
+        if: always()
+        run: |
+          set +e
+          git config user.name "mac-render"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          KEEP="$RUNNER_TEMP/results_keep"; rm -rf "$KEEP"; mkdir -p "$KEEP"
+          [ -d render/results/mac ] && cp -R render/results/mac "$KEEP/"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin "$GITHUB_REF_NAME"
+            git reset -q --hard FETCH_HEAD
+            mkdir -p render/results; [ -d "$KEEP/mac" ] && cp -R "$KEEP/mac" render/results/
+            git add -A render/results/mac
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Mac render result: $(cat "$RUNNER_TEMP/job_name" 2>/dev/null)"
+            git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((5 * i))
+          done
+          exit 1
