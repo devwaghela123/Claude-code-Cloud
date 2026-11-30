@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVITOR documents: v1 → v2</title>
+<style>
+  :root { --ink:#1f2a44; --mut:#5f6368; --line:#dfe5ee; --bg:#f6f8fb; --card:#fff;
+          --add:#e6f4ea; --addb:#1e7b34; --del:#fdecea; --delb:#b3261e; --fix:#fff4e0; --fixb:#a15c00; --keep:#eef2f7; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 -apple-system, "Segoe UI", Inter, Arial, sans-serif; }
+  .wrap { max-width:1560px; margin:0 auto; padding:36px 40px 48px }
+  h1 { margin:0 0 4px; font-size:28px } .sub { color:var(--mut); margin:0 0 18px }
+  .legend { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 26px }
+  .chip { padding:4px 10px; border-radius:999px; font-size:13px; font-weight:600; border:1px solid }
+  .c-add { background:var(--add); color:var(--addb); border-color:#b7dfc1 } .c-del { background:var(--del); color:var(--delb); border-color:#f3c3bf }
+  .c-fix { background:var(--fix); color:var(--fixb); border-color:#f2d3a0 } .c-keep { background:var(--keep); color:#40506b; border-color:#d6deea }
+  .doc { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 24px 10px; margin-bottom:26px }
+  .doc h2 { margin:0 0 2px; font-size:20px } .doc .meta { color:var(--mut); font-size:13px; margin-bottom:14px }
+  .grid { display:grid; grid-template-columns: 190px 1fr 1fr; border-top:1px solid var(--line) }
+  .grid > div { padding:10px 12px; border-bottom:1px solid var(--line) }
+  .hd { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--mut); font-weight:700; background:#fafbfd }
+  .sec { font-weight:700 }
+  .tag { display:inline-block; margin-top:6px; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px }
+  .t-add { background:var(--add); color:var(--addb) } .t-fix { background:var(--fix); color:var(--fixb) } .t-del { background:var(--del); color:var(--delb) } .t-keep { background:var(--keep); color:#40506b }
+  del { background:var(--del); color:var(--delb); text-decoration-thickness:1.5px; border-radius:3px; padding:0 2px }
+  ins { background:var(--add); color:var(--addb); text-decoration:none; border-radius:3px; padding:0 2px }
+  mark { background:var(--fix); color:var(--fixb); border-radius:3px; padding:0 2px }
+  .none { color:#9aa3b2; font-style:italic }
+  ul { margin:4px 0 0; padding-left:18px } li { margin:2px 0 }
+  .foot { color:var(--mut); font-size:13px; margin-top:6px }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>What changed: v1 → v2</h1>
+  <p class="sub">Two AVITOR documents, 30 Nov 2026. Left column: the original. Right column: v2. Only the changes are shown.</p>
+  <div class="legend">
+    <span class="chip c-fix">Corrected (was wrong)</span><span class="chip c-del">Removed (not true for AVITOR)</span>
+    <span class="chip c-add">Added (from our facts)</span><span class="chip c-keep">Kept as it was</span>
+  </div>
+
+  <!-- ============================== TG / TMS -->
+  <div class="doc">
+    <h2>Avitor: Target Group (TG) and Target Market Segmentation (TMS)</h2>
+    <div class="meta">v1: 2 pages · v2: 3 pages</div>
+    <div class="grid">
+      <div class="hd">Section</div><div class="hd">v1 (original)</div><div class="hd">v2</div>
+
+      <div class="sec">Core value</div>
+      <div>"Hot and cold water at the same time from one modular unit… the energy you would otherwise spend… becomes a saving."</div>
+      <div>Same idea, plainer: the heat taken out of the rooms <ins>becomes the hot water</ins>, so they save <ins>up to 40% less power*</ins> (with the footnote).<br><span class="tag t-fix">Sharpened, with the approved claim</span></div>
+
+      <div class="sec">Facts table</div>
+      <div class="none">None. Numbers were scattered and some were wrong.</div>
+      <div><ins>New table of the only numbers to use:</ins> 16 °C cool air · 7 °C chilled water · 55 °C hot water · 30 °C winter warm air · 570 L/hr per 5 TR · up to 40%* · seven models · R134a sealed outside, only water inside · safe mode + app · 3-year warranty on the outdoor unit* · 8.75 TR per 1,000 sq ft.<br><span class="tag t-add">Added</span></div>
+
+      <div class="sec">Model range</div>
+      <div>"A <del>3 to 18 ton</del> range"; sizes <del>8, 11, 18 ton</del>.</div>
+      <div><mark>Seven models: 3, 5, 8, 10, 12, 16, 20 TR</mark>; big sites run several side by side.<br><span class="tag t-fix">Corrected</span></div>
+
+      <div class="sec">Who we sell to</div>
+      <div>5 roles: Owner, Facility head, Consultant, Procurement, Sustainability.</div>
+      <div>9 roles: <ins>Hotel GM / Chief engineer</ins>, <ins>Architect / Interior designer</ins>, <ins>Developer</ins>, <ins>Villa / HNI homeowner</ins>, plus the original five, with sharper messages.<br><span class="tag t-add">Added</span></div>
+
+      <div class="sec">Buying triggers</div>
+      <div>New build, expansion, chiller/boiler replacement, rising bills, green goals.</div>
+      <div>Kept, plus <ins>renovation</ins>, <ins>replacing a bank of geysers</ins>, <ins>a new villa / full fit-out</ins>.<br><span class="tag t-add">Added</span></div>
+
+      <div class="sec">Hotels</div>
+      <div>Sizes <del>8, 11, 18 ton</del>.</div>
+      <div><mark>Several 16–20 TR side by side</mark>; hot water also for <ins>spa, pool, laundry pre-heat</ins>; 7 °C chilled water for large halls.<br><span class="tag t-fix">Corrected</span></div>
+
+      <div class="sec">Hospitals</div>
+      <div>Hot water for <del>sterilisation</del>.</div>
+      <div>Bathing, kitchen, laundry pre-heat. <mark>Not sterilisation (needs far above 55 °C).</mark><br><span class="tag t-del">Removed false use</span></div>
+
+      <div class="sec">Dairies / food</div>
+      <div>Priority 1: "chilling, <del>cold storage</del>", "cleaning, <del>pasteurising</del>".</div>
+      <div>Moved to Priority 2: <mark>process cooling with 7 °C water (pre-cooling, not cold storage)</mark>; wash-down / CIP pre-heat.<br><span class="tag t-fix">Corrected</span></div>
+
+      <div class="sec">Laundries</div>
+      <div>Priority 1: hot water for <del>washing</del>.</div>
+      <div>Moved to Priority 3: <mark>pre-heat only</mark> (wash temperatures run above 55 °C).<br><span class="tag t-fix">Corrected</span></div>
+
+      <div class="sec">New segments</div>
+      <div class="none">Missing: homes, kitchens, spas in P1, hostels / defence.</div>
+      <div><ins>Restaurants &amp; commercial kitchens</ins> and <ins>spas, salons &amp; gyms</ins> (Priority 1); <ins>villas, HNI homes &amp; gated communities</ins>, <ins>hostels, campuses &amp; defence</ins>, <ins>offices</ins> (Priority 2).<br><span class="tag t-add">Added</span></div>
+
+      <div class="sec">Honest limits</div>
+      <div class="none">None.</div>
+      <div><ins>New section:</ins> 55 °C ceiling · 7 °C floor · 20 TR largest unit · <ins>Legionella</ins> question for hotels and hospitals · existing VRF indoor units can't be reused yet.<br><span class="tag t-add">Added</span></div>
+
+      <div class="sec">Next steps</div>
+      <div>Pick 2–3 segments · one pitch each · collect examples.</div>
+      <div>Kept, made concrete: <ins>hotels, spas/salons, villas</ins> (films ready or in production) · <ins>close the engineering answers first</ins> (Legionella, parallel units, 10 / 20 TR specs).<br><span class="tag t-fix">Sharpened</span></div>
+    </div>
+  </div>
+
+  <!-- ============================== Plan B -->
+  <div class="doc">
+    <h2>Plan B: Avitor Chilled Water Indoor Units</h2>
+    <div class="meta">v1: 4 pages · v2: 4 pages · every price kept exactly as in the 06-11-2026 sheet</div>
+    <div class="grid">
+      <div class="hd">Section</div><div class="hd">v1 (original)</div><div class="hd">v2</div>
+
+      <div class="sec">Introduction</div>
+      <div>"…chilled water indoor units to the Avitor <del>smart hydronic chiller</del>…"</div>
+      <div>One supplier for the AVITOR and every indoor unit, <ins>and the same AVITOR also makes the building's hot water</ins>.<br><span class="tag t-fix">Corrected framing</span></div>
+
+      <div class="sec">How the units work</div>
+      <div class="none">Not explained.</div>
+      <div><ins>New:</ins> hydronic fan coils (water, never refrigerant; R134a stays outside) · 7 °C in, cool air to 16 °C · warm air up to 30 °C in winter · own control + valve per room · condensate drain per unit · water pressure test, plumbing only.<br><span class="tag t-add">Added</span></div>
+
+      <div class="sec">Units per AVITOR</div>
+      <div class="none">Missing: which indoor units go with which AVITOR.</div>
+      <div><ins>New table:</ins> 3 TR → 3 units · 5 → 4 · 8 → 6 · 10 → 7 · 12 → 10 · 16 → 11 · 20 → 15 (with ranges). Rule: indoor total ≈ 120–140% of AVITOR cooling.<br><span class="tag t-add">Added (from our 9 Nov report)</span></div>
+
+      <div class="sec">Price tables</div>
+      <div>4-way, 1-way, hi-wall, ducted prices.</div>
+      <div>All prices <span class="tag t-keep">kept</span>. <mark>Flag: 1-way FP-238 says 3.7 TR, but 12.6 kW ≈ 3.6 TR</mark>; confirm with the supplier.<br><ins>Floor standing: price and sizes on request</ins> (it was in the range but had no price).</div>
+
+      <div class="sec">Where it's used</div>
+      <div>Hotels, hospitals, offices, restaurants, hostels, showrooms.</div>
+      <div>Kept, plus <ins>homes and villas</ins>; hotels add an <ins>air-handling unit on AVITOR chilled water for big halls</ins> and <ins>hot water to rooms, kitchen and laundry</ins>; hospitals: <ins>only water above patient rooms</ins>.<br><span class="tag t-add">Added</span></div>
+
+      <div class="sec">Advantages</div>
+      <div>"<del>Even, quiet cooling… low operating noise</del>" (unproven) · "<mark>Simple servicing</mark>" and "<mark>Suits new buildings and retrofits</mark>" (reworded, see right)</div>
+      <div><mark>"No compressor indoors; only the fan runs in the room"</mark> · <ins>only water indoors: a leak is a wet patch, not gas</ins> · <ins>up to 40% less power*</ins> · <ins>safe mode + phone alerts</ins> · <ins>standard parts, 3-year warranty on the outdoor unit*</ins> · <mark>retrofit needs new water pipes; VRF indoor units can't be reused yet</mark><br><span class="tag t-fix">Made factual</span></div>
+
+      <div class="sec">Why Plan B</div>
+      <div>"Avitor makes the chilled water, our indoor units deliver it…"</div>
+      <div>AVITOR makes <ins>the chilled water and the hot water</ins>; a unit sale becomes a <ins>full-building project</ins>.<br><span class="tag t-fix">Sharpened</span></div>
+    </div>
+  </div>
+  <p class="foot">Facts used come only from the repo's approved register (CLAUDE.md, docs/INSPECTION.md, docs/CALCULATIONS.md, docs/MACHINE.md) and the 9 Nov indoor-units report. *Compared with a separate air conditioner and water heater doing the same work; savings depend on use. Terms and conditions apply.</p>
+</div>
+</body>
+</html>
