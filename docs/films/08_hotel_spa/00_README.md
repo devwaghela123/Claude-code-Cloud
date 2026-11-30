@@ -1,7 +1,8 @@
 # AVITOR for Hotels (30 Nov 2026)
 
-**The script Dev sees: `SCRIPT.md`.** It is an explainer in the Enrich / keynote style for Indian upper-midscale to
-luxury full-service hotels: Blender, no humans, 3:20.
+**The script Dev sees: `SCRIPT.md`.** It describes the film in plain words, scene by scene (director's view, no camera
+specs), in the same family as the keynote and Enrich: needs → fear → one machine → the hotel cut open → peace of mind
+→ sizes → close. About 3:00, Blender, no humans, Indian upper-midscale to luxury hotels.
 
 `_internal/` holds the working pipeline (drafts, evil reviews, regulations checks, the superseded "Night Shift"
 advert). Dev asked not to be shown these; they stay for agents only. Research:
