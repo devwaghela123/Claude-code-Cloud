@@ -123,7 +123,7 @@ def title_png(kind, texts, path):
         im = shadowed(L)
     elif kind == "side":                  # left third, clear of the machine
         def L(d, c):
-            d.text((W * 0.25, H * 0.48), texts[0], font=F(INTER, 58), fill=c or WHITE, anchor="mm")
+            d.text((W * 0.22, H * 0.48), texts[0], font=F(INTER, 56), fill=c or WHITE, anchor="mm")
         im = shadowed(L)
     elif kind in ("center", "centerbig"):
         def L(d, c):
@@ -159,8 +159,8 @@ def title_png(kind, texts, path):
         d.text((W / 2, H - 26 * U), texts[0], font=f, fill=(225, 228, 232, 255), anchor="mm")
     elif kind == "wordmark":
         im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        wm = wordmark(500 * U)
-        im.alpha_composite(wm, (int(W * 0.25 - wm.width / 2), int(H * 0.48 - wm.height / 2)))
+        wm = wordmark(400 * U)
+        im.alpha_composite(wm, (int(W * 0.19 - wm.width / 2), int(H * 0.48 - wm.height / 2)))
     elif kind == "compare":
         def L(d, c):
             d.text((W / 2, 70 * U), "Same space.", font=F(INTER, 52), fill=c or WHITE, anchor="mm")
