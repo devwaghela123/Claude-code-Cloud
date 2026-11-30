@@ -1,3 +1,5 @@
+> **Newest (30 Nov): Hotels & Spas commercial in pre-production: `docs/films/08_hotel_spa/` (script v2 "The Night Shift", evil review, regulations check, research).** Indian premium full-service hotels. Keynote v4 script parked: `docs/films/07_keynote_v4_SHOT_SCRIPT.md` (re-timed to the original 3:10.7). Reviews of Keynote v2 / v3: `docs/reviews/2026-11-30_*`.
+
 > **Newest (28 Nov, overnight): Keynote v2 delivered: `film/out/AVITOR_keynote_v2_1080p60.mp4`** (3:18.7, 1920x1080, native 60 fps, -16.4 LUFS; master in `deliver/keynote_v2_master/`).
 > The original keynote's 19 beats word for word (Lily re-voiced; only fixes: seven models 3-20 TR, "3-year warranty on the outdoor unit*", AVITOR said right).
 > Pictures: Antigravity's new-method rooms + round-3 stills + new dark stage (`film/keynote_v2/kv2_stage.py`) + regular-way builder (`kv2_regular.py`) + 5 native-60 moves; plates moved at 60 fps and 4b type in `kv2_edit.py`; sound `kv2_audio.py`.
