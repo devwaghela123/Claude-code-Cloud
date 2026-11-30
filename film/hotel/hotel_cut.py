@@ -84,6 +84,19 @@ def F(name, size):
     return ImageFont.truetype(os.path.join(FONTS, name), int(size * U))
 
 
+def wordmark(width):
+    """The AVITOR wordmark with its dark letters turned white (for dark backgrounds); the red / blue bars stay."""
+    wm = Image.open(os.path.join(REPO, "assets", "standard", "avitor", "tex", "avitor_wordmark_color.png")).convert("RGBA")
+    a = np.array(wm).astype(np.int16)
+    rgb = a[..., :3]
+    sat = rgb.max(axis=2) - rgb.min(axis=2)
+    dark = (sat < 40) & (a[..., 3] > 0)
+    a[dark, 0:3] = 246
+    wm = Image.fromarray(a.clip(0, 255).astype(np.uint8), "RGBA")
+    s = width / wm.width
+    return wm.resize((int(wm.width * s), int(wm.height * s)), Image.LANCZOS)
+
+
 INTER = "InterDisplay-Medium.otf"
 SERIF = "CormorantGaramond.ttf"
 
@@ -128,9 +141,7 @@ def title_png(kind, texts, path):
         d.text((W / 2, H - 26 * U), texts[0], font=f, fill=(225, 228, 232, 255), anchor="mm")
     elif kind == "wordmark":
         im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        wm = Image.open(os.path.join(REPO, "assets", "standard", "avitor", "tex", "avitor_wordmark_color.png")).convert("RGBA")
-        s = 520 * U / wm.width
-        wm = wm.resize((int(wm.width * s), int(wm.height * s)))
+        wm = wordmark(520 * U)
         im.alpha_composite(wm, (int(W / 2 - wm.width / 2), int(H * 0.80 - wm.height / 2)))
     elif kind == "compare":
         def L(d, c):
@@ -152,9 +163,7 @@ def title_png(kind, texts, path):
         d.text((W / 2, H * 0.17), "Weather changes. AVITOR doesn't.", font=F(INTER, 54), fill=WHITE, anchor="mm")
     elif kind == "end2":
         im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        wm = Image.open(os.path.join(REPO, "assets", "standard", "avitor", "tex", "avitor_wordmark_color.png")).convert("RGBA")
-        s = 560 * U / wm.width
-        wm = wm.resize((int(wm.width * s), int(wm.height * s)))
+        wm = wordmark(560 * U)
         im.alpha_composite(wm, (int(W / 2 - wm.width / 2), int(H * 0.36 - wm.height / 2)))
     else:  # end3
         im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
