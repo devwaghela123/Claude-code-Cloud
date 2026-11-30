@@ -209,8 +209,14 @@ def s_court2(ox=2700.0):
     K.box(c, "CT_CityFloor", (ox - 400.0, -400.0, -30.4), (ox + 400.0, 600.0, -30.0), MAT["road"])
     city(c, ox - 300.0, ox + 300.0, 40.0, 320.0, seed=21, hmin=12.0, hmax=44.0, z0=-30.0)
     # safe-mode lamp on unit B (amber, off until the safe-mode shot)
-    amber = emit_mat("h_amber", (1.0, 0.45, 0.04), 0.0)
-    sphere(c, "CT_SafeLamp", 0.028, (ox + 4.6 + 1.05 - 0.25, 1.60 - 0.36, 1.32), amber, 12)
+    amber = std._principled("h_amber", (0.04, 0.04, 0.045), rough=0.3, emis=(1.0, 0.45, 0.04), emis_s=0.0, noise=0.0,
+                            unclamped=True)
+    sphere(c, "CT_SafeLamp", 0.022, (ox + 4.6 + 1.05 + 0.33, 1.60 - 0.37, 1.02), amber, 12)
+    lc = bpy.data.collections.get("L_STD_hw_tank__L500_PLANT")      # the tank's printed capacity is not our number
+    if lc:
+        for o in lc.all_objects:
+            if o.name.startswith("band_capacity"):
+                o.hide_render = True
     return units
 
 

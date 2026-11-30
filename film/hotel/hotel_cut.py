@@ -53,10 +53,10 @@ TITLES = {
     "S03a": [(0.3, 2.1, "label", "Hot water")],
     "S04": [(0.6, 4.4, "label", "Warmth")],
     "S06": [(3.65, 4.98, "center", "You pay twice.")],
-    "S08": [(4.55, 5.7, "center", "A cooling system."), (5.75, 6.75, "center", "A water heater."),
-            (6.8, 7.95, "center", "An energy saver."), (8.6, 10.95, "wordmark", "")],
-    "S09": [(12.3, 13.3, "center", "Cool air."), (13.3, 14.2, "center", "Hot water."), (14.2, 15.1, "center", "Warmth."),
-            (15.1, 16.0, "center", "Energy saving."), (16.0, 17.35, "centerbig", "One system.")],
+    "S08": [(4.55, 5.7, "side", "A cooling system."), (5.75, 6.75, "side", "A water heater."),
+            (6.8, 7.95, "side", "An energy saver."), (8.6, 10.95, "wordmark", "")],
+    "S09": [(12.3, 13.3, "top", "Cool air."), (13.3, 14.2, "top", "Hot water."), (14.2, 15.1, "top", "Warmth."),
+            (15.1, 16.0, "top", "Energy saving."), (16.0, 17.35, "topbig", "One system.")],
     "S10": [(1.0, 12.8, "label", "Only water inside")],
     "S11": [(0.5, 4.0, "label", "16 °C")],
     "S12": [(0.5, 4.8, "label", "up to 55 °C")],
@@ -117,6 +117,14 @@ def title_png(kind, texts, path):
         def L(d, c):
             d.text((96 * U, H - 120 * U), texts[0], font=F(INTER, 44), fill=c or WHITE, anchor="ls")
         im = shadowed(L)
+    elif kind in ("top", "topbig"):
+        def L(d, c):
+            d.text((W / 2, H * 0.14), texts[0], font=F(INTER, 60 if kind == "top" else 78), fill=c or WHITE, anchor="mm")
+        im = shadowed(L)
+    elif kind == "side":                  # left third, clear of the machine
+        def L(d, c):
+            d.text((W * 0.25, H * 0.48), texts[0], font=F(INTER, 58), fill=c or WHITE, anchor="mm")
+        im = shadowed(L)
     elif kind in ("center", "centerbig"):
         def L(d, c):
             d.text((W / 2, H / 2), texts[0], font=F(INTER, 64 if kind == "center" else 84), fill=c or WHITE, anchor="mm")
@@ -126,13 +134,23 @@ def title_png(kind, texts, path):
             d.text((W / 2, H * 0.44), texts[0], font=F(INTER, 76), fill=c or WHITE, anchor="mm")
         im = shadowed(L)
     elif kind == "list":
+        grad = Image.new("L", (W, H), 0)
+        g = np.zeros((H, W), np.float32)
+        xs = np.linspace(0, 1, W)[None, :]
+        ys = np.linspace(0, 1, H)[:, None]
+        g = np.clip((xs - 0.45) / 0.45, 0, 1) * np.clip(1.0 - (ys - 0.15) / 0.65, 0, 1)
+        grad = Image.fromarray((g * 120).astype(np.uint8), "L")
+
         def L(d, c):
             y = H * 0.20
             for i, t in enumerate(texts):
                 d.text((W - 96 * U, y), t, font=F(INTER, 46 if i == 0 else 34), fill=c or (WHITE if i == 0 else (232, 236, 240, 255)),
                        anchor="ra")
                 y += (70 if i == 0 else 54) * U
-        im = shadowed(L)
+        base = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        base.putalpha(grad)
+        base.alpha_composite(shadowed(L))
+        im = base
     elif kind == "foot":
         im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(im)
@@ -141,8 +159,8 @@ def title_png(kind, texts, path):
         d.text((W / 2, H - 26 * U), texts[0], font=f, fill=(225, 228, 232, 255), anchor="mm")
     elif kind == "wordmark":
         im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        wm = wordmark(520 * U)
-        im.alpha_composite(wm, (int(W / 2 - wm.width / 2), int(H * 0.80 - wm.height / 2)))
+        wm = wordmark(500 * U)
+        im.alpha_composite(wm, (int(W * 0.25 - wm.width / 2), int(H * 0.48 - wm.height / 2)))
     elif kind == "compare":
         def L(d, c):
             d.text((W / 2, 70 * U), "Same space.", font=F(INTER, 52), fill=c or WHITE, anchor="mm")
