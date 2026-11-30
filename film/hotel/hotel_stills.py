@@ -100,46 +100,74 @@ MAT = {
     # Modern palette (Dev, 30 Nov: "why is everything sand and clay coloured? nothing looks modern"): warm white,
     # white stone, light grey limestone, champagne bronze, charcoal, glass, light oak + walnut, green. Blue / red are kept
     # for the cool / hot pipes.
-    "ivory":     std.pbr_mat("h_white_int", tex_id="Plaster001", folder=ACG, uv_scale=(0.55, 0.55), base_tint=(1.0, 0.99, 0.97),
-                             target_albedo=0.74, sat_mult=0.20, rough_to=(0.70, 0.92), normal_strength=0.12, macro_var=0.03,
+    "ivory":     std.pbr_mat("h_white_int", tex_id="Plaster001", folder=ACG, uv_scale=(0.55, 0.55), base_tint=(0.97, 0.985, 1.0),
+                             target_albedo=0.76, sat_mult=0.03, rough_to=(0.70, 0.92), normal_strength=0.12, macro_var=0.03,
                              ao_dark=0.12),
-    "ivory_ext": std.pbr_mat("h_white_ext", tex_id="beige_wall_001", uv_scale=(0.40, 0.40), base_tint=(1.0, 0.995, 0.985),
-                             target_albedo=0.72, sat_mult=0.12, rough_to=(0.55, 0.85), normal_strength=0.18, ao_dark=0.14),
+    "ivory_ext": std.pbr_mat("h_white_ext", tex_id="beige_wall_001", uv_scale=(0.40, 0.40), base_tint=(0.97, 0.985, 1.0),
+                             target_albedo=0.74, sat_mult=0.02, rough_to=(0.55, 0.85), normal_strength=0.18, ao_dark=0.14),
     "sandstone": std.pbr_mat("h_limestone", tex_id="Travertine009", folder=ACG, uv_scale=(0.50, 0.50),
-                             base_tint=(0.97, 0.965, 0.95), target_albedo=0.58, sat_mult=0.18, rough_to=(0.40, 0.75),
+                             base_tint=(0.95, 0.97, 0.99), target_albedo=0.60, sat_mult=0.03, rough_to=(0.40, 0.75),
                              normal_strength=0.26, macro_var=0.05, ao_dark=0.16),
-    "marble":    std.pbr_mat("h_marble", tex_id="marble_01", uv_scale=(0.55, 0.55), base_tint=(1.0, 0.995, 0.99),
-                             target_albedo=0.74, sat_mult=0.25, rough_to=(0.12, 0.26), normal_strength=0.10, coat=0.25,
+    "marble":    std.pbr_mat("h_marble", tex_id="marble_01", uv_scale=(0.55, 0.55), base_tint=(0.97, 0.985, 1.0),
+                             target_albedo=0.76, sat_mult=0.03, rough_to=(0.12, 0.26), normal_strength=0.10, coat=0.25,
                              ao_dark=0.12),
-    "teak":      std.pbr_mat("h_oak", tex_id="oak_veneer_01", uv_scale=(0.6, 0.6), base_tint=(1.0, 0.92, 0.80),
-                             target_albedo=0.40, sat_mult=0.75, rough_to=(0.30, 0.50), normal_strength=0.20, coat=0.12,
+    "teak":      std.pbr_mat("h_oak", tex_id="oak_veneer_01", uv_scale=(0.6, 0.6), base_tint=(0.95, 0.96, 0.97),
+                             target_albedo=0.46, sat_mult=0.18, rough_to=(0.30, 0.50), normal_strength=0.20, coat=0.12,
                              ao_dark=0.16),
-    "walnut":    std.pbr_mat("h_walnut", tex_id="fine_grained_wood", uv_scale=(0.75, 0.55), base_tint=(0.62, 0.44, 0.32),
-                             target_albedo=0.20, sat_mult=0.9, rough_to=(0.28, 0.46), normal_strength=0.24, coat=0.15,
+    "walnut":    std.pbr_mat("h_walnut", tex_id="fine_grained_wood", uv_scale=(0.75, 0.55), base_tint=(0.80, 0.82, 0.85),
+                             target_albedo=0.07, sat_mult=0.10, rough_to=(0.28, 0.46), normal_strength=0.24, coat=0.15,
                              ao_dark=0.2),
-    "linen":     std.pbr_mat("h_linen", tex_id="rough_linen", uv_scale=(1.4, 1.4), base_tint=(0.98, 0.97, 0.95),
-                             target_albedo=0.66, sat_mult=0.30, rough_to=(0.82, 0.96), normal_strength=0.3, sheen=0.6),
-    "oatmeal":   std.pbr_mat("h_greige", tex_id="wool_boucle", uv_scale=(1.2, 1.2), base_tint=(0.86, 0.85, 0.82),
-                             target_albedo=0.46, sat_mult=0.35, rough_to=(0.85, 0.98), normal_strength=0.35, sheen=0.7),
-    "terrazzo":  std.pbr_mat("h_terrazzo", tex_id="terrazzo_tiles", uv_scale=(0.65, 0.65), base_tint=(1.0, 0.99, 0.98),
-                             target_albedo=0.62, sat_mult=0.25, rough_to=(0.22, 0.42), normal_strength=0.18, ao_dark=0.14),
-    "pavers":    std.pbr_mat("h_pavers", tex_id="concrete_pavers_02", uv_scale=(0.55, 0.55), base_tint=(0.96, 0.96, 0.95),
-                             target_albedo=0.46, sat_mult=0.25, rough_to=(0.55, 0.85), normal_strength=0.4, ao_dark=0.16),
+    "linen":     std.pbr_mat("h_linen", tex_id="rough_linen", uv_scale=(1.4, 1.4), base_tint=(0.98, 0.985, 0.99),
+                             target_albedo=0.72, sat_mult=0.05, rough_to=(0.82, 0.96), normal_strength=0.3, sheen=0.6),
+    "oatmeal":   std._principled("h_grey_fabric", (0.34, 0.36, 0.39), rough=0.9, sheen=0.8, noise=0.05),
+    "terrazzo":  std.pbr_mat("h_terrazzo", tex_id="terrazzo_tiles", uv_scale=(0.65, 0.65), base_tint=(0.96, 0.975, 0.99),
+                             target_albedo=0.62, sat_mult=0.05, rough_to=(0.22, 0.42), normal_strength=0.18, ao_dark=0.14),
+    "pavers":    std.pbr_mat("h_pavers", tex_id="concrete_pavers_02", uv_scale=(0.55, 0.55), base_tint=(0.95, 0.96, 0.97),
+                             target_albedo=0.46, sat_mult=0.05, rough_to=(0.55, 0.85), normal_strength=0.4, ao_dark=0.16),
     "road":      std.pbr_mat("h_road", tex_id="concrete_pavers_02", uv_scale=(0.25, 0.25), base_tint=(0.80, 0.80, 0.80),
                              target_albedo=0.16, sat_mult=0.1, rough_to=(0.70, 0.92), normal_strength=0.3, ao_dark=0.10),
     "lawn":      std.pbr_mat("h_lawn", tex_id="leafy_grass", folder=os.path.join(PH, "tex"), uv_scale=(0.25, 0.25),
                              base_tint=(0.70, 0.84, 0.56), target_albedo=0.16, rough_to=(0.75, 0.96), normal_strength=0.6),
-    "brass":     std.metal_mat("h_bronze_champagne", "#A88B66", rough=0.30, metallic=0.95, bump_str=0.015),
+    "brass":     std.metal_mat("h_nickel_brushed", "#B9BDC2", rough=0.28, metallic=0.95, bump_str=0.015),
     "bronze":    std.metal_mat("h_charcoal", "#2A2B2D", rough=0.32, metallic=0.85, bump_str=0.012),
     "rack":      std.metal_mat("h_rack_galv", "#A6AAAD", rough=0.40, metallic=0.9, bump_str=0.02),
-    "marigold":  std._principled("h_marigold", (0.86, 0.42, 0.04), rough=0.55, noise=0.08),
+    "marigold":  std._principled("h_bloom_white", (0.80, 0.81, 0.80), rough=0.6, sheen=0.4, noise=0.06),
+    "accent":    std._principled("h_teal_velvet", (0.015, 0.16, 0.19), rough=0.75, sheen=0.9, noise=0.05),
+    "slate":     std._principled("h_slate", (0.10, 0.11, 0.12), rough=0.55, noise=0.04),
+    "panel":     std._principled("h_panel_grey", (0.46, 0.48, 0.50), rough=0.85, sheen=0.6, noise=0.04),
     "terracotta": std._principled("h_terracotta", (0.50, 0.22, 0.12), rough=0.75, noise=0.08),
     "sage":      std._principled("h_sage", (0.30, 0.38, 0.30), rough=0.85, sheen=0.5, noise=0.05),
     "water":     std._principled("h_water", (0.02, 0.03, 0.035), rough=0.02, trans=0.0, coat=1.0, noise=0.0),
     "plenum":    std._principled("h_plenum", (0.025, 0.025, 0.027), rough=0.9, noise=0.0),
-    "lamp":      emit_mat("h_lamp_opal", (1.0, 0.86, 0.66), 3.0),
-    "sheer":     std._principled("h_sheer", (0.97, 0.96, 0.94), rough=0.7, trans=0.82, noise=0.03),
+    "lamp":      emit_mat("h_lamp_opal", (1.0, 0.94, 0.86), 3.0),
+    "cove":      emit_mat("h_cove", (1.0, 0.95, 0.88), 2.0),
+    "sheer":     std._principled("h_sheer", (0.96, 0.97, 0.98), rough=0.7, trans=0.82, noise=0.03),
 }
+
+M["stone"] = MAT["sandstone"]
+
+
+def lounge_chair(c, name, x, y, rz=0.0):
+    """A modern lounge chair: grey upholstered shell on slim charcoal legs (no stock wood)."""
+    import mathutils
+    parts = []
+    parts.append(std.rbox(f"{name}_Seat", (0.70, 0.66, 0.16), (0, 0, 0.40), mat=MAT["oatmeal"], bev=0.05, coll=c))
+    parts.append(std.rbox(f"{name}_Back", (0.70, 0.14, 0.50), (0, 0.30, 0.68), mat=MAT["oatmeal"], bev=0.06, coll=c))
+    for k, dx in enumerate((-0.32, 0.32)):
+        parts.append(std.rbox(f"{name}_Arm{k}", (0.08, 0.62, 0.22), (dx, 0.02, 0.56), mat=MAT["oatmeal"], bev=0.035, coll=c))
+    for k, (dx, dy) in enumerate(((-0.30, -0.26), (0.30, -0.26), (-0.30, 0.26), (0.30, 0.26))):
+        parts.append(K.cyl(c, f"{name}_Leg{k}", 0.014, (dx, dy, 0.0), (dx, dy, 0.33), MAT["bronze"], 12))
+    bpy.context.view_layer.update()
+    R = mathutils.Matrix.Rotation(math.radians(rz), 4, "Z")
+    T = mathutils.Matrix.Translation((x, y, 0.0))
+    for o in parts:
+        o.matrix_world = T @ R @ o.matrix_world
+
+
+def side_table(c, name, x, y, r=0.24, h=0.50):
+    K.cyl(c, f"{name}_Top", r, (x, y, h - 0.03), (x, y, h), MAT["marble"], 48)
+    K.cyl(c, f"{name}_Stem", 0.025, (x, y, 0.02), (x, y, h - 0.03), MAT["bronze"], 16)
+    K.cyl(c, f"{name}_Foot", r * 0.7, (x, y, 0.0), (x, y, 0.02), MAT["bronze"], 48)
 
 
 def cam(name, loc, target, lens=28.0, fstop=5.6, focus=None, shift_y=0.0):
@@ -152,9 +180,9 @@ def cam(name, loc, target, lens=28.0, fstop=5.6, focus=None, shift_y=0.0):
     return o
 
 
-def shot(name, camera, mode, exposure, world, ws, wr, sun=None, subjects=(), mep_check=False, crops=()):
+def shot(name, camera, mode, exposure, world, ws, wr, sun=None, subjects=(), mep_check=False, crops=(), pre=None):
     SHOTS.append(dict(name=name, cam=camera, mode=mode, exposure=exposure, world=world, ws=ws, wr=wr, sun=sun,
-                      subjects=subjects, mep=mep_check, crops=crops))
+                      subjects=subjects, mep=mep_check, crops=crops, pre=pre))
 
 
 def sphere(c, name, r, loc, mat, seg=16):
@@ -258,7 +286,7 @@ def s_exterior(ox=0.0):
         x = BX0 + 6.0 + k * 7.0
         K.cyl(c, f"Lobby_PendRod{k}", 0.006, (x, BY0 + 7.0, 4.5), (x, BY0 + 7.0, 3.1), MAT["brass"], 12)
         sphere(c, f"Lobby_Pend{k}", 0.38, (x, BY0 + 7.0, 2.8), MAT["lamp"], 24)
-        bb_light(c, f"Lobby_PendL{k}", "POINT", (x, BY0 + 7.0, 2.8), 90.0, 2800.0, size=0.35)
+        bb_light(c, f"Lobby_PendL{k}", "POINT", (x, BY0 + 7.0, 2.8), 90.0, 3300.0, size=0.35)
     for k, x in enumerate((BX0 + 4.0, BX0 + 20.0, BX0 + 36.0)):
         ph(c, "potted_plant_02", f"Lobby_Plant{k}", (x, BY0 + 3.0, 0.0), 40.0 * k, 2.0)
     # porte-cochere: a thin white canopy with a rounded nose on two slim charcoal columns; the name on its fascia
@@ -267,7 +295,7 @@ def s_exterior(ox=0.0):
     K.box(c, "Porte_Soffit", (PX0 + 4.25, -7.0, 4.56), (PX1 - 4.25, 1.5, 4.6), MAT["walnut"])
     for k in range(5):
         lookdev.add_recessed_downlight(f"Porte_DL{k}", (PX0 + 3.0 + k * 2.0, -3.5, 4.56), "downlight_55deg.ies",
-                                       power=70.0, temp_k=3200.0, coll=c)
+                                       power=70.0, temp_k=3500.0, coll=c)
     for k, x in enumerate((PX0 + 4.5, PX1 - 4.5)):
         K.cyl(c, f"Porte_Col{k}", 0.16, (x, -5.8, 0.0), (x, -5.8, 4.6), MAT["bronze"], 32)
     text3d(c, "Sign_Name", "THE WRENFIELD", ((PX0 + PX1) / 2, -7.06, 4.66), 0.30, MAT["brass"], spacing=1.35)
@@ -310,6 +338,17 @@ def s_exterior(ox=0.0):
         op = [(TX0 + 0.5 + k * 3.0, 0.3 + 0.5 * ((f * 5 + k * 3) % 4) / 3) for k in range(12)]
         for k, (x, o_) in enumerate(op):                   # sheers drawn to different widths: lived-in
             K.box(c, f"T{f}_Sheer{k}", (x, BY0 + 1.3, z0 + 0.34), (x + 2.6 * o_, BY0 + 1.34, z0 + FL - 0.1), MAT["sheer"])
+        for r in range(8):                                  # eight furnished rooms per floor, about half with lights on
+            rx = TX0 + r * 4.5
+            if r:
+                K.box(c, f"T{f}_R{r}_Part", (rx - 0.06, BY0 + 1.12, z0 + 0.33), (rx + 0.06, BY0 + 6.0, z0 + FL - 0.06), MAT["ivory"])
+            K.box(c, f"T{f}_R{r}_Head", (rx + 0.9, BY0 + 5.9, z0 + 0.33), (rx + 3.6, BY0 + 6.0, z0 + 1.6), MAT["walnut"], 0.004)
+            K.box(c, f"T{f}_R{r}_Bed", (rx + 1.0, BY0 + 3.9, z0 + 0.33), (rx + 3.5, BY0 + 5.9, z0 + 0.85), MAT["linen"], 0.04)
+            K.box(c, f"T{f}_R{r}_Throw", (rx + 1.0, BY0 + 3.9, z0 + 0.85), (rx + 3.5, BY0 + 4.4, z0 + 0.88), MAT["accent"], 0.01)
+            K.box(c, f"T{f}_R{r}_Art", (rx + 1.4, BY0 + 5.98, z0 + 1.8), (rx + 3.1, BY0 + 6.0, z0 + 2.7), MAT["slate"], 0.003)
+            K.box(c, f"T{f}_R{r}_Chair", (rx + 3.7, BY0 + 1.6, z0 + 0.33), (rx + 4.3, BY0 + 2.3, z0 + 1.0), MAT["oatmeal"], 0.06)
+            if (r * 7 + f * 3) % 5 < 3:                       # lights on: a soft ceiling cove
+                K.box(c, f"T{f}_R{r}_Cove", (rx + 0.4, BY0 + 2.5, z0 + FL - 0.09), (rx + 4.1, BY0 + 5.6, z0 + FL - 0.07), MAT["cove"])
     # crown: a set-back sky lounge with a walnut pergola, the plant court screen behind it
     rounded_slab(c, "Crown_Plate", TX0 - 0.6, TX1 + 0.6, BY0 - 1.3, BY0 + 1.1, TOP, TOP + 0.4, MAT["marble"])
     K.box(c, "Crown_Glass", (TX0 + 3.0, BY0 + 3.0, TOP + 0.4), (TX1 - 3.0, BY0 + 3.02, TOP + 3.6), glass)
@@ -325,10 +364,18 @@ def s_exterior(ox=0.0):
     city(c, ox - 260.0, ox + 300.0, 170.0, 300.0, seed=5, hmin=14.0, hmax=46.0)
     for k, x in enumerate((ox - 26.0, ox - 18.0, ox + 62.0, ox + 70.0)):
         ph(c, "tree_small_02", f"Ext_SideTree{k}", (x, 4.0 + 3.0 * (k % 2), 0.0), 80.0 * k, 3.4)
+    for k in range(14):                                      # a clipped hedge line and bollards along the forecourt
+        x = ox - 8.0 + k * 4.0
+        if PX0 - 1.0 < x < PX1 + 1.0:
+            continue
+        K.box(c, f"Ext_Planter{k}", (x - 1.4, -1.6, 0.0), (x + 1.4, -0.6, 0.55), MAT["sandstone"], 0.01)
+        ph(c, "shrub_02" if k % 2 else "shrub_01", f"Ext_Hedge{k}", (x, -1.1, 0.55), 37.0 * k, 1.1)
+        K.cyl(c, f"Ext_Bollard{k}", 0.08, (x + 2.0, -17.3, 0.02), (x + 2.0, -17.3, 0.95), MAT["bronze"], 16)
+        sphere(c, f"Ext_BollardLamp{k}", 0.07, (x + 2.0, -17.3, 0.98), MAT["lamp"], 12)
     cam_o = cam("Cam_1_exterior", (ox + 20.0, -66.0, 1.65), (ox + 20.0, 0.0, 1.65), lens=24.0, fstop=8.0,
                 focus=(ox + 20.0, 0.0, 12.0), shift_y=0.215)
     shot("exterior_morning", cam_o, "exterior", -0.95, "morning", 0.65, 205.0,
-         sun=dict(elev=24.0, az=-115.0, energy=4.6, temp=4800.0), subjects=("Sign_Big",),
+         sun=dict(elev=24.0, az=-115.0, energy=4.6, temp=5800.0), subjects=("Sign_Big",),
          crops=((0.50, 0.18), (0.50, 0.70)))
 
 
@@ -403,7 +450,7 @@ def s_roof(ox=300.0):
     cam_o = cam("Cam_2_roof", (ox - 1.6, -7.8, 3.2), (ox + 8.8, 0.4, 3.2), lens=26.0, fstop=5.6,
                 focus=(X[3], 0.0, 0.8), shift_y=-0.14)
     shot("roof_plant", cam_o, "exterior", -1.1, "morning", 0.75, 160.0,
-         sun=dict(elev=30.0, az=55.0, energy=4.6, temp=5000.0), subjects=tuple(f"AVITOR_{i + 1}" for i in range(N)),
+         sun=dict(elev=30.0, az=55.0, energy=4.6, temp=5800.0), subjects=tuple(f"AVITOR_{i + 1}" for i in range(N)),
          mep_check=True, crops=((0.30, 0.45), (0.75, 0.55)))
 
 
@@ -430,30 +477,41 @@ def s_room(ox=600.0):
     city(c, ox - 150.0, ox + 150.0, D + 40.0, D + 160.0, seed=13, hmin=-60.0, hmax=-10.0)
     # bed wall: a sandstone panel with a teak headboard, the bed facing the window side wall
     bx = ox + 0.0
-    K.box(c, "GR_BedWall", (bx, 1.2, 0.0), (bx + 0.06, 4.6, H), MAT["walnut"], 0.004)
-    K.box(c, "GR_Headboard", (bx + 0.06, 1.95, 0.25), (bx + 0.12, 3.85, 1.35), MAT["teak"], 0.006)
+    K.box(c, "GR_BedWall", (bx, 1.2, 0.0), (bx + 0.06, 4.6, H), MAT["panel"], 0.004)
+    K.box(c, "GR_Headboard", (bx + 0.06, 1.95, 0.25), (bx + 0.12, 3.85, 1.35), MAT["oatmeal"], 0.02)
     K.box(c, "GR_BedBase", (bx + 0.12, 2.0, 0.0), (bx + 2.22, 3.8, 0.36), MAT["teak"], 0.01)
     std.rbox("GR_Mattress", (2.06, 1.76, 0.24), (bx + 1.17, 2.9, 0.48), mat=MAT["linen"], bev=0.05, coll=c)
     std.rbox("GR_Throw", (0.55, 1.80, 0.03), (bx + 1.75, 2.9, 0.615), mat=MAT["oatmeal"], bev=0.012, coll=c)
     for k, y in enumerate((2.38, 3.42)):
         std.rbox(f"GR_Pillow{k}", (0.32, 0.62, 0.16), (bx + 0.36, y, 0.70), mat=MAT["linen"], bev=0.06, coll=c)
-    std.rbox("GR_Bolster", (0.26, 1.2, 0.20), (bx + 0.58, 2.9, 0.70), mat=MAT["marigold"], bev=0.09, coll=c)
+    std.rbox("GR_Bolster", (0.26, 1.2, 0.20), (bx + 0.58, 2.9, 0.70), mat=MAT["accent"], bev=0.09, coll=c)
     for k, y in enumerate((1.45, 4.35)):                                       # teak nightstands + opal lamps
         K.box(c, f"GR_Night{k}", (bx + 0.06, y - 0.25, 0.0), (bx + 0.52, y + 0.25, 0.50), MAT["teak"], 0.006)
         K.cyl(c, f"GR_LampStem{k}", 0.010, (bx + 0.29, y, 0.50), (bx + 0.29, y, 0.78), MAT["brass"], 16)
         sphere(c, f"GR_LampGlobe{k}", 0.10, (bx + 0.29, y, 0.86), MAT["lamp"], 24)
-        bb_light(c, f"GR_LampL{k}", "POINT", (bx + 0.29, y, 0.86), 10.0, 2700.0, size=0.09)
+        bb_light(c, f"GR_LampL{k}", "POINT", (bx + 0.29, y, 0.86), 10.0, 3300.0, size=0.09)
     # writing desk under the right wall, armchair at the window, a framed art piece
     K.box(c, "GR_Desk", (ox + W - 0.62, 1.2, 0.74), (ox + W - 0.02, 2.9, 0.78), MAT["teak"], 0.004)
     for k, y in enumerate((1.22, 2.84)):
         K.box(c, f"GR_DeskLeg{k}", (ox + W - 0.60, y, 0.0), (ox + W - 0.04, y + 0.04, 0.74), MAT["brass"], 0.002)
-    ph(c, "modern_arm_chair_01", "GR_Armchair", (ox + W - 1.0, D - 1.0, 0.0), 215.0, 1.0)
+    lounge_chair(c, "GR_Armchair", ox + W - 1.0, D - 1.0, 215.0)
     ph(c, "brass_vase_03", "GR_Vase", (ox + W - 0.3, 1.5, 0.78), 10.0, 0.8)
     ph(c, "potted_plant_01", "GR_Plant", (ox + 0.45, D - 0.45, 0.0), 30.0, 1.15)
     K.box(c, "GR_ArtFrame", (ox + W - 0.035, 3.3, 1.2), (ox + W, 4.9, 2.2), MAT["bronze"], 0.003)
     std.image_plane("GR_Art", os.path.join(ART, "gallery_art_02.png"), 1.50, 0.90, (ox + W - 0.037, 4.1, 1.7),
                     rot=(math.pi / 2, 0, math.pi / 2))
     K.box(c, "GR_Rug", (ox + 1.4, 1.6, 0.0), (ox + 3.4, 4.2, 0.012), MAT["oatmeal"], 0.004)
+    std.rbox("GR_Bench", (0.42, 1.30, 0.40), (bx + 2.48, 2.9, 0.20), mat=MAT["accent"], bev=0.04, coll=c)
+    side_table(c, "GR_SideTable", ox + W - 1.75, D - 0.75)
+    ph(c, "ceramic_vase_02", "GR_VaseSide", (ox + W - 1.75, D - 0.75, 0.50), 0.0, 1.0)
+    ph(c, "potted_plant_04", "GR_PlantDesk", (ox + W - 0.35, 3.15, 0.0), 0.0, 1.0)
+    ph(c, "ceramic_vase_02", "GR_VaseNight", (bx + 0.40, 4.25, 0.50), 30.0, 0.7)
+    K.box(c, "GR_DeskChair", (ox + W - 1.25, 1.75, 0.0), (ox + W - 0.75, 2.30, 0.46), MAT["oatmeal"], 0.04)
+    K.box(c, "GR_DeskChairBack", (ox + W - 1.27, 1.75, 0.46), (ox + W - 1.20, 2.30, 0.95), MAT["oatmeal"], 0.03)
+    K.box(c, "GR_Mirror", (ox + W - 0.03, 1.35, 1.05), (ox + W - 0.01, 2.75, 1.95), M["glass"], 0.002)
+    for k, (x0_, x1_) in enumerate(((ox + 0.05, ox + 0.45), (ox + W - 0.45, ox + W - 0.05))):
+        K.box(c, f"GR_Drape{k}", (x0_, D - 0.13, 0.02), (x1_, D - 0.08, H - 0.06), MAT["oatmeal"], 0.02)
+    K.box(c, "GR_Cove", (ox + 0.25, 0.25, H - 0.035), (ox + W - 0.25, 0.30, H - 0.01), MAT["cove"])
     # sheer curtains on a track in front of the slider, one panel lifting in the cassette's air
     for k in range(3):
         x0 = ox + 0.5 + k * 0.9
@@ -472,16 +530,16 @@ def s_room(ox=600.0):
             if n.bl_idname == "ShaderNodeVolumePrincipled":
                 n.inputs["Emission Strength"].default_value = 0.03
     for k, (x, y) in enumerate(((1.1, 1.3), (1.1, 4.5), (W - 0.6, 2.05))):
-        lookdev.add_recessed_downlight(f"GR_DL{k}", (ox + x, y, H), "downlight_36deg.ies", power=70.0, temp_k=3200.0, coll=c)
+        lookdev.add_recessed_downlight(f"GR_DL{k}", (ox + x, y, H), "downlight_36deg.ies", power=70.0, temp_k=3500.0, coll=c)
     cam_o = cam("Cam_3_room", (ox + 4.05, 0.30, 1.40), (ox + 0.9, D - 0.8, 1.40), lens=24.0, fstop=5.0,
                 focus=(ox + 1.4, 3.0, 1.0), shift_y=0.06)
-    shot("guest_room", cam_o, "interior", 0.15, "morning", 0.95, 140.0,
-         sun=dict(elev=48.0, az=20.0, energy=4.5, temp=5200.0), subjects=("GR_Headboard",),
+    shot("guest_room", cam_o, "interior", 0.75, "morning", 0.95, 140.0,
+         sun=dict(elev=48.0, az=20.0, energy=4.5, temp=5800.0), subjects=("GR_Headboard",),
          crops=((0.55, 0.85), (0.30, 0.45)))
 
 
 # ====================================================================== 4  the hotel cut open: transparent walls, water to every room
-def xray_mat(name, tint=(0.96, 0.93, 0.86), edge=0.55, amount=0.42, floor=0.05):
+def xray_mat(name, tint=(0.93, 0.95, 0.97), edge=0.55, amount=0.42, floor=0.05):
     """Architect's-section ghost: faces see-through, edges read as ivory (fresnel). No emission, no neon."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -519,7 +577,7 @@ def s_section(ox=900.0):
     XS = ox + NR * RW + 0.4                      # riser shaft
     ghost = xray_mat("h_xray")
     ghost_glass = xray_mat("h_xray_glass", tint=(0.86, 0.92, 0.95), edge=0.75)
-    ghost_ceil = xray_mat("h_xray_ceil", tint=(0.96, 0.94, 0.90), edge=0.9, amount=0.10, floor=0.02)
+    ghost_ceil = xray_mat("h_xray_ceil", tint=(0.95, 0.96, 0.97), edge=0.9, amount=0.10, floor=0.02)
     # podium (solid, below frame) and the cut slabs (solid sandstone poche reads as a section)
     K.box(c, "SX_Podium", (ox - 0.4, 0.0, -4.5), (XS + 0.8, 8.4, -SLAB), MAT["sandstone"], 0.01)
     K.box(c, "SX_Ground", (ox - 60.0, -40.0, -4.6), (XS + 60.0, 60.0, -4.5), MAT["pavers"])
@@ -579,10 +637,10 @@ def s_section(ox=900.0):
             K.box(c, f"SX_F{f}_R{r}_BedBase", (x0 + 0.16, 1.35, z0), (x0 + 2.2, 3.05, z0 + 0.34), MAT["teak"], 0.01)
             std.rbox(f"SX_F{f}_R{r}_Mattress", (1.98, 1.66, 0.22), (x0 + 1.19, 2.2, z0 + 0.45), mat=MAT["linen"], bev=0.05, coll=c)
             std.rbox(f"SX_F{f}_R{r}_Throw", (0.5, 1.70, 0.03), (x0 + 1.75, 2.2, z0 + 0.575), mat=MAT["oatmeal"], bev=0.012, coll=c)
-            std.rbox(f"SX_F{f}_R{r}_Bolster", (0.24, 1.1, 0.18), (x0 + 0.5, 2.2, z0 + 0.65), mat=MAT["marigold"], bev=0.08, coll=c)
+            std.rbox(f"SX_F{f}_R{r}_Bolster", (0.24, 1.1, 0.18), (x0 + 0.5, 2.2, z0 + 0.65), mat=MAT["accent"], bev=0.08, coll=c)
             K.box(c, f"SX_F{f}_R{r}_Night", (x0 + 0.16, 0.8, z0), (x0 + 0.6, 1.25, z0 + 0.5), MAT["teak"], 0.006)
             sphere(c, f"SX_F{f}_R{r}_Lamp", 0.09, (x0 + 0.38, 1.02, z0 + 0.72), MAT["lamp"], 20)
-            bb_light(c, f"SX_F{f}_R{r}_LampL", "POINT", (x0 + 0.38, 1.02, z0 + 0.72), 12.0, 2700.0, size=0.08)
+            bb_light(c, f"SX_F{f}_R{r}_LampL", "POINT", (x0 + 0.38, 1.02, z0 + 0.72), 12.0, 3300.0, size=0.08)
             K.box(c, f"SX_F{f}_R{r}_Rug", (x0 + 1.0, 0.6, z0 + 0.012), (x0 + 3.2, 3.6, z0 + 0.022), MAT["oatmeal"], 0.004)
             K.box(c, f"SX_F{f}_R{r}_Desk", (x0 + 3.2, 0.5, z0 + 0.74), (x0 + 4.1, 1.3, z0 + 0.78), MAT["teak"], 0.004)
             # bathroom pod at the back right: glass shower, marble vanity, basin
@@ -591,7 +649,7 @@ def s_section(ox=900.0):
             K.cyl(c, f"SX_F{f}_R{r}_Basin", 0.2, (x0 + 2.85, 5.65, z0 + 0.86), (x0 + 2.85, 5.65, z0 + 1.0), MAT["marble"], 32)
             K.box(c, f"SX_F{f}_R{r}_ShowerTray", (x0 + 3.35, 4.3, z0), (x0 + RW - 0.05, 5.95, z0 + 0.04), M["stone"], 0.004)
             lookdev.add_recessed_downlight(f"SX_F{f}_R{r}_DL", (x0 + 2.0, 1.4, zc), "downlight_55deg.ies", power=60.0,
-                                           temp_k=3200.0, coll=c)
+                                           temp_k=3500.0, coll=c)
             # the cassette and its two chilled branches; the bathroom's hot supply + return into the shower wall
             xc, yc = x0 + 2.0, 2.6
             cas = put(c, "cassette_4way", "STD_cassette_4way", f"SX_F{f}_R{r}_Cassette", (xc, yc, zc), 0.0)
@@ -625,12 +683,12 @@ def s_section(ox=900.0):
     cam_o = cam("Cam_4_section", ((ox + XS) / 2, -19.5, 5.2), ((ox + XS) / 2, 4.0, 5.2), lens=28.0, fstop=8.0,
                 focus=((ox + XS) / 2, 3.0, 5.0), shift_y=0.02)
     shot("hotel_section", cam_o, "exterior", -1.25, "morning", 0.70, 200.0,
-         sun=dict(elev=38.0, az=-140.0, energy=4.0, temp=5000.0), subjects=(),
+         sun=dict(elev=38.0, az=-140.0, energy=4.0, temp=5800.0), subjects=(),
          crops=((0.35, 0.5), (0.85, 0.5)))
     cam_c = cam("Cam_4b_section_close", (ox + 6.2, -4.2, 5.55), (ox + 6.2, 4.0, 5.55), lens=28.0, fstop=5.6,
                 focus=(ox + 6.2, 3.4, 5.6), shift_y=0.06)
     shot("section_closeup", cam_c, "exterior", -1.05, "morning", 0.70, 200.0,
-         sun=dict(elev=38.0, az=-140.0, energy=4.0, temp=5000.0), subjects=(), crops=((0.5, 0.75), (0.5, 0.4)))
+         sun=dict(elev=38.0, az=-140.0, energy=4.0, temp=5800.0), subjects=(), crops=((0.5, 0.75), (0.5, 0.4)))
 
 
 # ====================================================================== 6  the hotel laundry: AVITOR hot water into the washers
@@ -641,21 +699,22 @@ def s_laundry(ox=1200.0):
     K.box(c, "LD_Floor", (ox - t, -t, -0.12), (ox + W + t, D + t, 0.0), MAT["terrazzo"])
     K.box(c, "LD_Ceiling", (ox, 0.0, H), (ox + W, D, H + 0.06), MAT["ivory"], 0.003)
     K.box(c, "LD_Plenum", (ox - t, -t, H + 0.12), (ox + W + t, D + t, H + 0.20), MAT["plenum"])
-    K.wall(c, "LD_Back", ox - t, ox + W + t, 0.0, H + 0.12, D, t, MAT["ivory"],
+    wt = std._principled("h_ld_tile", (0.70, 0.71, 0.72), rough=0.35, coat=0.2, noise=0.02)
+    K.wall(c, "LD_Back", ox - t, ox + W + t, 0.0, H + 0.12, D, t, wt,
            [(ox + 1.0 + k * 2.6, ox + 2.6 + k * 2.6, 2.45, 3.25) for k in range(3)])
     for k in range(3):
         K.window(c, f"LD_Win{k}", ox + 1.0 + k * 2.6, ox + 2.6 + k * 2.6, 2.45, 3.25, D, t=0.2, panes=2, sill=False)
-    K.box(c, "LD_Front", (ox - t, -t, 0.0), (ox + W + t, 0.0, H + 0.12), MAT["ivory"], 0.004)
-    K.box(c, "LD_WallL", (ox - t, 0.0, 0.0), (ox, D, H + 0.12), MAT["ivory"], 0.004)
-    K.box(c, "LD_WallR", (ox + W, 0.0, 0.0), (ox + W + t, D, H + 0.12), MAT["ivory"], 0.004)
-    K.box(c, "LD_Splash", (ox, D - 0.02, 0.0), (ox + W, D, 1.6), MAT["marble"], 0.002)
+    K.box(c, "LD_Front", (ox - t, -t, 0.0), (ox + W + t, 0.0, H + 0.12), wt, 0.004)
+    K.box(c, "LD_WallL", (ox - t, 0.0, 0.0), (ox, D, H + 0.12), wt, 0.004)
+    K.box(c, "LD_WallR", (ox + W, 0.0, 0.0), (ox + W + t, D, H + 0.12), wt, 0.004)
+    K.box(c, "LD_Splash", (ox, D - 0.02, 0.0), (ox + W, D, 1.6), wt, 0.002)
     outside_y = D + 0.2
     K.box(c, "LD_OutWall", (ox - 20.0, outside_y + 6.0, -0.1), (ox + W + 20.0, outside_y + 6.3, 6.0), MAT["sandstone"], 0.004)
     ph(c, "tree_small_02", "LD_OutTree", (ox + 4.5, outside_y + 3.5, -0.1), 30.0, 2.0)
     mep.WALLS.append((Vector((ox - t, D, 0.0)), Vector((ox + W + t, D + t, H))))
     # three commercial washers on inertia plinths, hot (AVITOR) + cold headers on the back wall, valves on every drop
     hot = std._principled("h_ld_hot", std._srgb("#C23A2E"), rough=0.34, coat=0.3, noise=0.02)
-    cpvc = std._principled("h_ld_cold", std._srgb("#D9D4C4"), rough=0.45, noise=0.02)
+    cpvc = std._principled("h_ld_cold", std._srgb("#D8DCE0"), rough=0.45, noise=0.02)
     mep.FLOOR_Z = 0.0
     mep.SLAB_Z = H
     YH, ZH = D - 0.12, 2.05
@@ -689,7 +748,7 @@ def s_laundry(ox=1200.0):
     mep.tee_fittings(c)
     K.box(c, "LD_Tag", (ox + 0.4, YH - 0.03, ZH - 0.09), (ox + 0.75, YH - 0.02, ZH + 0.09), MAT["brass"], 0.002)
     # folding tables with stacks of white linen and towels, a linen trolley
-    linen_w = std._principled("h_linen_white", (0.86, 0.85, 0.82), rough=0.85, sheen=0.5, noise=0.04)
+    linen_w = std._principled("h_linen_white", (0.86, 0.87, 0.88), rough=0.85, sheen=0.5, noise=0.04)
     for k, x in enumerate((ox + 1.0, ox + 4.2)):
         K.box(c, f"LD_Table{k}", (x, 1.2, 0.88), (x + 2.6, 2.2, 0.92), M["steel"], 0.003)
         for j, xx in enumerate((x + 0.1, x + 2.46)):
@@ -701,14 +760,28 @@ def s_laundry(ox=1200.0):
                 K.box(c, f"LD_Linen{k}{s_}{q}", (x0, 1.35, 0.92 + q * 0.05), (x0 + 0.40, 2.0, 0.965 + q * 0.05),
                       linen_w, 0.012)
     K.box(c, "LD_Trolley", (ox + 7.4, 1.0, 0.25), (ox + 8.6, 1.8, 1.0), MAT["linen"], 0.03)
+    for k, y in enumerate((0.9, 2.3)):                       # steel shelving with folded towels and bath robes
+        K.box(c, f"LD_ShelfPostA{k}", (ox + 0.02, y, 0.0), (ox + 0.06, y + 0.04, 2.1), M["steel"], 0.002)
+        K.box(c, f"LD_ShelfPostB{k}", (ox + 0.02, y + 1.36, 0.0), (ox + 0.06, y + 1.40, 2.1), M["steel"], 0.002)
+        for j, z in enumerate((0.15, 0.65, 1.15, 1.65)):
+            K.box(c, f"LD_Shelf{k}{j}", (ox + 0.02, y, z), (ox + 0.52, y + 1.4, z + 0.03), M["steel"], 0.002)
+            for q in range(3):
+                hh = 0.18 + 0.06 * ((k + j + q) % 3)
+                mat = linen_w if (j + q) % 3 else MAT["oatmeal"]
+                K.box(c, f"LD_Towels{k}{j}{q}", (ox + 0.07, y + 0.08 + q * 0.44, z + 0.03), (ox + 0.47, y + 0.46 + q * 0.44, z + 0.03 + hh), mat, 0.02)
+    for k, x in enumerate((ox + 5.9, ox + 7.0)):             # canvas linen carts
+        K.box(c, f"LD_Cart{k}", (x, 2.6 + 0.3 * k, 0.18), (x + 0.8, 3.3 + 0.3 * k, 0.85), MAT["slate"], 0.03)
+        K.box(c, f"LD_CartLinen{k}", (x + 0.06, 2.66 + 0.3 * k, 0.78), (x + 0.74, 3.24 + 0.3 * k, 0.92), linen_w, 0.06)
+        for j, (dx, dy) in enumerate(((0.08, 0.06), (0.72, 0.06), (0.08, 0.64), (0.72, 0.64))):
+            K.cyl(c, f"LD_CartWheel{k}{j}", 0.06, (x + dx, 2.6 + 0.3 * k + dy, 0.0), (x + dx, 2.6 + 0.3 * k + dy, 0.12), MAT["bronze"], 12)
     for k in range(4):
         for j, y in enumerate((1.7, 4.4)):
-            lookdev.add_recessed_downlight(f"LD_DL{k}{j}", (ox + 1.5 + k * 2.1, y, H), "downlight_55deg.ies", power=170.0,
-                                           temp_k=3800.0, coll=c)
+            lookdev.add_recessed_downlight(f"LD_DL{k}{j}", (ox + 1.5 + k * 2.1, y, H), "downlight_55deg.ies", power=220.0,
+                                           temp_k=5500.0, coll=c)
     cam_o = cam("Cam_6_laundry", (ox + W - 0.6, 0.45, 1.55), (ox + 2.2, D, 1.25), lens=24.0, fstop=5.6,
                 focus=(ox + 4.0, D - 0.95, 1.0), shift_y=0.04)
-    shot("hotel_laundry", cam_o, "interior", 0.85, "morning", 1.0, 120.0,
-         sun=dict(elev=40.0, az=10.0, energy=4.0, temp=5000.0), subjects=("LD_Washer1",), mep_check=True,
+    shot("hotel_laundry", cam_o, "interior", 1.35, "morning", 1.0, 120.0,
+         sun=dict(elev=40.0, az=10.0, energy=4.0, temp=5800.0), subjects=("LD_Washer1",), mep_check=True,
          crops=((0.45, 0.62), (0.70, 0.40)))
 
 
@@ -717,13 +790,9 @@ def s_winter(ox=1500.0):
     c = coll("H7_Winter")
     W, D, H = 4.2, 4.6, 3.0
     t = 0.2
-    # floor: marble with one corner cut away to show the warm-water loops (floor_heating asset, top flush at z = 0)
+    # floor: whole and solid; a scan beam turns a band of it see-through to show the warm-water loop (Dev, 30 Nov)
     FX0, FY0 = ox + 1.0, 1.3
-    K.box(c, "WB_FloorA", (ox - t, -t, -0.22), (ox + W + t, FY0, 0.0), MAT["marble"])
-    K.box(c, "WB_FloorB", (ox - t, FY0, -0.22), (FX0, D + t, 0.0), MAT["marble"])
-    K.box(c, "WB_FloorC", (FX0 + 1.6, FY0, -0.22), (ox + W + t, D + t, 0.0), MAT["marble"])
-    K.box(c, "WB_FloorD", (FX0, FY0 + 1.6, -0.22), (FX0 + 1.6, D + t, 0.0), MAT["marble"])
-    put(c, "floor_heating", "STD_floor_heating__serpentine_pex_screed_cutaway", "WB_FloorHeat", (FX0 + 0.8, FY0 + 0.8, -0.22), 0.0)
+    bath_setup = radiant_floor(c, "WB", ox, W, D, MAT["marble"], band_w=1.4)
     g = 0.025
     K.box(c, "WB_Ceiling", (ox + g, g, H), (ox + W - g, D - g, H + 0.06), MAT["ivory"], 0.003)
     K.box(c, "WB_Plenum", (ox - t, -t, H + 0.12), (ox + W + t, D + t, H + 0.20), MAT["plenum"])
@@ -758,22 +827,29 @@ def s_winter(ox=1500.0):
     K.box(c, "WB_Spout", (ox + 3.0, D - 0.18, 0.95), (ox + 3.1, D, 0.99), MAT["brass"], 0.004)
     lookdev.add_water_stream_and_steam(c, "WB_BathFill", (ox + 3.05, D - 0.17, 0.95), 0.40, stream_r=0.010, steam_density=2.2)
     for k, x in enumerate((FX0 + 0.7, FX0 + 0.95)):
-        std.rbox(f"WB_Slipper{k}", (0.11, 0.28, 0.035), (x, FY0 + 0.75 + 0.05 * k, 0.0175), mat=MAT["linen"], bev=0.016, coll=c)
+        std.rbox(f"WB_Slipper{k}", (0.11, 0.28, 0.035), (x + 1.3, FY0 + 0.15 + 0.05 * k, 0.0175), mat=MAT["linen"], bev=0.016, coll=c)
     K.box(c, "WB_Vanity", (ox + 0.02, 0.6, 0.0), (ox + 0.62, 1.9, 0.85), MAT["teak"], 0.006)
     K.box(c, "WB_VanityTop", (ox + 0.02, 0.6, 0.85), (ox + 0.66, 1.9, 0.89), MAT["marble"], 0.004)
     K.cyl(c, "WB_Basin", 0.2, (ox + 0.34, 1.25, 0.89), (ox + 0.34, 1.25, 1.03), MAT["marble"], 32)
     K.box(c, "WB_TowelRail", (ox + 0.02, 2.4, 1.0), (ox + 0.08, 3.4, 1.04), MAT["brass"], 0.003)
-    K.box(c, "WB_Towel", (ox + 0.06, 2.5, 0.55), (ox + 0.10, 3.3, 1.02), MAT["oatmeal"], 0.01)
+    K.box(c, "WB_Towel", (ox + 0.06, 2.5, 0.55), (ox + 0.10, 3.3, 1.02), MAT["linen"], 0.01)
+    K.box(c, "WB_Mirror", (ox + 0.01, 0.75, 1.15), (ox + 0.03, 1.75, 2.15), M["glass"], 0.002)
+    K.box(c, "WB_MirrorFrame", (ox + 0.0, 0.72, 1.12), (ox + 0.012, 1.78, 2.18), MAT["bronze"], 0.002)
+    ph(c, "potted_plant_04", "WB_Plant", (ox + W - 0.35, D - 0.40, 0.0), 20.0, 1.0)
+    side_table(c, "WB_Stool", ox + 2.05, 3.75, r=0.20, h=0.45)
+    ph(c, "ceramic_vase_02", "WB_Vase", (ox + 2.05, 3.75, 0.45), 0.0, 0.8)
+    for k in range(3):
+        K.box(c, f"WB_TowelStack{k}", (ox + 0.12, 0.70, 0.30 + k * 0.08), (ox + 0.52, 1.05, 0.37 + k * 0.08), MAT["linen"], 0.02)
     put(c, "cassette_4way", "STD_cassette_4way", "WB_Cassette", (ox + 2.1, 1.4, H), 0.0)
     for k, (x, y) in enumerate(((0.9, 1.0), (3.3, 1.0))):
-        lookdev.add_recessed_downlight(f"WB_DL{k}", (ox + x, y, H), "downlight_36deg.ies", power=60.0, temp_k=3200.0, coll=c)
+        lookdev.add_recessed_downlight(f"WB_DL{k}", (ox + x, y, H), "downlight_36deg.ies", power=70.0, temp_k=4500.0, coll=c)
     lookdev.add_recessed_downlight("WB_DL_Steam", (ox + 3.05, D - 0.40, H), "downlight_36deg.ies", power=260.0,
-                                   temp_k=2900.0, coll=c)
+                                   temp_k=4000.0, coll=c)
     cam_o = cam("Cam_7_winter", (ox + W - 0.30, 0.20, 1.80), (ox + 1.5, D, 1.80), lens=24.0, fstop=5.6,
                 focus=(FX0 + 0.8, FY0 + 0.8, 0.0), shift_y=-0.24)
     shot("winter_bath", cam_o, "interior", 0.95, "morning", 0.75, 150.0,
-         sun=dict(elev=12.0, az=0.0, energy=1.2, temp=4200.0), subjects=("WB_Tub",),
-         crops=((0.25, 0.25), (0.60, 0.50)))
+         sun=dict(elev=12.0, az=0.0, energy=1.2, temp=6500.0), subjects=("WB_Tub",), mep_check=True,
+         crops=((0.25, 0.25), (0.60, 0.50)), pre=bath_setup(ox + 0.85, "hot"))
 
 
 # ====================================================================== 9  the same roof space: standard HVAC | AVITOR
@@ -854,7 +930,7 @@ def s_compare(ox=1800.0):
     cx = (XL0 + XW) / 2
     cam_o = cam("Cam_9_compare", (cx, -13.0, 2.5), (cx, 0.5, 2.5), lens=24.0, fstop=8.0, focus=(cx, 0.0, 0.8), shift_y=0.02)
     shot("same_space", cam_o, "exterior", -1.45, "morning", 0.60, 160.0,
-         sun=dict(elev=36.0, az=-150.0, energy=4.4, temp=5000.0),
+         sun=dict(elev=36.0, az=-150.0, energy=4.4, temp=5800.0),
          subjects=tuple(f"CP_AVITOR_{i + 1}" for i in range(N)) + tuple(f"CP_VRF_{i + 1}" for i in range(N)),
          mep_check=True, crops=((0.25, 0.5), (0.75, 0.5)))
 
@@ -892,25 +968,183 @@ def label_same_space(path):
     im.save(path.replace(".png", "_labelled.png"))
 
 
+# ====================================================================== 10 / 11  the floor itself: a scan beam reveals the loop
+def beam_floor_mat(base, name, ghost_tint=(0.92, 0.96, 1.0)):
+    """`base` with a see-through band: inside world-X [x0, x1] the surface turns into a faint x-ray ghost."""
+    m = base.copy()
+    m.name = name
+    nt = m.node_tree
+    Nn, Lk = nt.nodes, nt.links
+    out = next(n for n in Nn if n.bl_idname == "ShaderNodeOutputMaterial")
+    src = out.inputs["Surface"].links[0].from_socket
+    geo = Nn.new("ShaderNodeNewGeometry")
+    sep = Nn.new("ShaderNodeSeparateXYZ")
+    Lk.new(geo.outputs["Position"], sep.inputs["Vector"])
+    gt = Nn.new("ShaderNodeMath"); gt.operation = "GREATER_THAN"
+    lt = Nn.new("ShaderNodeMath"); lt.operation = "LESS_THAN"
+    mu = Nn.new("ShaderNodeMath"); mu.operation = "MULTIPLY"
+    Lk.new(sep.outputs["X"], gt.inputs[0]); Lk.new(sep.outputs["X"], lt.inputs[0])
+    Lk.new(gt.outputs[0], mu.inputs[0]); Lk.new(lt.outputs[0], mu.inputs[1])
+    lw = Nn.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.35
+    tr = Nn.new("ShaderNodeBsdfTransparent")
+    gl = Nn.new("ShaderNodeBsdfDiffuse"); gl.inputs["Color"].default_value = (*ghost_tint, 1.0)
+    gm = Nn.new("ShaderNodeMixShader")
+    fm = Nn.new("ShaderNodeMath"); fm.operation = "MULTIPLY"; fm.inputs[1].default_value = 0.30
+    Lk.new(lw.outputs["Facing"], fm.inputs[0])
+    Lk.new(fm.outputs[0], gm.inputs["Fac"]); Lk.new(tr.outputs[0], gm.inputs[1]); Lk.new(gl.outputs[0], gm.inputs[2])
+    mx = Nn.new("ShaderNodeMixShader")
+    Lk.new(mu.outputs[0], mx.inputs["Fac"]); Lk.new(src, mx.inputs[1]); Lk.new(gm.outputs[0], mx.inputs[2])
+    Lk.new(mx.outputs[0], out.inputs["Surface"])
+    return m, (gt, lt)
+
+
+def radiant_floor(c, P, ox, W, D, finish_base, band_w=1.5):
+    """A whole solid floor (stone / screed with the loop / foil board / slab) plus the scan beam.
+    Returns setup(x0, kind) -> a callable that moves the beam to [x0, x0 + band_w] and colours the loop."""
+    finish, band_f = beam_floor_mat(finish_base, f"h_{P}_floor_beam")
+    screed_base = std._principled(f"h_{P}_screed", (0.42, 0.43, 0.44), rough=0.9, noise=0.05)
+    screed, band_s = beam_floor_mat(screed_base, f"h_{P}_screed_beam", ghost_tint=(0.80, 0.84, 0.88))
+    foil = std.metal_mat(f"h_{P}_foil", "#C9CDD1", rough=0.35, metallic=0.9, bump_str=0.02)
+    t = 0.2
+    K.box(c, f"{P}_Finish", (ox, 0.0, -0.03), (ox + W, D, 0.0), finish)
+    K.box(c, f"{P}_Screed", (ox, 0.0, -0.09), (ox + W, D, -0.03), screed)
+    K.box(c, f"{P}_Insul", (ox, 0.0, -0.11), (ox + W, D, -0.09), foil)
+    K.box(c, f"{P}_Slab", (ox - t, -t, -0.31), (ox + W + t, D + t, -0.11), M["concrete"])
+    # the manifold cabinet low in the back-left corner; the loop drops from it into the screed
+    K.box(c, f"{P}_Manifold", (ox + 0.15, D - 0.16, 0.0), (ox + 0.85, D, 0.62), MAT["ivory"], 0.006)
+    K.box(c, f"{P}_ManifoldGrille", (ox + 0.22, D - 0.165, 0.42), (ox + 0.78, D - 0.16, 0.56), MAT["bronze"], 0.002)
+    mep.BEND["floor"] = 0.085
+    mep.FLOOR_Z = -0.11
+    ZP, PITCH = -0.06, 0.20
+    X0, YT, YB = ox + 0.45, D - 0.30, 0.35
+    NLEG = int((ox + W - 0.30 - X0) / PITCH) + 1
+    NLEG -= 1 - NLEG % 2                                   # odd: the last leg ends at the front, next to the return
+    xa, xr = X0, ox + 0.25
+    a = mep.port(f"{P}_SUP", (xa, D - 0.08, 0.12), (0, 0, -1))
+    b = mep.port(f"{P}_RET", (xr, D - 0.08, 0.12), (0, 0, -1))
+    pts = [a, (xa, D - 0.08, ZP)]
+    for k in range(NLEG):
+        x = X0 + k * PITCH
+        if k % 2 == 0:
+            pts += [(x, YT, ZP), (x, YB, ZP)] if k else [(x, YB, ZP)]
+        else:
+            pts += [(x, YB, ZP), (x, YT, ZP)]
+    xl = X0 + (NLEG - 1) * PITCH
+    pts += [(xl, 0.18, ZP), (xr, 0.18, ZP), (xr, D - 0.08, ZP), b]
+    mats = {"hot": std._principled(f"h_{P}_loop_hot", (0.80, 0.07, 0.04), rough=0.35, emis=(1.0, 0.12, 0.05), emis_s=2.2,
+                                   noise=0.0, unclamped=True),
+            "cold": std._principled(f"h_{P}_loop_cold", (0.04, 0.25, 0.85), rough=0.35, emis=(0.10, 0.42, 1.0), emis_s=2.6,
+                                    noise=0.0, unclamped=True)}
+    loop = mep.run(c, f"{P}_Loop", "hot", "S", pts, 0.010, f"{P}_SUP", f"{P}_RET", mats["hot"], size="floor", supports="none")
+    rn = mep.RUNS[f"{P}_Loop"]                             # clipped to the castellated board every 0.5 m
+    L = mep._seg_len(rn["raw"])
+    rn["supports"] = [mep._at(rn["raw"], d * 0.5)[0] for d in range(1, int(L / 0.5))]
+    # the scan beam: two thin light lines on the floor and a light sheet fading upward at the leading edge
+    edge = emit_mat(f"h_{P}_beam_edge", (0.80, 0.92, 1.0), 5.0)
+    sheet = bpy.data.materials.new(f"h_{P}_beam_sheet")
+    sheet.use_nodes = True
+    sn, sl = sheet.node_tree.nodes, sheet.node_tree.links
+    sn.clear()
+    so = sn.new("ShaderNodeOutputMaterial")
+    tco = sn.new("ShaderNodeTexCoord")
+    sxyz = sn.new("ShaderNodeSeparateXYZ")
+    sl.new(tco.outputs["Generated"], sxyz.inputs["Vector"])
+    inv = sn.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1.0
+    sl.new(sxyz.outputs["Z"], inv.inputs[1])
+    pw = sn.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = 3.0
+    sl.new(inv.outputs[0], pw.inputs[0])
+    sc_ = sn.new("ShaderNodeMath"); sc_.operation = "MULTIPLY"; sc_.inputs[1].default_value = 0.35
+    sl.new(pw.outputs[0], sc_.inputs[0])
+    em = sn.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.75, 0.90, 1.0, 1.0)
+    em.inputs["Strength"].default_value = 1.6
+    trs = sn.new("ShaderNodeBsdfTransparent")
+    mixs = sn.new("ShaderNodeMixShader")
+    sl.new(sc_.outputs[0], mixs.inputs["Fac"]); sl.new(trs.outputs[0], mixs.inputs[1]); sl.new(em.outputs[0], mixs.inputs[2])
+    sl.new(mixs.outputs[0], so.inputs["Surface"])
+    beam = {nm: K.box(c, f"{P}_Beam{nm}", (0.0, 0.0, 0.0005), (0.012, D, 0.004), edge) for nm in ("A", "B")}
+    beam["S"] = K.box(c, f"{P}_BeamSheet", (0.0, 0.0, 0.004), (0.004, D, 0.55), sheet)
+
+    def setup(x0, kind):
+        def _pre():
+            for (gt, lt) in (band_f, band_s):
+                gt.inputs[1].default_value = x0
+                lt.inputs[1].default_value = x0 + band_w
+            beam["A"].location.x = x0 - 0.006
+            beam["B"].location.x = x0 + band_w - 0.006
+            beam["S"].location.x = x0 + band_w - 0.002
+            loop.data.materials[0] = mats[kind]
+        return _pre
+    return setup
+
+
+def s_floor(ox=2100.0):
+    c = coll("H10_Floor")
+    W, D, H = 6.0, 5.0, 3.2
+    t = 0.2
+    setup = radiant_floor(c, "FH", ox, W, D, MAT["marble"])
+    g = 0.025
+    K.box(c, "FH_Ceiling", (ox + g, g, H), (ox + W - g, D - g, H + 0.06), MAT["ivory"], 0.003)
+    K.box(c, "FH_Plenum", (ox - t, -t, H + 0.12), (ox + W + t, D + t, H + 0.20), MAT["plenum"])
+    K.wall(c, "FH_Back", ox - t, ox + W + t, 0.0, H + 0.12, D, t, MAT["ivory"], [(ox + 2.2, ox + 5.6, 0.45, 2.8)])
+    K.slider(c, "FH_Win", ox + 2.2, ox + 5.6, 0.45, 2.8, D, panels=3, portal=True)
+    K.box(c, "FH_Front", (ox - t, -t, 0.0), (ox + W + t, 0.0, H + 0.12), MAT["ivory"], 0.004)
+    K.box(c, "FH_WallL", (ox - t, 0.0, 0.0), (ox, D, H + 0.12), MAT["ivory"], 0.003)
+    K.box(c, "FH_WallR", (ox + W, 0.0, 0.0), (ox + W + t, D, H + 0.12), MAT["ivory"], 0.003)
+    K.box(c, "FH_Balcony", (ox - 3.0, D + 0.2, -0.12), (ox + W + 3.0, D + 1.6, -0.02), M["stone"])
+    K.balustrade(c, "FH_Rail", ox - 1.0, ox + W + 1.0, D + 1.5, -0.02)
+    city(c, ox - 150.0, ox + 150.0, D + 40.0, D + 160.0, seed=17, hmin=-60.0, hmax=-10.0)
+    sx0, sy0, sy1 = ox + 0.08, 0.9, 3.3                     # a low modern sofa along the left wall, grey upholstery
+    std.rbox("FH_SofaBase", (0.95, sy1 - sy0, 0.40), (sx0 + 0.475, (sy0 + sy1) / 2, 0.20), mat=MAT["oatmeal"], bev=0.05, coll=c)
+    std.rbox("FH_SofaBack", (0.22, sy1 - sy0, 0.42), (sx0 + 0.11, (sy0 + sy1) / 2, 0.61), mat=MAT["oatmeal"], bev=0.07, coll=c)
+    for k, y in enumerate((sy0 + 0.11, sy1 - 0.11)):
+        std.rbox(f"FH_SofaArm{k}", (0.95, 0.22, 0.58), (sx0 + 0.475, y, 0.29), mat=MAT["oatmeal"], bev=0.07, coll=c)
+    for k in range(2):
+        std.rbox(f"FH_SofaSeat{k}", (0.70, 0.98, 0.14), (sx0 + 0.58, sy0 + 0.71 + k * 0.99, 0.47), mat=MAT["linen"], bev=0.05, coll=c)
+    for k, y in enumerate((sy0 + 0.55, sy1 - 0.55)):
+        std.rbox(f"FH_Cushion{k}", (0.14, 0.46, 0.42), (sx0 + 0.30, y, 0.72), mat=MAT["accent"], bev=0.09, coll=c)
+    side_table(c, "FH_Table", ox + 1.55, 2.1, r=0.45, h=0.40)
+    ph(c, "ceramic_vase_02", "FH_Vase", (ox + 1.55, 2.1, 0.40), 0.0, 0.8)
+    lounge_chair(c, "FH_Arm", ox + W - 0.75, D - 1.1, 200.0)
+    ph(c, "potted_plant_02", "FH_Plant", (ox + 1.75, D - 0.40, 0.0), 10.0, 1.3)
+    ph(c, "potted_plant_04", "FH_Plant2", (ox + 0.35, 0.45, 0.0), 0.0, 1.0)
+    K.box(c, "FH_ArtFrame", (ox + 0.0, 1.0, 1.1), (ox + 0.035, 2.6, 2.1), MAT["bronze"], 0.003)
+    std.image_plane("FH_Art", os.path.join(ART, "gallery_art_01.png"), 1.50, 0.90, (ox + 0.037, 1.8, 1.6),
+                    rot=(math.pi / 2, 0, -math.pi / 2))
+    K.box(c, "FH_Cove", (ox + 0.25, 0.25, H - 0.035), (ox + W - 0.25, 0.30, H - 0.01), MAT["cove"])
+    for k, (x, y) in enumerate(((1.2, 1.2), (4.8, 1.2), (3.0, 2.8))):
+        lookdev.add_recessed_downlight(f"FH_DL{k}", (ox + x, y, H), "downlight_36deg.ies", power=55.0, temp_k=3500.0, coll=c)
+    cam_o = cam("Cam_10_floor", (ox + W - 0.30, 0.22, 2.20), (ox + 1.0, D - 0.3, 2.20), lens=24.0, fstop=5.6,
+                focus=(ox + 3.0, 2.2, 0.0), shift_y=-0.26)
+    shot("floor_heating_beam", cam_o, "interior", 0.6, "morning", 0.7, 150.0,
+         sun=dict(elev=14.0, az=10.0, energy=1.6, temp=6500.0), subjects=("FH_Manifold",), mep_check=True,
+         crops=((0.45, 0.25), (0.55, 0.45)), pre=setup(ox + 2.1, "hot"))
+    shot("floor_cooling_beam", cam_o, "interior", 0.4, "morning", 0.9, 150.0,
+         sun=dict(elev=55.0, az=20.0, energy=4.2, temp=5800.0), subjects=("FH_Manifold",), mep_check=True,
+         crops=((0.45, 0.25), (0.55, 0.45)), pre=setup(ox + 3.0, "cold"))
+
 # ====================================================================== build
 mep.reset()
 mep.setup_aovs(bpy.context.view_layer)
 _argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 PREVIEW = "--preview" in _argv
 WANT = [int(x) for x in _argv[_argv.index("--preview") + 1].split(",")] if PREVIEW else [1, 2, 3]
-BUILDERS = {1: s_exterior, 2: s_roof, 3: s_room, 4: s_section, 6: s_laundry, 7: s_winter, 9: s_compare}
+BUILDERS = {1: s_exterior, 2: s_roof, 3: s_room, 4: s_section, 6: s_laundry, 7: s_winter, 9: s_compare, 10: s_floor}
 # shot numbers: 1 exterior, 2 roof, 3 room, 4 section (wide), 5 section close-up (built together with 4)
 for k in sorted(BUILDERS):
     if k == 9:
         SHOTS.append(None)                 # slot 8 is the grey-room variant of shot 4 (made in post)
-    want = k in WANT or (k == 4 and (5 in WANT or 8 in WANT))
+    want = k in WANT or (k == 4 and (5 in WANT or 8 in WANT)) or (k == 10 and 11 in WANT)
     if want:
         print(f"BUILD {BUILDERS[k].__name__}", flush=True)
         BUILDERS[k]()
     else:
         SHOTS.append(None)
-        if k == 4:
+        if k in (4, 10):
             SHOTS.append(None)
+for _o in bpy.data.objects:
+    for _sl in getattr(_o, "material_slots", []):
+        if _sl.material and "timber" in _sl.material.name:
+            _sl.material = MAT["bronze"]
 issues = [e for e in HV.ISSUES] + [f"MISSING POLYHAVEN MODEL: {m}" for m in MISSING]
 for e in issues:
     print("ISSUE:", e)
@@ -945,13 +1179,15 @@ def apply_shot(s):
     sc.camera = s["cam"]
     bg.inputs["Strength"].default_value = s["ws"]
     mp.inputs["Rotation"].default_value = (0.0, 0.0, math.radians(s["wr"]))
-    su = s["sun"] or dict(elev=30.0, az=0.0, energy=0.0, temp=5000.0)
+    su = s["sun"] or dict(elev=30.0, az=0.0, energy=0.0, temp=5800.0)
     sun_d.energy = su["energy"]
     sbb.inputs["Temperature"].default_value = su["temp"]
     el, az = math.radians(su["elev"]), math.radians(su["az"])
     src = Vector((math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el)))
     sun_o.rotation_euler = (-src).to_track_quat("-Z", "Y").to_euler()
     sc.view_settings.exposure = s["exposure"]
+    if s.get("pre"):
+        s["pre"]()
 
 
 BACKEND = lookdev.setup_cycles(sc, res=(1920, 1080), samples=96, adaptive=0.015, volume_bounces=0, diffuse_bounces=6, exposure=0.0)
