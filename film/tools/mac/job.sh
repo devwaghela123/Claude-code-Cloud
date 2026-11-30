@@ -12,6 +12,9 @@ NAME=$(val name job); SCRIPT=$(val script film/hotel/hotel_stills.py); FRAMES=$(
 WIDTH=$(val width 1920); SPP=$(val spp 96)
 echo "$NAME" > "$RUNNER_TEMP/job_name"
 OUT="$REPO/render/results/mac/$NAME"; mkdir -p "$OUT"
+exec > >(tee "$OUT/job.log") 2>&1                    # every line (including failures) is pushed back with the results
+echo "job $JOB on $(hostname) $(sw_vers -productVersion 2>/dev/null) $(uname -m) · $(date)"
+trap 'echo "FAILED at line $LINENO (exit $?)" | tee "$OUT/FAILED.txt"' ERR
 PY="$HOME/avitor_bpyenv/bin/python"
 if [ ! -x "$PY" ] || ! "$PY" -c "import bpy; assert bpy.app.version >= (5, 2, 0)" 2>/dev/null; then
   if ! command -v uv >/dev/null 2>&1 && [ ! -x "$HOME/.local/bin/uv" ]; then

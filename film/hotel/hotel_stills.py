@@ -439,19 +439,176 @@ def s_room(ox=600.0):
          crops=((0.55, 0.85), (0.30, 0.45)))
 
 
+# ====================================================================== 4  the hotel cut open: transparent walls, water to every room
+def xray_mat(name, tint=(0.96, 0.93, 0.86), edge=0.55, amount=0.42, floor=0.05):
+    """Architect's-section ghost: faces see-through, edges read as ivory (fresnel). No emission, no neon."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    Nn, Lk = nt.nodes, nt.links
+    Nn.clear()
+    out = Nn.new("ShaderNodeOutputMaterial")
+    lw = Nn.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = edge
+    tr = Nn.new("ShaderNodeBsdfTransparent")
+    pr = Nn.new("ShaderNodeBsdfPrincipled")
+    pr.inputs["Base Color"].default_value = (*tint, 1.0)
+    pr.inputs["Roughness"].default_value = 0.35
+    mx = Nn.new("ShaderNodeMixShader")
+    pw = Nn.new("ShaderNodeMath")                  # mostly clear; only true edges read as ivory lines
+    pw.operation = "POWER"
+    pw.inputs[1].default_value = 4.0
+    mth = Nn.new("ShaderNodeMath")
+    mth.operation = "MULTIPLY_ADD"
+    mth.inputs[1].default_value = amount
+    mth.inputs[2].default_value = floor
+    Lk.new(lw.outputs["Facing"], pw.inputs[0])
+    Lk.new(pw.outputs[0], mth.inputs[0])
+    Lk.new(mth.outputs[0], mx.inputs["Fac"])
+    Lk.new(tr.outputs["BSDF"], mx.inputs[1])
+    Lk.new(pr.outputs["BSDF"], mx.inputs[2])
+    Lk.new(mx.outputs["Shader"], out.inputs["Surface"])
+    return m
+
+
+def s_section(ox=900.0):
+    c = coll("H4_Section")
+    RW, NR, FL, NF = 4.2, 3, 3.6, 3
+    CEIL, SLAB = 2.8, 0.25
+    XS = ox + NR * RW + 0.4                      # riser shaft
+    ghost = xray_mat("h_xray")
+    ghost_glass = xray_mat("h_xray_glass", tint=(0.86, 0.92, 0.95), edge=0.75)
+    ghost_ceil = xray_mat("h_xray_ceil", tint=(0.96, 0.94, 0.90), edge=0.9, amount=0.10, floor=0.02)
+    # podium (solid, below frame) and the cut slabs (solid sandstone poche reads as a section)
+    K.box(c, "SX_Podium", (ox - 0.4, 0.0, -4.5), (XS + 0.8, 8.4, -SLAB), MAT["sandstone"], 0.01)
+    K.box(c, "SX_Ground", (ox - 60.0, -40.0, -4.6), (XS + 60.0, 60.0, -4.5), MAT["pavers"])
+    for f in range(NF + 1):
+        z = f * FL
+        K.box(c, f"SX_Slab{f}", (ox - 0.4, 0.0, z - SLAB), (XS + 0.8, 8.4, z), MAT["sandstone"], 0.01)
+        K.box(c, f"SX_SlabEdge{f}", (ox - 0.4, -0.05, z - SLAB), (XS + 0.8, 0.0, z), M["stone"], 0.004)
+    ROOF = NF * FL
+    K.box(c, "SX_PlantRoom", (ox + 6.0, 1.5, ROOF), (XS + 0.8, 8.0, ROOF + 2.8), MAT["sandstone"], 0.01)
+    K.fins(c, "SX_PlantLouvre", ox + 6.4, XS + 0.4, 1.45, ROOF + 0.3, ROOF + 2.5, pitch=0.12)
+    K.box(c, "SX_Parapet", (ox - 0.4, 0.0, ROOF), (ox + 6.0, 0.25, ROOF + 1.1), MAT["sandstone"], 0.006)
+    mep.WALLS.append((Vector((ox + 6.0, 1.5, ROOF)), Vector((XS + 0.8, 8.0, ROOF + 2.8))))
+    # shaft wall (risers clamp to it) and per-floor rooms
+    K.box(c, "SX_ShaftWall", (XS + 0.25, 3.0, -SLAB), (XS + 0.40, 6.0, ROOF), ghost)
+    mep.WALLS.append((Vector((XS + 0.25, 3.0, -SLAB)), Vector((XS + 0.40, 6.0, ROOF))))
+    # in the section the water is the subject (rule 4): satin blue / red jackets, brighter than the room around them
+    cj = std._principled("h_jacket_cold", std._srgb("#2F6FD0"), rough=0.32, coat=0.35, noise=0.02)
+    hj = std._principled("h_jacket_hot", std._srgb("#D2392C"), rough=0.32, coat=0.35, noise=0.02)
+    cold = {fl: cj for fl in "SR"}
+    hot = {fl: hj for fl in "SR"}
+    mep.BEND.update(style.MEP_BEND)
+    # risers: chilled S/R at y 3.40 / 3.55, hot S/R at y 5.80 / 5.66; from the plant room down to a cap
+    RIS = {"chw_s": (3.40, "cold", "S"), "chw_r": (3.55, "cold", "R"), "hw_s": (5.80, "hot", "S"), "hw_r": (5.66, "hot", "R")}
+    mep.SLAB_Z = ROOF - SLAB
+    for q, (y, kind, fl) in RIS.items():
+        top = mep.port(f"SX_TOP_{q}", (XS, y, ROOF + 0.4), (0, 0, -1), kind="wall")
+        bot = mep.port(f"SX_BOT_{q}", (XS, y, 0.35), (0, 0, 1), kind="cap")
+        mep.run(c, f"SX_RIS_{q}", kind, fl, [top, bot], 0.045, f"SX_TOP_{q}", f"SX_BOT_{q}",
+                (cold if kind == "cold" else hot)[fl])
+        K.cyl(c, f"SX_RIS_{q}_cap", 0.044, (XS, y, 0.33), (XS, y, 0.36), M["steel"], 24)
+    for f in range(NF):
+        z0 = f * FL
+        zc = z0 + CEIL
+        mep.SLAB_Z = z0 + FL - SLAB
+        K.box(c, f"SX_F{f}_Corridor", (ox, 6.0, z0), (XS + 0.25, 6.15, zc), ghost)
+        mep.WALLS.append((Vector((ox, 6.0, z0)), Vector((XS + 0.25, 6.15, zc))))
+        K.box(c, f"SX_F{f}_Ceil", (ox, 0.0, zc), (XS + 0.25, 8.4, zc + 0.03), ghost_ceil)
+        K.box(c, f"SX_F{f}_CeilLine", (ox, 0.0, zc), (XS + 0.25, 0.04, zc + 0.03), MAT["ivory"])
+        K.box(c, f"SX_F{f}_Back", (ox, 8.25, z0), (XS + 0.25, 8.4, z0 + FL - SLAB), ghost_glass)
+        K.box(c, f"SX_F{f}_CorrFloor", (ox, 6.15, z0), (XS + 0.25, 8.25, z0 + 0.01), MAT["terrazzo"])
+        zp = zc + 0.16                                       # cassette connection height (in the plenum)
+        hdr = {}
+        for q, (y, kind, fl) in RIS.items():
+            zz = zp + (0.14 if q in ("chw_r", "hw_r") else 0.0)
+            t_ = mep.tee(f"SX_RIS_{q}", Vector((XS, y, zz)))
+            cap = mep.port(f"SX_F{f}_CAP_{q}", (ox + 0.35, y, zz), (1, 0, 0), kind="cap")
+            mep.run(c, f"SX_F{f}_HDR_{q}", kind, fl, [Vector((XS, y, zz)), cap], 0.034, t_, f"SX_F{f}_CAP_{q}",
+                    (cold if kind == "cold" else hot)[fl])
+            K.cyl(c, f"SX_F{f}_HDR_{q}_cap", 0.034, (ox + 0.33, y, zz), (ox + 0.36, y, zz), M["steel"], 24)
+            hdr[q] = zz
+        for r in range(NR):
+            x0 = ox + r * RW
+            K.box(c, f"SX_F{f}_R{r}_Floor", (x0, 0.0, z0), (x0 + RW, 6.0, z0 + 0.012), MAT["teak"])
+            K.box(c, f"SX_F{f}_R{r}_PartL", (x0, 0.0, z0), (x0 + 0.1, 6.0, zc), ghost)
+            # bed against the left partition, a teak headboard, lamp, desk, armchair, rug
+            K.box(c, f"SX_F{f}_R{r}_Head", (x0 + 0.1, 1.3, z0 + 0.25), (x0 + 0.16, 3.1, z0 + 1.3), MAT["teak"], 0.006)
+            K.box(c, f"SX_F{f}_R{r}_BedBase", (x0 + 0.16, 1.35, z0), (x0 + 2.2, 3.05, z0 + 0.34), MAT["teak"], 0.01)
+            std.rbox(f"SX_F{f}_R{r}_Mattress", (1.98, 1.66, 0.22), (x0 + 1.19, 2.2, z0 + 0.45), mat=MAT["linen"], bev=0.05, coll=c)
+            std.rbox(f"SX_F{f}_R{r}_Throw", (0.5, 1.70, 0.03), (x0 + 1.75, 2.2, z0 + 0.575), mat=MAT["oatmeal"], bev=0.012, coll=c)
+            std.rbox(f"SX_F{f}_R{r}_Bolster", (0.24, 1.1, 0.18), (x0 + 0.5, 2.2, z0 + 0.65), mat=MAT["marigold"], bev=0.08, coll=c)
+            K.box(c, f"SX_F{f}_R{r}_Night", (x0 + 0.16, 0.8, z0), (x0 + 0.6, 1.25, z0 + 0.5), MAT["teak"], 0.006)
+            sphere(c, f"SX_F{f}_R{r}_Lamp", 0.09, (x0 + 0.38, 1.02, z0 + 0.72), MAT["lamp"], 20)
+            bb_light(c, f"SX_F{f}_R{r}_LampL", "POINT", (x0 + 0.38, 1.02, z0 + 0.72), 12.0, 2700.0, size=0.08)
+            K.box(c, f"SX_F{f}_R{r}_Rug", (x0 + 1.0, 0.6, z0 + 0.012), (x0 + 3.2, 3.6, z0 + 0.022), MAT["oatmeal"], 0.004)
+            K.box(c, f"SX_F{f}_R{r}_Desk", (x0 + 3.2, 0.5, z0 + 0.74), (x0 + 4.1, 1.3, z0 + 0.78), MAT["teak"], 0.004)
+            # bathroom pod at the back right: glass shower, marble vanity, basin
+            K.box(c, f"SX_F{f}_R{r}_BathWall", (x0 + 2.3, 4.2, z0), (x0 + RW, 4.28, zc), ghost_glass)
+            K.box(c, f"SX_F{f}_R{r}_Vanity", (x0 + 2.4, 5.35, z0), (x0 + 3.3, 5.95, z0 + 0.86), MAT["marble"], 0.006)
+            K.cyl(c, f"SX_F{f}_R{r}_Basin", 0.2, (x0 + 2.85, 5.65, z0 + 0.86), (x0 + 2.85, 5.65, z0 + 1.0), MAT["marble"], 32)
+            K.box(c, f"SX_F{f}_R{r}_ShowerTray", (x0 + 3.35, 4.3, z0), (x0 + RW - 0.05, 5.95, z0 + 0.04), M["stone"], 0.004)
+            lookdev.add_recessed_downlight(f"SX_F{f}_R{r}_DL", (x0 + 2.0, 1.4, zc), "downlight_55deg.ies", power=60.0,
+                                           temp_k=2850.0, coll=c)
+            # the cassette and its two chilled branches; the bathroom's hot supply + return into the shower wall
+            xc, yc = x0 + 2.0, 2.6
+            cas = put(c, "cassette_4way", "STD_cassette_4way", f"SX_F{f}_R{r}_Cassette", (xc, yc, zc), 0.0)
+            bpy.context.view_layer.update()
+            ps = HV.port_world(cas, "PORT_chw_supply_1")
+            pr_ = HV.port_world(cas, "PORT_chw_return_1")
+            mep.port(f"SX_F{f}_R{r}_cs", ps, (1, 0, 0))
+            mep.port(f"SX_F{f}_R{r}_cr", pr_, (1, 0, 0))
+            ys, yr = RIS["chw_s"][0], RIS["chw_r"][0]
+            ts = mep.tee(f"SX_F{f}_HDR_chw_s", Vector((ps.x + 0.30, ys, hdr["chw_s"])))
+            mep.run(c, f"SX_F{f}_R{r}_CS", "cold", "S", [ps, (ps.x + 0.30, ps.y, ps.z), (ps.x + 0.30, ys, hdr["chw_s"])],
+                    0.022, f"SX_F{f}_R{r}_cs", ts, cold["S"], size="branch")
+            tr_ = mep.tee(f"SX_F{f}_HDR_chw_r", Vector((pr_.x + 0.16, yr, hdr["chw_r"])))
+            mep.run(c, f"SX_F{f}_R{r}_CR", "cold", "R", [pr_, (pr_.x + 0.16, pr_.y, pr_.z),
+                    (pr_.x + 0.16, pr_.y, hdr["chw_r"]), (pr_.x + 0.16, yr, hdr["chw_r"])],
+                    0.022, f"SX_F{f}_R{r}_cr", tr_, cold["R"], size="branch")
+            xb = x0 + 3.65
+            for q, dx in (("hw_s", 0.0), ("hw_r", 0.16)):
+                y = RIS[q][0]
+                wp = mep.port(f"SX_F{f}_R{r}_{q}", (xb + dx, 5.97, z0 + 1.15), (0, -1, 0), kind="wall")
+                tt = mep.tee(f"SX_F{f}_HDR_{q}", Vector((xb + dx, y, hdr[q])))
+                mep.run(c, f"SX_F{f}_R{r}_{q.upper()}", "hot", RIS[q][2], [Vector((xb + dx, y, hdr[q])),
+                        (xb + dx, y, z0 + 1.15), wp], 0.020, tt, f"SX_F{f}_R{r}_{q}", hot[RIS[q][2]], size="branch")
+            K.box(c, f"SX_F{f}_R{r}_Mixer", (xb - 0.06, 5.93, z0 + 1.08), (xb + 0.22, 5.95, z0 + 1.22), MAT["brass"], 0.003)
+    mep.wall_sleeves(c)
+    mep.tee_fittings(c)
+    style.match_mep_supports(mep)
+    K.box(c, "SX_Lawn", (ox - 60.0, -40.0, -4.5), (XS + 60.0, -0.5, -4.44), MAT["lawn"])
+    for k, (x, y) in enumerate(((ox - 6.0, -6.0), (XS + 5.0, -5.0), (ox - 14.0, 12.0), (XS + 12.0, 14.0))):
+        ph(c, "tree_small_02", f"SX_Tree{k}", (x, y, -4.44), 70.0 * k, 3.0)
+    cam_o = cam("Cam_4_section", ((ox + XS) / 2, -19.5, 5.2), ((ox + XS) / 2, 4.0, 5.2), lens=28.0, fstop=8.0,
+                focus=((ox + XS) / 2, 3.0, 5.0), shift_y=0.02)
+    shot("hotel_section", cam_o, "exterior", -0.95, "morning", 0.70, 200.0,
+         sun=dict(elev=38.0, az=-140.0, energy=4.0, temp=5000.0), subjects=(),
+         crops=((0.35, 0.5), (0.85, 0.5)))
+    cam_c = cam("Cam_4b_section_close", (ox + 6.2, -4.2, 5.55), (ox + 6.2, 4.0, 5.55), lens=28.0, fstop=5.6,
+                focus=(ox + 6.2, 3.4, 5.6), shift_y=0.06)
+    shot("section_closeup", cam_c, "exterior", -0.75, "morning", 0.70, 200.0,
+         sun=dict(elev=38.0, az=-140.0, energy=4.0, temp=5000.0), subjects=(), crops=((0.5, 0.75), (0.5, 0.4)))
+
+
 # ====================================================================== build
 mep.reset()
 mep.setup_aovs(bpy.context.view_layer)
 _argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 PREVIEW = "--preview" in _argv
 WANT = [int(x) for x in _argv[_argv.index("--preview") + 1].split(",")] if PREVIEW else [1, 2, 3]
-BUILDERS = {1: s_exterior, 2: s_roof, 3: s_room}
+BUILDERS = {1: s_exterior, 2: s_roof, 3: s_room, 4: s_section}
+# shot numbers: 1 exterior, 2 roof, 3 room, 4 section (wide), 5 section close-up (built together with 4)
 for k in sorted(BUILDERS):
-    if k in WANT:
+    want = k in WANT or (k == 4 and 5 in WANT)
+    if want:
         print(f"BUILD {BUILDERS[k].__name__}", flush=True)
         BUILDERS[k]()
     else:
         SHOTS.append(None)
+        if k == 4:
+            SHOTS.append(None)
 issues = [e for e in HV.ISSUES] + [f"MISSING POLYHAVEN MODEL: {m}" for m in MISSING]
 for e in issues:
     print("ISSUE:", e)
