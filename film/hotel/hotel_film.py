@@ -24,6 +24,7 @@ import bpy                       # noqa: E402
 from mathutils import Vector     # noqa: E402
 
 FPS = 60
+PICK = None
 
 # ====================================================================================================== new scenes
 def flags(c, ox):
@@ -295,7 +296,7 @@ SHOTS_FILM = [
     ("S01", 8.0, [1], "exterior_morning", [(0, (20.0, -82.0, 1.7), (20.0, 0.0, 9.0)), (1, (20.0, -55.0, 3.2), (20.0, 0.0, 9.5))], dict(lens=24.0, shift_y=0.13)),
     ("S02a", 2.4, [10], "floor_cooling_beam", [(0, (LOUNGE + 5.6, 0.4, 1.5), (LOUNGE + 1.2, 4.2, 1.1)), (1, (LOUNGE + 5.2, 0.5, 1.5), (LOUNGE + 0.6, 4.0, 1.1))], dict(lens=26.0, nobeam=True)),
     ("S02b", 2.4, [3], "guest_room", [(0, (ROOM + 4.05, 0.40, 1.45), (ROOM + 1.2, 5.0, 1.5)), (1, (ROOM + 3.7, 0.45, 1.45), (ROOM + 0.7, 5.2, 1.5))], dict(lens=24.0, shift_y=0.06)),
-    ("S03a", 2.2, [7], "winter_bath", [(0, (BATH + 3.9, 0.25, 1.6), (BATH + 2.9, 4.3, 1.0)), (1, (BATH + 3.7, 0.6, 1.5), (BATH + 2.9, 4.3, 0.9))], dict(lens=28.0, nobeam=True)),
+    ("S03a", 2.2, [7], "winter_bath", [(0, (BATH + 1.5, 1.9, 1.35), (BATH + 3.05, 4.4, 0.85)), (1, (BATH + 1.8, 2.3, 1.28), (BATH + 3.05, 4.4, 0.85))], dict(lens=30.0, shift_y=-0.30, nobeam=True)),
     ("S03c", 2.4, [6], "hotel_laundry", [(0, (1200.0 + 8.4, 0.5, 1.55), (1200.0 + 2.6, 6.5, 1.2)), (1, (1200.0 + 7.6, 0.6, 1.5), (1200.0 + 2.0, 6.5, 1.2))], dict(lens=24.0, shift_y=0.04)),
     ("S04", 4.8, [10], "floor_heating_beam", [(0, (LOUNGE + 5.7, 0.25, 2.2), (LOUNGE + 1.0, 4.7, 2.2)), (1, (LOUNGE + 5.5, 0.4, 2.0), (LOUNGE + 1.4, 4.7, 2.0))], dict(lens=24.0, shift_y=-0.26, beam=("FH", 0.3, 4.4, "hot"))),
     ("S05", 7.6, [9], "same_space", [(0, (1800.0 + 2.0, -9.0, 0.9), (1800.0 + 4.0, 1.0, 1.2)), (1, (1800.0 + 2.0, -8.0, 3.4), (1800.0 + 4.0, 1.0, 1.0))], dict(lens=26.0)),
@@ -304,9 +305,9 @@ SHOTS_FILM = [
     ("S08", 11.0, [12], dict(ws=0.0, wr=0.0, exposure=0.2, sun=None, mode="stage"), [(0, (2400.0 - 1.2, -6.2, 1.1), (2400.0, 0.0, 0.75)), (1, (2400.0 - 0.6, -4.0, 0.95), (2400.0, 0.0, 0.75))], dict(lens=40.0, stage_rise=True, fan="0.3*((min(max(frame-150,0),180)**2)/360 + max(frame-330,0))")),
     ("S09", 17.4, [13], "court_day", [(0, (2700.0 + 3.6, -13.0, 2.6), (2700.0 + 3.6, 2.8, 1.6)), (1, (2700.0 + 3.0, -4.4, 1.55), (2700.0 + 3.4, 2.8, 1.35))], dict(lens=26.0, fan="0.3*frame")),
     ("S10", 13.4, [4], "hotel_section", [(0, (900.0 + 6.5, -18.0, 5.2), (900.0 + 6.5, 3.0, 5.0)), (1, (900.0 + 4.0, -9.0, 4.4), (900.0 + 4.0, 3.0, 4.2))], dict(lens=30.0)),
-    ("S11", 4.2, [3], "guest_room", [(0, (ROOM + 3.6, 1.0, 1.4), (ROOM + 2.6, 3.4, 2.8)), (1, (ROOM + 3.4, 1.3, 1.3), (ROOM + 2.6, 3.4, 2.7))], dict(lens=28.0)),
+    ("S11", 4.2, [3], "guest_room", [(0, (ROOM + 3.7, 0.6, 1.45), (ROOM + 2.6, 3.4, 1.45)), (1, (ROOM + 3.5, 0.9, 1.4), (ROOM + 2.4, 3.4, 1.4))], dict(lens=28.0, shift_y=0.30)),
     ("S12", 5.0, [6], "hotel_laundry", [(0, (1200.0 + 1.0, 2.6, 1.5), (1200.0 + 4.0, 6.5, 1.0)), (1, (1200.0 + 2.2, 2.9, 1.45), (1200.0 + 5.2, 6.5, 1.0))], dict(lens=26.0)),
-    ("S13a", 9.6, [13], "court_day", [(0, (2700.0 + 0.6, -3.2, 1.6), (2700.0 + 2.4, 2.5, 1.2)), (1, (2700.0 + 2.6, -3.0, 1.6), (2700.0 + 4.6, 2.5, 1.2))], dict(lens=28.0, fan="0.3*frame")),
+    ("S13a", 9.6, [13], "court_day", [(0, (2700.0 + 1.9, -2.9, 1.65), (2700.0 + 2.2, 2.8, 1.25)), (1, (2700.0 + 2.5, -2.2, 1.5), (2700.0 + 2.3, 2.8, 1.2))], dict(lens=26.0, fan="0.3*frame")),
     ("S13b", 9.8, [13], "court_day", [(0, (2700.0 + 6.8, -1.2, 1.5), (2700.0 + 5.4, 3.6, 1.1)), (1, (2700.0 + 6.4, -0.6, 1.3), (2700.0 + 5.0, 3.8, 1.0))], dict(lens=26.0, fan="0.3*frame")),
     ("S14a", 5.4, [7], "winter_bath", [(0, (BATH + 4.0, 0.2, 1.9), (BATH + 1.4, 4.6, 1.6)), (1, (BATH + 3.8, 0.35, 1.8), (BATH + 1.6, 4.6, 1.5))], dict(lens=24.0, shift_y=-0.24, beam=("WB", 0.2, 3.0, "hot"))),
     ("S14b", 4.8, [10], "floor_cooling_beam", [(0, (LOUNGE + 5.7, 0.25, 2.2), (LOUNGE + 1.0, 4.7, 2.2)), (1, (LOUNGE + 5.6, 0.45, 2.1), (LOUNGE + 1.6, 4.7, 2.1))], dict(lens=24.0, shift_y=-0.26, beam=("FH", 4.4, 0.3, "cold"))),
@@ -347,6 +348,7 @@ def build(scenes):
         if k == 10:     # a floor-standing tower in the lounge (one more indoor-unit type, never named)
             c = bpy.data.collections["H10_Floor"]
             put(c, "floor_standing_indoor", "STD_floor_standing_indoor", "FH_Tower", (LOUNGE + 0.3, 4.05, 0.0), 90.0)
+            put(c, "cassette_1way", "STD_cassette_1way", "FH_OneWay", (LOUNGE + 3.9, 5.0 - 0.75, 3.2), 0.0)
         if k == 6:      # a hi-wall unit above the laundry door
             c = bpy.data.collections["H6_Laundry"]
             put(c, "wall_split_indoor", "STD_wall_split_indoor", "LD_HiWall", (1200.0 + 0.12, 3.6, 2.55), -90.0)
@@ -479,7 +481,8 @@ def render(key, f0, f1, out, res, spp):
     os.makedirs(out, exist_ok=True)
     errs = mep.check(verbose=False)
     print(f"{key}: frames {n}, device {backend}, mep problems {len(errs)}", errs[:4], flush=True)
-    for f in range(max(1, f0), min(n, f1) + 1):
+    frames = PICK(n) if PICK else range(max(1, f0), min(n, f1) + 1)
+    for f in frames:
         sc.frame_set(f)
         sc.render.filepath = os.path.join(out, f"{key}_{f:04d}.png")
         bpy.ops.render.render(write_still=True)
@@ -545,6 +548,8 @@ if __name__ == "__main__":
             print(r)
         print("TOTAL frames", sum(r[1] for r in rows), "secs", round(sum(r[1] for r in rows) / FPS, 1))
         sys.exit(0)
+    if "--pick" in a:                      # quick checks: first, middle and last frame only
+        PICK = lambda n: [1, n // 2, n]
     key = arg("--shot")
     fr = arg("--frames", "1-99999").split("-")
     out, res, spp = arg("--out"), int(arg("--res", 1920)), int(arg("--spp", 32))
