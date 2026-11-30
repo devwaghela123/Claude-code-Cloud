@@ -46,6 +46,7 @@ C = sc.collection
 K.reset_materials()
 M = K.mats()
 SHOTS = []
+BEAMS = {}
 MISSING = []
 
 
@@ -1063,6 +1064,8 @@ def radiant_floor(c, P, ox, W, D, finish_base, band_w=1.5):
     sl.new(mixs.outputs[0], so.inputs["Surface"])
     beam = {nm: K.box(c, f"{P}_Beam{nm}", (0.0, 0.0, 0.0005), (0.012, D, 0.004), edge) for nm in ("A", "B")}
     beam["S"] = K.box(c, f"{P}_BeamSheet", (0.0, 0.0, 0.004), (0.004, D, 0.55), sheet)
+
+    BEAMS[P] = dict(band=(band_f, band_s), beam=beam, loop=loop, mats=mats, band_w=band_w)
 
     def setup(x0, kind):
         def _pre():

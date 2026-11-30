@@ -1,0 +1,75 @@
+# AVITOR for Hotels film on Modal (Dev, 1 Dec: "use modal ... 15 usd max budget"). Push render/hotel_jobs/<name>.json:
+#   {"name": "t720", "shots": "S01,S02a", "fps": 30, "res": 1280, "spp": 24, "chunk": 150, "account": "projetx", "only": ""}
+# The runner launches film/tools/modal_hotel_film.py (Modal needs gRPC, which the cloud session cannot reach) and pushes
+# the chunk clips + first/last stills + the run log back to render/hotel_film/<name>/. Never devwaghela44.
+name: Hotel film (Modal)
+on:
+  push:
+    branches: ["claude/gallant-mccarthy-u715j8"]
+    paths: ["render/hotel_jobs/*.json"]
+concurrency:
+  group: hotel-film-${{ github.sha }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    environment: MODAL_TOKEN_ID
+    env:
+      P_ID: ${{ secrets.THIRD_MODAL_TOKEN_ID }}
+      P_SECRET: ${{ secrets.THIRD_MODAL_TOKEN_SECRET }}
+      F_ID: ${{ secrets.FORBIDDEN_MODAL_TOKEN_ID }}
+      F_SECRET: ${{ secrets.FORBIDDEN_MODAL_SECRET }}
+      AVITOR_WORK_DIR: /tmp/avitor_new_method_cache
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            assets
+            film/lib
+            film/tools
+            film/hotel
+            film/keynote_v2
+            antigravity_method
+            render/hotel_jobs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Job
+        id: pick
+        run: |
+          J=$(git diff --name-only HEAD~1 HEAD -- 'render/hotel_jobs/*.json' | head -1)
+          echo "job=$J" >> "$GITHUB_OUTPUT"; [ -n "$J" ] || exit 0
+          for k in name shots fps res spp chunk account only maxc; do echo "$(echo $k | tr a-z A-Z)=$(python -c "import json;print(json.load(open('$J')).get('$k',''))")" >> "$GITHUB_ENV"; done
+      - name: Cache the 2K Poly Haven maps and models (CC0)
+        if: steps.pick.outputs.job != ''
+        uses: actions/cache@v4
+        with:
+          path: /tmp/avitor_new_method_cache
+          key: avitor-assets-${{ hashFiles('antigravity_method/lib/fetch_assets.py') }}
+      - name: Assets + Modal client
+        if: steps.pick.outputs.job != ''
+        run: |
+          pip install -q modal pillow numpy
+          python antigravity_method/lib/fetch_assets.py 2>&1 | tail -3
+          ls /tmp/avitor_new_method_cache/ph/models | head -40
+      - name: Render on Modal
+        if: steps.pick.outputs.job != ''
+        run: |
+          if [ "${ACCOUNT:-projetx}" = forbidden ]; then export MODAL_TOKEN_ID=$F_ID MODAL_TOKEN_SECRET=$F_SECRET; else export MODAL_TOKEN_ID=$P_ID MODAL_TOKEN_SECRET=$P_SECRET; fi
+          modal token info 2>&1 | grep -i workspace || true
+          mkdir -p render/hotel_film/$NAME
+          export HOTEL_MAXC=${MAXC:-10}
+          modal run film/tools/modal_hotel_film.py --outdir render/hotel_film/$NAME --shots "${SHOTS:-all}" --fps ${FPS:-60} \
+            --res ${RES:-1920} --spp ${SPP:-32} --chunk-frames ${CHUNK:-150} --only "${ONLY}" 2>&1 | tee render/hotel_film/$NAME/run.log
+      - name: Push the clips
+        if: always() && steps.pick.outputs.job != ''
+        run: |
+          git config user.name "hotel-film-bot"; git config user.email "actions@users.noreply.github.com"
+          git sparse-checkout add render/hotel_film
+          git add --sparse -- render/hotel_film/$NAME 2>/dev/null || true; git diff --cached --quiet && exit 0
+          git commit -q -m "Hotel film clips: $NAME"
+          for i in 1 2 3 4 5; do git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git fetch -q origin "$GITHUB_REF_NAME" && git rebase -q FETCH_HEAD; sleep $((4 * i)); done; exit 1
