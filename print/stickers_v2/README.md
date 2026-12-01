@@ -24,7 +24,7 @@ CAUTION yellow, NOTICE blue; yellow triangle symbols) with Hindi signal words an
 and go on the insulation after it is finished (installation pack: "identification / flow direction", "identification tagging
 after insulation"). Families change type, frame, shape and motif, not the safety code.
 
-**Content rules:** wordmark only (no delta symbol). 3-year comprehensive warranty* is its own sticker (W01), outdoor unit only,
+**Content rules:** wordmark only (no delta symbol). 3-year comprehensive warranty* is its own sticker (W01) [**1 Dec: "comprehensive" is banned; reword W01 to "3-year warranty on the outdoor unit*" + "*Terms and conditions apply." before printing**], outdoor unit only,
 with a star. Numbers: 16 / 30 / 7 / 55 °C, up to 40 % less power* vs a separate AC + geyser, patent applied, office numbers
 +91 98201 12340 / +91 91526 13999, jivoscs.com.
 
