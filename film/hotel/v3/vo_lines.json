@@ -1,24 +1,81 @@
 {
  "note": "AVITOR for Hotels v3 (2 Dec 2026). Lily, the ORIGINAL keynote recipe (film/edit/el_keynote.py): eleven_multilingual_v2, stability 0.5, similarity 0.75, style 0.15, speaker boost, no speed change, the name written 'Avitor'. Never eleven_v3/v4, never 'Ah-vee-tor' (that respelling is what made her say 'aaa-veee-tur').",
  "lines": [
-  ["L01", "A great hotel runs on comfort. Every room. Every hour. All year round."],
-  ["L02", "Cool air, in the lobby, the rooms, and the banquet hall. Hot water, for every shower, the kitchen, and the laundry. And warmth, for the pool, the spa, and cold winter nights."],
-  ["L03", "Today, the standard HVAC system pulls the heat out of every room, carries it up to the roof, and throws it into the sky."],
-  ["L04", "Then, down in the basement, a boiler burns fuel, to make that heat all over again. You pay twice."],
-  ["L05", "So we built one machine that does both. We call it Avitor."],
-  ["L06", "Here is how it works. Chilled water runs to every room. It picks up the heat from the room, and carries it back up to Avitor."],
-  ["L07", "Inside, a sealed circuit lifts that heat, and hands it to your hot water. The rooms get cold water back. The tanks get hotter."],
-  ["L08", "Cooling and heating, at the same time. Because that is exactly what Avitor was built for."],
-  ["L09", "And only water ever goes into your hotel. The gas stays sealed inside the machine, on the roof. Never above a guest's bed."],
-  ["L10", "All night, as it keeps your guests cool, Avitor banks that heat in the tanks. So when the morning rush comes, the hot water is already waiting."],
-  ["L11", "The kitchen gets hot water for every wash. The laundry starts warm."],
-  ["L12", "And the heat that used to go into the sky, now warms your pool, and your hot tub."],
-  ["L13", "When winter comes, Avitor turns around, and warms your rooms, up to thirty degrees, and your floors too. Day and night, it switches by itself."],
-  ["L14", "Cool air, down to sixteen degrees. Hot water, up to fifty-five. And up to forty percent less power, than a separate AC and water heater."],
-  ["L15", "The standard HVAC system cools your air. That's it. Avitor cools your air, heats your water, and warms your pool and your floors. In the same space."],
-  ["L16", "Several Avitors work side by side. If one ever needs attention, it goes into safe mode, the others keep running, and you get an alert on your phone."],
-  ["L17", "It is built from standard, proven parts, so any trained technician can work on it. Seven models, from three to twenty tons, sized for your hotel by our engineers."],
-  ["L18", "Oh, and one more thing. Every Avitor comes with a three-year warranty on the outdoor unit."],
-  ["L19", "Weather changes. Avitor doesn't."]
+  [
+   "L01",
+   "A great hotel runs on comfort. Every room. Every hour. All year round."
+  ],
+  [
+   "L02",
+   "Cool air, in the lobby, the rooms, and the banquet hall. Hot water, for every shower, the kitchen, and the laundry. And warmth, for the pool, the spa, and cold winter nights."
+  ],
+  [
+   "L03",
+   "Today, the standard HVAC system pulls the heat out of every room, carries it up to the roof, and throws it into the sky."
+  ],
+  [
+   "L04",
+   "Then, down in the basement, a boiler burns fuel, to make that heat all over again. You pay twice."
+  ],
+  [
+   "L05",
+   "So we built one machine that does both. We call it Avitor."
+  ],
+  [
+   "L06",
+   "Here is how it works. Chilled water runs to every room. It picks up the heat from the room, and carries it back up to Avitor."
+  ],
+  [
+   "L07",
+   "Inside, a sealed circuit lifts that heat, and hands it to your hot water. The rooms get cold water back. The tanks get hotter."
+  ],
+  [
+   "L08",
+   "Cooling and heating, at the same time. Because that is exactly what Avitor was built for."
+  ],
+  [
+   "L09",
+   "And only water ever goes into your hotel. The gas stays sealed inside the machine, on the roof. Never above a guest's bed."
+  ],
+  [
+   "L10",
+   "All night, as it keeps your guests cool, Avitor banks that heat in the tanks. So when the morning rush comes, the hot water is already waiting."
+  ],
+  [
+   "L11",
+   "In the kitchen, there is hot water for every wash. And in the laundry, every sheet and every towel is washed warm, all day long, on heat the hotel already made."
+  ],
+  [
+   "L12",
+   "And the heat that used to go into the sky, now warms your pool, and your hot tub."
+  ],
+  [
+   "L13",
+   "When winter comes, Avitor turns around, and warms your rooms, up to thirty degrees, and your floors too. Day and night, it switches by itself."
+  ],
+  [
+   "L14",
+   "Cool air, down to sixteen degrees. Hot water, up to fifty-five. And up to forty percent less power, than a separate AC and water heater."
+  ],
+  [
+   "L15",
+   "The standard HVAC system cools your air. That's it. Avitor cools your air, heats your water, and warms your pool and your floors. In the same space."
+  ],
+  [
+   "L16",
+   "Several Avitors work side by side. If one ever needs attention, it goes into safe mode, the others keep running, and you get an alert on your phone."
+  ],
+  [
+   "L17",
+   "It is built from standard, proven parts, so any trained technician can work on it. Seven models, from three to twenty tons, sized for your hotel by our engineers."
+  ],
+  [
+   "L18",
+   "Oh, and one more thing. Every Avitor comes with a three-year warranty on the outdoor unit."
+  ],
+  [
+   "L19",
+   "Weather changes. Avitor doesn't."
+  ]
  ]
 }

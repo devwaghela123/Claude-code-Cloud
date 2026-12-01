@@ -132,7 +132,13 @@ def word_spans(text, al, word="Avitor"):
 
 
 report, chosen_words, durs, aligns = {}, [], {}, {}
+ONLY = [x for x in os.environ.get("ONLY", "").split(",") if x]
+if ONLY and os.path.exists(os.path.join(OUT, "vo.json")):        # re-voice some lines, keep the rest as they are
+    old = json.load(open(os.path.join(OUT, "vo.json")))
+    report, durs, aligns = old.get("report", {}), old.get("durations", {}), old.get("align", {})
 for li, (k, text) in enumerate(LINES):
+    if ONLY and k not in ONLY:
+        continue
     prev_t = LINES[li - 1][1] if li else None
     next_t = LINES[li + 1][1] if li + 1 < len(LINES) else None
     seeds = SEEDS if "Avitor" in text else SEEDS[:1]
