@@ -6,6 +6,8 @@ presented as better than it is.
 
 **Dev's verdict on every version so far: rejected.**
 
+**Analysis of all five videos (measured: shots, motion, pace, loudness): `ANALYSIS.md`. Next version: `docs/films/08_hotel_spa/V3_PLAN.md`.**
+
 ## Contents
 | Folder | What |
 |---|---|

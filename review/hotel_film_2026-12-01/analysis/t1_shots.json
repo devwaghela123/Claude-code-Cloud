@@ -1,0 +1,42 @@
+{
+ "video": "2_v2_first30_take1_1080p60.mp4",
+ "dur": 32.2,
+ "shots": 5,
+ "avg_shot": 6.44,
+ "median_motion": 3.35,
+ "LUFS": "-15.9",
+ "LRA": "3.5",
+ "silence_s": 4.1,
+ "shot_list": [
+  {
+   "start": 0.0,
+   "end": 6.2,
+   "len": 6.2,
+   "motion": 3.35
+  },
+  {
+   "start": 6.2,
+   "end": 12.6,
+   "len": 6.4,
+   "motion": 1.47
+  },
+  {
+   "start": 12.6,
+   "end": 17.6,
+   "len": 5.0,
+   "motion": 5.3
+  },
+  {
+   "start": 17.6,
+   "end": 24.6,
+   "len": 7.0,
+   "motion": 2.08
+  },
+  {
+   "start": 24.6,
+   "end": 32.2,
+   "len": 7.6,
+   "motion": 4.65
+  }
+ ]
+}

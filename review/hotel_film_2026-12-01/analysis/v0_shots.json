@@ -1,0 +1,66 @@
+{
+ "video": "0_v1_first30_test_720p30.mp4",
+ "dur": 30.1,
+ "shots": 9,
+ "avg_shot": 3.34,
+ "median_motion": 3.84,
+ "LUFS": "-16.0",
+ "LRA": "5.2",
+ "silence_s": 2.1,
+ "shot_list": [
+  {
+   "start": 0.0,
+   "end": 8.0,
+   "len": 8.0,
+   "motion": 1.6
+  },
+  {
+   "start": 8.0,
+   "end": 10.4,
+   "len": 2.4,
+   "motion": 4.26
+  },
+  {
+   "start": 10.4,
+   "end": 12.8,
+   "len": 2.4,
+   "motion": 2.57
+  },
+  {
+   "start": 12.8,
+   "end": 15.0,
+   "len": 2.2,
+   "motion": 8.66
+  },
+  {
+   "start": 15.0,
+   "end": 17.2,
+   "len": 2.2,
+   "motion": 2.1
+  },
+  {
+   "start": 17.2,
+   "end": 19.4,
+   "len": 2.2,
+   "motion": 2.56
+  },
+  {
+   "start": 19.4,
+   "end": 21.8,
+   "len": 2.4,
+   "motion": 4.43
+  },
+  {
+   "start": 21.8,
+   "end": 26.6,
+   "len": 4.8,
+   "motion": 3.84
+  },
+  {
+   "start": 26.6,
+   "end": 30.1,
+   "len": 3.5,
+   "motion": 4.65
+  }
+ ]
+}
