@@ -1,0 +1,42 @@
+# AVITOR for Hotels v3 voice (Lily, original keynote recipe + measured "Avitor" check). Push render/hotel_v3/vo_job.json.
+# XI_KEY lives only in the repo secrets; the results (wav + vo.json + avitor_check.wav) are pushed to render/hotel_v3/vo/.
+name: Hotel v3 voice
+on:
+  push:
+    branches: ["claude/gallant-mccarthy-u715j8"]
+    paths: ["render/hotel_v3/vo_job.json"]
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: MODAL_TOKEN_ID
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            film/hotel/v3/
+            film/mg/src/timeline.json
+            film/out/AVITOR_keynote_FINAL_1080p60.mp4
+            render/hotel_v3/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Voice
+        env:
+          XI_KEY: ${{ secrets.XI_KEY }}
+        run: |
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg >/dev/null)
+          pip install -q numpy
+          python film/hotel/v3/vo_v3.py render/hotel_v3/vo 2>&1 | tee render/hotel_v3/vo_run.log
+      - name: Push
+        if: always()
+        run: |
+          git config user.name "hotel-v3-bot"; git config user.email "actions@users.noreply.github.com"
+          git add --sparse render/hotel_v3 || git add render/hotel_v3
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Hotel v3: voice takes"
+          for i in 1 2 3 4 5; do git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git fetch -q origin "$GITHUB_REF_NAME" && git rebase -q FETCH_HEAD; sleep $((4 * i)); done; exit 1
