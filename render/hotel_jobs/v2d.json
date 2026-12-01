@@ -1,0 +1,1 @@
+{"name": "v2d", "shots": "K01,K02,K03,K04,K05,K06,K07", "fps": 30, "res": 1280, "spp": 32, "chunk": 40, "account": "projetx", "maxc": 10, "script": "film/hotel/v2/film_v2.py"}

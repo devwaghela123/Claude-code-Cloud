@@ -185,6 +185,15 @@ SHOTS_FILM += [   # v2 opening, take 2 (Dev: build up, four needs, then "that's 
     ("M06", 5.0, [9], "same_space", [(0, (1800.0 + 1.6, -12.0, 1.6), (1800.0 + 2.6, 1.0, 1.2)), (1, (1800.0 + 1.6, -9.0, 3.8), (1800.0 + 2.8, 1.0, 1.0))], dict(lens=30.0)),
     ("M07", 8.0, [9], "same_space", [(0, (1800.0 + 2.4, -4.8, 1.4), (1800.0 + 3.2, 1.0, 1.0)), (1, (1800.0 + 2.9, -3.5, 1.3), (1800.0 + 3.4, 1.0, 1.0))], dict(lens=32.0)),
 ]
+SHOTS_FILM += [   # take 3, planned: docs/films/08_hotel_spa/V2_OPENING_PLAN.md (level cameras, one intent per shot)
+    ("K01", 5.5, [1], "exterior_morning", [(0, (20.0, -76.0, 1.7), (20.0, 0.0, 10.0)), (1, (20.0, -60.0, 2.2), (20.0, 0.0, 10.0))], dict(lens=26.0, shift_y=0.14)),
+    ("K02", 3.7, [3], "guest_room", [(0, (ROOM + 3.6, 0.35, 1.45), (ROOM + 1.0, 5.0, 1.45)), (1, (ROOM + 4.1, 0.55, 1.45), (ROOM + 1.3, 5.2, 1.45))], dict(lens=24.0, shift_y=0.10, air=True)),
+    ("K03", 3.2, [7], "winter_bath", [(0, (BATH + 1.5, 1.9, 1.35), (BATH + 3.05, 4.4, 0.85)), (1, (BATH + 1.8, 2.3, 1.28), (BATH + 3.05, 4.4, 0.85))], dict(lens=30.0, shift_y=-0.30, nobeam=True, air=True, steam=7.0, tubwater=True)),
+    ("K04", 3.1, [10], "floor_heating_beam", [(0, (LOUNGE + 5.0, 0.45, 1.5), (LOUNGE + 2.0, 4.6, 1.5)), (1, (LOUNGE + 5.6, 0.6, 1.5), (LOUNGE + 2.4, 4.6, 1.5))], dict(lens=24.0, shift_y=0.03, nobeam=True, warm_air=True)),
+    ("K05", 4.2, [4], "hotel_section", [(0, (900.0 + 6.5, -17.0, 5.0), (900.0 + 6.0, 3.0, 4.6)), (1, (900.0 + 6.0, -12.0, 4.7), (900.0 + 6.0, 3.0, 4.6))], dict(lens=30.0)),
+    ("K06", 4.0, [9], "same_space", [(0, (1800.0 + 1.6, -12.0, 1.6), (1800.0 + 2.6, 1.0, 1.2)), (1, (1800.0 + 1.6, -9.0, 3.8), (1800.0 + 2.8, 1.0, 1.0))], dict(lens=30.0)),
+    ("K07", 7.3, [9], "same_space", [(0, (1800.0 + 2.4, -4.8, 1.4), (1800.0 + 3.2, 1.0, 1.0)), (0.7, (1800.0 + 2.9, -3.5, 1.3), (1800.0 + 3.4, 1.0, 1.0)), (1, (1800.0 + 2.9, -3.5, 1.3), (1800.0 + 3.4, 1.0, 1.0))], dict(lens=32.0)),
+]
 SET_SHOTS = [
     ("N03", 5.0, "set_gym", "Cam_Hero_Gym_Floor", 1.4, -0.3),
 ]
@@ -233,7 +242,7 @@ def setup_shot(key):                    # noqa: F811
                             and 0.05 < nn.inputs[1].default_value < 1.0:
                         nn.inputs[1].default_value = 2.0
         animate_volumes()
-    if key == "N04":                     # the bath is filling: water in the tub, rippling under the stream
+    if key == "N04" or ex.get("tubwater"):   # the bath is filling: water in the tub, rippling under the stream
         c = bpy.data.collections["H7_Winter"]
         bpy.ops.mesh.primitive_circle_add(vertices=64, radius=1.0, fill_type="NGON", location=(BATH + 3.05, 3.65, 0.42))
         w = bpy.context.active_object
