@@ -1,0 +1,17 @@
+{
+ "voice": "pFZP5JQG7iQjIQuC4Bku",
+ "durations": {
+  "a01": 4.203,
+  "a02": 4.43,
+  "a03": 3.226,
+  "a04": 5.611,
+  "a05": 5.62
+ },
+ "lines": {
+  "a01": "Every hotel needs three things. <break time=\"0.7s\" /> All day, and all night.",
+  "a02": "Cool air. <break time=\"0.5s\" /> In every room, <break time=\"0.3s\" /> down to sixteen degrees.",
+  "a03": "And in the gym, <break time=\"0.3s\" /> even at the busiest hour of the morning.",
+  "a04": "Hot water. <break time=\"0.5s\" /> Up to fifty-five degrees, <break time=\"0.3s\" /> for every bath and every shower.",
+  "a05": "And warmth. <break time=\"0.5s\" /> A heated pool. <break time=\"0.4s\" /> And a hot tub, <break time=\"0.3s\" /> ready all year."
+ }
+}

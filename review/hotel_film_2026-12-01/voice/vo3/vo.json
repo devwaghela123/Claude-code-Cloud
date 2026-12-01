@@ -1,0 +1,21 @@
+{
+ "voice": "pFZP5JQG7iQjIQuC4Bku",
+ "durations": {
+  "b01": 3.322,
+  "b02": 0.722,
+  "b03": 0.768,
+  "b04": 0.692,
+  "b05": 1.023,
+  "b06": 3.283,
+  "b07": 6.213
+ },
+ "lines": {
+  "b01": "Every hotel needs four things. <break time=\"0.8s\" /> Constantly.",
+  "b02": "Chilled air.",
+  "b03": "Hot water.",
+  "b04": "Warm air.",
+  "b05": "And chilled water.",
+  "b06": "Today, <break time=\"0.3s\" /> that takes a whole, complicated system.",
+  "b07": "And the standard HVAC system at its heart <break time=\"0.3s\" /> only cools your hotel's air. <break time=\"1.0s\" /> That's it."
+ }
+}
