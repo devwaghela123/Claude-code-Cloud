@@ -221,10 +221,10 @@ def with_titles(base, dur):
 # ---------------------------------------------------------------- sound: voice + a quiet pad + room / water / machine beds
 AMB = {   # per shot: (noise colour, filter chain, gain dB)
     "lobby": ("brown", "lowpass=f=500", -38), "guest": ("pink", "lowpass=f=1800,highpass=f=120", -42),
-    "shower": ("white", "bandpass=f=4000:width_type=o:w=2.5", -32), "spa": ("pink", "bandpass=f=700:width_type=o:w=1.6,tremolo=f=0.4:d=0.4", -36),
-    "riser": ("brown", "lowpass=f=200", -30), "roof": ("pink", "lowpass=f=900,highpass=f=60", -33),
-    "boiler": ("brown", "lowpass=f=320,tremolo=f=6:d=0.15", -26), "studio": ("brown", "lowpass=f=300", -50),
-    "kitchen": ("white", "bandpass=f=3000:width_type=o:w=2", -32), "laundry": ("brown", "lowpass=f=260,tremolo=f=1.1:d=0.35", -29),
+    "shower": ("white", "bandpass=f=3500:width_type=o:w=2.0,lowpass=f=7000", -37), "spa": ("pink", "bandpass=f=700:width_type=o:w=1.6,tremolo=f=0.4:d=0.4", -36),
+    "riser": ("brown", "lowpass=f=200", -34), "roof": ("pink", "lowpass=f=900,highpass=f=60", -36),
+    "boiler": ("brown", "lowpass=f=320,tremolo=f=6:d=0.15", -30), "studio": ("brown", "lowpass=f=300", -50),
+    "kitchen": ("white", "bandpass=f=3000:width_type=o:w=2,lowpass=f=7000", -37), "laundry": ("brown", "lowpass=f=260,tremolo=f=1.1:d=0.35", -32),
 }
 SHOT_AMB = {"H01": "lobby", "H03": "guest", "H04": "shower", "H16b": "spa", "H05": "guest", "H05b": "riser", "H05c": "roof",
             "H06": "boiler", "H07": "studio", "H08": "guest", "H09": "studio", "H10": "roof", "H11": "guest", "H12": "roof",
@@ -263,7 +263,7 @@ def soundtrack(dur):
             "+0.012*sin(2*PI*392*t)*(0.5+0.5*sin(2*PI*t/19+3))")
     env = f"(0.55+0.45*between(t,48,60)+0.35*between(t,{PIC - 6:.1f},{TOTAL:.1f}))"
     fc.append(f"aevalsrc='({expr})*{env}':s=48000:d={dur:.3f},lowpass=f=1400,aecho=0.8:0.6:70|140:0.35|0.22,"
-              f"volume=-17dB,afade=t=in:d=3,afade=t=out:st={dur - 3:.3f}:d=3[pad]")
+              f"volume=-20dB,afade=t=in:d=3,afade=t=out:st={dur - 3:.3f}:d=3[pad]")
     fc.append("[vo]asplit=2[vo1][vo2]")
     fc.append("[pad][vo2]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=400[padd]")
     fc.append("[vo1][padd][amb]amix=inputs=3:normalize=0:weights=1 1 1,loudnorm=I=-16:TP=-1.5:LRA=11[out]")

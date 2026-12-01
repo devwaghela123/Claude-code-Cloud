@@ -574,6 +574,8 @@ def s_lobby(ox=LOB):
               enumerate(((ox + 8.03, ox + 10.0), (ox + 10.0, ox + 11.97)))]
 
     def doors(n, leaves=leaves):
+        if CUR_KEY != "H01":                  # only the walk-in opens the doors
+            return
         for k, lf in enumerate(leaves):
             lf.location.x = 0.0
             lf.keyframe_insert("location", index=0, frame=1)
@@ -910,7 +912,7 @@ def s_roof(ox=ROOF, mode="avitor"):
         amber = std._principled("v3_amber", (0.04, 0.04, 0.045), rough=0.3, emis=(1.0, 0.45, 0.04), emis_s=0.0, noise=0.0, unclamped=True)
         ball(c, "RF_SafeLamp", 0.022, (ox + 6.8 + 0.33, -0.37, 1.14), amber, 12)
     else:
-        heat = vol_mat("v3_heat", (1.0, 0.62, 0.38), 0.55, rise=1.6, scale=2.2, emission=0.10, ecol=(1.0, 0.45, 0.18), aniso=0.0)
+        heat = vol_mat("v3_heat", (0.96, 0.90, 0.84), 0.22, rise=1.6, scale=2.4, emission=0.012, ecol=(1.0, 0.62, 0.38), aniso=0.0)
         cu = flow_mat("roof_cu", "copper", "R", lam=0.72, v=0.6)
         for k, X in enumerate((ox + 2.6, ox + 6.4, ox + 10.2)):
             box(c, f"RF_PadT{k}", (X - 1.2, -1.2, 0.0), (X + 1.2, 0.4, 0.12), P["concrete"], 0.006)
@@ -1226,7 +1228,12 @@ def world(L):
         so.rotation_euler = (-src).to_track_quat("-Z", "Y").to_euler()
 
 
+CUR_KEY = ""
+
+
 def setup_shot(key):
+    global CUR_KEY
+    CUR_KEY = key
     _, secs, scene, light_k, keys, ex = next(r for r in SHOTS_FILM if r[0] == key)
     n = frames_of(secs)
     BUILD[scene]()
