@@ -31,7 +31,7 @@ WID = HGT * 16 // 9
 UNTIL = float(arg("--until", 0)) or None
 TMP = arg("--tmp", "/tmp/claude-0/-home-user/bd039af1-d125-501e-b739-6e3aa22d3e55/scratchpad/cut_v3")
 os.makedirs(TMP, exist_ok=True)
-CLIPS = os.path.join(REPO, "render", "hotel_film", BATCH)
+CLIPS = [os.path.join(REPO, "render", "hotel_film", b) for b in BATCH.split(",")]   # first batch that has a shot wins (fix batches first)
 
 src = open(os.path.join(HERE, "film_v3.py")).read()
 body = src[src.index("SHOTS_FILM = ["):src.index("BUILD = {")]
@@ -168,7 +168,7 @@ def end_card():
 # ---------------------------------------------------------------- picture
 def shot_clip(k, secs):
     out = os.path.join(TMP, f"shot_{k}.mp4")
-    d = os.path.join(CLIPS, k)
+    d = next((os.path.join(b, k) for b in CLIPS if os.path.isdir(os.path.join(b, k))), os.path.join(CLIPS[0], k))
     parts = sorted((f for f in os.listdir(d) if re.match(rf"{k}_\d{{4}}\.mp4$", f)), key=lambda f: int(f.split("_")[-1][:4])) if os.path.isdir(d) else []
     n = int(round(secs * FPS))
     if not parts:
