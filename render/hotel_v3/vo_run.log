@@ -1,0 +1,58 @@
+keynote references: [(43.89, 0.68), (47.62, 0.44), (65.53, 0.34), (107.42, 0.28), (152.61, 0.28), (173.47, 0.42), (183.15, 0.28)]
+L01 seed 101 score 0.0 []
+CHOSEN L01 seed 101 4.948 s
+L02 seed 101 score 0.0 []
+CHOSEN L02 seed 101 13.368 s
+L03 seed 101 score 0.0 []
+CHOSEN L03 seed 101 7.137 s
+L04 seed 101 score 0.0 []
+CHOSEN L04 seed 101 6.18 s
+L05 seed 101 score 16.52 [{'dur': 0.616, 'dtw': np.float64(16.52), 'final': True, 'wav': 'L05_s101_w0.wav'}]
+L05 seed 202 score 16.768 [{'dur': 0.534, 'dtw': np.float64(16.77), 'final': True, 'wav': 'L05_s202_w0.wav'}]
+L05 seed 303 score 15.941 [{'dur': 0.522, 'dtw': np.float64(15.94), 'final': True, 'wav': 'L05_s303_w0.wav'}]
+CHOSEN L05 seed 303 3.291 s
+L06 seed 101 score 16.672 [{'dur': 0.58, 'dtw': np.float64(16.67), 'final': True, 'wav': 'L06_s101_w0.wav'}]
+L06 seed 202 score 16.119 [{'dur': 0.569, 'dtw': np.float64(16.12), 'final': True, 'wav': 'L06_s202_w0.wav'}]
+L06 seed 303 score 16.609 [{'dur': 0.511, 'dtw': np.float64(16.61), 'final': True, 'wav': 'L06_s303_w0.wav'}]
+CHOSEN L06 seed 202 7.495 s
+L07 seed 101 score 0.0 []
+CHOSEN L07 seed 101 8.299 s
+L08 seed 101 score 12.718 [{'dur': 0.372, 'dtw': np.float64(12.72), 'final': False, 'wav': 'L08_s101_w0.wav'}]
+L08 seed 202 score 12.631 [{'dur': 0.418, 'dtw': np.float64(12.63), 'final': False, 'wav': 'L08_s202_w0.wav'}]
+L08 seed 303 score 12.585 [{'dur': 0.371, 'dtw': np.float64(12.59), 'final': False, 'wav': 'L08_s303_w0.wav'}]
+CHOSEN L08 seed 303 5.691 s
+L09 seed 101 score 0.0 []
+CHOSEN L09 seed 101 8.758 s
+L10 seed 101 score 15.832 [{'dur': 0.534, 'dtw': np.float64(12.87), 'final': False, 'wav': 'L10_s101_w0.wav'}]
+L10 seed 202 score 15.891 [{'dur': 0.511, 'dtw': np.float64(13.85), 'final': False, 'wav': 'L10_s202_w0.wav'}]
+L10 seed 303 score 13.295 [{'dur': 0.476, 'dtw': np.float64(12.65), 'final': False, 'wav': 'L10_s303_w0.wav'}]
+CHOSEN L10 seed 303 8.564 s
+L11 seed 101 score 0.0 []
+CHOSEN L11 seed 101 4.041 s
+L12 seed 101 score 0.0 []
+CHOSEN L12 seed 101 4.725 s
+L13 seed 101 score 16.462 [{'dur': 0.534, 'dtw': np.float64(13.5), 'final': False, 'wav': 'L13_s101_w0.wav'}]
+L13 seed 202 score 14.149 [{'dur': 0.464, 'dtw': np.float64(13.99), 'final': False, 'wav': 'L13_s202_w0.wav'}]
+L13 seed 303 score 16.376 [{'dur': 0.523, 'dtw': np.float64(13.86), 'final': False, 'wav': 'L13_s303_w0.wav'}]
+CHOSEN L13 seed 202 9.13 s
+L14 seed 101 score 0.0 []
+CHOSEN L14 seed 101 8.245 s
+L15 seed 101 score 18.225 [{'dur': 0.569, 'dtw': np.float64(13.86), 'final': False, 'wav': 'L15_s101_w0.wav'}]
+L15 seed 202 score 17.596 [{'dur': 0.557, 'dtw': np.float64(13.72), 'final': False, 'wav': 'L15_s202_w0.wav'}]
+L15 seed 303 score 16.856 [{'dur': 0.546, 'dtw': np.float64(13.42), 'final': False, 'wav': 'L15_s303_w0.wav'}]
+CHOSEN L15 seed 303 12.716 s
+L16 seed 101 score 13.417 [{'dur': 0.336, 'dtw': np.float64(13.42), 'final': False, 'wav': 'L16_s101_w0.wav'}]
+L16 seed 202 score 13.682 [{'dur': 0.429, 'dtw': np.float64(13.68), 'final': False, 'wav': 'L16_s202_w0.wav'}]
+L16 seed 303 score 15.292 [{'dur': 0.464, 'dtw': np.float64(15.13), 'final': False, 'wav': 'L16_s303_w0.wav'}]
+CHOSEN L16 seed 101 8.251 s
+L17 seed 101 score 0.0 []
+CHOSEN L17 seed 101 10.796 s
+L18 seed 101 score 15.429 [{'dur': 0.511, 'dtw': np.float64(13.39), 'final': False, 'wav': 'L18_s101_w0.wav'}]
+L18 seed 202 score 14.457 [{'dur': 0.487, 'dtw': np.float64(13.38), 'final': False, 'wav': 'L18_s202_w0.wav'}]
+L18 seed 303 score 13.648 [{'dur': 0.43, 'dtw': np.float64(13.65), 'final': False, 'wav': 'L18_s303_w0.wav'}]
+CHOSEN L18 seed 303 4.679 s
+L19 seed 101 score 18.175 [{'dur': 0.522, 'dtw': np.float64(15.7), 'final': False, 'wav': 'L19_s101_w0.wav'}]
+L19 seed 202 score 13.476 [{'dur': 0.464, 'dtw': np.float64(13.32), 'final': False, 'wav': 'L19_s202_w0.wav'}]
+L19 seed 303 score 19.668 [{'dur': 0.58, 'dtw': np.float64(14.87), 'final': False, 'wav': 'L19_s303_w0.wav'}]
+CHOSEN L19 seed 202 1.955 s
+TOTAL speech 138.3 s
