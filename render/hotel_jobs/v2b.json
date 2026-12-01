@@ -1,0 +1,1 @@
+{"name": "v2b", "shots": "N01,N02,N03,N04,N05", "fps": 60, "res": 1920, "spp": 32, "chunk": 90, "account": "projetx", "maxc": 10, "script": "film/hotel/v2/film_v2.py"}

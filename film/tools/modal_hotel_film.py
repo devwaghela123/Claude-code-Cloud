@@ -75,7 +75,7 @@ def main(outdir: str, shots: str = "all", fps: int = 60, res: int = 1920, spp: i
     import re
     src = open(os.path.join(REPO, script)).read()
     body = src[src.index("SHOTS_FILM = ["):src.index("\n\n\ndef frames_of")]
-    plan = re.findall(r'\("(S[0-9a-z]+)", ([0-9.]+),', body)
+    plan = re.findall(r'\("([A-Z][0-9a-z]+)", ([0-9.]+),', body)
     want = None if shots == "all" else set(shots.split(","))
     jobs = []
     for key, secs in plan:
