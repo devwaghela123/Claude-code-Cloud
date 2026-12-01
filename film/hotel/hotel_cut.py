@@ -232,7 +232,7 @@ def shot_final(key):
             u0, v0, u1, v1 = json.load(open(meta))["box_uv"]
             x, y = int(u0 * W) // 2 * 2, int((1 - v1) * H) // 2 * 2
             w, h = int((u1 - u0) * W) // 2 * 2, int((v1 - v0) * H) // 2 * 2
-            flt.append(f"{last}split[a][b];[b]crop={w}:{h}:{x}:{y},hue=s=0,eq=brightness=-0.04[g];"
+            flt.append(f"{last}split[a][b];[b]crop={w}:{h}:{x}:{y},hue=s=0,eq=brightness=-0.16:contrast=0.85[g];"
                        f"[a][g]overlay={x}:{y}:enable='gte(t,5.4)'[v0]")
             last = "[v0]"
     for i, (t0, t1, kind, *texts) in enumerate(TITLES.get(key, [])):

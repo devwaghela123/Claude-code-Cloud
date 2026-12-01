@@ -1,6 +1,9 @@
 # AVITOR for Hotels: the film, v1 (1 Dec 2026, made overnight while Dev slept)
 
-**3:30, 1080p, native 60 fps, Lily.** Rendered fresh on Modal through the GitHub runner (the cloud session cannot
+**Delivered 1 Dec: `film/out/AVITOR_for_Hotels_v1_1080p60.mp4`, 3:30.6, 1080p, native 60 fps, Lily, −16 LUFS.**
+Render: 12,156 frames at 20 spp on L40S. Batches fA and fB ran on forbiddenelon, which went past its free credit; batch pB ran on projetx's December credit. Real money ≈ $2.85.
+
+ Rendered fresh on Modal through the GitHub runner (the cloud session cannot
 reach Modal's gRPC). Every shot is its own job, cut into 150–180-frame chunks, so any shot is re-rendered alone.
 
 - Picture: `film/hotel/hotel_film.py` (shot table `SHOTS_FILM`; reuses `hotel_stills.py` builders).
