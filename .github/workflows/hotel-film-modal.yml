@@ -43,7 +43,7 @@ jobs:
         run: |
           J=$(git diff --name-only HEAD~1 HEAD -- 'render/hotel_jobs/*.json' | head -1)
           echo "job=$J" >> "$GITHUB_OUTPUT"; [ -n "$J" ] || exit 0
-          for k in name shots fps res spp chunk account only maxc; do echo "$(echo $k | tr a-z A-Z)=$(python -c "import json;print(json.load(open('$J')).get('$k',''))")" >> "$GITHUB_ENV"; done
+          for k in name shots fps res spp chunk account only maxc script; do echo "$(echo $k | tr a-z A-Z)=$(python -c "import json;print(json.load(open('$J')).get('$k',''))")" >> "$GITHUB_ENV"; done
       - name: Cache the 2K Poly Haven maps and models (CC0)
         if: steps.pick.outputs.job != ''
         uses: actions/cache@v4
@@ -64,7 +64,7 @@ jobs:
           mkdir -p render/hotel_film/$NAME
           export HOTEL_MAXC=${MAXC:-10}
           modal run film/tools/modal_hotel_film.py --outdir render/hotel_film/$NAME --shots "${SHOTS:-all}" --fps ${FPS:-60} \
-            --res ${RES:-1920} --spp ${SPP:-32} --chunk-frames ${CHUNK:-150} --only "${ONLY}" 2>&1 | tee render/hotel_film/$NAME/run.log
+            --res ${RES:-1920} --spp ${SPP:-32} --chunk-frames ${CHUNK:-150} --only "${ONLY}" --script "${SCRIPT:-film/hotel/hotel_film.py}" 2>&1 | tee render/hotel_film/$NAME/run.log
       - name: Push the clips
         if: always() && steps.pick.outputs.job != ''
         run: |

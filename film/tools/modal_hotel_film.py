@@ -32,14 +32,14 @@ app = modal.App("avitor-hotel-film")
 
 
 @app.function(gpu="L40S", image=image, timeout=1800, max_containers=MAXC, scaledown_window=2)
-def chunk(key: str, f0: int, f1: int, res: int, spp: int, fps: int) -> dict:
+def chunk(key: str, f0: int, f1: int, res: int, spp: int, fps: int, script: str = "film/hotel/hotel_film.py") -> dict:
     t0 = time.time()
     import shutil
     out = f"/tmp/o_{key}_{f0}"
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out, exist_ok=True)
     env = dict(os.environ, AVITOR_WORK_DIR="/cache")
-    p = subprocess.run(["python", "/repo/film/hotel/hotel_film.py", "--", "--shot", key, "--frames", f"{f0}-{f1}",
+    p = subprocess.run(["python", f"/repo/{script}", "--", "--shot", key, "--frames", f"{f0}-{f1}",
                         "--out", out, "--res", str(res), "--spp", str(spp), "--fps", str(fps)],
                        capture_output=True, text=True, env=env, cwd="/repo")
     t_render = time.time() - t0
@@ -69,11 +69,11 @@ def chunk(key: str, f0: int, f1: int, res: int, spp: int, fps: int) -> dict:
 
 @app.local_entrypoint()
 def main(outdir: str, shots: str = "all", fps: int = 60, res: int = 1920, spp: int = 32, chunk_frames: int = 150,
-         only: str = ""):
+         only: str = "", script: str = "film/hotel/hotel_film.py"):
     import sys
     sys.path.insert(0, os.path.join(REPO, "film", "hotel"))
     import re
-    src = open(os.path.join(REPO, "film", "hotel", "hotel_film.py")).read()
+    src = open(os.path.join(REPO, script)).read()
     body = src[src.index("SHOTS_FILM = ["):src.index("\n\n\ndef frames_of")]
     plan = re.findall(r'\("(S[0-9a-z]+)", ([0-9.]+),', body)
     want = None if shots == "all" else set(shots.split(","))
@@ -83,7 +83,7 @@ def main(outdir: str, shots: str = "all", fps: int = 60, res: int = 1920, spp: i
             continue
         n = int(round(float(secs) * fps))
         for f0 in range(1, n + 1, chunk_frames):
-            jobs.append((key, f0, min(n, f0 + chunk_frames - 1), res, spp, fps))
+            jobs.append((key, f0, min(n, f0 + chunk_frames - 1), res, spp, fps, script))
     if only:                                    # re-render named chunks only, e.g. "S09:151,S10:1"
         keep = {tuple(x.split(":")) for x in only.split(",")}
         jobs = [j for j in jobs if (j[0], str(j[1])) in keep]

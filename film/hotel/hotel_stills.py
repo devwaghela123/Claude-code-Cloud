@@ -826,7 +826,7 @@ def s_winter(ox=1500.0):
     # the bath filling from a wall spout, steam rising; a slipper on the warm floor
     put(c, "freestanding_bathtub", "STD_freestanding_bathtub_normal_light", "WB_Tub", (ox + 3.05, 3.65, 0.0), 0.0)
     K.box(c, "WB_Spout", (ox + 3.0, D - 0.18, 0.95), (ox + 3.1, D, 0.99), MAT["brass"], 0.004)
-    lookdev.add_water_stream_and_steam(c, "WB_BathFill", (ox + 3.05, D - 0.17, 0.95), 0.40, stream_r=0.010, steam_density=2.2)
+    lookdev.add_water_stream_and_steam(c, "WB_BathFill", (ox + 3.05, D - 0.17, 0.95), 0.40, stream_r=0.017, steam_density=2.2)
     for k, x in enumerate((FX0 + 0.7, FX0 + 0.95)):
         std.rbox(f"WB_Slipper{k}", (0.11, 0.28, 0.035), (x + 1.3, FY0 + 0.15 + 0.05 * k, 0.0175), mat=MAT["linen"], bev=0.016, coll=c)
     K.box(c, "WB_Vanity", (ox + 0.02, 0.6, 0.0), (ox + 0.62, 1.9, 0.85), MAT["teak"], 0.006)
