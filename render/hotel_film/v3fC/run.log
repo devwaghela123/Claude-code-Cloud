@@ -1,0 +1,48 @@
+✓ Initialized. View run at 
+https://modal.com/apps/projetx/main/ap-qRzYIuaHcRZEqdFXb5tO9n
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/tools/modal_hotel
+│   _film.py
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/antigravity_method/lib
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/antigravity_method/ies
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/antigravity_method/art
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/lib
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/keynote_v2
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/hotel
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/tools
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/assets/library
+├── ✓ Uploaded /tmp/avitor_new_method_cache
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/assets/standard
+└── ✓ Created Function chunk.
+10 chunks, 1044 frames
+H05c 241-324: rc=0 n=84 172.5s (2.05s/frame incl. build) | 00:05.061  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+H05c: frames 324, device OPTIX, mep problems 0 [] MISSING []
+H19 241-324: rc=0 n=84 216.9s (2.58s/frame incl. build) | 00:04.268  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+H19: frames 324, device OPTIX, mep problems 0 [] MISSING []
+H05c 121-240: rc=0 n=120 269.5s (2.25s/frame incl. build) | 00:04.336  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+H05c: frames 324, device OPTIX, mep problems 0 [] MISSING []
+H25 1-120: rc=0 n=120 244.0s (2.03s/frame incl. build) | 00:07.733  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+H25: frames 396, device OPTIX, mep problems 0 [] MISSING []
+H05c 1-120: rc=0 n=120 278.1s (2.32s/frame incl. build) | 00:04.297  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+H05c: frames 324, device OPTIX, mep problems 0 [] MISSING []
+H19 1-120: rc=0 n=120 273.0s (2.27s/frame incl. build) | 00:05.151  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+H19: frames 324, device OPTIX, mep problems 0 [] MISSING []
+H19 121-240: rc=0 n=120 270.1s (2.25s/frame incl. build) | 00:04.167  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+H19: frames 324, device OPTIX, mep problems 0 [] MISSING []
+H25 361-396: rc=0 n=36 120.7s (3.35s/frame incl. build) | 00:08.467  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+H25: frames 396, device OPTIX, mep problems 0 [] MISSING []
+H25 121-240: rc=0 n=120 147.0s (1.23s/frame incl. build) | 00:08.007  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+H25: frames 396, device OPTIX, mep problems 0 [] MISSING []
+H25 241-360: rc=0 n=120 241.4s (2.01s/frame incl. build) | 00:07.564  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+H25: frames 396, device OPTIX, mep problems 0 [] MISSING []
+DONE 1237s wall, 0.62 GPU-h (~$1.21 at L40S list price)
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/projetx/main/ap-qRzYIuaHcRZEqdFXb5tO9n
