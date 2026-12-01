@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 FONTS = os.path.join(REPO, "film", "hotel", "fonts")
-VO = os.path.join(REPO, "render", "hotel_film", "vo2")
+VO = os.path.join(REPO, "render", "hotel_film", "vo3")
 SR = 48000
 
 a = sys.argv[1:]
@@ -33,21 +33,23 @@ os.makedirs(TMP, exist_ok=True)
 src = open(os.path.join(HERE, "film_v2.py")).read()
 body = src[src.index("SHOTS_FILM = ["):src.index("\n\n\ndef frames_of")]
 DUR = {k: round(float(s) * FPS) / FPS for k, s in re.findall(r'\("([A-Z][0-9a-z]+)", ([0-9.]+),', body)}
-ORDER = ["N01", "N02", "N03", "N04", "N05"]
+ORDER = ["M01", "M02", "M03", "M04", "M05", "M06", "M07"]
 DUR["END"] = 0.0
 
-VOICE = {"a01": ("N01", 1.2), "a02": ("N02", 0.6), "a03": ("N03", 0.4), "a04": ("N04", 0.6), "a05": ("N05", 0.6)}
+VOICE = {"b01": ("M01", 1.0), "b02": ("M02", 0.4), "b03": ("M03", 0.4), "b04": ("M04", 0.4), "b05": ("M05", 0.4),
+         "b06": ("M06", 0.7), "b07": ("M07", 0.5)}
 
 FOOT40 = "*Compared with a separate air conditioner and water heater doing the same work; savings depend on use. Terms and conditions apply."
 FOOTHW = ("Estimate: a 20 TR AVITOR's ~70 kW of cooling plus its compressor power (as measured on the 5 TR) gives ~93 kW of heat, "
           "~2,000 L/hr heated 15 to 55 °C. 57 L of 55 °C water per 10-minute shower. Tanks heated overnight. Jivo sizes every hotel.")
 # titles: shot -> [(t0, t1, kind, text...)]   kinds: big / label / list / foot / center
 TITLES = {
-    "N01": [(1.3, 6.1, "statement", "Every hotel needs three things.")],
-    "N02": [(0.6, 6.3, "chapter", "01", "Cool air", "Down to 16 °C, in every room")],
-    "N03": [(0.3, 4.9, "chapter", "01", "Cool air", "The gym stays cool at peak hour")],
-    "N04": [(0.6, 6.9, "chapter", "02", "Hot water", "Up to 55 °C, at every tap")],
-    "N05": [(0.6, 7.5, "chapter", "03", "Warmth", "A heated pool and a hot tub, all year")],
+    "M01": [(1.1, 4.9, "statement", "Every hotel needs four things.")],
+    "M02": [(0.35, 2.95, "word", "Chilled air")],
+    "M03": [(0.35, 2.95, "word", "Hot water")],
+    "M04": [(0.35, 2.95, "word", "Warm air")],
+    "M05": [(0.35, 3.55, "word", "Chilled water")],
+    "M07": [(0.5, 5.3, "statement", "A standard HVAC system only cools the air."), (5.7, 7.95, "centerbig", "That's it.")],
 }
 
 
@@ -99,6 +101,10 @@ def title_png(kind, texts, path):
         base.putalpha(grad)
         base.alpha_composite(shadowed(L))
         im = base
+    elif kind == "word":                   # one need, one word: large, calm, centred low
+        def L(d, c):
+            d.text((W / 2, H * 0.80), texts[0], font=F(INTER, 96), fill=c or WHITE, anchor="mm")
+        im = shadowed(L)
     elif kind == "statement":
         def L(d, c):
             d.text((W / 2, H * 0.80), texts[0], font=F(INTER, 74), fill=c or WHITE, anchor="mm")
@@ -118,7 +124,11 @@ def title_png(kind, texts, path):
     elif kind in ("center", "centerbig"):
         def L(d, c):
             d.text((W / 2, H / 2), texts[0], font=F(INTER, 64 if kind == "center" else 84), fill=c or WHITE, anchor="mm")
-        im = shadowed(L)
+        yy, xx = np.mgrid[0:H, 0:W]
+        g = np.exp(-(((xx - W / 2) / (W * 0.30)) ** 2 + ((yy - H / 2) / (H * 0.16)) ** 2)) * 140
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        im.putalpha(Image.fromarray(g.astype(np.uint8), "L"))
+        im.alpha_composite(shadowed(L))
     elif kind == "big":
         def L(d, c):
             d.text((W / 2, H * 0.44), texts[0], font=F(INTER, 76), fill=c or WHITE, anchor="mm")
@@ -279,7 +289,7 @@ def sound(starts, total):
         pad[i0:i1] += (s * e).astype(np.float32)
     pulse = (np.sin(2 * np.pi * 65.4 * t) * np.exp(-((t % 0.5) * 9.0))).astype(np.float32)
     lift = np.ones(n, np.float32) * 0.55
-    for shot, a0, a1, g in (("N01", 0.0, 1.2, 1.0),):
+    for shot, a0, a1, g in (("M01", 0.0, 1.0, 1.0), ("M07", 6.0, 8.0, 0.8)):
         if shot in starts:
             i0, i1 = int((starts[shot] + a0) * SR), min(n, int((starts[shot] + a1) * SR))
             lift[i0:i1] = g
@@ -292,7 +302,7 @@ def sound(starts, total):
     hum = (np.sin(2 * np.pi * 50 * t) * 0.6 + np.sin(2 * np.pi * 100 * t) * 0.3).astype(np.float32) + lp * 2.0
     water = noise - np.convolve(noise, np.ones(6) / 6, mode="same")
     fol = np.zeros(n, np.float32)
-    for shots, sig, g in ((("N02", "N03"), lp * 2.0, 0.010), (("N04", "N05"), water, 0.012)):
+    for shots, sig, g in ((("M02", "M04"), lp * 2.0, 0.010), (("M03",), water, 0.012), (("M06", "M07"), hum, 0.012)):
         for s_ in shots:
             if s_ in starts:
                 i0, i1 = int(starts[s_] * SR), min(n, int((starts[s_] + DUR[s_]) * SR))
