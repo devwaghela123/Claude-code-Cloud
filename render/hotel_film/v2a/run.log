@@ -1,0 +1,28 @@
+✓ Initialized. View run at 
+https://modal.com/apps/projetx/main/ap-X8mPm4762mVOyPxKBW4nk5
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/tools/modal_hotel
+│   _film.py
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/antigravity_method/lib
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/antigravity_method/ies
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/antigravity_method/art
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/lib
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/hotel
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/keynote_v2
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/tools
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/assets/library
+├── ✓ Uploaded /tmp/avitor_new_method_cache
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/assets/standard
+└── ✓ Created Function chunk.
+0 chunks, 0 frames
+DONE 0s wall, 0.00 GPU-h (~$0.00 at L40S list price)
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/projetx/main/ap-X8mPm4762mVOyPxKBW4nk5
