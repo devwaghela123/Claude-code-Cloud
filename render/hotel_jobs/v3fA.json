@@ -1,0 +1,1 @@
+{"name": "v3fA", "shots": "H01,H03,H04,H16b,H05,H05b,H05c,H06,H07,H08,H09,H10,H11,H12", "fps": 60, "res": 1920, "spp": 16, "chunk": 120, "account": "forbidden", "maxc": 32, "script": "film/hotel/v3/film_v3.py"}
