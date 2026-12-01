@@ -711,7 +711,7 @@ def s_guest(ox=GF, mode="day"):
     box(c, "GB_Floor", (BX0, RY0 + 0.16, 0.0), (RX1, BY1, 0.02), P["marble"])
     box(c, "GB_GlassW", (BX0, RY0 + 0.16, 0.0), (BX0 + 0.02, BY1, RH), P["glass"])
     box(c, "GB_WallN", (BX0, BY1, 0.0), (RX1, BY1 + 0.12, RH), P["marble"], 0.003)
-    box(c, "GB_WallE", (RX1 - 0.04, RY0 + 0.16, 0.0), (RX1, BY1, RH), P["stone"], 0.003)
+    box(c, "GB_WallE", (RX1 - 0.04, RY0 + 0.16, 0.0), (RX1, BY1, RH), P["marble"], 0.003)
     box(c, "GB_ShowerGlass", (BX0 + 0.02, 3.3, 0.0), (RX1 - 0.04, 3.32, 2.1), P["glass"])
     sx, sy = BX0 + 1.0, 4.0
     cyl(c, "GB_Head", 0.16, (sx, sy, 2.36), (sx, sy, 2.38), P["brass"], 32)
@@ -722,10 +722,9 @@ def s_guest(ox=GF, mode="day"):
     box(c, "GB_Vanity", (BX0 + 0.05, 2.2, 0.82), (BX0 + 1.4, 2.8, 0.88), P["marble_dk"], 0.004)
     cyl(c, "GB_Basin", 0.2, (BX0 + 0.7, 2.5, 0.88), (BX0 + 0.7, 2.5, 1.0), P["ceramic"], 32)
     box(c, "GB_Mirror", (BX0 + 0.25, RY0 + 0.17, 1.1), (BX0 + 1.15, RY0 + 0.19, 2.1), P["steel"], 0.003)
-    light(c, "GB_Light", "AREA", (sx, 3.9, RH - 0.05), 14.0, 3900.0, size=0.6, target=(sx, 3.9, 0.0))
+    light(c, "GB_Light", "AREA", (sx, 3.9, RH - 0.05), 30.0, 4600.0, size=0.6, target=(sx, 3.9, 0.0))
     for k in range(2):
         rb(c, f"GB_Towel{k}", (0.06, 0.5, 0.55), (BX0 + 0.06, 2.55 + k * 0.0, 1.35 - k * 0.0), P["linen"], 0.03)
-    light(c, "GB_Niche", "AREA", (RX1 - 0.3, 4.2, 1.6), 12.0, 2800.0, size=0.4, target=(RX1 - 1.0, 4.2, 1.6))
     # --- the cassette + its pipes in the ceiling void, from the riser at the corridor's end
     CAS = Vector((RX0 + 2.6, by, RH))
     asset(c, "cassette_4way", "STD_cassette_4way", "GR_Cassette", tuple(CAS), 0.0)
@@ -738,7 +737,7 @@ def s_guest(ox=GF, mode="day"):
         kinds = (("copper", "R", -0.07), ("copper", "R", 0.07))
     for kind, fl, dy in kinds:
         m = flow_mat(f"room_{kind}_{fl}{dy:+.2f}", kind, fl, lam=0.8, v=0.55, amp=1.3 if xray else 0.0)
-        r = (0.042 if xray else 0.03) if kind != "copper" else 0.024
+        r = (0.042 if xray else 0.03) if kind != "copper" else 0.04
         pts = [(ox + 17.0, 1.0 + dy, ZP + 0.18), (CAS.x + dy, 1.0 + dy, ZP + 0.18), (CAS.x + dy, CAS.y - 0.6, ZP + 0.18),
                (CAS.x + dy, CAS.y - 0.6, ZP), (CAS.x + dy, CAS.y - 0.25, ZP), (CAS.x + dy, CAS.y - 0.25, RH + 0.12)]
         tube(c, f"GR_Pipe{kind}{fl}{dy:+.2f}", pts, r, m)
@@ -1158,7 +1157,7 @@ SHOTS_FILM = [
     # key, secs, scene, light, camera keys [(t, loc, target)], extras
     ("H01", 11.0, "lobby", "arrival", [(0, (LX, -12.0, 1.65), (LX, 15.0, 2.2)), (0.5, (LX, -1.6, 1.65), (LX, 15.0, 2.2)), (1, (LX - 0.3, 7.6, 1.7), (LX - 0.3, 15.0, 2.1))], dict(lens=24.0, shift_y=0.06)),
     ("H03", 6.4, "guest", "room_eve", [(0, (GF + 1.2, 1.0, 1.6), (GF + 16.0, 1.0, 1.5)), (0.55, (RX0 + 1.6, 1.0, 1.6), (RX0 + 6.0, 1.7, 1.5)), (1, (RX0 + 2.35, 3.1, 1.6), (RX0 + 2.0, RY1, 1.4))], dict(lens=22.0)),
-    ("H04", 4.5, "guest", "room_eve", [(0, (RX0 + 1.3, 3.2, 1.5), (RX1 - 0.8, 3.7, 1.4)), (1, (RX0 + 1.6, 3.3, 1.5), (RX1 - 0.8, 3.75, 1.38))], dict(lens=24.0)),
+    ("H04", 4.5, "guest", "room", [(0, (RX0 + 1.3, 3.2, 1.5), (RX1 - 0.8, 3.7, 1.4)), (1, (RX0 + 1.6, 3.3, 1.5), (RX1 - 0.8, 3.75, 1.38))], dict(lens=24.0)),
     ("H16b", 5.5, "spa", "spa", [(0, (SPA + 14.4, 6.2, 2.05), (SPA + 17.5, 9.5, 0.35)), (1, (SPA + 14.9, 6.5, 1.95), (SPA + 17.5, 9.5, 0.35))], dict(lens=26.0)),
     ("H05", 5.0, "guest_today", "room", [(0, (RX0 + 2.4, -2.4, 3.0), (RX0 + 2.4, 8.0, 3.3)), (1, (RX0 + 1.2, -2.2, 3.0), (RX0 + 4.0, 8.0, 3.3))], dict(lens=20.0)),
     ("H05b", 2.2, "riser_today", "service", [(0, (RIS + 1.3, -2.6, 1.6), (RIS + 1.3, 1.6, 1.8)), (1, (RIS + 1.3, -2.6, 12.0), (RIS + 1.3, 1.6, 12.2))], dict(lens=24.0)),
@@ -1168,10 +1167,10 @@ SHOTS_FILM = [
     ("H08", 9.0, "guest_avitor", "room", [(0, (RX0 + 2.4, -2.6, 3.0), (RX0 + 2.4, 8.0, 3.3)), (1, (RX0 + 2.4, -1.6, 2.95), (RX0 + 2.4, 8.0, 3.25))], dict(lens=20.0)),
     ("H09", 10.0, "studio_open", "studio", [(0, (STU - 1.9, -2.9, 1.1), (STU, 0.0, 0.75)), (1, (STU + 0.9, -3.2, 1.05), (STU, 0.0, 0.75))], dict(lens=35.0)),
     ("H10", 7.6, "roof_avitor", "dusk", [(0, (ROOF + 6.6, -8.0, 1.75), (ROOF + 6.6, 1.0, 1.2)), (1, (ROOF + 6.6, -6.4, 1.65), (ROOF + 6.6, 1.0, 1.2))], dict(lens=26.0, fan=True)),
-    ("H11", 10.4, "guest_avitor", "room_eve", [(0, (RX1 - 0.45, RY1 - 1.0, 1.85), (RX0 + 1.2, 6.2, 2.45)), (1, (RX1 - 0.6, RY1 - 1.4, 1.85), (RX0 + 1.0, 6.4, 2.45))], dict(lens=20.0, shift_y=0.18)),
+    ("H11", 10.4, "guest_avitor", "room_eve", [(0, (RX1 - 0.4, RY1 - 0.5, 1.6), (RX0 + 1.1, 6.3, 1.3)), (1, (RX1 - 0.5, RY1 - 1.0, 1.6), (RX0 + 1.0, 6.4, 1.3))], dict(lens=17.0, shift_y=0.14)),
     ("H12", 6.0, "roof_avitor", "night", [(0, (ROOF + 3.0, -3.8, 1.6), (ROOF + 1.6, 0.2, 1.1)), (1, (ROOF + 3.4, -3.4, 1.6), (ROOF + 1.4, 0.2, 1.1))], dict(lens=26.0, fan=True)),
     ("H13", 4.6, "guest", "room", [(0, (RX0 + 1.3, 3.2, 1.5), (RX1 - 0.8, 3.7, 1.4)), (1, (RX0 + 1.6, 3.3, 1.5), (RX1 - 0.8, 3.75, 1.38))], dict(lens=24.0)),
-    ("H14", 4.3, "kitchen", "kitchen", [(0, (KIT + 5.2, 1.0, 1.7), (KIT + 2.4, 5.6, 1.1)), (1, (KIT + 4.6, 1.4, 1.65), (KIT + 2.4, 5.6, 1.05))], dict(lens=22.0)),
+    ("H14", 4.3, "kitchen", "kitchen", [(0, (KIT + 3.9, 3.4, 1.6), (KIT + 2.6, 5.7, 1.15)), (1, (KIT + 3.6, 3.7, 1.58), (KIT + 2.6, 5.7, 1.12))], dict(lens=24.0)),
     ("H15", 6.5, "laundry", "laundry", [(0, (LAU + 1.2, 6.2, 1.6), (LAU + 12.0, 9.3, 1.05)), (1, (LAU + 6.5, 6.4, 1.6), (LAU + 16.0, 9.3, 1.05))], dict(lens=22.0)),
     ("H15b", 4.0, "laundry", "laundry", [(0, (LAU + 15.8, 1.2, 1.6), (LAU + 12.5, 5.6, 1.0)), (1, (LAU + 15.2, 1.6, 1.5), (LAU + 12.0, 5.6, 0.95))], dict(lens=28.0)),
     ("H16", 6.6, "spa", "spa", [(0, (SPA + 1.6, 1.0, 1.55), (SPA + 12.0, 9.0, 0.6)), (1, (SPA + 4.6, 1.4, 1.55), (SPA + 17.6, 9.6, 0.8))], dict(lens=22.0)),
