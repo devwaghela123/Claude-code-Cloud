@@ -176,6 +176,15 @@ SHOTS_FILM = [
     ("N04", 7.0, [7], "winter_bath", [(0, (BATH + 1.7, 2.6, 1.75), (BATH + 3.05, 4.35, 0.55)), (1, (BATH + 2.05, 3.05, 1.6), (BATH + 3.05, 4.35, 0.55))], dict(lens=30.0, level=False, nobeam=True, air=True, steam=7.0)),
     ("N05", 7.6, [16], "pool_day", [(0, (POOL + 3.0, 1.0, 1.5), (POOL + 11.0, 6.0, 0.4)), (1, (POOL + 10.6, 2.4, 1.5), (POOL + 15.3, 8.6, 0.7))], dict(lens=26.0, shift_y=-0.10, air=True)),
 ]
+SHOTS_FILM += [   # v2 opening, take 2 (Dev: build up, four needs, then "that's it")
+    ("M01", 5.0, [1], "exterior_morning", [(0, (20.0, -72.0, 1.7), (20.0, 0.0, 11.0)), (1, (20.0, -58.0, 6.0), (20.0, 0.0, 12.0))], dict(lens=24.0, shift_y=0.10)),
+    ("M02", 3.0, [3], "guest_room", [(0, (ROOM + 3.4, 1.2, 1.5), (ROOM + 2.3, 4.6, 2.0)), (1, (ROOM + 3.15, 1.6, 1.45), (ROOM + 2.1, 4.7, 2.0))], dict(lens=24.0, level=False, air=True)),
+    ("M03", 3.0, [7], "winter_bath", [(0, (BATH + 1.85, 2.85, 1.7), (BATH + 3.05, 4.35, 0.6)), (1, (BATH + 2.1, 3.15, 1.6), (BATH + 3.05, 4.35, 0.6))], dict(lens=32.0, level=False, nobeam=True, air=True, steam=7.0)),
+    ("M04", 3.0, [10], "floor_heating_beam", [(0, (LOUNGE + 5.5, 0.5, 1.5), (LOUNGE + 2.6, 4.4, 2.0)), (1, (LOUNGE + 5.1, 0.75, 1.5), (LOUNGE + 2.4, 4.4, 2.0))], dict(lens=24.0, level=False, nobeam=True, warm_air=True)),
+    ("M05", 3.6, [4], "hotel_section", [(0, (900.0 + 6.5, -9.8, 4.6), (900.0 + 6.0, 3.0, 4.5)), (1, (900.0 + 5.4, -8.6, 4.5), (900.0 + 5.2, 3.0, 4.4))], dict(lens=30.0)),
+    ("M06", 5.0, [9], "same_space", [(0, (1800.0 + 1.6, -12.0, 1.6), (1800.0 + 2.6, 1.0, 1.2)), (1, (1800.0 + 1.6, -9.0, 3.8), (1800.0 + 2.8, 1.0, 1.0))], dict(lens=30.0)),
+    ("M07", 8.0, [9], "same_space", [(0, (1800.0 + 2.4, -4.8, 1.4), (1800.0 + 3.2, 1.0, 1.0)), (1, (1800.0 + 2.9, -3.5, 1.3), (1800.0 + 3.4, 1.0, 1.0))], dict(lens=32.0)),
+]
 SET_SHOTS = [
     ("N03", 5.0, "set_gym", "Cam_Hero_Gym_Floor", 1.4, -0.3),
 ]
@@ -194,6 +203,9 @@ def build(scenes):                      # noqa: F811 (extends the library's buil
     rest = [k for k in scenes if k != 16]
     if rest:
         _build_v1(rest)
+    for o in list(bpy.data.objects):     # Dev: no tower ACs
+        if o.name.startswith("FH_Tower"):
+            bpy.data.objects.remove(o, do_unlink=True)
     if 16 in scenes:
         s_pool()
 
@@ -207,6 +219,20 @@ def setup_shot(key):                    # noqa: F811
         bolder_air(2.2)
         animate_volumes()
         sway_sheers()
+    if ex.get("warm_air"):               # winter: the same ceiling unit breathes warm air (a warm, rising-then-spreading veil)
+        c = bpy.data.collections["H10_Floor"]
+        lookdev.add_coanda_airflow(c, "FH_WarmAir", (LOUNGE + 3.9, 4.25, 3.2 - 0.5), (3.2, 2.6, 0.9), density=0.5)
+        for m in bpy.data.materials:
+            if m.name.startswith("FH_WarmAir"):
+                for nn in m.node_tree.nodes:
+                    if nn.bl_idname == "ShaderNodeVolumePrincipled":
+                        nn.inputs["Color"].default_value = (1.0, 0.80, 0.60, 1.0)
+                        nn.inputs["Emission Color"].default_value = (1.0, 0.62, 0.35, 1.0)
+                        nn.inputs["Emission Strength"].default_value = 0.05
+                    if nn.bl_idname == "ShaderNodeMath" and nn.operation == "MULTIPLY" and not nn.inputs[1].is_linked \
+                            and 0.05 < nn.inputs[1].default_value < 1.0:
+                        nn.inputs[1].default_value = 2.0
+        animate_volumes()
     if key == "N04":                     # the bath is filling: water in the tub, rippling under the stream
         c = bpy.data.collections["H7_Winter"]
         bpy.ops.mesh.primitive_circle_add(vertices=64, radius=1.0, fill_type="NGON", location=(BATH + 3.05, 3.65, 0.42))

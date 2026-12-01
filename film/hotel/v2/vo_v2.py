@@ -5,11 +5,13 @@ speed 0.9 + SSML breaks; AVITOR written so it is said AV-i-tor (never "aveetor" 
 import json, os, subprocess, sys, time, urllib.error, urllib.request, wave
 
 LINES = {
-    "a01": 'Every hotel needs three things. <break time="0.7s" /> All day, and all night.',
-    "a02": 'Cool air. <break time="0.5s" /> In every room, <break time="0.3s" /> down to sixteen degrees.',
-    "a03": 'And in the gym, <break time="0.3s" /> even at the busiest hour of the morning.',
-    "a04": 'Hot water. <break time="0.5s" /> Up to fifty-five degrees, <break time="0.3s" /> for every bath and every shower.',
-    "a05": 'And warmth. <break time="0.5s" /> A heated pool. <break time="0.4s" /> And a hot tub, <break time="0.3s" /> ready all year.',
+    "b01": 'Every hotel needs four things. <break time="0.8s" /> Constantly.',
+    "b02": 'Chilled air.',
+    "b03": 'Hot water.',
+    "b04": 'Warm air.',
+    "b05": 'And chilled water.',
+    "b06": 'Today, <break time="0.3s" /> that takes a whole, complicated system.',
+    "b07": 'And the standard HVAC system at its heart <break time="0.3s" /> only cools your hotel\'s air. <break time="1.0s" /> That\'s it.',
 }
 LILY = "pFZP5JQG7iQjIQuC4Bku"
 
