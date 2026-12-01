@@ -1,0 +1,1 @@
+{"name": "v3t30", "shots": "H01,H03,H04,H16b,H05", "fps": 30, "res": 1280, "spp": 20, "chunk": 60, "account": "projetx", "maxc": 30, "script": "film/hotel/v3/film_v3.py"}

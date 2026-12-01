@@ -552,7 +552,7 @@ def s_lobby(ox=LOB):
         cyl(c, f"LB_Col{k}", 0.34, (x, 9.6, 0.0), (x, 9.6, H), P["stone"], 48)
     for k, y in enumerate((2.4, 12.6)):                                  # linear slot diffusers + their cool air
         box(c, f"LB_Slot{k}", (ox + 3.0, y - 0.04, H - 0.355), (ox + 17.0, y + 0.04, H - 0.35), P["plenum"])
-        lookdev.add_coanda_airflow(c, f"LB_Air{k}", (ox + W / 2, y, H - 0.8), (13.5, 1.1, 0.8), density=0.04)
+
     dl(c, "LB", [(ox + x, y) for x in (1.5, 18.5) for y in (2.5, 6.0, 9.5, 13.0)] + [(ox + x, 11.0) for x in (7.5, 10.0, 12.5)],
        H - 0.35, power=75.0, temp=3000.0)
     # glass facade, slim bronze mullions, a 3 m sliding entrance
@@ -634,13 +634,14 @@ def s_guest(ox=GF, mode="day"):
     box(c, "GC_Floor", (ox - 0.2, -0.2, -0.12), (ox + 17.0, CL, 0.0), P["carpet"])
     box(c, "GC_Runner", (ox + 0.3, 0.42, 0.0), (ox + 16.6, 1.58, 0.008), P["fabric_g"], 0.003)
     box(c, "GC_Ceil", (ox, 0.0, RH), (ox + 16.8, CL, RH + 0.03), ceil_m)
-    box(c, "GC_WallS", (ox - 0.2, -0.2, 0.0), (ox + 17.0, 0.0, RH + 0.65), P["wall"], 0.003)
+    if not xray:
+        box(c, "GC_WallS", (ox - 0.2, -0.2, 0.0), (ox + 17.0, 0.0, RH + 0.65), P["wall"], 0.003)
     box(c, "GC_Dado", (ox - 0.2, 0.0, 0.0), (ox + 17.0, 0.02, 1.0), P["walnut"], 0.002)
     box(c, "GC_End", (ox - 0.2, 0.0, 0.0), (ox, CL, RH + 0.65), P["stone"], 0.003)
     box(c, "GC_Riser", (ox + 16.8, -0.2, 0.0), (ox + 17.6, CL + 0.2, RH + 0.65), P["wall_warm"], 0.004)
     box(c, "GC_RiserDoor", (ox + 16.79, 0.5, 0.0), (ox + 16.8, 1.5, 2.2), P["galv"], 0.003)
     doors_x = [ox + 1.4, ox + 4.6, RX0 + 1.9, ox + 13.8]
-    K.wall(c, "GC_WallN", ox - 0.2, ox + 17.0, 0.0, RH + 0.65, CL, 0.16, P["wall"], [(x, x + 1.0, 0.0, 2.3) for x in doors_x])
+    K.wall(c, "GC_WallN", ox - 0.2, ox + 17.0, 0.0, RH + 0.65, CL, 0.16, ceil_m if xray else P["wall"], [(x, x + 1.0, 0.0, 2.3) for x in doors_x])
     for k, x in enumerate(doors_x):
         box(c, f"GC_Frame{k}", (x - 0.06, CL - 0.03, 0.0), (x + 1.06, CL + 0.19, 2.36), P["walnut"], 0.003)
         if x != RX0 + 1.9:
@@ -651,7 +652,7 @@ def s_guest(ox=GF, mode="day"):
         for s_, xx in enumerate((x - 0.35, x + 1.35)):
             box(c, f"GC_Sc{k}{s_}", (xx - 0.06, CL - 0.08, 1.7), (xx + 0.06, CL - 0.01, 2.0), P["lamp"], 0.01)
             light(c, f"GC_ScL{k}{s_}", "POINT", (xx, CL - 0.15, 1.85), 5.0, 3000.0, size=0.06)
-    for k in range(5):
+    for k in range(5 if not xray else 0):
         x = ox + 0.8 + k * 3.3
         box(c, f"GC_DoorS{k}", (x, -0.02, 0.0), (x + 1.0, 0.03, 2.3), P["walnut"], 0.004)
         if k < 4:
@@ -662,8 +663,7 @@ def s_guest(ox=GF, mode="day"):
     box(c, "GR_Ceil", (RX0, RY0 + 0.16, RH), (RX1, RY1, RH + 0.03), ceil_m)
     box(c, "GR_WallW", (RX0 - 0.16, RY0, 0.0), (RX0, RY1, RH + 0.65), P["wall_warm"], 0.003)
     box(c, "GR_WallE", (RX1, RY0, 0.0), (RX1 + 0.16, RY1, RH + 0.65), P["wall_warm"], 0.003)
-    if not xray:
-        box(c, "GR_Slab", (ox - 0.2, -0.2, RH + 0.65), (ox + 17.6, RY1 + 0.2, RH + 0.85), P["concrete"])
+    box(c, "GR_Slab", (ox - 0.2, -0.2, RH + 0.65), (ox + 17.6, RY1 + 0.2, RH + 0.85), P["concrete"])
     K.wall(c, "GR_Win", RX0 - 0.16, RX1 + 0.16, 0.0, RH + 0.65, RY1, 0.2, P["wall_warm"], [(RX0 + 0.3, RX1 - 0.3, 0.3, RH - 0.15)])
     K.slider(c, "GR_Slider", RX0 + 0.3, RX1 - 0.3, 0.3, RH - 0.15, RY1, panels=3, portal=True)
     box(c, "GR_Balcony", (RX0 - 3.0, RY1 + 0.2, -0.14), (RX1 + 3.0, RY1 + 1.5, -0.02), P["stone"])
@@ -719,7 +719,9 @@ def s_guest(ox=GF, mode="day"):
     box(c, "GB_Vanity", (BX0 + 0.05, 2.2, 0.82), (BX0 + 1.4, 2.8, 0.88), P["marble_dk"], 0.004)
     cyl(c, "GB_Basin", 0.2, (BX0 + 0.7, 2.5, 0.88), (BX0 + 0.7, 2.5, 1.0), P["ceramic"], 32)
     box(c, "GB_Mirror", (BX0 + 0.25, RY0 + 0.17, 1.1), (BX0 + 1.15, RY0 + 0.19, 2.1), P["steel"], 0.003)
-    light(c, "GB_Light", "AREA", (sx, 3.9, RH - 0.05), 22.0, 3100.0, size=0.8, target=(sx, 3.9, 0.0))
+    light(c, "GB_Light", "AREA", (sx, 3.9, RH - 0.05), 14.0, 3000.0, size=0.6, target=(sx, 3.9, 0.0))
+    for k in range(2):
+        rb(c, f"GB_Towel{k}", (0.06, 0.5, 0.55), (BX0 + 0.06, 2.55 + k * 0.0, 1.35 - k * 0.0), P["linen"], 0.03)
     light(c, "GB_Niche", "AREA", (RX1 - 0.3, 4.2, 1.6), 12.0, 2800.0, size=0.4, target=(RX1 - 1.0, 4.2, 1.6))
     # --- the cassette + its pipes in the ceiling void, from the riser at the corridor's end
     CAS = Vector((RX0 + 2.6, by, RH))
@@ -757,7 +759,6 @@ def s_riser(ox=RIS, mode="avitor"):
         for nm, lo, hi in (("a", (ox - 3.0, 0.0, z - 0.3), (ox + 0.2, D + 1.5, z)), ("b", (ox + W - 0.2, 0.0, z - 0.3), (ox + W + 3.0, D + 1.5, z)),
                            ("c", (ox + 0.2, D, z - 0.3), (ox + W - 0.2, D + 1.5, z))):
             box(c, f"RS_Slab{f}{nm}", lo, hi, P["concrete"], 0.004)
-        box(c, f"RS_Edge{f}", (ox + 0.2, -0.05, z - 0.3), (ox + W - 0.2, 0.0, z), P["concrete"])
         light(c, f"RS_Bulk{f}", "POINT", (ox + 0.35, D - 0.15, z + 2.4), 18.0, 3600.0, size=0.06)
         box(c, f"RS_BulkB{f}", (ox + 0.25, D - 0.08, z + 2.33), (ox + 0.45, D, z + 2.47), P["lamp"], 0.01)
     box(c, "RS_Back", (ox - 0.2, D + 0.1, -0.5), (ox + W + 0.2, D + 0.3, 17.5), P["plaster_dk"], 0.004)
@@ -788,12 +789,10 @@ def s_boiler(ox=900.0):
     box(c, "BO_Ceil", (ox - 0.2, -0.2, H), (ox + W + 0.2, D + 0.2, H + 0.3), P["concrete"])
     for nm, lo, hi in (("B", (ox - 0.2, D, 0.0), (ox + W + 0.2, D + 0.2, H)), ("L", (ox - 0.2, -0.2, 0.0), (ox, D, H)),
                        ("R", (ox + W, -0.2, 0.0), (ox + W + 0.2, D, H))):
-        box(c, f"BO_Wall{nm}", lo, hi, P["plaster_dk"], 0.004)
+        box(c, f"BO_Wall{nm}", lo, hi, P["concrete"], 0.004)
     box(c, "BO_Line", (ox + 0.5, 1.0, 0.0), (ox + W - 0.5, 1.06, 0.003), std._principled("v3_yellow", (0.6, 0.45, 0.05), rough=0.6))
     asset(c, "asm_boiler_room", "STD_asm_boiler_room__diesel_fired_boiler_skid", "BO_Boiler", (ox + 5.0, 4.6, 0.0), 0.0)
-    flame = emit("v3_flame", (1.0, 0.38, 0.08), 12.0)
-    box(c, "BO_FlameWin", (ox + 3.1, 4.3, 0.95), (ox + 3.12, 4.9, 1.35), flame)
-    fl = light(c, "BO_FlameL", "POINT", (ox + 2.8, 4.6, 1.15), 220.0, 1600.0, size=0.3)
+    fl = light(c, "BO_FlameL", "POINT", (ox + 6.3, 3.3, 1.0), 90.0, 1700.0, size=0.25)
     flicker(fl, 220.0, 0.35, 7)
     cyl(c, "BO_Flue", 0.22, (ox + 7.4, 4.6, 2.4), (ox + 7.4, 4.6, H + 0.3), P["steel"], 24)
     m = flow_mat("boiler_hw", "hot", "S", lam=0.8, v=0.7, amp=0.7)
@@ -910,12 +909,12 @@ def s_roof(ox=ROOF, mode="avitor"):
         amber = std._principled("v3_amber", (0.04, 0.04, 0.045), rough=0.3, emis=(1.0, 0.45, 0.04), emis_s=0.0, noise=0.0, unclamped=True)
         ball(c, "RF_SafeLamp", 0.022, (ox + 6.8 + 0.33, -0.37, 1.14), amber, 12)
     else:
-        heat = vol_mat("v3_heat", (1.0, 0.66, 0.42), 0.14, rise=1.0, scale=1.3, emission=0.04, ecol=(1.0, 0.5, 0.25), aniso=0.0)
+        heat = vol_mat("v3_heat", (1.0, 0.62, 0.38), 0.55, rise=1.6, scale=2.2, emission=0.10, ecol=(1.0, 0.45, 0.18), aniso=0.0)
         cu = flow_mat("roof_cu", "copper", "R", lam=0.72, v=0.6)
         for k, X in enumerate((ox + 2.6, ox + 6.4, ox + 10.2)):
             box(c, f"RF_PadT{k}", (X - 1.2, -1.2, 0.0), (X + 1.2, 0.4, 0.12), P["concrete"], 0.006)
             asset(c, "vrf_outdoor", "STD_vrf_outdoor__single", f"RF_ODU{k}", (X, -0.4, 0.12), 0.0)
-            blob(c, f"RF_Heat{k}", (X, -0.4, 3.6), (1.8, 1.8, 4.4), heat)
+            blob(c, f"RF_Heat{k}", (X, -0.4, 3.9), (1.1, 1.1, 3.6), heat)
             for dy in (-0.05, 0.05):
                 tube(c, f"RF_Cu{k}{dy:+.2f}", [(X - 0.6, -0.4 + dy, 0.5), (X - 0.9, -0.4 + dy, 0.5), (X - 0.9, -0.4 + dy, 2.4),
                                                (X - 0.9, 0.62, 2.4)], 0.012, cu)
@@ -931,7 +930,7 @@ def s_studio(ox=STU, open_=False):
     c = coll("V3_Studio")
     fm = std._principled("v3_stage", (0.04, 0.042, 0.046), rough=0.38, coat=0.25, noise=0.02)
     box(c, "ST_Floor", (ox - 30.0, -30.0, -0.1), (ox + 30.0, 30.0, 0.0), fm)
-    box(c, "ST_Back", (ox - 30.0, 5.0, 0.0), (ox + 30.0, 5.3, 12.0), fm)
+    box(c, "ST_Back", (ox - 30.0, 5.0, 0.0), (ox + 30.0, 5.3, 12.0), std._principled("v3_stage_wall", (0.035, 0.036, 0.04), rough=0.95, noise=0.02))
     root = "STD_avitor__5tr_open" if open_ else "STD_avitor__5tr_closed"
     av = asset(c, "avitor", root, "ST_AV", (ox, 0.0, 0.0), 0.0)
     bpy.context.view_layer.update()
@@ -957,7 +956,9 @@ def s_spa(ox=SPA):
     """An indoor pool hall in the evening: warm water, a steaming hot tub, stone and teak, a glass wall onto a garden."""
     c = coll("V3_Spa")
     W, D, H = 20.0, 13.0, 5.2
-    box(c, "SP_Floor", (ox - 0.2, -0.2, -0.12), (ox + W + 0.2, D + 0.2, 0.0), P["stone"])
+    for nm, lo, hi in (("S", (ox - 0.2, -0.2, -0.12), (ox + W + 0.2, 3.0, 0.0)), ("N", (ox - 0.2, 9.0, -0.12), (ox + W + 0.2, D + 0.2, 0.0)),
+                       ("W", (ox - 0.2, 3.0, -0.12), (ox + 3.0, 9.0, 0.0)), ("E", (ox + 15.0, 3.0, -0.12), (ox + W + 0.2, 9.0, 0.0))):
+        box(c, f"SP_Floor{nm}", lo, hi, P["stone"])
     box(c, "SP_Ceil", (ox - 0.2, -0.2, H), (ox + W + 0.2, D + 0.2, H + 0.3), P["oak"], 0.003)
     for k in range(30):
         x = ox + 0.3 + k * 0.66
@@ -980,8 +981,12 @@ def s_spa(ox=SPA):
         light(c, f"SP_UW{k}", "POINT", (px0 + 1.0 + k * 2.0, py0 + 0.12, -0.9), 26.0, 4300.0, size=0.08)
     steam(c, "SP_PoolSteam", ((px0 + px1) / 2, (py0 + py1) / 2, 0.45), (12.0, 6.2, 0.9), density=0.045)
     tx, ty = ox + 17.6, 9.6
-    cyl(c, "SP_TubRim", 1.35, (tx, ty, 0.0), (tx, ty, 0.55), P["stone"], 64)
-    cyl(c, "SP_TubW", 1.15, (tx, ty, 0.45), (tx, ty, 0.47), water("v3_tub_w", wave=3.0, speed=1.2), 64)
+    cyl(c, "SP_TubBase", 1.35, (tx, ty, 0.0), (tx, ty, 0.30), P["stone"], 64)
+    for k in range(36):                                         # a hollow stone ring, so the water shows
+        a = 2 * math.pi * k / 36
+        rb(c, f"SP_TubRing{k}", (0.24, 0.26, 0.28), (tx + 1.24 * math.cos(a), ty + 1.24 * math.sin(a), 0.44), P["stone"], 0.01, (0, 0, a))
+    cyl(c, "SP_TubW", 1.14, (tx, ty, 0.30), (tx, ty, 0.50), water("v3_tub_w", wave=3.0, speed=1.2), 64)
+    cyl(c, "SP_TubFloor", 1.14, (tx, ty, 0.29), (tx, ty, 0.30), P["pool"], 64)
     steam(c, "SP_TubSteam", (tx, ty, 1.3), (2.6, 2.6, 1.8), density=0.45)
     light(c, "SP_TubL", "POINT", (tx, ty, 0.3), 22.0, 3600.0, size=0.2)
     for k in range(5):
@@ -1085,7 +1090,7 @@ def s_laundry(ox=LAU):
         for k in range(6):
             for j in range(3 + (k % 3)):
                 rb(c, f"LD_Lin{t}{k}{j}", (0.55, 0.42, 0.065), (x0 + 0.4 + k * 0.62, y0 + 0.55, 0.96 + j * 0.068),
-                   P["linen"] if (k + t) % 3 else P["boucle"], 0.02)
+                   P["linen"], 0.02)
         for k in range(4):
             box(c, f"LD_TLeg{t}{k}", (x0 + (k % 2) * 3.94, y0 + (k // 2) * 1.04, 0.0), (x0 + (k % 2) * 3.94 + 0.05, y0 + (k // 2) * 1.04 + 0.05, 0.88), P["steel"])
     for k in range(3):
@@ -1134,31 +1139,31 @@ SHOTS_FILM = [
     # key, secs, scene, light, camera keys [(t, loc, target)], extras
     ("H01", 11.0, "lobby", "arrival", [(0, (LX, -12.0, 1.65), (LX, 15.0, 2.2)), (0.5, (LX, -1.6, 1.65), (LX, 15.0, 2.2)), (1, (LX - 0.3, 7.6, 1.7), (LX - 0.3, 15.0, 2.1))], dict(lens=24.0, shift_y=0.06)),
     ("H03", 6.4, "guest", "room_eve", [(0, (GF + 1.2, 1.0, 1.6), (GF + 16.0, 1.0, 1.5)), (0.55, (RX0 + 1.6, 1.0, 1.6), (RX0 + 6.0, 1.7, 1.5)), (1, (RX0 + 2.35, 3.1, 1.6), (RX0 + 2.0, RY1, 1.4))], dict(lens=22.0)),
-    ("H04", 4.5, "guest", "room_eve", [(0, (RX0 + 1.9, 3.2, 1.55), (RX0 + 4.0, 4.0, 1.45)), (1, (RX0 + 2.15, 3.45, 1.5), (RX0 + 4.0, 4.05, 1.4))], dict(lens=26.0)),
-    ("H16b", 5.5, "spa", "spa", [(0, (SPA + 15.0, 6.0, 1.3), (SPA + 17.6, 9.6, 0.7)), (1, (SPA + 15.5, 6.6, 1.3), (SPA + 17.6, 9.6, 0.7))], dict(lens=28.0)),
-    ("H05", 5.0, "guest_today", "room", [(0, (RX0 + 2.4, -0.6, 2.3), (RX0 + 2.4, 8.0, 2.95)), (1, (RX0 + 1.4, -0.4, 2.3), (RX0 + 4.2, 8.0, 2.95))], dict(lens=20.0, shift_y=0.10)),
+    ("H04", 4.5, "guest", "room_eve", [(0, (RX0 + 1.3, 3.2, 1.5), (RX1 - 0.8, 3.7, 1.4)), (1, (RX0 + 1.6, 3.3, 1.5), (RX1 - 0.8, 3.75, 1.38))], dict(lens=24.0)),
+    ("H16b", 5.5, "spa", "spa", [(0, (SPA + 15.4, 7.3, 1.75), (SPA + 17.6, 9.6, 0.45)), (1, (SPA + 15.8, 7.7, 1.7), (SPA + 17.6, 9.6, 0.45))], dict(lens=26.0)),
+    ("H05", 5.0, "guest_today", "room", [(0, (RX0 + 2.4, -2.4, 2.85), (RX0 + 2.4, 8.0, 3.1)), (1, (RX0 + 1.2, -2.2, 2.85), (RX0 + 4.0, 8.0, 3.1))], dict(lens=20.0)),
     ("H05b", 2.2, "riser_today", "service", [(0, (RIS + 1.3, -2.6, 1.6), (RIS + 1.3, 1.6, 1.8)), (1, (RIS + 1.3, -2.6, 12.0), (RIS + 1.3, 1.6, 12.2))], dict(lens=24.0)),
-    ("H05c", 5.4, "roof_today", "dusk", [(0, (ROOF + 6.4, -9.5, 1.8), (ROOF + 6.4, 2.0, 3.0)), (1, (ROOF + 6.4, -9.0, 1.8), (ROOF + 6.4, 2.0, 3.4))], dict(lens=24.0, shift_y=0.12)),
+    ("H05c", 5.4, "roof_today", "dusk", [(0, (ROOF + 6.4, -7.2, 1.5), (ROOF + 6.4, 1.0, 3.2)), (1, (ROOF + 6.4, -6.7, 1.5), (ROOF + 6.4, 1.0, 3.5))], dict(lens=22.0, shift_y=0.16)),
     ("H06", 8.6, "boiler", "service", [(0, (900.0 + 1.0, 0.8, 1.6), (900.0 + 5.0, 5.0, 1.3)), (1, (900.0 + 2.0, 1.4, 1.55), (900.0 + 4.6, 5.0, 1.2))], dict(lens=24.0)),
     ("H07", 7.0, "studio", "studio", [(0, (STU - 1.2, -4.6, 1.0), (STU, 0.0, 0.75)), (1, (STU - 0.7, -3.4, 0.95), (STU, 0.0, 0.75))], dict(lens=40.0, rise=True, fan=True)),
-    ("H08", 9.0, "guest_avitor", "room", [(0, (RX0 + 2.4, -0.6, 2.3), (RX0 + 2.4, 8.0, 2.95)), (1, (RX0 + 2.4, 0.4, 2.2), (RX0 + 2.4, 8.0, 2.9))], dict(lens=20.0, shift_y=0.10)),
+    ("H08", 9.0, "guest_avitor", "room", [(0, (RX0 + 2.4, -2.6, 2.85), (RX0 + 2.4, 8.0, 3.1)), (1, (RX0 + 2.4, -1.6, 2.8), (RX0 + 2.4, 8.0, 3.05))], dict(lens=20.0)),
     ("H09", 10.0, "studio_open", "studio", [(0, (STU - 1.9, -2.9, 1.1), (STU, 0.0, 0.75)), (1, (STU + 0.9, -3.2, 1.05), (STU, 0.0, 0.75))], dict(lens=35.0)),
     ("H10", 7.6, "roof_avitor", "dusk", [(0, (ROOF + 6.6, -8.0, 1.75), (ROOF + 6.6, 1.0, 1.2)), (1, (ROOF + 6.6, -6.4, 1.65), (ROOF + 6.6, 1.0, 1.2))], dict(lens=26.0, fan=True)),
-    ("H11", 10.4, "guest_avitor", "room_eve", [(0, (RX0 + 4.4, 3.3, 1.9), (RX0 + 1.0, 7.0, 2.5)), (1, (RX0 + 4.2, 3.9, 1.9), (RX0 + 0.8, 7.2, 2.5))], dict(lens=22.0, shift_y=0.16)),
+    ("H11", 10.4, "guest_avitor", "room_eve", [(0, (RX1 - 0.45, RY1 - 1.0, 1.85), (RX0 + 1.2, 6.2, 2.45)), (1, (RX1 - 0.6, RY1 - 1.4, 1.85), (RX0 + 1.0, 6.4, 2.45))], dict(lens=20.0, shift_y=0.18)),
     ("H12", 6.0, "roof_avitor", "night", [(0, (ROOF + 3.0, -3.8, 1.6), (ROOF + 1.6, 0.2, 1.1)), (1, (ROOF + 3.4, -3.4, 1.6), (ROOF + 1.4, 0.2, 1.1))], dict(lens=26.0, fan=True)),
-    ("H13", 4.6, "guest", "room", [(0, (RX0 + 2.0, 3.0, 1.5), (RX0 + 4.0, 4.0, 1.4)), (1, (RX0 + 2.2, 3.3, 1.5), (RX0 + 4.0, 4.05, 1.35))], dict(lens=26.0)),
-    ("H14", 4.3, "kitchen", "kitchen", [(0, (KIT + 1.0, 2.4, 1.6), (KIT + 2.6, 5.6, 1.2)), (1, (KIT + 1.5, 3.0, 1.55), (KIT + 2.6, 5.6, 1.15))], dict(lens=26.0)),
-    ("H15", 6.5, "laundry", "laundry", [(0, (LAU + 1.0, 4.2, 1.6), (LAU + 9.0, 9.0, 1.1)), (1, (LAU + 8.0, 4.6, 1.6), (LAU + 16.0, 9.0, 1.1))], dict(lens=24.0)),
+    ("H13", 4.6, "guest", "room", [(0, (RX0 + 1.3, 3.2, 1.5), (RX1 - 0.8, 3.7, 1.4)), (1, (RX0 + 1.6, 3.3, 1.5), (RX1 - 0.8, 3.75, 1.38))], dict(lens=24.0)),
+    ("H14", 4.3, "kitchen", "kitchen", [(0, (KIT + 5.2, 1.0, 1.7), (KIT + 2.4, 5.6, 1.1)), (1, (KIT + 4.6, 1.4, 1.65), (KIT + 2.4, 5.6, 1.05))], dict(lens=22.0)),
+    ("H15", 6.5, "laundry", "laundry", [(0, (LAU + 1.2, 6.2, 1.6), (LAU + 12.0, 9.3, 1.05)), (1, (LAU + 6.5, 6.4, 1.6), (LAU + 16.0, 9.3, 1.05))], dict(lens=22.0)),
     ("H15b", 4.0, "laundry", "laundry", [(0, (LAU + 15.8, 1.2, 1.6), (LAU + 12.5, 5.6, 1.0)), (1, (LAU + 15.2, 1.6, 1.5), (LAU + 12.0, 5.6, 0.95))], dict(lens=28.0)),
     ("H16", 6.6, "spa", "spa", [(0, (SPA + 1.6, 1.0, 1.55), (SPA + 12.0, 9.0, 0.6)), (1, (SPA + 4.6, 1.4, 1.55), (SPA + 17.6, 9.6, 0.8))], dict(lens=22.0)),
-    ("H17", 10.8, "guest_winter", "winter", [(0, (RX1 - 0.4, 4.0, 1.6), (RX0 + 0.8, RY1 - 0.4, 1.9)), (1, (RX1 - 0.6, 4.6, 1.55), (RX0 + 0.8, RY1 - 0.2, 1.9))], dict(lens=22.0, shift_y=0.12)),
+    ("H17", 10.8, "guest_winter", "winter", [(0, (RX1 - 0.5, 5.0, 1.65), (RX0 + 0.8, RY1 - 0.4, 2.0)), (1, (RX1 - 0.7, 5.5, 1.6), (RX0 + 0.8, RY1 - 0.2, 2.0))], dict(lens=20.0, shift_y=0.14)),
     ("H18", 10.2, "roof_avitor", "day", [(0, (ROOF + 1.0, -3.6, 1.55), (ROOF + 5.0, 0.4, 1.1)), (1, (ROOF + 5.6, -3.6, 1.55), (ROOF + 9.6, 0.4, 1.1))], dict(lens=26.0, fan=True)),
     ("H19", 5.4, "roof_today", "day", [(0, (ROOF + 6.4, -9.5, 2.1), (ROOF + 6.4, 1.0, 1.9)), (1, (ROOF + 6.4, -8.9, 2.1), (ROOF + 6.4, 1.0, 1.9))], dict(lens=24.0)),
     ("H20", 9.0, "roof_avitor", "day", [(0, (ROOF + 6.4, -8.9, 2.1), (ROOF + 6.4, 1.0, 1.9)), (1, (ROOF + 6.4, -8.0, 2.0), (ROOF + 6.4, 1.0, 1.8))], dict(lens=24.0, fan=True)),
     ("H21", 9.8, "roof_avitor", "dusk", [(0, (ROOF + 9.0, -2.4, 1.45), (ROOF + 6.6, 0.2, 1.0)), (1, (ROOF + 8.6, -2.0, 1.4), (ROOF + 6.6, 0.2, 1.0))], dict(lens=30.0, fan=True, safe=True)),
     ("H23", 6.2, "studio_open", "studio", [(0, (STU + 1.6, -2.4, 1.3), (STU, 0.0, 0.8)), (1, (STU + 2.2, -1.6, 1.3), (STU, 0.0, 0.8))], dict(lens=35.0)),
     ("H24", 6.6, "roof_avitor", "dusk", [(0, (ROOF + 6.6, -4.5, 1.6), (ROOF + 6.6, 1.0, 1.4)), (1, (ROOF + 6.6, -16.0, 7.0), (ROOF + 6.6, 1.0, 0.8))], dict(lens=26.0, fan=True, level=False)),
-    ("H25", 6.6, "lobby", "lobby_eve", [(0, (LOB + 4.0, 11.5, 1.6), (LOB + 13.0, 0.0, 2.2)), (1, (LOB + 5.0, 10.8, 1.6), (LOB + 13.5, 0.0, 2.2))], dict(lens=24.0, shift_y=0.06)),
+    ("H25", 6.6, "lobby", "lobby_eve", [(0, (LOB + 7.6, 12.2, 1.6), (LOB + 12.0, 0.0, 2.2)), (1, (LOB + 8.4, 11.8, 1.6), (LOB + 12.5, 0.0, 2.2))], dict(lens=24.0, shift_y=0.06)),
     ("H26", 4.4, "studio", "studio", [(0, (STU - 0.4, -4.4, 0.95), (STU, 0.0, 0.75)), (1, (STU - 0.2, -4.0, 0.95), (STU, 0.0, 0.75))], dict(lens=40.0, fan=True)),
 ]
 BUILD = {"lobby": lambda: s_lobby(), "guest": lambda: s_guest(mode="day"), "guest_today": lambda: s_guest(mode="today"),
@@ -1249,7 +1254,9 @@ def render(key, f0, f1, out, res, spp, pick=None):
     cy = sc.cycles
     cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces = 6, 3, 3
     cy.transmission_bounces, cy.transparent_max_bounces, cy.volume_bounces = 8, 8, 1
-    cy.adaptive_threshold, cy.adaptive_min_samples = 0.03, 8
+    cy.adaptive_threshold, cy.adaptive_min_samples = 0.04, 8
+    cy.volume_step_rate = 4.0
+    cy.volume_max_steps = 256
     lookdev.setup_compositor(sc, vignette=0.16)
     os.makedirs(out, exist_ok=True)
     errs = mep.check(verbose=False)
