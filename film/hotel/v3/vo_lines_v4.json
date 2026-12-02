@@ -1,49 +1,181 @@
 {
  "note": "AVITOR for Hotels v4 voice (2 Dec, Dev: 'robotic... craft it with more punctuation, not plain full stops'). Lily, keynote recipe, a touch more style; every line written to be spoken: short beats, rule of three, questions, ellipses and dashes for breath. 'the standard HVAC system' (never VRF).",
- "settings": {"stability": 0.42, "similarity_boost": 0.75, "style": 0.28, "use_speaker_boost": true},
+ "settings": {
+  "stability": 0.42,
+  "similarity_boost": 0.75,
+  "style": 0.28,
+  "use_speaker_boost": true
+ },
  "lines": [
-  ["V01", "Every great hotel... runs on comfort. Every room. Every hour. All year round."],
-  ["V02", "Cool air — in the lobby, in every room, in the banquet hall, and the gym. Hot water — for every shower, the kitchen, and the laundry. And warmth... for the pool, the spa, and those cold winter nights."],
-  ["V03", "Today, that takes separate machines. The standard HVAC system pulls the heat out of every room... carries it up to the roof... and throws it into the air outside."],
-  ["V04", "Then, down in the basement, a boiler burns fuel — to make that very same heat, all over again. So... you pay twice."],
-  ["V05", "So today, we are introducing three things. A cooling system. A water heater. And an energy saver."],
-  ["V06", "A cooling system... a water heater... an energy saver. Are you getting it?"],
-  ["V07", "These are not three separate machines. This is one machine. And we call it... Avitor."],
-  ["V08", "Here's the difference. The standard HVAC system takes the heat out of your rooms — and throws it away, into the air outside. Avitor takes that very same heat... and heats your water with it."],
-  ["V09", "Chilled water runs to every room, picks up the heat, and carries it back to Avitor. Cooling, and heating — both at the same time. Effortlessly... because that is exactly what it was built for."],
-  ["V10", "And only water ever goes into your hotel. The gas stays sealed inside the machine, up on the roof. Never... above a guest's bed."],
-  ["V11", "A twenty-ton Avitor heats about two thousand litres of water — every hour. That's around thirty-five hot showers... every single hour."],
-  ["V12", "And all night, as it keeps your guests cool, Avitor banks that heat in the tanks. So when the morning rush comes... the hot water is already waiting."],
-  ["V13", "Cool air, down to sixteen degrees. Warm air, up to thirty. Hot water, up to fifty-five. And chilled water, at seven. Day and night... it switches by itself."],
-  ["V14", "In the kitchen, there's hot water for every wash. And in the laundry... every sheet, every towel, washed warm — all day long, on heat the hotel already made."],
-  ["V15", "In the gym? It stays cool... even at the busiest hour of the morning."],
-  ["V16", "And in the banquet hall — a full house, a long evening, a wedding in full swing... the air stays cool, all night long."],
-  ["V17", "And then... there's the spa."],
-  ["V18", "Warm floors, under bare feet. Hot water for every shower, and every treatment room. Warm towels, always ready. A calm, warm room... whatever the weather outside."],
-  ["V19", "And the pool. A standard system needs a separate heat pump, just for the pool. Avitor doesn't. The heat it takes from your rooms... warms your pool, and your hot tub."],
-  ["V20", "When winter comes, Avitor turns around — and warms your rooms, up to thirty degrees... and your floors, too."],
-  ["V21", "And it uses up to forty percent less power... than a separate AC and water heater."],
-  ["V22", "The standard HVAC system cools your air. That's it. Avitor also warms your air, heats your water, chills water... and even warms your floors, and your pool. In the same space."],
-  ["V23", "Several Avitors work side by side. If one ever needs attention, it goes into safe mode — the others keep running — and you get an alert, right on your phone."],
-  ["V24", "Built from standard, proven parts... so any trained technician can work on it."],
-  ["V25", "Seven models — from three, to twenty tons. Sized for your hotel, by our engineers."],
-  ["V26", "So. Cool rooms. Hot water. A warm pool, and a warm spa. And less power... One machine."],
-  ["V27", "Oh, and one more thing."],
-  ["V28", "Every Avitor comes with a three-year warranty on the outdoor unit."],
-  ["V29", "Weather changes. Avitor doesn't."]
+  [
+   "V01",
+   "Every great hotel... runs on comfort. Every room. Every hour. All year round."
+  ],
+  [
+   "V02",
+   "Cool air \u2014 in the lobby, in every room, in the banquet hall, and the gym. Hot water \u2014 for every shower, the kitchen, and the laundry. And warmth... for the pool, the spa, and those cold winter nights."
+  ],
+  [
+   "V03",
+   "Today, that takes separate machines. The standard HVAC system pulls the heat out of every room... carries it up to the roof... and throws it into the air outside."
+  ],
+  [
+   "V04",
+   "Then, down in the basement, a boiler burns fuel \u2014 to make that very same heat, all over again. So... you pay twice."
+  ],
+  [
+   "V05",
+   "So today, we are introducing three things. A cooling system. A water heater. And an energy saver."
+  ],
+  [
+   "V06",
+   "A cooling system... a water heater... an energy saver. Are you getting it?"
+  ],
+  [
+   "V07",
+   "These are not three separate machines. This is one machine. And we call it... Avitor."
+  ],
+  [
+   "V08",
+   "Here's the difference. The standard HVAC system takes the heat out of your rooms \u2014 and throws it away, into the air outside. Avitor takes that very same heat... and heats your water with it."
+  ],
+  [
+   "V09",
+   "Chilled water runs to every room, picks up the heat, and carries it back to Avitor. Cooling, and heating \u2014 both at the same time. Effortlessly... because that is exactly what it was built for."
+  ],
+  [
+   "V10",
+   "And only water ever goes into your hotel. The gas stays sealed inside the machine, up on the roof. Never... above a guest's bed."
+  ],
+  [
+   "V11",
+   "A twenty-ton Avitor heats about two thousand litres of water \u2014 every hour. That's around thirty-five hot showers... every single hour."
+  ],
+  [
+   "V12",
+   "And all night, as it keeps your guests cool, Avitor banks that heat in the tanks. So when the morning rush comes... the hot water is already waiting."
+  ],
+  [
+   "V13",
+   "Cool air, down to sixteen degrees. Warm air, up to thirty. Hot water, up to fifty-five. And chilled water, at seven. Day and night... it switches by itself."
+  ],
+  [
+   "V14",
+   "In the kitchen, there's hot water for every wash. And in the laundry... every sheet, every towel, washed warm \u2014 all day long, on heat the hotel already made."
+  ],
+  [
+   "V15",
+   "In the gym? It stays cool, and fresh... all day long."
+  ],
+  [
+   "V16",
+   "And in the banquet hall \u2014 a full house, a long evening, a wedding in full swing... the air stays cool, all night long."
+  ],
+  [
+   "V17",
+   "And then... there's the spa."
+  ],
+  [
+   "V18",
+   "Warm floors, under bare feet. Hot water for every shower, and every treatment room. Warm towels, always ready. A calm, warm room... whatever the weather outside."
+  ],
+  [
+   "V19",
+   "And the pool. A standard system needs a separate heat pump, just for the pool. Avitor doesn't. The heat it takes from your rooms... warms your pool, and your hot tub."
+  ],
+  [
+   "V20",
+   "When winter comes, Avitor turns around \u2014 and warms your rooms, up to thirty degrees... and your floors, too."
+  ],
+  [
+   "V21",
+   "And it uses up to forty percent less power... than a separate AC and water heater."
+  ],
+  [
+   "V22",
+   "The standard HVAC system cools your air. That's it. Avitor also warms your air, heats your water, chills water... and even warms your floors, and your pool. In the same space."
+  ],
+  [
+   "V23",
+   "Several Avitors work side by side. If one ever needs attention, it goes into safe mode \u2014 the others keep running \u2014 and you get an alert, right on your phone."
+  ],
+  [
+   "V24",
+   "Built from standard, proven parts... so any trained technician can work on it."
+  ],
+  [
+   "V25",
+   "Seven models \u2014 from three, to twenty tons. Sized for your hotel, by our engineers."
+  ],
+  [
+   "V26",
+   "So. Cool rooms. Hot water. A warm pool, and a warm spa. And less power... One machine."
+  ],
+  [
+   "V27",
+   "Oh, and one more thing."
+  ],
+  [
+   "V28",
+   "Every Avitor comes with a three-year warranty on the outdoor unit."
+  ],
+  [
+   "V29",
+   "Weather changes. Avitor doesn't."
+  ]
  ],
  "music": [
-  ["M_build", 46000, "Premium cinematic product-reveal music. Starts almost silent with a soft felt piano motif, slowly adds warm strings and a gentle pulse, builds tension, then blooms into a bright, confident reveal at the end. No vocals. Elegant, modern, hopeful."],
-  ["M_spa", 62000, "Calm luxury spa music. Soft ambient pads, gentle warm piano, slow and airy, a sense of warmth and water. No percussion, no vocals. Serene, premium hotel spa."],
-  ["M_end", 50000, "Uplifting modern corporate finale. Light percussion, warm piano chords and strings, confident and optimistic, building gently to a satisfying resolved ending. No vocals. Premium, not cheesy."]
+  [
+   "M_build",
+   46000,
+   "Premium cinematic product-reveal music. Starts almost silent with a soft felt piano motif, slowly adds warm strings and a gentle pulse, builds tension, then blooms into a bright, confident reveal at the end. No vocals. Elegant, modern, hopeful."
+  ],
+  [
+   "M_spa",
+   62000,
+   "Calm luxury spa music. Soft ambient pads, gentle warm piano, slow and airy, a sense of warmth and water. No percussion, no vocals. Serene, premium hotel spa."
+  ],
+  [
+   "M_end",
+   50000,
+   "Uplifting modern corporate finale. Light percussion, warm piano chords and strings, confident and optimistic, building gently to a satisfying resolved ending. No vocals. Premium, not cheesy."
+  ]
  ],
  "ambience": [
-  ["A_lobby", 20, "Quiet upscale hotel lobby room tone, soft air, very distant muffled city outside, no voices, no music"],
-  ["A_room", 20, "Quiet hotel room at night, very soft air conditioning airflow, calm room tone, no voices"],
-  ["A_shower", 10, "Rain shower water running steadily in a tiled bathroom"],
-  ["A_pool", 20, "Indoor swimming pool ambience, gentle water lapping, soft reverberant room, no voices"],
-  ["A_city", 20, "Rooftop ambience in a big city at dusk, distant traffic hum, light wind, no voices"],
-  ["A_laundry", 15, "Commercial laundry room ambience, washing machines drums tumbling softly in the background, no voices"],
-  ["A_hall", 20, "Elegant banquet hall ambience after guests left, soft reverberant room tone, distant faint clinking, no voices, no music"]
+  [
+   "A_lobby",
+   20,
+   "Quiet upscale hotel lobby room tone, soft air, very distant muffled city outside, no voices, no music"
+  ],
+  [
+   "A_room",
+   20,
+   "Quiet hotel room at night, very soft air conditioning airflow, calm room tone, no voices"
+  ],
+  [
+   "A_shower",
+   10,
+   "Rain shower water running steadily in a tiled bathroom"
+  ],
+  [
+   "A_pool",
+   20,
+   "Indoor swimming pool ambience, gentle water lapping, soft reverberant room, no voices"
+  ],
+  [
+   "A_city",
+   20,
+   "Rooftop ambience in a big city at dusk, distant traffic hum, light wind, no voices"
+  ],
+  [
+   "A_laundry",
+   15,
+   "Commercial laundry room ambience, washing machines drums tumbling softly in the background, no voices"
+  ],
+  [
+   "A_hall",
+   20,
+   "Elegant banquet hall ambience after guests left, soft reverberant room tone, distant faint clinking, no voices, no music"
+  ]
  ]
 }
