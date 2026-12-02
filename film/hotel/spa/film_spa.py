@@ -1124,8 +1124,9 @@ def s_thermal(ox=THR, xray=False):
         if kind == "sauna":
             for j in range(2):
                 box(c, f"TH_SaunaBench{j}", (x0 + 0.05, D - 0.9 - j * 0.5, 0.0), (x1 - 0.05, D - 0.4 - j * 0.5, 0.45 + (1 - j) * 0.45), cedar, 0.006)
-            sl = light(c, "TH_SaunaL", "AREA", ((x0 + x1) / 2, D - 1.2, H - 0.7), 60.0, 2400.0, size=2.0, size_y=1.2, target=((x0 + x1) / 2, D - 1.2, 0.0))
+            sl = light(c, "TH_SaunaL", "AREA", ((x0 + x1) / 2, D - 1.1, H - 0.7), 28.0, 2500.0, size=2.0, size_y=0.8, target=((x0 + x1) / 2, D - 1.1, 0.0))
             sl.visible_transmission = False     # no bare light panel seen through the sauna glass
+            sl.data.spread = math.radians(40.0)  # keep the amber inside the sauna, not across the white floor outside
         else:
             box(c, "TH_SteamBench", (x0 + 0.05, D - 0.9, 0.0), (x1 - 0.05, D - 0.4, 0.45), P["marble"], 0.006)
             steam(c, "TH_SteamIn", ((x0 + x1) / 2, D - 1.15, 1.3), (x1 - x0 - 0.2, 1.5, 2.4), density=0.6)
