@@ -1,0 +1,40 @@
+✓ Initialized. View run at 
+https://modal.com/apps/forbiddenelon/main/ap-Yj6ln9yNiUYKYg2MHuehG6
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/tools/modal_hotel
+│   _film.py
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/antigravity_method/ies
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/antigravity_method/lib
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/antigravity_method/art
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/lib
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/keynote_v2
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/hotel
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/tools
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/assets/library
+├── ✓ Uploaded /tmp/avitor_new_method_cache
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/assets/standard
+└── ✓ Created Function chunk.
+6 chunks, 540 frames
+H30 271-360: rc=0 n=90 188.8s (2.10s/frame incl. build) | 00:08.891  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+H30: frames 540, device OPTIX, mep problems 0 [] MISSING []
+H30 361-450: rc=0 n=90 190.1s (2.11s/frame incl. build) | 00:08.777  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+H30: frames 540, device OPTIX, mep problems 0 [] MISSING []
+H30 1-90: rc=0 n=90 192.5s (2.14s/frame incl. build) | 00:08.263  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+H30: frames 540, device OPTIX, mep problems 0 [] MISSING []
+H30 451-540: rc=0 n=90 192.4s (2.14s/frame incl. build) | 00:08.770  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+H30: frames 540, device OPTIX, mep problems 0 [] MISSING []
+H30 91-180: rc=0 n=90 196.3s (2.18s/frame incl. build) | 00:08.831  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+H30: frames 540, device OPTIX, mep problems 0 [] MISSING []
+H30 181-270: rc=0 n=90 210.1s (2.33s/frame incl. build) | 00:10.605  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+H30: frames 540, device OPTIX, mep problems 0 [] MISSING []
+DONE 256s wall, 0.33 GPU-h (~$0.63 at L40S list price)
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/forbiddenelon/main/ap-Yj6ln9yNiUYKYg2MHuehG6
