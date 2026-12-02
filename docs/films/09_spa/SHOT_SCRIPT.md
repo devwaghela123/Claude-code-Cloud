@@ -138,3 +138,14 @@ Columns: start (s), voice line, picture, panel or title.
   on the two accounts' December free credit (2 Dec, 19:45 UTC: projetx US$3.83 left, forbiddenelon US$14.40 left): projetx takes the studio,
   line-up and K22 (about US$2.00), forbiddenelon the rest (about US$10.60).
   About 25 min wall time (Dev's budget: up to 2 h of render time). K24 line-up keeps Dev's rule-7b override (hotel v4, 2 Dec).
+
+**Final render and cut (spa_f1 + spa_f1b, 2–3 Dec)**
+- 28 shots, 11,388 frames at 1080p60, 16 spp, 480-frame chunks (Dev OK'd 16 spp with a 2 h budget). forbiddenelon 4.78 GPU-h,
+  projetx 0.35 GPU-h; 37 min wall. Real spend from Modal billing: forbiddenelon US$10.23, projetx US$0.76, total US$10.99,
+  all within the December free credit (left: forbiddenelon US$4.17, projetx US$3.07). Slowest chunk 1,301 s (limit 1,800 s).
+- Cut: 3:27.7, −16.0 LUFS, true peak −1.4 dBTP. 100-frame review: all panel figures match the 3–12 TR reference; asterisks on
+  "up to 40%" and the warranty; the range shows 3–20 TR.
+- FIX (review): two captions ran over the AVITOR logo (K09b at 54.6 s, the safe-mode line at 174 s). The first is split into
+  two short lines; the second sits top-left.
+- Delivered: `deliver/spa_master/` (master in two parts) and `film/out/AVITOR_for_Spas_1080p60_web.mp4`.
+
