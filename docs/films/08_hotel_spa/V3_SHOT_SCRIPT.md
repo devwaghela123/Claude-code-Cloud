@@ -75,3 +75,34 @@
   - Furnished rooms: bed, slats, nightstands, TV wall, desk, armchair, tray, luggage, art, drapes.
   - No people (TASTE), and no black tank.
 - **Make-ability:** 11,616 frames on L40S at 1080p, 24 spp, about $9 list price on projetx's December credit ($0 real). Screenshots, then a 30 s test at 720p30, both before the full run.
+
+## Delivered (2 Dec, morning)
+
+**Film:** `film/out/AVITOR_for_Hotels_v3_1080p60.mp4`
+- 3:20.6, 1920 × 1080, native 60 fps (11,616 rendered frames plus the end card), Lily, −16 LUFS.
+- The full-quality master is sent in chat; the copy in the repo is the web version.
+
+**Review:**
+1. Screenshots of every shot (1080p, Modal).
+2. A 30 s test at 720p30, cut with the voice and reviewed at one frame a second. Fixed: x-ray reading, steam density, hot tub, bath light.
+3. The full render, then 84 in / mid / out stills plus 100 frames from the cut.
+4. Re-rendered after that review: H04, H05, H05c, H11, H13, H14, H19, H25. Titles enlarged.
+
+**Spend:** list price, all on December free credit (estimated $0 real money).
+
+| Batch | Account | List price |
+|---|---|---|
+| Screenshots | projetx | $0.83 |
+| 30 s test | projetx | $1.46 |
+| Half A | forbiddenelon | $6.04 |
+| Half B | projetx | $5.07 |
+| Fix batch C | projetx | $1.21 |
+| Fix batch D | projetx | $3.09 |
+| **Total** | | **≈ $17.70** |
+
+By account: projetx ≈ $11.66, forbiddenelon ≈ $6.04.
+
+**Still open for Jivo** (unchanged):
+- Legionella: hot water is "banked" overnight at AVITOR's 55 °C ceiling, against hotels' 60 °C or more.
+- Pool heating at hotel scale.
+- The ElevenLabs commercial licence.
