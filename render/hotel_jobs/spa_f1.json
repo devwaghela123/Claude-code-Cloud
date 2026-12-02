@@ -1,0 +1,1 @@
+{"name": "spa_f1", "shots": "K01,K02,K03,K04,K05,K06,K07,K06b,K11,K12,K12b,K13a,K13b,K14,K15,K16,K17a,K17b,K18,K19,K20,K21,K23,K26", "fps": 60, "res": 1920, "spp": 16, "chunk": 480, "account": "forbidden", "maxc": 12, "script": "film/hotel/spa/film_spa.py"}
