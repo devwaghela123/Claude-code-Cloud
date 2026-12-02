@@ -27,6 +27,11 @@
 - Pipes must be exact: every pipe starts and ends on a real port, is supported at least every 1.5 m, never crosses or
   floats, drains fall. Build pipework only through `film/lib/mep.py`; its check must pass before anything renders.
 
+## Interiors (Dev, 2 Dec)
+- No tan or beige walls ("backrooms"). Use white stone or satin, oak and charcoal; always furnish the room, never one block
+  in the middle. Light follows QUALITY_STANDARD 5b: daylight through glass with portals against warm practicals.
+- An x-ray of a heated or cooled floor is a scan band sweeping a solid floor (red for heating, blue for cooling), never a glowing block.
+
 ## Product facts (Dev, 12 Nov)
 - Warranty: **"3-year warranty on the outdoor unit."** We do NOT give a comprehensive warranty: never write or say "comprehensive".
   On screen it always carries an asterisk: "3-year warranty on the outdoor unit*" with "*Terms and conditions apply." (Dev, 13 Nov)
