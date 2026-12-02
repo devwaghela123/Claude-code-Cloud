@@ -1344,7 +1344,7 @@ def s_showers(ox=SHW):
     for k in range(6):
         box(c, f"SH_Locker{k}", (ox + W - 0.6, 0.6 + k * 0.75, 0.0), (ox + W - 0.02, 1.33 + k * 0.75, 2.2), P["oak"], 0.004)
         box(c, f"SH_LockerPull{k}", (ox + W - 0.62, 1.2 + k * 0.75, 1.0), (ox + W - 0.6, 1.24 + k * 0.75, 1.3), P["brass"])
-    light(c, "SH_LockL", "AREA", (ox + W - 0.85, 2.85, H - 0.2), 110.0, 2700.0, size=0.08, size_y=4.4, target=(ox + W - 0.3, 2.85, 1.0))
+    light(c, "SH_LockL", "AREA", (ox + W - 0.5, 2.85, H - 0.35), 38.0, 2900.0, size=0.06, size_y=4.4, target=(ox + W - 0.1, 2.85, 0.6))
     prop(c, "wicker_basket_02", "SH_Basket", (ox + 7.6, 2.8, 0.0), 0.0, 0.9)
     prop(c, "potted_plant_02", "SH_PlantA", (ox + 1.45, 2.82, 0.0), 0.4, 1.3)            # green under the skylight at the bench ends
     prop(c, "potted_plant_02", "SH_PlantB", (ox + 7.0, 2.85, 0.0), 2.1, 1.2)
