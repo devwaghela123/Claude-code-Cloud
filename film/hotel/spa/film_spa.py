@@ -1572,7 +1572,7 @@ LIGHT = {   # world: hdri, strength, rotation, tint; sun; exposure. Shaped light
                      sun=dict(elev=18.0, az=320.0, energy=4.5, temp=5200.0)),
     "lounge_dusk": dict(hdri="evening_road_01_puresky", ws=0.40, wr=300.0, tint=(0.80, 0.88, 1.10), exposure=0.55, wb=4300.0,
                      sun=dict(elev=3.0, az=300.0, energy=0.8, temp=3000.0)),
-    "thermal":  dict(hdri="kloofendal_48d_partly_cloudy_puresky", ws=0.85, wr=140.0, tint=(0.97, 0.99, 1.03), exposure=0.35, wb=5200.0,
+    "thermal":  dict(hdri="kloofendal_48d_partly_cloudy_puresky", ws=0.85, wr=140.0, tint=(0.97, 0.99, 1.03), exposure=0.35, wb=4800.0,
                      sun=dict(elev=16.0, az=350.0, energy=4.2, temp=5300.0)),
     "ayur":     dict(hdri="kloofendal_48d_partly_cloudy_puresky", ws=1.0, wr=200.0, tint=(0.98, 0.99, 1.02), exposure=0.8, wb=5000.0,
                      sun=dict(elev=22.0, az=95.0, energy=4.5, temp=5200.0)),
