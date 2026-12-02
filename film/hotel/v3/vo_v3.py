@@ -27,8 +27,9 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 OUT = sys.argv[1]
 KEY = os.environ["XI_KEY"]
 LILY = "pFZP5JQG7iQjIQuC4Bku"
-SETTINGS = {"stability": 0.5, "similarity_boost": 0.75, "style": 0.15, "use_speaker_boost": True}
-LINES = json.load(open(os.path.join(HERE, "vo_lines.json")))["lines"]
+_LF = json.load(open(os.path.join(HERE, os.environ.get("LINES_FILE", "vo_lines.json"))))
+SETTINGS = _LF.get("settings") or {"stability": 0.5, "similarity_boost": 0.75, "style": 0.15, "use_speaker_boost": True}
+LINES = _LF["lines"]
 SEEDS = (101, 202, 303)
 os.makedirs(os.path.join(OUT, "takes"), exist_ok=True)
 

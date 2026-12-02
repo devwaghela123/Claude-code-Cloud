@@ -33,7 +33,12 @@ jobs:
           export ONLY=$(python -c "import json;print(json.load(open('render/hotel_v3/vo_job.json')).get('only',''))")
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg >/dev/null)
           pip install -q numpy
-          python film/hotel/v3/vo_v3.py render/hotel_v3/vo 2>&1 | tee render/hotel_v3/vo_run.log
+          OUTD=$(python -c "import json;print(json.load(open('render/hotel_v3/vo_job.json')).get('out','render/hotel_v3/vo'))")
+          export LINES_FILE=$(python -c "import json;print(json.load(open('render/hotel_v3/vo_job.json')).get('lines','vo_lines.json'))")
+          python film/hotel/v3/vo_v3.py $OUTD 2>&1 | tee render/hotel_v3/vo_run.log
+          if python -c "import json,sys;sys.exit(0 if json.load(open('render/hotel_v3/vo_job.json')).get('extras') else 1)"; then
+            python film/hotel/v3/extras_v4.py render/hotel_v3/extras 2>&1 | tee render/hotel_v3/extras_run.log
+          fi
       - name: Push
         if: always()
         run: |
