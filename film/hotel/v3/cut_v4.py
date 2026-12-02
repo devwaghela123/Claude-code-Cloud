@@ -465,6 +465,13 @@ def soundtrack():
             labs.append(f"[v{k}]")
             k += 1
     fc.append(f"{''.join(labs)}amix=inputs={len(labs)}:normalize=0:duration=longest,atrim=0:{TOTAL:.3f}[vo]")
+    gains = {}                                            # level-match the ambience files (mean -> -24 dB) before the bed gain
+    for f in os.listdir(EX):
+        if f.startswith("A_") and f.endswith(".wav"):
+            r = subprocess.run(["ffmpeg", "-v", "info", "-i", os.path.join(EX, f), "-af", "volumedetect", "-f", "null", "-"],
+                               capture_output=True, text=True).stderr
+            m_ = re.search(r"mean_volume: (-?[0-9.]+) dB", r)
+            gains[f[:-4]] = (-24.0 - float(m_.group(1))) if m_ else 0.0
     amb = []                                              # ambience, per segment, quiet
     for bi, b in enumerate(B):
         a = b.get("amb")
@@ -479,7 +486,7 @@ def soundtrack():
                 ins += ["-stream_loop", "-1", "-i", p]
                 ms = int(max(0, t - 0.25) * 1000)
                 fc.append(f"[{k}:a]atrim=0:{du + 0.5:.3f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
-                          f"afade=t=in:d=0.25,afade=t=out:st={du + 0.25:.3f}:d=0.25,volume=-20dB,adelay={ms}|{ms},apad[a{k}]")
+                          f"afade=t=in:d=0.25,afade=t=out:st={du + 0.25:.3f}:d=0.25,volume={gains.get(name, 0.0) - 14.0:.1f}dB,adelay={ms}|{ms},apad[a{k}]")
                 amb.append(f"[a{k}]")
                 k += 1
             t += du
