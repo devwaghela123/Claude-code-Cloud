@@ -1,4 +1,82 @@
 keynote references: [(43.89, 0.68), (47.62, 0.44), (65.53, 0.34), (107.42, 0.28), (152.61, 0.28), (173.47, 0.42), (183.15, 0.28)]
-L11 seed 101 score 0.0 []
-CHOSEN L11 seed 101 10.937 s
-TOTAL speech 145.2 s
+V01 seed 101 score 0.0 []
+CHOSEN V01 seed 101 6.79 s
+V02 seed 101 score 0.0 []
+CHOSEN V02 seed 101 15.008 s
+V03 seed 101 score 0.0 []
+CHOSEN V03 seed 101 10.303 s
+V04 seed 101 score 0.0 []
+CHOSEN V04 seed 101 9.445 s
+V05 seed 101 score 0.0 []
+CHOSEN V05 seed 101 7.558 s
+V06 seed 101 score 0.0 []
+CHOSEN V06 seed 101 5.793 s
+V07 seed 101 score 17.385 [{'dur': 0.673, 'dtw': np.float64(17.39), 'final': True, 'wav': 'V07_s101_w0.wav'}]
+V07 seed 202 score 17.02 [{'dur': 0.604, 'dtw': np.float64(17.02), 'final': True, 'wav': 'V07_s202_w0.wav'}]
+V07 seed 303 score 17.265 [{'dur': 0.581, 'dtw': np.float64(17.26), 'final': True, 'wav': 'V07_s303_w0.wav'}]
+CHOSEN V07 seed 202 6.617 s
+V08 seed 101 score 21.83 [{'dur': 0.662, 'dtw': np.float64(13.75), 'final': False, 'wav': 'V08_s101_w0.wav'}]
+V08 seed 202 score 20.865 [{'dur': 0.592, 'dtw': np.float64(15.58), 'final': False, 'wav': 'V08_s202_w0.wav'}]
+V08 seed 303 score 25.964 [{'dur': 0.661, 'dtw': np.float64(17.92), 'final': False, 'wav': 'V08_s303_w0.wav'}]
+CHOSEN V08 seed 202 13.637 s
+V09 seed 101 score 20.776 [{'dur': 0.568, 'dtw': np.float64(16.46), 'final': False, 'wav': 'V09_s101_w0.wav'}]
+V09 seed 202 score 20.771 [{'dur': 0.569, 'dtw': np.float64(16.41), 'final': False, 'wav': 'V09_s202_w0.wav'}]
+V09 seed 303 score 19.542 [{'dur': 0.545, 'dtw': np.float64(16.14), 'final': False, 'wav': 'V09_s303_w0.wav'}]
+CHOSEN V09 seed 303 13.917 s
+V10 seed 101 score 0.0 []
+CHOSEN V10 seed 101 9.093 s
+V11 seed 101 score 20.923 [{'dur': 0.569, 'dtw': np.float64(16.56), 'final': False, 'wav': 'V11_s101_w0.wav'}]
+V11 seed 202 score 17.297 [{'dur': 0.511, 'dtw': np.float64(15.26), 'final': False, 'wav': 'V11_s202_w0.wav'}]
+V11 seed 303 score 18.269 [{'dur': 0.534, 'dtw': np.float64(15.31), 'final': False, 'wav': 'V11_s303_w0.wav'}]
+CHOSEN V11 seed 202 10.073 s
+V12 seed 101 score 22.105 [{'dur': 0.627, 'dtw': np.float64(15.42), 'final': False, 'wav': 'V12_s101_w0.wav'}]
+V12 seed 202 score 17.611 [{'dur': 0.545, 'dtw': np.float64(14.21), 'final': False, 'wav': 'V12_s202_w0.wav'}]
+V12 seed 303 score 17.692 [{'dur': 0.546, 'dtw': np.float64(14.25), 'final': False, 'wav': 'V12_s303_w0.wav'}]
+CHOSEN V12 seed 202 10.366 s
+V13 seed 101 score 0.0 []
+CHOSEN V13 seed 101 12.471 s
+V14 seed 101 score 0.0 []
+CHOSEN V14 seed 101 11.903 s
+V15 seed 101 score 0.0 []
+CHOSEN V15 seed 101 5.134 s
+V16 seed 101 score 0.0 []
+CHOSEN V16 seed 101 7.443 s
+V17 seed 101 score 0.0 []
+CHOSEN V17 seed 101 1.637 s
+V18 seed 101 score 0.0 []
+CHOSEN V18 seed 101 10.32 s
+V19 seed 101 score 14.973 [{'dur': 0.465, 'dtw': np.float64(14.77), 'final': False, 'wav': 'V19_s101_w0.wav'}]
+V19 seed 202 score 16.064 [{'dur': 0.499, 'dtw': np.float64(14.5), 'final': False, 'wav': 'V19_s202_w0.wav'}]
+V19 seed 303 score 13.967 [{'dur': 0.453, 'dtw': np.float64(13.97), 'final': False, 'wav': 'V19_s303_w0.wav'}]
+CHOSEN V19 seed 303 11.685 s
+V20 seed 101 score 18.958 [{'dur': 0.557, 'dtw': np.float64(15.08), 'final': False, 'wav': 'V20_s101_w0.wav'}]
+V20 seed 202 score 15.789 [{'dur': 0.43, 'dtw': np.float64(15.79), 'final': False, 'wav': 'V20_s202_w0.wav'}]
+V20 seed 303 score 14.687 [{'dur': 0.452, 'dtw': np.float64(14.69), 'final': False, 'wav': 'V20_s303_w0.wav'}]
+CHOSEN V20 seed 303 7.574 s
+V21 seed 101 score 0.0 []
+CHOSEN V21 seed 101 4.593 s
+V22 seed 101 score 20.842 [{'dur': 0.592, 'dtw': np.float64(15.56), 'final': False, 'wav': 'V22_s101_w0.wav'}]
+V22 seed 202 score 18.23 [{'dur': 0.546, 'dtw': np.float64(14.79), 'final': False, 'wav': 'V22_s202_w0.wav'}]
+V22 seed 303 score 15.334 [{'dur': 0.441, 'dtw': np.float64(15.33), 'final': False, 'wav': 'V22_s303_w0.wav'}]
+CHOSEN V22 seed 303 12.249 s
+V23 seed 101 score 13.756 [{'dur': 0.464, 'dtw': np.float64(13.6), 'final': False, 'wav': 'V23_s101_w0.wav'}]
+V23 seed 202 score 15.415 [{'dur': 0.337, 'dtw': np.float64(15.42), 'final': False, 'wav': 'V23_s202_w0.wav'}]
+V23 seed 303 score 14.807 [{'dur': 0.372, 'dtw': np.float64(14.81), 'final': False, 'wav': 'V23_s303_w0.wav'}]
+CHOSEN V23 seed 101 11.277 s
+V24 seed 101 score 0.0 []
+CHOSEN V24 seed 101 4.641 s
+V25 seed 101 score 0.0 []
+CHOSEN V25 seed 101 6.316 s
+V26 seed 101 score 0.0 []
+CHOSEN V26 seed 101 8.668 s
+V27 seed 101 score 0.0 []
+CHOSEN V27 seed 101 1.177 s
+V28 seed 101 score 14.251 [{'dur': 0.476, 'dtw': np.float64(13.61), 'final': False, 'wav': 'V28_s101_w0.wav'}]
+V28 seed 202 score 14.035 [{'dur': 0.453, 'dtw': np.float64(14.03), 'final': False, 'wav': 'V28_s202_w0.wav'}]
+V28 seed 303 score 14.827 [{'dur': 0.499, 'dtw': np.float64(13.27), 'final': False, 'wav': 'V28_s303_w0.wav'}]
+CHOSEN V28 seed 202 3.885 s
+V29 seed 101 score 12.818 [{'dur': 0.418, 'dtw': np.float64(12.82), 'final': False, 'wav': 'V29_s101_w0.wav'}]
+V29 seed 202 score 12.219 [{'dur': 0.418, 'dtw': np.float64(12.22), 'final': False, 'wav': 'V29_s202_w0.wav'}]
+V29 seed 303 score 19.379 [{'dur': 0.569, 'dtw': np.float64(15.02), 'final': False, 'wav': 'V29_s303_w0.wav'}]
+CHOSEN V29 seed 202 1.835 s
+TOTAL speech 241.4 s
