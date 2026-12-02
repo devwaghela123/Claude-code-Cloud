@@ -1,0 +1,49 @@
+✓ Initialized. View run at 
+https://modal.com/apps/forbiddenelon/main/ap-jxPRparBk333P1Ip8vl9mO
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/tools/modal_hotel
+│   _film.py
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/antigravity_method/lib
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/antigravity_method/art
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/antigravity_method/ies
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/lib
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/keynote_v2
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/hotel
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/tools
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/assets/library
+├── ✓ Uploaded /tmp/avitor_new_method_cache
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/assets/standard
+└── ✓ Created Function chunk.
+9 chunks, 942 frames
+K11 121-240: rc=0 n=120 122.1s (1.02s/frame incl. build) | 00:08.972  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+fans: 1
+K11: frames 330, device OPTIX, mep problems 0 [] MISSING []
+K11 1-120: rc=0 n=120 151.9s (1.27s/frame incl. build) | 00:07.173  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+fans: 1
+K11: frames 330, device OPTIX, mep problems 0 [] MISSING []
+K11 241-330: rc=0 n=90 150.8s (1.68s/frame incl. build) | 00:07.604  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+fans: 1
+K11: frames 330, device OPTIX, mep problems 0 [] MISSING []
+K13b 121-183: rc=0 n=63 151.8s (2.41s/frame incl. build) | 00:03.428  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K13b: frames 183, device OPTIX, mep problems 0 [] MISSING []
+K13a 1-120: rc=0 n=120 179.9s (1.50s/frame incl. build) | 00:04.091  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K13a: frames 219, device OPTIX, mep problems 0 [] MISSING []
+K13a 121-219: rc=0 n=99 181.0s (1.83s/frame incl. build) | 00:03.551  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K13a: frames 219, device OPTIX, mep problems 0 [] MISSING []
+K13b 1-120: rc=0 n=120 186.2s (1.55s/frame incl. build) | 00:04.197  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K13b: frames 183, device OPTIX, mep problems 0 [] MISSING []
+K12 1-102: rc=0 n=102 216.7s (2.12s/frame incl. build) | 00:06.208  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K12: frames 102, device OPTIX, mep problems 0 [] MISSING []
+K12b 1-108: rc=0 n=108 224.2s (2.08s/frame incl. build) | 00:06.209  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K12b: frames 108, device OPTIX, mep problems 0 [] MISSING []
+DONE 272s wall, 0.43 GPU-h (~$0.85 at L40S list price)
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/forbiddenelon/main/ap-jxPRparBk333P1Ip8vl9mO
