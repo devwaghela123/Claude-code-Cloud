@@ -122,9 +122,13 @@ Columns: start (s), voice line, picture, panel or title.
 - FIX: K13b showed no water. Now 48 aerated (silvery) streams with moving swells, shot closer (35 mm, 1.9 m).
 - FIX: K05 clipped (1.8 %): a bare sauna light panel showed through the glass (now hidden) and the sun glared off polished marble by the
   pools. Pool surrounds are honed marble now (slip-safe, as real spas use), K05 −0.55 EV (low sun ahead of the lens).
-- FIX: K16 too grey (colourfulness 11): the shared teal fabric's sheen turned white at a grazing angle; loungers get a matte teal mat.
+- FIX: K16 too grey (colourfulness 11): the shared teal fabric's sheen turned white at a grazing angle; loungers get a matte teal mat
+  and a fluted oak wall with a soft 2,700 K grazing light (a 160 W light lifted the blacks and tinted the floor; 45 W). Now 43.8, pass.
 - FIX: the shower room too grey (K13a 18.5, K13b 7.2): a backlit honey-onyx niche and a 2,700 K downlight in every bay (5b warm practicals
-  against the cool skylight), white point 5,400 K, K13b +0.5 EV.
+  against the cool skylight), white point 5,400 K, K13b +0.5 EV; two plants under the skylight and a soft wash on the oak lockers
+  (110 W turned the ceiling tan; 38 W). K13a 34.7, K13b 22.8 (deliberately calm), pass.
+- FIX: K12 had too few shadows (11.5 % against 12 %): −0.15 EV.
+- FIX: K05 still clipped after −0.55 EV: the polished pool coping caught the low sun. Coping honed too; 0.69 %, pass.
 - Measured: the spa frames render at about 0.6 s at 720p16 once warm. Most of the test's GPU time was per-chunk start and build (about 110 s), so the final uses 360-frame chunks.
 
 **Make-ability**

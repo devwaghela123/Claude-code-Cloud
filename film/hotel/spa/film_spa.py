@@ -1612,7 +1612,7 @@ SHOTS_FILM = [
     ("K09b", 8.5, "studio", "studio", [(0, (STU + 2.5, -3.1, 1.35), (STU - 0.5, 0.0, 0.5)), (1, (STU + 1.7, -3.5, 1.2), (STU - 0.6, 0.0, 0.5))], dict(lens=35.0, fan=True)),
     ("K11", 11.0, "plant", "dusk", [(0, (PLT + 5.5, -9.0, 4.4), (PLT + 5.5, 0.4, 1.0)), (1, (PLT + 5.5, -6.9, 1.9), (PLT + 5.5, 0.4, 1.1))], dict(lens=26.0, fan=True, level=False)),
     # --- the spa, room by room
-    ("K12", 3.4, "welcome", "lounge", [(0, (WEL + 0.9, 0.9, 1.6), (WEL + 8.0, 7.0, 1.3)), (1, (WEL + 1.6, 1.1, 1.6), (WEL + 8.4, 7.0, 1.3))], dict(lens=24.0, shift_y=0.04)),
+    ("K12", 3.4, "welcome", "lounge", [(0, (WEL + 0.9, 0.9, 1.6), (WEL + 8.0, 7.0, 1.3)), (1, (WEL + 1.6, 1.1, 1.6), (WEL + 8.4, 7.0, 1.3))], dict(lens=24.0, shift_y=0.04, ev=-0.15)),
     ("K12b", 3.6, "welcome", "lounge", [(0, (FX + 1.5, FY - 2.3, 1.15), (FX - 0.2, FY + 0.5, 0.45)), (1, (FX + 1.3, FY - 2.0, 1.1), (FX - 0.2, FY + 0.5, 0.45))], dict(lens=32.0, level=False)),
     ("K13a", 7.3, "showers", "showers", [(0, (SHW + 0.6, 0.9, 1.6), (SHW + 6.0, 5.6, 1.3)), (1, (SHW + 2.0, 1.0, 1.6), (SHW + 7.2, 5.6, 1.3))], dict(lens=24.0, shift_y=0.04)),
     ("K13b", 6.1, "showers", "showers", [(0, (SHW + 4.32, 4.02, 1.5), (SHW + 5.35, 5.65, 1.72)), (1, (SHW + 4.42, 4.16, 1.52), (SHW + 5.35, 5.65, 1.74))], dict(lens=35.0, level=False, ev=0.5)),
