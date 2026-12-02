@@ -55,8 +55,8 @@ TITLES = [
     (42.0, 3.4, ["A boiler burns fuel to make heat again"], "low"),
     (45.6, 2.8, ["You pay twice."], "mid"),
     (58.2, 4.6, ["Chilled water to every room", "It carries the room's heat back"], "low"),
-    (66.0, 3.8, ["A sealed circuit lifts that heat"], "low"),
-    (70.2, 3.6, ["Rooms: colder water back", "Tanks: hotter"], "low"),
+    (66.0, 3.8, ["A sealed circuit lifts that heat"], "up"),
+    (70.2, 3.6, ["Rooms: colder water back", "Tanks: hotter"], "up"),
     (76.0, 4.6, ["Cooling + hot water, at the same time"], "low"),
     (86.2, 5.0, ["Only water inside the hotel", "The gas stays sealed on the roof"], "low"),
     (94.2, 3.8, ["Night: heat banked in the tanks"], "low"),
@@ -74,7 +74,7 @@ TITLES = [
     (151.4, 6.0, ["AVITOR: cools your air · heats your water", "warms your pool and floors"], "low"),
     (157.6, 2.2, ["Same space."], "mid"),
     (163.6, 5.6, ["Safe mode · the others keep running", "An alert on your phone"], "low"),
-    (171.0, 4.6, ["Standard, proven parts"], "low"),
+    (171.0, 4.6, ["Standard, proven parts"], "up"),
     (176.2, 4.6, ["Seven models · 3 to 20 TR · side by side"], "low"),
     (184.6, 3.6, ["3-year warranty on the outdoor unit*"], "mid"),
     (184.6, 3.6, ["*Terms and conditions apply."], "foot"),
@@ -97,17 +97,19 @@ def title_png(i, lines, style):
     if style == "mid":
         f = ImageFont.truetype(FONT_B, int(64 * s))
     elif style == "foot":
-        f = ImageFont.truetype(FONT, int(19 * s))
+        f = ImageFont.truetype(FONT, int(22 * s))
     else:
-        f = ImageFont.truetype(FONT, int(40 * s))
+        f = ImageFont.truetype(FONT, int(50 * s))
     d = ImageDraw.Draw(im)
     lh = int(f.size * 1.3)
     if style == "mid":
         y = (HGT - lh * len(lines)) // 2
     elif style == "foot":
-        y = HGT - int(46 * s)
+        y = HGT - int(50 * s)
+    elif style == "up":
+        y = int(110 * s)
     else:
-        y = HGT - int(110 * s) - lh * (len(lines) - 1)
+        y = HGT - int(120 * s) - lh * (len(lines) - 1)
     pos = []
     for k, ln in enumerate(lines):
         w = d.textlength(ln, font=f)
@@ -115,13 +117,20 @@ def title_png(i, lines, style):
         pos.append((x, y + k * lh, ln))
     sha = Image.new("RGBA", im.size, (0, 0, 0, 0))
     ds = ImageDraw.Draw(sha)
+    if style in ("low", "up"):                     # a soft dark falloff behind the words (no box): readable on bright walls
+        x1 = max(d.textlength(ln, font=f) for ln in lines) + int(96 * s)
+        y0 = pos[0][1] - int(40 * s)
+        y1 = pos[-1][1] + lh + int(30 * s)
+        ds.ellipse([-int(240 * s), y0 - int(60 * s), x1 + int(160 * s), y1 + int(60 * s)], fill=(0, 0, 0, 120))
+        sha = sha.filter(ImageFilter.GaussianBlur(int(60 * s)))
+        ds = ImageDraw.Draw(sha)
     for x, yy, ln in pos:
-        ds.text((x, yy), ln, font=f, fill=(0, 0, 0, 170))
-    sha = sha.filter(ImageFilter.GaussianBlur(int(7 * s)))
-    im.alpha_composite(sha)
+        ds.text((x, yy), ln, font=f, fill=(0, 0, 0, 230))
+    sha2 = sha.filter(ImageFilter.GaussianBlur(int(6 * s)))
+    im.alpha_composite(sha2)
     for x, yy, ln in pos:
         d.text((x, yy), ln, font=f, fill=(246, 245, 242, 255))
-    if style == "low":                            # a thin accent rule above the first line (red / blue, the brand bar)
+    if style in ("low", "up"):                    # a thin accent rule above the first line (red / blue, the brand bar)
         x0, y0 = int(96 * s), pos[0][1] - int(16 * s)
         d.rectangle([x0, y0, x0 + int(28 * s), y0 + int(4 * s)], fill=(230, 40, 50, 255))
         d.rectangle([x0 + int(28 * s), y0, x0 + int(56 * s), y0 + int(4 * s)], fill=(30, 110, 240, 255))
