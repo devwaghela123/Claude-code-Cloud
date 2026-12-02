@@ -59,13 +59,13 @@ B = [
     dict(L=12.6, vo=[("V14", 0.3)], seg=[("H14", 0, 3.3), ("H15", 0, 6.5), ("H15b", 0, 2.8)], amb=[None, "A_laundry", "A_laundry"],
          t=[(0.4, 2.8, ["Kitchen: hot water for every wash"], "low"), (3.9, 7.0, ["Laundry: every sheet, every towel, washed warm"], "low")]),
     dict(L=6.0, vo=[("V15", 0.4)], seg=[("H31", 0, 6.0)], amb="A_room",
-         t=[(1.0, 4.6, ["Gym: cool, even at the busiest hour"], "low")]),
+         t=[(1.0, 4.4, ["Gym: cool and fresh, all day"], "low")]),
     dict(L=8.6, vo=[("V16", 0.5)], seg=[("H30", 0, 8.6)], amb="A_hall",
          t=[(1.0, 6.6, ["Banquet hall: a full house, cool all night"], "low")]),
     dict(L=4.0, vo=[("V17", 0.8)], seg=[("H16", 0, 4.0)], amb="A_pool", t=[(1.4, 2.4, ["The spa"], "mid")]),
-    dict(L=11.3, vo=[("V18", 0.4)], seg=[("H34", 0, 3.0), ("H32", 0, 5.0), ("H34", 3.5, 3.3)], amb=["A_room", "A_room", "A_room"],
+    dict(L=11.3, vo=[("V18", 0.4)], seg=[("H34", 0, 3.0), ("H32", 0, 5.0), ("H37", 0, 3.3)], amb=["A_room", "A_room", "A_room"],
          t=[(0.4, 2.6, ["Warm floors, under bare feet"], "low"), (3.1, 2.8, ["Hot water for every shower and treatment room"], "low"),
-            (6.0, 2.2, ["Warm towels, always ready"], "low"), (8.4, 2.8, ["Warm floors, from the same heat"], "low")]),
+            (6.0, 2.2, ["Warm towels, always ready"], "low"), (8.4, 2.8, ["Summer: the same floor runs cool"], "low")]),
     dict(L=12.1, vo=[("V19", 0.2)], seg=[("H16", 0, 6.6), ("H16b", 0, 5.5)], amb="A_pool",
          t=[(1.6, 4.0, ["Standard system: + a separate heat pump for the pool"], "low"),
             (5.9, 2.4, ["AVITOR: no extra heat pump"], "low"), (8.4, 3.5, ["Room heat -> a warm pool + hot tub"], "low")]),
@@ -390,8 +390,10 @@ def new_shot(k):
 
 
 def src_of(k):
-    p = os.path.join(SHOTDIR, f"shot_{k}.mp4")
-    return p if os.path.exists(p) else new_shot(k)
+    for b in NEWB:                                     # new renders first (they replace older versions of a shot)
+        if os.path.isdir(os.path.join(b, k)):
+            return new_shot(k)
+    return os.path.join(SHOTDIR, f"shot_{k}.mp4")
 
 
 def picture(cards):
