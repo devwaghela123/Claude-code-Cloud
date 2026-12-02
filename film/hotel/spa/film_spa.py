@@ -1485,7 +1485,7 @@ def s_linen(ox=LIN):
     W, D, H = 7.0, 5.0, 3.0
     box(c, "LN_Floor", (ox - 0.2, -0.2, -0.03), (ox + W + 0.2, D + 0.2, 0.0), P["terrazzo"])
     box(c, "LN_Ceil", (ox - 0.2, -0.2, H), (ox + W + 0.2, D + 0.2, H + 0.3), P["wall"])
-    for nm, lo, hi in (("N", (ox - 0.3, D, 0.0), (ox + W + 0.3, D + 0.3, H)), ("W", (ox - 0.3, -0.2, 0.0), (ox, D, H)),
+    for nm, lo, hi in (("N", (ox - 0.28, D, 0.0), (ox + W + 0.28, D + 0.3, H)), ("W", (ox - 0.3, -0.2, 0.0), (ox, D, H)),
                        ("S", (ox - 0.28, -0.3, 0.0), (ox + W + 0.28, 0.0, H))):
         box(c, f"LN_Wall{nm}", lo, hi, P["wall"], 0.004)
     wy0, wy1, wz0, wz1 = 0.9, 4.1, 0.7, 2.7
