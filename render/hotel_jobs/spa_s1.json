@@ -1,0 +1,1 @@
+{"name": "spa_s1", "shots": "all", "fps": 1, "res": 1280, "spp": 24, "chunk": 100, "account": "forbidden", "maxc": 28, "script": "film/hotel/spa/film_spa.py", "take": 1}
