@@ -1,0 +1,94 @@
+✓ Initialized. View run at 
+https://modal.com/apps/forbiddenelon/main/ap-oNQO8czYYcmESMaQI4T4UR
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/tools/modal_hotel
+│   _film.py
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/antigravity_method/lib
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/antigravity_method/ies
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/antigravity_method/art
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/lib
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/keynote_v2
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/hotel
+├── ✓ Uploaded /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/film/tools
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/assets/library
+├── ✓ Uploaded /tmp/avitor_new_method_cache
+├── ✓ Uploaded 
+│   /home/runner/work/Claude-code-Cloud/Claude-code-Cloud/assets/standard
+└── ✓ Created Function chunk.
+30 chunks, 9690 frames
+K11 481-660: rc=0 n=180 239.4s (1.33s/frame incl. build) | 00:07.126  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+fans: 1
+K11: frames 660, device OPTIX, mep problems 0 [] MISSING []
+K04 1-204: rc=0 n=204 316.4s (1.55s/frame incl. build) | 00:05.183  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K04: frames 204, device OPTIX, mep problems 0 [] MISSING []
+K07 1-270: rc=0 n=270 347.8s (1.29s/frame incl. build) | 00:03.538  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K07: frames 270, device OPTIX, mep problems 0 [] MISSING []
+K01 1-198: rc=0 n=198 444.0s (2.24s/frame incl. build) | 00:07.047  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K01: frames 198, device OPTIX, mep problems 0 [] MISSING []
+K11 1-480: rc=0 n=480 469.0s (0.98s/frame incl. build) | 00:07.232  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+fans: 1
+K11: frames 660, device OPTIX, mep problems 0 [] MISSING []
+K03 1-162: rc=0 n=162 484.1s (2.99s/frame incl. build) | 00:05.849  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K03: frames 162, device OPTIX, mep problems 0 [] MISSING []
+K06b 1-240: rc=0 n=240 513.7s (2.14s/frame incl. build) | 00:04.915  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K06b: frames 240, device OPTIX, mep problems 0 [] MISSING []
+K12 1-204: rc=0 n=204 393.6s (1.93s/frame incl. build) | 00:06.005  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K12: frames 204, device OPTIX, mep problems 0 [] MISSING []
+K14 481-540: rc=0 n=60 167.6s (2.79s/frame incl. build) | 00:06.201  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K14: frames 540, device OPTIX, mep problems 0 [] MISSING []
+K06 1-420: rc=0 n=420 734.9s (1.75s/frame incl. build) | 00:04.762  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K06: frames 420, device OPTIX, mep problems 0 [] MISSING []
+K12b 1-216: rc=0 n=216 419.3s (1.94s/frame incl. build) | 00:06.556  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K12b: frames 216, device OPTIX, mep problems 0 [] MISSING []
+K02 1-360: rc=0 n=360 837.5s (2.33s/frame incl. build) | 00:05.901  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K02: frames 360, device OPTIX, mep problems 0 [] MISSING []
+K17a 1-132: rc=0 n=132 275.0s (2.08s/frame incl. build) | 00:05.259  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K17a: frames 132, device OPTIX, mep problems 0 [] MISSING []
+K13b 1-366: rc=0 n=366 588.0s (1.61s/frame incl. build) | 00:04.215  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K13b: frames 366, device OPTIX, mep problems 0 [] MISSING []
+K13a 1-438: rc=0 n=438 687.6s (1.57s/frame incl. build) | 00:03.507  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K13a: frames 438, device OPTIX, mep problems 0 [] MISSING []
+K17b 1-156: rc=0 n=156 334.5s (2.14s/frame incl. build) | 00:05.174  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K17b: frames 156, device OPTIX, mep problems 0 [] MISSING []
+K05 1-444: rc=0 n=444 1253.3s (2.82s/frame incl. build) | 00:05.820  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K05: frames 444, device OPTIX, mep problems 0 [] MISSING []
+K18 1-432: rc=0 n=432 434.1s (1.00s/frame incl. build) | 00:05.684  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K18: frames 432, device OPTIX, mep problems 0 [] MISSING []
+K20 481-762: rc=0 n=282 237.5s (0.84s/frame incl. build) | 00:07.298  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+fans: 1
+K20: frames 762, device OPTIX, mep problems 0 [] MISSING []
+K20 1-480: rc=0 n=480 334.0s (0.70s/frame incl. build) | 00:09.118  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+fans: 1
+K20: frames 762, device OPTIX, mep problems 0 [] MISSING []
+K21 481-534: rc=0 n=54 127.6s (2.36s/frame incl. build) | 00:05.399  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K21: frames 534, device OPTIX, mep problems 0 [] MISSING []
+K19 1-384: rc=0 n=384 422.4s (1.10s/frame incl. build) | 00:02.995  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K19: frames 384, device OPTIX, mep problems 0 [] MISSING []
+K16 1-378: rc=0 n=378 936.2s (2.48s/frame incl. build) | 00:05.977  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K16: frames 378, device OPTIX, mep problems 0 [] MISSING []
+K23 1-480: rc=0 n=480 374.7s (0.78s/frame incl. build) | 00:08.667  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+fans: 1
+K23: frames 894, device OPTIX, mep problems 0 [] MISSING []
+K23 481-894: rc=0 n=414 371.9s (0.90s/frame incl. build) | 00:06.703  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+fans: 1
+K23: frames 894, device OPTIX, mep problems 0 [] MISSING []
+K15 481-870: rc=0 n=390 1031.4s (2.64s/frame incl. build) | 00:06.489  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K15: frames 870, device OPTIX, mep problems 0 [] MISSING []
+K14 1-480: rc=0 n=480 1216.1s (2.53s/frame incl. build) | 00:05.918  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K14: frames 540, device OPTIX, mep problems 0 [] MISSING []
+K15 1-480: rc=0 n=480 1301.5s (2.71s/frame incl. build) | 00:05.617  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K15: frames 870, device OPTIX, mep problems 0 [] MISSING []
+K26 1-426: rc=0 n=426 785.0s (1.84s/frame incl. build) | 00:06.504  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K26: frames 426, device OPTIX, mep problems 0 [] MISSING []
+K21 1-480: rc=0 n=480 1135.4s (2.37s/frame incl. build) | 00:05.529  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+K21: frames 534, device OPTIX, mep problems 0 [] MISSING []
+DONE 2226s wall, 4.78 GPU-h (~$9.32 at L40S list price)
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/forbiddenelon/main/ap-oNQO8czYYcmESMaQI4T4UR
