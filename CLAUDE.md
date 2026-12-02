@@ -15,6 +15,7 @@
   used up), plus only the free credit left on forbiddenelon (~$3, use it first). Never devwaghela44.** Enforced in code:
   `film/tools/spend_cap.py` (live Modal billing + ledger `render/spend/ledger_keynote_v2.json`) caps every
   set-proof job's guard budget and refuses jobs once the cap is reached. A job cut short by the cap is acceptable.
+- **Test runs (Dev, 2 Dec):** every test render, including the 30 s test, is 720p at 30 fps. Only the final film is 1080p60.
 - Never commit or publish credentials (Modal token lives only in `~/.modal.toml`; ElevenLabs key via `XI_KEY` env).
 
 ## Scripts and inspection (before any render)
@@ -43,6 +44,10 @@
   any trained technician can work on it" (never "anyone can fix it").
 - AVITOR on screen (Dev, 25 Nov): always the one original body (`avitor_5tr_closed`), 1:1 shape and size, whatever the
   tonnage; no 3 / 8 TR variants, no resizing. Sizes are named in type only. Every unit stays fully inside the frame.
+- Tanks (Dev, 2 Dec): a hot-water tank stands about 1.1x the AVITOR's height (AVITOR 100 → tank 110), never towering over it;
+  more storage = several such tanks side by side.
+- Spec sheet (Dev, 2 Dec): conversions come only from `docs/reference/AVITOR_TECH_SPEC_3-12TR.md` (3–12 TR, internal). Never
+  quote figures above 12 TR; films still show the full 3–20 TR range in the model showcase.
 - Range: seven models, **3, 5, 8, 10, 12, 16 and 20 TR** ("3 to 20 TR").
 - Refrigerant (Dev, 14 Nov): **R134a**. It stays sealed in the outdoor unit; only water goes inside. This overrides the
   R410A / R407C in the older tech sheet and BOMs.
