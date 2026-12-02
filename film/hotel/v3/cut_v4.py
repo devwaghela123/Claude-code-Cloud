@@ -53,8 +53,8 @@ B = [
     dict(L=10.0, vo=[("V10", 0.3)], seg=[("H11", 0, 10.0)], amb="A_room",
          t=[(3.5, 5.6, ["Only water inside the hotel", "The gas stays sealed on the roof"], "low")]),
     dict(L=10.3, vo=[("V11", 0.2)], seg=[("H18", 4.4, 5.8), ("H04", 0, 4.5)], amb=["A_city", "A_shower"], panel="convert"),
-    dict(L=10.6, vo=[("V12", 0.2)], seg=[("H12", 0, 6.0), ("H13", 0, 4.6)], amb=["A_city", "A_shower"],
-         t=[(0.8, 4.6, ["Night: heat banked in the tanks"], "low"), (6.8, 3.6, ["7 am: hot water already waiting"], "low")]),
+    dict(L=10.6, vo=[("V12", 0.2)], seg=[("H12", 0, 6.0), ("H13", 0, 4.6)], amb=["A_city", "A_shower"], panel="convert2",
+         t=[(0.8, 5.0, ["Night: heat banked in the tanks"], "low"), (6.8, 3.6, ["7 am: hot water already waiting"], "low")]),
     dict(L=13.3, vo=[("V13", 0.4)], seg=[("H20", 0, 9.0), ("H24", 0, 4.3)], amb="A_city", panel="temps"),
     dict(L=12.6, vo=[("V14", 0.3)], seg=[("H14", 0, 3.3), ("H15", 0, 6.5), ("H15b", 0, 2.8)], amb=[None, "A_laundry", "A_laundry"],
          t=[(0.4, 2.8, ["Kitchen: hot water for every wash"], "low"), (3.9, 7.0, ["Laundry: every sheet, every towel, washed warm"], "low")]),
@@ -274,6 +274,20 @@ def overlays():
             im3 = blank()
             ImageDraw.Draw(im3).text((1110, 800), "At 55 °C, ~57 L per 10-min shower. Estimate; sized by Jivo.", font=F(18), fill=(170, 170, 170, 255))
             ov.append((t0 + 6.0, b["L"] - 6.0, save(im3, "conv_c")))
+        if p == "convert2":                             # a second conversion: the fuel a boiler no longer burns
+            im = blank()
+            glass_panel(im, (1060, 230, 1830, 690))
+            d = ImageDraw.Draw(im)
+            d.text((1110, 270), "THE SAME 20 TR AVITOR", font=F(26), fill=(170, 180, 195, 255))
+            d.text((1110, 318), "≈ 93 kWh of heat", font=F(64, True), fill=(250, 250, 248, 255))
+            d.text((1110, 405), "recovered every hour, while it cools", font=F(30), fill=(230, 230, 228, 255))
+            ov.append((t0 + 0.6, 5.4, save(im, "conv2_a")))
+            im2 = blank()
+            d = ImageDraw.Draw(im2)
+            d.text((1110, 480), "≈ 10 litres of diesel", font=F(54, True), fill=(255, 190, 90, 255))
+            d.text((1110, 552), "a boiler doesn't have to burn, every hour", font=F(30), fill=(230, 230, 228, 255))
+            d.text((1110, 640), "Estimate: 20 TR ≈ 70 kW of cooling ≈ 93 kW of heat; diesel boiler at 90%. Sized by Jivo.", font=F(17), fill=(170, 170, 170, 255))
+            ov.append((t0 + 2.6, 3.4, save(im2, "conv2_b")))
         if p == "temps":                                # the four temperatures in one clear panel
             tiles = [("16 °C", "cool air", (90, 170, 255)), ("30 °C", "warm air", (255, 170, 90)),
                      ("55 °C", "hot water", (255, 95, 80)), ("7 °C", "chilled water", (120, 200, 255))]
