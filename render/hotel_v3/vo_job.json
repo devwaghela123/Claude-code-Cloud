@@ -1,1 +1,1 @@
-{"job": "v4 voice: gym line", "take": 4, "lines": "vo_lines_v4.json", "out": "render/hotel_v3/vo4", "only": "V15"}
+{"job": "spa voice + music + ambience", "take": 1, "lines": "vo_lines_spa.json", "out": "render/hotel_v3/vo_spa", "extras": true, "extras_out": "render/hotel_v3/extras_spa"}
