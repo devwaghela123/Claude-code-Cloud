@@ -128,6 +128,8 @@ Columns: start (s), voice line, picture, panel or title.
   against the cool skylight), white point 5,400 K, K13b +0.5 EV; two plants under the skylight and a soft wash on the oak lockers
   (110 W turned the ceiling tan; 38 W). K13a 34.7, K13b 22.8 (deliberately calm), pass.
 - FIX: K12 had too few shadows (11.5 % against 12 %): −0.15 EV.
+- FIX: the thermal floor read orange in K05, K14 and K15: the sauna's 2,400 K light spilled through its glass. Now 28 W, 2,500 K, a 40°
+  beam that stays inside the sauna; thermal white point 4,800 K. K14 and K15 −0.15 EV (blacks a touch lifted).
 - FIX: K05 still clipped after −0.55 EV: the polished pool coping caught the low sun. Coping honed too; 0.69 %, pass.
 - Measured: the spa frames render at about 0.6 s at 720p16 once warm. Most of the test's GPU time was per-chunk start and build (about 110 s), so the final uses 360-frame chunks.
 
