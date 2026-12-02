@@ -115,5 +115,20 @@ Columns: start (s), voice line, picture, panel or title.
 - FIX: the safe-mode lamp burnt out to white. Its emission is lowered so it reads amber.
 - FIX: cost. Empty per-stream steam volumes were removed and volume stepping coarsened (soft steam looks the same).
 
+**30 s test (spa_t30, 720p30, 16 spp: $0.85 list, about $1.00 real)**
+- FIX: the lounge ceiling read tan, because the warm cove grazes it. The cove is now dimmer and more neutral (1.8, 3,600 K-ish); white point 4,700 K.
+- FIX: the round mirror glows reflected as white rings on the shower glass. Removed.
+- FIX: the backlit shower steam read as ghosts. Density 0.08 → 0.045, backlight 80 → 45 W.
+- FIX: K13b showed no water. Now 48 aerated (silvery) streams with moving swells, shot closer (35 mm, 1.9 m).
+- FIX: K05 clipped (1.8 %): a bare sauna light panel showed through the glass (now hidden) and the sun glared off polished marble by the
+  pools. Pool surrounds are honed marble now (slip-safe, as real spas use), K05 −0.55 EV (low sun ahead of the lens).
+- FIX: K16 too grey (colourfulness 11): the shared teal fabric's sheen turned white at a grazing angle; loungers get a matte teal mat.
+- FIX: the shower room too grey (K13a 18.5, K13b 7.2): a backlit honey-onyx niche and a 2,700 K downlight in every bay (5b warm practicals
+  against the cool skylight), white point 5,400 K, K13b +0.5 EV.
+- Measured: the spa frames render at about 0.6 s at 720p16 once warm. Most of the test's GPU time was per-chunk start and build (about 110 s), so the final uses 360-frame chunks.
+
 **Make-ability**
-- 28 shots, 189.8 s, 11,388 frames at 1080p60. Estimate ≈ 7.6 GPU-h ≈ US$15 list on L40S, split over the two free-credit accounts. About 1 h wall time with ≤ 40 containers (Dev's budget: 2 h of render time).
+- 28 shots, 189.8 s, 11,388 frames at 1080p60, 16 spp, 360-frame chunks. Estimate about 5.4 GPU-h, about US$10.50 list (US$12.30 real)
+  on the two accounts' December free credit (2 Dec, 19:45 UTC: projetx US$3.83 left, forbiddenelon US$14.40 left): projetx takes the studio,
+  line-up and K22 (about US$2.00), forbiddenelon the rest (about US$10.60).
+  About 25 min wall time (Dev's budget: up to 2 h of render time). K24 line-up keeps Dev's rule-7b override (hotel v4, 2 Dec).

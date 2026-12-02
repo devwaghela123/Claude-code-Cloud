@@ -189,7 +189,7 @@ P = {
     "copper":   std.metal_mat("v3_copper", "#B87333", rough=0.30, metallic=1.0, bump_str=0.01),
     "glass":    KM["glass"],
     "lamp":     emit("v3_lamp", (1.0, 0.86, 0.68), 4.0),
-    "cove":     emit("v3_cove", (1.0, 0.82, 0.60), 3.0),
+    "cove":     emit("v3_cove", (1.0, 0.88, 0.74), 1.8),
     "window_lit": emit("v3_win_lit", (1.0, 0.80, 0.55), 1.6),
     "plenum":   std._principled("v3_plenum", (0.03, 0.03, 0.032), rough=0.9, noise=0.0),
 }
@@ -938,19 +938,16 @@ def oil_mat(name="sp_oil"):
     return bpy.data.materials.get(name) or std._principled(name, (0.62, 0.36, 0.06), rough=0.04, trans=0.85, ior=1.47, coat=0.6, noise=0.0)
 
 
-def oil_thread_mat(name="sp_oil_thread"):
-    """Warm sesame oil falling in a thread: amber, glossy, with small swells sliding down it."""
-    if bpy.data.materials.get(name):
-        return bpy.data.materials[name]
-    m = oil_mat(name)
+def flow_bump(m, speed=1.2, scale=(40.0, 40.0, 4.0), strength=0.6):
+    """Small swells sliding down a falling stream (oil thread, shower water): a 4D noise bump moving along -Z."""
     nt = m.node_tree
     N, L = nt.nodes, nt.links
     b = next(nn for nn in N if nn.bl_idname == "ShaderNodeBsdfPrincipled")
     tc, mp, nz, bu = N.new("ShaderNodeTexCoord"), N.new("ShaderNodeMapping"), N.new("ShaderNodeTexNoise"), N.new("ShaderNodeBump")
-    mp.inputs["Scale"].default_value = (40.0, 40.0, 4.0)
+    mp.inputs["Scale"].default_value = scale
     nz.noise_dimensions = "4D"
     nz.inputs["Scale"].default_value = 6.0
-    bu.inputs["Strength"].default_value = 0.6
+    bu.inputs["Strength"].default_value = strength
     L.new(tc.outputs["Object"], mp.inputs["Vector"])
     L.new(mp.outputs["Vector"], nz.inputs["Vector"])
     L.new(nz.outputs["Fac"], bu.inputs["Height"])
@@ -959,11 +956,16 @@ def oil_thread_mat(name="sp_oil_thread"):
     def anim(n, mp=mp, nt=nt):
         mp.inputs["Location"].default_value = (0.0, 0.0, 0.0)
         mp.inputs["Location"].keyframe_insert("default_value", frame=1)
-        mp.inputs["Location"].default_value = (0.0, 0.0, 1.2 * n / FPS)      # swells travel down at ~1.2 m/s
+        mp.inputs["Location"].default_value = (0.0, 0.0, speed * n / FPS)
         mp.inputs["Location"].keyframe_insert("default_value", frame=n)
         kf_linear(nt)
     ANIM.append(anim)
     return m
+
+
+def oil_thread_mat(name="sp_oil_thread"):
+    """Warm sesame oil falling in a thread: amber, glossy, with small swells sliding down it (~1.2 m/s)."""
+    return bpy.data.materials.get(name) or flow_bump(oil_mat(name), speed=1.2)
 
 
 def facing(dx, dy):
@@ -1053,7 +1055,8 @@ def s_thermal(ox=THR, xray=False):
     and the warm loop (red) comes back to the vitality pool and under the loungers."""
     c = coll("SP_Thermal")
     W, D, H = 18.0, 12.0, 4.2
-    stone = P["marble"]                       # white marble floor; dark stone stays for the west wall and the plunge
+    stone = pbr("sp_marble_honed", "marble_01", 0.6, (0.97, 0.97, 0.96), 0.66, (0.32, 0.5), 0.10, 0.05)   # honed (slip-safe) white marble:
+                                              # no polish by the pools; dark stone stays for the west wall and the plunge
     floor_m = scan_floor(c, "TH", stone, ox + 17.6, ox + 0.4, 0.0, D, 0.0, width=2.6) if xray else stone
     px0, px1, py0, py1 = ox + 2.0, ox + 10.5, 4.0, 8.6                   # vitality pool
     cx, cy, cr = ox + 13.4, 6.4, 0.95                                     # cold plunge (round)
@@ -1099,13 +1102,14 @@ def s_thermal(ox=THR, xray=False):
     cyl(c, "TH_PlungeW", cr - 0.065, (cx, cy, -0.14), (cx, cy, -0.12), water("sp_plunge_w", tint=(0.70, 0.86, 0.93), wave=2.0, speed=0.12), 72)
     light(c, "TH_PlungeL", "POINT", (cx, cy, -0.55), 14.0, 9000.0, size=0.15)
     tube(c, "TH_PlRail", [(cx + cr - 0.12, cy, -0.5), (cx + cr - 0.12, cy, 0.95), (cx + cr + 0.35, cy, 0.95), (cx + cr + 0.35, cy, 0.006)], 0.018, P["steel"])
-    # heated stone loungers along the south wall (over the warm floor loops)
+    # heated stone loungers along the south wall (over the warm floor loops), matte teal mats
+    lng_mat = std._principled("sp_lng_teal", (0.03, 0.20, 0.22), rough=0.85, sheen=0.15, noise=0.05)
     for k in range(4):
         x = ox + 1.4 + k * 2.0
         box(c, f"TH_LngBase{k}", (x, 0.6, 0.0), (x + 0.8, 2.0, 0.34), P["marble"], 0.02)
         rb(c, f"TH_LngBack{k}", (0.8, 0.6, 0.08), (x + 0.4, 0.75, 0.55), P["marble"], 0.03, (math.radians(-38), 0, 0))
         towel_roll(c, f"TH_LngTowel{k}", x + 0.4, 1.0, 0.82, L=0.6, r=0.045)
-        rb(c, f"TH_LngMat{k}", (0.72, 1.0, 0.02), (x + 0.4, 1.45, 0.35), P["linen"], 0.008)
+        rb(c, f"TH_LngMat{k}", (0.72, 1.0, 0.02), (x + 0.4, 1.45, 0.35), lng_mat, 0.008)
     # sauna (cedar behind clear glass) and steam room (fogged glass) along the north wall, east of the glazing
     cedar = pbr("sp_cedar", "fine_grained_wood", 0.6, (1.0, 0.82, 0.62), 0.32, (0.45, 0.7), 0.2, 0.6)
     fog = std._principled("sp_fog", (0.95, 0.96, 0.97), rough=0.55, trans=0.85, noise=0.02)
@@ -1120,7 +1124,8 @@ def s_thermal(ox=THR, xray=False):
         if kind == "sauna":
             for j in range(2):
                 box(c, f"TH_SaunaBench{j}", (x0 + 0.05, D - 0.9 - j * 0.5, 0.0), (x1 - 0.05, D - 0.4 - j * 0.5, 0.45 + (1 - j) * 0.45), cedar, 0.006)
-            light(c, "TH_SaunaL", "AREA", ((x0 + x1) / 2, D - 1.2, H - 0.7), 60.0, 2400.0, size=2.0, size_y=1.2, target=((x0 + x1) / 2, D - 1.2, 0.0))
+            sl = light(c, "TH_SaunaL", "AREA", ((x0 + x1) / 2, D - 1.2, H - 0.7), 60.0, 2400.0, size=2.0, size_y=1.2, target=((x0 + x1) / 2, D - 1.2, 0.0))
+            sl.visible_transmission = False     # no bare light panel seen through the sauna glass
         else:
             box(c, "TH_SteamBench", (x0 + 0.05, D - 0.9, 0.0), (x1 - 0.05, D - 0.4, 0.45), P["marble"], 0.006)
             steam(c, "TH_SteamIn", ((x0 + x1) / 2, D - 1.15, 1.3), (x1 - x0 - 0.2, 1.5, 2.4), density=0.6)
@@ -1128,6 +1133,11 @@ def s_thermal(ox=THR, xray=False):
     # walls: dark stone west, white south and east, glass north onto a planted court
     box(c, "TH_WallW", (ox - 0.3, -0.2, 0.0), (ox, D + 0.2, H), P["marble_dk"], 0.004)
     box(c, "TH_WallS", (ox - 0.28, -0.3, 0.0), (ox + W + 0.28, 0.0, H), P["wall"], 0.004)
+    box(c, "TH_Clad", (ox + 0.9, 0.002, 0.0), (ox + 8.7, 0.03, H - 0.35), P["oak"], 0.002)     # fluted oak behind the loungers
+    for i in range(52):
+        x = ox + 0.95 + i * 0.15
+        box(c, f"TH_CladF{i}", (x, 0.031, 0.0), (x + 0.06, 0.058, H - 0.35), P["oak"], 0.004)
+    light(c, "TH_CladL", "AREA", (ox + 4.8, 0.28, H - 0.42), 160.0, 2700.0, size=7.6, size_y=0.08, target=(ox + 4.8, 0.06, 0.0))
     box(c, "TH_WallE", (ox + W, -0.2, 0.0), (ox + W + 0.3, D + 0.2, H), P["wall"], 0.004)
     K.wall(c, "TH_WallN", ox - 0.28, ox + W + 0.28, 0.0, H, D, 0.25, P["wall"], [(ox + 0.6, ox + 10.8, 0.0, H - 0.3)])
     K.slider(c, "TH_Glass", ox + 0.6, ox + 10.8, 0.0, H - 0.3, D, panels=4, portal=True)
@@ -1263,6 +1273,28 @@ def s_ayur(ox=AYU, mode="day"):
 SHW = 900.0
 
 
+def onyx_mat(name="sp_onyx", strength=0.55):
+    """Backlit honey onyx: cloudy amber veins (distorted noise into the emission colour), lit from behind."""
+    m = bpy.data.materials.get(name)
+    if m:
+        return m
+    m = std._principled(name, (0.62, 0.42, 0.22), rough=0.2, coat=0.5, emis=(1.0, 0.7, 0.4), emis_s=strength, noise=0.0, unclamped=True)
+    N, Lk = m.node_tree.nodes, m.node_tree.links
+    bs = next(n for n in N if n.bl_idname == "ShaderNodeBsdfPrincipled")
+    tc, nz, cr = N.new("ShaderNodeTexCoord"), N.new("ShaderNodeTexNoise"), N.new("ShaderNodeValToRGB")
+    nz.inputs["Scale"].default_value = 2.2
+    nz.inputs["Detail"].default_value = 10.0
+    nz.inputs["Roughness"].default_value = 0.62
+    nz.inputs["Distortion"].default_value = 2.5
+    cr.color_ramp.elements[0].position, cr.color_ramp.elements[1].position = 0.3, 0.72
+    cr.color_ramp.elements[0].color = (0.50, 0.17, 0.03, 1.0)
+    cr.color_ramp.elements[1].color = (1.0, 0.66, 0.30, 1.0)
+    Lk.new(tc.outputs["Object"], nz.inputs["Vector"])
+    Lk.new(nz.outputs["Fac"], cr.inputs["Fac"])
+    Lk.new(cr.outputs["Color"], bs.inputs["Emission Color"])
+    return m
+
+
 def s_showers(ox=SHW):
     """The changing room: four rain showers behind glass on dark stone (two running, steam), a white-marble vanity with
     brass taps and round mirrors, an oak bench with rolled towels, oak lockers, and a long skylight."""
@@ -1279,7 +1311,9 @@ def s_showers(ox=SHW):
     box(c, "SH_WallE", (ox + W, -0.2, 0.0), (ox + W + 0.3, D + 0.2, H), P["wall"], 0.004)
     box(c, "SH_WallS", (ox - 0.28, -0.3, 0.0), (ox + W + 0.28, 0.0, H), P["wall"], 0.004)
     box(c, "SH_WallN", (ox - 0.28, D, 0.0), (ox + W + 0.28, D + 0.3, H), P["marble_dk"], 0.004)
-    rain_w = water("sp_rain_w", tint=(0.97, 0.99, 1.0), wave=80.0, speed=1.5)
+    rain_w = flow_bump(std._principled("sp_rain_w", (0.93, 0.96, 0.99), rough=0.12, trans=0.55, ior=1.33, coat=0.3, noise=0.0),
+                       speed=3.0, scale=(60.0, 60.0, 3.0))           # aerated rain-shower water: silvery, catches the light
+    onyx = onyx_mat()                                                     # backlit honey onyx niche: the warm practical
     for k in range(4):                                                    # shower bays along the north wall
         x0 = ox + 1.2 + k * 1.7
         box(c, f"SH_Bay{k}Back", (x0, D - 0.06, 0.0), (x0 + 1.5, D, H), P["marble_dk"], 0.003)
@@ -1290,12 +1324,12 @@ def s_showers(ox=SHW):
         cyl(c, f"SH_Bay{k}Arm", 0.012, (x0 + 0.75, D - 0.06, 2.35), (x0 + 0.75, D - 0.75, 2.35), P["brass"], 12)
         cyl(c, f"SH_Bay{k}Head", 0.15, (x0 + 0.75, D - 0.75, 2.30), (x0 + 0.75, D - 0.75, 2.34), P["brass"], 40)
         cyl(c, f"SH_Bay{k}Valve", 0.05, (x0 + 1.2, D - 0.06, 1.05), (x0 + 1.2, D - 0.09, 1.05), P["brass"], 24)
-        box(c, f"SH_Bay{k}Niche", (x0 + 0.15, D - 0.1, 1.1), (x0 + 0.65, D - 0.06, 1.45), P["marble"], 0.002)
+        box(c, f"SH_Bay{k}Niche", (x0 + 0.15, D - 0.1, 1.1), (x0 + 0.65, D - 0.06, 1.45), onyx, 0.002)
+        light(c, f"SH_BayL{k}", "SPOT", (x0 + 0.75, D - 0.35, 2.95), 90.0, 2700.0, size=0.05, target=(x0 + 0.75, D - 0.75, 0.0))
         if k in (1, 2):
-            rain(c, f"SH_Rain{k}_", (x0 + 0.75, D - 0.75, 2.29), 0.012, n=30, r=0.12, mat=rain_w, stream_r=0.0024)
-            steam(c, f"SH_Steam{k}", (x0 + 0.75, D - 0.75, 1.9), (1.5, 1.4, 2.4), density=0.08)
-            light(c, f"SH_BayBk{k}", "SPOT", (x0 + 0.75, D - 0.12, 2.1), 80.0, 4200.0, size=0.04, target=(x0 + 0.75, D - 1.6, 0.4))
-            light(c, f"SH_BayL{k}", "SPOT", (x0 + 0.75, D - 0.35, 2.95), 45.0, 3600.0, size=0.05, target=(x0 + 0.75, D - 0.75, 0.0))
+            rain(c, f"SH_Rain{k}_", (x0 + 0.75, D - 0.75, 2.29), 0.012, n=48, r=0.125, mat=rain_w, stream_r=0.0019)
+            steam(c, f"SH_Steam{k}", (x0 + 0.75, D - 0.75, 1.9), (1.5, 1.4, 2.4), density=0.045)
+            light(c, f"SH_BayBk{k}", "SPOT", (x0 + 0.75, D - 0.12, 2.1), 45.0, 4200.0, size=0.04, target=(x0 + 0.75, D - 1.6, 0.4))
     box(c, "SH_Vanity", (ox + 1.0, 0.0, 0.75), (ox + 7.5, 0.62, 0.85), P["marble"], 0.006)
     box(c, "SH_VanityUnder", (ox + 1.05, 0.0, 0.25), (ox + 7.45, 0.55, 0.75), P["oak"], 0.006)
     mirror = std.metal_mat("sp_mirror", "#E8EAEC", rough=0.02, metallic=1.0, bump_str=0.0)
@@ -1304,7 +1338,6 @@ def s_showers(ox=SHW):
         cyl(c, f"SH_Basin{k}", 0.2, (x, 0.32, 0.85), (x, 0.32, 0.95), P["ceramic"], 40)
         tube(c, f"SH_Tap{k}", [(x, 0.06, 0.85), (x, 0.06, 1.1), (x, 0.2, 1.1), (x, 0.2, 1.04)], 0.012, P["brass"])
         cyl(c, f"SH_Mirror{k}", 0.36, (x, 0.02, 1.65), (x, 0.03, 1.65), mirror, 64)
-        cyl(c, f"SH_MirrorGlow{k}", 0.375, (x, 0.005, 1.65), (x, 0.015, 1.65), P["cove"], 64)
     box(c, "SH_Bench", (ox + 2.0, 2.6, 0.0), (ox + 6.5, 3.05, 0.45), P["oak"], 0.01)
     for k in range(8):
         towel_roll(c, f"SH_BTow{k}", ox + 2.3 + k * 0.5, 2.82, 0.5, L=0.36, r=0.05, axis="y")
@@ -1312,6 +1345,8 @@ def s_showers(ox=SHW):
         box(c, f"SH_Locker{k}", (ox + W - 0.6, 0.6 + k * 0.75, 0.0), (ox + W - 0.02, 1.33 + k * 0.75, 2.2), P["oak"], 0.004)
         box(c, f"SH_LockerPull{k}", (ox + W - 0.62, 1.2 + k * 0.75, 1.0), (ox + W - 0.6, 1.24 + k * 0.75, 1.3), P["brass"])
     prop(c, "wicker_basket_02", "SH_Basket", (ox + 7.6, 2.8, 0.0), 0.0, 0.9)
+    prop(c, "potted_plant_02", "SH_PlantA", (ox + 1.45, 2.82, 0.0), 0.4, 1.3)            # green under the skylight at the bench ends
+    prop(c, "potted_plant_02", "SH_PlantB", (ox + 7.0, 2.85, 0.0), 2.1, 1.2)
     prop(c, "potted_plant_04", "SH_Plant", (ox + 0.6, 0.6, 0.0), 0.0, 1.2)
     box(c, "SH_Cove", (ox + 1.0, D - 1.6, H - 0.02), (ox + 8.0, D - 1.56, H), P["cove"])
     dl(c, "SH", [(ox + x, y) for x in (1.2, 4.0, 6.1, 9.0) for y in (1.0, 4.4)], H, power=26.0, temp=3000.0)
@@ -1532,17 +1567,17 @@ def s_linen(ox=LIN):
 
 # ====================================================================================================== shots
 LIGHT = {   # world: hdri, strength, rotation, tint; sun; exposure. Shaped light, never flat: low sun, practicals on.
-    "lounge":   dict(hdri="kloofendal_48d_partly_cloudy_puresky", ws=1.0, wr=140.0, tint=(0.98, 0.99, 1.02), exposure=0.6, wb=5200.0,
+    "lounge":   dict(hdri="kloofendal_48d_partly_cloudy_puresky", ws=1.0, wr=140.0, tint=(0.98, 0.99, 1.02), exposure=0.6, wb=4700.0,
                      sun=dict(elev=18.0, az=320.0, energy=4.5, temp=5200.0)),
     "lounge_dusk": dict(hdri="evening_road_01_puresky", ws=0.40, wr=300.0, tint=(0.80, 0.88, 1.10), exposure=0.55, wb=4300.0,
                      sun=dict(elev=3.0, az=300.0, energy=0.8, temp=3000.0)),
-    "thermal":  dict(hdri="kloofendal_48d_partly_cloudy_puresky", ws=0.85, wr=140.0, tint=(0.97, 0.99, 1.03), exposure=0.55, wb=5200.0,
+    "thermal":  dict(hdri="kloofendal_48d_partly_cloudy_puresky", ws=0.85, wr=140.0, tint=(0.97, 0.99, 1.03), exposure=0.35, wb=5200.0,
                      sun=dict(elev=16.0, az=350.0, energy=4.2, temp=5300.0)),
     "ayur":     dict(hdri="kloofendal_48d_partly_cloudy_puresky", ws=1.0, wr=200.0, tint=(0.98, 0.99, 1.02), exposure=0.8, wb=5000.0,
                      sun=dict(elev=22.0, az=95.0, energy=4.5, temp=5200.0)),
     "winter":   dict(hdri="kloppenheim_06_puresky", ws=0.60, wr=60.0, tint=(0.82, 0.88, 1.0), exposure=0.9, wb=5600.0,
                      sun=dict(elev=8.0, az=100.0, energy=0.7, temp=7000.0)),
-    "showers":  dict(hdri="kloofendal_48d_partly_cloudy_puresky", ws=0.50, wr=140.0, tint=(1.0, 0.98, 0.96), exposure=0.3, wb=5000.0,
+    "showers":  dict(hdri="kloofendal_48d_partly_cloudy_puresky", ws=0.50, wr=140.0, tint=(1.0, 0.98, 0.96), exposure=0.3, wb=5400.0,
                      sun=dict(elev=55.0, az=150.0, energy=2.4, temp=5600.0)),
     "suite":    dict(hdri="kloofendal_48d_partly_cloudy_puresky", ws=0.5, wr=200.0, tint=(0.94, 0.97, 1.04), exposure=0.35,
                      sun=dict(elev=18.0, az=190.0, energy=1.8, temp=6200.0)),
@@ -1566,7 +1601,7 @@ SHOTS_FILM = [
     ("K03", 2.7, "thermal", "thermal", [(0, (PX - 1.55, PY - 1.6, 0.95), (PX, PY, -0.12)), (1, (PX - 1.4, PY - 1.45, 0.9), (PX, PY, -0.12))], dict(lens=40.0, level=False)),
     ("K04", 3.4, "suite", "suite", [(0, (SPS + 3.7, 1.5, 1.3), (SPS + 2.4, 3.7, 0.7)), (1, (SPS + 3.55, 1.7, 1.28), (SPS + 2.4, 3.7, 0.7))], dict(lens=35.0, level=False)),
     # --- hot and cold side by side
-    ("K05", 7.4, "thermal", "thermal", [(0, (THR + 11.2, 0.9, 1.7), (THR + 10.0, 7.6, 0.9)), (1, (THR + 11.8, 1.3, 1.65), (THR + 10.4, 7.6, 0.9))], dict(lens=24.0, shift_y=-0.1)),
+    ("K05", 7.4, "thermal", "thermal", [(0, (THR + 11.2, 0.9, 1.7), (THR + 10.0, 7.6, 0.9)), (1, (THR + 11.8, 1.3, 1.65), (THR + 10.4, 7.6, 0.9))], dict(lens=24.0, shift_y=-0.1, ev=-0.55)),
     # --- today
     ("K06", 7.0, "plant_today", "dusk", [(0, (PLT + 4.2, -7.6, 1.5), (PLT + 4.2, 1.0, 3.0)), (1, (PLT + 4.2, -6.9, 1.5), (PLT + 4.2, 1.0, 3.2))], dict(lens=24.0, shift_y=0.16)),
     ("K07", 4.5, "back", "service", [(0, (BCK + 0.6, 0.4, 1.6), (BCK + 4.4, 4.4, 1.3)), (1, (BCK + 1.4, 0.9, 1.55), (BCK + 4.0, 4.4, 1.2))], dict(lens=24.0)),
@@ -1579,7 +1614,7 @@ SHOTS_FILM = [
     ("K12", 3.4, "welcome", "lounge", [(0, (WEL + 0.9, 0.9, 1.6), (WEL + 8.0, 7.0, 1.3)), (1, (WEL + 1.6, 1.1, 1.6), (WEL + 8.4, 7.0, 1.3))], dict(lens=24.0, shift_y=0.04)),
     ("K12b", 3.6, "welcome", "lounge", [(0, (FX + 1.5, FY - 2.3, 1.15), (FX - 0.2, FY + 0.5, 0.45)), (1, (FX + 1.3, FY - 2.0, 1.1), (FX - 0.2, FY + 0.5, 0.45))], dict(lens=32.0, level=False)),
     ("K13a", 7.3, "showers", "showers", [(0, (SHW + 0.6, 0.9, 1.6), (SHW + 6.0, 5.6, 1.3)), (1, (SHW + 2.0, 1.0, 1.6), (SHW + 7.2, 5.6, 1.3))], dict(lens=24.0, shift_y=0.04)),
-    ("K13b", 6.1, "showers", "showers", [(0, (SHW + 4.0, 3.6, 1.5), (SHW + 5.35, 5.65, 1.62)), (1, (SHW + 4.15, 3.78, 1.5), (SHW + 5.35, 5.65, 1.62))], dict(lens=28.0)),
+    ("K13b", 6.1, "showers", "showers", [(0, (SHW + 4.32, 4.02, 1.5), (SHW + 5.35, 5.65, 1.72)), (1, (SHW + 4.42, 4.16, 1.52), (SHW + 5.35, 5.65, 1.74))], dict(lens=35.0, level=False, ev=0.5)),
     ("K14", 9.0, "thermal", "thermal", [(0, (THR + 17.0, 9.0, 1.6), (THR + 6.0, 3.0, 0.4)), (1, (THR + 16.6, 8.4, 1.6), (THR + 5.6, 2.6, 0.4))], dict(lens=24.0)),
     ("K15", 14.5, "thermal_x", "thermal", [(0, (THR + 17.2, 0.6, 2.5), (THR + 9.5, 4.0, 0.0)), (1, (THR + 16.6, 0.8, 2.45), (THR + 9.0, 4.0, 0.0))], dict(lens=24.0, level=False)),
     ("K16", 6.3, "thermal", "thermal", [(0, (THR + 10.4, 3.1, 1.15), (THR + 3.0, 1.2, 0.45)), (1, (THR + 9.9, 3.0, 1.1), (THR + 2.6, 1.2, 0.45))], dict(lens=35.0)),
@@ -1681,9 +1716,10 @@ def setup_shot(key):
 
 def render(key, f0, f1, out, res, spp, pick=None):
     n, L = setup_shot(key)
+    ev = L["exposure"] + next(r for r in SHOTS_FILM if r[0] == key)[5].get("ev", 0.0)     # per-shot exposure offset
     backend = lookdev.setup_cycles(sc, res=(res, res * 9 // 16), samples=spp, adaptive=0.02, volume_bounces=1, diffuse_bounces=4,
-                                   exposure=L["exposure"])
-    sc.view_settings.exposure = L["exposure"]
+                                   exposure=ev)
+    sc.view_settings.exposure = ev
     if L.get("wb"):                     # camera white point for mixed interiors: practicals stay warm, white walls read white
         sc.view_settings.use_white_balance = True
         sc.view_settings.white_balance_temperature = L["wb"]
