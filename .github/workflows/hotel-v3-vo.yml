@@ -37,7 +37,8 @@ jobs:
           export LINES_FILE=$(python -c "import json;print(json.load(open('render/hotel_v3/vo_job.json')).get('lines','vo_lines.json'))")
           python film/hotel/v3/vo_v3.py $OUTD 2>&1 | tee render/hotel_v3/vo_run.log
           if python -c "import json,sys;sys.exit(0 if json.load(open('render/hotel_v3/vo_job.json')).get('extras') else 1)"; then
-            python film/hotel/v3/extras_v4.py render/hotel_v3/extras 2>&1 | tee render/hotel_v3/extras_run.log
+            EXO=$(python -c "import json;print(json.load(open('render/hotel_v3/vo_job.json')).get('extras_out','render/hotel_v3/extras'))")
+            python film/hotel/v3/extras_v4.py $EXO 2>&1 | tee render/hotel_v3/extras_run.log
           fi
       - name: Push
         if: always()

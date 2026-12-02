@@ -1,0 +1,165 @@
+{
+ "note": "AVITOR for Spas (2 Dec, Dev: one film for upper-mid to top-tier Indian spas; two 12 TR machines; conversions from docs/reference/AVITOR_TECH_SPEC_3-12TR.md only). Lily, v4 recipe. Spoken lines: short beats, ellipses and dashes for breath. 'the standard HVAC system' (never VRF). No figure above 12 TR except the range line.",
+ "settings": {
+  "stability": 0.42,
+  "similarity_boost": 0.75,
+  "style": 0.28,
+  "use_speaker_boost": true
+ },
+ "lines": [
+  [
+   "S01",
+   "Forty degrees... for the welcome. Thirty-eight, for the oil. Twelve... for the plunge. And twenty-four, for the room."
+  ],
+  [
+   "S02",
+   "A great spa runs on temperatures. Hot, and cold — side by side — all day long."
+  ],
+  [
+   "S03",
+   "Today, that takes separate machines. The standard HVAC system pulls the heat out of every treatment room... and throws it into the air outside."
+  ],
+  [
+   "S04",
+   "In the back, a boiler burns gas, just to heat the water. And the plunge pool? It needs a chiller of its own."
+  ],
+  [
+   "S05",
+   "Three machines. Three bills. And all that heat... thrown away."
+  ],
+  [
+   "S06",
+   "Now, imagine one machine that does all of it. Avitor."
+  ],
+  [
+   "S07",
+   "Avitor takes the heat out of your rooms — and out of your plunge pool — and instead of throwing it away... it heats your water with it."
+  ],
+  [
+   "S08",
+   "For this spa: two twelve-ton Avitors, up on the terrace. Only water comes down into the spa. The gas stays sealed, inside the machines."
+  ],
+  [
+   "S09",
+   "The welcome. Warm water for the foot ritual... and cool, calm air in the lounge."
+  ],
+  [
+   "S10",
+   "In the changing rooms, every rain shower runs hot. One twelve-ton Avitor heats about eighteen hundred litres of water an hour... That's about thirty long, hot showers — every hour."
+  ],
+  [
+   "S11",
+   "Then, the thermal suite. The cold plunge, at twelve degrees. The vitality pool, at thirty-five. And here's the beautiful part..."
+  ],
+  [
+   "S12",
+   "The heat Avitor pulls out of the plunge pool... goes straight into your hot water. Chilling a two-thousand-litre plunge, from twenty-five degrees down to twelve, frees enough heat for about a thousand litres of hot water."
+  ],
+  [
+   "S13",
+   "Heated stone loungers. Warm floors, under bare feet. All on that same heat."
+  ],
+  [
+   "S14",
+   "In the Ayurveda room, the oil rests in its hot-water bath... warm, from the first drop, to the last."
+  ],
+  [
+   "S15",
+   "And every treatment room holds the temperature your therapist chooses."
+  ],
+  [
+   "S16",
+   "Every guest uses about six towels. Every one of them... washed warm."
+  ],
+  [
+   "S17",
+   "Together, the two Avitors make about three thousand six hundred litres of hot water an hour. That's the heat of about half a commercial gas cylinder — every hour — without burning a thing."
+  ],
+  [
+   "S18",
+   "And when winter comes to the north, Avitor turns around — warming your rooms, up to thirty degrees... and your floors, too."
+  ],
+  [
+   "S19",
+   "All this, with up to forty percent less power... than a separate AC, and water heater."
+  ],
+  [
+   "S20",
+   "And why two? Because every booking matters. If one Avitor ever needs attention, it goes into safe mode — the other keeps your spa running — and you get an alert, right on your phone."
+  ],
+  [
+   "S21",
+   "Seven models — from three, to twenty tons. Sized for your spa, by our engineers."
+  ],
+  [
+   "S22",
+   "The welcome. The showers. The plunge, the pool, the oil... and every room. All from one heat."
+  ],
+  [
+   "S23",
+   "Oh, and one more thing."
+  ],
+  [
+   "S24",
+   "Every Avitor comes with a three-year warranty on the outdoor unit."
+  ],
+  [
+   "S25",
+   "Weather changes. Avitor doesn't."
+  ]
+ ],
+ "music": [
+  [
+   "MS_open",
+   48000,
+   "Calm premium spa music for a cinematic opening. Soft warm felt piano, gentle ambient pads, a slow sense of water and breath, slowly building a quiet tension that resolves into a bright, confident reveal around forty seconds. No vocals, no percussion until the reveal. Elegant, Indian luxury spa, subtle."
+  ],
+  [
+   "MS_journey",
+   70000,
+   "Serene luxury spa music. Warm ambient pads, gentle piano, a soft bansuri-like flute motif used sparingly, slow and airy, water and warmth. No percussion, no vocals. Premium Indian spa, calm, unhurried."
+  ],
+  [
+   "MS_end",
+   46000,
+   "Uplifting modern finale for a premium product film. Warm piano chords, soft strings, light gentle percussion, confident and calm, building gently to a satisfying resolved ending. No vocals. Premium, not cheesy."
+  ]
+ ],
+ "ambience": [
+  [
+   "SA_lounge",
+   20,
+   "Quiet luxury spa reception lounge, soft air, very faint distant water fountain trickle, calm room tone, no voices, no music"
+  ],
+  [
+   "SA_shower",
+   12,
+   "Rain shower water running steadily in a stone spa shower, gentle, no voices"
+  ],
+  [
+   "SA_pool",
+   20,
+   "Indoor spa thermal pool hall, gentle water lapping, soft reverberant calm room, no voices"
+  ],
+  [
+   "SA_room",
+   20,
+   "Quiet spa treatment room, very soft airflow, calm still room tone, no voices, no music"
+  ],
+  [
+   "SA_terrace",
+   20,
+   "Rooftop terrace in an Indian city at dusk, distant soft traffic hum, light wind, birds far away, no voices"
+  ],
+  [
+   "SA_linen",
+   12,
+   "Small linen room, washing machine drum tumbling softly behind a door, no voices"
+  ],
+  [
+   "SA_drip",
+   12,
+   "Very soft slow trickle of warm oil or water pouring into a brass bowl, quiet room, no voices"
+  ]
+ ]
+}

@@ -186,6 +186,20 @@ def fetch_polyhaven_models():
         "potted_plant_01",
         "potted_plant_02",
         "potted_plant_04",
+        "brass_diya_lantern",
+        "brass_pot_01",
+        "brass_pan_01",
+        "brass_vase_01",
+        "tea_set_01",
+        "throw_pillows_01",
+        "wooden_bowl_01",
+        "wicker_basket_02",
+        "planter_box_01",
+        "fern_02",
+        "mid_century_lounge_chair",
+        "ceramic_pot",
+        "brass_candleholders",
+        "side_table_tall_01",
     ]
     tasks = []
     for mid in model_ids:

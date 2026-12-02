@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 KEY = os.environ["XI_KEY"]
-CFG = json.load(open(os.path.join(HERE, "vo_lines_v4.json")))
+CFG = json.load(open(os.path.join(HERE, os.environ.get("LINES_FILE", "vo_lines_v4.json"))))
 
 
 def post(path, body, timeout=300):
