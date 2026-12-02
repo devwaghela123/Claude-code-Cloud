@@ -664,9 +664,9 @@ def s_guest(ox=GF, mode="day"):
     dl(c, "GC", [(ox + 1.5 + k * 2.3, 1.0) for k in range(7)], RH, power=30.0, temp=3300.0)
     # --- the room
     if floorx:
-        box(c, "GR_Floor", (RX0 - 0.1, RY0, -0.03), (RX1 + 0.1, RY1 + 0.1, 0.0), ghost_mat("v4_room_floor_ghost", 0.14))
+        box(c, "GR_Floor", (RX0 - 0.1, RY0, -0.03), (RX1 + 0.1, RY1 + 0.1, 0.0), scan_floor(c, "GR", P["oak"], RX0 + 0.2, RX1 - 0.2, RY0, RY1, 0.0, width=1.6))
         box(c, "GR_Screed", (RX0 - 0.1, RY0, -0.2), (RX1 + 0.1, RY1 + 0.1, -0.14), P["concrete"])
-        floor_loops(c, "GR", RX0 + 0.25, RX1 - 0.25, RY0 + 0.4, RY1 - 0.4, -0.08, pitch=0.22, r=0.014)
+        floor_loops(c, "GR", RX0 + 0.25, RX1 - 0.25, RY0 + 0.4, RY1 - 0.4, -0.08, pitch=0.2, r=0.016, amp=0.7)
     else:
         box(c, "GR_Floor", (RX0 - 0.1, RY0, -0.12), (RX1 + 0.1, RY1 + 0.1, 0.0), P["oak"])
     box(c, "GR_Ceil", (RX0, RY0 + 0.16, RH), (RX1, RY1, RH + 0.03), ceil_m)
@@ -967,15 +967,15 @@ def s_spa(ox=SPA):
     W, D, H = 20.0, 13.0, 5.2
     for nm, lo, hi in (("S", (ox - 0.2, -0.2, -0.12), (ox + W + 0.2, 3.0, 0.0)), ("N", (ox - 0.2, 9.0, -0.12), (ox + W + 0.2, D + 0.2, 0.0)),
                        ("W", (ox - 0.2, 3.0, -0.12), (ox + 3.0, 9.0, 0.0)), ("E", (ox + 15.0, 3.0, -0.12), (ox + W + 0.2, 9.0, 0.0))):
-        box(c, f"SP_Floor{nm}", lo, hi, P["stone"])
-    box(c, "SP_Ceil", (ox - 0.2, -0.2, H), (ox + W + 0.2, D + 0.2, H + 0.3), P["oak"], 0.003)
+        box(c, f"SP_Floor{nm}", lo, hi, P["marble"])
+    box(c, "SP_Ceil", (ox - 0.2, -0.2, H), (ox + W + 0.2, D + 0.2, H + 0.3), P["wall"], 0.003)
     for k in range(30):
         x = ox + 0.3 + k * 0.66
-        box(c, f"SP_Beam{k}", (x, 0.0, H - 0.22), (x + 0.09, D, H), P["walnut"], 0.002)
-    box(c, "SP_WallW", (ox - 0.3, -0.2, 0.0), (ox, D + 0.2, H), P["stone"], 0.004)
-    box(c, "SP_WallE", (ox + W, -0.2, 0.0), (ox + W + 0.3, D + 0.2, H), P["stone"], 0.004)
-    box(c, "SP_WallS", (ox - 0.3, -0.5, 0.0), (ox + W + 0.3, -0.2, H), P["wall_warm"], 0.004)
-    K.wall(c, "SP_WallN", ox - 0.3, ox + W + 0.3, 0.0, H, D, 0.25, P["stone"], [(ox + 1.0, ox + W - 1.0, 0.0, H - 0.4)])
+        box(c, f"SP_Beam{k}", (x, 0.0, H - 0.22), (x + 0.09, D, H), P["oak"], 0.002)
+    box(c, "SP_WallW", (ox - 0.3, -0.2, 0.0), (ox, D + 0.2, H), P["marble"], 0.004)
+    box(c, "SP_WallE", (ox + W, -0.2, 0.0), (ox + W + 0.3, D + 0.2, H), P["marble"], 0.004)
+    box(c, "SP_WallS", (ox - 0.3, -0.5, 0.0), (ox + W + 0.3, -0.2, H), P["wall"], 0.004)
+    K.wall(c, "SP_WallN", ox - 0.3, ox + W + 0.3, 0.0, H, D, 0.25, P["wall"], [(ox + 1.0, ox + W - 1.0, 0.0, H - 0.4)])
     K.slider(c, "SP_Glass", ox + 1.0, ox + W - 1.0, 0.0, H - 0.4, D, panels=6, portal=True)
     px0, px1, py0, py1 = ox + 3.0, ox + 15.0, 3.0, 9.0
     box(c, "SP_Basin", (px0, py0, -1.5), (px1, py1, -1.45), P["pool"])
@@ -990,10 +990,10 @@ def s_spa(ox=SPA):
         light(c, f"SP_UW{k}", "POINT", (px0 + 1.0 + k * 2.0, py0 + 0.12, -0.9), 26.0, 4300.0, size=0.08)
     steam(c, "SP_PoolSteam", ((px0 + px1) / 2, (py0 + py1) / 2, 0.45), (12.0, 6.2, 0.9), density=0.045)
     tx, ty = ox + 17.6, 9.6
-    cyl(c, "SP_TubBase", 1.35, (tx, ty, 0.0), (tx, ty, 0.30), P["stone"], 64)
+    cyl(c, "SP_TubBase", 1.35, (tx, ty, 0.0), (tx, ty, 0.30), P["marble"], 64)
     for k in range(36):                                         # a hollow stone ring, so the water shows
         a = 2 * math.pi * k / 36
-        rb(c, f"SP_TubRing{k}", (0.24, 0.26, 0.28), (tx + 1.24 * math.cos(a), ty + 1.24 * math.sin(a), 0.44), P["stone"], 0.01, (0, 0, a))
+        rb(c, f"SP_TubRing{k}", (0.24, 0.26, 0.28), (tx + 1.24 * math.cos(a), ty + 1.24 * math.sin(a), 0.44), P["marble"], 0.01, (0, 0, a))
     cyl(c, "SP_TubW", 1.14, (tx, ty, 0.30), (tx, ty, 0.50), water("v3_tub_w", wave=3.0, speed=1.2), 64)
     cyl(c, "SP_TubFloor", 1.14, (tx, ty, 0.29), (tx, ty, 0.30), P["pool"], 64)
     steam(c, "SP_TubSteam", (tx, ty, 1.3), (2.6, 2.6, 1.8), density=0.45)
@@ -1010,13 +1010,13 @@ def s_spa(ox=SPA):
     for k in range(7):
         prop(c, "tree_small_02", f"SP_Garden{k}", (ox - 2.0 + k * 3.8, D + 6.0 + (k % 2) * 3.0, 0.0), 50.0 * k, 1.5)
     box(c, "SP_Lawn", (ox - 60.0, D + 0.3, -0.2), (ox + W + 60.0, D + 80.0, -0.05), P["grass"])
-    box(c, "SP_GardenWall", (ox - 30.0, D + 13.0, 0.0), (ox + W + 30.0, D + 13.4, 2.8), P["stone"], 0.01)
+    box(c, "SP_GardenWall", (ox - 30.0, D + 13.0, 0.0), (ox + W + 30.0, D + 13.4, 2.8), P["wall"], 0.01)
     for k in range(12):
         prop(c, "shrub_01" if k % 2 else "shrub_02", f"SP_Hedge{k}", (ox - 4.0 + k * 2.4, D + 12.2, 0.0), 30.0 * k, 1.6)
     for k in range(4):
         box(c, f"SP_Sconce{k}", (ox + 0.0, 2.0 + k * 3.0, 2.2), (ox + 0.08, 2.3 + k * 3.0, 2.8), P["lamp"], 0.01)
         light(c, f"SP_ScL{k}", "POINT", (ox + 0.2, 2.15 + k * 3.0, 2.5), 25.0, 2700.0, size=0.1)
-    dl(c, "SP", [(ox + x, y) for x in (2.5, 7.0, 11.0, 15.0, 18.0) for y in (1.6, 11.4)], H - 0.22, power=55.0, temp=2800.0)
+    dl(c, "SP", [(ox + x, y) for x in (2.5, 7.0, 11.0, 15.0, 18.0) for y in (1.6, 11.4)], H - 0.22, power=55.0, temp=3400.0)
 
 
 # ====================================================================================================== G  kitchen + laundry
@@ -1160,7 +1160,7 @@ def ghost_mat(name, amount=0.18):
     return m
 
 
-def floor_loops(c, tag, x0, x1, y0, y1, z, pitch=0.2, r=0.012):
+def floor_loops(c, tag, x0, x1, y0, y1, z, pitch=0.2, r=0.012, kind="hot", amp=0.9):
     """A serpentine underfloor heating loop (hot water, flowing) between x0..x1, y0..y1 at height z."""
     pts = []
     y = y0
@@ -1170,10 +1170,61 @@ def floor_loops(c, tag, x0, x1, y0, y1, z, pitch=0.2, r=0.012):
         pts += [(a, y, z), (b, y, z)]
         y += pitch
         k += 1
-    m = flow_mat(f"{tag}_floorloop", "hot", "S", lam=0.6, v=0.35, amp=1.4)
+    m = flow_mat(f"{tag}_floorloop_{kind}", kind, "S", lam=0.6, v=0.35, amp=amp)
     path = mep.fillet([Vector(p) for p in pts], pitch * 0.45)
     ob, _ = mep.sweep(f"{tag}_Loop", c, path, r, m)
     return ob
+
+
+
+def scan_floor(c, tag, base_mat, x_from, x_to, y0, y1, z_top, width=2.2):
+    """X-ray scan: the floor stays a real floor; a band travels across it and, inside the band, the floor turns to
+    glass so the pipes beneath show. Two thin light lines mark the band's edges (a scanner, not a glowing block)."""
+    m = base_mat.copy()
+    m.name = f"{tag}_scanfloor"
+    nt = m.node_tree
+    out = next(n for n in nt.nodes if n.bl_idname == "ShaderNodeOutputMaterial")
+    src = out.inputs["Surface"].links[0].from_socket
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(geo.outputs["Position"], sep.inputs["Vector"])
+    cen = nt.nodes.new("ShaderNodeValue")
+    sub = nt.nodes.new("ShaderNodeMath")
+    sub.operation = "SUBTRACT"
+    nt.links.new(sep.outputs["X"], sub.inputs[0])
+    nt.links.new(cen.outputs[0], sub.inputs[1])
+    ab = nt.nodes.new("ShaderNodeMath")
+    ab.operation = "ABSOLUTE"
+    nt.links.new(sub.outputs[0], ab.inputs[0])
+    lt = nt.nodes.new("ShaderNodeMath")
+    lt.operation = "LESS_THAN"
+    lt.inputs[1].default_value = width / 2
+    nt.links.new(ab.outputs[0], lt.inputs[0])
+    k = nt.nodes.new("ShaderNodeMath")
+    k.operation = "MULTIPLY"
+    k.inputs[1].default_value = 0.88
+    nt.links.new(lt.outputs[0], k.inputs[0])
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mx = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(k.outputs[0], mx.inputs["Fac"])
+    nt.links.new(src, mx.inputs[1])
+    nt.links.new(tr.outputs["BSDF"], mx.inputs[2])
+    nt.links.new(mx.outputs["Shader"], out.inputs["Surface"])
+    line_m = emit(f"{tag}_scanline", (0.85, 0.95, 1.0), 6.0)
+    lines = [box(c, f"{tag}_ScanL{i}", (-0.006, y0, z_top + 0.001), (0.006, y1, z_top + 0.004), line_m) for i in range(2)]
+
+    def anim(n, cen=cen, nt=nt, lines=lines):
+        for f, xc in ((1, x_from), (n, x_to)):
+            cen.outputs[0].default_value = xc
+            cen.outputs[0].keyframe_insert("default_value", frame=f)
+            for i, ob in enumerate(lines):
+                ob.location.x = xc + (-1 if i == 0 else 1) * width / 2
+                ob.keyframe_insert("location", index=0, frame=f)
+        kf_linear(nt)
+        for ob in lines:
+            kf_linear(ob)
+    ANIM.append(anim)
+    return m
 
 
 def chair(c, name, x, y, rz, mat):
@@ -1294,65 +1345,108 @@ SPS = 3300.0
 
 
 def s_spa_suite(ox=SPS, xray=False):
-    """The spa: a treatment room (massage bed, warm towels, candles, stone) opening onto the spa showers and a warm
-    relaxation lounge. xray: the stone floor turns to glass and the underfloor hot-water loops show, flowing."""
+    """The spa (v4.1, Dev: 'no tan walls, no backrooms, a real interior'): a white-marble treatment room with a proper
+    treatment bed, towel shelves, oil trolley, heated towel rail, pendant and a garden window; a relaxation lounge with
+    oak loungers, tea, plants and a fluted white wall. Neutral light. xray: the lounge floor turns to glass and the
+    underfloor hot-water loops show, flowing."""
     c = coll("V4_SpaSuite")
-    W, D, H = 16.0, 9.0, 3.2
-    flo = ghost_mat("v4_spa_ghost", 0.15) if xray else P["stone"]
-    box(c, "SS_Floor", (ox - 0.2, -0.2, -0.05), (ox + W + 0.2, D + 0.2, 0.0), flo)
+    W, D, H = 14.0, 8.0, 3.2
+    white_m = P["wall"]
+    floor_m = scan_floor(c, f"SS{xray}", P["marble"], ox + 6.6, ox + W - 0.8, 0.0, D, 0.0, width=2.4) if xray else P["marble"]
+    fluted = std._principled("v41_fluted", (0.86, 0.86, 0.85), rough=0.35, coat=0.2, noise=0.02)
+    charcoal = std._principled("v41_charcoal", (0.05, 0.055, 0.06), rough=0.5, noise=0.02)
+    box(c, "SS_Floor", (ox - 0.2, -0.2, -0.03), (ox + W + 0.2, D + 0.2, 0.0), floor_m)
     box(c, "SS_Screed", (ox - 0.2, -0.2, -0.22), (ox + W + 0.2, D + 0.2, -0.15), P["concrete"])
     if xray:
-        floor_loops(c, "SS", ox + 0.4, ox + W - 0.4, 0.4, D - 0.4, -0.09, pitch=0.25, r=0.016)
-    box(c, "SS_Ceil", (ox - 0.2, -0.2, H), (ox + W + 0.2, D + 0.2, H + 0.3), P["walnut"], 0.003)
-    for nm, lo, hi in (("W", (ox - 0.3, -0.2, 0.0), (ox, D + 0.2, H)), ("E", (ox + W, -0.2, 0.0), (ox + W + 0.3, D + 0.2, H)),
-                       ("N", (ox - 0.3, D, 0.0), (ox + W + 0.3, D + 0.3, H))):
-        box(c, f"SS_Wall{nm}", lo, hi, P["stone"], 0.004)
-    box(c, "SS_Div1", (ox + 5.4, 0.0, 0.0), (ox + 5.55, D - 2.2, H), P["stone"], 0.004)
-    box(c, "SS_Div2", (ox + 10.4, 2.2, 0.0), (ox + 10.55, D, H), P["stone"], 0.004)
-    # treatment room (0..5.4): massage bed, towels, candles, warm light
-    box(c, "SS_Bed", (ox + 1.6, 3.6, 0.0), (ox + 2.4, 5.6, 0.62), P["walnut"], 0.02)
-    rb(c, "SS_BedPad", (0.78, 1.96, 0.1), (ox + 2.0, 4.6, 0.68), P["linen"], 0.04)
-    rb(c, "SS_BedTowel", (0.8, 0.5, 0.03), (ox + 2.0, 5.1, 0.745), P["fabric_t"], 0.01)
-    box(c, "SS_Cab", (ox + 0.1, 1.0, 0.0), (ox + 0.6, 2.6, 0.9), P["walnut"], 0.006)
-    box(c, "SS_Warmer", (ox + 0.1, 1.2, 0.9), (ox + 0.55, 2.4, 1.4), std._principled("v4_warmer", (0.9, 0.9, 0.9), rough=0.2, trans=0.6), 0.01)
-    for k in range(6):                                         # rolled warm towels inside the warmer
-        cyl(c, f"SS_TRoll{k}", 0.06, (ox + 0.15, 1.35 + k * 0.17, 1.0 + (k % 2) * 0.13), (ox + 0.5, 1.35 + k * 0.17, 1.0 + (k % 2) * 0.13), P["linen"], 16)
-    light(c, "SS_WarmerL", "POINT", (ox + 0.35, 1.8, 1.25), 6.0, 2400.0, size=0.1)
+        box(c, "SS_Insul", (ox - 0.2, -0.2, -0.15), (ox + W + 0.2, D + 0.2, -0.13), std._principled("v41_insul", (0.55, 0.57, 0.6), rough=0.8))
+        floor_loops(c, "SS", ox + 6.4, ox + W - 0.3, 0.3, D - 0.3, -0.08, pitch=0.2, r=0.018, kind=xray, amp=0.7)
+    box(c, "SS_Ceil", (ox - 0.2, -0.2, H), (ox + W + 0.2, D + 0.2, H + 0.3), white_m)
+    box(c, "SS_Cove", (ox + 0.3, 0.3, H - 0.02), (ox + W - 0.3, 0.34, H), P["cove"])
+    box(c, "SS_WallW", (ox - 0.3, -0.2, 0.0), (ox, D + 0.2, H), white_m, 0.004)
+    box(c, "SS_WallE", (ox + W, -0.2, 0.0), (ox + W + 0.3, D + 0.2, H), white_m, 0.004)
+    box(c, "SS_WallS", (ox - 0.3, -0.3, 0.0), (ox + W + 0.3, 0.0, H), white_m, 0.004)
+    K.wall(c, "SS_WallN", ox - 0.3, ox + W + 0.3, 0.0, H, D, 0.25, white_m, [(ox + 0.8, ox + 5.0, 0.5, H - 0.3), (ox + 7.0, ox + 13.4, 0.0, H - 0.3)])
+    K.slider(c, "SS_Win1", ox + 0.8, ox + 5.0, 0.5, H - 0.3, D, panels=2, portal=True)
+    K.slider(c, "SS_Win2", ox + 7.0, ox + 13.4, 0.0, H - 0.3, D, panels=4, portal=True)
+    box(c, "SS_Garden", (ox - 40.0, D + 0.3, -0.2), (ox + W + 40.0, D + 40.0, -0.05), P["grass"])
+    box(c, "SS_GWall", (ox - 20.0, D + 9.0, 0.0), (ox + W + 20.0, D + 9.4, 2.6), white_m, 0.01)
+    for k in range(9):
+        prop(c, "tree_small_02" if k % 2 else "shrub_02", f"SS_GTree{k}", (ox - 2.0 + k * 2.2, D + 4.0 + (k % 3), 0.0), 40.0 * k, 1.4 if k % 2 else 1.6)
+    # divider with a wide opening
+    box(c, "SS_DivA", (ox + 6.0, 0.0, 0.0), (ox + 6.15, 2.6, H), white_m, 0.003)
+    box(c, "SS_DivB", (ox + 6.0, 5.0, 0.0), (ox + 6.15, D, H), white_m, 0.003)
+    box(c, "SS_DivTop", (ox + 6.0, 2.6, 2.5), (ox + 6.15, 5.0, H), white_m, 0.003)
+    # --- treatment room (0..6): fluted white feature wall, treatment bed, shelves, trolley, towel rail, pendant
+    for k in range(26):
+        y = 1.2 + k * 0.17
+        rb(c, f"SS_Flute{k}", (0.06, 0.12, 2.6), (ox + 0.05, y, 1.3), fluted, 0.03)
+    box(c, "SS_FluteCove", (ox + 0.12, 1.1, 2.62), (ox + 0.16, 5.7, 2.64), P["cove"])
+    bx, by = ox + 2.4, 3.4
+    for k, (dx, dy) in enumerate(((-0.32, -0.85), (0.32, -0.85), (-0.32, 0.85), (0.32, 0.85))):
+        box(c, f"SS_BedLeg{k}", (bx + dx - 0.03, by + dy - 0.03, 0.0), (bx + dx + 0.03, by + dy + 0.03, 0.62), P["oak"], 0.005)
+    box(c, "SS_BedFrame", (bx - 0.36, by - 0.95, 0.55), (bx + 0.36, by + 0.95, 0.62), P["oak"], 0.01)
+    rb(c, "SS_BedPad", (0.74, 1.92, 0.1), (bx, by, 0.68), std._principled("v41_pad", (0.80, 0.80, 0.79), rough=0.7, sheen=0.4), 0.04)
+    rb(c, "SS_FaceCradle", (0.3, 0.26, 0.08), (bx, by + 1.06, 0.66), std._principled("v41_pad2", (0.80, 0.80, 0.79), rough=0.7), 0.04)
+    rb(c, "SS_BedTowel", (0.76, 0.9, 0.02), (bx, by - 0.4, 0.745), P["linen"], 0.008)
+    rb(c, "SS_BedRunner", (0.78, 0.18, 0.025), (bx, by - 0.65, 0.755), P["fabric_t"], 0.008)
+    for k in range(3):                                         # rolled towels at the foot of the bed
+        cyl(c, f"SS_BedRoll{k}", 0.05, (bx - 0.25 + k * 0.17, by - 0.85, 0.79), (bx - 0.25 + k * 0.17, by - 0.6, 0.79), P["linen"], 16)
+    box(c, "SS_Rug", (bx - 1.0, by - 1.6, 0.0), (bx + 1.0, by + 1.6, 0.01), std._principled("v41_rug", (0.55, 0.56, 0.57), rough=0.95, sheen=0.4, noise=0.06))
+    # open oak shelves: folded towels, bowls, plants, candles
+    sx0 = ox + 4.4
+    for k in range(4):
+        box(c, f"SS_Shelf{k}", (sx0, 0.15, 0.3 + k * 0.5), (sx0 + 1.4, 0.55, 0.34 + k * 0.5), P["oak"], 0.004)
+    for k in range(2):
+        box(c, f"SS_ShelfSide{k}", (sx0 + k * 1.36, 0.15, 0.0), (sx0 + k * 1.36 + 0.04, 0.55, 2.0), P["oak"], 0.003)
+    for k in range(3):
+        for j in range(3):
+            rb(c, f"SS_TowelSt{k}{j}", (0.36, 0.32, 0.07), (sx0 + 0.25 + k * 0.45, 0.35, 0.38 + j * 0.075), P["linen"], 0.02)
+    for k in range(3):
+        cyl(c, f"SS_Bowl{k}", 0.09, (sx0 + 0.3 + k * 0.45, 0.35, 0.84), (sx0 + 0.3 + k * 0.45, 0.35, 0.9), P["ceramic"], 24)
+    prop(c, "ceramic_vase_02", "SS_ShVase", (sx0 + 1.0, 0.35, 1.34), 0.0, 0.9)
+    prop(c, "potted_plant_04", "SS_ShPlant", (sx0 + 0.4, 0.35, 1.84), 0.0, 0.55)
+    for k in range(3):
+        cyl(c, f"SS_Candle{k}", 0.035, (sx0 + 0.2 + k * 0.12, 0.35, 1.34), (sx0 + 0.2 + k * 0.12, 0.35, 1.42 + 0.04 * k), P["ceramic"], 16)
+        light(c, f"SS_CandleL{k}", "POINT", (sx0 + 0.2 + k * 0.12, 0.35, 1.5 + 0.04 * k), 1.2, 2000.0, size=0.02)
+    # oil trolley (charcoal + amber glass bottles + stones)
+    box(c, "SS_Trolley", (bx + 0.7, by + 0.2, 0.0), (bx + 1.2, by + 0.7, 0.85), charcoal, 0.01)
+    amber = std._principled("v41_amber_glass", (0.45, 0.22, 0.05), rough=0.08, trans=0.7, ior=1.5)
+    for k in range(4):
+        cyl(c, f"SS_Oil{k}", 0.03, (bx + 0.78 + (k % 2) * 0.14, by + 0.3 + (k // 2) * 0.18, 0.85), (bx + 0.78 + (k % 2) * 0.14, by + 0.3 + (k // 2) * 0.18, 1.0), amber, 16)
     for k in range(5):
-        cyl(c, f"SS_Candle{k}", 0.035, (ox + 4.6 + (k % 2) * 0.15, 0.6 + k * 0.25, 0.0), (ox + 4.6 + (k % 2) * 0.15, 0.6 + k * 0.25, 0.12 + 0.05 * k), P["ceramic"], 16)
-        light(c, f"SS_CandleL{k}", "POINT", (ox + 4.6 + (k % 2) * 0.15, 0.6 + k * 0.25, 0.2 + 0.05 * k), 1.5, 1900.0, size=0.02)
-    prop(c, "potted_plant_01", "SS_Plant1", (ox + 4.8, D - 0.7, 0.0), 0.0, 1.3)
-    frame_art(c, "SS_Art", (ox + 0.02, 4.6, 1.6), 0.9, 1.2, 90.0, 41)
-    # heated towel rail (hot water) in the treatment room
-    hw = flow_mat("spa_hw", "hot", "S", lam=0.5, v=0.35, amp=1.0)
-    for k in range(6):
-        tube(c, f"SS_Rail{k}", [(ox + 5.38, 5.2, 0.6 + k * 0.2), (ox + 5.38, 6.4, 0.6 + k * 0.2)], 0.012, P["brass"])
-    for y in (5.2, 6.4):
-        cyl(c, f"SS_RailPost{y:.0f}", 0.016, (ox + 5.38, y, 0.5), (ox + 5.38, y, 1.7), P["brass"], 12)
-    rb(c, "SS_RailTowel", (0.05, 1.0, 0.6), (ox + 5.33, 5.8, 1.3), P["linen"], 0.02)
-    # spa showers (5.55..10.4): three rain heads running, steam
-    for k in range(3):
-        x = ox + 6.6 + k * 1.4
-        cyl(c, f"SS_Head{k}", 0.15, (x, 6.2, 2.5), (x, 6.2, 2.52), P["brass"], 32)
-        rain(c, f"SS_Rain{k}", (x, 6.2, 2.49), 0.02, n=10, r=0.11)
-        box(c, f"SS_ShGlass{k}", (x + 0.68, 4.8, 0.0), (x + 0.7, D, 2.2), P["glass"])
-    steam(c, "SS_ShSteam", (ox + 8.0, 6.6, 1.6), (3.6, 2.0, 1.8), density=0.06)
-    light(c, "SS_ShL", "AREA", (ox + 8.0, 6.2, H - 0.05), 120.0, 3200.0, size=4.0, size_y=1.5, target=(ox + 8.0, 6.2, 0.0))
-    light(c, "SS_TrL", "AREA", (ox + 2.6, 4.6, H - 0.05), 60.0, 2700.0, size=2.0, target=(ox + 2.6, 4.6, 0.0))
-    box(c, "SS_ShTile", (ox + 5.55, D - 0.05, 0.0), (ox + 10.4, D, H), P["marble"])
-    # relaxation lounge (10.55..16): loungers, warm lamps, tea
-    for k in range(3):
-        y = 1.2 + k * 2.4
-        box(c, f"SS_Lng{k}", (ox + 11.5, y, 0.0), (ox + 13.4, y + 0.75, 0.35), P["oak"], 0.02)
-        rb(c, f"SS_LngC{k}", (1.85, 0.7, 0.1), (ox + 12.45, y + 0.37, 0.42), P["boucle"], 0.04)
-        rb(c, f"SS_LngP{k}", (0.35, 0.6, 0.2), (ox + 13.25, y + 0.37, 0.55), P["linen"], 0.06, (0, math.radians(20), 0))
-        prop(c, "side_table_01", f"SS_LngT{k}", (ox + 14.2, y + 0.4, 0.0), 0.0, 0.85)
-        cyl(c, f"SS_Tea{k}", 0.04, (ox + 14.2, y + 0.4, 0.5), (ox + 14.2, y + 0.4, 0.58), P["ceramic"], 16)
-    for k in range(3):
-        box(c, f"SS_Sconce{k}", (ox + W - 0.08, 1.6 + k * 2.4, 1.6), (ox + W, 1.9 + k * 2.4, 2.2), P["lamp"], 0.01)
-        light(c, f"SS_ScL{k}", "POINT", (ox + W - 0.25, 1.75 + k * 2.4, 1.9), 14.0, 2500.0, size=0.08)
-    prop(c, "potted_plant_02", "SS_Plant2", (ox + W - 0.8, D - 0.8, 0.0), 0.0, 1.5)
-    dl(c, "SS", [(ox + x, y) for x in (2.0, 3.6, 7.9, 13.0) for y in (2.0, 6.0)], H, power=24.0, temp=2700.0)
+        ball(c, f"SS_Stone{k}", 0.035, (bx + 1.02 + (k % 2) * 0.05, by + 0.32 + k * 0.07, 0.88), charcoal, 12)
+    # heated towel rail (chrome) by the door, fed by hot water
+    for k in range(7):
+        tube(c, f"SS_Rail{k}", [(ox + 5.95, 5.3, 0.55 + k * 0.18), (ox + 5.95, 6.4, 0.55 + k * 0.18)], 0.012, P["steel"])
+    for y in (5.3, 6.4):
+        cyl(c, f"SS_RailPost{y:.0f}", 0.016, (ox + 5.95, y, 0.45), (ox + 5.95, y, 1.75), P["steel"], 12)
+    rb(c, "SS_RailTowel", (0.05, 0.9, 0.6), (ox + 5.9, 5.85, 1.3), P["linen"], 0.02)
+    ball(c, "SS_Pendant", 0.22, (bx, by, 2.15), P["lamp"], 32)
+    cyl(c, "SS_PendCord", 0.004, (bx, by, 2.37), (bx, by, H), charcoal, 8)
+    light(c, "SS_PendL", "POINT", (bx, by, 2.15), 35.0, 3000.0, size=0.2)
+    drapes(c, "SS_Tr", ox + 0.9, ox + 4.9, D - 0.3, H - 0.1)
+    prop(c, "potted_plant_02", "SS_Plant1", (ox + 5.4, D - 0.7, 0.0), 0.0, 1.4)
+    stool = std._principled("v41_stool", (0.82, 0.80, 0.76), rough=0.6, sheen=0.4)
+    cyl(c, "SS_Stool", 0.22, (bx + 0.9, by - 0.9, 0.45), (bx + 0.9, by - 0.9, 0.52), stool, 24)
+    cyl(c, "SS_StoolLeg", 0.03, (bx + 0.9, by - 0.9, 0.0), (bx + 0.9, by - 0.9, 0.45), P["steel"], 12)
+    # --- relaxation lounge (6.15..14): loungers facing the garden, tea, plants, fluted wall
+    for k in range(24):
+        x = ox + 6.6 + k * 0.3
+        rb(c, f"SS_LFlute{k}", (0.12, 0.06, 2.6), (x, 0.05, 1.3), fluted, 0.03)
+    for k in range(4):
+        x = ox + 7.0 + k * 1.6
+        box(c, f"SS_LngBase{k}", (x, 3.2, 0.0), (x + 0.75, 5.2, 0.32), P["oak"], 0.02)
+        rb(c, f"SS_LngSeat{k}", (0.72, 1.3, 0.1), (x + 0.375, 4.55, 0.38), P["linen"], 0.04)
+        rb(c, f"SS_LngBack{k}", (0.72, 0.75, 0.1), (x + 0.375, 3.6, 0.6), P["linen"], 0.04, (math.radians(-40), 0, 0))
+        rb(c, f"SS_LngThrow{k}", (0.74, 0.35, 0.03), (x + 0.375, 4.9, 0.45), P["fabric_t"], 0.01)
+        if k < 3:
+            prop(c, "side_table_01", f"SS_LngT{k}", (x + 1.18, 4.0, 0.0), 0.0, 0.8)
+            cyl(c, f"SS_Tea{k}", 0.04, (x + 1.18, 4.0, 0.48), (x + 1.18, 4.0, 0.56), P["ceramic"], 16)
+    for k, (x, y) in enumerate(((ox + 6.5, 0.8), (ox + 13.4, 0.8), (ox + 13.4, 6.0))):
+        prop(c, "potted_plant_02", f"SS_LPlant{k}", (x, y, 0.0), 30.0 * k, 1.5)
+    prop(c, "sofa_02", "SS_Sofa", (ox + 10.2, 1.2, 0.0), 0.0, 1.0)
+    prop(c, "modern_coffee_table_01", "SS_Coffee", (ox + 10.2, 2.3, 0.0), 0.0, 1.0)
+    dl(c, "SS", [(ox + x, y) for x in (1.5, 3.4, 5.0, 7.8, 10.2, 12.6) for y in (1.6, 5.6)], H, power=32.0, temp=2900.0)
 
 
 LINE = 3600.0
@@ -1402,7 +1496,8 @@ LIGHT = {   # world: hdri, strength, rotation, tint; sun; exposure. Shaped light
     "banquet":  dict(hdri="evening_road_01_puresky", ws=0.05, wr=0.0, tint=(1, 1, 1), exposure=0.0, sun=None),
     "gym":      dict(hdri="evening_road_01_puresky", ws=0.6, wr=100.0, tint=(1.0, 0.95, 0.9), exposure=0.1,
                      sun=dict(elev=6.0, az=0.0, energy=2.2, temp=3600.0)),
-    "spa_in":   dict(hdri="kloppenheim_06_puresky", ws=0.03, wr=0.0, tint=(1, 1, 1), exposure=1.1, sun=None),
+    "spa_in":   dict(hdri="kloofendal_48d_partly_cloudy_puresky", ws=0.5, wr=200.0, tint=(0.94, 0.97, 1.04), exposure=0.35,
+                     sun=dict(elev=18.0, az=190.0, energy=1.8, temp=6200.0)),
     "laundry":  dict(hdri="kloofendal_48d_partly_cloudy_puresky", ws=0.35, wr=180.0, tint=(1.0, 0.97, 0.92), exposure=-0.35,
                      sun=dict(elev=20.0, az=180.0, energy=2.2, temp=4300.0)),
 }
@@ -1438,9 +1533,10 @@ SHOTS_FILM = [
     ("H25", 6.6, "lobby", "lobby_eve", [(0, (LOB + 7.6, 12.2, 1.6), (LOB + 12.0, 0.0, 2.2)), (1, (LOB + 8.4, 11.8, 1.6), (LOB + 12.5, 0.0, 2.2))], dict(lens=24.0, shift_y=0.06)),
     ("H30", 9.0, "banquet", "banquet", [(0, (BQ + 1.4, 1.0, 1.7), (BQ + 14.0, 14.0, 1.6)), (1, (BQ + 5.0, 1.6, 1.75), (BQ + 15.0, 14.5, 1.6))], dict(lens=22.0, shift_y=0.06)),
     ("H31", 6.5, "gym", "gym", [(0, (GYM + 3.2, 1.0, 1.6), (GYM + 9.0, 7.2, 1.2)), (1, (GYM + 4.6, 1.4, 1.6), (GYM + 10.5, 7.2, 1.2))], dict(lens=22.0, shift_y=0.06)),
-    ("H32", 8.0, "spa_suite", "spa_in", [(0, (SPS + 4.6, 0.8, 1.55), (SPS + 1.4, 5.0, 0.9)), (1, (SPS + 4.2, 1.4, 1.5), (SPS + 1.2, 5.2, 0.9))], dict(lens=22.0)),
+    ("H32", 8.0, "spa_suite", "spa_in", [(0, (SPS + 5.3, 0.9, 1.6), (SPS + 1.6, 4.6, 0.9)), (1, (SPS + 4.9, 1.3, 1.55), (SPS + 1.5, 4.8, 0.9))], dict(lens=22.0)),
     ("H33", 8.0, "spa_suite", "spa_in", [(0, (SPS + 7.0, 1.6, 1.6), (SPS + 8.0, 7.5, 1.4)), (1, (SPS + 8.6, 1.9, 1.6), (SPS + 8.4, 7.5, 1.35))], dict(lens=22.0)),
-    ("H34", 8.0, "spa_suite_x", "spa_in", [(0, (SPS + 11.0, 0.6, 2.0), (SPS + 13.0, 5.0, 0.0)), (1, (SPS + 12.0, 0.8, 1.9), (SPS + 13.5, 5.0, 0.0))], dict(lens=22.0, level=False)),
+    ("H34", 7.0, "spa_suite_x", "spa_in", [(0, (SPS + 6.6, 0.8, 1.75), (SPS + 10.2, 4.8, 0.0)), (1, (SPS + 7.2, 0.9, 1.7), (SPS + 10.8, 4.8, 0.0))], dict(lens=20.0, level=False)),
+    ("H37", 6.0, "spa_suite_c", "spa_in", [(0, (SPS + 13.4, 0.9, 1.75), (SPS + 9.8, 4.8, 0.0)), (1, (SPS + 12.8, 1.0, 1.7), (SPS + 9.2, 4.8, 0.0))], dict(lens=20.0, level=False)),
     ("H35", 8.0, "guest_floor", "winter", [(0, (RX1 - 0.5, 5.0, 1.7), (RX0 + 2.6, 7.4, 0.0)), (1, (RX1 - 0.7, 5.6, 1.65), (RX0 + 2.4, 7.6, 0.0))], dict(lens=20.0, level=False)),
     ("H36", 9.0, "lineup", "studio", [(0, (LINE + 4.0, -12.5, 1.5), (LINE + 5.2, 0.0, 1.0)), (1, (LINE + 6.0, -12.0, 1.45), (LINE + 5.6, 0.0, 1.0))], dict(lens=28.0, fan=True)),
     ("H26", 4.4, "studio", "studio", [(0, (STU - 0.4, -4.4, 0.95), (STU, 0.0, 0.75)), (1, (STU - 0.2, -4.0, 0.95), (STU, 0.0, 0.75))], dict(lens=40.0, fan=True)),
@@ -1450,7 +1546,7 @@ BUILD = {"lobby": lambda: s_lobby(), "guest": lambda: s_guest(mode="day"), "gues
          "riser_today": lambda: s_riser(mode="today"), "riser_avitor": lambda: s_riser(mode="avitor"), "boiler": lambda: s_boiler(),
          "roof_today": lambda: s_roof(mode="today"), "roof_avitor": lambda: s_roof(mode="avitor"), "studio": lambda: s_studio(),
          "studio_open": lambda: s_studio(open_=True), "spa": lambda: s_spa(), "kitchen": lambda: s_kitchen(), "laundry": lambda: s_laundry(),
-         "banquet": lambda: s_banquet(), "gym": lambda: s_gym(), "spa_suite": lambda: s_spa_suite(), "spa_suite_x": lambda: s_spa_suite(xray=True),
+         "banquet": lambda: s_banquet(), "gym": lambda: s_gym(), "spa_suite": lambda: s_spa_suite(), "spa_suite_x": lambda: s_spa_suite(xray="hot"), "spa_suite_c": lambda: s_spa_suite(xray="cold"),
          "guest_floor": lambda: s_guest(mode="winterfloor"), "lineup": lambda: s_lineup()}
 
 
