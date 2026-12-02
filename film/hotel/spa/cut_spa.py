@@ -56,7 +56,7 @@ B = [
     dict(L=9.0, vo=[("S06", 2.4)], seg=[("K09", 0.0, 6.2), ("CARD:logo", 0, 2.8)]),
     # 6 the idea
     dict(L=8.3, vo=[("S07", 0.3)], seg=[("K09b", 0.0, 8.3)],
-         t=[(0.6, 3.6, ["Heat out of your rooms and your plunge pool"], "low"), (4.6, 3.6, ["...into your hot water"], "low")]),
+         t=[(0.6, 3.6, ["Heat out of your rooms", "and your plunge pool"], "low"), (4.6, 3.6, ["...into your hot water"], "low")]),
     # 7 this spa: two 12 TR on the terrace
     dict(L=10.9, vo=[("S08", 0.3)], seg=[("K11", 0.0, 10.9)], amb="SA_terrace",
          t=[(1.7, 3.5, ["Two AVITOR 12 TR, on the terrace"], "low"),
@@ -92,7 +92,7 @@ B = [
     dict(L=6.6, vo=[("S19", 0.4)], seg=[("K22", 0.0, 6.6)], amb="SA_terrace", panel="forty"),
     # 19 why two: safe mode
     dict(L=14.8, vo=[("S20", 0.3)], seg=[("K23", 0.0, 14.8)], amb="SA_terrace", panel="phone",
-         t=[(0.6, 3.3, ["Why two? Every booking matters"], "low"), (6.2, 3.8, ["Safe mode · the other keeps the spa running"], "low")]),
+         t=[(0.6, 3.3, ["Why two? Every booking matters"], "low"), (6.2, 3.8, ["Safe mode · the other keeps the spa running"], "top")]),   # top: the low line covered the logo
     # 20 seven models
     dict(L=6.6, vo=[("S21", 0.4)], seg=[("K24", 0.0, 6.6)], panel="sizes",
          t=[(3.6, 2.9, ["Sized for your spa by our engineers"], "low")]),
@@ -186,6 +186,8 @@ def title_png(name, lines, style):
         y = (H_ - lh * len(lines)) // 2
     elif style == "foot":
         y = H_ - z(50)
+    elif style == "top":                       # same caption, top-left, where a machine fills the bottom of the frame
+        y = z(110)
     else:
         y = H_ - z(120) - lh * (len(lines) - 1)
     pos = []
@@ -193,7 +195,7 @@ def title_png(name, lines, style):
         w = d.textlength(ln, font=f)
         x = (W_ - w) / 2 if style in ("mid", "foot") else z(96)
         pos.append((x, y + k * lh, ln))
-    if style == "low":
+    if style in ("low", "top"):
         x1 = max(d.textlength(ln, font=f) for ln in lines) + z(96)
         soft_dark(im, [-z(240), pos[0][1] - z(100), x1 + z(160), pos[-1][1] + lh + z(90)])
 
@@ -201,7 +203,7 @@ def title_png(name, lines, style):
         for x, yy, ln in pos:
             dd.text((x, yy), ln, font=f, fill=col or (246, 245, 242, 255))
     shadowed(im, dr)
-    if style == "low":
+    if style in ("low", "top"):
         d = ImageDraw.Draw(im)
         d.rectangle([z(96), pos[0][1] - z(16), z(124), pos[0][1] - z(12)], fill=(230, 40, 50, 255))
         d.rectangle([z(124), pos[0][1] - z(16), z(152), pos[0][1] - z(12)], fill=(30, 110, 240, 255))
