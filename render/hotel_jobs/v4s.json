@@ -1,1 +1,1 @@
-{"name": "v4s", "shots": "H32,H34,H37,H35,H16,H16b", "fps": 60, "res": 1920, "spp": 16, "chunk": 90, "account": "forbidden", "maxc": 40, "script": "film/hotel/v3/film_v3.py"}
+{"name": "v4s", "shots": "H32,H34,H37,H35,H16,H16b", "fps": 60, "res": 1920, "spp": 16, "chunk": 90, "account": "forbidden", "maxc": 40, "script": "film/hotel/v3/film_v3.py", "go": 2}
