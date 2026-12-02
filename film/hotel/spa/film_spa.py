@@ -1085,7 +1085,7 @@ def s_thermal(ox=THR, xray=False):
         box(c, f"TH_PW{nm}", lo, hi, P["pool_sp"])
     for nm, lo, hi in (("N", (px0 - 0.3, py1, -0.02), (px1 + 0.3, py1 + 0.3, 0.03)), ("S", (px0 - 0.3, py0 - 0.3, -0.02), (px1 + 0.3, py0, 0.03)),
                        ("W", (px0 - 0.3, py0, -0.02), (px0, py1, 0.03)), ("E", (px1, py0, -0.02), (px1 + 0.3, py1, 0.03))):
-        box(c, f"TH_Cope{nm}", lo, hi, P["marble"])
+        box(c, f"TH_Cope{nm}", lo, hi, stone)                          # honed coping: no polished edge by the water
     box(c, "TH_PWater", (px0, py0, -0.12), (px1, py1, -0.10), water("sp_vital_w", tint=(0.78, 0.90, 0.90), wave=1.3, speed=0.35))
     for k in range(5):
         light(c, f"TH_PUW{k}", "POINT", (px0 + 0.9 + k * 1.7, py0 + 0.12, -0.7), 20.0, 3600.0, size=0.08)
@@ -1137,7 +1137,7 @@ def s_thermal(ox=THR, xray=False):
     for i in range(52):
         x = ox + 0.95 + i * 0.15
         box(c, f"TH_CladF{i}", (x, 0.031, 0.0), (x + 0.06, 0.058, H - 0.35), P["oak"], 0.004)
-    light(c, "TH_CladL", "AREA", (ox + 4.8, 0.28, H - 0.42), 160.0, 2700.0, size=7.6, size_y=0.08, target=(ox + 4.8, 0.06, 0.0))
+    light(c, "TH_CladL", "AREA", (ox + 4.8, 0.28, H - 0.42), 45.0, 2700.0, size=7.6, size_y=0.08, target=(ox + 4.8, 0.06, 0.0))
     box(c, "TH_WallE", (ox + W, -0.2, 0.0), (ox + W + 0.3, D + 0.2, H), P["wall"], 0.004)
     K.wall(c, "TH_WallN", ox - 0.28, ox + W + 0.28, 0.0, H, D, 0.25, P["wall"], [(ox + 0.6, ox + 10.8, 0.0, H - 0.3)])
     K.slider(c, "TH_Glass", ox + 0.6, ox + 10.8, 0.0, H - 0.3, D, panels=4, portal=True)
@@ -1344,6 +1344,7 @@ def s_showers(ox=SHW):
     for k in range(6):
         box(c, f"SH_Locker{k}", (ox + W - 0.6, 0.6 + k * 0.75, 0.0), (ox + W - 0.02, 1.33 + k * 0.75, 2.2), P["oak"], 0.004)
         box(c, f"SH_LockerPull{k}", (ox + W - 0.62, 1.2 + k * 0.75, 1.0), (ox + W - 0.6, 1.24 + k * 0.75, 1.3), P["brass"])
+    light(c, "SH_LockL", "AREA", (ox + W - 0.85, 2.85, H - 0.2), 110.0, 2700.0, size=0.08, size_y=4.4, target=(ox + W - 0.3, 2.85, 1.0))
     prop(c, "wicker_basket_02", "SH_Basket", (ox + 7.6, 2.8, 0.0), 0.0, 0.9)
     prop(c, "potted_plant_02", "SH_PlantA", (ox + 1.45, 2.82, 0.0), 0.4, 1.3)            # green under the skylight at the bench ends
     prop(c, "potted_plant_02", "SH_PlantB", (ox + 7.0, 2.85, 0.0), 2.1, 1.2)
