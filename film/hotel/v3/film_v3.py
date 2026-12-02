@@ -1245,25 +1245,26 @@ def s_banquet(ox=BQ):
     linear slot diffusers in the coffered ceiling breathing cool air."""
     c = coll("V4_Banquet")
     W, D, H = 26.0, 18.0, 6.0
+    satin = std._principled("v41_satin_white", (0.74, 0.745, 0.75), rough=0.55, coat=0.1, noise=0.01)
     box(c, "BQ_Floor", (ox - 0.2, -0.2, -0.12), (ox + W + 0.2, D + 0.2, 0.0), P["marble"])
-    box(c, "BQ_Carpet", (ox + 1.0, 1.0, 0.0), (ox + W - 1.0, D - 4.0, 0.012), std._principled("v4_carpet_red", (0.22, 0.05, 0.05), rough=0.95, sheen=0.6, noise=0.06))
-    box(c, "BQ_Ceil", (ox - 0.2, -0.2, H), (ox + W + 0.2, D + 0.2, H + 0.3), P["wall"])
+    box(c, "BQ_Carpet", (ox + 1.0, 1.0, 0.0), (ox + W - 1.0, D - 4.0, 0.012), std._principled("v41_carpet", (0.035, 0.07, 0.08), rough=0.95, sheen=0.6, noise=0.08))
+    box(c, "BQ_Ceil", (ox - 0.2, -0.2, H), (ox + W + 0.2, D + 0.2, H + 0.3), satin)
     for k in range(4):
         x = ox + 2.0 + k * 5.8
-        box(c, f"BQ_Cof{k}", (x, 2.0, H - 0.4), (x + 4.4, D - 4.0, H - 0.38), P["wall"])
+        box(c, f"BQ_Cof{k}", (x, 2.0, H - 0.4), (x + 4.4, D - 4.0, H - 0.38), satin)
         box(c, f"BQ_CofCove{k}", (x + 0.05, 2.05, H - 0.38), (x + 4.35, D - 4.05, H - 0.37), P["cove"])
         box(c, f"BQ_Slot{k}", (x + 0.2, 1.7, H - 0.402), (x + 4.2, 1.78, H - 0.4), P["plenum"])
     for nm, lo, hi in (("W", (ox - 0.3, -0.2, 0.0), (ox, D + 0.2, H)), ("E", (ox + W, -0.2, 0.0), (ox + W + 0.3, D + 0.2, H)),
                        ("S", (ox - 0.3, -0.3, 0.0), (ox + W + 0.3, 0.0, H)), ("N", (ox - 0.3, D, 0.0), (ox + W + 0.3, D + 0.3, H))):
-        box(c, f"BQ_Wall{nm}", lo, hi, P["wall_warm"], 0.004)
+        box(c, f"BQ_Wall{nm}", lo, hi, satin, 0.004)
     for k in range(10):                                         # fluted wall panels with sconces
         x = ox + 1.0 + k * 2.6
-        box(c, f"BQ_PanelS{k}", (x, 0.0, 0.0), (x + 2.2, 0.06, 4.2), P["walnut"], 0.003)
+        box(c, f"BQ_PanelS{k}", (x, 0.0, 0.0), (x + 2.2, 0.06, 4.2), P["marble"], 0.003)
         box(c, f"BQ_ScS{k}", (x + 2.3, 0.06, 2.6), (x + 2.5, 0.12, 2.95), P["lamp"], 0.01)
-        light(c, f"BQ_ScSL{k}", "POINT", (x + 2.4, 0.2, 2.8), 18.0, 2700.0, size=0.08)
+        light(c, f"BQ_ScSL{k}", "POINT", (x + 2.4, 0.2, 2.8), 12.0, 2900.0, size=0.08)
     # stage with a floral backdrop
     box(c, "BQ_Stage", (ox + 6.0, D - 3.6, 0.0), (ox + 20.0, D - 0.2, 0.6), P["walnut"], 0.01)
-    box(c, "BQ_Backdrop", (ox + 6.5, D - 0.5, 0.6), (ox + 19.5, D - 0.3, 5.2), std._principled("v4_backdrop", (0.85, 0.80, 0.72), rough=0.6, sheen=0.4), 0.01)
+    box(c, "BQ_Backdrop", (ox + 6.5, D - 0.5, 0.6), (ox + 19.5, D - 0.3, 5.2), std._principled("v41_backdrop", (0.80, 0.81, 0.80), rough=0.6, sheen=0.4), 0.01)
     flower = std._principled("v4_marigold", (0.85, 0.42, 0.04), rough=0.7, sheen=0.5, noise=0.08)
     blush = std._principled("v4_blush", (0.85, 0.62, 0.58), rough=0.7, sheen=0.5, noise=0.08)
     rnd = random.Random(4)
@@ -1276,7 +1277,7 @@ def s_banquet(ox=BQ):
     # round tables, linen, chairs, centrepieces
     cloth = P["linen"]
     gold = std.metal_mat("v4_gold", "#C9A45C", rough=0.3, metallic=1.0, bump_str=0.01)
-    chair_m = std._principled("v4_chair", (0.80, 0.72, 0.58), rough=0.5, sheen=0.4)
+    chair_m = std._principled("v41_chair", (0.72, 0.72, 0.70), rough=0.5, sheen=0.4)
     for i in range(3):
         for j in range(4):
             x, y = ox + 4.0 + j * 6.0, 3.2 + i * 3.6
@@ -1293,9 +1294,9 @@ def s_banquet(ox=BQ):
             a = 2 * math.pi * j / 12
             ball(c, f"BQ_Ch{k}{j}", 0.07, (x + 0.6 * math.cos(a), y + 0.6 * math.sin(a), H - 1.3 - 0.15 * (j % 3)), P["lamp"], 12)
         ball(c, f"BQ_ChC{k}", 0.25, (x, y, H - 1.4), P["lamp"], 20)
-        light(c, f"BQ_ChL{k}", "POINT", (x, y, H - 1.4), 260.0, 2700.0, size=0.6)
+        light(c, f"BQ_ChL{k}", "POINT", (x, y, H - 1.4), 140.0, 3200.0, size=0.6)
     lookdev.add_coanda_airflow(c, "BQ_Air", (ox + W / 2, 2.4, H - 0.9), (20.0, 1.4, 0.9), density=0.05)
-    dl(c, "BQ", [(ox + x, y) for x in (3.0, 9.0, 15.0, 21.0) for y in (4.5, 10.5)], H - 0.4, power=90.0, temp=2900.0)
+    dl(c, "BQ", [(ox + x, y) for x in (3.0, 9.0, 15.0, 21.0) for y in (4.5, 10.5)], H - 0.4, power=55.0, temp=3600.0)
 
 
 GYM = 3000.0
@@ -1493,7 +1494,7 @@ LIGHT = {   # world: hdri, strength, rotation, tint; sun; exposure. Shaped light
     "spa":      dict(hdri="evening_road_01_puresky", ws=0.35, wr=30.0, tint=(0.80, 0.88, 1.1), exposure=0.5,
                      sun=dict(elev=3.0, az=5.0, energy=0.8, temp=3200.0)),
     "kitchen":  dict(hdri="kloppenheim_06_puresky", ws=0.08, wr=0.0, tint=(1, 1, 1), exposure=0.25, sun=None),
-    "banquet":  dict(hdri="evening_road_01_puresky", ws=0.05, wr=0.0, tint=(1, 1, 1), exposure=0.0, sun=None),
+    "banquet":  dict(hdri="evening_road_01_puresky", ws=0.05, wr=0.0, tint=(1, 1, 1), exposure=-0.2, sun=None),
     "gym":      dict(hdri="evening_road_01_puresky", ws=0.6, wr=100.0, tint=(1.0, 0.95, 0.9), exposure=0.1,
                      sun=dict(elev=6.0, az=0.0, energy=2.2, temp=3600.0)),
     "spa_in":   dict(hdri="kloofendal_48d_partly_cloudy_puresky", ws=0.5, wr=200.0, tint=(0.94, 0.97, 1.04), exposure=0.35,
