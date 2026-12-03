@@ -2,32 +2,31 @@
 
 Use these with ChatGPT image generation. Make every image in the same chat so the look stays identical.
 Ask for the largest size, square (1:1); we crop in layout.
-General use (not Diwali). Show what AVITOR gives, cool rooms and hot water, never the indoor units.
+General use (not Diwali). Rooms with the indoor units working, cooling shown, a different unit type in every scene.
 
 **Paste this house style first, once.**
 
 > House style for every image in this chat:
-> - A real architectural photograph taken in India, in peak summer, around midday.
-> - Outside the windows: harsh bright sun, a heat haze, everything bleached by the heat.
-> - Inside: calm, cool and comfortable; soft daylight through sheer curtains.
-> - **No air conditioner visible anywhere:** no cassette, no wall unit, no grille, no vent. The cool is felt, not shown.
-> - Hot water is shown only by a real, gentle wisp of steam from a shower, tap or basin.
-> - Materials: white stone or satin-white walls, oak, charcoal accents, crisp linen. No beige or tan walls. No festive decoration.
-> - Camera: 35 mm lens, eye level, verticals perfectly straight, f/5.6, natural colour, slight film grain.
-> - Portrait 4:5. No text, no logos, no brand names.
-> - People: none, or one figure seen from behind or a hand only; no faces.
+> - A photoreal architectural interior photograph, India, daytime, with bright sun outside the windows.
+> - The indoor unit is clearly visible and **working**. Cool air leaves its louvres as faint, pale-blue, translucent airflow
+>   ribbons that spread through the room: subtle, like real cool mist, never neon.
+> - Hot water, where it appears, is real soft steam from a shower, tap or basin.
+> - The indoor units are matte white and unbranded. No logos, no text.
+> - Materials: white stone or satin-white walls, oak, charcoal accents. No beige or tan walls. No festive decoration.
+> - Camera: 24 to 35 mm, eye level, verticals straight. Natural daylight plus warm lamps.
+> - Landscape 3:2. No faces.
 
----
+## A. Rooms, working: one scene per model, each with a different indoor unit
 
-## A. What AVITOR gives: one scene per model, 5 images
+- **A1 · 3 TR, villa bedroom, high-wall unit.** "A villa bedroom at midday. A high-wall unit above the headboard wall blows cool air over the bed. Through the open en-suite door, a rain shower steams."
+- **A2 · 5 TR, family living and dining, ductable unit.** "A family living and dining room. Cool air flows down from linear slot diffusers in the gypsum ceiling (a hidden ductable unit). In the open kitchen behind, the tap steams into the sink."
+- **A3 · 8 TR, gym, four-way cassettes.** "A bright gym with a grid of four-way ceiling cassettes; cool air spreads in four directions over the treadmills. Behind a glass partition, the shower room steams."
+- **A4 · 10 TR, boutique hotel room, one-way cassette.** "A boutique hotel room. A one-way cassette in a slim ceiling slot by the window washes cool air across the bed. The bathroom door is ajar, with steam from a freshly run bath."
+- **A5 · 12 TR, hospital room, 360° cassette.** "A calm private hospital room. A 360° round-flow cassette centred in the ceiling spreads cool air evenly in every direction. In the en-suite, a nurse's hand runs warm water into a basin, with soft steam."
+- **A6 · Restaurant, ceiling-suspended units.** "A restaurant at lunch. Ceiling-suspended units along the wall blow cool air over the tables. Through the kitchen pass, pots steam."
+- **A7 · Office reception, floor console.** "An office reception with floor console units under the full-height windows, sending cool air up the glass. A coffee machine steams on the counter."
 
-- **A1 · 3 TR, villa.** "A villa's master bedroom at noon. The bed is made with white linen and the room feels cool. Through the open bathroom door, a rain shower runs behind clear glass with soft steam. Outside the window, a sun-blasted garden."
-- **A2 · 5 TR, family home.** "An open kitchen and dining room in a family home, early afternoon. Steam rises from the kitchen tap into a stone sink. Sheer curtains glow with fierce sun outside, and the dining room stays cool and shaded."
-- **A3 · 8 TR, gym.** "A fitness studio by a full-height window, with blazing sun on the city outside. The treadmills and weights are empty and the room is calm and cool. Through a glass partition at the back, the shower room shows soft steam."
-- **A4 · 10 TR, boutique hotel.** "A boutique hotel room at midday. The bed is crisp, and outside the balcony a pool sparkles in harsh sun. The bathroom door is ajar, with steam from a freshly run bath."
-- **A5 · 12 TR, hospital.** "A calm, cool private hospital room in daylight, with clean white surfaces. Outside, the sun is intense. In the en-suite, a nurse's hand runs warm water into a basin, with a thin wisp of steam."
-
-**Reject any image that shows an AC unit, a grille or a vent.**
+Check every image. Each must show the unit working, with the cool airflow. Regenerate any image that has a visible logo.
 
 ---
 
