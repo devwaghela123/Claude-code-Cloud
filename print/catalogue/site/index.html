@@ -53,10 +53,13 @@
   .pop .btn{padding:9px 13px;font-size:13px}
   .pin{position:relative}
   .pin i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--red);border:2px solid #fff;box-shadow:0 0 0 6px rgba(241,4,28,.18)}
-  .pin span{position:absolute;right:14px;top:-9px;white-space:nowrap;font:600 12.5px Archivo,sans-serif;color:var(--txt)}
+  .pin span{position:absolute;left:14px;top:-9px;white-space:nowrap;font:600 12.5px Archivo,sans-serif;color:var(--txt)}
   .ne-lbl{font:600 12.5px Archivo,sans-serif;color:#9cc9ff;white-space:nowrap;letter-spacing:.04em;text-transform:uppercase}
   .leaflet-bar a{background:var(--panel);color:var(--txt);border-color:var(--line)!important;border-radius:2px!important}
   .leaflet-bar a:hover{background:#13203d}
+  .leaflet-bar a.leaflet-disabled{background:var(--panel);color:#33415f}
+  .leaflet-container a.btn,.leaflet-container a.btn:hover{color:#fff}
+  .leaflet-container a.lnk{color:var(--txt)}
   .leaflet-bar{border:1px solid var(--line)!important}
   .leaflet-control-attribution{background:rgba(6,11,24,.85)!important;color:var(--mute)!important}
   .leaflet-control-attribution a{color:#a9b6d3}
@@ -106,7 +109,7 @@ Promise.all(["assets/india.json", "assets/state_lines.json", "assets/north_east.
   neLayer = L.geoJSON(ne, {style: {color: "#3d9bff", weight: 1.2, fillColor: "#0582f5", fillOpacity: 0.32}}).addTo(map)
     .bindPopup(`<div class="pop"><div class="t">Territory</div><h3>North East</h3><div class="a">${NE_STATES}</div>
       <div class="row"><a class="btn" href="tel:+919320307773">Call Udham Singh</a></div></div>`);
-  L.marker([26.6, 93.1], {interactive: false, icon: L.divIcon({className: "", html: `<div class="ne-lbl" style="transform:translate(-50%,-50%)">North East</div>`, iconSize: [0, 0]})}).addTo(map);
+  L.marker([23.2, 91.4], {interactive: false, icon: L.divIcon({className: "", html: `<div class="ne-lbl" style="transform:translate(-50%,-50%)">North East</div>`, iconSize: [0, 0]})}).addTo(map);
   document.querySelectorAll(".leaflet-marker-icon").forEach(m => m.style.zIndex = Math.max(1000, +m.style.zIndex));
 });
 function item(html, onclick) {
@@ -131,7 +134,7 @@ function render(rows) {
     item(`<span class="k">${esc(k)}</span><b>${esc(r.City)}</b><div class="a">${esc(r.State)} · ${esc(r.Phone)}</div><i style="background:#f1041c"></i>`,
          () => { map.flyTo([+r.Latitude, +r.Longitude], 9, {duration: 0.9}); m.openPopup(); });
   }
-  map.fitBounds([[7.5, 68], [36.5, 97.5]]);
+  map.fitBounds([[6.5, 67.5], [36.5, 98]], {padding: [12, 12]});
 }
 // The Excel sheet is the source of truth: the map reads branches.xlsx; the JSON copy is the fallback.
 fetch("branches.xlsx").then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
