@@ -3,70 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kunwar Info India · AVITOR distributor locations</title>
-<meta name="description" content="Find Kunwar Info India, authorised AVITOR distributor: head office and project regions across India. Call, or open in Google Maps.">
-<meta name="theme-color" content="#f6f4ef">
+<title>AVITOR · North East distributor</title>
+<meta name="description" content="Kunwar Info India Pvt. Ltd., authorised AVITOR distributor for the North East. Call, or open the office in Google Maps.">
+<meta name="theme-color" content="#060b18">
 <link rel="icon" href="assets/kunwar_logo.svg">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&display=swap" rel="stylesheet">
 <style>
-  /* print/catalogue/DESIGN.md: paper and ink, hairlines, no gradients, no cards, no pills */
-  :root{--ink:#0c1d42;--grey:#4a5672;--line:#c9cdd6;--paper:#f6f4ef;--red:#e1251b}
+  /* Dev, 3 Dec: darkest navy, AVITOR first; Kunwar are partners (no street address on screen, no project states). */
+  :root{--bg:#060b18;--panel:#0a1224;--land:#0f1a33;--txt:#e9edf6;--mute:#8e9bb8;--line:#1b2747;--blue:#0582f5;--red:#f1041c}
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:15px/1.45 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:15px/1.45 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
   .app{display:grid;grid-template-columns:400px 1fr;height:100dvh}
-  aside{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
-  header{padding:26px 28px 18px;border-bottom:2px solid var(--ink)}
-  .brands{display:flex;align-items:center;justify-content:space-between}
-  .brands img.kii{height:46px}
-  .brands img.av{height:15px}
-  h1{margin:18px 0 0;font-size:24px;font-stretch:115%;font-weight:600;line-height:1.15}
-  .sub{color:var(--grey);margin:6px 0 0}
-  .actions{display:flex;gap:14px;align-items:center;margin-top:18px;flex-wrap:wrap}
-  .btn{display:inline-block;background:var(--ink);color:#fff;padding:10px 16px;border-radius:2px;text-decoration:none;font-weight:500;font-size:14px}
-  .btn:hover{background:#1a2f60}
-  .lnk{color:var(--ink);font-weight:500;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  aside{display:flex;flex-direction:column;min-height:0;background:var(--panel);border-right:1px solid var(--line)}
+  header{padding:28px 28px 22px;border-bottom:1px solid var(--line)}
+  .av{height:17px;display:block}
+  .tag{margin:26px 0 0;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+  .who{display:flex;align-items:center;gap:14px;margin-top:10px}
+  .who img{height:44px;flex:none}
+  h1{margin:0;font-size:22px;font-stretch:112%;font-weight:600;line-height:1.15}
+  .person{margin:20px 0 0;font-size:14px;color:var(--mute)}
+  .person b{display:block;color:var(--txt);font-size:17px;font-weight:600}
+  .actions{display:flex;gap:16px;align-items:center;margin-top:16px;flex-wrap:wrap}
+  .btn{display:inline-block;background:var(--blue);color:#fff;padding:11px 16px;border-radius:2px;text-decoration:none;font-weight:600;font-size:14px}
+  .btn:hover{background:#2a95ff}
+  .lnk{font-weight:500;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:#4b5b80}
+  .lnk:hover{text-decoration-color:var(--txt)}
   .list{overflow:auto;flex:1}
-  .grp{font-size:13px;font-weight:600;padding:18px 28px 6px}
-  .item{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 28px;border-top:1px solid var(--line);cursor:pointer}
-  .item:hover,.item.on{background:#ece8df}
-  .item b{font-weight:600}
-  .item .c{color:var(--grey);font-size:13px;text-align:right}
-  .item .a{grid-column:1/3;color:var(--grey);font-size:13px}
-  footer{padding:14px 28px;border-top:1px solid var(--line);color:var(--grey);font-size:12.5px;display:flex;align-items:center;gap:10px}
-  footer img{height:16px}
+  .item{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:16px 28px;border-bottom:1px solid var(--line);cursor:pointer}
+  .item:hover,.item.on{background:#0e1830}
+  .item .k{font-size:12.5px;color:var(--mute)}
+  .item b{font-weight:600;font-size:15.5px}
+  .item .a{grid-column:1/3;color:var(--mute);font-size:13.5px}
+  .item i{grid-row:1/3;grid-column:2;align-self:center;width:12px;height:12px;border-radius:50%}
+  footer{padding:16px 28px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;display:flex;align-items:center;gap:12px}
+  footer img{height:18px}
   .wrap{position:relative;height:100%}
-  #map{height:100%;background:#e6e9ee}
-  .leaflet-container{font-family:Archivo,system-ui,sans-serif}
-  .leaflet-popup-content-wrapper{border-radius:2px;box-shadow:none;border:1px solid var(--ink)}
-  .leaflet-popup-tip{box-shadow:none;border:1px solid var(--ink)}
-  .leaflet-popup-content{margin:14px 16px;min-width:240px;color:var(--ink)}
-  .pop .t{font-size:12px;color:var(--grey)}
-  .pop h3{margin:2px 0 4px;font-size:17px;font-stretch:115%;font-weight:600;line-height:1.2}
-  .pop .a{color:var(--grey);font-size:13px;margin-bottom:12px}
-  .pop .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-  .pop .btn{padding:8px 12px;font-size:13px;color:#fff}
-  .pop .note{color:var(--grey);font-size:12px;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+  #map{height:100%;background:var(--bg)}
+  .leaflet-container{font-family:Archivo,system-ui,sans-serif;background:var(--bg)}
+  .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--txt);border-radius:2px;box-shadow:none;border:1px solid #2c3d66}
+  .leaflet-popup-content{margin:16px 18px;min-width:230px}
+  .leaflet-container a.leaflet-popup-close-button{color:var(--mute)}
+  .pop .t{font-size:12px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+  .pop h3{margin:4px 0 2px;font-size:17px;font-stretch:112%;font-weight:600;line-height:1.2}
+  .pop .a{color:var(--mute);font-size:13.5px;margin-bottom:14px}
+  .pop .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .pop .btn{padding:9px 13px;font-size:13px}
   .pin{position:relative}
-  .pin i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid #fff}
-  .pin.ho i{left:-8px;top:-8px;width:16px;height:16px;background:var(--red)}
-  .pin span{position:absolute;left:11px;top:-9px;white-space:nowrap;font:600 12px Archivo,sans-serif;color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
-  .pin.l span{left:auto;right:11px}
-  .pin.b span{top:5px}
-  .legend{position:absolute;left:14px;bottom:14px;z-index:500;font-size:12.5px;color:var(--ink);background:rgba(246,244,239,.92);padding:8px 12px;border:1px solid var(--line)}
-  .legend span{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 6px 0 0;vertical-align:-1px}
-  .legend div+div{margin-top:4px}
-  .leaflet-bar a{color:var(--ink);border-radius:2px!important}
-  .leaflet-control-attribution{background:rgba(246,244,239,.9)!important;color:var(--grey)!important}
+  .pin i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--red);border:2px solid #fff;box-shadow:0 0 0 6px rgba(241,4,28,.18)}
+  .pin span{position:absolute;right:14px;top:-9px;white-space:nowrap;font:600 12.5px Archivo,sans-serif;color:var(--txt)}
+  .ne-lbl{font:600 12.5px Archivo,sans-serif;color:#9cc9ff;white-space:nowrap;letter-spacing:.04em;text-transform:uppercase}
+  .leaflet-bar a{background:var(--panel);color:var(--txt);border-color:var(--line)!important;border-radius:2px!important}
+  .leaflet-bar a:hover{background:#13203d}
+  .leaflet-bar{border:1px solid var(--line)!important}
+  .leaflet-control-attribution{background:rgba(6,11,24,.85)!important;color:var(--mute)!important}
+  .leaflet-control-attribution a{color:#a9b6d3}
   @media (max-width:860px){
-    .app{grid-template-columns:1fr;grid-template-rows:auto 56dvh 1fr;height:auto;min-height:100dvh}
+    .app{grid-template-columns:1fr;grid-template-rows:auto 54dvh auto auto;height:auto;min-height:100dvh}
     aside{border-right:0;display:contents}
-    header{grid-row:1}
+    header{grid-row:1;background:var(--panel)}
     .wrap{grid-row:2;border-bottom:1px solid var(--line)}
-    .list{grid-row:3}
-    footer{grid-row:4}
-    h1{font-size:21px}
+    .list{grid-row:3;background:var(--panel)}
+    footer{grid-row:4;background:var(--panel)}
+    header{padding:22px 20px 20px}.item{padding:15px 20px}footer{padding:16px 20px}
+    .tag{margin-top:20px}
   }
 </style>
 </head>
@@ -74,68 +76,62 @@
 <div class="app">
   <aside>
     <header>
-      <div class="brands"><img class="kii" src="assets/kunwar_logo.svg" alt="Kunwar Info India"><img class="av" src="assets/avitor_dark.svg" alt="AVITOR"></div>
-      <h1>Kunwar Info India Pvt. Ltd.</h1>
-      <p class="sub">Authorised AVITOR distributor. Choose a location to call us or get directions in Google Maps.</p>
+      <img class="av" src="assets/avitor_white.svg" alt="AVITOR">
+      <p class="tag">Authorised distributor · North East</p>
+      <div class="who"><img src="assets/kunwar_logo.svg" alt=""><h1>Kunwar Info India Pvt.&nbsp;Ltd.</h1></div>
+      <p class="person"><b>Udham Singh</b>+91 93203 07773</p>
       <div class="actions">
-        <a class="btn" href="tel:+918976741171">Call +91 89767 41171</a>
-        <a class="lnk" href="https://wa.me/918976741171" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="lnk" href="branches.xlsx" download>Excel sheet</a>
+        <a class="btn" href="tel:+919320307773">Call Udham Singh</a>
+        <a class="lnk" href="https://wa.me/919320307773" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="lnk" href="branches.xlsx" download="Kunwar_Info_India_locations.xlsx">Locations (Excel)</a>
       </div>
     </header>
     <div class="list" id="list"></div>
-    <footer><img src="assets/jivo_colour.svg" alt="Jivo Smart Climtech"> AVITOR is designed and made by Jivo Smart Climtech</footer>
+    <footer><img src="assets/jivo_on_dark.svg" alt="Jivo Smart Climtech"> AVITOR is designed and made by Jivo Smart Climtech</footer>
   </aside>
-  <div class="wrap">
-    <div id="map" role="region" aria-label="Map of Kunwar Info India locations"></div>
-    <div class="legend" id="legend"></div>
-  </div>
+  <div class="wrap"><div id="map" role="region" aria-label="Map of India with the North East territory and Kunwar Info India locations"></div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const tel = p => "tel:" + String(p).replace(/[^+\d]/g, "");
-const map = L.map("map", {zoomControl: true, minZoom: 4, maxZoom: 11, maxBounds: [[2, 60], [40, 102]], preferCanvas: false}).setView([22.5, 79], 5);
-// No third-party tiles: India drawn from DataMeet's boundary (India's official outline, CC BY 4.0), states as hairlines.
+const NE_STATES = "Arunachal Pradesh, Assam, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim and Tripura";
+const map = L.map("map", {zoomControl: true, minZoom: 4, maxZoom: 11, maxBounds: [[2, 60], [40, 102]]}).setView([22.5, 82], 5);
 map.attributionControl.addAttribution('India boundary: <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet</a> (CC BY 4.0)');
-Promise.all([fetch("assets/india.json").then(r => r.json()), fetch("assets/state_lines.json").then(r => r.json())]).then(([ind, st]) => {
-  L.geoJSON(ind, {interactive: false, style: {color: "#0c1d42", weight: 1, fillColor: "#fbfaf7", fillOpacity: 1}}).addTo(map);
-  L.geoJSON(st, {interactive: false, style: {color: "#b8bdc8", weight: 0.6, opacity: 1}}).addTo(map);
+let neLayer;
+Promise.all(["assets/india.json", "assets/state_lines.json", "assets/north_east.json"].map(u => fetch(u).then(r => r.json()))).then(([ind, st, ne]) => {
+  L.geoJSON(ind, {interactive: false, style: {color: "#3a4f80", weight: 1, fillColor: "#0f1a33", fillOpacity: 1}}).addTo(map);
+  L.geoJSON(st, {interactive: false, style: {color: "#22325a", weight: 0.7, opacity: 1}}).addTo(map);
+  neLayer = L.geoJSON(ne, {style: {color: "#3d9bff", weight: 1.2, fillColor: "#0582f5", fillOpacity: 0.32}}).addTo(map)
+    .bindPopup(`<div class="pop"><div class="t">Territory</div><h3>North East</h3><div class="a">${NE_STATES}</div>
+      <div class="row"><a class="btn" href="tel:+919320307773">Call Udham Singh</a></div></div>`);
+  L.marker([26.6, 93.1], {interactive: false, icon: L.divIcon({className: "", html: `<div class="ne-lbl" style="transform:translate(-50%,-50%)">North East</div>`, iconSize: [0, 0]})}).addTo(map);
   document.querySelectorAll(".leaflet-marker-icon").forEach(m => m.style.zIndex = Math.max(1000, +m.style.zIndex));
 });
-const kind = t => /head/i.test(t) ? "ho" : /branch/i.test(t) ? "br" : "reg";
+function item(html, onclick) {
+  const d = document.createElement("div"); d.className = "item"; d.innerHTML = html;
+  d.onclick = () => { onclick(); document.querySelectorAll(".item.on").forEach(c => c.classList.remove("on")); d.classList.add("on");
+    if (matchMedia("(max-width:860px)").matches) document.querySelector(".wrap").scrollIntoView({behavior: "smooth"}); };
+  document.getElementById("list").appendChild(d);
+}
 function render(rows) {
   rows = rows.filter(r => r.Latitude && r.Longitude);
-  const list = document.getElementById("list"), markers = [];
-  const groups = [["ho", "Head office"], ["br", "Branches"], ["reg", "Project regions"]];
-  for (const [k, label] of groups) {
-    const g = rows.filter(r => kind(r.Type) === k);
-    if (!g.length) continue;
-    list.insertAdjacentHTML("beforeend", `<div class="grp">${label}</div>`);
-    for (const r of g) {
-      const icon = L.divIcon({className: "", html: `<div class="pin ${k} ${({"Navi Mumbai": "l", "Ahmedabad": "l", "Pune": "b"})[r.City] || ""}"><i></i><span>${esc(r.City)}</span></div>`, iconSize: [0, 0], popupAnchor: [0, -8]});
-      const pop = `<div class="pop"><div class="t">${esc(r.Type)}</div><h3>${esc(r.Name)}</h3>
-        <div class="a">${esc(r.Address ? r.Address + ", " : "")}${esc(r.City)}, ${esc(r.State)}</div>
-        <div class="row"><a class="btn" href="${tel(r.Phone)}">Call ${esc(r.Phone)}</a>
-        <a class="lnk" href="${esc(r["Google Maps link"])}" target="_blank" rel="noopener">Open in Google Maps</a></div>
-        ${r["Alt phone"] ? `<div class="row" style="margin-top:10px"><a class="lnk" href="${tel(r["Alt phone"])}">or call ${esc(r["Alt phone"])}</a></div>` : ""}
-        ${k === "reg" ? `<div class="note">Kunwar has delivered projects here. Calls go to the head office.</div>` : ""}</div>`;
-      const m = L.marker([+r.Latitude, +r.Longitude], {icon, title: r.Name, zIndexOffset: k === "ho" ? 1000 : 0}).addTo(map).bindPopup(pop);
-      markers.push(m);
-      const card = document.createElement("div");
-      card.className = "item";
-      card.innerHTML = `<b>${esc(r.Name)}</b><span class="c">${esc(r.City)}</span><div class="a">${esc(r.Address || r.State)}</div>`;
-      card.onclick = () => { map.flyTo([+r.Latitude, +r.Longitude], k === "ho" ? 9 : 7, {duration: 0.9}); m.openPopup();
-        document.querySelectorAll(".item.on").forEach(c => c.classList.remove("on")); card.classList.add("on");
-        if (matchMedia("(max-width:860px)").matches) document.querySelector(".wrap").scrollIntoView({behavior: "smooth"}); };
-      list.appendChild(card);
-    }
+  item(`<span class="k">Territory</span><b>North East</b><div class="a">${NE_STATES}</div><i style="background:#0582f5"></i>`,
+       () => { map.flyToBounds([[21.9, 88.0], [29.5, 97.4]], {duration: 0.9}); if (neLayer) neLayer.openPopup([26.2, 92.9]); });
+  for (const r of rows) {
+    const k = /head/i.test(r.Type) ? "Head office" : r.Type || "Branch";
+    const place = `${esc(r.City)}, ${esc(r.State)}`;  // city and state only: no street address on screen (Dev, 3 Dec)
+    const pop = `<div class="pop"><div class="t">${esc(k)}</div><h3>${esc(r.Name)}</h3><div class="a">${place}</div>
+      <div class="row"><a class="btn" href="${tel(r.Phone)}">Call ${esc(r.Phone)}</a>
+      <a class="lnk" href="${esc(r["Google Maps link"])}" target="_blank" rel="noopener">Open in Google Maps</a></div></div>`;
+    const m = L.marker([+r.Latitude, +r.Longitude], {title: r.Name, zIndexOffset: 1000,
+      icon: L.divIcon({className: "", html: `<div class="pin"><i></i><span>${esc(r.City)}</span></div>`, iconSize: [0, 0], popupAnchor: [0, -10]})})
+      .addTo(map).bindPopup(pop);
+    item(`<span class="k">${esc(k)}</span><b>${esc(r.City)}</b><div class="a">${esc(r.State)} · ${esc(r.Phone)}</div><i style="background:#f1041c"></i>`,
+         () => { map.flyTo([+r.Latitude, +r.Longitude], 9, {duration: 0.9}); m.openPopup(); });
   }
   map.fitBounds([[7.5, 68], [36.5, 97.5]]);
-  const has = k => rows.some(r => kind(r.Type) === k);
-  document.getElementById("legend").innerHTML = [["ho", "#e1251b", "Head office"], ["br", "#0c1d42", "Branch"], ["reg", "#0c1d42", "Project region"]]
-    .filter(([k]) => has(k)).map(([, c, t]) => `<div><span style="background:${c}"></span>${t}</div>`).join("");
 }
 // The Excel sheet is the source of truth: the map reads branches.xlsx; the JSON copy is the fallback.
 fetch("branches.xlsx").then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })

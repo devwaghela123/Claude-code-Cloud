@@ -49,6 +49,9 @@
 - Spec sheet (Dev, 2 Dec): conversions come only from `docs/reference/AVITOR_TECH_SPEC_3-12TR.md` (3–12 TR, internal). Never
   quote figures above 12 TR; films still show the full 3–20 TR range in the model showcase.
 - Range: seven models, **3, 5, 8, 10, 12, 16 and 20 TR** ("3 to 20 TR").
+- Hot water (Dev, 3 Dec): **up to 50 °C**, never 55 °C, in print and on screen. Print covers 3 to 12 TR only; no LPG conversions.
+- Partners (Dev, 3 Dec): Kunwar Info India is our distributor for the North East, not a brand we promote: name, logo, Udham Singh,
+  phone, email, web and the locations QR only; no street address on highlights and no project-state lists.
 - Refrigerant (Dev, 14 Nov): **R134a**. It stays sealed in the outdoor unit; only water goes inside. This overrides the
   R410A / R407C in the older tech sheet and BOMs.
 - Building, checking and rendering: **`docs/TECHNICALS.md`** (preflight before any Modal job).
