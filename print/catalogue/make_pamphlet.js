@@ -79,15 +79,14 @@ P.f1 = `<div class="pn" style="width:${W.f1}mm">
     <div><b class="h">50<i>°C</i></b><span>hot water, up to</span></div>
     <div><b>40<i>%</i></b><span>up to 40% less power†</span></div>
   </div>
-</div>`;
-P.f2 = `<div class="pn" style="width:${W.f2}mm">
-  ${kicker('Where it goes')}
-  <h2>It stands outside. Only water comes in.</h2>
-  <p>In a yard, on a terrace or in a shaft. Insulated pipes carry chilled water to the rooms and hot water to the taps.</p>
-  ${(u => u ? `<img class="scene2" src="${u}">` : `<div class="scene2 ph">AVITOR in place</div>`)(img(A('chatgpt/avitor_c3.png')))}
   <h3>Where it fits</h3>
-  <p class="sm">Hotels and resorts · hospitals and clinics · restaurants and kitchens · offices · salons and gyms · villas and
-  residences · hostels and campuses. Wherever a building needs cooling and hot water at the same time.</p>
+  <p class="sm">Homes and villas · offices · restaurants and kitchens · hotels · hospitals and clinics · gyms · hostels and campuses.
+  Wherever a building needs cooling and hot water at the same time.</p>
+</div>`;
+const ROOMS = [['living', 'Living room', 'ductable unit'], ['bedroom', 'Bedroom', 'one-way cassette'],
+  ['restaurant', 'Restaurant', 'four-way cassettes'], ['office', 'Meeting room', '360° cassette']];
+P.f2 = `<div class="pn rooms" style="width:${W.f2}mm">${ROOMS.map(([k, t, u]) =>
+  `<figure><img src="data:image/jpeg;base64,${fs.readFileSync(A(`rooms/${k}.jpg`)).toString('base64')}"><figcaption><b>${t}</b> · ${u}</figcaption></figure>`).join('')}
 </div>`;
 P.f3 = `<div class="pn" style="width:${W.f3}mm">
   ${kicker('Common to every model')}
@@ -125,7 +124,6 @@ P.back = `<div class="pn back" style="width:${W.back}mm">
   10 L/min, mixed to 40 °C.<br>Ratings from Jivo's technical specification: chilled water 7 °C, hot water 50 °C. They may change without notice.</div>
 </div>`;
 const model = (m, i) => `<div class="pn md" style="width:${[W.cover, W.back, W.f1, W.f2, W.f3][i]}mm">
-  ${(u => u ? `<img class="scene" src="${u}">` : `<div class="scene ph">${m.scene}</div>`)(img(A(`chatgpt/scene_${m.tr}.png`)))}
   <div class="mc">${m.model}</div>
   <div class="tr"><b>${m.tr}</b><span>TR</span></div>
   <p class="fits">${m.fits}</p>
@@ -133,7 +131,7 @@ const model = (m, i) => `<div class="pn md" style="width:${[W.cover, W.back, W.f
     <div><span class="c">Cooling</span><b>${n(m.cool)}<i>kW</i></b></div>
     <div><span class="h">Hot water at 50 °C‡</span><b>${n(m.hw)}<i>L/h</i></b><em>about ${m.sh} showers an hour</em></div>
   </div>
-  <div class="dim"><span>L × W × H</span>${m.dim.map(x => n(x)).join(' × ')} mm</div>
+  ${drawing(m.dim)}
   <table class="sp mt">
     <tr><th>Cooling</th><td></td><td></td></tr>
     <tr><td>Capacity</td><td>kW</td><td>${n(m.cool)}</td></tr><tr><td>COP</td><td></td><td>${n(m.ccop, 1)}</td></tr>
@@ -141,9 +139,10 @@ const model = (m, i) => `<div class="pn md" style="width:${[W.cover, W.back, W.f
     <tr><th>Heating and hot water</th><td></td><td></td></tr>
     <tr><td>Capacity</td><td>kW</td><td>${n(m.heat)}</td></tr><tr><td>COP</td><td></td><td>${n(m.hcop, 1)}</td></tr>
     <tr><td>Hot-water flow</td><td>L/min</td><td>${m.hflow}</td></tr>
-    <tr><th>Electrical</th><td></td><td></td></tr>
+    <tr><th>Electrical and size</th><td></td><td></td></tr>
     <tr><td>Rated input</td><td>kW</td><td>${n(m.input)}</td></tr><tr><td>Rated current</td><td>A</td><td>${n(m.amps)}</td></tr>
     <tr><td>Water connections</td><td></td><td>${m.conn}</td></tr><tr><td>Sound</td><td>dB(A)</td><td>under ${m.noise}</td></tr>
+    <tr><td>L × W × H</td><td>mm</td><td>${m.dim.map(x => n(x)).join(' × ')}</td></tr>
   </table>
 </div>`;
 const MODELS = M.map(model);
@@ -173,7 +172,7 @@ p+p{margin-top:2mm}
 .cover .logo{width:34mm;display:block}
 .cover .hl{font:600 25pt/1.04 ID;letter-spacing:-.015em;margin-top:14mm}
 .cover .sub{margin-top:3mm;font-size:8.5pt;color:var(--mu)}
-.cover .hero{position:absolute;left:4mm;bottom:24mm;width:92mm;height:112mm;object-fit:contain;object-position:center bottom}
+.cover .hero{position:absolute;left:12mm;bottom:27mm;width:76mm;height:112mm;object-fit:contain;object-position:center bottom}
 .cover div.hero{height:100mm}
 .cfoot{position:absolute;left:8mm;right:8mm;bottom:9mm;border-top:.25mm solid var(--ln);padding-top:3.5mm}
 .cfoot .range{font:600 14pt/1 ID}
@@ -214,11 +213,11 @@ table.ct td{font:400 7.5pt/1.3 I;padding:.7mm 0}table.ct td:first-child{color:va
 .fn{position:absolute;left:8mm;right:8mm;bottom:8mm;font:400 6.2pt/1.4 I;color:#7280a3}
 /* models */
 .md .mc{font:500 7.5pt/1 I;color:var(--mu)}
-.md .tr{display:flex;align-items:baseline;margin-top:2mm;height:24mm}
-.md .tr b{font:600 76pt/.8 ID;letter-spacing:-.045em}
+.md .tr{display:flex;align-items:baseline;margin-top:3mm;height:31mm}
+.md .tr b{font:600 98pt/.8 ID;letter-spacing:-.045em}
 .md .tr span{font:600 16pt/1 ID;margin-left:2mm;color:var(--mu)}
-.md .fits{font:400 8.5pt/1.35 I;color:#d7dce8;height:5.5mm;margin-top:1.6mm}
-.two{display:grid;grid-template-columns:1fr 1.25fr;gap:3mm;border-top:.25mm solid var(--ln);padding-top:2.6mm;height:19mm}
+.md .fits{font:400 8.5pt/1.35 I;color:#d7dce8;height:8mm;margin-top:2mm}
+.two{display:grid;grid-template-columns:1fr 1.25fr;gap:3mm;border-top:.25mm solid var(--ln);padding-top:3mm;height:21mm}
 .two span{display:block;font:600 7pt/1.2 I}.two span.c{color:var(--c)}.two span.h{color:var(--h)}
 .two b{display:block;font:600 19pt/1 ID;letter-spacing:-.015em;margin-top:1.6mm;white-space:nowrap}
 .two b i{font:500 8pt I;color:var(--mu);margin-left:.8mm;letter-spacing:0}
@@ -226,10 +225,13 @@ table.ct td{font:400 7.5pt/1.3 I;padding:.7mm 0}table.ct td:first-child{color:va
 .dw{display:block;width:76mm;height:51mm;margin-top:1mm}
 .dw .o{fill:none;stroke:#c9d1e3;stroke-width:.3}.dw .t{fill:none;stroke:#4d5a7a;stroke-width:.22}.dw .d{fill:none;stroke:#6d7a9a;stroke-width:.16}
 .dw text{font:400 2.4px I;fill:#a3aec7}
-table.mt{margin-top:1.6mm}
+table.mt{margin-top:1mm}
 .scene{display:block;margin:-10mm -8mm 4mm;width:calc(100% + 16mm);height:66mm;object-fit:cover}
 div.scene{width:auto;font-size:8pt}
 .scene2{display:block;width:100%;height:84mm;object-fit:cover;margin:5mm 0 1mm}
+.rooms{padding:0}.rooms figure{height:52.5mm;display:flex;flex-direction:column}
+.rooms img{display:block;width:100%;height:46mm;object-fit:cover;object-position:50% 6%}
+.rooms figcaption{font:400 7.5pt/1 I;color:var(--mu);padding:2.1mm 8mm 0}.rooms figcaption b{color:var(--tx);font-weight:600}
 .dim{font:500 9pt/1 I;margin-top:2.6mm}.dim span{font:400 7pt I;color:var(--mu);margin-right:2mm}
 
 table.mt th{font:600 7pt/1.2 I;padding:1.8mm 0 .7mm;border-bottom:.15mm solid #33426a}
