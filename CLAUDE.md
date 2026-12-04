@@ -60,6 +60,10 @@
   "North East dealer" (never "distributor"), and keeps www.jivoscs.com and its QR.
 - Figures (Dev, 4 Dec): worked-out figures are rounded DOWN to the nearest 10 (510 L/h, not 517; 1,830, not 1,833).
   Jivo's own spec ratings stay as the sheet gives them. The booklet stays 16 pages (Dev, 4 Dec): add information inside, not pages.
+- Private specs (Dev, 4 Dec): print never shows the internal build: refrigerant name, compressor type, heat exchangers, expansion
+  valve, component brands (switchgear, cables), enclosure rating, outdoor-air operating range or pressure drop. Ratings tables stay.
+  Larger models: "Larger models, above 12 TR, are on the way, with outdoor units that move more air" (never promise more fans).
+  Every AVITOR photo in print carries "Terms and conditions apply." below it.
 - Refrigerant (Dev, 14 Nov): **R134a**. It stays sealed in the outdoor unit; only water goes inside. This overrides the
   R410A / R407C in the older tech sheet and BOMs.
 - Building, checking and rendering: **`docs/TECHNICALS.md`** (preflight before any Modal job).

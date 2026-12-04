@@ -4,7 +4,7 @@
 //   model; one page per model with no drawings; a range-at-a-glance table; Jivo and www.jivoscs.com (with its QR) on the back.
 //   No Kunwar (Dev, 4 Dec). Worked-out figures are rounded down to the nearest 10 (510 L/h, not 517).
 // Rules: darkest navy; three type sizes per page (big, medium, small); left-aligned; Inter / Inter Display only;
-// blue = cooling, red = hot water; hot water up to 50 °C; R134a; figures from Jivo's sheet and
+// blue = cooling, red = hot water; hot water up to 50 °C; figures from Jivo's sheet and
 // docs/reference/AVITOR_TECH_SPEC_3-12TR.md; cool air down to 16 °C.
 //   node print/catalogue/make_booklet.js
 // → out/AVITOR_Catalogue_2026_3-12TR.pdf (single pages, for screen), …_spreads.pdf (as it opens),
@@ -42,7 +42,7 @@ function build(print, b0 = 0) {
     <img class="logo" src="${uri(A('avitor_white.svg'))}" alt="AVITOR">
     <h1>Cool air.<br>Hot water.<br>Less power.</h1>
     <p class="lede">Cooling and hot water from one outdoor unit.</p>
-    <img class="hero" src="${hero}" alt="">
+    <img class="hero" src="${hero}" alt=""><div class="tc tch">Terms and conditions apply.</div>
     <div class="cf"><b>3 to 12 TR</b><span>Cool air down to 16 °C · chilled water at 7 °C · hot water up to 50 °C</span></div>
   </div></section>`);
 
@@ -56,8 +56,8 @@ function build(print, b0 = 0) {
     <div class="where">
       <div><div class="k">Where it fits</div><p>Homes and villas, offices, restaurants and kitchens, hotels, hospitals and clinics,
       gyms, hostels and campuses: wherever a building needs cooling and hot water.</p></div>
-      <div><div class="k">Where it stands</div><p>In a yard, on a terrace or in a service shaft: open air, no plant room. It works in
-      outdoor air from 0 to 45 °C and is rated IPX4.</p></div>
+      <div><div class="k">Where it stands</div><p>In a yard, on a terrace or in a service shaft: open air, no plant room. Units can stand
+      side by side as the building grows.</p></div>
       <div><div class="k">What comes indoors</div><p>Only water: four pipes in one bundle, two for chilled water and two for hot water.
       Indoor units are the cassettes and ductable units you already know.</p></div></div>
     ${folio(2, 'l')}</div></section>`);
@@ -92,7 +92,7 @@ function build(print, b0 = 0) {
           indoor units can add up to 120 to 140% of the outdoor unit's capacity; every room still gets an indoor unit big enough
           for it. Larger buildings use several units side by side.</p>
 </div>
-        <img class="solo" src="${hero}" alt=""></div></section>`);
+        <img class="solo" src="${hero}" alt=""><div class="tc tcs">Terms and conditions apply.</div></div></section>`);
     P.push(`<section class="pg md"><div class="in">
       <div class="lc">
         <div class="mc">${m.model}</div>
@@ -126,10 +126,13 @@ function build(print, b0 = 0) {
     <h2 class="l">Built from standard, proven parts.</h2>
     <p class="body">So any trained technician can work on it.</p>
     <div class="cols">
-      <table class="sp sm">${[['Refrigerant', 'R134a, sealed outdoors'], ['Compressor', 'Scroll'], ['Cooling side', 'Plate heat exchanger'],
-        ['Hot-water side', 'Shell-and-coil'], ['Expansion', 'Thermostatic valve'], ['Controls', '7″ touch display'], ['Switchgear', 'Schneider'],
-        ['Cables', 'Polycab'], ['Enclosure', 'IPX4'], ['Outdoor air', '0 to 45 °C'], ['Water pressure drop', '70 kPa']]
-        .map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>
+      <div class="soon">
+        <div class="k">Coming soon</div>
+        <h3>Larger models,<br>above 12 TR.</h3>
+        <p class="body">Higher-capacity AVITOR models are on the way for larger buildings, with outdoor units that move more air.
+        Until they arrive, several units run side by side to cover a bigger load.</p>
+        <p class="small">Ask Jivo for availability and sizing.</p>
+      </div>
       <div>
         <div class="k">It protects itself</div>
         <p class="small">Compressor, over-current, high and low pressure, over-temperature, water flow, phase sequence and phase
@@ -140,6 +143,7 @@ function build(print, b0 = 0) {
         <div class="war">3-year warranty on the outdoor unit*</div>
       </div>
     </div>
+    <div class="fn">* Terms and conditions apply.</div>
     ${folio(14, 'l')}</div></section>`);
   const row = (label, unit, f) => `<tr><td>${label}</td><td>${unit}</td>${M.map(m => `<td>${f(m)}</td>`).join('')}</tr>`;
   P.push(`<section class="pg"><div class="in">
@@ -214,7 +218,8 @@ body{font-family:I,sans-serif;color:var(--tx);-webkit-print-color-adjust:exact;p
 .cover .logo{width:46mm;display:block}
 .cover h1{font:300 54pt/1 D;letter-spacing:-.025em;margin-top:26mm}
 .cover .lede{font:400 12pt/1.4 I;color:var(--mu);margin-top:7mm}
-.cover .hero{position:absolute;right:20mm;bottom:15mm;height:176mm;width:auto}
+.cover .hero{position:absolute;right:20mm;bottom:24mm;height:168mm;width:auto}
+.tc{position:absolute;font:400 7pt/1 I;color:#6b789c;text-align:right}.tch{right:22mm;bottom:15mm}.tcs{right:18mm;bottom:12mm}
 .cf{position:absolute;left:22mm;bottom:16mm}.cf b{display:block;font:400 17pt/1 D}.cf span{display:block;font:400 8.5pt/1.3 I;color:var(--mu);margin-top:2.2mm}
 /* figures */
 .big3{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:12mm}
@@ -228,7 +233,7 @@ table.cmp td:first-child{color:var(--mu);width:24%}table.cmp td:nth-child(2){col
 table.cmp tr.hd td{font:500 8.5pt/1.2 I;color:var(--mu);border-bottom:.25mm solid #34436b}table.cmp tr.hd td:last-child{color:var(--c)}
 /* AVITOR alone (12 TR facing page) */
 .solo{position:absolute;left:50%;top:50%;height:170mm;transform:translate(-50%,-48%)}
-.sz .solo{left:auto;right:16mm;top:auto;bottom:12mm;height:166mm;transform:none}
+.sz .solo{left:auto;right:16mm;top:auto;bottom:20mm;height:160mm;transform:none}
 .szt{width:132mm}.m{font:300 26pt/1.1 D;letter-spacing:-.015em}.szt .body{font-size:10.5pt;margin-top:6mm}.sm2{margin-top:8mm}
 .uc{position:absolute;margin:0 0 14mm 22mm;max-width:120mm;font:400 9pt/1.45 I;color:#e4e8f1;padding:4mm 5mm;background:rgba(6,11,24,.72)}
 .uc b{display:block;font:600 10pt/1.3 I;color:#fff;margin-bottom:.8mm}
@@ -254,6 +259,7 @@ table.sp td:first-child{color:var(--mu)}table.sp td:nth-child(2){color:var(--mu)
 table.sp td:last-child{text-align:right}
 /* common page */
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:16mm;margin-top:10mm}
+.soon{border-top:.25mm solid var(--ln);padding-top:6mm}.soon h3{font:300 24pt/1.12 D;letter-spacing:-.015em}.soon .body{font-size:10.5pt;margin-top:5mm}.soon .small{margin-top:4mm}
 table.sm td:last-child{text-align:right;white-space:nowrap}table.sm td{font-size:9pt}table.sm td:first-child{width:45%}
 .gap{margin-top:7mm}
 .war{font:400 15pt/1.2 D;margin-top:9mm;padding-top:5mm;border-top:.25mm solid var(--ln)}
@@ -281,12 +287,12 @@ table.rg tr.hd td i{font:400 9pt D;color:var(--mu);margin-left:1mm}
   const R = build(false);
 
   // screen: single pages, and spreads as the booklet opens
-  await p.setContent(doc(R.join(''), 0, `@page{size:${PW}mm ${PH}mm;margin:0}`), { waitUntil: 'networkidle' });
+  await p.setContent(doc(R.map(x => `<div style="width:${PW}mm;height:${PH}mm;overflow:hidden;break-after:page">${x}</div>`).join(''), 0, `@page{size:${PW}mm ${PH}mm;margin:0}`), { waitUntil: 'networkidle' });
   await ready();
   await p.pdf({ path: path.join(OUT, 'AVITOR_Catalogue_2026_3-12TR.pdf'), width: `${PW}mm`, height: `${PH}mm`, printBackground: true });
   const blank = `<section class="pg" style="background:#2a2f3a"></section>`;
   const spreads = [[blank, R[0]], ...[1, 3, 5, 7, 9, 11, 13].map(i => [R[i], R[i + 1]]), [R[15], blank]];
-  await p.setContent(doc(spreads.map(s => `<div style="display:flex;page-break-after:always">${s.join('')}</div>`).join(''), 0,
+  await p.setContent(doc(spreads.map(s => `<div style="display:flex;width:${2 * PW}mm;height:${PH}mm;overflow:hidden;break-after:page">${s.join('')}</div>`).join(''), 0,
     `@page{size:${2 * PW}mm ${PH}mm;margin:0}`), { waitUntil: 'networkidle' });
   await ready();
   await p.pdf({ path: path.join(OUT, 'AVITOR_Catalogue_2026_3-12TR_spreads.pdf'), width: `${2 * PW}mm`, height: `${PH}mm`, printBackground: true });
