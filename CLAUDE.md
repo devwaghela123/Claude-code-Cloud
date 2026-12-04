@@ -65,6 +65,10 @@
   valve, component brands (switchgear, cables), enclosure rating, outdoor-air operating range or pressure drop. Ratings tables stay.
   Larger models: "Larger models, above 12 TR, are on the way, with outdoor units that move more air" (never promise more fans).
   Every AVITOR photo in print carries "Terms and conditions apply." below it.
+- Card format (Dev, 4 Dec, later): the HALF FOLD, A3 sheet → A4 portrait (`print/catalogue/make_halffold.js`, `VARIANT=jivo` for the Jivo card):
+  cover · inside (how it works + cutaway + range table | 2 cooling + 2 heating photos + the indoor-unit studio sets, smaller) · back.
+  Images: `assets/chatgpt_v2/` (real-photo look, never waxy CGI). The poster fold below is the previous format; its back and rules carry over.
+- Electrical box (Dev, 4 Dec): the AVITOR in print has NO grey electrical box on its side; `render_tan.py` deletes the `ebox_*` parts.
 - Kunwar card = the poster fold (Dev, 4 Dec). Back: "Our branches" with two full addresses only (Navi Mumbai A-03 Nirmal CHS;
   Jaunpur, Prayagraj–Jaunpur Road), "Also our branches" as city/state names, the India map with pins (official outline from
   `site/assets/india.json`), the Vercel locations QR and link, plus Jivo with the jivoscs.com QR. Its spread says "refrigerant

@@ -42,6 +42,11 @@ for m in bpy.data.materials:
         tex = next(n for n in m.node_tree.nodes if n.type == "TEX_IMAGE")
         print("DECAL", m.name, tex.image.colorspace_settings.name, tex.image.alpha_mode)
 
+# Dev, 4 Dec: the grey electrical box on the left side comes off (box, lid, screws, gland, conduit); nothing else changes.
+for o in [o for o in lib.objects if o.name.startswith("ebox_")]:
+    print("REMOVED", o.name)
+    bpy.data.objects.remove(o, do_unlink=True)
+
 # measured bounding box of the body (all mesh objects in the variant, world space at the origin)
 lo, hi = Vector((1e9,) * 3), Vector((-1e9,) * 3)
 for o in lib.objects:
