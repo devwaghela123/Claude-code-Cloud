@@ -68,8 +68,7 @@ function indiaMap(Hmm = 104, pins_ = PINS) {
 }
 
 function build(print) {
-  const photo = k => uri(A(print ? `rooms/print/${k}.jpg` : `rooms/${k}.jpg`));
-  const logo = uri(A('avitor_white.svg'));
+    const logo = uri(A('avitor_white.svg'));
   const cover = `<div class="pn cv"><img class="logo" src="${logo}" alt="AVITOR">
     <h1>Cool air.<br>Hot water.<br>Less power.</h1><p class="lede">Cooling and hot water from one outdoor unit.</p>
     <div class="cf"><b>3 to 12 TR</b><span>Cool air down to 16 °C<br>Chilled water at 7 °C<br>Hot water up to 50 °C</span></div>
@@ -93,10 +92,26 @@ function build(print) {
       and hot water 50 °C; they may change without notice.</div>
     <div class="fn" style="left:${X[3]}mm;width:267mm">Every model: refrigerant R134a, R407C or R290, sealed inside the outdoor unit; only water comes indoors · 380/400 V · 3-phase · 50 Hz · alerts on your phone, in the app.</div></div>`;
 
-  // poster: four rooms, one per A4 quadrant, on a navy frame; the gutters sit on the folds
-  const F = 15, G = 4, PW = W - F - G, PH = HH - F - G;
-  const poster = `<div class="pn ps">${ROOMS.map(([k, t, u, op], i) => `<figure style="left:${i % 2 ? W + G : F}mm;top:${i < 2 ? F : HH + G}mm;width:${PW}mm;height:${PH}mm">
-      <img src="${photo(k)}" style="object-position:${op}"><figcaption><b>${t}</b> · ${u}</figcaption></figure>`).join('')}
+  // poster (Dev, 4 Dec, later): the new photos, uncropped, one theme per A4 quadrant; the gutters sit on the folds.
+  // TL cooling (two portraits) · TR heating and hot water (two portraits) · BL the whole house (cutaway + words) · BR the indoor units (studio, smaller)
+  const F = 15, G = 4, PH = HH - F - G, QW = W - F - G, pw = PH * 2 / 3, gap = 6;
+  const nimg = k => uri(A(`chatgpt_v2/jpg/${k}.jpg`));
+  const q = (i, inner) => `<div class="q" style="left:${i % 2 ? W + G : F}mm;top:${i < 2 ? F : HH + G}mm;width:${QW}mm;height:${PH}mm">${inner}</div>`;
+  const ph = (k, t, u, left, tag = '') => `<figure style="left:${left}mm;width:${pw}mm;height:${PH}mm"><img src="${nimg(k)}" alt=""><figcaption>${tag}<b>${t}</b>${u}</figcaption></figure>`;
+  const TC = '<span class="tg c">Cooling</span>', TH = '<span class="tg h">Heating and hot water</span>';
+  const pair = (a, b2, side, tag) => { const x0 = side ? 0 : QW - 2 * pw - gap; return ph(...a, x0, tag) + ph(...b2, x0 + pw + gap, tag); };
+  const poster = `<div class="pn ps">
+    ${q(0, pair(['1_cooling_bedroom_v1', 'Bedroom', 'Cool, quiet air'], ['2_cooling_living_hall', 'Living hall', 'Even cooling under high ceilings'], 0, TC))}
+    ${q(1, pair(['3_heating_pool_v1', 'Indoor pool', 'Warm water, warm floor'], ['4_heating_bathroom', 'Bathroom', 'Hot water, warm air'], 1, TH))}
+    ${q(2, `<div class="whole"><div class="k">The whole house</div><h3>One outdoor unit. Cool rooms, warm floors, hot water.</h3>
+        <ul><li class="c"><b>Cool air</b>Chilled water to every indoor unit, down to 16 °C in the room.</li>
+        <li class="h"><b>Hot water</b>Up to 50 °C at every tap and shower, from the heat the cooling takes out.</li>
+        <li class="h"><b>Warm floors, a warm pool</b>The same hot water heats floors and pools in winter.</li>
+        <li><b>Only water comes indoors</b>The outdoor unit stands in a yard, on a terrace or in a shaft.</li></ul></div>` +
+      ph('5_all_in_one_cutaway', 'One outdoor unit', 'The whole house, at once', QW - pw))}
+    ${q(3, `<div class="units"><div class="k">Works with your indoor units</div>
+        <div class="ui"><img src="${nimg('6_studio_set1')}" alt=""><img src="${nimg('7_studio_set2')}" alt=""></div>
+        <p>One-way, two-way and four-way cassettes · Ductable · Tower · High-wall · Floor console · Under-ceiling</p></div>`)}
     <img class="plogo" src="${logo}" alt="AVITOR">
     <div class="pline">Cool air down to 16 °C · Chilled water at 7 °C · Hot water up to 50 °C · 3 to 12 TR · www.jivoscs.com</div></div>`;
 
@@ -187,12 +202,24 @@ body{font-family:I,sans-serif;color:var(--tx);-webkit-print-color-adjust:exact;p
 table.sp{width:100%;border-collapse:collapse;margin-top:6mm}
 table.sp td{font:400 7.6pt/1.2 I;padding:1.55mm 0;border-bottom:.12mm solid var(--ln)}
 table.sp td:first-child{color:var(--mu)}table.sp td:nth-child(2){color:#5d6a8c;text-align:right;padding-right:2.5mm;width:10mm}table.sp td:last-child{text-align:right;white-space:nowrap}
-/* poster: A2 landscape, four rooms */
+/* poster: A2 landscape, four themed quadrants */
 .ps{width:${SW}mm;height:${SH}mm}
-.ps figure{position:absolute;overflow:hidden}
+.ps .q{position:absolute}
+.ps figure{position:absolute;top:0;overflow:hidden}
 .ps figure img{display:block;width:100%;height:100%;object-fit:cover}
-.ps figure:after{content:"";position:absolute;left:0;right:0;bottom:0;height:34mm;background:linear-gradient(rgba(6,11,24,0),rgba(6,11,24,.62))}
-.ps figcaption{position:absolute;left:8mm;bottom:6.5mm;z-index:1;font:400 10pt/1 I;color:#dfe4ee}.ps figcaption b{font-weight:600;color:#fff}
+.ps figure:after{content:"";position:absolute;left:0;right:0;bottom:0;height:34mm;background:linear-gradient(rgba(6,11,24,0),rgba(6,11,24,.66))}
+.ps figcaption{position:absolute;left:6mm;right:6mm;bottom:6mm;z-index:1;font:400 8.6pt/1.35 I;color:#dfe4ee}.ps figcaption b{display:block;font:600 10.5pt/1.2 I;color:#fff;margin-bottom:.8mm}
+.tg{display:block;font:600 7pt/1 I;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.6mm}.tg.c{color:#7cc0ff}.tg.h{color:#ff8a92}
+.whole{position:absolute;left:0;top:50%;transform:translateY(-50%);width:${(W - 19) - (HH - 19) * 2 / 3 - 12}mm}
+.whole h3{font:300 27pt/1.1 D;letter-spacing:-.015em;margin-top:5mm}
+.whole ul{list-style:none;margin-top:8mm;border-top:.2mm solid var(--ln)}
+.whole li{font:400 9.2pt/1.5 I;color:#c8cfdf;padding:4mm 0 4mm 5.5mm;border-bottom:.2mm solid var(--ln);position:relative}
+.whole li:before{content:"";position:absolute;left:0;top:5.4mm;width:2mm;height:2mm;border-radius:50%;background:#8c98b4}
+.whole li.c:before{background:var(--c)}.whole li.h:before{background:var(--h)}
+.whole li b{display:block;font:600 10pt/1.3 I;color:var(--tx);margin-bottom:.6mm}
+.units{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%)}
+.units .ui{display:flex;gap:6mm;margin-top:5mm}.units .ui img{width:122mm;height:122mm;display:block}
+.units .k{font-size:9pt}.units p{font:400 9pt/1.5 I;color:var(--mu);margin-top:5mm}
 .plogo{position:absolute;left:15mm;bottom:4.4mm;height:6.2mm;width:auto}
 .pline{position:absolute;right:15mm;bottom:5.6mm;font:400 8pt/1 I;color:var(--mu)}
 /* back: A4 landscape; its right edge and top edge are folds */
