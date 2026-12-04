@@ -1,7 +1,7 @@
 // AVITOR poster fold, 3 to 12 TR: the second folding design (Dev, 4 Dec: "try experimenting, show me another one").
 // One A2 sheet (594 × 420 mm) folded twice, closed A4 landscape (297 × 210). It opens in two moves:
 //   1 closed: the cover        2 open the cover like a book: a 594 × 210 spread, how it works and all five models
-//   3 lift that spread: the A2 poster, the four rooms, each the size of an A4 page        back: warranty, Jivo, Kunwar, QR
+//   3 lift that spread: the A2 poster, the four rooms, each the size of an A4 page        back: warranty, Jivo, www.jivoscs.com and its QR
 // Same words as the gatefold; no drawings; darkest navy; Inter only; blue = cooling, red = hot water; 16 / 7 / 50 °C.
 // Imposition (worked out from the folds; side B backs side A head to head, turned over left to right):
 //   side A = poster, upright. side B: top half = spread, printed upside down; bottom left = back; bottom right = cover.
@@ -75,20 +75,18 @@ function build(print) {
   const poster = `<div class="pn ps">${ROOMS.map(([k, t, u, op], i) => `<figure style="left:${i % 2 ? W + G : F}mm;top:${i < 2 ? F : HH + G}mm;width:${PW}mm;height:${PH}mm">
       <img src="${photo(k)}" style="object-position:${op}"><figcaption><b>${t}</b> · ${u}</figcaption></figure>`).join('')}
     <img class="plogo" src="${logo}" alt="AVITOR">
-    <div class="pline">Cool air down to 16 °C · Chilled water at 7 °C · Hot water up to 50 °C · 3 to 12 TR</div></div>`;
+    <div class="pline">Cool air down to 16 °C · Chilled water at 7 °C · Hot water up to 50 °C · 3 to 12 TR · www.jivoscs.com</div></div>`;
 
   const back = `<div class="pn bk"><img class="blogo" src="${logo}" alt="AVITOR">
     <div class="war">3-year warranty on the outdoor unit*<span>Built from standard, proven parts, so any trained technician can work on it.</span></div>
     <div class="two2">
       <div><img class="jivo" src="${uri(A('jivo_on_dark.svg'))}" alt="Jivo Smart Climtech">
         <p class="small">AVITOR is designed and made by Jivo Smart Climtech.<br>A701, 7th Floor, Integrated Arcade (Karma Siddhi), RB Mehta
-        Marg, Patel Chowk, Ghatkopar (E), Mumbai 400 077<br>+91 98201 12340 · +91 91526 13999 · jivoscs.com</p></div>
-      <div><div class="k">Distributor for North East</div>
-        <div class="kw"><img src="${uri(A('kunwar_logo.svg'))}" alt=""><span>KUNWAR INFO INDIA PVT. LTD</span></div>
-        <div class="person">Udham Singh</div>
-        <p class="small">+91 93203 07773 · Business Head +91 89767 41171<br>info@kunwarinfoindia.com · kunwarinfoindia.com</p>
-        <div class="qrr"><div class="qr">${fs.readFileSync(A('qr_kunwar_locations.svg'), 'utf8')}</div>
-          <p class="small"><b>Scan for every location.</b>Call, or get directions in Google Maps.</p></div></div></div>
+        Marg, Patel Chowk, Ghatkopar (E), Mumbai 400 077<br>+91 98201 12340 · +91 91526 13999</p></div>
+      <div><div class="k">Website</div>
+        <div class="person">www.jivoscs.com</div>
+        <div class="qrr"><div class="qr">${fs.readFileSync(A('qr_jivoscs.svg'), 'utf8')}</div>
+          <p class="small"><b>Scan to visit.</b></p></div></div></div>
     <div class="fn" style="left:22mm">* Terms and conditions apply.</div></div>`;
   return { cover, spread, poster, back };
 }
@@ -147,10 +145,9 @@ table.sp td:first-child{color:var(--mu)}table.sp td:nth-child(2){color:#5d6a8c;t
 .war{font:300 22pt/1.15 D;letter-spacing:-.01em;margin-top:14mm;max-width:150mm}.war span{display:block;font:400 8pt/1.45 I;color:var(--mu);margin-top:2mm}
 .two2{position:absolute;left:22mm;right:22mm;bottom:22mm;display:grid;grid-template-columns:1fr 1fr;gap:14mm;border-top:.2mm solid var(--ln);padding-top:8mm}
 .jivo{width:30mm;display:block;margin-bottom:4mm}
-.kw{display:flex;align-items:center;gap:3mm;margin-top:4mm}.kw img{width:14mm}.kw span{font:700 9pt/1.1 Arc;font-stretch:78%;letter-spacing:.01em}
 .person{font:300 15pt/1 D;margin-top:5mm}.two2 .small{margin-top:2mm}
 .qrr{display:flex;gap:4mm;align-items:center;margin-top:5mm}
-.qr{width:30mm;height:30mm;flex:none;background:#fff;padding:3.3mm}.qr svg{width:100%;height:100%;display:block}
+.qr{width:30mm;height:30mm;flex:none;background:#fff;padding:3.64mm}.qr svg{width:100%;height:100%;display:block}
 `;
 
 (async () => {
@@ -191,7 +188,7 @@ w.write('${path.join(OUT, 'AVITOR_PosterFold_3-12TR.pdf')}')`]);
     <li>Colour: one even darkest navy everywhere (screen #060B18). Print it as a rich navy, never black: e.g. C100 M85 Y40 K70 or Pantone 5395 C;
       total ink no more than 300%. Proof the navy and the photographs.</li>
     <li>The photographs sit 4 mm off each fold, so the folds run through navy, never through a picture.</li>
-    <li>QR code (back), vector: 30 mm white tile, code 23.4 mm (29 modules of 0.81 mm) with a 4-module white quiet zone; links to kunwar-avitor.vercel.app. Never shrink it or crop the white. Test-scan the printed proof.</li></ul></div>`;
+    <li>QR code (back), vector: 30 mm white tile, code 22.7 mm (25 modules of 0.91 mm) with a 4-module white quiet zone; opens https://www.jivoscs.com. Never shrink it or crop the white. Test-scan the printed proof.</li></ul></div>`;
   const pressCSS = `@page{size:${TW}mm ${TH}mm;margin:0}
     .sh{width:${TW}mm;height:${TH}mm;position:relative;background:#fff;page-break-after:always;overflow:hidden}
     .bl{position:absolute;left:${MK}mm;top:${MK}mm;width:${SW + 2 * B}mm;height:${SH + 2 * B}mm;background:var(--bg)}

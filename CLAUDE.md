@@ -55,6 +55,8 @@
   phone, email, web and the locations QR only; no street address on print highlights. The locations site (Dev, 4 Dec, later)
   shows every Kunwar location with its full address, Call and a Google Maps link built from coordinates checked against
   Google; no "project" wording or notes. Places named without an address get no guessed pin (listed as "Also in").
+- General print (Dev, 4 Dec): the poster fold is Jivo-only: no Kunwar name, logo, people, numbers or locations QR; it carries
+  www.jivoscs.com and its QR (https://www.jivoscs.com).
 - Refrigerant (Dev, 14 Nov): **R134a**. It stays sealed in the outdoor unit; only water goes inside. This overrides the
   R410A / R407C in the older tech sheet and BOMs.
 - Building, checking and rendering: **`docs/TECHNICALS.md`** (preflight before any Modal job).
