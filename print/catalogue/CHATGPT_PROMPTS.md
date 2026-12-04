@@ -32,3 +32,11 @@ The six images are: two for cooling, two for heating, one showing everything at 
    - bottom right: a slim ductable (concealed) unit, a flat rectangular metal box with its duct collar, with its long linear slot grille shown in front of it.
 
    Clean, precise, catalogue style; no clutter, no people. Must look like a real catalogue product photograph, not a 3D render: matte white ABS plastic with fine texture, visible panel seams, screw caps and grille slats, soft real studio shadows, true white balance, fine grain; no glossy, plastic-toy or CGI look. Square 1:1. No logos, no text, no labels (we add the names in print).
+
+7. **Studio, set 2: more indoor units, four in one image (matches image 6).** Photoreal product studio photograph, one square image arranged as a neat 2 × 2 grid of four equal tiles with thin white gutters, matching a set already made: the same light-grey seamless background, the same soft key light, a gentle shadow below, the same camera and the same scale. Each tile shows one matte white chilled-water indoor unit with small brass water connections on its side, seen from a three-quarter view so both its front grille and its body depth read clearly:
+   - top left: a tall floor-standing tower (pillar) unit, standing upright, with a long vertical air outlet;
+   - top right: a wall-mounted high-wall unit, floating at mid-frame, with its horizontal louvre slightly open;
+   - bottom left: a low floor console unit, standing on the floor, with a top air outlet;
+   - bottom right: a ceiling-suspended (under-ceiling) unit, floating at mid-frame, with a wide front air outlet.
+
+   Clean, precise, catalogue style; no clutter, no people. Must look like a real catalogue product photograph, not a 3D render: matte white ABS plastic and galvanised steel with fine texture, visible panel seams, screw caps and grille slats, soft real studio shadows, true white balance, fine grain; no glossy, plastic-toy or CGI look. Square 1:1. No logos, no text, no labels.
