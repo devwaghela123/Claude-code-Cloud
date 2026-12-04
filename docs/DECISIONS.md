@@ -253,3 +253,4 @@ One line per decision, newest first. Who decided in brackets. Details live in th
 - 2026-12-04 Kunwar card (poster fold): back rebuilt with Our branches (Navi Mumbai and Jaunpur full addresses, the rest by city/state), India map with 8 pins, Vercel locations QR and link; refrigerant line R134a/R407C/R290 sealed in the outdoor unit; cover machine recoloured light brown with an illustration and T&C line. Both QRs decode from the print file.
 - 2026-12-04 Kunwar card: Udham Singh and +91 93203 07773 replaced by Namita Singh and Branch Head Sanjay Mali +91 86553 90141; Business Head number kept.
 - 2026-12-04 Kunwar card machine: faded render decal replaced by a white label plate with the colour AVITOR lockup, set to the panel angle and light (make_tan_hero.py).
+- 2026-12-04 Kunwar card cover: true khaki-brown render of the AVITOR (render_tan.py, matte decals, 2600 px, ~10 min CPU, no Modal) replaces the recolour and pasted plate.
