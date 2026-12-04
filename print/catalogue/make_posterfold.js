@@ -71,7 +71,7 @@ function build(print) {
     const logo = uri(A('avitor_white.svg'));
   const cover = `<div class="pn cv"><img class="logo" src="${logo}" alt="AVITOR">
     <h1>Cool air.<br>Hot water.<br>Less power.</h1><p class="lede">Cooling and hot water from one outdoor unit.</p>
-    <div class="cf"><b>3 to 12 TR</b><span>Cool air down to 16 °C<br>Chilled water at 7 °C<br>Hot water up to 50 °C</span></div>
+    <div class="cf"><b>3 to 12 TR</b><span>Cool air down to 16 °C<br>Chilled water at 7 °C<br>Hot water up to 50 °C<br>Hot air up to 30 °C</span></div>
     <img class="hero" src="${uri(A('avitor_hero_tan_hi.png'))}" alt="">
     <div class="tc">Terms and conditions apply. Picture for illustration only; the actual machine may look different.</div></div>`;
 
@@ -84,7 +84,8 @@ function build(print) {
       cool your rooms, and hot water to your taps and showers, both at the same time. Only water comes indoors; the
       refrigerant stays sealed in the outdoor unit.</p>
       <div class="big4"><div><b class="c">16<i>°C</i></b><span>cool air, down to</span></div><div><b class="c">7<i>°C</i></b><span>chilled water</span></div>
-        <div><b class="h">50<i>°C</i></b><span>hot water, up to</span></div><div><b>40<i>%</i></b><span>less power, up to†</span></div></div></div>
+        <div><b class="h">50<i>°C</i></b><span>hot water, up to</span></div><div><b>40<i>%</i></b><span>less power, up to†</span></div>
+        <div><b class="h">30<i>°C</i></b><span>hot air, up to</span></div></div></div>
     <div class="k rk" style="left:${X[1]}mm">The range · 3 to 12 TR</div>
     ${M.map((m, i) => `<div class="col" style="left:${X[i + 1]}mm">${model(m)}</div>`).join('')}
     <div class="fn" style="left:${X[0]}mm;width:267mm">† Compared with a standard HVAC system and a separate water heater doing the same work; savings depend on use.
@@ -113,7 +114,7 @@ function build(print) {
         <div class="ui"><img src="${nimg('6_studio_set1')}" alt=""><img src="${nimg('7_studio_set2')}" alt=""></div>
         <p>One-way, two-way and four-way cassettes · Ductable · Tower · High-wall · Floor console · Under-ceiling</p></div>`)}
     <img class="plogo" src="${logo}" alt="AVITOR">
-    <div class="pline">Cool air down to 16 °C · Chilled water at 7 °C · Hot water up to 50 °C · 3 to 12 TR · www.jivoscs.com</div></div>`;
+    <div class="pline">Cool air down to 16 °C · Chilled water at 7 °C · Hot water up to 50 °C · Hot air up to 30 °C · 3 to 12 TR · www.jivoscs.com</div></div>`;
 
   const back = `<div class="pn bk">
     <div class="bL">
