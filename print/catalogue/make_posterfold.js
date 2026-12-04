@@ -42,6 +42,7 @@ const model = m => `<div class="mdl">
     <tr><td>Heating capacity</td><td>kW</td><td>${n(m.heat)}</td></tr><tr><td>Heating COP</td><td></td><td>${n(m.hcop, 1)}</td></tr>
     <tr><td>Hot-water flow</td><td>L/min</td><td>${m.hflow}</td></tr>
     <tr><td>Rated input</td><td>kW</td><td>${n(m.input)}</td></tr><tr><td>Rated current</td><td>A</td><td>${n(m.amps)}</td></tr>
+    <tr><td>Power supply</td><td></td><td>380/400 V · 3-ph · 50 Hz</td></tr>
     <tr><td>Water connections</td><td></td><td>${m.conn}</td></tr><tr><td>Sound</td><td>dB(A)</td><td>under ${m.noise}</td></tr>
     <tr><td>Length × width × height</td><td>mm</td><td>${m.dim.map(v => n(v)).join(' × ')}</td></tr>
   </table></div>`;
@@ -90,7 +91,7 @@ function build(print) {
     <div class="fn" style="left:${X[0]}mm;width:267mm">† Compared with a standard HVAC system and a separate water heater doing the same work; savings depend on use.
       ‡ Mains water heated from 25 to 50 °C at rated heating capacity. Ratings from Jivo's technical specification at chilled water 7 °C
       and hot water 50 °C; they may change without notice.</div>
-    <div class="fn" style="left:${X[3]}mm;width:267mm">Every model: refrigerant R134a, R407C or R290, sealed inside the outdoor unit; only water comes indoors · 380 V · 50 Hz · 3-phase · alerts on your phone, in the app.</div></div>`;
+    <div class="fn" style="left:${X[3]}mm;width:267mm">Every model: refrigerant R134a, R407C or R290, sealed inside the outdoor unit; only water comes indoors · 380/400 V · 3-phase · 50 Hz · alerts on your phone, in the app.</div></div>`;
 
   // poster: four rooms, one per A4 quadrant, on a navy frame; the gutters sit on the folds
   const F = 15, G = 4, PW = W - F - G, PH = HH - F - G;

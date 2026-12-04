@@ -49,6 +49,7 @@
 - Spec sheet (Dev, 2 Dec): conversions come only from `docs/reference/AVITOR_TECH_SPEC_3-12TR.md` (3–12 TR, internal). Never
   quote figures above 12 TR; films still show the full 3–20 TR range in the model showcase.
 - Range: seven models, **3, 5, 8, 10, 12, 16 and 20 TR** ("3 to 20 TR").
+- Power supply (every model): **380/400 V · 3-phase · 50 Hz**, one line in each model table and the footnote (Dev, 4 Dec).
 - Cool air (Dev, 4 Dec): **down to 16 °C**; say it wherever the temperatures are listed.
 - Hot water (Dev, 3 Dec): **up to 50 °C**, never 55 °C, in print and on screen. Print covers 3 to 12 TR only; no LPG conversions.
 - Partners (Dev, 3 Dec): Kunwar Info India is our distributor for the North East, not a brand we promote: name, logo, Udham Singh,

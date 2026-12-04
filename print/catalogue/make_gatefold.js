@@ -39,7 +39,7 @@ const model = m => `<div class="mdl">
     <tr><td>Heating capacity</td><td>kW</td><td>${n(m.heat)}</td></tr><tr><td>Heating COP</td><td></td><td>${n(m.hcop, 1)}</td></tr>
     <tr><td>Hot-water flow</td><td>L/min</td><td>${m.hflow}</td></tr>
     <tr><td>Rated input</td><td>kW</td><td>${n(m.input)}</td></tr><tr><td>Rated current</td><td>A</td><td>${n(m.amps)}</td></tr>
-    <tr><td>Water connections</td><td></td><td>${m.conn}</td></tr><tr><td>Sound</td><td>dB(A)</td><td>under ${m.noise}</td></tr>
+    <tr><td>Power supply</td><td></td><td>380/400 V · 3-ph · 50 Hz</td></tr><tr><td>Water connections</td><td></td><td>${m.conn}</td></tr><tr><td>Sound</td><td>dB(A)</td><td>under ${m.noise}</td></tr>
     <tr><td>Length</td><td>mm</td><td>${n(m.dim[0])}</td></tr><tr><td>Width</td><td>mm</td><td>${n(m.dim[1])}</td></tr><tr><td>Height</td><td>mm</td><td>${n(m.dim[2])}</td></tr>
   </table></div>`;
 
@@ -54,7 +54,7 @@ function build(print) {
       <img src="${photo(k)}" style="object-position:${x} 50%"><figcaption><b>${t}</b> · ${u}</figcaption></figure>`).join('')}</div>
     <div class="kick" style="left:22mm">The range</div>
     ${M.map((m, i) => `<div class="col" style="left:${[22, D + 8, D + 8 + 67, D + 8 + 134, D + C + 22][i]}mm">${model(m)}</div>`).join('')}
-    <div class="every" style="left:${D + 8}mm;width:${C - 16}mm">Every model: the same outdoor design · 380 V · 50 Hz · 3-phase · alerts on your phone, in the app · built from standard, proven parts.</div>
+    <div class="every" style="left:${D + 8}mm;width:${C - 16}mm">Every model: the same outdoor design · 380/400 V · 3-phase · 50 Hz · alerts on your phone, in the app · built from standard, proven parts.</div>
   </div>`;
   // outside: R door (cover, right half) | centre (back) | L door (cover, left half)
   const coverL = `<div class="cvL"><img class="logo" src="${uri(A('avitor_white.svg'))}" alt="AVITOR">

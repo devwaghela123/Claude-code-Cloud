@@ -113,7 +113,7 @@ function build(print, b0 = 0) {
         <tr><td>Hot-water flow</td><td>L/min</td><td>${m.hflow}</td></tr>
         <tr><th colspan="3">Electrical and size</th></tr>
         <tr><td>Rated input</td><td>kW</td><td>${n(m.input)}</td></tr><tr><td>Rated current</td><td>A</td><td>${n(m.amps)}</td></tr>
-        <tr><td>Power supply</td><td></td><td>380 V · 50 Hz · 3-phase</td></tr>
+        <tr><td>Power supply</td><td></td><td>380/400 V · 3-phase · 50 Hz</td></tr>
         <tr><td>Water connections</td><td></td><td>${m.conn}</td></tr><tr><td>Sound</td><td>dB(A)</td><td>under ${m.noise}</td></tr>
         <tr><td>L × W × H</td><td>mm</td><td>${m.dim.map(x => n(x)).join(' × ')}</td></tr>
       </table>
@@ -167,7 +167,7 @@ function build(print, b0 = 0) {
     <div class="fn">* Terms and conditions apply. † Compared with a standard HVAC system and a separate water heater doing the same
     work; savings depend on use. ‡ Mains water heated from 25 to 50 °C at rated heating capacity; a shower is 10 minutes at
     10 L/min, mixed to 40 °C. Litres an hour are rounded down to the nearest 10. Ratings from Jivo's technical specification at chilled water 7 °C and hot water 50 °C, with a
-    380 V · 50 Hz · 3-phase supply. They may change without notice.</div>
+    380/400 V · 3-phase · 50 Hz supply. They may change without notice.</div>
     ${folio(15, 'r')}</div></section>`);
 
   // 16 · back
