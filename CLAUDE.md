@@ -55,8 +55,9 @@
   phone, email, web and the locations QR only; no street address on print highlights. The locations site (Dev, 4 Dec, later)
   shows every Kunwar location with its full address, Call and a Google Maps link built from coordinates checked against
   Google; no "project" wording or notes. Places named without an address get no guessed pin (listed as "Also in").
-- General print (Dev, 4 Dec): the poster fold and the 16-page booklet are Jivo-only: no Kunwar name, logo, people, numbers or locations QR; it carries
-  www.jivoscs.com and its QR (https://www.jivoscs.com).
+- General print (Dev, 4 Dec): the 16-page booklet is Jivo-only: no Kunwar name, logo, people, numbers or locations QR; it carries
+  www.jivoscs.com and its QR (https://www.jivoscs.com). The poster fold (Dev, 4 Dec, later) keeps Kunwar on the back, titled exactly
+  "North East dealer" (never "distributor"), and keeps www.jivoscs.com and its QR.
 - Figures (Dev, 4 Dec): worked-out figures are rounded DOWN to the nearest 10 (510 L/h, not 517; 1,830, not 1,833).
   Jivo's own spec ratings stay as the sheet gives them. The booklet stays 16 pages (Dev, 4 Dec): add information inside, not pages.
 - Refrigerant (Dev, 14 Nov): **R134a**. It stays sealed in the outdoor unit; only water goes inside. This overrides the

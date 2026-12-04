@@ -1,7 +1,7 @@
 // AVITOR poster fold, 3 to 12 TR: the second folding design (Dev, 4 Dec: "try experimenting, show me another one").
 // One A2 sheet (594 × 420 mm) folded twice, closed A4 landscape (297 × 210). It opens in two moves:
 //   1 closed: the cover        2 open the cover like a book: a 594 × 210 spread, how it works and all five models
-//   3 lift that spread: the A2 poster, the four rooms, each the size of an A4 page        back: warranty, Jivo, www.jivoscs.com and its QR
+//   3 lift that spread: the A2 poster, the four rooms, each the size of an A4 page        back: warranty, Jivo with www.jivoscs.com and its QR, Kunwar (North East dealer)
 // Same words as the gatefold; no drawings; darkest navy; Inter only; blue = cooling, red = hot water; 16 / 7 / 50 °C.
 // Imposition (worked out from the folds; side B backs side A head to head, turned over left to right):
 //   side A = poster, upright. side B: top half = spread, printed upside down; bottom left = back; bottom right = cover.
@@ -82,11 +82,13 @@ function build(print) {
     <div class="two2">
       <div><img class="jivo" src="${uri(A('jivo_on_dark.svg'))}" alt="Jivo Smart Climtech">
         <p class="small">AVITOR is designed and made by Jivo Smart Climtech.<br>A701, 7th Floor, Integrated Arcade (Karma Siddhi), RB Mehta
-        Marg, Patel Chowk, Ghatkopar (E), Mumbai 400 077<br>+91 98201 12340 · +91 91526 13999</p></div>
-      <div><div class="k">Website</div>
-        <div class="person">www.jivoscs.com</div>
+        Marg, Patel Chowk, Ghatkopar (E), Mumbai 400 077<br>+91 98201 12340 · +91 91526 13999</p>
         <div class="qrr"><div class="qr">${fs.readFileSync(A('qr_jivoscs.svg'), 'utf8')}</div>
-          <p class="small"><b>Scan to visit.</b></p></div></div></div>
+          <p class="small"><b>www.jivoscs.com</b>Scan to visit.</p></div></div>
+      <div><div class="k">North East dealer</div>
+        <div class="kw"><img src="${uri(A('kunwar_logo.svg'))}" alt=""><span>KUNWAR INFO INDIA PVT. LTD</span></div>
+        <div class="person">Udham Singh</div>
+        <p class="small">+91 93203 07773 · Business Head +91 89767 41171<br>info@kunwarinfoindia.com · kunwarinfoindia.com</p></div></div>
     <div class="fn" style="left:22mm">* Terms and conditions apply.</div></div>`;
   return { cover, spread, poster, back };
 }
@@ -145,8 +147,9 @@ table.sp td:first-child{color:var(--mu)}table.sp td:nth-child(2){color:#5d6a8c;t
 .war{font:300 22pt/1.15 D;letter-spacing:-.01em;margin-top:14mm;max-width:150mm}.war span{display:block;font:400 8pt/1.45 I;color:var(--mu);margin-top:2mm}
 .two2{position:absolute;left:22mm;right:22mm;bottom:22mm;display:grid;grid-template-columns:1fr 1fr;gap:14mm;border-top:.2mm solid var(--ln);padding-top:8mm}
 .jivo{width:30mm;display:block;margin-bottom:4mm}
+.kw{display:flex;align-items:center;gap:3mm;margin-top:4mm}.kw img{width:14mm}.kw span{font:700 9pt/1.1 Arc;font-stretch:78%;letter-spacing:.01em}
 .person{font:300 15pt/1 D;margin-top:5mm}.two2 .small{margin-top:2mm}
-.qrr{display:flex;gap:4mm;align-items:center;margin-top:5mm}
+.qrr{display:flex;gap:4mm;align-items:center;margin-top:5mm}.qrr b{display:block}
 .qr{width:30mm;height:30mm;flex:none;background:#fff;padding:3.64mm}.qr svg{width:100%;height:100%;display:block}
 `;
 
