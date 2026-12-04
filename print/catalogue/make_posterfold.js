@@ -108,8 +108,8 @@ function build(print) {
           <p class="small"><b>www.jivoscs.com</b>Scan to visit.</p></div></div>
       <div class="blk"><div class="k">North East dealer</div>
         <div class="kw"><img src="${uri(A('kunwar_logo.svg'))}" alt=""><span>KUNWAR INFO INDIA PVT. LTD</span></div>
-        <div class="person">Udham Singh</div>
-        <p class="small">+91 93203 07773 · Business Head +91 89767 41171<br>info@kunwarinfoindia.com · kunwarinfoindia.com</p></div>
+        <div class="person">Namita Singh</div>
+        <p class="small">Branch Head: Sanjay Mali · +91 86553 90141<br>Business Head: +91 89767 41171<br>info@kunwarinfoindia.com · kunwarinfoindia.com</p></div>
     </div>
     <div class="bR">
       <div class="k">Our branches</div>
