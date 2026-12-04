@@ -257,3 +257,4 @@ One line per decision, newest first. Who decided in brackets. Details live in th
 - 2026-12-04 Jivo card: a Jivo-only copy of the Kunwar card (same cover, spread, poster); back with Head office Mumbai, map pin, jivoscs.com QR; no Kunwar trace (text and QR checked).
 - 2026-12-04 Kunwar and Jivo cards: machine re-rendered in shade 4, warm khaki (#9E8861 lit panel; PAINT 0.0870,0.0655,0.0107); Kunwar card adds Namita Singh, Director, +91 93203 07773.
 - 2026-12-04 Power supply 380/400 V · 3-phase · 50 Hz added as one row in every model table (poster fold Kunwar and Jivo, booklet, gatefold) and in the every-model footnote.
+- 2026-12-04 Poster fold folding guide (origami-style JPEG from the real artwork): print/catalogue/make_foldguide.js → out/AVITOR_PosterFold_folding_guide.jpg.
