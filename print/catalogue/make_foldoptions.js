@@ -13,58 +13,58 @@ const OPTIONS = [
   { name: 'Cross_fold', title: 'Cross fold', spec: 'A2 · 420 × 594 → A4 portrait · opens to an A3 spread, then the A2 poster',
     states: [{ w: 420, h: 594, folds: [Hz(297)], arrows: [arr(330, 90, 520, 300, 330, 500)], label: 'A2' },
       { w: 420, h: 297, folds: [V(210)], arrows: [arr(90, 150, 210, -90, 330, 150)], label: 'A3' },
-      { w: 210, h: 297, closed: true, label: 'A4' }],
+      { w: 210, h: 297, closed: true, label: 'A4 · 21 × 29.7 cm' }],
     edge: null },
   { name: 'Gatefold', title: 'Gatefold', spec: 'A3 · 420 × 297 → A4 portrait · two doors open from the middle',
     states: [{ w: 420, h: 297, folds: [V(105), V(315)], arrows: [arr(40, 150, 105, 20, 165, 150), arr(380, 150, 315, 20, 255, 150)], label: 'A3' },
-      { w: 210, h: 297, closed: true, seam: 105, label: 'A4' }],
+      { w: 210, h: 297, closed: true, seam: 105, label: 'A4 · 21 × 29.7 cm' }],
     edge: 'gate' },
   { name: 'Roll_fold', title: 'Roll fold', spec: '630 × 297 → A4 portrait · three panels roll in; the inner one is 3 mm narrower',
     states: [{ w: 630, h: 297, folds: [V(210), V(420)], arrows: [arr(560, 150, 420, 10, 300, 150)], label: '3 panels' },
       { w: 420, h: 297, folds: [V(210)], arrows: [arr(350, 150, 210, 10, 80, 150)], label: '' },
-      { w: 210, h: 297, closed: true, label: 'A4' }],
+      { w: 210, h: 297, closed: true, label: 'A4 · 21 × 29.7 cm' }],
     edge: 'roll' },
   { name: 'Accordion', title: 'Accordion (Z-fold)', spec: '840 × 297 → A4 portrait · opens into one long strip of four panels',
     states: [{ w: 840, h: 297, folds: [V(210), V(420, true), V(630)], arrows: [arr(150, 150, 210, 30, 270, 150), arr(360, 150, 420, 270, 480, 150), arr(570, 150, 630, 30, 690, 150)], label: '4 panels' },
-      { w: 210, h: 297, closed: true, label: 'A4' }],
+      { w: 210, h: 297, closed: true, label: 'A4 · 21 × 29.7 cm' }],
     edge: 'zig' },
   { name: 'Pull-down_accordion', title: 'Pull-down accordion', spec: '210 × 891 → A4 portrait · opens downwards into one tall poster',
     states: [{ w: 210, h: 891, folds: [Hz(297), Hz(594, true)], arrows: [arr(150, 230, 260, 297, 150, 370), arr(60, 530, -50, 594, 60, 660)], label: '3 panels' },
-      { w: 210, h: 297, closed: true, label: 'A4' }],
+      { w: 210, h: 297, closed: true, label: 'A4 · 21 × 29.7 cm' }],
     edge: 'zigv' },
   { name: 'Half_fold', title: 'Half fold', spec: 'A3 · 420 × 297 → A4 portrait · one fold, opens like a book',
     states: [{ w: 420, h: 297, folds: [V(210)], arrows: [arr(330, 150, 210, 10, 90, 150)], label: 'A3' },
-      { w: 210, h: 297, closed: true, label: 'A4' }],
+      { w: 210, h: 297, closed: true, label: 'A4 · 21 × 29.7 cm' }],
     edge: 'half' },
   { name: 'Double_parallel', title: 'Double parallel fold', spec: '840 × 297 → A4 portrait · folded in half, then in half again',
     states: [{ w: 840, h: 297, folds: [V(420)], arrows: [arr(700, 150, 420, -20, 140, 150)], label: '4 panels' },
       { w: 420, h: 297, folds: [V(210)], arrows: [arr(90, 150, 210, 10, 330, 150)], label: '' },
-      { w: 210, h: 297, closed: true, label: 'A4' }],
+      { w: 210, h: 297, closed: true, label: 'A4 · 21 × 29.7 cm' }],
     edge: 'dpar' },
   { name: 'Double_gatefold', title: 'Double gatefold', spec: '840 × 297 → A4 portrait · two doors, then a big four-panel inside',
     states: [{ w: 840, h: 297, folds: [V(210), V(630)], arrows: [arr(100, 150, 210, 10, 320, 150), arr(740, 150, 630, 10, 520, 150)], label: '4 panels' },
       { w: 420, h: 297, folds: [V(210)], seam: 210, arrows: [arr(330, 150, 210, 10, 90, 150)], label: '' },
-      { w: 210, h: 297, closed: true, label: 'A4' }],
+      { w: 210, h: 297, closed: true, label: 'A4 · 21 × 29.7 cm' }],
     edge: 'dgate' },
   { name: 'Map_fold', title: 'Map fold', spec: '840 × 594 → A4 portrait · accordion, then in half · opens to a huge poster',
     states: [{ w: 840, h: 594, folds: [V(210), V(420, true), V(630), Hz(297)], arrows: [arr(150, 150, 210, 40, 270, 150), arr(360, 150, 420, 260, 480, 150), arr(570, 150, 630, 40, 690, 150)], label: '8 panels' },
       { w: 210, h: 594, folds: [Hz(297)], arrows: [arr(150, 90, 300, 297, 150, 500)], label: '' },
-      { w: 210, h: 297, closed: true, label: 'A4' }],
+      { w: 210, h: 297, closed: true, label: 'A4 · 21 × 29.7 cm' }],
     edge: null, edgeText: 'accordion first, then one fold across' },
   { name: 'Step_fold', title: 'Step fold', spec: '210 × 554 → A4 portrait · folded off-centre so a strip of the back peeks out below',
     states: [{ w: 210, h: 554, folds: [Hz(257)], arrows: [arr(105, 120, 290, 257, 105, 420)], label: '2 panels' },
-      { w: 210, h: 297, closed: true, tab: 40, label: 'A4' }],
+      { w: 210, h: 297, closed: true, tab: 40, label: 'A4 · 21 × 29.7 cm' }],
     edge: 'step' },
   { name: 'Pocket_folder', title: 'Pocket folder', spec: '420 × 397 → A4 portrait folder · a flap glued up as a pocket for loose cards',
     states: [{ w: 420, h: 397, folds: [Hz(297), V(210)], glue: 297, arrows: [arr(320, 370, 420, 297, 320, 220)], label: 'flat' },
       { w: 420, h: 297, folds: [V(210)], pocket: 100, arrows: [arr(330, 90, 210, -40, 90, 90)], label: 'pocket + cards' },
-      { w: 210, h: 297, closed: true, label: 'A4' }],
+      { w: 210, h: 297, closed: true, label: 'A4 · 21 × 29.7 cm' }],
     edge: null, edgeText: 'a folder: cards slide into the pocket' },
 ];
 
 const RED = '#e8412f', INK = '#1b2233';
 function stateSVG(st, s) {
-  const W = st.w * s, H = st.h * s, pad = 70;
+  const W = st.w * s, H = st.h * s, pad = 0;
   let g = `<rect x="0" y="0" width="${W}" height="${H}" fill="${st.closed ? '#1d2a4a' : '#fffdf8'}" stroke="${INK}" stroke-width="2"/>`;
   if (st.tab) g = `<rect x="0" y="0" width="${W}" height="${H}" fill="#3a4a72" stroke="${INK}" stroke-width="2"/><rect x="0" y="0" width="${W}" height="${H - st.tab * s}" fill="#1d2a4a" stroke="${INK}" stroke-width="2"/>`;
   if (st.glue) g += `<rect x="0" y="${st.glue * s}" width="${W}" height="${H - st.glue * s}" fill="#efe6d2"/><rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="${INK}" stroke-width="2"/>`;
@@ -103,11 +103,12 @@ function edgeSVG(kind) {
 }
 
 const page = (o, i) => {
-  const maxW = 1480, maxH = 640, gap = 120;
+  const maxW = 2150, maxH = 820, gap = 110;
   const sumW = o.states.reduce((a, s) => a + s.w, 0), maxSH = Math.max(...o.states.map(s => s.h));
-  const s = Math.min((maxW - gap * (o.states.length - 1) - 140 * o.states.length) / sumW, maxH / maxSH);
+  const s = Math.min((maxW - gap * (o.states.length - 1) - 40 * o.states.length - 140) / (sumW + 72), maxH / maxSH);
   const parts = o.states.map(st => stateSVG(st, s));
-  const row = parts.map((p, k) => `<div class="st">${p.svg}<div class="lb">${p.label}</div></div>${k < parts.length - 1 ? '<div class="go">→</div>' : ''}`).join('');
+  const row = parts.map((p, k) => `<div class="st">${p.svg}<div class="lb">${p.label}</div></div>${k < parts.length - 1 ? '<div class="go">→</div>' : ''}`).join('') +
+    `<div class="st ph"><svg width="${72 * s}" height="${147 * s}" style="overflow:visible"><rect x="0" y="0" width="${72 * s}" height="${147 * s}" rx="${9 * s}" fill="#d9d4ca" stroke="#8a8f9c" stroke-width="2"/></svg><div class="lb">phone, to scale</div></div>`;
   return `<div class="pg" id="p${i}"><div class="top"><span class="n">${i + 1}</span><h1>${o.title}</h1></div><p class="sp">${o.spec}</p>
     <div class="row">${row}</div>
     <div class="bot">${o.edge ? `<div class="edge">${edgeSVG(o.edge)}<span>edge view, closed</span></div>` : `<div class="edge"><span>${o.edgeText || 'two folds at right angles'}</span></div>`}
@@ -117,21 +118,21 @@ const page = (o, i) => {
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:I;src:url(${font('Inter-Regular.otf')})}@font-face{font-family:IS;src:url(${font('Inter-SemiBold.otf')})}@font-face{font-family:D;src:url(${font('InterDisplay-Light.otf')})}
 body{margin:0;background:#f3efe7}
-.pg{width:1800px;height:1100px;padding:56px 70px;box-sizing:border-box;background:#f3efe7;color:${INK};font-family:I;position:relative}
+.pg{width:2400px;height:1350px;padding:60px 80px;box-sizing:border-box;background:#f3efe7;color:${INK};font-family:I;position:relative}
 .top{display:flex;align-items:center;gap:18px}.n{width:52px;height:52px;border-radius:50%;background:${INK};color:#fff;font:600 26px/52px IS;text-align:center}
-h1{font:300 50px D;margin:0}.sp{font:21px I;color:#4a5263;margin:12px 0 0 70px}
-.row{position:absolute;left:0;right:0;top:170px;bottom:190px;display:flex;align-items:center;justify-content:center;gap:10px}
-.st{display:flex;flex-direction:column;align-items:center}.lb{font:600 20px IS;color:#6a7080;margin-top:-30px;letter-spacing:.06em}
+h1{font:300 60px D;margin:0}.sp{font:26px I;color:#4a5263;margin:12px 0 0 70px}
+.row{position:absolute;left:0;right:0;top:190px;bottom:170px;display:flex;align-items:center;justify-content:center;gap:20px}.ph{align-self:flex-end;margin-left:30px}
+.st{display:flex;flex-direction:column;align-items:center}.lb{font:600 22px IS;color:#6a7080;margin-top:22px;letter-spacing:.06em}
 .go{font:300 64px D;color:#9aa0ac;margin:0 6px}
 .bot{position:absolute;left:70px;right:70px;bottom:46px;display:flex;justify-content:space-between;align-items:flex-end}
-.edge{display:flex;align-items:center;gap:18px;font:18px I;color:#6a7080}
-.lg svg{vertical-align:middle;margin-right:10px}.lg{display:flex;gap:34px;font:18px I;color:#4a5263}.lg i{display:inline-block;width:46px;vertical-align:middle;margin-right:10px;border-top:3px dashed ${RED}}
+.edge{display:flex;align-items:center;gap:18px;font:22px I;color:#6a7080}
+.lg svg{vertical-align:middle;margin-right:10px}.lg{display:flex;gap:34px;font:22px I;color:#4a5263}.lg i{display:inline-block;width:46px;vertical-align:middle;margin-right:10px;border-top:3px dashed ${RED}}
 .lg i.m{border-top:3px dotted #2a6fdb}.lg b{font-size:24px;margin-right:8px}
 </style></head><body>${OPTIONS.map(page).join('')}</body></html>`;
 
 (async () => {
   const f = path.join(OUT, '_options.html'); fs.writeFileSync(f, html);
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1800, height: 1100 } });
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 2400, height: 1350 } });
   await p.goto('file://' + f); await p.evaluate(() => document.fonts.ready);
   for (let i = 0; i < OPTIONS.length; i++) {
     const out = path.join(OUT, `Fold_${i + 1}_${OPTIONS[i].name}.jpg`);
