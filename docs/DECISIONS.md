@@ -255,3 +255,4 @@ One line per decision, newest first. Who decided in brackets. Details live in th
 - 2026-12-04 Kunwar card machine: faded render decal replaced by a white label plate with the colour AVITOR lockup, set to the panel angle and light (make_tan_hero.py).
 - 2026-12-04 Kunwar card cover: true khaki-brown render of the AVITOR (render_tan.py, matte decals, 2600 px, ~10 min CPU, no Modal) replaces the recolour and pasted plate.
 - 2026-12-04 Jivo card: a Jivo-only copy of the Kunwar card (same cover, spread, poster); back with Head office Mumbai, map pin, jivoscs.com QR; no Kunwar trace (text and QR checked).
+- 2026-12-04 Kunwar and Jivo cards: machine re-rendered in shade 4, warm khaki (#9E8861 lit panel; PAINT 0.0870,0.0655,0.0107); Kunwar card adds Namita Singh, Director, +91 93203 07773.
