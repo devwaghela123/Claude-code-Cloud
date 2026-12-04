@@ -259,3 +259,4 @@ One line per decision, newest first. Who decided in brackets. Details live in th
 - 2026-12-04 Power supply 380/400 V · 3-phase · 50 Hz added as one row in every model table (poster fold Kunwar and Jivo, booklet, gatefold) and in the every-model footnote.
 - 2026-12-04 Poster fold folding guide (origami-style JPEG from the real artwork): print/catalogue/make_foldguide.js → out/AVITOR_PosterFold_folding_guide.jpg.
 - 2026-12-04 Card overhaul (images must look like real photographs, never waxy or shiny CGI): six images (2 cooling, 2 heating with visible steam, 1 all-in-one cutaway, 1 studio grid of 4 indoor units, shown smaller); conference room and 360° cassette dropped; fold to go portrait. Prompts in print/catalogue/CHATGPT_PROMPTS.md.
+- 2026-12-04 Portrait fold options drawn (cross fold, gatefold, roll, accordion, pull-down accordion): print/catalogue/make_foldoptions.js → out/fold_options/; Dev to pick.
