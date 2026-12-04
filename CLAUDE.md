@@ -69,9 +69,10 @@
   `site/assets/india.json`), the Vercel locations QR and link, plus Jivo with the jivoscs.com QR. Its spread says "refrigerant
   R134a, R407C or R290, sealed inside the outdoor unit" (Dev's exception to the private-specs rule; other print stays without).
   Kunwar contact (Dev, 4 Dec): Namita Singh; Branch Head: Sanjay Mali +91 86553 90141; Business Head +91 89767 41171 (Udham Singh and +91 93203 07773 removed).
-  Its cover machine is light brown (`avitor_hero_tan_hi.png` from `make_tan_hero.py`: colour only, plus a white label plate with
-  the colour lockup in place of the faded render decal, as on the real machine) with "Terms and conditions apply. Picture for
-  illustration only; the actual machine may look different."
+  Its cover machine is a real render in light brown, never a recolour or a pasted plate (Dev: "no cut-paste job"):
+  `EV=-0.7 PAINT=0.25,0.215,0.085 bpy print/catalogue/render_tan.py -- hero_alpha 2600 48 <png>` then `prep_cutout.py`
+  → `assets/avitor_hero_tan_hi.png`. Decals render matte (vinyl) so the logo reads black, red and blue. Under it: "Terms and
+  conditions apply. Picture for illustration only; the actual machine may look different."
 - Headline (Dev, 4 Dec): never "The heat it takes out of your rooms heats your water." Use: "A normal HVAC system throws away
   the heat you paid for. AVITOR heats your water with it, for free."
 - AVITOR cut-out in print (Dev, 4 Dec): plain neutral white, never warm or grey: `print/catalogue/assets/avitor_hero_white_hi.png`.
