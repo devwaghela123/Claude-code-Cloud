@@ -4,119 +4,127 @@
   "Name": "Kunwar Info India Pvt. Ltd.",
   "City": "Navi Mumbai",
   "State": "Maharashtra",
+  "Address": "Shop No. A-03, Nirmal CHS, Plot No. 37, Sector 40, Seawoods (W), Navi Mumbai, Maharashtra 400706",
   "Phone": "+91 93203 07773",
   "Alt phone": "+91 89767 41171",
   "Email": "info@kunwarinfoindia.com",
-  "Google Maps link": "https://maps.app.goo.gl/JB18YDa22oeLB4467",
-  "Latitude": 19.02815,
-  "Longitude": 73.01384
- },
- {
-  "Type": "Location",
-  "Name": "Kunwar Info India Pvt. Ltd.",
-  "City": "Ahmedabad",
-  "State": "Gujarat",
-  "Phone": "+91 93203 07773",
-  "Alt phone": "+91 89767 41171",
-  "Email": "info@kunwarinfoindia.com",
-  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=Ahmedabad,+Gujarat",
-  "Latitude": 23.0225,
-  "Longitude": 72.5714
+  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=19.019973,73.015851",
+  "Latitude": 19.019973,
+  "Longitude": 73.015851
  },
  {
   "Type": "Location",
   "Name": "Kunwar Info India Pvt. Ltd.",
   "City": "Bengaluru",
   "State": "Karnataka",
+  "Address": "No. 271, 5th Main, Further Extension, Viveknagar, Bengaluru, Karnataka 560047",
   "Phone": "+91 93203 07773",
   "Alt phone": "+91 89767 41171",
   "Email": "info@kunwarinfoindia.com",
-  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=Bengaluru,+Karnataka",
-  "Latitude": 12.9716,
-  "Longitude": 77.5946
- },
- {
-  "Type": "Location",
-  "Name": "Kunwar Info India Pvt. Ltd.",
-  "City": "Bhopal",
-  "State": "Madhya Pradesh",
-  "Phone": "+91 93203 07773",
-  "Alt phone": "+91 89767 41171",
-  "Email": "info@kunwarinfoindia.com",
-  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=Bhopal,+Madhya+Pradesh",
-  "Latitude": 23.2599,
-  "Longitude": 77.4126
+  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=12.953660,77.623203",
+  "Latitude": 12.95366,
+  "Longitude": 77.623203
  },
  {
   "Type": "Location",
   "Name": "Kunwar Info India Pvt. Ltd.",
   "City": "Dehradun",
   "State": "Uttarakhand",
+  "Address": "",
   "Phone": "+91 93203 07773",
   "Alt phone": "+91 89767 41171",
   "Email": "info@kunwarinfoindia.com",
   "Google Maps link": "https://www.google.com/maps/search/?api=1&query=Dehradun,+Uttarakhand",
-  "Latitude": 30.3165,
-  "Longitude": 78.0322
+  "Latitude": 30.316495,
+  "Longitude": 78.032192
  },
  {
   "Type": "Location",
   "Name": "Kunwar Info India Pvt. Ltd.",
   "City": "Goa",
   "State": "Goa",
+  "Address": "Shop No. 2, Lalawada Super Market, Chichant, Bardez, Major Bakery Road, Salona Super Market, North Goa, Goa 403502",
   "Phone": "+91 93203 07773",
   "Alt phone": "+91 89767 41171",
   "Email": "info@kunwarinfoindia.com",
-  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=Goa",
-  "Latitude": 15.4909,
-  "Longitude": 73.8278
+  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=15.618249,73.845296",
+  "Latitude": 15.618249,
+  "Longitude": 73.845296
  },
  {
   "Type": "Location",
   "Name": "Kunwar Info India Pvt. Ltd.",
-  "City": "Jaipur",
-  "State": "Rajasthan",
-  "Phone": "+91 93203 07773",
-  "Alt phone": "+91 89767 41171",
-  "Email": "info@kunwarinfoindia.com",
-  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=Jaipur,+Rajasthan",
-  "Latitude": 26.9124,
-  "Longitude": 75.7873
- },
- {
-  "Type": "Location",
-  "Name": "Kunwar Info India Pvt. Ltd.",
-  "City": "Lucknow",
+  "City": "Jaunpur",
   "State": "Uttar Pradesh",
+  "Address": "Shop No. 1 & 2, Prayagraj–Jaunpur Road, in front of 220 kV Power House, Turatipur (Nayaganj), Jaunpur, Uttar Pradesh 222002",
   "Phone": "+91 93203 07773",
   "Alt phone": "+91 89767 41171",
   "Email": "info@kunwarinfoindia.com",
-  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=Lucknow,+Uttar+Pradesh",
-  "Latitude": 26.8467,
-  "Longitude": 80.9462
+  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=25.738891,82.660243",
+  "Latitude": 25.738891,
+  "Longitude": 82.660243
+ },
+ {
+  "Type": "Location",
+  "Name": "Kunwar Info India Pvt. Ltd.",
+  "City": "Nagpur",
+  "State": "Maharashtra",
+  "Address": "",
+  "Phone": "+91 93203 07773",
+  "Alt phone": "+91 89767 41171",
+  "Email": "info@kunwarinfoindia.com",
+  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=Nagpur,+Maharashtra",
+  "Latitude": 21.1458,
+  "Longitude": 79.088155
  },
  {
   "Type": "Location",
   "Name": "Kunwar Info India Pvt. Ltd.",
   "City": "Pune",
   "State": "Maharashtra",
+  "Address": "Shop No. 4, S. No. 28/1, Madhuban Colony, Vishal Nagar, opp. Savitribai Phule BRT Bus Stop, Pimple Nilakh, Pune, Maharashtra 411057",
   "Phone": "+91 93203 07773",
   "Alt phone": "+91 89767 41171",
   "Email": "info@kunwarinfoindia.com",
-  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=Pune,+Maharashtra",
-  "Latitude": 18.5204,
-  "Longitude": 73.8567
+  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=18.591407,73.782719",
+  "Latitude": 18.591407,
+  "Longitude": 73.782719
  },
  {
   "Type": "Location",
   "Name": "Kunwar Info India Pvt. Ltd.",
   "City": "Vadodara",
   "State": "Gujarat",
+  "Address": "Shop No. 4, Navlakha Compound, Jetalpur, Alkapuri, R. C. Dutt Road, Vadodara, Gujarat 390007 (near Agrawal Bhavan Guest House)",
   "Phone": "+91 93203 07773",
   "Alt phone": "+91 89767 41171",
   "Email": "info@kunwarinfoindia.com",
-  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=Vadodara,+Gujarat",
-  "Latitude": 22.3072,
-  "Longitude": 73.1812
+  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=22.308645,73.178756",
+  "Latitude": 22.308645,
+  "Longitude": 73.178756
+ },
+ {
+  "Type": "Also in",
+  "Name": "Kunwar Info India Pvt. Ltd.",
+  "State": "Karnataka",
+  "Phone": "+91 93203 07773",
+  "Alt phone": "+91 89767 41171",
+  "Email": "info@kunwarinfoindia.com"
+ },
+ {
+  "Type": "Also in",
+  "Name": "Kunwar Info India Pvt. Ltd.",
+  "State": "Kerala",
+  "Phone": "+91 93203 07773",
+  "Alt phone": "+91 89767 41171",
+  "Email": "info@kunwarinfoindia.com"
+ },
+ {
+  "Type": "Also in",
+  "Name": "Kunwar Info India Pvt. Ltd.",
+  "State": "Rajasthan",
+  "Phone": "+91 93203 07773",
+  "Alt phone": "+91 89767 41171",
+  "Email": "info@kunwarinfoindia.com"
  }
 ]

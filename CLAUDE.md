@@ -52,8 +52,9 @@
 - Cool air (Dev, 4 Dec): **down to 16 °C**; say it wherever the temperatures are listed.
 - Hot water (Dev, 3 Dec): **up to 50 °C**, never 55 °C, in print and on screen. Print covers 3 to 12 TR only; no LPG conversions.
 - Partners (Dev, 3 Dec): Kunwar Info India is our distributor for the North East, not a brand we promote: name, logo, Udham Singh,
-  phone, email, web and the locations QR only; no street address on highlights. The locations map pins every Kunwar city
-  (Dev, 4 Dec) with only call and Google Maps: no "project" wording, notes or extra information.
+  phone, email, web and the locations QR only; no street address on print highlights. The locations site (Dev, 4 Dec, later)
+  shows every Kunwar location with its full address, Call and a Google Maps link built from coordinates checked against
+  Google; no "project" wording or notes. Places named without an address get no guessed pin (listed as "Also in").
 - Refrigerant (Dev, 14 Nov): **R134a**. It stays sealed in the outdoor unit; only water goes inside. This overrides the
   R410A / R407C in the older tech sheet and BOMs.
 - Building, checking and rendering: **`docs/TECHNICALS.md`** (preflight before any Modal job).
