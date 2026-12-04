@@ -64,6 +64,12 @@
   valve, component brands (switchgear, cables), enclosure rating, outdoor-air operating range or pressure drop. Ratings tables stay.
   Larger models: "Larger models, above 12 TR, are on the way, with outdoor units that move more air" (never promise more fans).
   Every AVITOR photo in print carries "Terms and conditions apply." below it.
+- Kunwar card = the poster fold (Dev, 4 Dec). Back: "Our branches" with two full addresses only (Navi Mumbai A-03 Nirmal CHS;
+  Jaunpur, Prayagraj–Jaunpur Road), "Also our branches" as city/state names, the India map with pins (official outline from
+  `site/assets/india.json`), the Vercel locations QR and link, plus Jivo with the jivoscs.com QR. Its spread says "refrigerant
+  R134a, R407C or R290, sealed inside the outdoor unit" (Dev's exception to the private-specs rule; other print stays without).
+  Its cover machine is light brown (`avitor_hero_tan_hi.png`, colour only) with "Terms and conditions apply. Picture for
+  illustration only; the actual machine may look different."
 - Headline (Dev, 4 Dec): never "The heat it takes out of your rooms heats your water." Use: "A normal HVAC system throws away
   the heat you paid for. AVITOR heats your water with it, for free."
 - AVITOR cut-out in print (Dev, 4 Dec): plain neutral white, never warm or grey: `print/catalogue/assets/avitor_hero_white_hi.png`.
