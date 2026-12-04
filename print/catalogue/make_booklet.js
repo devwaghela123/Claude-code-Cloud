@@ -1,10 +1,11 @@
-// AVITOR catalogue, 3 to 12 TR: a 16-page landscape booklet (Dev, 4 Dec). It replaces the folded pamphlet, which read
+// AVITOR catalogue, 3 to 12 TR: a 16-page landscape booklet (Dev, 4 Dec; more information added inside the 16 pages). It replaces the folded pamphlet, which read
 // as the Diwali card reprinted ("gourmet served on paper plates"). Same words; a better plate:
 //   A4 landscape (297 × 210 mm), saddle-stitched, soft-touch cover. Big photographs, one full page each, facing their
-//   model; one page per model with no drawings; a range-at-a-glance table; Jivo and the North East distributor on the back.
+//   model; one page per model with no drawings; a range-at-a-glance table; Jivo and www.jivoscs.com (with its QR) on the back.
+//   No Kunwar (Dev, 4 Dec). Worked-out figures are rounded down to the nearest 10 (510 L/h, not 517).
 // Rules: darkest navy; three type sizes per page (big, medium, small); left-aligned; Inter / Inter Display only;
 // blue = cooling, red = hot water; hot water up to 50 °C; R134a; figures from Jivo's sheet and
-// docs/reference/AVITOR_TECH_SPEC_3-12TR.md; Kunwar: no street address.
+// docs/reference/AVITOR_TECH_SPEC_3-12TR.md; cool air down to 16 °C.
 //   node print/catalogue/make_booklet.js
 // → out/AVITOR_Catalogue_2026_3-12TR.pdf (single pages, for screen), …_spreads.pdf (as it opens),
 //   …_PRINT.pdf (3 mm bleed, crop marks, printer notes), out/AVITOR_Catalogue_2026_overview.jpg
@@ -18,19 +19,19 @@ const n = (v, d) => v.toLocaleString('en-IN', { minimumFractionDigits: d ?? 0, m
 const PW = 297, PH = 210;
 
 const M = [
-  { tr: 3, model: 'AVI36THCS', cool: 10.5, ccop: 3.8, cflow: 30, heat: 15, hcop: 4.8, hflow: 40, input: 4.73, amps: 8.57, noise: 66, conn: 'G 1″', dim: [915, 508, 1270], hw: 517, sh: 8,
-    fits: 'A villa, a large apartment, a clinic.', photo: 'bedroom', pic: 'A bedroom with a one-way cassette.' },
-  { tr: 5, model: 'AVI60THCS', cool: 17.5, ccop: 3.2, cflow: 50, heat: 23.4, hcop: 4.2, hflow: 65, input: 8.07, amps: 14, noise: 68, conn: 'G 1″', dim: [915, 508, 1524], hw: 806, sh: 13,
-    fits: 'A family residence, a salon, a small office.', photo: 'living', pic: 'A living room, cooled by a concealed ductable unit.' },
-  { tr: 8, model: 'AVI96THCS', cool: 28, ccop: 3.8, cflow: 80, heat: 35.26, hcop: 4.8, hflow: 100, input: 11.5, amps: 20, noise: 68, conn: 'G 1¼″', dim: [915, 508, 1524], hw: 1215, sh: 20,
-    fits: 'An office floor, a gym, a commercial kitchen.', photo: 'office', pic: 'A meeting room with a 360° cassette.' },
-  { tr: 10, model: 'AVI120THCS', cool: 36.92, ccop: 3.8, cflow: 100, heat: 46.25, hcop: 4.8, hflow: 130, input: 14.3, amps: 24.1, noise: 74, conn: 'G 1½″', dim: [915, 560, 1830], hw: 1593, sh: 26,
-    fits: 'A restaurant, a boutique hotel, a nursing home.', photo: 'restaurant', pic: 'A restaurant with four-way cassettes.' },
-  { tr: 12, model: 'AVI144THCS', cool: 42, ccop: 3.8, cflow: 120, heat: 53.2, hcop: 4.8, hflow: 150, input: 17.16, amps: 29.1, noise: 74, conn: 'G 1½″', dim: [915, 560, 1830], hw: 1833, sh: 30,
+  { tr: 3, model: 'AVI36THCS', cool: 10.5, ccop: 3.8, cflow: 30, heat: 15, hcop: 4.8, hflow: 40, input: 4.73, amps: 8.57, noise: 66, conn: 'G 1″', dim: [915, 508, 1270], hw: 510, sh: 8,
+    fits: 'A villa, a large apartment, a clinic.', photo: 'bedroom', pic: 'A bedroom with a one-way cassette.', unit: ['Bedroom · one-way cassette', 'Along one wall, for bedrooms and smaller rooms.'] },
+  { tr: 5, model: 'AVI60THCS', cool: 17.5, ccop: 3.2, cflow: 50, heat: 23.4, hcop: 4.2, hflow: 65, input: 8.07, amps: 14, noise: 68, conn: 'G 1″', dim: [915, 508, 1524], hw: 800, sh: 13,
+    fits: 'A family residence, a salon, a small office.', photo: 'living', pic: 'A living room, cooled by a concealed ductable unit.', unit: ['Living room · ductable unit', 'Hidden in the ceiling; only the grilles show.'] },
+  { tr: 8, model: 'AVI96THCS', cool: 28, ccop: 3.8, cflow: 80, heat: 35.26, hcop: 4.8, hflow: 100, input: 11.5, amps: 20, noise: 68, conn: 'G 1¼″', dim: [915, 508, 1524], hw: 1210, sh: 20,
+    fits: 'An office floor, a gym, a commercial kitchen.', photo: 'office', pic: 'A meeting room with a 360° cassette.', unit: ['Meeting room · 360° cassette', 'Air all round, for meeting rooms and square spaces.'] },
+  { tr: 10, model: 'AVI120THCS', cool: 36.92, ccop: 3.8, cflow: 100, heat: 46.25, hcop: 4.8, hflow: 130, input: 14.3, amps: 24.1, noise: 74, conn: 'G 1½″', dim: [915, 560, 1830], hw: 1590, sh: 26,
+    fits: 'A restaurant, a boutique hotel, a nursing home.', photo: 'restaurant', pic: 'A restaurant with four-way cassettes.', unit: ['Restaurant · four-way cassettes', 'For open floors, several in a row.'] },
+  { tr: 12, model: 'AVI144THCS', cool: 42, ccop: 3.8, cflow: 120, heat: 53.2, hcop: 4.8, hflow: 150, input: 17.16, amps: 29.1, noise: 74, conn: 'G 1½″', dim: [915, 560, 1830], hw: 1830, sh: 30,
     fits: 'Hotels and hospitals; several side by side for more.', photo: null, pic: 'AVITOR. Every model shares the same design.' },
 ];
 
-function build(print) {
+function build(print, b0 = 0) {
   const photo = k => uri(A(print ? `rooms/print/${k}.jpg` : `rooms/${k}.jpg`));
   const hero = uri(A(fs.existsSync(A('avitor_hero_alpha_hi.png')) ? 'avitor_hero_alpha_hi.png' : 'avitor_hero_alpha.png'));
   const folio = (no, side) => `<div class="fo ${side}"><span>AVITOR · 3 to 12 TR</span><span>${no}</span></div>`;
@@ -42,7 +43,7 @@ function build(print) {
     <h1>Cool air.<br>Hot water.<br>Less power.</h1>
     <p class="lede">Cooling and hot water from one outdoor unit.</p>
     <img class="hero" src="${hero}" alt="">
-    <div class="cf"><b>3 to 12 TR</b><span>Chilled water at 7 °C · hot water up to 50 °C</span></div>
+    <div class="cf"><b>3 to 12 TR</b><span>Cool air down to 16 °C · chilled water at 7 °C · hot water up to 50 °C</span></div>
   </div></section>`);
 
   // 2–3 · how it works
@@ -52,22 +53,46 @@ function build(print) {
     <p class="body w150">AVITOR stands outside, in a yard, on a terrace or in a shaft. It sends chilled water to the indoor
     units to cool the rooms and, from the same heat, hot water to the taps, at the same time. Only water comes indoors;
     the refrigerant stays sealed in the outdoor unit.</p>
-    <div class="where"><div class="k">Where it fits</div><p>Homes and villas · offices · restaurants and kitchens · hotels ·
-    hospitals and clinics · gyms · hostels and campuses. Wherever a building needs cooling and hot water at the same time.</p></div>
+    <div class="where">
+      <div><div class="k">Where it fits</div><p>Homes and villas, offices, restaurants and kitchens, hotels, hospitals and clinics,
+      gyms, hostels and campuses: wherever a building needs cooling and hot water.</p></div>
+      <div><div class="k">Where it stands</div><p>In a yard, on a terrace or in a service shaft: open air, no plant room. It works in
+      outdoor air from 0 to 45 °C and is rated IPX4.</p></div>
+      <div><div class="k">What comes indoors</div><p>Only water: four pipes in one bundle, two for chilled water and two for hot water.
+      Indoor units are the cassettes and ductable units you already know.</p></div></div>
     ${folio(2, 'l')}</div></section>`);
   P.push(`<section class="pg"><div class="in">
     <div class="big3">
-      <div><b class="c">7<i>°C</i></b><span>Chilled water</span><p>Sent to the indoor unit in every room.</p></div>
-      <div><b class="h">50<i>°C</i></b><span>Hot water, up to</span><p>Made from the heat taken out of the rooms, at the same time.</p></div>
+      <div><b class="c">16<i>°C</i></b><span>Cool air, down to</span><p>From the indoor unit in every room.</p></div>
+      <div><b class="c">7<i>°C</i></b><span>Chilled water</span><p>Sent to the indoor units.</p></div>
+      <div><b class="h">50<i>°C</i></b><span>Hot water, up to</span><p>Made from the heat taken out of the rooms.</p></div>
       <div><b>40<i>%</i></b><span>Less power, up to†</span><p>One machine doing the work of two.</p></div>
     </div>
+    <table class="cmp">
+      <tr class="hd"><td></td><td>A standard system†</td><td>AVITOR</td></tr>
+      <tr><td>Machines</td><td>Air conditioning, plus a separate water heater</td><td>One outdoor unit</td></tr>
+      <tr><td>Heat from your rooms</td><td>Thrown away outdoors</td><td>Heats your water</td></tr>
+      <tr><td>What runs indoors</td><td>Split and VRF systems pipe refrigerant to every room</td><td>Only water; the refrigerant stays sealed outdoors</td></tr>
+      <tr><td>Efficiency</td><td></td><td>Rated COP 3.8 cooling, 4.8 heating on most models (5 TR: 3.2 / 4.2)</td></tr>
+    </table>
+    <div class="fn">† Compared with a standard HVAC system and a separate water heater doing the same work; savings depend on use.</div>
     ${folio(3, 'r')}</div></section>`);
 
   // 4–13 · photograph facing each model
   M.forEach((m, i) => {
     const no = 4 + 2 * i;
-    P.push(m.photo ? `<section class="pg ph"><img class="full" src="${photo(m.photo)}" alt=""></section>`
-      : `<section class="pg"><div class="in"><img class="solo" src="${hero}" alt=""></div></section>`);
+    P.push(m.photo ? `<section class="pg ph"><img class="full" src="${photo(m.photo)}" alt="">
+        <div class="uc" style="left:${b0}mm;bottom:${b0}mm"><b>${m.unit[0]}</b>${m.unit[1]}</div></section>`
+      : `<section class="pg sz"><div class="in">
+        <div class="szt"><div class="k">Hot water and sizing</div>
+          <h2 class="m">Sized for each building.</h2>
+          <p class="body">Hot water is kept in insulated storage tanks, ready for taps, showers and the kitchen: one large tank or
+          several smaller ones. Jivo works out the storage for each building.</p>
+          <p class="body">The outdoor unit is sized from your floor plan, room by room. Not every room runs flat out at once, so the
+          indoor units can add up to 120 to 140% of the outdoor unit's capacity; every room still gets an indoor unit big enough
+          for it. Larger buildings use several units side by side.</p>
+</div>
+        <img class="solo" src="${hero}" alt=""></div></section>`);
     P.push(`<section class="pg md"><div class="in">
       <div class="lc">
         <div class="mc">${m.model}</div>
@@ -125,6 +150,8 @@ function build(print) {
       ${row('Cooling capacity', 'kW', m => n(m.cool))}
       ${row('Heating capacity', 'kW', m => n(m.heat))}
       ${row('Hot water at 50 °C‡', 'L/h', m => n(m.hw))}
+      ${row('Showers an hour, about‡', '', m => m.sh)}
+      ${row('Chilled-water / hot-water flow', 'L/min', m => `${m.cflow} / ${m.hflow}`)}
       ${row('COP, cooling / heating', '', m => `${n(m.ccop, 1)} / ${n(m.hcop, 1)}`)}
       ${row('Rated input', 'kW', m => n(m.input))}
       ${row('Rated current', 'A', m => n(m.amps))}
@@ -135,7 +162,7 @@ function build(print) {
     </table>
     <div class="fn">* Terms and conditions apply. † Compared with a standard HVAC system and a separate water heater doing the same
     work; savings depend on use. ‡ Mains water heated from 25 to 50 °C at rated heating capacity; a shower is 10 minutes at
-    10 L/min, mixed to 40 °C. Ratings from Jivo's technical specification at chilled water 7 °C and hot water 50 °C, with a
+    10 L/min, mixed to 40 °C. Litres an hour are rounded down to the nearest 10. Ratings from Jivo's technical specification at chilled water 7 °C and hot water 50 °C, with a
     380 V · 50 Hz · 3-phase supply. They may change without notice.</div>
     ${folio(15, 'r')}</div></section>`);
 
@@ -146,16 +173,15 @@ function build(print) {
       <p class="body">AVITOR is designed and made by Jivo Smart Climtech.</p>
       <p class="small">A701, 7th Floor, Integrated Arcade (Karma Siddhi), RB Mehta Marg, Patel Chowk, Ghatkopar (E),
       Mumbai 400 077</p>
-      <p class="small">+91 98201 12340 · +91 91526 13999 · jivoscs.com</p>
+      <p class="small">+91 98201 12340 · +91 91526 13999</p>
+      <div class="war bw">3-year warranty on the outdoor unit*</div>
+      <p class="small">Built from standard, proven parts, so any trained technician can work on it.<br>* Terms and conditions apply.</p>
     </div>
     <div class="br">
-      <div class="k">Distributor for North East</div>
-      <div class="kw"><img src="${uri(A('kunwar_logo.svg'))}" alt=""><span>KUNWAR INFO INDIA PVT. LTD</span></div>
-      <div class="person">Udham Singh</div>
-      <table class="ct"><tr><td>Mobile</td><td>+91 93203 07773</td></tr><tr><td>Business Head</td><td>+91 89767 41171</td></tr>
-        <tr><td>Email</td><td>info@kunwarinfoindia.com</td></tr><tr><td>Web</td><td>kunwarinfoindia.com</td></tr></table>
-      <div class="qrr"><div class="qr">${fs.readFileSync(A('qr_kunwar_locations.svg'), 'utf8')}</div>
-        <p class="small"><b>Scan for every location.</b>A map to call or get directions, and the full list as an Excel sheet.</p></div>
+      <div class="k">Website</div>
+      <div class="person">www.jivoscs.com</div>
+      <div class="qrr"><div class="qr">${fs.readFileSync(A('qr_jivoscs.svg'), 'utf8')}</div>
+        <p class="small"><b>Scan to visit.</b></p></div>
     </div>
     <img class="avb" src="${uri(A('avitor_white.svg'))}" alt="AVITOR">
   </div></section>`);
@@ -182,8 +208,8 @@ body{font-family:I,sans-serif;color:var(--tx);-webkit-print-color-adjust:exact;p
 .body{font:400 11.5pt/1.5 I;color:#d5dae6;margin-top:8mm}.w150{max-width:150mm}
 .small{font:400 9pt/1.5 I;color:var(--mu)}.small b{display:block;color:var(--tx);font-weight:600;margin-bottom:1mm}
 .fo{position:absolute;bottom:10mm;left:22mm;right:22mm;display:flex;justify-content:space-between;font:400 7pt/1 I;color:#55628a}
-.where{position:absolute;left:22mm;bottom:24mm;width:150mm;border-top:.25mm solid var(--ln);padding-top:5mm}
-.where .k{margin-bottom:3mm}.where p{font:400 10pt/1.5 I;color:#c8cfdf}
+.where{position:absolute;left:22mm;right:22mm;bottom:22mm;display:grid;grid-template-columns:repeat(3,1fr);column-gap:12mm;border-top:.25mm solid var(--ln);padding-top:5mm}
+.where .k{margin-bottom:3mm}.where p{font:400 9.5pt/1.5 I;color:#c8cfdf}
 /* cover */
 .cover .logo{width:46mm;display:block}
 .cover h1{font:300 54pt/1 D;letter-spacing:-.025em;margin-top:26mm}
@@ -191,13 +217,21 @@ body{font-family:I,sans-serif;color:var(--tx);-webkit-print-color-adjust:exact;p
 .cover .hero{position:absolute;right:20mm;bottom:15mm;height:176mm;width:auto}
 .cf{position:absolute;left:22mm;bottom:16mm}.cf b{display:block;font:400 17pt/1 D}.cf span{display:block;font:400 8.5pt/1.3 I;color:var(--mu);margin-top:2.2mm}
 /* figures */
-.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;height:100%;align-content:center}
-.big3>div{border-left:.25mm solid var(--ln);padding:0 8mm}.big3>div:first-child{border-left:0;padding-left:0}
-.big3 b{display:block;font:300 92pt/.9 D;letter-spacing:-.04em}.big3 b i{font:400 24pt D;margin-left:1.5mm;letter-spacing:0}
+.big3{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:12mm}
+.big3>div{border-left:.25mm solid var(--ln);padding:0 6mm}.big3>div:first-child{border-left:0;padding-left:0}
+.big3 b{display:block;font:300 66pt/.9 D;letter-spacing:-.04em}.big3 b i{font:400 19pt D;margin-left:1.5mm;letter-spacing:0}
 .big3 b.c{color:var(--c)}.big3 b.h{color:var(--h)}
-.big3 span{display:block;font:500 11pt/1.2 I;margin-top:7mm}.big3 p{font:400 9.5pt/1.5 I;color:var(--mu);margin-top:2.5mm;max-width:62mm}
+.big3 span{display:block;font:500 10.5pt/1.2 I;margin-top:5mm}.big3 p{font:400 9pt/1.45 I;color:var(--mu);margin-top:2mm;max-width:52mm}
+table.cmp{width:100%;border-collapse:collapse;margin-top:20mm}
+table.cmp td{font:400 9pt/1.35 I;padding:2.4mm 6mm 2.4mm 0;border-bottom:.15mm solid var(--ln);vertical-align:top;width:38%}
+table.cmp td:first-child{color:var(--mu);width:24%}table.cmp td:nth-child(2){color:#aab3c9}table.cmp td:last-child{color:var(--tx)}
+table.cmp tr.hd td{font:500 8.5pt/1.2 I;color:var(--mu);border-bottom:.25mm solid #34436b}table.cmp tr.hd td:last-child{color:var(--c)}
 /* AVITOR alone (12 TR facing page) */
 .solo{position:absolute;left:50%;top:50%;height:170mm;transform:translate(-50%,-48%)}
+.sz .solo{left:auto;right:16mm;top:auto;bottom:12mm;height:166mm;transform:none}
+.szt{width:132mm}.m{font:300 26pt/1.1 D;letter-spacing:-.015em}.szt .body{font-size:10.5pt;margin-top:6mm}.sm2{margin-top:8mm}
+.uc{position:absolute;margin:0 0 14mm 22mm;max-width:120mm;font:400 9pt/1.45 I;color:#e4e8f1;padding:4mm 5mm;background:rgba(6,11,24,.72)}
+.uc b{display:block;font:600 10pt/1.3 I;color:#fff;margin-bottom:.8mm}
 /* model page */
 .md .in{display:grid;grid-template-columns:118mm 1fr;column-gap:22mm}
 .lc{position:relative;height:100%}
@@ -232,13 +266,11 @@ table.rg tr.hd td i{font:400 9pt D;color:var(--mu);margin-left:1mm}
 .fn{position:absolute;left:22mm;right:22mm;bottom:20mm;font:400 7pt/1.5 I;color:#6b789c}
 /* back */
 .back .in{display:grid;grid-template-columns:1fr 1fr;column-gap:24mm}
-.jivo{width:42mm;display:block;margin-bottom:4mm}.bl .small{margin-top:4mm}
+.jivo{width:42mm;display:block;margin-bottom:4mm}.bl .small{margin-top:4mm}.war.bw{margin-top:12mm}
 .br{border-left:.25mm solid var(--ln);padding-left:24mm}
-.kw{display:flex;align-items:center;gap:4mm}.kw img{width:19mm}.kw span{font:700 12pt/1.1 Arc;font-stretch:78%;letter-spacing:.01em}
 .person{font:300 24pt/1 D;margin-top:9mm}
-table.ct{border-collapse:collapse;margin-top:4mm}table.ct td{font:400 9.5pt/1.35 I;padding:.9mm 0}table.ct td:first-child{color:var(--mu);width:32mm}
 .qrr{display:flex;gap:6mm;align-items:center;margin-top:9mm}
-.qr{width:32mm;height:32mm;flex:none;background:#fff;padding:2mm}.qr svg{width:100%;height:100%;display:block}
+.qr{width:32mm;height:32mm;flex:none;background:#fff;padding:3.88mm}.qr svg{width:100%;height:100%;display:block}
 .avb{position:absolute;left:22mm;bottom:18mm;width:30mm}
 `;
 
@@ -261,7 +293,7 @@ table.ct{border-collapse:collapse;margin-top:4mm}table.ct td{font:400 9.5pt/1.35
 
   // press: single pages with 3 mm bleed and crop marks, then the notes
   const B = 3, MK = 10, SW = PW + 2 * (B + MK), SH = PH + 2 * (B + MK);
-  const P = build(true);
+  const P = build(true, B);
   const marks = [[0, 0], [1, 0], [0, 1], [1, 1]].map(([r, t]) => `<i class="cr h" style="${r ? 'right' : 'left'}:0;${t ? 'bottom' : 'top'}:${MK + B}mm"></i>
     <i class="cr v" style="${t ? 'bottom' : 'top'}:0;${r ? 'right' : 'left'}:${MK + B}mm"></i>`).join('');
   const notes = `<div class="nt"><h2>AVITOR catalogue, 3 to 12 TR: printer notes</h2><ul>
@@ -270,7 +302,7 @@ table.ct{border-collapse:collapse;margin-top:4mm}table.ct td{font:400 9.5pt/1.35
     <li>Colour: every page is one even darkest navy (screen #060B18). Print it as a rich navy, never black: e.g. C100 M85 Y40 K70 or Pantone 5395 C. Total ink no more than 300%. Proof the navy and the photographs before the run.</li>
     <li>Photographs run full page to the bleed. Keep the stitched spine clear of text: nothing important within 10 mm of the spine.</li>
     <li>Small light text on navy: hold registration tight.</li>
-    <li>QR code (back cover): at least 32 mm square on its white tile; test-scan the printed proof.</li></ul></div>`;
+    <li>QR code (back cover), vector: 32 mm white tile, 25 modules with a 4-module white quiet zone; opens https://www.jivoscs.com. Never shrink it or crop the white; test-scan the printed proof.</li></ul></div>`;
   await p.setContent(doc(P.map((x, i) => `<div class="sh">${x.replace('class="pg', 'style="position:absolute;left:' + MK + 'mm;top:' + MK + 'mm" class="pg')}${marks}<div class="lab">AVITOR catalogue · page ${i + 1} of 16</div></div>`).join('') + notes, B,
     `@page{size:${SW}mm ${SH}mm;margin:0}.sh{width:${SW}mm;height:${SH}mm;position:relative;background:#fff;page-break-after:always;overflow:hidden}
      .cr{position:absolute;background:#000}.cr.h{width:${MK - 2}mm;height:.15mm}.cr.v{height:${MK - 2}mm;width:.15mm}
@@ -286,7 +318,7 @@ table.ct{border-collapse:collapse;margin-top:4mm}table.ct td{font:400 9.5pt/1.35
     ${spreads.map(s => `<div style="display:flex;zoom:.5">${s.join('')}</div>`).join('')}</div>`, 0, 'body{width:max-content}'), { waitUntil: 'networkidle' });
   await ready();
   await p.screenshot({ path: path.join(OUT, 'AVITOR_Catalogue_2026_overview.jpg'), fullPage: true, type: 'jpeg', quality: 88 });
-  for (const [k, i] of [['cover', 0], ['model', 4], ['range', 14], ['back', 15], ['how', 2]]) {
+  for (const [k, i] of [['cover', 0], ['how', 1], ['figs', 2], ['photo', 3], ['model', 4], ['sized', 11], ['common', 13], ['range', 14], ['back', 15]]) {
     await p.setViewportSize({ width: 1123, height: 794 });
     await p.setContent(doc(R[i], 0, 'body{width:max-content}'), { waitUntil: 'networkidle' }); await ready();
     await p.screenshot({ path: path.join('/tmp/claude-0/-home-user/bd039af1-d125-501e-b739-6e3aa22d3e55/scratchpad/cat', `chk_${k}.png`), fullPage: true });

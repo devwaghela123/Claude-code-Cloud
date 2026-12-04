@@ -19,11 +19,11 @@ const n = (v, d) => v.toLocaleString('en-IN', { minimumFractionDigits: d ?? 0, m
 const W = 297, HH = 210, SW = 2 * W, SH = 2 * HH;   // panel A4 landscape, sheet A2 landscape
 
 const M = [
-  { tr: 3, model: 'AVI36THCS', cool: 10.5, ccop: 3.8, cflow: 30, heat: 15, hcop: 4.8, hflow: 40, input: 4.73, amps: 8.57, noise: 66, conn: 'G 1″', dim: [915, 508, 1270], hw: 517, fits: 'A villa, a large apartment, a clinic.' },
-  { tr: 5, model: 'AVI60THCS', cool: 17.5, ccop: 3.2, cflow: 50, heat: 23.4, hcop: 4.2, hflow: 65, input: 8.07, amps: 14, noise: 68, conn: 'G 1″', dim: [915, 508, 1524], hw: 806, fits: 'A family residence, a salon, a small office.' },
-  { tr: 8, model: 'AVI96THCS', cool: 28, ccop: 3.8, cflow: 80, heat: 35.26, hcop: 4.8, hflow: 100, input: 11.5, amps: 20, noise: 68, conn: 'G 1¼″', dim: [915, 508, 1524], hw: 1215, fits: 'An office floor, a gym, a commercial kitchen.' },
-  { tr: 10, model: 'AVI120THCS', cool: 36.92, ccop: 3.8, cflow: 100, heat: 46.25, hcop: 4.8, hflow: 130, input: 14.3, amps: 24.1, noise: 74, conn: 'G 1½″', dim: [915, 560, 1830], hw: 1593, fits: 'A restaurant, a boutique hotel, a nursing home.' },
-  { tr: 12, model: 'AVI144THCS', cool: 42, ccop: 3.8, cflow: 120, heat: 53.2, hcop: 4.8, hflow: 150, input: 17.16, amps: 29.1, noise: 74, conn: 'G 1½″', dim: [915, 560, 1830], hw: 1833, fits: 'Hotels and hospitals; several side by side for more.' },
+  { tr: 3, model: 'AVI36THCS', cool: 10.5, ccop: 3.8, cflow: 30, heat: 15, hcop: 4.8, hflow: 40, input: 4.73, amps: 8.57, noise: 66, conn: 'G 1″', dim: [915, 508, 1270], hw: 510, fits: 'A villa, a large apartment, a clinic.' },
+  { tr: 5, model: 'AVI60THCS', cool: 17.5, ccop: 3.2, cflow: 50, heat: 23.4, hcop: 4.2, hflow: 65, input: 8.07, amps: 14, noise: 68, conn: 'G 1″', dim: [915, 508, 1524], hw: 800, fits: 'A family residence, a salon, a small office.' },
+  { tr: 8, model: 'AVI96THCS', cool: 28, ccop: 3.8, cflow: 80, heat: 35.26, hcop: 4.8, hflow: 100, input: 11.5, amps: 20, noise: 68, conn: 'G 1¼″', dim: [915, 508, 1524], hw: 1210, fits: 'An office floor, a gym, a commercial kitchen.' },
+  { tr: 10, model: 'AVI120THCS', cool: 36.92, ccop: 3.8, cflow: 100, heat: 46.25, hcop: 4.8, hflow: 130, input: 14.3, amps: 24.1, noise: 74, conn: 'G 1½″', dim: [915, 560, 1830], hw: 1590, fits: 'A restaurant, a boutique hotel, a nursing home.' },
+  { tr: 12, model: 'AVI144THCS', cool: 42, ccop: 3.8, cflow: 120, heat: 53.2, hcop: 4.8, hflow: 150, input: 17.16, amps: 29.1, noise: 74, conn: 'G 1½″', dim: [915, 560, 1830], hw: 1830, fits: 'Hotels and hospitals; several side by side for more.' },
 ];
 // poster quadrants: top left, top right, bottom left, bottom right (object-position keeps the indoor unit in frame)
 const ROOMS = [['living', 'Living room', 'ductable unit', '50% 40%'], ['bedroom', 'Bedroom', 'one-way cassette', '50% 40%'],
