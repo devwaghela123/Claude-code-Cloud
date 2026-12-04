@@ -60,7 +60,7 @@ function build(print) {
   // outside: R door (cover, right half) | centre (back) | L door (cover, left half)
   const coverL = `<div class="cvL"><img class="logo" src="${uri(A('avitor_white.svg'))}" alt="AVITOR">
       <h1>Cool air.<br>Hot water.<br>Less power.</h1><p class="lede">Cooling and hot water from one outdoor unit.</p>
-      <div class="cf"><b>3 to 12 TR</b><span>Chilled water at 7 °C<br>Hot water up to 50 °C</span></div></div>`;
+      <div class="cf"><b>3 to 12 TR</b><span>Cool air down to 16 °C<br>Chilled water at 7 °C<br>Hot water up to 50 °C</span></div></div>`;
   const coverR = `<div class="cvR"><img class="hero" src="${hero}" alt=""></div>`;
   const back = `<div class="bk">
       <div class="k">How it works</div>
@@ -68,7 +68,7 @@ function build(print) {
       <p class="body">AVITOR stands outside, in a yard, on a terrace or in a shaft. It sends chilled water to the indoor units to
       cool the rooms and, from the same heat, hot water to the taps, at the same time. Only water comes indoors; the
       refrigerant stays sealed in the outdoor unit.</p>
-      <div class="big3"><div><b class="c">7<i>°C</i></b><span>chilled water</span></div><div><b class="h">50<i>°C</i></b><span>hot water, up to</span></div>
+      <div class="big3"><div><b class="c">16<i>°C</i></b><span>cool air, down to</span></div><div><b class="c">7<i>°C</i></b><span>chilled water</span></div><div><b class="h">50<i>°C</i></b><span>hot water, up to</span></div>
         <div><b>40<i>%</i></b><span>less power, up to†</span></div></div>
       <div class="war">3-year warranty on the outdoor unit*<span>Built from standard, proven parts, so any trained technician can work on it.</span></div>
       <div class="two2">
@@ -132,7 +132,7 @@ table.sp td:first-child{color:var(--mu)}table.sp td:nth-child(2){color:#5d6a8c;t
 .bk{width:${C}mm;padding:20mm 18mm 0}
 .bk h2{font:300 22pt/1.08 D;letter-spacing:-.015em;margin-top:5mm;max-width:160mm}
 .bk .body{font:400 9pt/1.55 I;color:#cdd3e1;margin-top:5mm;max-width:160mm}
-.big3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:9mm;border-top:.2mm solid var(--ln);padding-top:5mm}
+.big3{display:grid;grid-template-columns:repeat(4,1fr);margin-top:9mm;border-top:.2mm solid var(--ln);padding-top:5mm}
 .big3 b{display:block;font:300 40pt/.95 D;letter-spacing:-.035em}.big3 b i{font:400 12pt D;margin-left:1mm;letter-spacing:0}.big3 b.c{color:var(--c)}.big3 b.h{color:var(--h)}
 .big3 span{display:block;font:400 7.5pt/1.3 I;color:var(--mu);margin-top:2.5mm}
 .war{font:400 11.5pt/1.2 D;margin-top:9mm}.war span{display:block;font:400 7.5pt/1.45 I;color:var(--mu);margin-top:1.6mm}
