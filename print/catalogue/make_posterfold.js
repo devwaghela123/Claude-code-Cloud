@@ -150,7 +150,7 @@ table.sp td:first-child{color:var(--mu)}table.sp td:nth-child(2){color:#5d6a8c;t
 .kw{display:flex;align-items:center;gap:3mm;margin-top:4mm}.kw img{width:14mm}.kw span{font:700 9pt/1.1 Arc;font-stretch:78%;letter-spacing:.01em}
 .person{font:300 15pt/1 D;margin-top:5mm}.two2 .small{margin-top:2mm}
 .qrr{display:flex;gap:4mm;align-items:center;margin-top:5mm}
-.qr{width:26mm;height:26mm;flex:none;background:#fff;padding:1.6mm}.qr svg{width:100%;height:100%;display:block}
+.qr{width:30mm;height:30mm;flex:none;background:#fff;padding:3.3mm}.qr svg{width:100%;height:100%;display:block}
 `;
 
 (async () => {
@@ -191,7 +191,7 @@ w.write('${path.join(OUT, 'AVITOR_PosterFold_3-12TR.pdf')}')`]);
     <li>Colour: one even darkest navy everywhere (screen #060B18). Print it as a rich navy, never black: e.g. C100 M85 Y40 K70 or Pantone 5395 C;
       total ink no more than 300%. Proof the navy and the photographs.</li>
     <li>The photographs sit 4 mm off each fold, so the folds run through navy, never through a picture.</li>
-    <li>QR code (back): at least 26 mm square on its white tile; test-scan the printed proof.</li></ul></div>`;
+    <li>QR code (back), vector: 30 mm white tile, code 23.4 mm (29 modules of 0.81 mm) with a 4-module white quiet zone; links to kunwar-avitor.vercel.app. Never shrink it or crop the white. Test-scan the printed proof.</li></ul></div>`;
   const pressCSS = `@page{size:${TW}mm ${TH}mm;margin:0}
     .sh{width:${TW}mm;height:${TH}mm;position:relative;background:#fff;page-break-after:always;overflow:hidden}
     .bl{position:absolute;left:${MK}mm;top:${MK}mm;width:${SW + 2 * B}mm;height:${SH + 2 * B}mm;background:var(--bg)}
