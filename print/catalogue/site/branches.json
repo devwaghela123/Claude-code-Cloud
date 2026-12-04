@@ -2,7 +2,6 @@
  {
   "Type": "Head office",
   "Name": "Kunwar Info India Pvt. Ltd.",
-  "Address": "Shop No. A-3, Nirmal CHS, Plot No. 37, Sector 40, Near Garden, Seawoods (W)",
   "City": "Navi Mumbai",
   "State": "Maharashtra",
   "Phone": "+91 93203 07773",
@@ -10,7 +9,114 @@
   "Email": "info@kunwarinfoindia.com",
   "Google Maps link": "https://maps.app.goo.gl/JB18YDa22oeLB4467",
   "Latitude": 19.02815,
-  "Longitude": 73.01384,
-  "Note": "Contact: Udham Singh, +91 93203 07773. Business Head: +91 89767 41171."
+  "Longitude": 73.01384
+ },
+ {
+  "Type": "Location",
+  "Name": "Kunwar Info India Pvt. Ltd.",
+  "City": "Ahmedabad",
+  "State": "Gujarat",
+  "Phone": "+91 93203 07773",
+  "Alt phone": "+91 89767 41171",
+  "Email": "info@kunwarinfoindia.com",
+  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=Ahmedabad,+Gujarat",
+  "Latitude": 23.0225,
+  "Longitude": 72.5714
+ },
+ {
+  "Type": "Location",
+  "Name": "Kunwar Info India Pvt. Ltd.",
+  "City": "Bengaluru",
+  "State": "Karnataka",
+  "Phone": "+91 93203 07773",
+  "Alt phone": "+91 89767 41171",
+  "Email": "info@kunwarinfoindia.com",
+  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=Bengaluru,+Karnataka",
+  "Latitude": 12.9716,
+  "Longitude": 77.5946
+ },
+ {
+  "Type": "Location",
+  "Name": "Kunwar Info India Pvt. Ltd.",
+  "City": "Bhopal",
+  "State": "Madhya Pradesh",
+  "Phone": "+91 93203 07773",
+  "Alt phone": "+91 89767 41171",
+  "Email": "info@kunwarinfoindia.com",
+  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=Bhopal,+Madhya+Pradesh",
+  "Latitude": 23.2599,
+  "Longitude": 77.4126
+ },
+ {
+  "Type": "Location",
+  "Name": "Kunwar Info India Pvt. Ltd.",
+  "City": "Dehradun",
+  "State": "Uttarakhand",
+  "Phone": "+91 93203 07773",
+  "Alt phone": "+91 89767 41171",
+  "Email": "info@kunwarinfoindia.com",
+  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=Dehradun,+Uttarakhand",
+  "Latitude": 30.3165,
+  "Longitude": 78.0322
+ },
+ {
+  "Type": "Location",
+  "Name": "Kunwar Info India Pvt. Ltd.",
+  "City": "Goa",
+  "State": "Goa",
+  "Phone": "+91 93203 07773",
+  "Alt phone": "+91 89767 41171",
+  "Email": "info@kunwarinfoindia.com",
+  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=Goa",
+  "Latitude": 15.4909,
+  "Longitude": 73.8278
+ },
+ {
+  "Type": "Location",
+  "Name": "Kunwar Info India Pvt. Ltd.",
+  "City": "Jaipur",
+  "State": "Rajasthan",
+  "Phone": "+91 93203 07773",
+  "Alt phone": "+91 89767 41171",
+  "Email": "info@kunwarinfoindia.com",
+  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=Jaipur,+Rajasthan",
+  "Latitude": 26.9124,
+  "Longitude": 75.7873
+ },
+ {
+  "Type": "Location",
+  "Name": "Kunwar Info India Pvt. Ltd.",
+  "City": "Lucknow",
+  "State": "Uttar Pradesh",
+  "Phone": "+91 93203 07773",
+  "Alt phone": "+91 89767 41171",
+  "Email": "info@kunwarinfoindia.com",
+  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=Lucknow,+Uttar+Pradesh",
+  "Latitude": 26.8467,
+  "Longitude": 80.9462
+ },
+ {
+  "Type": "Location",
+  "Name": "Kunwar Info India Pvt. Ltd.",
+  "City": "Pune",
+  "State": "Maharashtra",
+  "Phone": "+91 93203 07773",
+  "Alt phone": "+91 89767 41171",
+  "Email": "info@kunwarinfoindia.com",
+  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=Pune,+Maharashtra",
+  "Latitude": 18.5204,
+  "Longitude": 73.8567
+ },
+ {
+  "Type": "Location",
+  "Name": "Kunwar Info India Pvt. Ltd.",
+  "City": "Vadodara",
+  "State": "Gujarat",
+  "Phone": "+91 93203 07773",
+  "Alt phone": "+91 89767 41171",
+  "Email": "info@kunwarinfoindia.com",
+  "Google Maps link": "https://www.google.com/maps/search/?api=1&query=Vadodara,+Gujarat",
+  "Latitude": 22.3072,
+  "Longitude": 73.1812
  }
 ]
