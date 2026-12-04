@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&display=swap" rel="stylesheet">
 <style>
 /* Dev, 3-4 Dec: darkest navy only, AVITOR first, Kunwar is a partner. Pins show city and state only: no street address,
-   no notes, no "projects". No gradients, glows, blur or heavy shadows; one family, hairlines, 2 px radii. */
+   no notes, no extra wording. No gradients, glows, blur or heavy shadows; one family, hairlines, 2 px radii. */
 :root{
   --bg:#060b18;--panel:#0a1224;--land:#0f1a33;--txt:#e9edf6;--mute:#8e9bb8;--line:#1b2747;
   --line2:#2a3a63;--hover:#0d1730;--blue:#0582f5;--blue-h:#2a95ff;--red:#f1041c;--pin:#e9edf6;--focus:#7cc0ff;
@@ -33,7 +33,7 @@ button{font:inherit;color:inherit}
 .app{display:grid;grid-template-columns:448px 1fr;grid-template-rows:auto auto auto 1fr auto;
   grid-template-areas:"brand map" "partner map" "lochead map" "list map" "foot map";height:100vh;height:100dvh}
 .brand,.partner,.lochead,.list,.foot{background:var(--panel)}
-.brand{grid-area:brand;padding:30px var(--pad) 28px;border-bottom:1px solid var(--line)}
+.brand{grid-area:brand;padding:28px var(--pad) 26px;border-bottom:1px solid var(--line)}
 .partner{grid-area:partner;padding:28px var(--pad) 30px;border-bottom:1px solid var(--line)}
 .lochead{grid-area:lochead;border-bottom:1px solid var(--line)}
 .list{grid-area:list;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
@@ -42,7 +42,7 @@ button{font:inherit;color:inherit}
 #map{position:absolute;inset:0}
 
 /* Brand */
-.brand img{display:block;height:32px;width:auto}
+.brand img{display:block;height:36px;width:auto}
 
 /* Partner */
 .eyebrow{margin:0;font-size:11.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
@@ -79,7 +79,7 @@ h1{margin:0;font-size:19px;line-height:1.2;font-weight:600;font-stretch:108%;let
 .loc.on{background:var(--land)}
 .loc.on::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:2px;background:var(--blue)}
 .go{flex:1;min-width:0;display:grid;grid-template-columns:22px 1fr;align-items:center;column-gap:0;text-align:left;
-  background:none;border:0;padding:14px 8px 14px var(--pad);cursor:pointer;min-height:64px}
+  background:none;border:0;padding:12px 8px 12px var(--pad);cursor:pointer;min-height:60px}
 .go:focus-visible{outline-offset:-2px}
 .mk{grid-row:1/3;width:8px;height:8px;border-radius:50%;background:var(--pin)}
 .mk.ho{width:10px;height:10px;margin-left:-1px;background:var(--red)}
@@ -92,8 +92,8 @@ h1{margin:0;font-size:19px;line-height:1.2;font-weight:600;font-stretch:108%;let
 .acts svg,.pop .lnk svg{color:var(--mute)}
 
 /* Footer */
-.foot{display:flex;align-items:center;gap:16px;padding:18px var(--pad);font-size:12.5px;color:var(--mute);line-height:1.4}
-.foot img{height:22px;width:auto;flex:none}
+.foot{display:flex;align-items:center;gap:14px;padding:18px var(--pad);font-size:12px;color:var(--mute);line-height:1.4}
+.foot img{height:20px;width:auto;flex:none}
 
 /* Map */
 .leaflet-container{background:var(--bg);font:400 14px/1.4 Archivo,system-ui,sans-serif}
@@ -108,7 +108,7 @@ h1{margin:0;font-size:19px;line-height:1.2;font-weight:600;font-stretch:108%;let
 .leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--hover);color:var(--txt)}
 .leaflet-bar a.leaflet-disabled{background:var(--panel);color:#3a4867}
 .leaflet-bar a:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
-.leaflet-container .leaflet-control-attribution{background:transparent;color:#5d6b8c;font-size:10.5px;padding:2px 4px;margin:0}
+.leaflet-container .leaflet-control-attribution{background:transparent;color:#5d6b8c;font-size:10.5px;line-height:14px;padding:1px 4px;margin:0}
 .leaflet-control-attribution a{color:var(--mute)}
 
 /* Pins: a dot and a city label placed left or right of it (see placeLabels) */
@@ -116,22 +116,26 @@ h1{margin:0;font-size:19px;line-height:1.2;font-weight:600;font-stretch:108%;let
 .pin{position:absolute;left:0;top:0;opacity:0}
 .ready .pin{animation:pin-in .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(160ms + var(--i) * 60ms)}
 @keyframes pin-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.dot{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--pin);border:2px solid var(--land);
-  transition:transform .2s ease}
+.dot{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--pin);border:2px solid var(--land)}
 .dot::before{content:"";position:absolute;inset:-10px;border-radius:50%}
-.dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--pin);opacity:0;transition:opacity .2s}
+.dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--pin);opacity:0;transition:opacity .2s}
 .ho .dot{left:-7px;top:-7px;width:14px;height:14px;background:var(--red)}
 .ho .dot::after{border-color:var(--red);opacity:.55}
 .pin.on .dot::after,.pin.hl .dot::after{opacity:1}
-.pin.hl .dot,.pin.on .dot{transform:scale(1.15)}
 .lbl{position:absolute;top:0;transform:translateY(-50%);white-space:nowrap;font-size:12.5px;font-weight:500;line-height:16px;
   color:var(--txt);letter-spacing:.01em;cursor:pointer;transition:opacity .2s;
   text-shadow:0 0 2px var(--land),0 0 2px var(--land),0 0 3px var(--land)}
 .ho .lbl{font-weight:600;font-size:13px}
-.pin.r .lbl{left:11px}
-.pin.l .lbl{right:11px}
-.ho.r .lbl{left:14px}
-.ho.l .lbl{right:14px}
+.pin.r .lbl{left:13px}
+.pin.l .lbl{right:13px}
+.ho.r .lbl{left:17px}
+.ho.l .lbl{right:17px}
+.compact .lbl{font-size:11.5px;line-height:14px}
+.compact .ho .lbl{font-size:12px}
+.compact .pin.r .lbl{left:11px}
+.compact .pin.l .lbl{right:11px}
+.compact .ho.r .lbl{left:15px}
+.compact .ho.l .lbl{right:15px}
 .pin.off .lbl{opacity:0;pointer-events:none}
 .leaflet-marker-icon:focus{outline:none}
 .leaflet-marker-icon:focus-visible .dot{outline:2px solid var(--focus);outline-offset:4px}
@@ -154,14 +158,15 @@ h1{margin:0;font-size:19px;line-height:1.2;font-weight:600;font-stretch:108%;let
 /* Phone and small tablet: header, map (about 55 vh), list, footer */
 @media (max-width:860px){
   :root{--pad:20px}
-  .app{display:block;height:auto}
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:none;height:auto;
+    grid-template-areas:"brand" "partner" "map" "lochead" "list" "foot"}
   .brand{padding:20px var(--pad) 18px}
-  .brand img{height:26px}
-  .partner{padding:22px var(--pad) 22px}
+  .brand img{height:28px}
+  .partner{padding:20px var(--pad) 22px}
   .org{margin-top:12px;gap:12px}
   .org img{height:32px}
   h1{font-size:17.5px}
-  .contact{margin-top:20px}
+  .contact{margin-top:18px}
   .cta{margin-top:12px}
   .btn{min-height:48px}
   .alt{margin-top:12px}
@@ -171,7 +176,10 @@ h1{margin:0;font-size:19px;line-height:1.2;font-weight:600;font-stretch:108%;let
   .acts{gap:16px}
   .foot{padding:20px var(--pad) calc(20px + env(safe-area-inset-bottom))}
 }
-@media (max-width:360px){
+@media (max-width:860px) and (orientation:landscape) and (max-height:500px){
+  .mapwrap{height:100vh;height:100svh}
+}
+@media (max-width:350px){
   .acts .long{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -183,7 +191,7 @@ h1{margin:0;font-size:19px;line-height:1.2;font-weight:600;font-stretch:108%;let
 <body>
 <div class="app" id="app">
   <header class="brand">
-    <img src="assets/avitor_white.svg" alt="AVITOR, smart hydronic system" width="131" height="32">
+    <img src="assets/avitor_white.svg" alt="AVITOR, smart hydronic system" width="147" height="36">
   </header>
 
   <section class="partner" aria-labelledby="org-name">
@@ -217,7 +225,7 @@ h1{margin:0;font-size:19px;line-height:1.2;font-weight:600;font-stretch:108%;let
   <nav class="list" aria-labelledby="loc-title"><ol id="list"></ol></nav>
 
   <footer class="foot">
-    <img src="assets/jivo_on_dark.svg" alt="Jivo Smart Climtech" width="63" height="22">
+    <img src="assets/jivo_on_dark.svg" alt="Jivo Smart Climtech" width="57" height="20">
     <span>AVITOR is designed and made by Jivo Smart Climtech</span>
   </footer>
 
@@ -233,7 +241,7 @@ const tel = p => "tel:" + String(p).replace(/[^+\d]/g, "");
 const PHONE = "+91 93203 07773";  // Udham Singh: the Call action for every location
 const ARROW = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
 const INDIA = L.latLngBounds([6.7, 68.1], [37.1, 97.4]);
-const LEFT = new Set(["Navi Mumbai", "Ahmedabad"]);  // labels set left; the rest go right (placeLabels flips one if it must)
+const LEFT = new Set(["Navi Mumbai", "Ahmedabad"]);  // labels set left; the rest go right (placeLabels flips one only if it must)
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const coarse = matchMedia("(pointer: coarse)").matches;
 const phone = () => matchMedia("(max-width: 860px)").matches;
@@ -242,70 +250,111 @@ const map = L.map("map", {zoomControl: false, zoomSnap: 0.1, zoomDelta: 0.5, whe
   maxBounds: [[-2, 55], [44, 110]], maxBoundsViscosity: 0.85, dragging: !coarse, fadeAnimation: true}).fitBounds(INDIA);
 map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
 map.attributionControl.addAttribution('India boundary: <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet</a> (CC BY 4.0)');
-L.control.zoom({position: "bottomright", zoomInTitle: "Zoom in", zoomOutTitle: "Zoom out",
+const zoomCtl = L.control.zoom({position: "bottomright", zoomInTitle: "Zoom in", zoomOutTitle: "Zoom out",
   zoomInText: '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg>',
   zoomOutText: '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg>'}).addTo(map);
-const Home = L.Control.extend({options: {position: "bottomright"}, onAdd() {
-  const bar = L.DomUtil.create("div", "leaflet-bar");
-  const a = L.DomUtil.create("a", "", bar);
+{
+  const a = L.DomUtil.create("a", "home-btn", zoomCtl.getContainer());
   a.href = "#"; a.title = "Show all locations"; a.setAttribute("role", "button"); a.setAttribute("aria-label", "Show all locations");
   a.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 4.5V1h3.5M9.5 1H13v3.5M13 9.5V13H9.5M4.5 13H1V9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
-  L.DomEvent.disableClickPropagation(bar);
-  L.DomEvent.on(a, "click", e => { L.DomEvent.preventDefault(e); goHome(true); });
-  return bar;
-}});
-new Home().addTo(map);
+  L.DomEvent.on(a, "click", e => { L.DomEvent.stop(e); goHome(true); });
+}
 
 let pins = [], home = null, auto = 0, userMoved = false, active = -1;
 
-/* Label placement: each label sits left or right of its dot; it must stay inside the map, clear of the controls,
-   the other dots and the labels already placed. Returns how many labels found no clear spot (those are hidden). */
+/* Label placement: each label sits left or right of its dot, inside the map, clear of the controls, the other dots and
+   the other labels. A small search tries the preferred sides first and flips labels only where it must. Returns how many
+   labels found no clear spot; those are hidden (only ever when the viewer zooms out past the home view). */
 function placeLabels() {
-  const size = map.getSize(), box = map.getContainer().getBoundingClientRect(), M = 6;
+  const size = map.getSize(), box = map.getContainer().getBoundingClientRect(), M = 5, n = pins.length;
   const blocks = [...map.getContainer().querySelectorAll(".leaflet-control")].map(c => {
     const r = c.getBoundingClientRect(); return {x0: r.left - box.left - 4, y0: r.top - box.top - 4, x1: r.right - box.left + 4, y1: r.bottom - box.top + 4};
   });
-  const pts = pins.map(p => map.latLngToContainerPoint(p.ll));
-  const dots = pts.map((q, i) => ({x0: q.x - pins[i].r - 2, y0: q.y - pins[i].r - 2, x1: q.x + pins[i].r + 2, y1: q.y + pins[i].r + 2}));
   const hit = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
-  const placed = [];
-  let bad = 0;
-  pins.forEach((p, i) => {
-    const q = pts[i], w = p.w, h = 16, sides = p.pref === "l" ? ["l", "r"] : ["r", "l"];
-    let side = null;
-    for (const s of sides) {
-      const x0 = s === "r" ? q.x + p.off : q.x - p.off - w, rect = {x0: x0 - 2, y0: q.y - h / 2, x1: x0 + w + 2, y1: q.y + h / 2};
-      const inside = rect.x0 >= M && rect.x1 <= size.x - M && rect.y0 >= M && rect.y1 <= size.y - M;
-      if (inside && !placed.some(r => hit(r, rect)) && !dots.some((d, j) => j !== i && hit(d, rect)) && !blocks.some(b => hit(b, rect))) {
-        side = s; placed.push(rect); break;
-      }
+  pins.forEach(p => { const q = map.latLngToContainerPoint(p.ll); p.pt = q; p.dot = {x0: q.x - p.r - 2, y0: q.y - p.r - 2, x1: q.x + p.r + 2, y1: q.y + p.r + 2}; });
+  const cand = pins.map((p, i) => (p.pref === "l" ? ["l", "r"] : ["r", "l"]).map(s => {
+    const x0 = s === "r" ? p.pt.x + p.off : p.pt.x - p.off - p.w;
+    return {s, rect: {x0: x0 - 2, y0: p.pt.y - p.h / 2, x1: x0 + p.w + 2, y1: p.pt.y + p.h / 2}};
+  }).filter(({rect}) => rect.x0 >= M && rect.x1 <= size.x - M && rect.y0 >= M && rect.y1 <= size.y - M &&
+    !pins.some((o, j) => j !== i && hit(o.dot, rect)) && !blocks.some(b => hit(b, rect))));
+  const pick = new Array(n).fill(null);
+  let best = null, bestBad = Infinity, steps = 0;
+  (function dfs(i, placed, bad) {
+    if (bad >= bestBad || ++steps > 6000) return;
+    if (i === n) { best = pick.slice(); bestBad = bad; return; }
+    for (const c of cand[i]) {
+      if (placed.some(r => hit(r, c.rect))) continue;
+      pick[i] = c; placed.push(c.rect); dfs(i + 1, placed, bad); placed.pop();
+      if (bestBad === 0) return;
     }
-    const el = p.el;
-    el.classList.toggle("l", (side || sides[0]) === "l"); el.classList.toggle("r", (side || sides[0]) === "r");
-    el.classList.toggle("off", !side && i !== 0);
-    if (!side) bad++;
+    pick[i] = null; dfs(i + 1, placed, bad + (pins[i].ho ? 50 : 1));
+  })(0, [], 0);
+  let hidden = 0;
+  pins.forEach((p, i) => {
+    const c = best && best[i], side = c ? c.s : p.pref;
+    p.box = c ? c.rect : null;
+    p.el.classList.toggle("l", side === "l"); p.el.classList.toggle("r", side === "r");
+    p.el.classList.toggle("off", !c && !p.ho);
+    if (!c) hidden++;
   });
-  return bad;
+  return hidden;
 }
 function minDotGap() {
-  const pts = pins.map(p => map.latLngToContainerPoint(p.ll));
   let g = Infinity;
-  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) g = Math.min(g, pts[i].distanceTo(pts[j]));
+  for (let i = 0; i < pins.length; i++) for (let j = i + 1; j < pins.length; j++) g = Math.min(g, pins[i].pt.distanceTo(pins[j].pt));
   return g;
 }
+function contentBox() {
+  const b = {x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity};
+  pins.forEach(p => [p.dot, p.box].forEach(r => { if (r) { b.x0 = Math.min(b.x0, r.x0); b.y0 = Math.min(b.y0, r.y0); b.x1 = Math.max(b.x1, r.x1); b.y1 = Math.max(b.y1, r.y1); } }));
+  return b;
+}
+/* A view is clean when every label is placed, dots keep apart, and nothing sits under a control or off the map. */
+function clean() {
+  if (placeLabels() > 0 || minDotGap() < (map.getContainer().classList.contains("compact") ? 13 : 16)) return false;
+  const size = map.getSize(), box = map.getContainer().getBoundingClientRect(), b = contentBox(), M = 5;
+  const under = [...map.getContainer().querySelectorAll(".leaflet-control")].some(c => {
+    const r = c.getBoundingClientRect();
+    return pins.some(p => p.dot.x0 < r.right - box.left && p.dot.x1 > r.left - box.left && p.dot.y0 < r.bottom - box.top && p.dot.y1 > r.top - box.top);
+  });
+  return !under && b.x0 >= M && b.y0 >= M && b.x1 <= size.x - M && b.y1 <= size.y - M;
+}
 
-/* Home view: all of India when every label fits cleanly (desktop); otherwise the locations themselves (phone). */
+function setCompact(on) {
+  map.getContainer().classList.toggle("compact", on);
+  pins.forEach(p => { const l = p.el.querySelector(".lbl"); p.w = l.offsetWidth; p.h = l.offsetHeight; p.off = p.ho ? (on ? 15 : 17) : (on ? 11 : 13); });
+}
+function searchLocations() {
+  const locs = L.latLngBounds(pins.map(p => p.ll)), size = map.getSize();
+  const attr = map.getContainer().querySelector(".leaflet-control-attribution"), freeY = size.y - (attr ? attr.offsetHeight + 2 : 0);
+  const z0 = map.getBoundsZoom(locs, false, L.point(60, 60));
+  for (let z = Math.min(z0 + 1.5, 8); z >= z0 - 1.5; z = Math.round((z - 0.1) * 10) / 10) {
+    map.setView(locs.getCenter(), z, {animate: false});
+    for (let k = 0; k < 3; k++) {
+      placeLabels();
+      const b = contentBox();
+      map.panBy([(b.x0 + b.x1 - size.x) / 2, (b.y0 + b.y1 - freeY) / 2], {animate: false});
+    }
+    if (clean()) return true;
+  }
+  return false;
+}
+
+/* Home view: all of India when every label fits cleanly (desktop). Otherwise the closest clean view of the locations
+   themselves (phone): the highest zoom at which dots and labels, centred, all fit. */
 function computeHome() {
   const keep = {c: map.getCenter(), z: map.getZoom()};
   auto++;
+  map.setMinZoom(3);
   const pad = phone() ? 18 : 44;
   map.fitBounds(INDIA, {padding: [pad, pad], animate: false});
   const indiaZ = map.getZoom();
-  if (placeLabels() > 0 || minDotGap() < 16) {
-    const lw = Math.max(...pins.filter(p => p.pref === "l").map(p => p.w + p.off), 0) + 14;
-    const rw = Math.max(...pins.filter(p => p.pref !== "l").map(p => p.w + p.off), 0) + 14;
-    map.fitBounds(L.latLngBounds(pins.map(p => p.ll)), {paddingTopLeft: [lw, 26], paddingBottomRight: [rw + 10, 30], animate: false});
+  setCompact(false);
+  if (!clean() && !searchLocations()) {
+    setCompact(true);  // very small maps only (320 px phones, phones held sideways)
+    if (!searchLocations()) map.fitBounds(L.latLngBounds(pins.map(p => p.ll)), {padding: [60, 60], animate: false});
   }
+  placeLabels();
   home = {c: map.getCenter(), z: map.getZoom()};
   map.setMinZoom(Math.max(3, Math.floor((Math.min(home.z, indiaZ) - 0.3) * 10) / 10));
   auto--;
@@ -371,7 +420,7 @@ function render(rows) {
     const icon = m.getElement();
     icon.setAttribute("aria-label", place);
     const el = icon.querySelector(".pin");
-    const p = {m, el, li, ll: L.latLng(r.lat, r.lon), pref: LEFT.has(r.city) ? "l" : "r", off: r.ho ? 14 : 11, r: r.ho ? 7 : 5,
+    const p = {m, el, li, ho: r.ho, ll: L.latLng(r.lat, r.lon), pref: LEFT.has(r.city) ? "l" : "r", off: r.ho ? 17 : 13, r: r.ho ? 7 : 5,
       w: el.querySelector(".lbl").offsetWidth};
     pins.push(p);
     m.on("popupopen", () => setActive(i));
@@ -401,7 +450,7 @@ const geoP = Promise.all(["assets/india.json", "assets/state_lines.json"].map(u 
   L.geoJSON(india, {interactive: false, style: {color: "#2c3d68", weight: 1, fillColor: "#0f1a33", fillOpacity: 1}}).addTo(map);
   L.geoJSON(states, {interactive: false, style: {color: "#1f2d52", weight: 0.8, opacity: 1}}).addTo(map);
 }).catch(() => {});
-const fontsP = document.fonts ? Promise.race([document.fonts.load("500 12.5px Archivo"), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
+const fontsP = document.fonts ? Promise.race([Promise.all([document.fonts.load("500 12.5px Archivo"), document.fonts.load("600 13px Archivo")]), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
 Promise.all([rowsP, geoP, fontsP]).then(([rows]) => render(rows));
 </script>
 </body>
