@@ -61,7 +61,6 @@ for row in ws.iter_rows(min_row=2):
         c.alignment = Alignment(vertical="top", wrap_text=c.column == 11)
     row[7].hyperlink = row[7].value
     row[7].font = Font(color="1E5AA8", underline="single")
-    row[8].number_format = row[9].number_format = "0.0000"
 ws.freeze_panes = "A2"
 t = Table(displayName="Locations", ref=f"A1:K{len(ROWS) + 1}")
 t.tableStyleInfo = TableStyleInfo(name="TableStyleLight9", showRowStripes=True)
