@@ -12,6 +12,8 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 const { chromium } = require('playwright');
 const HERE = __dirname, OUT = path.join(HERE, 'out'), A = p => path.join(HERE, 'assets', p);
 const SCR = '/tmp/claude-0/-home-user/bd039af1-d125-501e-b739-6e3aa22d3e55/scratchpad/cat';
+// VARIANT=jivo (Dev, 4 Dec): the same card 1:1 with every trace of Kunwar removed; one QR, www.jivoscs.com. → *_Jivo.pdf
+const JIVO = process.env.VARIANT === 'jivo', SUF = JIVO ? '_Jivo' : '';
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(SCR, { recursive: true });
 const font = f => `data:font/${f.endsWith('ttf') ? 'ttf' : 'otf'};base64,` + fs.readFileSync(path.join(HERE, 'fonts', f)).toString('base64');
 const uri = p => `data:image/${p.endsWith('svg') ? 'svg+xml' : p.endsWith('png') ? 'png' : 'jpeg'};base64,` + fs.readFileSync(p).toString('base64');
@@ -49,7 +51,7 @@ const PINS = [['Navi Mumbai', 19.019973, 73.015851, 'l'], ['Pune', 18.591407, 73
   ['Goa', 15.618249, 73.845296, 'l'], ['Bengaluru', 12.953660, 77.623203, 'r'], ['Nagpur', 21.145800, 79.088155, 'r'],
   ['Jaunpur', 25.738891, 82.660243, 'r'], ['Dehradun', 30.316495, 78.032192, 'r']];
 const ALSO_BR = ['Pune', 'Nagpur', 'Vadodara', 'Goa', 'Bengaluru', 'Dehradun', 'Karnataka', 'Kerala', 'Rajasthan'];
-function indiaMap(Hmm = 104) {
+function indiaMap(Hmm = 104, pins_ = PINS) {
   const g = JSON.parse(fs.readFileSync(path.join(HERE, 'site', 'assets', 'india.json'), 'utf8')).geometries[0].coordinates;
   const k = Math.cos(22 * Math.PI / 180);
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
@@ -57,7 +59,7 @@ function indiaMap(Hmm = 104) {
   const sc = Hmm / (y1 - y0), Wmm = (x1 - x0) * sc;
   const P = (lo, la) => [((lo * k - x0) * sc).toFixed(2), ((-la - y0) * sc).toFixed(2)];
   const d = g.map(poly => poly.map(r => 'M' + r.map(([lo, la]) => P(lo, la).join(' ')).join('L') + 'Z').join('')).join('');
-  const pins = PINS.map(([nm, la, lo, side]) => { const [x, y] = P(lo, la).map(Number);
+  const pins = pins_.map(([nm, la, lo, side]) => { const [x, y] = P(lo, la).map(Number);
     return `<circle cx="${x}" cy="${y}" r="1.1" fill="#ff4b57" stroke="#060b18" stroke-width=".35"/>
       <text x="${side === 'l' ? x - 2 : x + 2}" y="${y + 0.9}" text-anchor="${side === 'l' ? 'end' : 'start'}">${nm}</text>`; }).join('');
   return `<svg class="map" viewBox="0 0 ${Wmm.toFixed(1)} ${Hmm}" style="width:${Wmm.toFixed(1)}mm;height:${Hmm}mm">
@@ -123,7 +125,25 @@ function build(print) {
           <p class="small"><b>Scan for every branch.</b>Call, or get directions in Google Maps.<br>kunwar-avitor.vercel.app</p></div></div>
     </div>
     <div class="fn" style="left:20mm">* Terms and conditions apply.</div></div>`;
-  return { cover, spread, poster, back };
+  const backJivo = `<div class="pn bk">
+    <div class="bL">
+      <img class="blogo" src="${logo}" alt="AVITOR">
+      <div class="war">3-year warranty on the outdoor unit*<span>Built from standard, proven parts, so any trained technician can work on it.</span></div>
+      <div class="blk"><img class="jivo" src="${uri(A('jivo_on_dark.svg'))}" alt="Jivo Smart Climtech">
+        <p class="small">AVITOR is designed and made by Jivo Smart Climtech.</p></div>
+    </div>
+    <div class="bR">
+      <div class="k">Head office</div>
+      <div class="adr">
+        <div><b>Mumbai</b>A701, 7th Floor, Integrated Arcade (Karma Siddhi), RB Mehta Marg, Patel Chowk, Ghatkopar (E), Mumbai 400 077</div>
+        <div><b>Call</b>+91 98201 12340<br>+91 91526 13999</div>
+      </div>
+      <div class="mapq">${indiaMap(104, [['Mumbai', 19.086, 72.908, 'l']])}
+        <div class="qcol"><div class="qr qk qkj">${fs.readFileSync(A('qr_jivoscs.svg'), 'utf8')}</div>
+          <p class="small"><b>Scan to visit.</b>www.jivoscs.com</p></div></div>
+    </div>
+    <div class="fn" style="left:20mm">* Terms and conditions apply.</div></div>`;
+  return { cover, spread, poster, back: JIVO ? backJivo : back };
 }
 
 const CSS = `
@@ -185,7 +205,7 @@ table.sp td:first-child{color:var(--mu)}table.sp td:nth-child(2){color:#5d6a8c;t
 .person{font:300 13pt/1 D;margin-top:3.5mm}.blk .small{margin-top:2mm}
 .qrr{display:flex;gap:4mm;align-items:center;margin-top:3.5mm}.qrr b{display:block}
 .qr{flex:none;background:#fff}.qr svg{width:100%;height:100%;display:block}
-.qj{width:26mm;height:26mm;padding:3.15mm}.qk{width:30mm;height:30mm;padding:3.3mm}
+.qj{width:26mm;height:26mm;padding:3.15mm}.qk.qkj{padding:3.64mm}.qk{width:30mm;height:30mm;padding:3.3mm}
 .adr{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin-top:4mm}
 .adr div{font:400 7.4pt/1.5 I;color:#c8cfdf}.adr b,.also b{display:block;font:600 8pt/1.2 I;color:var(--tx);margin-bottom:1.2mm}
 .also{font:400 7.6pt/1.5 I;color:#c8cfdf;margin-top:5mm;padding-top:4mm;border-top:.2mm solid var(--ln)}
@@ -208,7 +228,7 @@ table.sp td:first-child{color:var(--mu)}table.sp td:nth-child(2){color:#5d6a8c;t
   execFileSync('python3', ['-c', `from pypdf import PdfWriter
 w=PdfWriter()
 for f in ['pf1','pf2','pf3','pf4']: w.append('${SCR}/'+f+'.pdf')
-w.write('${path.join(OUT, 'AVITOR_PosterFold_3-12TR.pdf')}')`]);
+w.write('${path.join(OUT, 'AVITOR_PosterFold_3-12TR' + SUF + '.pdf')}')`]);
 
   // press sheets: side A (poster) and side B (spread upside down on top; back, cover below), 3 mm bleed, crop + fold marks
   const P = build(true), B = 3, MK = 12, TW = SW + 2 * (B + MK), TH = SH + 2 * (B + MK);
@@ -233,7 +253,7 @@ w.write('${path.join(OUT, 'AVITOR_PosterFold_3-12TR.pdf')}')`]);
     <li>Colour: one even darkest navy everywhere (screen #060B18). Print it as a rich navy, never black: e.g. C100 M85 Y40 K70 or Pantone 5395 C;
       total ink no more than 300%. Proof the navy and the photographs.</li>
     <li>The photographs sit 4 mm off each fold, so the folds run through navy, never through a picture.</li>
-    <li>Two QR codes on the back, vector, each with a white 4-module quiet zone: Jivo, 26 mm tile (25 modules), opens https://www.jivoscs.com; Kunwar branches, 30 mm tile (29 modules), opens kunwar-avitor.vercel.app. Never shrink them or crop the white. Test-scan both on the printed proof.</li></ul></div>`;
+    ${JIVO ? '<li>QR code (back), vector: 30 mm white tile, 25 modules with a 4-module white quiet zone; opens https://www.jivoscs.com. Never shrink it or crop the white. Test-scan the printed proof.</li>' : `<li>Two QR codes on the back, vector, each with a white 4-module quiet zone: Jivo, 26 mm tile (25 modules), opens https://www.jivoscs.com; Kunwar branches, 30 mm tile (29 modules), opens kunwar-avitor.vercel.app. Never shrink them or crop the white. Test-scan both on the printed proof.</li>`}</ul></div>`;
   const pressCSS = `@page{size:${TW}mm ${TH}mm;margin:0}
     .sh{width:${TW}mm;height:${TH}mm;position:relative;background:#fff;page-break-after:always;overflow:hidden}
     .bl{position:absolute;left:${MK}mm;top:${MK}mm;width:${SW + 2 * B}mm;height:${SH + 2 * B}mm;background:var(--bg)}
@@ -245,7 +265,7 @@ w.write('${path.join(OUT, 'AVITOR_PosterFold_3-12TR.pdf')}')`]);
   await p.setContent(doc(sheet(P.poster, 'AVITOR poster fold · SIDE A · poster, upright') +
     sheet(sideB, 'AVITOR poster fold · SIDE B · head to head with side A · top half (first spread) printed upside down · bottom left: back · bottom right: front cover') + notes, pressCSS), { waitUntil: 'networkidle' });
   await ready();
-  await p.pdf({ path: path.join(OUT, 'AVITOR_PosterFold_3-12TR_PRINT.pdf'), width: `${TW}mm`, height: `${TH}mm`, printBackground: true });
+  await p.pdf({ path: path.join(OUT, 'AVITOR_PosterFold_3-12TR' + SUF + '_PRINT.pdf'), width: `${TW}mm`, height: `${TH}mm`, printBackground: true });
 
   // overview: the three moves and the back
   const lab = t => `<div style="font:500 11pt I;color:#3a4256;margin:0 0 3mm">${t}</div>`;
@@ -258,7 +278,7 @@ w.write('${path.join(OUT, 'AVITOR_PosterFold_3-12TR.pdf')}')`]);
     <div style="height:10mm"></div>${lab('3 · Lift the spread: the A2 poster')}${R.poster}</div>`,
     'body{width:max-content}.pn+.pn{margin-left:0}'), { waitUntil: 'networkidle' });
   await ready();
-  await p.screenshot({ path: path.join(OUT, 'AVITOR_PosterFold_overview.jpg'), fullPage: true, type: 'jpeg', quality: 88 });
+  await p.screenshot({ path: path.join(OUT, 'AVITOR_PosterFold' + SUF + '_overview.jpg'), fullPage: true, type: 'jpeg', quality: 88 });
   for (const [k, w] of [['cover', 1200], ['spread', 2400], ['poster', 2400], ['back', 1200]]) {
     await p.setViewportSize({ width: w, height: 900 });
     await p.setContent(doc(R[k], 'body{width:max-content}'), { waitUntil: 'networkidle' }); await ready();

@@ -74,6 +74,9 @@
   → `assets/avitor_hero_tan_hi.png`. Never a recolour or a pasted plate.
   Decals render matte (vinyl) so the logo reads black, red and blue. Under it: "Terms and
   conditions apply. Picture for illustration only; the actual machine may look different."
+- Jivo card (Dev, 4 Dec): the Kunwar card 1:1 with every Kunwar trace removed (dealer block, branches, Vercel QR): back shows
+  Jivo, Head office Mumbai with the call numbers, the India map with one Mumbai pin, and one QR to https://www.jivoscs.com.
+  Build: `VARIANT=jivo node print/catalogue/make_posterfold.js` → `out/AVITOR_PosterFold_3-12TR_Jivo*.pdf`.
 - Headline (Dev, 4 Dec): never "The heat it takes out of your rooms heats your water." Use: "A normal HVAC system throws away
   the heat you paid for. AVITOR heats your water with it, for free."
 - AVITOR cut-out in print (Dev, 4 Dec): plain neutral white, never warm or grey: `print/catalogue/assets/avitor_hero_white_hi.png`.
