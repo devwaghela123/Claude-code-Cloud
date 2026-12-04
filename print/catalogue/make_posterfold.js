@@ -50,13 +50,13 @@ function build(print) {
   const cover = `<div class="pn cv"><img class="logo" src="${logo}" alt="AVITOR">
     <h1>Cool air.<br>Hot water.<br>Less power.</h1><p class="lede">Cooling and hot water from one outdoor unit.</p>
     <div class="cf"><b>3 to 12 TR</b><span>Cool air down to 16 °C<br>Chilled water at 7 °C<br>Hot water up to 50 °C</span></div>
-    <img class="hero" src="${uri(A('avitor_hero_alpha_hi.png'))}" alt=""></div>`;
+    <img class="hero" src="${uri(A('avitor_hero_white_hi.png'))}" alt=""></div>`;
 
   // first spread: two A4 halves; columns keep 10 mm clear of the fold at 297
   const X = [18, 110, 202, 307, 399, 491];
   const spread = `<div class="pn sp2">
     <div class="intro" style="left:${X[0]}mm"><div class="k">How it works</div>
-      <h2>The heat it takes out of your rooms heats your water.</h2>
+      <h2>A normal HVAC system throws away the heat you paid for. AVITOR heats your water with it, for free.</h2>
       <p class="body">AVITOR stands outside, in a yard, on a terrace or in a shaft. It sends chilled water to the indoor units to
       cool the rooms and, from the same heat, hot water to the taps, at the same time. Only water comes indoors; the
       refrigerant stays sealed in the outdoor unit.</p>
@@ -67,8 +67,7 @@ function build(print) {
     <div class="fn" style="left:${X[0]}mm;width:267mm">† Compared with a standard HVAC system and a separate water heater doing the same work; savings depend on use.
       ‡ Mains water heated from 25 to 50 °C at rated heating capacity. Ratings from Jivo's technical specification at chilled water 7 °C
       and hot water 50 °C; they may change without notice.</div>
-    <div class="fn" style="left:${X[3]}mm;width:267mm">Every model: R134a, sealed outdoors · scroll compressor · plate and shell-and-coil heat exchangers ·
-      7″ touch display · Schneider switchgear · Polycab cables · 380 V · 50 Hz · 3-phase · IPX4 · works from 0 to 45 °C outside.</div></div>`;
+    <div class="fn" style="left:${X[3]}mm;width:267mm">Every model: the same outdoor design · 380 V · 50 Hz · 3-phase · alerts on your phone, in the app · built from standard, proven parts.</div></div>`;
 
   // poster: four rooms, one per A4 quadrant, on a navy frame; the gutters sit on the folds
   const F = 15, G = 4, PW = W - F - G, PH = HH - F - G;

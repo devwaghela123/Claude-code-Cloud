@@ -66,7 +66,7 @@ P.cover = `<div class="pn cover" style="width:${W.cover}mm">
 </div>`;
 P.f1 = `<div class="pn" style="width:${W.f1}mm">
   ${kicker('How it works')}
-  <h2>The heat it takes out of your rooms heats your water.</h2>
+  <h2>A normal HVAC system throws away the heat you paid for. AVITOR heats your water with it, for free.</h2>
   <p>AVITOR stands outside. It sends chilled water to the indoor units to cool the rooms and, from the same heat, hot water
   to the taps, in the same moment. Only water comes indoors; the refrigerant stays sealed in the outdoor unit.</p>
   <svg class="flow" viewBox="0 0 80 40" xmlns="http://www.w3.org/2000/svg">

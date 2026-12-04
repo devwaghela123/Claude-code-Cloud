@@ -64,6 +64,9 @@
   valve, component brands (switchgear, cables), enclosure rating, outdoor-air operating range or pressure drop. Ratings tables stay.
   Larger models: "Larger models, above 12 TR, are on the way, with outdoor units that move more air" (never promise more fans).
   Every AVITOR photo in print carries "Terms and conditions apply." below it.
+- Headline (Dev, 4 Dec): never "The heat it takes out of your rooms heats your water." Use: "A normal HVAC system throws away
+  the heat you paid for. AVITOR heats your water with it, for free."
+- AVITOR cut-out in print (Dev, 4 Dec): plain neutral white, never warm or grey: `print/catalogue/assets/avitor_hero_white_hi.png`.
 - Refrigerant (Dev, 14 Nov): **R134a**. It stays sealed in the outdoor unit; only water goes inside. This overrides the
   R410A / R407C in the older tech sheet and BOMs.
 - Building, checking and rendering: **`docs/TECHNICALS.md`** (preflight before any Modal job).

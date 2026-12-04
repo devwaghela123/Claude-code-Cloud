@@ -2,7 +2,7 @@
 // Closed: A4 portrait, two doors meeting down the middle of the cover. Open: one 418 × 297 mm inside, seen all at once:
 // the four room photographs big across the top, the five models side by side below. Back: how it works, Jivo, and
 // the North East distributor with the locations QR. Same words as before; no drawings; darkest navy; Inter only;
-// blue = cooling, red = hot water; hot water up to 50 °C; R134a; figures from Jivo's sheet and the tech reference.
+// blue = cooling, red = hot water; hot water up to 50 °C; figures from Jivo's sheet and the tech reference.
 // Sheet: doors 104 mm, centre 210 mm (doors 1 mm short of half so they close flat) → 418 × 297 mm flat.
 //   node print/catalogue/make_gatefold.js
 // → out/AVITOR_Gatefold_3-12TR.pdf (cover, inside, back: for screen) · out/AVITOR_Gatefold_3-12TR_PRINT.pdf
@@ -45,7 +45,7 @@ const model = m => `<div class="mdl">
 
 function build(print) {
   const photo = k => uri(A(print ? `rooms/print/${k}.jpg` : `rooms/${k}.jpg`));
-  const hero = uri(A('avitor_hero_alpha_hi.png'));
+  const hero = uri(A('avitor_hero_white_hi.png'));
   // panels as boxes on a sheet; b = bleed. Each sheet is one flex row of panels whose outer edges carry the bleed.
   const S = {};
   // inside: L door | centre | R door
@@ -54,8 +54,7 @@ function build(print) {
       <img src="${photo(k)}" style="object-position:${x} 50%"><figcaption><b>${t}</b> · ${u}</figcaption></figure>`).join('')}</div>
     <div class="kick" style="left:22mm">The range</div>
     ${M.map((m, i) => `<div class="col" style="left:${[22, D + 8, D + 8 + 67, D + 8 + 134, D + C + 22][i]}mm">${model(m)}</div>`).join('')}
-    <div class="every" style="left:${D + 8}mm;width:${C - 16}mm">Every model: R134a, sealed outdoors · scroll compressor · plate and shell-and-coil heat exchangers ·
-      7″ touch display · Schneider switchgear · Polycab cables · 380 V · 50 Hz · 3-phase · IPX4 · works from 0 to 45 °C outside.</div>
+    <div class="every" style="left:${D + 8}mm;width:${C - 16}mm">Every model: the same outdoor design · 380 V · 50 Hz · 3-phase · alerts on your phone, in the app · built from standard, proven parts.</div>
   </div>`;
   // outside: R door (cover, right half) | centre (back) | L door (cover, left half)
   const coverL = `<div class="cvL"><img class="logo" src="${uri(A('avitor_white.svg'))}" alt="AVITOR">
@@ -64,7 +63,7 @@ function build(print) {
   const coverR = `<div class="cvR"><img class="hero" src="${hero}" alt=""></div>`;
   const back = `<div class="bk">
       <div class="k">How it works</div>
-      <h2>The heat it takes out of your rooms heats your water.</h2>
+      <h2>A normal HVAC system throws away the heat you paid for. AVITOR heats your water with it, for free.</h2>
       <p class="body">AVITOR stands outside, in a yard, on a terrace or in a shaft. It sends chilled water to the indoor units to
       cool the rooms and, from the same heat, hot water to the taps, at the same time. Only water comes indoors; the
       refrigerant stays sealed in the outdoor unit.</p>

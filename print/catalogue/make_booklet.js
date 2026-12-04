@@ -33,7 +33,7 @@ const M = [
 
 function build(print, b0 = 0) {
   const photo = k => uri(A(print ? `rooms/print/${k}.jpg` : `rooms/${k}.jpg`));
-  const hero = uri(A(fs.existsSync(A('avitor_hero_alpha_hi.png')) ? 'avitor_hero_alpha_hi.png' : 'avitor_hero_alpha.png'));
+  const hero = uri(A(fs.existsSync(A('avitor_hero_white_hi.png')) ? 'avitor_hero_white_hi.png' : 'avitor_hero_alpha.png'));
   const folio = (no, side) => `<div class="fo ${side}"><span>AVITOR · 3 to 12 TR</span><span>${no}</span></div>`;
   const P = [];
 
@@ -49,7 +49,7 @@ function build(print, b0 = 0) {
   // 2–3 · how it works
   P.push(`<section class="pg"><div class="in">
     <div class="k">How it works</div>
-    <h2 class="xl">The heat it takes out of your rooms heats your water.</h2>
+    <h2 class="xl">A normal HVAC system throws away the heat you paid for. AVITOR heats your water with it, for free.</h2>
     <p class="body w150">AVITOR stands outside, in a yard, on a terrace or in a shaft. It sends chilled water to the indoor
     units to cool the rooms and, from the same heat, hot water to the taps, at the same time. Only water comes indoors;
     the refrigerant stays sealed in the outdoor unit.</p>
@@ -207,7 +207,7 @@ body{font-family:I,sans-serif;color:var(--tx);-webkit-print-color-adjust:exact;p
 .in{position:absolute;left:${b}mm;top:${b}mm;width:${PW}mm;height:${PH}mm;padding:18mm 22mm 16mm}
 .ph .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .k{font:500 8.5pt/1 I;color:var(--mu);letter-spacing:.02em;margin-bottom:6mm}
-.xl{font:300 38pt/1.06 D;letter-spacing:-.02em;max-width:225mm}
+.xl{font:300 31pt/1.1 D;letter-spacing:-.02em;max-width:225mm}
 .l{font:300 30pt/1.08 D;letter-spacing:-.015em;max-width:200mm}
 .body{font:400 11.5pt/1.5 I;color:#d5dae6;margin-top:8mm}.w150{max-width:150mm}
 .small{font:400 9pt/1.5 I;color:var(--mu)}.small b{display:block;color:var(--tx);font-weight:600;margin-bottom:1mm}
