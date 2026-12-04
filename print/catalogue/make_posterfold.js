@@ -79,9 +79,9 @@ function build(print) {
   const X = [18, 110, 202, 307, 399, 491];
   const spread = `<div class="pn sp2">
     <div class="intro" style="left:${X[0]}mm"><div class="k">How it works</div>
-      <h2>A normal HVAC system throws away the heat you paid for. AVITOR heats your water with it, for free.</h2>
+      <h2>One machine. It chills your rooms and makes your hot water.</h2>
       <p class="body">AVITOR stands outside, in a yard, on a terrace or in a shaft. It sends chilled water to the indoor units to
-      cool the rooms and, from the same heat, hot water to the taps, at the same time. Only water comes indoors; the
+      cool your rooms, and hot water to your taps and showers, both at the same time. Only water comes indoors; the
       refrigerant stays sealed in the outdoor unit.</p>
       <div class="big4"><div><b class="c">16<i>°C</i></b><span>cool air, down to</span></div><div><b class="c">7<i>°C</i></b><span>chilled water</span></div>
         <div><b class="h">50<i>°C</i></b><span>hot water, up to</span></div><div><b>40<i>%</i></b><span>less power, up to†</span></div></div></div>
@@ -105,7 +105,7 @@ function build(print) {
     ${q(1, pair(['3_heating_pool_v1', 'Indoor pool', 'Warm water, warm floor'], ['4_heating_bathroom', 'Bathroom', 'Hot water, warm air'], 1, TH))}
     ${q(2, `<div class="whole"><div class="k">The whole house</div><h3>One outdoor unit. Cool rooms, warm floors, hot water.</h3>
         <ul><li class="c"><b>Cool air</b>Chilled water to every indoor unit, down to 16 °C in the room.</li>
-        <li class="h"><b>Hot water</b>Up to 50 °C at every tap and shower, from the heat the cooling takes out.</li>
+        <li class="h"><b>Hot water</b>Up to 50 °C at every tap and shower, while it cools.</li>
         <li class="h"><b>Warm floors, a warm pool</b>The same hot water heats floors and pools in winter.</li>
         <li><b>Only water comes indoors</b>The outdoor unit stands in a yard, on a terrace or in a shaft.</li></ul></div>` +
       ph('5_all_in_one_cutaway', 'One outdoor unit', 'The whole house, at once', QW - pw))}

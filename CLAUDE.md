@@ -82,8 +82,9 @@
 - Jivo card (Dev, 4 Dec): the Kunwar card 1:1 with every Kunwar trace removed (dealer block, branches, Vercel QR): back shows
   Jivo, Head office Mumbai with the call numbers, the India map with one Mumbai pin, and one QR to https://www.jivoscs.com.
   Build: `VARIANT=jivo node print/catalogue/make_posterfold.js` → `out/AVITOR_PosterFold_3-12TR_Jivo*.pdf`.
-- Headline (Dev, 4 Dec): never "The heat it takes out of your rooms heats your water." Use: "A normal HVAC system throws away
-  the heat you paid for. AVITOR heats your water with it, for free."
+- Headline (Dev, 4 Dec, final): NEVER say AVITOR captures, reuses or turns room heat into hot water (no "heat you paid for",
+  "from the same heat", "the heat it takes out"). Say it plainly: "One machine. It chills your rooms and makes your hot water."
+  Body: it sends chilled water to the indoor units and hot water to the taps and showers, both at the same time.
 - AVITOR cut-out in print (Dev, 4 Dec): plain neutral white, never warm or grey: `print/catalogue/assets/avitor_hero_white_hi.png`.
 - Refrigerant (Dev, 14 Nov): **R134a**. It stays sealed in the outdoor unit; only water goes inside. This overrides the
   R410A / R407C in the older tech sheet and BOMs.

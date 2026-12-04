@@ -262,3 +262,4 @@ One line per decision, newest first. Who decided in brackets. Details live in th
 - 2026-12-04 Portrait fold options drawn (1-5: cross, gate, roll, accordion, pull-down; 6-11: half, double parallel, double gate, map, step, pocket folder): print/catalogue/make_foldoptions.js → out/fold_options/; Dev to pick.
 - 2026-12-04 Card goes to the half fold (A3 → A4 portrait), six images; electrical box removed from the AVITOR cover render (ebox_* deleted in render_tan.py).
 - 2026-12-04 Half fold dropped as too compacted; back to the poster fold, its A2 poster rebuilt with the six new images (uncropped).
+- 2026-12-04 Poster fold wording: no heat-capture claim; headline 'One machine. It chills your rooms and makes your hot water.' (booklet, gatefold, pamphlet still carry the old line).
