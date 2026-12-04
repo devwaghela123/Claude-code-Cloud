@@ -110,8 +110,8 @@ function build(print) {
           <p class="small"><b>www.jivoscs.com</b>Scan to visit.</p></div></div>
       <div class="blk"><div class="k">North East dealer</div>
         <div class="kw"><img src="${uri(A('kunwar_logo.svg'))}" alt=""><span>KUNWAR INFO INDIA PVT. LTD</span></div>
-        <div class="person">Namita Singh</div>
-        <p class="small">Branch Head: Sanjay Mali · +91 86553 90141<br>Business Head: +91 89767 41171<br>info@kunwarinfoindia.com · kunwarinfoindia.com</p></div>
+        <div class="person">Namita Singh <span class="role">Director</span></div>
+        <p class="small">+91 93203 07773<br>Branch Head: Sanjay Mali · +91 86553 90141<br>Business Head: +91 89767 41171<br>info@kunwarinfoindia.com · kunwarinfoindia.com</p></div>
     </div>
     <div class="bR">
       <div class="k">Our branches</div>
@@ -202,7 +202,7 @@ table.sp td:first-child{color:var(--mu)}table.sp td:nth-child(2){color:#5d6a8c;t
 .blk{border-top:.2mm solid var(--ln);margin-top:6mm;padding-top:5mm}
 .jivo{width:26mm;display:block;margin-bottom:3mm}
 .kw{display:flex;align-items:center;gap:3mm;margin-top:3.5mm}.kw img{width:13mm}.kw span{font:700 9pt/1.1 Arc;font-stretch:78%;letter-spacing:.01em}
-.person{font:300 13pt/1 D;margin-top:3.5mm}.blk .small{margin-top:2mm}
+.person{font:300 13pt/1 D;margin-top:3.5mm}.person .role{font:400 8pt I;color:var(--mu);margin-left:2mm;letter-spacing:.02em}.blk .small{margin-top:2mm}
 .qrr{display:flex;gap:4mm;align-items:center;margin-top:3.5mm}.qrr b{display:block}
 .qr{flex:none;background:#fff}.qr svg{width:100%;height:100%;display:block}
 .qj{width:26mm;height:26mm;padding:3.15mm}.qk.qkj{padding:3.64mm}.qk{width:30mm;height:30mm;padding:3.3mm}
