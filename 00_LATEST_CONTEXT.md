@@ -1,3 +1,5 @@
+> **Newest (5 Dec): AVITOR v5 5 TR model (.glb) from Dev's factory video, in progress on the Mac runner:** `assets/standard/avitor_v5/build.py`, job `render/mac/005_avitor_v5.json`, results `render/results/mac/avitor_v5/`. Rules in CLAUDE.md.
+
 > **Standing rule (Dev, 5 Dec, ON until Dev switches it off):** no comparisons with VRF or any other segment, no knocking them; only say how good AVITOR is. See CLAUDE.md.
 
 > **Newest (3 Dec, 02:40 IST): AVITOR for Spas delivered: `film/out/AVITOR_for_Spas_1080p60_web.mp4`** (3:27.7, 1080p native 60; master in `deliver/spa_master/`). For upper-mid to top-tier Indian spas: two AVITOR 12 TR on the terrace, tanks at 1.1×, conversions only from the 3–12 TR reference, range shown 3–20 TR. Shot script, inspection, tests and spend (US$10.99 of free credit): `docs/films/09_spa/SHOT_SCRIPT.md`. Code: `film/hotel/spa/` (`film_spa.py`, `cut_spa.py`).
