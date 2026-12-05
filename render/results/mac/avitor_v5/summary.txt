@@ -1,0 +1,1 @@
+device: METAL · frames 1,2,3,4 at 1600px 128 spp · 291 s
