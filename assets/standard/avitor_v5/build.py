@@ -69,7 +69,7 @@ def mats():
         coat=P("v5_khaki_powder_coat", s(KHAKI), rough=0.52, noise=0.06, bump=0.025),
         frame=P("v5_khaki_frame", s(KHAKI), rough=0.48, noise=0.06, bump=0.025),
         bolt=P("v5_bolt_zinc_dark", s("#3A3C3E"), rough=0.38, metal=0.85, noise=0.05),
-        fin=P("v5_coil_fin", s("#557A74"), rough=0.36, metal=0.6, noise=0.08),
+        fin=P("v5_coil_fin", s("#628A83"), rough=0.36, metal=0.6, noise=0.08),
         tube=P("v5_coil_tube_sheet", s("#9DA3A6"), rough=0.35, metal=1.0, noise=0.08),
         coil_core=P("v5_coil_core", s("#101716"), rough=0.7, noise=0.0),
         guard=P("v5_fan_guard", s("#141516"), rough=0.32, metal=0.4, coat=0.2, noise=0.04),
@@ -339,8 +339,11 @@ def right_side(root, M):
     for i, zv in enumerate((0.520, 0.440)):
         v4.cyl(f"service_valve_{i}_hex", 0.011, 0.010, (xf + 0.005, yk, zv), M["brass"], root, axis="X", verts=6, bev=0.0008)
         v4.cyl(f"service_valve_{i}_body", 0.0085, 0.030, (xf + 0.022, yk, zv), M["brass"], root, axis="X", verts=24, bev=0.001)
-        v4.cyl(f"service_valve_{i}_cap", 0.0095, 0.012, (xf + 0.040, yk, zv), M["brass"], root, axis="X", verts=6, bev=0.001)
-        v4.rbox(f"service_valve_{i}_lever", (0.006, 0.006, 0.026), (xf + 0.024, yk, zv + 0.018), M["knob"], root, bev=0.002)
+        v4.cyl(f"service_valve_{i}_cap", 0.0100, 0.013, (xf + 0.043, yk, zv), M["brass"], root, axis="X", verts=6, bev=0.0012)
+        v4.cyl(f"service_valve_{i}_stem", 0.0050, 0.012, (xf + 0.022, yk, zv + 0.012), M["brass"], root, axis="Z", verts=16,
+               bev=0.0008)
+        v4.cyl(f"service_valve_{i}_stem_cap", 0.0068, 0.008, (xf + 0.022, yk, zv + 0.020), M["brass"], root, axis="Z",
+               verts=6, bev=0.0008)
     # water connections, 2 x 2 (video: upper pair high, lower pair low, near the panel edges)
     zc = (ZL0 + ZL1) / 2
     for i, (y, z, br) in enumerate(((-0.150, zc + 0.068, False), (0.135, zc + 0.068, False),
@@ -369,7 +372,7 @@ def front(root, M):
     panel_xz("panel_front_lower_R", F / 2, XO - F, ZL0, ZL1, -1, M, root)
     # the triangle mark, top-left of the fan panel, its left edge on the left fan guard's edge
     ar = 800 / 1024
-    dw = 0.095
+    dw = 0.105
     x = FXS[0] - RO + dw / 2
     z = ZU1 - 0.070 - dw * ar / 2
     dm = std.image_plane("brand_delta_front", os.path.join(TEX, "avitor_delta_color.png"), dw, dw * ar,
