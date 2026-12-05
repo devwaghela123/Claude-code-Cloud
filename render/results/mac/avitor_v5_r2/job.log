@@ -1,16 +1,16 @@
-job render/mac/009_avitor_v5_r2.json on Devs-MacBook-Pro-M3.local 27.2.1 arm64 · Sat Dec  5 20:38:10 IST 2026
+job render/mac/010_avitor_v5_r2.json on Devs-MacBook-Pro-M3.local 27.2.1 arm64 · Sat Dec  5 20:45:28 IST 2026
 === frames 1
-BUILD avitor_v5 cabinet 1219 x 559 x 1321 mm; overall 1326 x 659 x 1321 mm (fans, sockets, lid); tris 122256
+BUILD avitor_v5 cabinet 1219 x 559 x 1321 mm; overall 1326 x 659 x 1321 mm (fans, sockets, lid); tris 122392
 Device: GPU METAL
 === frames 2
-BUILD avitor_v5 cabinet 1219 x 559 x 1321 mm; overall 1326 x 659 x 1321 mm (fans, sockets, lid); tris 122256
+BUILD avitor_v5 cabinet 1219 x 559 x 1321 mm; overall 1326 x 659 x 1321 mm (fans, sockets, lid); tris 122392
 Device: GPU METAL
 === frames 3
-BUILD avitor_v5 cabinet 1219 x 559 x 1321 mm; overall 1326 x 659 x 1321 mm (fans, sockets, lid); tris 122256
+BUILD avitor_v5 cabinet 1219 x 559 x 1321 mm; overall 1326 x 659 x 1321 mm (fans, sockets, lid); tris 122392
 Device: GPU METAL
 === frames 4,5
-BUILD avitor_v5 cabinet 1219 x 559 x 1321 mm; overall 1326 x 659 x 1321 mm (fans, sockets, lid); tris 122256
+BUILD avitor_v5 cabinet 1219 x 559 x 1321 mm; overall 1326 x 659 x 1321 mm (fans, sockets, lid); tris 122392
 Device: GPU METAL
-BUILD avitor_v5 cabinet 1219 x 559 x 1321 mm; overall 1326 x 659 x 1321 mm (fans, sockets, lid); tris 122256
+BUILD avitor_v5 cabinet 1219 x 559 x 1321 mm; overall 1326 x 659 x 1321 mm (fans, sockets, lid); tris 122392
 Device: GPU METAL
-device: METAL · frames 1,2,3,4,5 at 1800px 160 spp · 347 s
+device: METAL · frames 1,2,3,4,5 at 1800px 160 spp · 304 s
