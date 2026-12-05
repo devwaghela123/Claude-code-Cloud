@@ -42,7 +42,7 @@ jobs:
             git fetch -q origin "$GITHUB_REF_NAME"
             git reset -q --hard FETCH_HEAD
             mkdir -p render/results; [ -d "$KEEP/mac" ] && cp -R "$KEEP/mac" render/results/
-            git add -A render/results/mac
+            git add -A --sparse render/results/mac
             git diff --cached --quiet && exit 0
             git commit -q -m "Mac render result: $(cat "$RUNNER_TEMP/job_name" 2>/dev/null)"
             git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0

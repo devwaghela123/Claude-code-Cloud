@@ -33,7 +33,7 @@ START=$(date +%s)
 # Gentle on Dev's Mac (Dev, 30 Nov: "take some load off my mac"): one scene per process (only that frame's set is
 # built, so memory stays a few GB, not 20+), background QoS + low priority so the Mac stays usable, and a pause
 # whenever free memory gets low. Frames sharing one set (4, 5, 8 = the cut-open hotel) render in one process.
-GROUPS=$(/usr/bin/python3 -c "
+FGROUPS=$(/usr/bin/python3 -c "
 f=[x for x in '$FRAMES'.split(',') if x]
 sec=[x for x in f if x in ('4','5','8')]
 print(' '.join([x for x in f if x not in ('4','5','8')] + ([','.join(sec)] if sec else [])))")
@@ -44,7 +44,7 @@ pg=4096 if 'page size of 4096' in o else 16384
 free=sum(int(re.search(r'%s:\s+(\d+)'%k,o).group(1)) for k in ('Pages free','Pages inactive','Pages speculative'))*pg/2**30
 raise SystemExit(0 if free > 5.0 else 1)"; }
 : > "$OUT/render.log"
-for G in $GROUPS; do
+for G in $FGROUPS; do
   for i in $(seq 1 60); do mem_ok && break; echo "waiting for free memory before frames $G"; sleep 30; done
   echo "=== frames $G"
   taskpolicy -b nice -n 15 "$PY" "$REPO/$SCRIPT" --preview "$G" "$OUT" "$WIDTH" "$SPP" 2>&1 | tee -a "$OUT/render.log" | \
