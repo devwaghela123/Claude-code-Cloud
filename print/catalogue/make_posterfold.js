@@ -110,9 +110,12 @@ function build(print) {
         <li class="h"><b>Warm floors, a warm pool</b>The same hot water heats floors and pools in winter.</li>
         <li><b>Only water comes indoors</b>The outdoor unit stands in a yard, on a terrace or in a shaft.</li></ul></div>` +
       ph('5_all_in_one_cutaway', 'One outdoor unit', 'The whole house, at once', QW - pw))}
-    ${q(3, `<div class="units"><div class="k">Works with your indoor units</div>
-        <div class="ui"><img src="${nimg('6_studio_set1')}" alt=""><img src="${nimg('7_studio_set2')}" alt=""></div>
-        <p>One-way, two-way and four-way cassettes · Ductable · Tower · High-wall · Floor console · Under-ceiling</p></div>`)}
+    ${q(3, `<div class="units"><div class="uh"><div><div class="k">Works with your indoor units</div>
+        <h3>Eight kinds of indoor unit. One AVITOR outside.</h3></div>
+        <p>Pick the unit that suits each room; mix them in one home.</p></div>
+        <div class="ug">${[['One-way cassette', 'Ceiling'], ['Two-way cassette', 'Ceiling'], ['Four-way cassette', 'Ceiling'], ['Ductable', 'Hidden in the ceiling'],
+          ['Tower', 'Floor-standing'], ['High-wall', 'Wall'], ['Floor console', 'Floor, under a window'], ['Under-ceiling', 'Below the ceiling']]
+          .map(([n, m], i) => `<div class="uc"><img src="${uri(A(`chatgpt_v2/jpg/units/u${i + 1}.jpg`))}" alt=""><div class="un"><i>0${i + 1}</i><b>${n}</b><span>${m}</span></div></div>`).join('')}</div></div>`)}
     <img class="plogo" src="${logo}" alt="AVITOR">
     <div class="pline">Cool air down to 16 °C · Chilled water at 7 °C · Hot water up to 50 °C · Hot air up to 30 °C · 3 to 12 TR · www.jivoscs.com</div></div>`;
 
@@ -219,8 +222,15 @@ table.sp td:first-child{color:var(--mu)}table.sp td:nth-child(2){color:#5d6a8c;t
 .whole li.c:before{background:var(--c)}.whole li.h:before{background:var(--h)}
 .whole li b{display:block;font:600 10pt/1.3 I;color:var(--tx);margin-bottom:.6mm}
 .units{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
-.units .ui{display:flex;gap:6mm;margin-top:5mm}.units .ui img{width:122mm;height:122mm;display:block}
-.units .k{font-size:9pt}.units p{font:400 9pt/1.5 I;color:var(--mu);margin-top:5mm}
+.units .uh{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;padding-bottom:4.5mm;border-bottom:.2mm solid var(--ln)}
+.units h3{font:300 20pt/1.1 D;letter-spacing:-.015em;margin-top:2.5mm}
+.units .uh p{font:400 8.6pt/1.45 I;color:var(--mu);text-align:right;white-space:nowrap}
+.units .ug{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm 5mm;margin-top:5mm}
+.units .uc{border-radius:2.2mm;overflow:hidden;background:#141c33}
+.units .uc img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.units .un{padding:2.4mm 3mm 2.6mm;position:relative}
+.units .un i{position:absolute;right:3mm;top:2.6mm;font:600 7pt/1 I;font-style:normal;color:#7cc0ff;letter-spacing:.06em}
+.units .un b{display:block;font:600 9pt/1.2 I;color:var(--tx)}.units .un span{display:block;font:400 7.2pt/1.3 I;color:var(--mu);margin-top:.6mm}
 .plogo{position:absolute;left:15mm;bottom:4.4mm;height:6.2mm;width:auto}
 .pline{position:absolute;right:15mm;bottom:5.6mm;font:400 8pt/1 I;color:var(--mu)}
 /* back: A4 landscape; its right edge and top edge are folds */

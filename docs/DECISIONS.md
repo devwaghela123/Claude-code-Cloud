@@ -264,3 +264,4 @@ One line per decision, newest first. Who decided in brackets. Details live in th
 - 2026-12-04 Half fold dropped as too compacted; back to the poster fold, its A2 poster rebuilt with the six new images (uncropped).
 - 2026-12-04 Poster fold wording: no heat-capture claim; headline 'One machine. It chills your rooms and makes your hot water.' (booklet, gatefold, pamphlet still carry the old line).
 - 2026-12-04 Poster fold: hot air up to 30 °C added below hot water 50 °C (cover list, big numbers, poster line).
+- 2026-12-05: Poster fold, indoor-unit quadrant redone (Dev: looked vague): the two studio grids cut into eight named unit tiles, 4 × 2, with a headline; nothing else on the card changed.

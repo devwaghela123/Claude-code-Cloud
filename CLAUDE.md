@@ -68,7 +68,8 @@
   Every AVITOR photo in print carries "Terms and conditions apply." below it.
 - Card format (Dev, 4 Dec, final): the POSTER FOLD stays (the half fold felt compacted; `make_halffold.js` kept only for reference).
   Its A2 poster now holds the new photos uncropped (`assets/chatgpt_v2/`, real-photo look): cooling pair · heating and hot water pair ·
-  the whole house (cutaway + four lines) · the indoor units (two studio grids, smaller).
+  the whole house (cutaway + four lines) · the indoor units (Dev, 5 Dec: eight single-unit tiles cut from the two studio grids,
+  4 × 2, each named with where it mounts; `assets/chatgpt_v2/jpg/units/u1-8.jpg`).
 - Electrical box (Dev, 4 Dec): the AVITOR in print has NO grey electrical box on its side; `render_tan.py` deletes the `ebox_*` parts.
 - Kunwar card = the poster fold (Dev, 4 Dec). Back: "Our branches" with two full addresses only (Navi Mumbai A-03 Nirmal CHS;
   Jaunpur, Prayagraj–Jaunpur Road), "Also our branches" as city/state names, the India map with pins (official outline from
