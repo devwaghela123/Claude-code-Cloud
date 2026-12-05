@@ -1,0 +1,14 @@
+job render/mac/011_avitor_v5_core.json on Devs-MacBook-Pro-M3.local 27.2.1 arm64 · Sat Dec  5 21:19:17 IST 2026
+=== frames 1
+BUILD avitor_v5 cabinet 1219 x 559 x 1321 mm; overall 1326 x 659 x 1321 mm (fans, sockets, lid); tris 122392
+Device: GPU METAL
+=== frames 6
+BUILD avitor_v5 cabinet 1219 x 559 x 1321 mm; overall 1326 x 659 x 1321 mm (fans, sockets, lid); tris 122392
+Device: GPU METAL
+=== frames 3
+BUILD avitor_v5 cabinet 1219 x 559 x 1321 mm; overall 1326 x 659 x 1321 mm (fans, sockets, lid); tris 122392
+Device: GPU METAL
+=== frames 7
+BUILD avitor_v5 cabinet 1219 x 559 x 1321 mm; overall 1326 x 659 x 1321 mm (fans, sockets, lid); tris 122392
+Device: GPU METAL
+device: METAL · frames 1,6,3,7 at 2400px 192 spp · 495 s
