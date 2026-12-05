@@ -71,7 +71,7 @@ function build(print) {
     const logo = uri(A('avitor_white.svg'));
   const cover = `<div class="pn cv"><img class="logo" src="${logo}" alt="AVITOR">
     <h1>Cool air.<br>Hot water.<br>Less power.</h1><p class="lede">Cooling and hot water from one outdoor unit.</p>
-    <div class="cf"><b>3 to 12 TR</b><span>Cool air down to 16 °C<br>Chilled water at 7 °C<br>Hot water up to 50 °C<br>Hot air up to 30 °C</span></div>
+    <div class="cf"><b>3 to 12 TR</b><span>Cool air down to 16 °C<br>Chilled water at 7 °C<br>Hot water up to 50 °C · Hot air up to 30 °C</span></div>
     <img class="hero" src="${uri(A('avitor_hero_tan_hi.png'))}" alt="">
     <div class="tc">Terms and conditions apply. Picture for illustration only; the actual machine may look different.</div></div>`;
 
@@ -84,8 +84,8 @@ function build(print) {
       cool your rooms, and hot water to your taps and showers, both at the same time. Only water comes indoors; the
       refrigerant stays sealed in the outdoor unit.</p>
       <div class="big4"><div><b class="c">16<i>°C</i></b><span>cool air, down to</span></div><div><b class="c">7<i>°C</i></b><span>chilled water</span></div>
-        <div><b class="h">50<i>°C</i></b><span>hot water, up to</span></div><div><b>40<i>%</i></b><span>less power, up to†</span></div>
-        <div><b class="h">30<i>°C</i></b><span>hot air, up to</span></div></div></div>
+        <div><b class="h">50<i>°C</i></b><span>hot water, up to</span></div><div><b class="h">30<i>°C</i></b><span>hot air, up to</span></div>
+        <div class="sav"><b>40<i>%</i></b><span>less power, up to†</span></div></div></div>
     <div class="k rk" style="left:${X[1]}mm">The range · 3 to 12 TR</div>
     ${M.map((m, i) => `<div class="col" style="left:${X[i + 1]}mm">${model(m)}</div>`).join('')}
     <div class="fn" style="left:${X[0]}mm;width:267mm">† Compared with a standard HVAC system and a separate water heater doing the same work; savings depend on use.
@@ -108,7 +108,7 @@ function build(print) {
         <ul><li class="c"><b>Cool air</b>Chilled water to every indoor unit, down to 16 °C in the room.</li>
         <li class="h"><b>Hot water</b>Up to 50 °C at every tap and shower, while it cools.</li>
         <li class="h"><b>Warm floors, a warm pool</b>The same hot water heats floors and pools in winter.</li>
-        <li><b>Only water comes indoors</b>The outdoor unit stands in a yard, on a terrace or in a shaft.</li></ul></div>` +
+        <li><b>For safety, no gas inside the premises. Only water comes indoors.</b>The outdoor unit stands in a yard, on a terrace or in a shaft.</li></ul></div>` +
       ph('5_all_in_one_cutaway', 'One outdoor unit', 'The whole house, at once', QW - pw))}
     ${q(3, `<div class="units"><div class="uh"><div><div class="k">Works with your indoor units</div>
         <h3>Eight kinds of indoor unit. One AVITOR outside.</h3></div>
@@ -194,6 +194,7 @@ body{font-family:I,sans-serif;color:var(--tx);-webkit-print-color-adjust:exact;p
 .intro .body{font:400 8.6pt/1.6 I;color:#cdd3e1;margin-top:5mm}
 .big4{display:grid;grid-template-columns:1fr 1fr;row-gap:8mm;margin-top:9mm;border-top:.2mm solid var(--ln);padding-top:5mm}
 .big4 b{display:block;font:300 40pt/.95 D;letter-spacing:-.035em}.big4 b i{font:400 11pt D;margin-left:1mm;letter-spacing:0}
+.big4 .sav{grid-column:1/-1;border-top:.2mm solid var(--ln);padding-top:5mm}.big4 .sav b{font-size:62pt}.big4 .sav b i{font-size:15pt}.big4 .sav span{font-size:8.4pt;color:#c8cfdf}
 .big4 b.c{color:var(--c)}.big4 b.h{color:var(--h)}.big4 span{display:block;font:400 7.4pt/1.3 I;color:var(--mu);margin-top:2mm}
 .rk{position:absolute;top:16mm}
 .col{position:absolute;top:26mm;width:83mm}

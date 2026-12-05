@@ -51,7 +51,9 @@
 - Range: seven models, **3, 5, 8, 10, 12, 16 and 20 TR** ("3 to 20 TR").
 - Power supply (every model): **380/400 V · 3-phase · 50 Hz**, one line in each model table and the footnote (Dev, 4 Dec).
 - Cool air (Dev, 4 Dec): **down to 16 °C**; say it wherever the temperatures are listed.
-- Hot air (Dev, 4 Dec): **up to 30 °C**, listed right below the 50 °C hot water.
+- Hot air (Dev, 4 Dec): **up to 30 °C**, placed BESIDE the 50 °C hot water (Dev, 5 Dec), not below it.
+- Savings highlight (Dev, 5 Dec): on the card the "40% less power, up to†" figure is the biggest of the figures, on its own full-width row.
+- Safety line (Dev, 5 Dec): "For safety, no gas inside the premises. Only water comes indoors." (poster, The whole house).
 - Hot water (Dev, 3 Dec): **up to 50 °C**, never 55 °C, in print and on screen. Print covers 3 to 12 TR only; no LPG conversions.
 - Partners (Dev, 3 Dec): Kunwar Info India is our distributor for the North East, not a brand we promote: name, logo, Udham Singh,
   phone, email, web and the locations QR only; no street address on print highlights. The locations site (Dev, 4 Dec, later)
