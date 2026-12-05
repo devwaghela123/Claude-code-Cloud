@@ -1,0 +1,186 @@
+BUILD avitor_v5 bbox 1302 x 600 x 1422 mm (incl. fan guards and sockets), tris 90854
+INFO Draco is available, use library at /Users/devwaghela/avitor_bpyenv/lib/python3.13/site-packages/bpy/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Users/devwaghela/avitor_bpyenv/lib/python3.13/site-packages/bpy/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.dylib
+19:57:36 | INFO: Starting glTF 2.0 export
+19:57:36 | INFO: Extracting primitive: base_rail
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: brand_lockup_front
+19:57:36 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: cam_lock
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: cam_lock_slot
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: coil_core_back
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: coil_core_left
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: coil_fins_back
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: coil_fins_left
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: corner_post
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: corner_post.001
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: corner_post.002
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: corner_post.003
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: drain_cock_body
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: drain_cock_hex
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: drain_cock_lever
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: fan_arm_0
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: fan_arm_1
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: fan_arm_2
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: fan_arm_3
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: fan_blade_0
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: fan_blade_1
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: fan_blade_2
+19:57:36 | INFO: Primitives created: 1
+19:57:36 | INFO: Extracting primitive: fan_blade_3
+19:57:36 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_grille_bezel
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_guard_hub
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_guard_rim
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_guard_rings
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_guard_spoke_0
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_guard_spoke_1
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_guard_spoke_2
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_guard_spoke_3
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_hub
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_motor
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_shroud
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_arm_0.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_arm_1.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_arm_2.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_arm_3.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_blade_0.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_blade_1.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_blade_2.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_blade_3.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_grille_bezel.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_guard_hub.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_guard_rim.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_guard_rings.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_guard_spoke_0.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_guard_spoke_1.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_guard_spoke_2.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_guard_spoke_3.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_hub.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_motor.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: fan_shroud.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: _bolt_tmp
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: lid
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: mid_rail
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: mid_rail.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: mid_rail_side
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: mid_rail_side.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: mullion
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: mullion.001
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: panel_back_lower_L
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: panel_back_lower_R
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: panel_front_lower_L
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: panel_front_lower_R
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: panel_front_upper
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: panel_left_lower
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: panel_right_lower
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: panel_right_upper
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: water_1_body
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: water_1_grommet
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: water_2_body
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: water_2_grommet
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: water_3_body
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: water_3_grommet
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: water_4_body
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Extracting primitive: water_4_grommet
+19:57:37 | INFO: Primitives created: 1
+19:57:37 | INFO: Finished glTF 2.0 export in 1.3450701236724854 s
+/Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/assets/standard/avitor_v5/build.py:323: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+01:03.773  render           | Saved: '/Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/render/results/mac/avitor_v5/01_hero.png'
+
+Info: Saved as "avitor_v5_5tr.blend"
+WROTE /Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/render/results/mac/avitor_v5/avitor_v5_5tr.glb 1.9 MB
+Device: GPU METAL
+WROTE /Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/render/results/mac/avitor_v5/01_hero.png
+/Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/assets/standard/avitor_v5/build.py:323: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+00:52.581  render           | Saved: '/Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/render/results/mac/avitor_v5/02_front.png'
+BUILD avitor_v5 bbox 1302 x 600 x 1422 mm (incl. fan guards and sockets), tris 90854
+Device: GPU METAL
+WROTE /Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/render/results/mac/avitor_v5/02_front.png
+/Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/assets/standard/avitor_v5/build.py:323: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+01:01.893  render           | Saved: '/Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/render/results/mac/avitor_v5/03_rear.png'
+BUILD avitor_v5 bbox 1302 x 600 x 1422 mm (incl. fan guards and sockets), tris 90854
+Device: GPU METAL
+WROTE /Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/render/results/mac/avitor_v5/03_rear.png
+/Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/assets/standard/avitor_v5/build.py:323: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+00:54.885  render           | Saved: '/Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/render/results/mac/avitor_v5/04_sockets.png'
+BUILD avitor_v5 bbox 1302 x 600 x 1422 mm (incl. fan guards and sockets), tris 90854
+Device: GPU METAL
+WROTE /Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/render/results/mac/avitor_v5/04_sockets.png
