@@ -1,4 +1,4 @@
-> **Newest (5 Dec): AVITOR v5 5 TR model (.glb) from Dev's factory video, in progress on the Mac runner:** `assets/standard/avitor_v5/build.py`, job `render/mac/005_avitor_v5.json`, results `render/results/mac/avitor_v5/`. Rules in CLAUDE.md.
+> **Newest (5 Dec): AVITOR v5 5 TR rev 2 (.glb + 5 daylight proofs) from Dev's factory video, awaiting Dev's review:** `assets/standard/avitor_v5/` (`build.py`, `avitor_v5_5tr.glb`, `0*_*.png`); rev 1 was rejected. Rules in CLAUDE.md.
 
 > **Standing rule (Dev, 5 Dec, ON until Dev switches it off):** no comparisons with VRF or any other segment, no knocking them; only say how good AVITOR is. See CLAUDE.md.
 
