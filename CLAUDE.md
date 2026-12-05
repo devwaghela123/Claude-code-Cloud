@@ -113,10 +113,14 @@ Read **`docs/QUALITY_STANDARD.md`**, **`docs/TECHNICALS.md`**, and **`docs/metho
 - **Visual & craft bar:** hook in first 10 s; camera discipline 3b (24–50 mm, level + `shift_y`, physical DoF f/4–5.6); info without boxes (4b); motivated HDRI + IES practicals + warm/cool contrast (5b); calibrated PBR albedo `0.03–0.80` linear (5c); linear HDR Glare + light grain (5d); Builder ≠ Reviewer at 1080p before GPU.
 - **One AVITOR per site**, sized by `docs/CALCULATIONS.md`, placed in its own dedicated paved court with walls & louvred gate in every home shot (Dev, 26 Nov); four pipes in one clean bundle via `film/lib/mep.py`.
 - **AVITOR source of truth:** only `assets/standard/avitor` v4 (`avitor.blend`, `avitor_5tr_closed.glb`, `avitor_5tr_open.glb`) with real decals from `assets/standard/avitor/tex/`. Never rebuild, resize, or restyle the machine in a film script, and never use old builds (rule 7b).
-- **AVITOR v5, 5 TR (Dev, 5 Dec): a second body, from Dev's factory video:** `assets/standard/avitor_v5/` (`build.py` → `avitor_v5_5tr.glb`),
-  48 x 22 x 56 in (1219 x 559 x 1422 mm). Aesthetic and clean, NOT a 1:1 copy; same warm khaki (albedo #8A7444; proofs at EV -2.0 read ~#9E8861);
-  two plain fans (no fan wiring); no sticker plate: the AVITOR lockup is printed on the paint, centred above the fans. Built and
-  rendered on Dev's Mac runner (`render/mac/*.json`). v4 stays the film/print machine until Dev says otherwise.
+- **AVITOR v5, 5 TR (Dev, 5 Dec): a second body, from Dev's factory video:** `assets/standard/avitor_v5/` (`build.py` → `avitor_v5_5tr.glb`).
+  Rev 1 rejected (too bright, wrong proportions, toy-like, logo low effort). Rev 2 rules: front 48 in wide, 22 in deep, cabinet
+  52 in tall (Dev's 56 in includes the pallet; the front sits between square and rectangle, like the video). Realistic, NOT a
+  1:1 copy: guard-mounted fans standing proud (no fan wiring), threaded UPVC water adaptors on brass nipples, hex bolts, fine
+  coil fins, warm khaki from the video (#8C7D63). Logo: big printed lockup on the right side panel + the triangle mark
+  top-left on the front, lined up with the left fan; never a plate, never just centred. Proofs in real daylight (sky HDRI + sun)
+  on a concrete pad, never a flat white studio. Built and rendered on Dev's Mac runner (`render/mac/*.json`).
+  v4 stays the film/print machine until Dev says otherwise.
 - **Keynote v2:** keeps the original keynote script word for word (Dev, 26 Nov); open decisions listed in `docs/method/README.md`.
 - **Every film is rendered fresh (Dev, 13 Nov):** never reuse clips or frames from earlier renders in a new film. Test frames are for measuring only.
 
