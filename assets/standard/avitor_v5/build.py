@@ -437,7 +437,7 @@ def daylight(view, res, spp):
                              "Linear Rec.709")
     mp = nt.nodes.new("ShaderNodeMapping")
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    mp.inputs["Rotation"].default_value = (0, 0, math.radians(SUN_AZ + 180))
+    mp.inputs["Rotation"].default_value = (0, 0, math.radians(SUN_FOR.get(view, SUN_AZ) + 180))
     nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
     nt.links.new(mp.outputs["Vector"], env.inputs["Vector"])
     nt.links.new(env.outputs["Color"], nt.nodes["Background"].inputs["Color"])
@@ -448,7 +448,7 @@ def daylight(view, res, spp):
     sd.color = (1.0, 0.955, 0.90)
     sun = bpy.data.objects.new("Sun", sd)
     sc.collection.objects.link(sun)
-    az, el = math.radians(SUN_AZ), math.radians(SUN_EL)
+    az, el = math.radians(SUN_FOR.get(view, SUN_AZ)), math.radians(SUN_EL)
     to_sun = Vector((math.cos(el) * math.sin(az), -math.cos(el) * math.cos(az), math.sin(el)))
     sun.rotation_euler = (-to_sun).to_track_quat("-Z", "Y").to_euler()
     # camera: real eye height, 50 mm, verticals level (shift, no tilt)
@@ -472,6 +472,7 @@ def daylight(view, res, spp):
 
 
 SUN_AZ, SUN_EL = 48.0, 42.0      # sun bearing from the front (+ = towards the right side), elevation
+SUN_FOR = {"6": -48.0, "7": 155.0}   # the other corners: sun lights them the way it lights the hero
 Hc = PAD_H + H / 2
 # view: (yaw deg: camera bearing from the front, + = right side; distance; camera height; aim (x, y, z); lens mm)
 VIEWS = {
@@ -480,8 +481,10 @@ VIEWS = {
     "3": (215.0, 4.3, 1.55, (0.0, 0.0, Hc - 0.04), 50.0),        # rear-left: back + left coil
     "4": (68.0, 1.75, 0.70, (XO, -0.02, 0.30), 50.0),     # water connections close-up
     "5": (90.0, 3.4, 1.40, (XO, 0.0, Hc - 0.04), 50.0),          # logo side, straight on
+    "6": (-38.0, 4.3, 1.55, (-0.08, 0.0, Hc - 0.04), 50.0),      # core: front-left (front + left coil)
+    "7": (145.0, 4.3, 1.55, (0.0, 0.0, Hc - 0.04), 50.0),        # core: rear-right (back coil + logo side)
 }
-NAMES = {"1": "hero", "2": "front", "3": "rear", "4": "connections", "5": "logo_side"}
+NAMES = {"1": "hero", "2": "front", "3": "rear", "4": "connections", "5": "logo_side", "6": "front_left", "7": "rear_right"}
 
 
 def main():
