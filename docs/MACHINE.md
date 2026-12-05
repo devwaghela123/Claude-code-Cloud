@@ -51,6 +51,7 @@ Key ideas that unlocked it for Dev:
 | Refrigerant | R410A 4 kg | R407C 5 kg |
 | Controller | ANIO 30D ₹80,000 (likely ₹8,000 typo) | ANIO 30D ₹8,500 |
 | Total | ₹3,74,532 (G col) / ₹3,29,082 (K col), 500 nos; electricals ₹0 | ₹2,49,143, 500 qty |
+**Current (Dev, 5 Dec): inverter compressor; rated figures proven in Jivo's Mumbai tests over the last 2–3 months.**
 Compressor + 3 heat exchangers + pumps ≈ ₹1.69 lakh (68%) of the 30 Apr build. "We bought the parts; the invention is the system."
 
 Refrigerants: R410A (higher pressure, common in modern ACs) vs R407C (older blend, lower pressure, glide). Both HFCs under phase-down.

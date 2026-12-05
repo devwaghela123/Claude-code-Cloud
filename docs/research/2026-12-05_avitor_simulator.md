@@ -14,15 +14,21 @@ values exist in the constants but the logic never reads them. No overlap; nothin
 - Historical hourly weather for Indian cities: public (ISHRAE, NASA POWER, ERA5).
 - Water physics (4.18 kJ/kg·K) and the building loads from the calculator.
 
-## Missing (without these the simulator is assumptions dressed as maths)
-1. The outdoor temperature the sheet was rated at: not stated anywhere.
-2. Compressor make and model per AVITOR model: unlocks the maker's published performance map (free selection software).
-3. The refrigerant actually built: sheet R407C, rule R134a, card "R134a, R407C or R290". The map depends on it.
-4. Fixed-speed or inverter compressor: decides part-load behaviour (most of the year is part load).
-5. Outdoor coil and fan data, and defrost behaviour in heating-only winter mode.
-6. Test-bench runs of one unit per body size at about 25, 35 and 45 °C outdoor, with 7 and 12 °C chilled water and
-   45 and 50 °C hot water: the calibration that makes the numbers ours, not the textbook's.
-Items 1–5 are a request to Jivo engineering; item 6 is a few days on the bench.
+## Correction (Dev, 5 Dec, same day): most of it IS in the repo
+- Rated figures were proven by Jivo's own tests in Mumbai over the last 2–3 months (so the rating point is Mumbai's
+  Sept–Nov outdoor conditions). Compressor: inverter. Refrigerant: R134a, R407C or R290, sealed in the outdoor unit.
+- 5 TR parts in `materials/09_bom_and_loads/` (and `docs/MACHINE.md` §3): GMCC scroll inverter C-SBVN373L0B (R407C) or
+  Mitsubishi scroll inverter ANB66FFRMT (R410A) (3 Apr); Copeland ZW-61 (30 Apr). Air coil 30"×30"×4R, 7 mm IG, 19 mm
+  pitches, 10–12 FPI (3 Apr) or 35×40×3R (30 Apr). Fans Hicool 4D-450 ×2, 9,000 m³/h at 50 Pa. Danfoss ETS 6-25 EEV
+  (034G5035). Penex shell-and-tube condenser and evaporator (STCO-1-005). Commissioning formats in `installation/`.
+
+## Still open (short list)
+1. The Mumbai test log itself (outdoor temp, water in/out temps, flows, power, over time): with it, the rating point is
+   pinned to measured conditions. Not in the repo.
+2. Which compressor runs with R134a and with R290: the inverter in the BOM (GMCC C-SBVN373L0B) is an R407C compressor, and
+   a compressor's map is refrigerant-specific.
+3. Compressor model numbers for 3, 8, 10 and 12 TR: the BOMs cover 5 TR only.
+4. Defrost behaviour in heating-only mode at low outdoor temps (North East, hills only).
 
 ## Output rule
 Show AVITOR's own numbers only (no comparisons, Dev 5 Dec). Label every figure "simulated on <city> weather, <years>",
