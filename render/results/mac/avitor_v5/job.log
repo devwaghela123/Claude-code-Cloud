@@ -1,5 +1,4 @@
-job render/mac/006_avitor_v5.json on Devs-MacBook-Pro-M3.local 27.2.1 arm64 · Sat Dec  5 19:56:47 IST 2026
-waiting for free memory before frames 1
+job render/mac/008_avitor_v5.json on Devs-MacBook-Pro-M3.local 27.2.1 arm64 · Sat Dec  5 20:04:30 IST 2026
 === frames 1
 BUILD avitor_v5 bbox 1302 x 600 x 1422 mm (incl. fan guards and sockets), tris 90854
 Device: GPU METAL
@@ -12,4 +11,4 @@ Device: GPU METAL
 === frames 4
 BUILD avitor_v5 bbox 1302 x 600 x 1422 mm (incl. fan guards and sockets), tris 90854
 Device: GPU METAL
-device: METAL · frames 1,2,3,4 at 1600px 128 spp · 291 s
+device: METAL · frames 1,2,3,4 at 1600px 128 spp · 227 s
