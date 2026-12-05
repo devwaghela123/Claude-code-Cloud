@@ -266,3 +266,4 @@ One line per decision, newest first. Who decided in brackets. Details live in th
 - 2026-12-04 Poster fold: hot air up to 30 °C added below hot water 50 °C (cover list, big numbers, poster line).
 - 2026-12-05: Poster fold, indoor-unit quadrant redone (Dev: looked vague): the two studio grids cut into eight named unit tiles, 4 × 2, with a headline; nothing else on the card changed.
 - 2026-12-05: Poster fold: safety line now "For safety, no gas inside the premises. Only water comes indoors."; 30 °C hot air sits beside 50 °C hot water; 40% less power enlarged as the highlight figure.
+- 2026-12-05: 16-page booklet brought up to the card: new headline/body (no heat-capture claim), safety line, 30 °C beside 50 °C, 40% as the highlight, new photo set and eight indoor-unit tiles, AVITOR render without the electrical box; still 16 pages, Jivo-only.

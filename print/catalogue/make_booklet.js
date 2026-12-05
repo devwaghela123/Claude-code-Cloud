@@ -20,20 +20,42 @@ const PW = 297, PH = 210;
 
 const M = [
   { tr: 3, model: 'AVI36THCS', cool: 10.5, ccop: 3.8, cflow: 30, heat: 15, hcop: 4.8, hflow: 40, input: 4.73, amps: 8.57, noise: 66, conn: 'G 1″', dim: [915, 508, 1270], hw: 510, sh: 8,
-    fits: 'A villa, a large apartment, a clinic.', photo: 'bedroom', pic: 'A bedroom with a one-way cassette.', unit: ['Bedroom · one-way cassette', 'Along one wall, for bedrooms and smaller rooms.'] },
+    fits: 'A villa, a large apartment, a clinic.', face: 'cool', pic: 'cooling, in a bedroom and a living hall.' },
   { tr: 5, model: 'AVI60THCS', cool: 17.5, ccop: 3.2, cflow: 50, heat: 23.4, hcop: 4.2, hflow: 65, input: 8.07, amps: 14, noise: 68, conn: 'G 1″', dim: [915, 508, 1524], hw: 800, sh: 13,
-    fits: 'A family residence, a salon, a small office.', photo: 'living', pic: 'A living room, cooled by a concealed ductable unit.', unit: ['Living room · ductable unit', 'Hidden in the ceiling; only the grilles show.'] },
+    fits: 'A family residence, a salon, a small office.', face: 'heat', pic: 'heating and hot water, at an indoor pool and in a bathroom.' },
   { tr: 8, model: 'AVI96THCS', cool: 28, ccop: 3.8, cflow: 80, heat: 35.26, hcop: 4.8, hflow: 100, input: 11.5, amps: 20, noise: 68, conn: 'G 1¼″', dim: [915, 508, 1524], hw: 1210, sh: 20,
-    fits: 'An office floor, a gym, a commercial kitchen.', photo: 'office', pic: 'A meeting room with a 360° cassette.', unit: ['Meeting room · 360° cassette', 'Air all round, for meeting rooms and square spaces.'] },
+    fits: 'An office floor, a gym, a commercial kitchen.', face: 'whole', pic: 'the whole house, from one outdoor unit.' },
   { tr: 10, model: 'AVI120THCS', cool: 36.92, ccop: 3.8, cflow: 100, heat: 46.25, hcop: 4.8, hflow: 130, input: 14.3, amps: 24.1, noise: 74, conn: 'G 1½″', dim: [915, 560, 1830], hw: 1590, sh: 26,
-    fits: 'A restaurant, a boutique hotel, a nursing home.', photo: 'restaurant', pic: 'A restaurant with four-way cassettes.', unit: ['Restaurant · four-way cassettes', 'For open floors, several in a row.'] },
+    fits: 'A restaurant, a boutique hotel, a nursing home.', face: 'units', pic: 'the indoor units AVITOR works with.' },
   { tr: 12, model: 'AVI144THCS', cool: 42, ccop: 3.8, cflow: 120, heat: 53.2, hcop: 4.8, hflow: 150, input: 17.16, amps: 29.1, noise: 74, conn: 'G 1½″', dim: [915, 560, 1830], hw: 1830, sh: 30,
-    fits: 'Hotels and hospitals; several side by side for more.', photo: null, pic: 'AVITOR. Every model shares the same design.' },
+    fits: 'Hotels and hospitals; several side by side for more.', face: null, pic: 'AVITOR. Every model shares the same design.' },
 ];
 
 function build(print, b0 = 0) {
-  const photo = k => uri(A(print ? `rooms/print/${k}.jpg` : `rooms/${k}.jpg`));
-  const hero = uri(A(fs.existsSync(A('avitor_hero_white_hi.png')) ? 'avitor_hero_white_hi.png' : 'avitor_hero_alpha.png'));
+  // the new real-photo set (as on the poster fold, Dev 4–5 Dec) and the AVITOR render without the electrical box
+  const nimg = k => uri(A(`chatgpt_v2/jpg/${k}.jpg`));
+  const hero = uri(A('avitor_hero_tan_hi.png'));
+  const TCN = 'Terms and conditions apply. Picture for illustration only; the actual machine may look different.';
+  const FT = 14, FH = PH - 2 * FT, FW = FH * 2 / 3, FG = 6;
+  const fig = (k, tag, t, u, x) => `<figure style="left:${x}mm;top:${FT}mm;width:${FW}mm;height:${FH}mm"><img src="${nimg(k)}" alt=""><figcaption>${tag}<b>${t}</b>${u}</figcaption></figure>`;
+  const TC = '<span class="tg c">Cooling</span>', TH = '<span class="tg h">Heating and hot water</span>';
+  const x0 = (PW - 2 * FW - FG) / 2;
+  const FACE = {
+    cool: fig('1_cooling_bedroom_v1', TC, 'Bedroom', 'Cool, quiet air', x0) + fig('2_cooling_living_hall', TC, 'Living hall', 'Even cooling under high ceilings', x0 + FW + FG),
+    heat: fig('3_heating_pool_v1', TH, 'Indoor pool', 'Warm water, warm floor', x0) + fig('4_heating_bathroom', TH, 'Bathroom', 'Hot water, warm air', x0 + FW + FG),
+    whole: `<div class="whole" style="left:${x0}mm;width:${FW + 4}mm"><div class="k">The whole house</div><h3>One outdoor unit. Cool rooms, warm floors, hot water.</h3>
+        <ul><li class="c"><b>Cool air</b>Chilled water to every indoor unit, down to 16 °C in the room.</li>
+        <li class="h"><b>Hot water</b>Up to 50 °C at every tap and shower, while it cools.</li>
+        <li class="h"><b>Warm floors, a warm pool</b>The same hot water heats floors and pools in winter.</li>
+        <li><b>For safety, no gas inside the premises. Only water comes indoors.</b>The outdoor unit stands in a yard, on a terrace or in a shaft.</li></ul></div>`
+      + fig('5_all_in_one_cutaway', '', 'One outdoor unit', 'The whole house, at once', x0 + FW + FG),
+    units: `<div class="units"><div class="uh"><div><div class="k">Works with your indoor units</div>
+        <h3>Eight kinds of indoor unit. One AVITOR outside.</h3></div>
+        <p>Pick the unit that suits each room; mix them in one home.</p></div>
+        <div class="ug">${[['One-way cassette', 'Ceiling'], ['Two-way cassette', 'Ceiling'], ['Four-way cassette', 'Ceiling'], ['Ductable', 'Hidden in the ceiling'],
+          ['Tower', 'Floor-standing'], ['High-wall', 'Wall'], ['Floor console', 'Floor, under a window'], ['Under-ceiling', 'Below the ceiling']]
+          .map(([nm, mt], i) => `<div class="ut"><img src="${uri(A(`chatgpt_v2/jpg/units/u${i + 1}.jpg`))}" alt=""><div class="un"><i>0${i + 1}</i><b>${nm}</b><span>${mt}</span></div></div>`).join('')}</div></div>`,
+  };
   const folio = (no, side) => `<div class="fo ${side}"><span>AVITOR · 3 to 12 TR</span><span>${no}</span></div>`;
   const P = [];
 
@@ -42,37 +64,38 @@ function build(print, b0 = 0) {
     <img class="logo" src="${uri(A('avitor_white.svg'))}" alt="AVITOR">
     <h1>Cool air.<br>Hot water.<br>Less power.</h1>
     <p class="lede">Cooling and hot water from one outdoor unit.</p>
-    <img class="hero" src="${hero}" alt=""><div class="tc tch">Terms and conditions apply.</div>
-    <div class="cf"><b>3 to 12 TR</b><span>Cool air down to 16 °C · chilled water at 7 °C · hot water up to 50 °C</span></div>
+    <img class="hero" src="${hero}" alt=""><div class="tc tch">${TCN}</div>
+    <div class="cf"><b>3 to 12 TR</b><span>Cool air down to 16 °C<br>Chilled water at 7 °C<br>Hot water up to 50 °C · Hot air up to 30 °C</span></div>
   </div></section>`);
 
   // 2–3 · how it works
   P.push(`<section class="pg"><div class="in">
     <div class="k">How it works</div>
-    <h2 class="xl">A normal HVAC system throws away the heat you paid for. AVITOR heats your water with it, for free.</h2>
-    <p class="body w150">AVITOR stands outside, in a yard, on a terrace or in a shaft. It sends chilled water to the indoor
-    units to cool the rooms and, from the same heat, hot water to the taps, at the same time. Only water comes indoors;
-    the refrigerant stays sealed in the outdoor unit.</p>
+    <h2 class="xl">One machine. It chills your rooms and makes your hot water.</h2>
+    <p class="body w150">AVITOR stands outside, in a yard, on a terrace or in a shaft. It sends chilled water to the indoor units to
+    cool your rooms, and hot water to your taps and showers, both at the same time. Only water comes indoors; the
+    refrigerant stays sealed in the outdoor unit.</p>
     <div class="where">
       <div><div class="k">Where it fits</div><p>Homes and villas, offices, restaurants and kitchens, hotels, hospitals and clinics,
       gyms, hostels and campuses: wherever a building needs cooling and hot water.</p></div>
       <div><div class="k">Where it stands</div><p>In a yard, on a terrace or in a service shaft: open air, no plant room. Units can stand
       side by side as the building grows.</p></div>
-      <div><div class="k">What comes indoors</div><p>Only water: four pipes in one bundle, two for chilled water and two for hot water.
-      Indoor units are the cassettes and ductable units you already know.</p></div></div>
+      <div><div class="k">What comes indoors</div><p>For safety, no gas inside the premises. Only water comes indoors: four pipes in one bundle,
+      two for chilled water and two for hot water, to cassettes, ductable, tower, high-wall, console or under-ceiling units.</p></div></div>
     ${folio(2, 'l')}</div></section>`);
   P.push(`<section class="pg"><div class="in">
     <div class="big3">
       <div><b class="c">16<i>°C</i></b><span>Cool air, down to</span><p>From the indoor unit in every room.</p></div>
       <div><b class="c">7<i>°C</i></b><span>Chilled water</span><p>Sent to the indoor units.</p></div>
-      <div><b class="h">50<i>°C</i></b><span>Hot water, up to</span><p>Made from the heat taken out of the rooms.</p></div>
-      <div><b>40<i>%</i></b><span>Less power, up to†</span><p>One machine doing the work of two.</p></div>
+      <div><b class="h">50<i>°C</i></b><span>Hot water, up to</span><p>To your taps and showers, while it cools.</p></div>
+      <div><b class="h">30<i>°C</i></b><span>Hot air, up to</span><p>Warm air from the indoor units in winter.</p></div>
     </div>
+    <div class="sav"><b>40<i>%</i></b><div><span>Less power, up to†</span><p>One machine doing the work of two: cooling and hot water.</p></div></div>
     <table class="cmp">
       <tr class="hd"><td></td><td>A standard system†</td><td>AVITOR</td></tr>
       <tr><td>Machines</td><td>Air conditioning, plus a separate water heater</td><td>One outdoor unit</td></tr>
-      <tr><td>Heat from your rooms</td><td>Thrown away outdoors</td><td>Heats your water</td></tr>
-      <tr><td>What runs indoors</td><td>Split and VRF systems pipe refrigerant to every room</td><td>Only water; the refrigerant stays sealed outdoors</td></tr>
+      <tr><td>Hot water</td><td>From a separate water heater</td><td>From the same outdoor unit, while it cools</td></tr>
+      <tr><td>What runs indoors</td><td>Split and VRF systems pipe refrigerant to every room</td><td>For safety, no gas inside the premises: only water comes indoors</td></tr>
       <tr><td>Efficiency</td><td></td><td>Rated COP 3.8 cooling, 4.8 heating on most models (5 TR: 3.2 / 4.2)</td></tr>
     </table>
     <div class="fn">† Compared with a standard HVAC system and a separate water heater doing the same work; savings depend on use.</div>
@@ -81,8 +104,7 @@ function build(print, b0 = 0) {
   // 4–13 · photograph facing each model
   M.forEach((m, i) => {
     const no = 4 + 2 * i;
-    P.push(m.photo ? `<section class="pg ph"><img class="full" src="${photo(m.photo)}" alt="">
-        <div class="uc" style="left:${b0}mm;bottom:${b0}mm"><b>${m.unit[0]}</b>${m.unit[1]}</div></section>`
+    P.push(m.face ? `<section class="pg fc"><div class="in">${FACE[m.face]}</div></section>`
       : `<section class="pg sz"><div class="in">
         <div class="szt"><div class="k">Hot water and sizing</div>
           <h2 class="m">Sized for each building.</h2>
@@ -92,7 +114,7 @@ function build(print, b0 = 0) {
           indoor units can add up to 120 to 140% of the outdoor unit's capacity; every room still gets an indoor unit big enough
           for it. Larger buildings use several units side by side.</p>
 </div>
-        <img class="solo" src="${hero}" alt=""><div class="tc tcs">Terms and conditions apply.</div></div></section>`);
+        <img class="solo" src="${hero}" alt=""><div class="tc tcs">${TCN}</div></div></section>`);
     P.push(`<section class="pg md"><div class="in">
       <div class="lc">
         <div class="mc">${m.model}</div>
@@ -219,15 +241,17 @@ body{font-family:I,sans-serif;color:var(--tx);-webkit-print-color-adjust:exact;p
 .cover h1{font:300 54pt/1 D;letter-spacing:-.025em;margin-top:26mm}
 .cover .lede{font:400 12pt/1.4 I;color:var(--mu);margin-top:7mm}
 .cover .hero{position:absolute;right:20mm;bottom:24mm;height:168mm;width:auto}
-.tc{position:absolute;font:400 7pt/1 I;color:#6b789c;text-align:right}.tch{right:22mm;bottom:15mm}.tcs{right:18mm;bottom:12mm}
+.tc{position:absolute;font:400 7pt/1.3 I;color:#6b789c;text-align:right;max-width:120mm}.tch{right:22mm;bottom:15mm}.tcs{right:18mm;bottom:12mm}
 .cf{position:absolute;left:22mm;bottom:16mm}.cf b{display:block;font:400 17pt/1 D}.cf span{display:block;font:400 8.5pt/1.3 I;color:var(--mu);margin-top:2.2mm}
 /* figures */
-.big3{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:12mm}
+.big3{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:0}
 .big3>div{border-left:.25mm solid var(--ln);padding:0 6mm}.big3>div:first-child{border-left:0;padding-left:0}
-.big3 b{display:block;font:300 66pt/.9 D;letter-spacing:-.04em}.big3 b i{font:400 19pt D;margin-left:1.5mm;letter-spacing:0}
+.big3 b{display:block;font:300 54pt/.9 D;letter-spacing:-.04em}.big3 b i{font:400 16pt D;margin-left:1.5mm;letter-spacing:0}
+.sav{display:flex;align-items:flex-end;gap:8mm;margin-top:9mm;padding-top:7mm;border-top:.25mm solid var(--ln)}.sav b{display:block;font:300 104pt/.8 D;letter-spacing:-.045em}.sav b i{font:400 28pt D;margin-left:2mm;letter-spacing:0}
+.sav span{display:block;font:500 12pt/1.2 I}.sav p{font:400 9.5pt/1.45 I;color:var(--mu);margin-top:2mm;max-width:90mm}
 .big3 b.c{color:var(--c)}.big3 b.h{color:var(--h)}
 .big3 span{display:block;font:500 10.5pt/1.2 I;margin-top:5mm}.big3 p{font:400 9pt/1.45 I;color:var(--mu);margin-top:2mm;max-width:52mm}
-table.cmp{width:100%;border-collapse:collapse;margin-top:20mm}
+table.cmp{width:100%;border-collapse:collapse;margin-top:10mm}
 table.cmp td{font:400 9pt/1.35 I;padding:2.4mm 6mm 2.4mm 0;border-bottom:.15mm solid var(--ln);vertical-align:top;width:38%}
 table.cmp td:first-child{color:var(--mu);width:24%}table.cmp td:nth-child(2){color:#aab3c9}table.cmp td:last-child{color:var(--tx)}
 table.cmp tr.hd td{font:500 8.5pt/1.2 I;color:var(--mu);border-bottom:.25mm solid #34436b}table.cmp tr.hd td:last-child{color:var(--c)}
@@ -237,6 +261,29 @@ table.cmp tr.hd td{font:500 8.5pt/1.2 I;color:var(--mu);border-bottom:.25mm soli
 .szt{width:132mm}.m{font:300 26pt/1.1 D;letter-spacing:-.015em}.szt .body{font-size:10.5pt;margin-top:6mm}.sm2{margin-top:8mm}
 .uc{position:absolute;margin:0 0 14mm 22mm;max-width:120mm;font:400 9pt/1.45 I;color:#e4e8f1;padding:4mm 5mm;background:rgba(6,11,24,.72)}
 .uc b{display:block;font:600 10pt/1.3 I;color:#fff;margin-bottom:.8mm}
+/* facing pages: the new photos, uncropped */
+.fc figure{position:absolute;overflow:hidden;margin:0}
+.fc figure img{display:block;width:100%;height:100%;object-fit:cover}
+.fc figure:after{content:"";position:absolute;left:0;right:0;bottom:0;height:34mm;background:linear-gradient(rgba(6,11,24,0),rgba(6,11,24,.66))}
+.fc figcaption{position:absolute;left:6mm;right:6mm;bottom:6mm;z-index:1;font:400 8.6pt/1.35 I;color:#dfe4ee}.fc figcaption b{display:block;font:600 10.5pt/1.2 I;color:#fff;margin-bottom:.8mm}
+.tg{display:block;font:600 7pt/1 I;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.6mm}.tg.c{color:#7cc0ff}.tg.h{color:#ff8a92}
+.whole{position:absolute;top:14mm;bottom:14mm;display:flex;flex-direction:column;justify-content:center;padding-right:8mm}
+.whole h3{font:300 25pt/1.1 D;letter-spacing:-.015em}
+.whole ul{list-style:none;margin-top:7mm;border-top:.2mm solid var(--ln)}
+.whole li{font:400 9pt/1.5 I;color:#c8cfdf;padding:3.6mm 0 3.6mm 5.5mm;border-bottom:.2mm solid var(--ln);position:relative}
+.whole li:before{content:"";position:absolute;left:0;top:5mm;width:2mm;height:2mm;border-radius:50%;background:#8c98b4}
+.whole li.c:before{background:var(--c)}.whole li.h:before{background:var(--h)}
+.whole li b{display:block;font:600 9.8pt/1.3 I;color:var(--tx);margin-bottom:.6mm}
+.units{position:absolute;left:22mm;right:22mm;top:14mm;bottom:14mm;display:flex;flex-direction:column;justify-content:center}
+.units .uh{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;padding-bottom:4mm;border-bottom:.2mm solid var(--ln)}
+.units .k{margin-bottom:0}.units h3{font:300 22pt/1.1 D;letter-spacing:-.015em;margin-top:2.5mm}
+.units .uh p{font:400 8.6pt/1.45 I;color:var(--mu);text-align:right;white-space:nowrap}
+.units .ug{display:grid;grid-template-columns:repeat(4,1fr);gap:4.5mm;margin-top:4.5mm}
+.units .ut{border-radius:2.2mm;overflow:hidden;background:#141c33}
+.units .ut img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.units .un{padding:2.2mm 3mm 2.4mm;position:relative}
+.units .un i{position:absolute;right:3mm;top:2.4mm;font:600 7pt/1 I;font-style:normal;color:#7cc0ff;letter-spacing:.06em}
+.units .un b{display:block;font:600 9pt/1.2 I;color:var(--tx)}.units .un span{display:block;font:400 7.2pt/1.3 I;color:var(--mu);margin-top:.5mm}
 /* model page */
 .md .in{display:grid;grid-template-columns:118mm 1fr;column-gap:22mm}
 .lc{position:relative;height:100%}
@@ -306,7 +353,7 @@ table.rg tr.hd td i{font:400 9pt D;color:var(--mu);margin-left:1mm}
     <li>16 pages, A4 landscape (297 × 210 mm trimmed), saddle-stitched with two stitches on the 210 mm edge. Pages are supplied singly, in reading order, with 3 mm bleed and crop marks.</li>
     <li>Cover (pages 1, 2, 15, 16): 300 gsm silk with soft-touch matt lamination on the outside. Text (pages 3 to 14): 170 gsm matt or silk.</li>
     <li>Colour: every page is one even darkest navy (screen #060B18). Print it as a rich navy, never black: e.g. C100 M85 Y40 K70 or Pantone 5395 C. Total ink no more than 300%. Proof the navy and the photographs before the run.</li>
-    <li>Photographs run full page to the bleed. Keep the stitched spine clear of text: nothing important within 10 mm of the spine.</li>
+    <li>Photographs sit inside the page on the navy, which runs to the bleed. Keep the stitched spine clear: nothing important within 10 mm of the spine.</li>
     <li>Small light text on navy: hold registration tight.</li>
     <li>QR code (back cover), vector: 32 mm white tile, 25 modules with a 4-module white quiet zone; opens https://www.jivoscs.com. Never shrink it or crop the white; test-scan the printed proof.</li></ul></div>`;
   await p.setContent(doc(P.map((x, i) => `<div class="sh">${x.replace('class="pg', 'style="position:absolute;left:' + MK + 'mm;top:' + MK + 'mm" class="pg')}${marks}<div class="lab">AVITOR catalogue · page ${i + 1} of 16</div></div>`).join('') + notes, B,

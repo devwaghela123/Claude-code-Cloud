@@ -89,7 +89,10 @@
 - Headline (Dev, 4 Dec, final): NEVER say AVITOR captures, reuses or turns room heat into hot water (no "heat you paid for",
   "from the same heat", "the heat it takes out"). Say it plainly: "One machine. It chills your rooms and makes your hot water."
   Body: it sends chilled water to the indoor units and hot water to the taps and showers, both at the same time.
-- AVITOR cut-out in print (Dev, 4 Dec): plain neutral white, never warm or grey: `print/catalogue/assets/avitor_hero_white_hi.png`.
+- AVITOR cut-out in print (Dev, 5 Dec, replaces the white cut-out, which still had the electrical box): the poster fold and the
+  16-page booklet both use `assets/avitor_hero_tan_hi.png` (no box) with "Terms and conditions apply. Picture for illustration only; ...".
+- Booklet = the card's content (Dev, 5 Dec): same headline, body, safety line, 16 °C / 7 °C / 50 °C with 30 °C beside it, big 40%,
+  and the poster's four facing pages (cooling pair, heating pair, whole house, eight indoor units) opposite 3, 5, 8 and 10 TR.
 - Refrigerant (Dev, 14 Nov): **R134a**. It stays sealed in the outdoor unit; only water goes inside. This overrides the
   R410A / R407C in the older tech sheet and BOMs.
 - Building, checking and rendering: **`docs/TECHNICALS.md`** (preflight before any Modal job).
