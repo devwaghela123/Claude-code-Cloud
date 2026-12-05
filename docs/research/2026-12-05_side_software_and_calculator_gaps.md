@@ -44,3 +44,11 @@ Not needed now: CRM suites, BI dashboards, project tools, a dealer portal (revis
 - Hot water: `jivoHotWaterCostINR = 0`. Tank: capex adds a fixed ₹1,05,000 while `TANK_PRICING` lists 100 L at ₹30,000.
 - Rates live as constants in code, several flagged "please confirm" (from two sample quotations). They should come from
   the ERP price master, so a price change is not a code deploy. (Integration, not new software.)
+
+## Proposal (5 Dec, after Dev ruled out monitoring, records, BIM and pay-per-use): AVITOR performance model
+A separate engineering model of the machine itself (the calculator models the building). Per model: scroll-compressor map
+(maker's AHRI 540 coefficients), plate and shell-and-coil exchanger performance, fan and pump power, calibrated on test-bench
+runs. In: outdoor temp, chilled-water temp, hot-water temp, mode (cool / cool + hot water / heat only). Out: cooling kW,
+heating kW, power, COP, hot water L/h, limits. Users: calculator (real capacity and running cost at the site, replacing
+0.718 kW/TR), datasheets at Indian conditions, factory pass/fail windows, service (expected vs actual), R&D (16/20 TR,
+refrigerant choice on paper).
