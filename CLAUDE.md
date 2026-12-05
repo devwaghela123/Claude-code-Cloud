@@ -114,7 +114,7 @@ Read **`docs/QUALITY_STANDARD.md`**, **`docs/TECHNICALS.md`**, and **`docs/metho
 - **One AVITOR per site**, sized by `docs/CALCULATIONS.md`, placed in its own dedicated paved court with walls & louvred gate in every home shot (Dev, 26 Nov); four pipes in one clean bundle via `film/lib/mep.py`.
 - **AVITOR source of truth:** only `assets/standard/avitor` v4 (`avitor.blend`, `avitor_5tr_closed.glb`, `avitor_5tr_open.glb`) with real decals from `assets/standard/avitor/tex/`. Never rebuild, resize, or restyle the machine in a film script, and never use old builds (rule 7b).
 - **AVITOR v5, 5 TR (Dev, 5 Dec): a second body, from Dev's factory video:** `assets/standard/avitor_v5/` (`build.py` → `avitor_v5_5tr.glb`),
-  48 x 22 x 56 in (1219 x 559 x 1422 mm). Aesthetic and clean, NOT a 1:1 copy; same warm khaki (albedo #8A7444, reads ~#9E8861 lit);
+  48 x 22 x 56 in (1219 x 559 x 1422 mm). Aesthetic and clean, NOT a 1:1 copy; same warm khaki (albedo #8A7444; proofs at EV -2.0 read ~#9E8861);
   two plain fans (no fan wiring); no sticker plate: the AVITOR lockup is printed on the paint, centred above the fans. Built and
   rendered on Dev's Mac runner (`render/mac/*.json`). v4 stays the film/print machine until Dev says otherwise.
 - **Keynote v2:** keeps the original keynote script word for word (Dev, 26 Nov); open decisions listed in `docs/method/README.md`.

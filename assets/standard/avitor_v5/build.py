@@ -55,7 +55,7 @@ LOGO_H = 0.170       # printed lockup height, centred above the fans
 LOGO_Z = 1.237
 
 # Warm khaki: albedo #8A7444, so a .glb viewer shows a khaki close to Dev's approved lit panel (#9E8861, 4 Dec) and
-# the studio proofs (EV -0.9) read ~#9E8A6F on the lit upper panel.
+# the studio proofs (EV -2.0) are exposed so the front-lit panel reads close to #9E8861.
 KHAKI = "#8A7444"
 
 
@@ -352,7 +352,7 @@ def studio(view, res, spp):
         sc.view_settings.look = "AgX - Medium Contrast"
     except Exception:
         pass
-    sc.view_settings.exposure = float(os.environ.get("EV", "-0.9"))
+    sc.view_settings.exposure = float(os.environ.get("EV", "-2.0"))
     print("Device:", sc.cycles.device, lookdev.enable_best_cycles_device(sc) if not backend else backend)
     return cam
 
