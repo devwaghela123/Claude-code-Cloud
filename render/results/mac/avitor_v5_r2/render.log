@@ -1,0 +1,323 @@
+BUILD avitor_v5 cabinet 1219 x 559 x 1321 mm; overall 1326 x 659 x 1321 mm (fans, sockets, lid); tris 122256
+INFO Draco is available, use library at /Users/devwaghela/avitor_bpyenv/lib/python3.13/site-packages/bpy/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Users/devwaghela/avitor_bpyenv/lib/python3.13/site-packages/bpy/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.dylib
+20:38:23 | INFO: Starting glTF 2.0 export
+20:38:23 | INFO: Extracting primitive: base_channel
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: brand_delta_front
+20:38:23 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: brand_lockup_side
+20:38:23 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: coil_core_back
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: coil_core_left
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: coil_fins_back
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: coil_fins_left
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: coil_tube_sheet_F
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: coil_tube_sheet_R
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: corner_post
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: corner_post.001
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: corner_post.002
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: corner_post.003
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: door_knob
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: fan_1_blade_0
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: fan_1_blade_1
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: fan_1_blade_2
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: fan_1_blade_3
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: fan_1_blade_4
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: fan_1_foot_0
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: fan_1_foot_1
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: fan_1_foot_2
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: fan_1_foot_3
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: bolt
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: fan_1_guard_centre
+20:38:23 | INFO: Primitives created: 1
+20:38:23 | INFO: Extracting primitive: fan_1_guard_outer
+20:38:23 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_guard_rings
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.001
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.002
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.003
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.004
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.005
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.006
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.007
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.008
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.009
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.010
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.011
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.012
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.013
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.014
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.015
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.016
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.017
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.018
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.019
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.020
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rib.021
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_rotor
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_stator
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_strut_0
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_strut_1
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_strut_2
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_strut_3
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_terminal_box
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_1_venturi
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_blade_0
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_blade_1
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_blade_2
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_blade_3
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_blade_4
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_foot_0
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_foot_1
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_foot_2
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_foot_3
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_guard_centre
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_guard_outer
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_guard_rings
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.001
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.002
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.003
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.004
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.005
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.006
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.007
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.008
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.009
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.010
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.011
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.012
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.013
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.014
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.015
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.016
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.017
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.018
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.019
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.020
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rib.021
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_rotor
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_stator
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_strut_0
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_strut_1
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_strut_2
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_strut_3
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_terminal_box
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: fan_2_venturi
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: lid
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: mid_rail
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: mid_rail.001
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: mid_rail_side
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: mid_rail_side.001
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: mullion
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: mullion.001
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: panel_back_lower_L
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: panel_back_lower_R
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: panel_front_lower_L
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: panel_front_lower_R
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: panel_front_upper
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: panel_left_lower
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: panel_right_lower
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: panel_right_upper
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: service_valve_0_body
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: service_valve_0_cap
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: service_valve_0_hex
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: service_valve_0_lever
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: service_valve_1_body
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: service_valve_1_cap
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: service_valve_1_hex
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: service_valve_1_lever
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: top_rail
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: top_rail.001
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: top_rail_side
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: top_rail_side.001
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: water_1_locknut
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: water_1_nipple
+20:38:24 | INFO: Primitives created: 1
+20:38:24 | INFO: Extracting primitive: water_1_upvc_adaptor
+20:38:24 | INFO: Primitives created: 1
+20:38:25 | INFO: Extracting primitive: water_1_upvc_grip
+20:38:25 | INFO: Primitives created: 1
+20:38:25 | INFO: Extracting primitive: water_2_locknut
+20:38:25 | INFO: Primitives created: 1
+20:38:25 | INFO: Extracting primitive: water_2_nipple
+20:38:25 | INFO: Primitives created: 1
+20:38:25 | INFO: Extracting primitive: water_2_upvc_adaptor
+20:38:25 | INFO: Primitives created: 1
+20:38:25 | INFO: Extracting primitive: water_2_upvc_grip
+20:38:25 | INFO: Primitives created: 1
+20:38:25 | INFO: Extracting primitive: water_3_brass_hex
+20:38:25 | INFO: Primitives created: 1
+20:38:25 | INFO: Extracting primitive: water_3_brass_thread
+20:38:25 | INFO: Primitives created: 1
+20:38:25 | INFO: Extracting primitive: water_3_locknut
+20:38:25 | INFO: Primitives created: 1
+20:38:25 | INFO: Extracting primitive: water_3_upvc_adaptor
+20:38:25 | INFO: Primitives created: 1
+20:38:25 | INFO: Extracting primitive: water_3_upvc_grip
+20:38:25 | INFO: Primitives created: 1
+20:38:25 | INFO: Extracting primitive: water_4_locknut
+20:38:25 | INFO: Primitives created: 1
+20:38:25 | INFO: Extracting primitive: water_4_nipple
+20:38:25 | INFO: Primitives created: 1
+20:38:25 | INFO: Extracting primitive: water_4_upvc_adaptor
+20:38:25 | INFO: Primitives created: 1
+20:38:25 | INFO: Extracting primitive: water_4_upvc_grip
+20:38:25 | INFO: Primitives created: 1
+20:38:25 | INFO: Finished glTF 2.0 export in 1.7490649223327637 s
+/Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/assets/standard/avitor_v5/build.py:430: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+01:01.012  render           | Saved: '/Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/render/results/mac/avitor_v5_r2/01_hero.png'
+
+Info: Saved as "avitor_v5_5tr.blend"
+WROTE /Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/render/results/mac/avitor_v5_r2/avitor_v5_5tr.glb 2.5 MB
+Device: GPU METAL
+WROTE /Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/render/results/mac/avitor_v5_r2/01_hero.png
+/Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/assets/standard/avitor_v5/build.py:430: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+00:51.186  render           | Saved: '/Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/render/results/mac/avitor_v5_r2/02_front.png'
+BUILD avitor_v5 cabinet 1219 x 559 x 1321 mm; overall 1326 x 659 x 1321 mm (fans, sockets, lid); tris 122256
+Device: GPU METAL
+WROTE /Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/render/results/mac/avitor_v5_r2/02_front.png
+/Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/assets/standard/avitor_v5/build.py:430: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+01:18.322  render           | Saved: '/Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/render/results/mac/avitor_v5_r2/03_rear.png'
+BUILD avitor_v5 cabinet 1219 x 559 x 1321 mm; overall 1326 x 659 x 1321 mm (fans, sockets, lid); tris 122256
+Device: GPU METAL
+WROTE /Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/render/results/mac/avitor_v5_r2/03_rear.png
+/Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/assets/standard/avitor_v5/build.py:430: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+01:19.752  render           | Saved: '/Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/render/results/mac/avitor_v5_r2/04_connections.png'
+02:13.172  render           | Saved: '/Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/render/results/mac/avitor_v5_r2/05_logo_side.png'
+BUILD avitor_v5 cabinet 1219 x 559 x 1321 mm; overall 1326 x 659 x 1321 mm (fans, sockets, lid); tris 122256
+Device: GPU METAL
+WROTE /Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/render/results/mac/avitor_v5_r2/04_connections.png
+BUILD avitor_v5 cabinet 1219 x 559 x 1321 mm; overall 1326 x 659 x 1321 mm (fans, sockets, lid); tris 122256
+Device: GPU METAL
+WROTE /Users/devwaghela/actions-runner/_work/Claude-code-Cloud/Claude-code-Cloud/render/results/mac/avitor_v5_r2/05_logo_side.png
