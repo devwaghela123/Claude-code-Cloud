@@ -83,3 +83,6 @@ cards, contact site, brochures). Read this before proposing anything creative. F
   mid-way if a better idea comes, but don't tweak endlessly.
 - The recurring brief: *"Don't stop at what's possible — find the edge of possible and work from there… go deeper into
   what actually matters until the output couldn't be better without being different."*
+
+## No comparisons (Dev, 5 Dec; ON until Dev switches it off)
+Never compare AVITOR with VRF, split, "a standard system" or any other segment, and never knock them, until production is on. Only say how good AVITOR is.

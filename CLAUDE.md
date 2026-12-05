@@ -38,7 +38,10 @@
   On screen it always carries an asterisk: "3-year warranty on the outdoor unit*" with "*Terms and conditions apply." (Dev, 13 Nov)
 - Words (Dev, 13 Nov): never "close", "closing", "shut" or other negative words about a client's business, and no shutter-down
   pictures. Openings start with a hook, not "every morning the doors open".
-- Savings (Dev, 13 Nov): say "up to 40% less power" and show the comparison; no per-1,000 sq ft plates and no rupee maths.
+- **No comparisons (Dev, 5 Dec; stays ON until Dev himself switches it off):** never compare AVITOR directly with VRF, split,
+  "a standard system" or any other segment or product, and never knock or pinch them, until production is on. Say only how good
+  AVITOR is. No "them vs us" tables or columns. (Past files stay as they are; this applies to new and current work.)
+- Savings (Dev, 13 Nov; 5 Dec): say "up to 40% less power" with its † footnote, but no comparison table (see No comparisons); no per-1,000 sq ft plates and no rupee maths.
 - Configurations and after-sales may be shown: yard / terrace / shaft, several units side by side, one large tank or several
   smaller (Jivo's sizing software), safe mode, the app, our team always ready. Repairs: "built from standard, proven parts, so
   any trained technician can work on it" (never "anyone can fix it").

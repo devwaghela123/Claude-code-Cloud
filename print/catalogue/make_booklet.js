@@ -92,11 +92,11 @@ function build(print, b0 = 0) {
     </div>
     <div class="sav"><b>40<i>%</i></b><div><span>Less power, up to†</span><p>One machine doing the work of two: cooling and hot water.</p></div></div>
     <table class="cmp">
-      <tr class="hd"><td></td><td>A standard system†</td><td>AVITOR</td></tr>
-      <tr><td>Machines</td><td>Air conditioning, plus a separate water heater</td><td>One outdoor unit</td></tr>
-      <tr><td>Hot water</td><td>From a separate water heater</td><td>From the same outdoor unit, while it cools</td></tr>
-      <tr><td>What runs indoors</td><td>Split and VRF systems pipe refrigerant to every room</td><td>For safety, no gas inside the premises: only water comes indoors</td></tr>
-      <tr><td>Efficiency</td><td></td><td>Rated COP 3.8 cooling, 4.8 heating on most models (5 TR: 3.2 / 4.2)</td></tr>
+      <tr class="hd"><td></td><td>AVITOR</td></tr>
+      <tr><td>Machines</td><td>One outdoor unit</td></tr>
+      <tr><td>Hot water</td><td>From the same outdoor unit, while it cools</td></tr>
+      <tr><td>What runs indoors</td><td>For safety, no gas inside the premises: only water comes indoors</td></tr>
+      <tr><td>Efficiency</td><td>Rated COP 3.8 cooling, 4.8 heating on most models (5 TR: 3.2 / 4.2)</td></tr>
     </table>
     <div class="fn">† Compared with a standard HVAC system and a separate water heater doing the same work; savings depend on use.</div>
     ${folio(3, 'r')}</div></section>`);
@@ -252,7 +252,7 @@ body{font-family:I,sans-serif;color:var(--tx);-webkit-print-color-adjust:exact;p
 .big3 b.c{color:var(--c)}.big3 b.h{color:var(--h)}
 .big3 span{display:block;font:500 10.5pt/1.2 I;margin-top:5mm}.big3 p{font:400 9pt/1.45 I;color:var(--mu);margin-top:2mm;max-width:52mm}
 table.cmp{width:100%;border-collapse:collapse;margin-top:10mm}
-table.cmp td{font:400 9pt/1.35 I;padding:2.4mm 6mm 2.4mm 0;border-bottom:.15mm solid var(--ln);vertical-align:top;width:38%}
+table.cmp td{font:400 9pt/1.35 I;padding:2.4mm 6mm 2.4mm 0;border-bottom:.15mm solid var(--ln);vertical-align:top}
 table.cmp td:first-child{color:var(--mu);width:24%}table.cmp td:nth-child(2){color:#aab3c9}table.cmp td:last-child{color:var(--tx)}
 table.cmp tr.hd td{font:500 8.5pt/1.2 I;color:var(--mu);border-bottom:.25mm solid #34436b}table.cmp tr.hd td:last-child{color:var(--c)}
 /* AVITOR alone (12 TR facing page) */
