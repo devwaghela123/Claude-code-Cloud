@@ -31,3 +31,16 @@ Not needed now: CRM suites, BI dashboards, project tools, a dealer portal (revis
 - No water-hardness input (Gujarat, hard water): scaling of the hot-water coil; softener cost.
 - Customer-facing output compares with VRF and DX: conflicts with the no-comparisons rule (Dev, 5 Dec). Show AVITOR's own
   running cost and what it covers; keep comparisons internal.
+
+## Update: checked against the live calculator code (`calculator` logic + constants .ts, Dev, 5 Dec)
+- Chiller ODUs are JIVO55 / 80 / 110 / 180 (5.5, 8, 11, 18 TR); the AVITOR range is AVI36–AVI144 (3, 5, 8, 10, 12 TR).
+  `sizeEquipment` still sizes in 5.5 TR modules at ₹4,00,000 while `ODU_PRICING` says ₹4,50,000 for the same 5.5 TR.
+- ODU power: JIVO80 (8 TR) = 8.4 kW, barely above JIVO55 (5.5 TR) = 8.0 kW; Jivo's sheet says 8 TR = 11.5 kW. Running cost
+  ignores these anyway and uses 0.718 kW/TR × the physics block load.
+- The physics load has solar, occupancy and appliances set to 0 ("removed from inputs"), U-value fixed at 1.2 whatever the
+  wall, fresh air at a fixed 40 °C. So the load that drives the savings figure is volume × factor + fresh air only.
+- `totalVerticalLiftFt = 0` is hard-coded (lift ignored). DHW: 55 °C target, cold water fixed at 25 °C, geyser tariff fixed
+  at ₹12 (not the form's tariff), every tap counted as 120 L/day, floors fixed at 8 h.
+- Hot water: `jivoHotWaterCostINR = 0`. Tank: capex adds a fixed ₹1,05,000 while `TANK_PRICING` lists 100 L at ₹30,000.
+- Rates live as constants in code, several flagged "please confirm" (from two sample quotations). They should come from
+  the ERP price master, so a price change is not a code deploy. (Integration, not new software.)
